@@ -3975,3 +3975,10 @@ By the rule, latency up to 1.2 s does **not** matter at any tested speed (10 / 1
   - **(a)** board vp − board dagger2, CI > 0;
   - **(b)** board vp within 10 points of sim (61.0).
 - Long-horizon episodes, about 8 h of board time.
+[2026-11-28 21:28 UTC] **P-APP rule (a) (held-out odd-id LIBERO-Plus Sensor-Noise + Background tasks, 60 per suite, paired; appearance-DAgger head vs. equal-data clean round):**
+- **Spatial: 81.7 vs. 45.0, +36.7 [+25.0, +48.3] → SUPPORTED.** Sensor noise **76.7 vs. 26.7**; Background 86.7 vs. 63.3.
+- **Object: 86.7 vs. 73.3, +13.3 [+1.7, +25.0] → SUPPORTED.** Sensor noise 76.7 vs. 70.0; Background 96.7 vs. 76.7.
+- **Beyond success:** the gain removes *failed lifts* (Spatial no_lift 18 → 2 of 60; Object 8 → 1). After-lift failures fall less (15 → 9; 8 → 7). The appearance shift was breaking grasp execution, not target finding (misses were ~0 in both arms).
+- **For scale:** the student's LIBERO-Plus gap to π0.5 was −68 on sensor noise; on these held-out Spatial noise tasks it moves from 27 to 77 (π0.5 ~90).
+- **Caveat (constructive):** held-out = disjoint task instances (odd ids) of the *same* perturbation generator. The noise types / texture pools can overlap between even and odd ids, so this is in-distribution for the generator, not a new perturbation family. That is the same scope as the viewpoint result.
+- Rule (b) (10 cm/s no-harm, 400 episodes) is running.

@@ -2434,3 +2434,6 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 
 ## Tick 2026-11-28 20:29 UTC
 - P-APP collection complete (Sp 305 files / Ob 335 files = 400 episodes each) → training; P-SWAP chain started its π0.5 servers; Q-Pi20 board 113/120. No errors. No processes of mine older than 1 day.
+
+## Tick 2026-11-28 21:29 UTC
+- P-APP (a) ✓ on held-out LIBERO-Plus noise / background tasks: Spatial +36.7 [+25, +48] (noise 77 vs 27), Object +13.3 [+2, +25]; removes failed lifts; (b) running. P-SWAP collection Ob 32/40; Q-Pi21 board 1/40. GPU 16-33 GB. No processes of mine older than 1 day.
