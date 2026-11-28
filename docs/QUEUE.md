@@ -3990,3 +3990,17 @@ By the rule, latency up to 1.2 s does **not** matter at any tested speed (10 / 1
 - **Rule:** app − ctl, CI > 0 per suite (cluster bootstrap over tasks).
 - **Prediction:** a smaller gain than in-generator (+37 / +13), because LIBERO-PRO changes the *object* appearance while LIBERO-Plus changes the scene / image.
 [2026-11-28 23:44 UTC] **P-APP rule (b), Object (10 cm/s, 400 episodes per arm): app 82.8 vs. ctl 83.5, −0.7 [−3.5, +2.5] → SUPPORTED (no harm).** **P-APP complete: (a) ✓ on both suites, (b) ✓ on both suites.** Appearance-perturbation DAgger is the first fix that passes every pre-registered rule on two suites with no belt cost.
+[2026-11-28 23:46 UTC] **P-MIX (pre-registered now, g268; queued after P-SWAP's collection): can one round fix several perturbations at once?**
+- **Data:** one LIBERO-10 round-3 collection (the P-LR-L10 protocol and seeds, 400 episodes, π0.5 labels), split by job: 10 jobs viewpoint (`--campose rand30`), 10 layout (`--initpos rand8`), 10 disturbance (`--jump 6,8`), 10 clean. Equal **total** data to each single-factor round, so each factor gets a quarter of the perturbed states.
+- **Head:** r1 + r2 + mix3 → `t2_l10_dagger3mix.pt`.
+- **Comparisons (same cells):** vs. the single-factor heads (vp: 61.0 at 30°; lr: 59.0 at 8 cm) and vs. the clean control d3 (15.0 / 45.0).
+- **Rules:**
+  - **(a)** mix − d3, CI > 0 at both 30° and 8 cm ("one mixed round helps both");
+  - **(b)** "composition costs nothing" if mix is within 5 points of the single-factor head on each (CI lower bound > −5 vs. vp / lr);
+  - **(c)** no-harm at 10 cm/s vs. d3, lower bound > −5.
+- **Prediction (from the jump dose-response, gain ∝ perturbed share):** (a) holds, (b) fails. Viewpoint gains are large even at a quarter dose, so a smaller loss is expected there than on layout.
+[2026-11-28 23:52 UTC] **P-APP-X verdict (app heads vs. equal-data controls on LIBERO-PRO object-appearance suites, 10 tasks × 5 init states):**
+- Spatial 84.0 vs. 86.0, −2.0 [−12, +6]; Object 92.0 vs. 94.0, −2.0 [−6, 0]. **NOT SUPPORTED on both: no transfer across generators.**
+- **Beyond success:** both arms are near ceiling on LIBERO-PRO object (controls 86 / 94), and their failure kinds are the same (a few after-lift failures). There is little room, and the app head neither gains nor loses.
+- **Reading:** LIBERO-PRO's object-appearance change (new object textures / shapes) costs our student little to begin with (controls 86-94 here, 67.5 on the full LIBERO-PRO object suite). The appearance weakness that P-APP fixes is *image-level* (noise / background), not object-level.
+  - So "fixes are perturbation-specific" holds again, and the P-APP claim stays scoped to scene-level appearance (LIBERO-Plus noise / background).
