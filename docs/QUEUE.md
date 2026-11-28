@@ -3959,3 +3959,19 @@ By the rule, latency up to 1.2 s does **not** matter at any tested speed (10 / 1
 - **Prediction:** gains are bounded by π0.5's own swap ability (22.5% official). Expect (a) small on official swap, larger in-harness.
 [2026-11-28 18:51 UTC] **Repository reorganised and published (user request).** All write-ups moved to `docs/`: this notebook is now docs/QUEUE.md, plus REVIEW.md, PI_RESULTS.md, LOOP.md, and the old README as docs/CLAIMS.md. The root README is a follow-up guide. Pushed to the public GitHub repo dlwns147/CSED490FTeam6Project as dlwns147 only. Pi host / port / user / key were replaced by placeholders, with local values in the untracked `pi.env`. Future pushes: /SSD/dl_imp_vla/gitrepo/sync_push.sh.
 [2026-11-28 18:52 UTC] **User re-set the 24-hour /goal with hourly checks** (window to ~2026-11-29 18:52 UTC). The 30-min cron was replaced by an hourly one (48d04c74). Running: Q-Pi20 (board LIBERO-PRO + noise), P-APP collection, P-SWAP queued.
+[2026-11-28 20:31 UTC] **P-APP training fix:** the first training failed (KeyError). Rounds collected in LIBERO-Plus store the *benchmark* task id, not the suite-local one. New `train_t2.py --task_text` maps each recorded task id to its base instruction (longest training-instruction prefix of the benchmark language; mapping in turbo_ft/app_task_text.json, all 640 files resolved). The broken eval launch (heads missing) was stopped by PID and its outputs removed; g262b_chain.sh retrains and evaluates. Rules unchanged.
+[2026-11-28 21:13 UTC] **Q-Pi20 verdict (real Pi 5 + Hailo-8L; per-suite dagger2 heads):**
+- **(a) Official LIBERO-PRO object + language suites (80 episodes): board 73.8 vs. sim 73.8 on the same episodes, +0.0 [−8.8, +8.8] → SUPPORTED.**
+  - Object appearance: board 67.5 / sim 65.0. Language paraphrase: 80.0 / 82.5.
+- **(b) Sensor noise (all 60 LIBERO-Plus noise tasks on the board): board 21.7 vs. sim 21.7, +0.0 [−8.3, +8.3] → the int8-noise hypothesis is NOT supported.**
+  - The Q-Pi19 dip (15 vs. 25 at n = 20) was sampling noise.
+  - Failure phases match (board / sim): no_close 3 / 5, no_lift 21 / 22, after_lift 23 / 20.
+- Decision delays: 25.6% two-step.
+- **All official-benchmark board runs now match simulation:** LIBERO-Plus +4.2, LIBERO-PRO +0.0, noise +0.0.
+- Cleanup: Pi servers / tunnel stopped and logs removed (verified). The extended-text checkpoints stay on the Pi.
+[2026-11-28 21:14 UTC] **Q-Pi21 (pre-registered now, board idle): the LIBERO-10 viewpoint fix on the real Pi.**
+- The viewpoint-randomised LIBERO-10 head (`t2_l10_dagger3vp`, P-VP-L10: sim 61 vs. 15 for the control) and dagger2 on the board, camera orbited 30°, the g253 / g255 cells (seeds 5000 / 6000, 100 episodes per arm), traced.
+- **Rules:**
+  - **(a)** board vp − board dagger2, CI > 0;
+  - **(b)** board vp within 10 points of sim (61.0).
+- Long-horizon episodes, about 8 h of board time.

@@ -2431,3 +2431,6 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 | P-APP | appearance DAgger (held-out split) | GO (collecting 286 / 217 of 400) | held-out CI > 0 |
 | P-SWAP | identity via object-permutation DAgger | GO (queued after P-APP collection) | official swap CI > 0 |
 | Text-conditioned spatial attention | identity grounding by architecture | PROPOSE if P-SWAP fails | swap / LIBERO-PRO |
+
+## Tick 2026-11-28 20:29 UTC
+- P-APP collection complete (Sp 305 files / Ob 335 files = 400 episodes each) → training; P-SWAP chain started its π0.5 servers; Q-Pi20 board 113/120. No errors. No processes of mine older than 1 day.
