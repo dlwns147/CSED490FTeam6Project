@@ -2410,3 +2410,24 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 
 ## Tick 2026-11-28 18:38 UTC
 - P-APP collection Sp 209/400, Ob 44/400 (speed-up servers active, no errors); Q-Pi20 board 50/120; P-SWAP queued behind P-APP collection. GPU 25-35 GB. No processes of mine older than 1 day.
+
+## Progress review 43 (2026-11-28 19:29 UTC; previous 15:38)
+**Settled since review 42:**
+- **P-TXT:** (a) ✗ +6.7 (underpowered), (b) ✓ −1.0 [−4, +2] with 400 episodes.
+- **Q-Pi19 (board LIBERO-Plus):** ✓ 48.3 vs. sim 44.2.
+- **LIBERO-PRO complete:** ours 38.3 ≈ TurboVLA 37.5, π0.5 52.3. Position swap 0.8 / 5 / 22.5: every LIBERO-trained policy memorises layout.
+- **P-BENCH-PRO (c):** layout heads on swap ✗ (0 vs. 2); the hand closes on the swapped-in object in 100% of Object swaps.
+- **Repository:** published to GitHub (author dlwns147); docs in docs/.
+
+**Constructive criticism:**
+- The language pathway is now the most likely common cause of three failures: the tag sensitivity (−13), the identity failure on swaps, and the weak-paraphrase Spatial case (46.7 on LIBERO-PRO language).
+  - The head conditions on one pooled CLIP sentence vector through FiLM. It cannot bind words to image regions.
+  - P-SWAP (object-permutation DAgger) tests whether *data* alone fixes identity. If it does not, the architecture (text-conditioned spatial attention over the 7×7 Hailo features) is the next candidate; it is cheap on the CPU.
+- **Board vs. sim:** the board is at or above sim on every test except the 20 LIBERO-Plus noise tasks. Q-Pi20's 40 extra noise tasks decide whether int8 lowers noise tolerance.
+
+| Direction | Purpose | Decision | Criterion |
+|---|---|---|---|
+| Q-Pi20 | LIBERO-PRO on the board + int8 noise question | GO (82 / 120) | within 10 of sim; noise board − sim CI |
+| P-APP | appearance DAgger (held-out split) | GO (collecting 286 / 217 of 400) | held-out CI > 0 |
+| P-SWAP | identity via object-permutation DAgger | GO (queued after P-APP collection) | official swap CI > 0 |
+| Text-conditioned spatial attention | identity grounding by architecture | PROPOSE if P-SWAP fails | swap / LIBERO-PRO |
