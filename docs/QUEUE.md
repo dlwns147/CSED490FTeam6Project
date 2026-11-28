@@ -3986,3 +3986,7 @@ By the rule, latency up to 1.2 s does **not** matter at any tested speed (10 / 1
 - **Q-Pi22 (pre-registered now; starts after Q-Pi21):** the appearance-DAgger fix on the real Pi.
   - Spatial app head vs. the clean-round control head on the 60 held-out LIBERO-Plus Sensor-Noise + Background tasks of P-APP; same tasks, init state 0, extended text tables for the exact benchmark instructions.
   - **Rules:** (a) board app − board ctl, paired CI > 0; (b) board app within 10 of sim (81.7).
+[2026-11-28 23:30 UTC] **P-APP-X (pre-registered now, g267): does appearance DAgger generalise across benchmarks?** The app heads (trained on LIBERO-Plus noise / background) vs. their equal-data controls on **LIBERO-PRO's object-appearance suites** (a different generator: new object textures / shapes), Spatial + Object, 10 tasks × 5 init states.
+- **Rule:** app − ctl, CI > 0 per suite (cluster bootstrap over tasks).
+- **Prediction:** a smaller gain than in-generator (+37 / +13), because LIBERO-PRO changes the *object* appearance while LIBERO-Plus changes the scene / image.
+[2026-11-28 23:44 UTC] **P-APP rule (b), Object (10 cm/s, 400 episodes per arm): app 82.8 vs. ctl 83.5, −0.7 [−3.5, +2.5] → SUPPORTED (no harm).** **P-APP complete: (a) ✓ on both suites, (b) ✓ on both suites.** Appearance-perturbation DAgger is the first fix that passes every pre-registered rule on two suites with no belt cost.
