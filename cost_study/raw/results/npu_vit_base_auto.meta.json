@@ -1,0 +1,1 @@
+{"tag": "npu_vit_base_auto", "cmd": "hailortcli run /home/team6/llm_cost/hefs/vit_base.hef -t 20 --measure-temp", "start": 1793947216.6494522, "end": 1793947239.658525, "status": 0, "maxrss_kB": 249920, "user_s": 1.044723, "sys_s": 0.212663, "cpu_busy_frac": 0.015992167101827715}

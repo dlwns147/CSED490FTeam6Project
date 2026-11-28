@@ -1,0 +1,1 @@
+{"tag": "npu_vit_base_lat", "cmd": "hailortcli run /home/team6/llm_cost/hefs/vit_base.hef -t 10 --measure-latency --batch-size 1", "start": 1793947262.6534872, "end": 1793947274.0583441, "status": 0, "maxrss_kB": 249920, "user_s": 1.023026, "sys_s": 0.21731699999999998, "cpu_busy_frac": 0.03024326101249175}

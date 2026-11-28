@@ -1,0 +1,19 @@
+Running streaming inference (/home/team6/llm_cost/hefs/vit_base.hef):
+  Transform data: true
+    Type:      auto
+    Quantized: true
+Network vit_base/vit_base: 10% | 8 | HW Latency: 113.39 ms | ETA: 00:00:09
+[F[2KNetwork vit_base/vit_base: 20% | 17 | HW Latency: 113.49 ms | ETA: 00:00:08
+[F[2KNetwork vit_base/vit_base: 30% | 25 | HW Latency: 113.51 ms | ETA: 00:00:07
+[F[2KNetwork vit_base/vit_base: 40% | 34 | HW Latency: 113.53 ms | ETA: 00:00:06
+[F[2KNetwork vit_base/vit_base: 50% | 43 | HW Latency: 113.54 ms | ETA: 00:00:05
+[F[2KNetwork vit_base/vit_base: 60% | 51 | HW Latency: 113.55 ms | ETA: 00:00:04
+[F[2KNetwork vit_base/vit_base: 70% | 60 | HW Latency: 113.55 ms | ETA: 00:00:03
+[F[2KNetwork vit_base/vit_base: 80% | 69 | HW Latency: 113.56 ms | ETA: 00:00:02
+[F[2KNetwork vit_base/vit_base: 90% | 77 | HW Latency: 113.56 ms | ETA: 00:00:01
+[F[2KNetwork vit_base/vit_base: 100% | 86 | HW Latency: 113.56 ms | ETA: 00:00:00
+[2K> Inference result:
+ Network group: vit_base
+    Frames count: 86
+    HW Latency: 113.56 ms
+

@@ -1,0 +1,31 @@
+Running streaming inference (/home/team6/llm_cost/hefs/vit_small.hef):
+  Transform data: true
+    Type:      auto
+    Quantized: true
+Network vit_small/vit_small: 5% | 27 | FPS: 26.97 | ETA: 00:00:19
+[F[2KNetwork vit_small/vit_small: 10% | 54 | FPS: 26.97 | ETA: 00:00:18
+[F[2KNetwork vit_small/vit_small: 15% | 81 | FPS: 26.97 | ETA: 00:00:17
+[F[2KNetwork vit_small/vit_small: 20% | 109 | FPS: 27.22 | ETA: 00:00:16
+[F[2KNetwork vit_small/vit_small: 25% | 136 | FPS: 27.17 | ETA: 00:00:15
+[F[2KNetwork vit_small/vit_small: 30% | 163 | FPS: 27.14 | ETA: 00:00:14
+[F[2KNetwork vit_small/vit_small: 35% | 190 | FPS: 27.11 | ETA: 00:00:13
+[F[2KNetwork vit_small/vit_small: 40% | 218 | FPS: 27.22 | ETA: 00:00:12
+[F[2KNetwork vit_small/vit_small: 45% | 245 | FPS: 27.19 | ETA: 00:00:11
+[F[2KNetwork vit_small/vit_small: 50% | 272 | FPS: 27.17 | ETA: 00:00:10
+[F[2KNetwork vit_small/vit_small: 55% | 299 | FPS: 27.15 | ETA: 00:00:09
+[F[2KNetwork vit_small/vit_small: 60% | 327 | FPS: 27.22 | ETA: 00:00:08
+[F[2KNetwork vit_small/vit_small: 65% | 354 | FPS: 27.20 | ETA: 00:00:07
+[F[2KNetwork vit_small/vit_small: 70% | 381 | FPS: 27.19 | ETA: 00:00:06
+[F[2KNetwork vit_small/vit_small: 75% | 408 | FPS: 27.17 | ETA: 00:00:05
+[F[2KNetwork vit_small/vit_small: 80% | 436 | FPS: 27.22 | ETA: 00:00:04
+[F[2KNetwork vit_small/vit_small: 85% | 463 | FPS: 27.21 | ETA: 00:00:03
+[F[2KNetwork vit_small/vit_small: 90% | 490 | FPS: 27.19 | ETA: 00:00:02
+[F[2KNetwork vit_small/vit_small: 95% | 517 | FPS: 27.18 | ETA: 00:00:01
+[F[2KNetwork vit_small/vit_small: 100% | 544 | FPS: 27.20 | ETA: 00:00:00
+[2K> Inference result:
+ Network group: vit_small
+    Frames count: 544
+    FPS: 27.20
+    Send Rate: 32.75 Mbit/s
+    Recv Rate: 0.22 Mbit/s
+

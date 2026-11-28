@@ -1,0 +1,1 @@
+{"suite": "libero_spatial", "task": 4, "desc": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate", "succ": [false, true, false, false, true, false, false, false, false, false], "rate": 0.2, "exec": 8}

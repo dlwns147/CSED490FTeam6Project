@@ -1,0 +1,1 @@
+{"tag": "npu_mobilenet_v2_1.0_auto", "cmd": "hailortcli run /home/team6/llm_cost/hefs/mobilenet_v2_1.0.hef -t 20 --measure-temp", "start": 1793946949.6159081, "end": 1793946970.235808, "status": 0, "maxrss_kB": 25232, "user_s": 1.651268, "sys_s": 2.612259, "cpu_busy_frac": 0.056355358680940104}

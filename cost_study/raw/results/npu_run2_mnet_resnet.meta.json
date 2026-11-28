@@ -1,0 +1,1 @@
+{"tag": "npu_run2_mnet_resnet", "cmd": "hailortcli run2 -t 15 set-net /home/team6/llm_cost/hefs/mobilenet_v2_1.0.hef set-net /home/team6/llm_cost/hefs/resnet_v1_50.hef", "start": 1793947274.6547291, "end": 1793947290.0612185, "status": 0, "maxrss_kB": 86016, "user_s": 0.274231, "sys_s": 0.164935, "cpu_busy_frac": 0.00894018205461633}

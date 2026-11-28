@@ -1,0 +1,1 @@
+{"suite": "libero_spatial", "task": 3, "desc": "pick up the black bowl on the cookie box and place it on the plate", "succ": [false, false, true, true, true, true, true, true, true, false], "rate": 0.7, "exec": 8}

@@ -1,0 +1,1 @@
+{"tag": "npu_resnet_v1_50_lat", "cmd": "hailortcli run /home/team6/llm_cost/hefs/resnet_v1_50.hef -t 10 --measure-latency --batch-size 1", "start": 1793947045.6326241, "end": 1793947056.2373078, "status": 0, "maxrss_kB": 79200, "user_s": 0.338543, "sys_s": 0.10339999999999999, "cpu_busy_frac": 0.019867549668874163}

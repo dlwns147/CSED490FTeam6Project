@@ -1,0 +1,1 @@
+{"tag": "cpuvis_mobilenet_v2", "cmd": "/home/team6/llm_cost/../hailo-venv/bin/python /home/team6/llm_cost/cpu_vision.py mobilenet_v2 /home/team6/llm_cost/results2/cpuvis_mobilenet_v2.json", "start": 1793951073.6451862, "end": 1793951088.8666496, "status": 0, "maxrss_kB": 550224, "user_s": 34.887308, "sys_s": 0.636266, "cpu_busy_frac": 0.5900967371700279}

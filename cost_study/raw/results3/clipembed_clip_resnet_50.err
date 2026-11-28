@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/home/team6/llm_cost/clip_npu.py", line 16, in <module>
+    r=pipe.infer({inp.name:a}); t2=time.time()
+      ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/hailo_platform/pyhailort/pyhailort.py", line 963, in infer
+    with ExceptionWrapper():
+  File "/usr/lib/python3/dist-packages/hailo_platform/pyhailort/pyhailort.py", line 965, in infer
+    self._infer_pipeline.infer(input_data, output_buffers, batch_size)
+ValueError: array is not writeable

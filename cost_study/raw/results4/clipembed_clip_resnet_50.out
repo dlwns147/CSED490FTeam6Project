@@ -1,0 +1,2 @@
+input clip_resnet_50/input_layer1 (224, 224, 3) [('clip_resnet_50/conv59', (1, 1, 1024))]
+clip_resnet_50 dim (1024,) median infer ms 32.1652889251709 median preprocess ms 6.583094596862793 norm 2.104187

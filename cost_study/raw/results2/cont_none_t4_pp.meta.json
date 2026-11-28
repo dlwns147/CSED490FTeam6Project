@@ -1,0 +1,1 @@
+{"tag": "cont_none_t4_pp", "cmd": "/home/team6/llm_cost/llama.cpp/build/bin/llama-bench -m /home/team6/llm_cost/models/llama32-1b-q4km.gguf -p 256 -n 0 -t 4 -r 2 -d 0 -o jsonl", "start": 1793954026.94367, "end": 1793954038.360676, "status": 0, "maxrss_kB": 1668160, "user_s": 36.80189, "sys_s": 0.15999, "cpu_busy_frac": 0.8156510302498904}

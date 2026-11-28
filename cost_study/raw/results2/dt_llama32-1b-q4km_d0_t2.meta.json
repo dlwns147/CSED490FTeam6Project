@@ -1,0 +1,1 @@
+{"tag": "dt_llama32-1b-q4km_d0_t2", "cmd": "/home/team6/llm_cost/llama.cpp/build/bin/llama-bench -m /home/team6/llm_cost/models/llama32-1b-q4km.gguf -p 0 -n 32 -t 2 -r 2 -d 0 -o jsonl", "start": 1793952957.731759, "end": 1793952964.1367912, "status": 0, "maxrss_kB": 1645808, "user_s": 10.340268, "sys_s": 0.143948, "cpu_busy_frac": 0.4191780821917809}

@@ -1,0 +1,19 @@
+Running streaming inference (/home/team6/llm_cost/hefs/mobilenet_v2_1.0.hef):
+  Transform data: true
+    Type:      auto
+    Quantized: true
+Network mobilenet_v2_1_0/mobilenet_v2_1_0: 0% | 1738 | FPS: 1736.32 | ETA: 00:04:59
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 0% | 3480 | FPS: 1738.19 | ETA: 00:04:58
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 1% | 5222 | FPS: 1738.84 | ETA: 00:04:57
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 1% | 6963 | FPS: 1739.25 | ETA: 00:04:56
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 1% | 8697 | FPS: 1736.78 | ETA: 00:04:55
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 2% | 10375 | FPS: 1726.68 | ETA: 00:04:54
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 2% | 12063 | FPS: 1720.90 | ETA: 00:04:53
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 2% | 13737 | FPS: 1714.81 | ETA: 00:04:52
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 3% | 15408 | FPS: 1709.82 | ETA: 00:04:51
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 3% | 17107 | FPS: 1708.55 | ETA: 00:04:50
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 3% | 18787 | FPS: 1705.80 | ETA: 00:04:49
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 4% | 20462 | FPS: 1703.08 | ETA: 00:04:48
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 4% | 22147 | FPS: 1701.57 | ETA: 00:04:47
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 4% | 23838 | FPS: 1700.68 | ETA: 00:04:46
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 5% | 25529 | FPS: 1699.91 | ETA: 00:04:45

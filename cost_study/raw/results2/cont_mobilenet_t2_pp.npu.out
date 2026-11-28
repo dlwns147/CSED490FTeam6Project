@@ -1,0 +1,25 @@
+Running streaming inference (/home/team6/llm_cost/hefs/mobilenet_v2_1.0.hef):
+  Transform data: true
+    Type:      auto
+    Quantized: true
+Network mobilenet_v2_1_0/mobilenet_v2_1_0: 0% | 1738 | FPS: 1736.31 | ETA: 00:04:59
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 0% | 3480 | FPS: 1738.19 | ETA: 00:04:58
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 1% | 5222 | FPS: 1738.82 | ETA: 00:04:57
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 1% | 6964 | FPS: 1739.14 | ETA: 00:04:56
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 1% | 8706 | FPS: 1739.34 | ETA: 00:04:55
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 2% | 10448 | FPS: 1739.48 | ETA: 00:04:54
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 2% | 12189 | FPS: 1739.49 | ETA: 00:04:53
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 2% | 13931 | FPS: 1739.57 | ETA: 00:04:52
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 3% | 15673 | FPS: 1739.62 | ETA: 00:04:51
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 3% | 17415 | FPS: 1739.67 | ETA: 00:04:50
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 3% | 19157 | FPS: 1739.77 | ETA: 00:04:49
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 4% | 20899 | FPS: 1739.80 | ETA: 00:04:48
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 4% | 22640 | FPS: 1739.75 | ETA: 00:04:47
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 4% | 24382 | FPS: 1739.78 | ETA: 00:04:46
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 5% | 26124 | FPS: 1739.83 | ETA: 00:04:45
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 5% | 27866 | FPS: 1739.85 | ETA: 00:04:44
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 5% | 29608 | FPS: 1739.87 | ETA: 00:04:43
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 6% | 31350 | FPS: 1739.89 | ETA: 00:04:42
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 6% | 33091 | FPS: 1739.87 | ETA: 00:04:41
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 6% | 34833 | FPS: 1739.88 | ETA: 00:04:40
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 7% | 36575 | FPS: 1739.90 | ETA: 00:04:39

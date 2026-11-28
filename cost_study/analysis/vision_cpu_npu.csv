@@ -1,0 +1,1 @@
+model,params_M,GMAC,cpu_fps,npu_fps,ratio,cpu_W,cpu_J,npu_host_W,npu_J_15,npu_J_5,J_ratio_15,J_ratio_5,cpu_GMACs,npu_GMACs,host_busy,Tmax_cpu

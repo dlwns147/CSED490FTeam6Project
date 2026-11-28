@@ -1,0 +1,17 @@
+0.00.975.673 I cmn          init: llama threadpool init, n_threads = 2
+0.01.074.084 I mtmd_cli_context: chat template example:
+<|im_start|>system
+You are a helpful assistant<|im_end|>
+<|im_start|>user
+Hello<|im_end|>
+<|im_start|>assistant
+Hi there<|im_end|>
+<|im_start|>user
+How are you?<|im_end|>
+<|im_start|>assistant
+
+0.01.074.093 I main: loading model: /home/team6/llm_cost/vlm/LFM2-VL-450M-Q8_0.gguf
+0.01.074.172 W WARN: This is an experimental CLI for testing multimodal capability.
+0.01.074.174 W       For normal use cases, please use the standard llama-cli
+0.01.129.123 I encoding mtmd batch, n_chunks = 1 (done = 1, total = 3)
+0.05.998.606 I mtmd batch encoding done in 4870 ms

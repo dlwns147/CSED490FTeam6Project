@@ -1,0 +1,1 @@
+{"tag": "cont_mobilenet_t2_tg", "cmd": "/home/team6/llm_cost/llama.cpp/build/bin/llama-bench -m /home/team6/llm_cost/models/llama32-1b-q4km.gguf -p 0 -n 64 -t 2 -r 2 -d 0 -o jsonl", "start": 1793954218.428839, "end": 1793954230.4383495, "status": 0, "maxrss_kB": 1645792, "user_s": 21.272381, "sys_s": 0.19178699999999999, "cpu_busy_frac": 0.5905797101449275}

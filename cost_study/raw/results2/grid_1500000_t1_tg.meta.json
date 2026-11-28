@@ -1,0 +1,1 @@
+{"tag": "grid_1500000_t1_tg", "cmd": "/home/team6/llm_cost/llama.cpp/build/bin/llama-bench -m /home/team6/llm_cost/models/llama32-1b-q4km.gguf -p 0 -n 96 -t 1 -r 2 -d 0 -o jsonl", "start": 1793952086.2526329, "end": 1793952118.4730802, "status": 0, "maxrss_kB": 1645136, "user_s": 31.934472, "sys_s": 0.176013, "cpu_busy_frac": 0.25297272091396594}

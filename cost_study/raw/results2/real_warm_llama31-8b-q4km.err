@@ -1,0 +1,24 @@
+0.00.005.931 I llama_completion: llama backend init
+0.00.008.212 I llama_completion: load the model and apply lora adapter, if any
+1.23.836.393 I cmn          init: llama threadpool init, n_threads = 4
+1.34.917.582 I 
+1.34.917.685 I system_info: n_threads = 4 (n_threads_batch = 4) / 4 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | DOTPROD = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+1.34.917.687 I 
+1.34.933.440 I sampler seed: 4294967295
+1.34.933.462 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+1.34.933.474 I sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+1.34.933.476 I generate: n_ctx = 2048, n_batch = 2048, n_predict = 48, n_keep = 1
+1.34.933.478 I 
+1.56.193.702 I common_perf_print:    sampling time =      17.75 ms
+1.56.193.704 I common_perf_print:    samplers time =       6.24 ms /    61 tokens
+1.56.193.709 I common_perf_print:        load time =   94285.72 ms
+1.56.193.711 I common_perf_print: prompt eval time =    1444.78 ms /    13 tokens (  111.14 ms per token,     9.00 tokens per second)
+1.56.193.713 I common_perf_print:        eval time =   19728.43 ms /    47 runs   (  419.75 ms per token,     2.38 tokens per second)
+1.56.193.714 I common_perf_print:       total time =   21276.13 ms /    60 tokens
+1.56.193.715 I common_perf_print: unaccounted time =      85.17 ms /   0.4 %      (total - sampling - prompt eval - eval) / (total)
+1.56.193.715 I common_perf_print:    graphs reused =         46
+1.56.193.716 I common_perf_print:   graph reallocs =          0    /     0        (same size) / (changed size)

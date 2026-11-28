@@ -1,0 +1,19 @@
+Running streaming inference (/home/team6/llm_cost/hefs/yolov8s.hef):
+  Transform data: true
+    Type:      auto
+    Quantized: true
+Network yolov8s/yolov8s: 0% | 53 | FPS: 52.95 | ETA: 00:04:59
+[F[2KNetwork yolov8s/yolov8s: 0% | 107 | FPS: 53.44 | ETA: 00:04:58
+[F[2KNetwork yolov8s/yolov8s: 1% | 161 | FPS: 53.61 | ETA: 00:04:57
+[F[2KNetwork yolov8s/yolov8s: 1% | 215 | FPS: 53.70 | ETA: 00:04:56
+[F[2KNetwork yolov8s/yolov8s: 1% | 269 | FPS: 53.72 | ETA: 00:04:55
+[F[2KNetwork yolov8s/yolov8s: 2% | 322 | FPS: 53.59 | ETA: 00:04:54
+[F[2KNetwork yolov8s/yolov8s: 2% | 376 | FPS: 53.64 | ETA: 00:04:53
+[F[2KNetwork yolov8s/yolov8s: 2% | 430 | FPS: 53.67 | ETA: 00:04:52
+[F[2KNetwork yolov8s/yolov8s: 3% | 483 | FPS: 53.60 | ETA: 00:04:51
+[F[2KNetwork yolov8s/yolov8s: 3% | 537 | FPS: 53.63 | ETA: 00:04:50
+[F[2KNetwork yolov8s/yolov8s: 3% | 591 | FPS: 53.66 | ETA: 00:04:49
+[F[2KNetwork yolov8s/yolov8s: 4% | 645 | FPS: 53.68 | ETA: 00:04:48
+[F[2KNetwork yolov8s/yolov8s: 4% | 699 | FPS: 53.70 | ETA: 00:04:47
+[F[2KNetwork yolov8s/yolov8s: 4% | 753 | FPS: 53.72 | ETA: 00:04:46
+[F[2KNetwork yolov8s/yolov8s: 5% | 806 | FPS: 53.67 | ETA: 00:04:45

@@ -1,0 +1,1 @@
+{"tag": "fps_clip_resnet_50", "cmd": "hailortcli run /home/team6/llm_cost/hefs/clip_resnet_50.hef -t 20", "start": 1793997820.642178, "end": 1793997842.0548983, "status": 0, "maxrss_kB": 96928, "user_s": 0.40846699999999997, "sys_s": 0.15247, "cpu_busy_frac": 0.011104617182933985}

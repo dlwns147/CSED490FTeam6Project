@@ -1,0 +1,1 @@
+{"tag": "poll_tg_0", "cmd": "/home/team6/llm_cost/llama.cpp/build/bin/llama-bench -m /home/team6/llm_cost/models/llama32-1b-q4km.gguf -p 0 -n 64 -t 4 -r 3 -d 0 -o jsonl --poll 0", "start": 1793948486.5757895, "end": 1793948503.0029118, "status": 0, "maxrss_kB": 1645680, "user_s": 57.783256, "sys_s": 0.315602, "cpu_busy_frac": 0.891986593540524}

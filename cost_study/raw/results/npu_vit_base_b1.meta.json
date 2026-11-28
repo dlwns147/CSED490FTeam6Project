@@ -1,0 +1,1 @@
+{"tag": "npu_vit_base_b1", "cmd": "hailortcli run /home/team6/llm_cost/hefs/vit_base.hef -t 20 --batch-size 1", "start": 1793947240.6517532, "end": 1793947262.0597887, "status": 0, "maxrss_kB": 249920, "user_s": 1.016384, "sys_s": 0.236201, "cpu_busy_frac": 0.01601215521271626}

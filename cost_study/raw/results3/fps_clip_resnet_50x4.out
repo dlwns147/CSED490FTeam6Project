@@ -1,0 +1,31 @@
+Running streaming inference (/home/team6/llm_cost/hefs/clip_resnet_50x4.hef):
+  Transform data: true
+    Type:      auto
+    Quantized: true
+Network clip_resnet_50x4/clip_resnet_50x4: 5% | 12 | FPS: 11.99 | ETA: 00:00:19
+[F[2KNetwork clip_resnet_50x4/clip_resnet_50x4: 10% | 24 | FPS: 11.99 | ETA: 00:00:18
+[F[2KNetwork clip_resnet_50x4/clip_resnet_50x4: 15% | 36 | FPS: 11.99 | ETA: 00:00:17
+[F[2KNetwork clip_resnet_50x4/clip_resnet_50x4: 20% | 49 | FPS: 12.24 | ETA: 00:00:16
+[F[2KNetwork clip_resnet_50x4/clip_resnet_50x4: 25% | 61 | FPS: 12.19 | ETA: 00:00:15
+[F[2KNetwork clip_resnet_50x4/clip_resnet_50x4: 30% | 73 | FPS: 12.16 | ETA: 00:00:14
+[F[2KNetwork clip_resnet_50x4/clip_resnet_50x4: 35% | 86 | FPS: 12.27 | ETA: 00:00:13
+[F[2KNetwork clip_resnet_50x4/clip_resnet_50x4: 40% | 98 | FPS: 12.24 | ETA: 00:00:12
+[F[2KNetwork clip_resnet_50x4/clip_resnet_50x4: 45% | 110 | FPS: 12.21 | ETA: 00:00:11
+[F[2KNetwork clip_resnet_50x4/clip_resnet_50x4: 50% | 123 | FPS: 12.29 | ETA: 00:00:10
+[F[2KNetwork clip_resnet_50x4/clip_resnet_50x4: 55% | 135 | FPS: 12.26 | ETA: 00:00:09
+[F[2KNetwork clip_resnet_50x4/clip_resnet_50x4: 60% | 147 | FPS: 12.24 | ETA: 00:00:08
+[F[2KNetwork clip_resnet_50x4/clip_resnet_50x4: 65% | 160 | FPS: 12.30 | ETA: 00:00:07
+[F[2KNetwork clip_resnet_50x4/clip_resnet_50x4: 70% | 172 | FPS: 12.27 | ETA: 00:00:06
+[F[2KNetwork clip_resnet_50x4/clip_resnet_50x4: 75% | 184 | FPS: 12.25 | ETA: 00:00:05
+[F[2KNetwork clip_resnet_50x4/clip_resnet_50x4: 80% | 197 | FPS: 12.30 | ETA: 00:00:04
+[F[2KNetwork clip_resnet_50x4/clip_resnet_50x4: 85% | 209 | FPS: 12.28 | ETA: 00:00:03
+[F[2KNetwork clip_resnet_50x4/clip_resnet_50x4: 90% | 221 | FPS: 12.27 | ETA: 00:00:02
+[F[2KNetwork clip_resnet_50x4/clip_resnet_50x4: 95% | 234 | FPS: 12.30 | ETA: 00:00:01
+[F[2KNetwork clip_resnet_50x4/clip_resnet_50x4: 100% | 246 | FPS: 12.30 | ETA: 00:00:00
+[2K> Inference result:
+ Network group: clip_resnet_50x4
+    Frames count: 246
+    FPS: 12.30
+    Send Rate: 24.48 Mbit/s
+    Recv Rate: 0.06 Mbit/s
+

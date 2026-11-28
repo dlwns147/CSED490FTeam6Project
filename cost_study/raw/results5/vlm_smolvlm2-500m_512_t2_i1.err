@@ -1,0 +1,16 @@
+0.00.791.370 I cmn          init: llama threadpool init, n_threads = 2
+0.00.866.490 W load_tensors: ffn up/down are swapped
+0.00.933.964 I mtmd_cli_context: chat template example:
+<|im_start|>You are a helpful assistant
+
+User: Hello<end_of_utterance>
+Assistant: Hi there<end_of_utterance>
+User: How are you?<end_of_utterance>
+Assistant:
+0.00.933.969 I main: loading model: /home/team6/llm_cost/vlm/SmolVLM2-500M-Video-Instruct-Q8_0.gguf
+0.00.934.059 W WARN: This is an experimental CLI for testing multimodal capability.
+0.00.934.061 W       For normal use cases, please use the standard llama-cli
+0.00.997.785 I encoding mtmd batch, n_chunks = 1 (done = 1, total = 5)
+0.06.052.109 I mtmd batch encoding done in 5055 ms
+0.06.467.664 I encoding mtmd batch, n_chunks = 1 (done = 3, total = 5)
+0.11.512.295 I mtmd batch encoding done in 5045 ms

@@ -1,0 +1,1 @@
+{"tag": "cont_yolov8s_t2_pp", "cmd": "/home/team6/llm_cost/llama.cpp/build/bin/llama-bench -m /home/team6/llm_cost/models/llama32-1b-q4km.gguf -p 256 -n 0 -t 2 -r 2 -d 0 -o jsonl", "start": 1793954150.2484405, "end": 1793954169.662649, "status": 0, "maxrss_kB": 1668656, "user_s": 35.492656, "sys_s": 0.180003, "cpu_busy_frac": 0.5280797101449275}

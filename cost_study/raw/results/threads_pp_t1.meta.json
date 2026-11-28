@@ -1,0 +1,1 @@
+{"tag": "threads_pp_t1", "cmd": "/home/team6/llm_cost/llama.cpp/build/bin/llama-bench -m /home/team6/llm_cost/models/llama32-1b-q4km.gguf -p 256 -n 0 -t 1 -r 2 -d 0 -o jsonl", "start": 1793948356.5553572, "end": 1793948390.9686122, "status": 0, "maxrss_kB": 1668320, "user_s": 34.207515, "sys_s": 0.175997, "cpu_busy_frac": 0.251743679163034}

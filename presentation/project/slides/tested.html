@@ -1,0 +1,15 @@
+<section id="tested">
+<h2>What we tested, each against a rule fixed in advance</h2>
+<table>
+<tr><th style="width:46%">Idea</th><th style="width:34%">Result</th><th style="width:20%">Decision</th></tr>
+<tr><td>Self-imitation on own successes ≤ 7.5 cm/s</td><td>+5 at 5 cm/s, no loss elsewhere</td><td>adopted</td></tr>
+<tr><td>Same, including 10 cm/s successes</td><td>−6 at 10 cm/s</td><td>not adopted</td></tr>
+<tr><td>Aim ahead / co-move with the true belt velocity</td><td>−3 to +6</td><td>no</td></tr>
+<tr><td>Grip check by finger opening or camera</td><td>AUC 0.54 / confounded</td><td>no</td></tr>
+<tr><td>Execution tricks from related work (RTC, ACT, BID)</td><td>10-13 below self-imitation</td><td>no</td></tr>
+<tr><td>RL on the true reward: REINFORCE, then PPO + value baseline + shaping</td><td>REINFORCE collapsed; PPO +0 on fresh episodes</td><td>no</td></tr>
+<tr><td>Faster gripper, with retraining</td><td>−6 at 10 cm/s</td><td>no</td></tr>
+</table>
+<p class="small">Related work: SmolVLA, RTC (Black et al. 2025), ACT temporal ensembling, bidirectional decoding, DynamicVLA, residual RL (ResiP), DPPO / ReinFlow.</p>
+<aside>One adopted gain in about twenty tests; the rest are negative results with fixed rules, which is what makes the positive claims trustworthy.</aside>
+</section>

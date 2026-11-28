@@ -1,0 +1,5 @@
+0.02.273.288 W llama_context: n_ctx is not divisible by n_seq_max - rounding down to 4096
+0.02.486.970 E init_batch: failed to prepare attention ubatches
+0.02.486.979 W decode: failed to find a memory slot for batch of size 2048
+0.02.486.980 E failed to decode the batch, n_batch = 2048, ret = 1
+0.02.486.980 E llama_batched_bench: llama_decode() failed

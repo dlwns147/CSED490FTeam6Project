@@ -1,0 +1,1 @@
+{"tag": "npu_run2_vit_tiny_small", "cmd": "hailortcli run2 -t 20 set-net /home/team6/llm_cost/hefs/vit_tiny.hef set-net /home/team6/llm_cost/hefs/vit_small.hef", "start": 1793947290.6564803, "end": 1793947311.2662776, "status": 0, "maxrss_kB": 112720, "user_s": 0.434776, "sys_s": 0.192242, "cpu_busy_frac": 0.009237875288683584}

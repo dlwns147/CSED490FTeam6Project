@@ -1,0 +1,1 @@
+{"tag": "npu_mobilenet_v2_1.0_lat", "cmd": "hailortcli run /home/team6/llm_cost/hefs/mobilenet_v2_1.0.hef -t 10 --measure-latency --batch-size 1", "start": 1793946991.6271212, "end": 1793947001.832872, "status": 0, "maxrss_kB": 25504, "user_s": 0.319779, "sys_s": 0.418784, "cpu_busy_frac": 0.018788627935723112}

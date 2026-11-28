@@ -1,0 +1,11 @@
+<section id="chip">
+<h2>On this chip, time follows bytes, not compute</h2>
+<div class="row">
+<img class="fighalf" src="/_blob/4c403bf2d48c504aeb7fe7d4c502e69d" alt="Hailo-8L time per frame against compiled model size for seven encoders">
+<div class="col">
+<p class="big">0.60 ms</p><p>per MB of compiled model (r = 0.998, 7 encoders), predicted before measuring</p>
+<p class="big blue">9.6 ms</p><p>Distilled student, a sixth of the teacher's 57 ms, same success on clean frames, better under camera noise</p>
+</div>
+</div>
+<aside>So the lever on the chip is model bytes. We distilled a small student to output the big encoder's features directly.</aside>
+</section>

@@ -1,0 +1,1 @@
+{"tag": "npu_vit_small_auto", "cmd": "hailortcli run /home/team6/llm_cost/hefs/vit_small.hef -t 20 --measure-temp", "start": 1793947162.644337, "end": 1793947183.8532205, "status": 0, "maxrss_kB": 93472, "user_s": 0.562541, "sys_s": 0.151299, "cpu_busy_frac": 0.011802195208308719}

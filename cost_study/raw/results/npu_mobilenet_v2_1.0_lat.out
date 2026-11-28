@@ -1,0 +1,19 @@
+Running streaming inference (/home/team6/llm_cost/hefs/mobilenet_v2_1.0.hef):
+  Transform data: true
+    Type:      auto
+    Quantized: true
+Network mobilenet_v2_1_0/mobilenet_v2_1_0: 10% | 433 | HW Latency: 2.19 ms | ETA: 00:00:09
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 20% | 868 | HW Latency: 2.20 ms | ETA: 00:00:08
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 30% | 1302 | HW Latency: 2.20 ms | ETA: 00:00:07
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 40% | 1735 | HW Latency: 2.20 ms | ETA: 00:00:06
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 50% | 2169 | HW Latency: 2.20 ms | ETA: 00:00:05
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 60% | 2604 | HW Latency: 2.20 ms | ETA: 00:00:04
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 70% | 3037 | HW Latency: 2.20 ms | ETA: 00:00:03
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 80% | 3470 | HW Latency: 2.20 ms | ETA: 00:00:02
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 90% | 3904 | HW Latency: 2.20 ms | ETA: 00:00:01
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 100% | 4333 | HW Latency: 2.20 ms | ETA: 00:00:00
+[2K> Inference result:
+ Network group: mobilenet_v2_1_0
+    Frames count: 4333
+    HW Latency: 2.20 ms
+

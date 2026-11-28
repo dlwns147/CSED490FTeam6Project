@@ -1,0 +1,222 @@
+{
+ "prompt-lookup th=None": {
+  "speedup": 0.9512277988268173,
+  "hist": [
+   0.955,
+   0.02,
+   0.009,
+   0.016
+  ],
+  "tok_per_batch": 1.085,
+  "gated_frac": null
+ },
+ "prompt-lookup th=0.3": {
+  "speedup": 1.0685862619974709,
+  "hist": [
+   0.596,
+   0.18,
+   0.08,
+   0.144
+  ],
+  "tok_per_batch": 1.772,
+  "gated_frac": null
+ },
+ "prompt-lookup th=0.5": {
+  "speedup": 1.0685862619974709,
+  "hist": [
+   0.596,
+   0.18,
+   0.08,
+   0.144
+  ],
+  "tok_per_batch": 1.772,
+  "gated_frac": null
+ },
+ "prompt-lookup th=0.7": {
+  "speedup": 1.0442792062049442,
+  "hist": [
+   0.459,
+   0.19,
+   0.13,
+   0.222
+  ],
+  "tok_per_batch": 2.115,
+  "gated_frac": null
+ },
+ "prompt-lookup th=0.9": {
+  "speedup": 1.0442792062049442,
+  "hist": [
+   0.459,
+   0.19,
+   0.13,
+   0.222
+  ],
+  "tok_per_batch": 2.115,
+  "gated_frac": null
+ },
+ "ngram 2MB th=None": {
+  "speedup": 1.1542696785982725,
+  "hist": [
+   0.787,
+   0.14,
+   0.041,
+   0.031
+  ],
+  "tok_per_batch": 1.317,
+  "gated_frac": null
+ },
+ "ngram 2MB th=0.3": {
+  "speedup": 1.1741041507194996,
+  "hist": [
+   0.694,
+   0.193,
+   0.063,
+   0.05
+  ],
+  "tok_per_batch": 1.47,
+  "gated_frac": null
+ },
+ "ngram 2MB th=0.5": {
+  "speedup": 1.159427490544525,
+  "hist": [
+   0.651,
+   0.213,
+   0.082,
+   0.054
+  ],
+  "tok_per_batch": 1.539,
+  "gated_frac": null
+ },
+ "ngram 2MB th=0.7": {
+  "speedup": 1.1402231281241648,
+  "hist": [
+   0.578,
+   0.252,
+   0.102,
+   0.068
+  ],
+  "tok_per_batch": 1.659,
+  "gated_frac": null
+ },
+ "ngram 2MB th=0.9": {
+  "speedup": 1.1228654491959176,
+  "hist": [
+   0.591,
+   0.239,
+   0.102,
+   0.068
+  ],
+  "tok_per_batch": 1.648,
+  "gated_frac": null
+ },
+ "ngram 256KB th=None": {
+  "speedup": 1.1120264570086618,
+  "hist": [
+   0.811,
+   0.131,
+   0.035,
+   0.022
+  ],
+  "tok_per_batch": 1.269,
+  "gated_frac": null
+ },
+ "ngram 256KB th=0.3": {
+  "speedup": 1.14244635659633,
+  "hist": [
+   0.643,
+   0.235,
+   0.071,
+   0.051
+  ],
+  "tok_per_batch": 1.529,
+  "gated_frac": null
+ },
+ "ngram 256KB th=0.5": {
+  "speedup": 1.1199097117115386,
+  "hist": [
+   0.5,
+   0.317,
+   0.123,
+   0.06
+  ],
+  "tok_per_batch": 1.742,
+  "gated_frac": null
+ },
+ "ngram 256KB th=0.7": {
+  "speedup": 1.0920207180638386,
+  "hist": [
+   0.254,
+   0.455,
+   0.203,
+   0.089
+  ],
+  "tok_per_batch": 2.126,
+  "gated_frac": null
+ },
+ "ngram 256KB th=0.9": {
+  "speedup": 1.0720965065817993,
+  "hist": [
+   0.155,
+   0.491,
+   0.252,
+   0.102
+  ],
+  "tok_per_batch": 2.301,
+  "gated_frac": null
+ },
+ "gru th=None": {
+  "speedup": 1.0184514051708253,
+  "hist": [
+   0.874,
+   0.098,
+   0.02,
+   0.008
+  ],
+  "tok_per_batch": 1.162,
+  "gated_frac": null
+ },
+ "gru th=0.3": {
+  "speedup": 1.0320169430686494,
+  "hist": [
+   0.858,
+   0.11,
+   0.023,
+   0.009
+  ],
+  "tok_per_batch": 1.183,
+  "gated_frac": null
+ },
+ "gru th=0.5": {
+  "speedup": 1.0441984203827466,
+  "hist": [
+   0.837,
+   0.126,
+   0.027,
+   0.01
+  ],
+  "tok_per_batch": 1.21,
+  "gated_frac": null
+ },
+ "gru th=0.7": {
+  "speedup": 1.0548914872105373,
+  "hist": [
+   0.806,
+   0.148,
+   0.033,
+   0.012
+  ],
+  "tok_per_batch": 1.251,
+  "gated_frac": null
+ },
+ "gru th=0.9": {
+  "speedup": 1.0620994490696969,
+  "hist": [
+   0.751,
+   0.188,
+   0.045,
+   0.016
+  ],
+  "tok_per_batch": 1.326,
+  "gated_frac": null
+ }
+}

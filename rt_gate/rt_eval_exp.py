@@ -1,0 +1,538 @@
+# rt_eval_exp.py = rt_eval.py + experimental flags (--resid, --rlrec/--explore, --gspeed, --policy remote/replay, --from_start, --paraphrase).
+# REBUILT 2026-11-20 by scratchpad rebuild_exp.py after a NAS write error emptied the file; the scripted expert (--policy expert, Q11 probe B, parked) was not restored.
+# Real-time LIBERO test. Time runs at the simulator's 20 Hz while a policy thinks, and the target object can ride a moving belt.
+#  --d    inference latency in control steps (1 step = 50 ms)
+#  --mode sync : robot holds still during inference, then runs E actions
+#         async: robot keeps running its old plan; the new plan arrives d steps after its observation, entered at offset d
+#  --v    belt speed in cm/s within +-amp cm of the start point; the belt lets go once the object is lifted --rel m
+#  --belt tri : back and forth (periodic);  rand: reverses at random times, mean run --tau s (not periodic)
+#  --vset 0,5,10 : draw each episode's speed from this list (data collection);  --rec f.npz : save per-step features, state, action
+#  --ff k : oracle feed-forward: while the object rides the belt, add k x (true belt velocity) to the arm command (k=1: the arm co-moves with the object). Upper bound for aiming ahead.
+#  --trace 1 : add per-step object / hand position, gripper command and belt velocity to each row, plus the final positions of the task objects
+#  --frames f.npz : save camera frames of the first episode, for figures
+import sys,os,json,argparse,numpy as np,torch,time
+G='/NAS/SJ/POSTECH/dl_imp/project/vla_gate'; sys.path.insert(0,G); S='/SSD/dl_imp_vla'
+a=argparse.ArgumentParser(); a.add_argument('--policy',default='global'); a.add_argument('--suite',default='libero_spatial'); a.add_argument('--task',type=int); a.add_argument('--eps',type=int,default=10)
+a.add_argument('--E',type=int,default=8); a.add_argument('--d',type=int,default=0); a.add_argument('--mode',default='async'); a.add_argument('--v',type=float,default=0.0); a.add_argument('--amp',type=float,default=5.0); a.add_argument('--axis',type=int,default=1)
+a.add_argument('--nfe',type=int,default=8); a.add_argument('--init0',type=int,default=0); a.add_argument('--rel',type=float,default=0.005); a.add_argument('--npu',type=int,default=0); a.add_argument('--ckpt',default=''); a.add_argument('--out'); a.add_argument('--seed',type=int,default=1000); a.add_argument('--dev',default='cpu'); a.add_argument('--wallcap',type=int,default=6000)
+# --hyb MODE (uncertainty-triggered Pi <-> pi0.5 hybrid, QUEUE 2026-11-25 19:43): at each student decision the remote VLA (--label_rport)
+# is called when MODE=u and the head's flow-sample spread >= --hyb_tau; MODE=fixed is VLA-ULAP's accumulator schedule (2609.18663) at call
+# fraction --hyb_q; MODE=random calls with probability --hyb_q. The VLA sees the frame at the decision, its plan arrives --hyb_dr steps
+# later (time-aligned to that frame) and runs --hyb_e actions before the student plans again.
+a.add_argument('--hyb',default=''); a.add_argument('--hyb_q',type=float,default=0.25); a.add_argument('--hyb_tau',type=float,default=0.0); a.add_argument('--hyb_dr',type=int,default=3); a.add_argument('--hyb_ns',type=int,default=16); a.add_argument('--hyb_e',type=int,default=5)
+# --hyb_exec aligned|hold: aligned = the student keeps acting during the wait and the VLA plan runs time-aligned to its frame; hold = the arm
+# holds still while the VLA computes and its plan runs from its first action on arrival (stop-and-think, as the VLA itself is deployed)
+a.add_argument('--hyb_exec',default='aligned')
+# --sel_k K / --sel oracle (best-of-K headroom test, QUEUE 2026-11-26): the head samples K chunks from different flow noise; 'oracle' executes
+# the candidate closest to pi0.5's chunk (--label_rport) on the same frame over the first 5 actions, at no simulated time cost (an upper bound for a learned verifier)
+a.add_argument('--sel_k',type=int,default=1); a.add_argument('--sel',default='')
+# --dart SIGMA.npy (DART noise injection, Laskey et al. 2017; QUEUE 2026-11-26): Gaussian noise with the per-dimension std in SIGMA.npy
+# (the student's own action error vs. the teacher) is added to arm dims 0-5 of every executed action; the gripper is left clean
+a.add_argument('--dart',default='')
+# --vrec 1 (P-V2 velocity-level distillation data, 2026-11-26): with --rec and --label_rport, every recorded step also stores the student's
+# own denoising path on that frame (4 points, mapped to pi0.5's action space) and pi0.5's velocity field at those points; one teacher call
+a.add_argument('--vrec',type=int,default=0)
+# --fq_head SCALES.npz (P-Q int8 NPU screen, 2026-11-26): fake int8 head (rt_gate/fq_head.py) with the calibrated input scales
+a.add_argument('--fq_head',default='')
+# --campose THETA_DEG,DZ (viewpoint study, 2026-11-27): orbit the third-person (agentview) camera by THETA about the vertical axis through
+# the point it looks at on the table plane, and raise it by DZ m; applied after every reset, then one open-gripper no-op step re-renders
+# the observation (use '0,0' for the matched unperturbed arm so every arm takes the same extra step)
+a.add_argument('--campose',default='')
+# --campose rand30,DZ draws THETA ~ U[-30, 30] deg per episode (seeded); --pvlab 1 (P-VP1 privileged-view DAgger): the labelling teacher
+# sees the CANONICAL view (camera restored and the frame re-rendered for the teacher only), the student the perturbed one
+a.add_argument('--pvlab',type=int,default=0)
+# --frames_every K / --frames_wrist 1 (demo videos, 2026-11-27): record every K-th step of episode 0 (default 4), optionally with the wrist view
+# --jump CM,TRIG (sudden-displacement test, 2026-11-27): once per episode, the first time the hand comes within TRIG cm of the target in xy
+# before any close command, the target is teleported CM cm in the first of 8 compass directions (seeded order) whose new position stays
+# >= 8 cm from every other object centre; --jump_ghost 1 draws and records the same trigger and direction without moving anything (control arm)
+a.add_argument('--noise_seed',type=int,default=0); a.add_argument('--desc_from_bddl',type=int,default=0); a.add_argument('--desc_base',type=int,default=0); a.add_argument('--swappos',type=int,default=0); a.add_argument('--dd_mix',type=float,default=0.0); a.add_argument('--initpos',default=''); a.add_argument('--jump',default=''); a.add_argument('--jump_ghost',type=int,default=0); a.add_argument('--jump_frac',type=float,default=1.0)
+a.add_argument('--frames_every',type=int,default=4); a.add_argument('--frames_wrist',type=int,default=0)
+a.add_argument('--belt',default='tri'); a.add_argument('--tau',type=float,default=1.0); a.add_argument('--vset',default=''); a.add_argument('--rec',default=''); a.add_argument('--frames',default=''); a.add_argument('--probe',type=int,default=0); a.add_argument('--hgap',type=int,default=1); a.add_argument('--inpaint',type=int,default=0); a.add_argument('--safe',type=int,default=0); a.add_argument('--ens',type=float,default=-1); a.add_argument('--bid',type=int,default=0); a.add_argument('--grel',type=float,default=0); a.add_argument('--dauto',type=int,default=0); a.add_argument('--pnoise',type=float,default=0); a.add_argument('--pblur',type=float,default=0); a.add_argument('--pbright',type=float,default=1.0); a.add_argument('--pi',default=''); a.add_argument('--ff',type=float,default=0); a.add_argument('--trace',type=int,default=0); a.add_argument('--resid',default=''); a.add_argument('--rclip',type=float,default=0.5); a.add_argument('--explore',type=float,default=0); a.add_argument('--rlrec',default=''); a.add_argument('--gspeed',type=float,default=1.0); a.add_argument('--rport',type=int,default=9920); a.add_argument('--from_start',type=int,default=0); a.add_argument('--paraphrase',default=''); a.add_argument('--rec_raw',default=''); a.add_argument('--oclose',type=int,default=0); a.add_argument('--retry',type=int,default=0); a.add_argument('--fresh',type=int,default=0); a.add_argument('--label_rport',type=int,default=0); a.add_argument('--move_obj',default=''); a.add_argument('--feat_rport',type=int,default=10310); a.add_argument('--rt_w',type=float,default=0.0045); a.add_argument('--oc_r',type=float,default=0.06); a.add_argument('--oc_z',type=float,default=0.055); a.add_argument('--rec_raw_vmax',type=float,default=7.5); a.add_argument('--rmd',default=''); a.add_argument('--mblur_ms',type=float,default=0.0); a.add_argument('--lab_camfx',type=int,default=0); a.add_argument('--takeover',default=''); a.add_argument('--head_ens',default=''); a.add_argument('--mblur_k',type=int,default=5); a.add_argument('--rmd_every',type=int,default=4); A=a.parse_args()
+_dev_req=A.dev
+if A.dev.startswith('cuda:'): torch.cuda.set_device(int(A.dev.split(':')[1]))  # default CUDA device = the job's GPU, so stray default-device allocations stop landing on GPU 0 (OOM 2026-11-20). CUDA_VISIBLE_DEVICES breaks robosuite's EGL device check
+torch.set_num_threads(2); dev=A.dev if A.policy=='sp' else 'cpu'
+from lerobot.envs.configs import LiberoEnv; from lerobot.envs.factory import make_env,make_env_pre_post_processors; from lerobot.envs.utils import preprocess_observation,add_envs_task
+cfg=LiberoEnv(task=A.suite,task_ids=[A.task],observation_height=256,observation_width=256); env=make_env(cfg,n_envs=1)[A.suite][A.task]; pre,_=make_env_pre_post_processors(cfg,None)
+desc=env.call('task_description')[0]
+if A.paraphrase: desc=json.load(open(A.paraphrase))[str(A.task)]  # --paraphrase f.json: the policy gets a reworded instruction (the env's success check is unchanged)
+maxs=env.call('_max_episode_steps')[0]; w=env.envs[0]; R=w._env.env; R.horizon=10**8
+# --desc_from_bddl 1 (2026-11-28, LIBERO-PRO language suites): the policy gets the instruction written in the task's BDDL file (where LIBERO-PRO puts its
+# paraphrase) instead of the name-derived task.language that LeRobot reports
+# --desc_base 1 (2026-11-28, LIBERO-Plus instruction control): replace the suffix-tagged benchmark instruction ("... table 11", "... view ... initstate 0")
+# by the longest of the 40 training instructions it starts with (paraphrased Language tasks match none and stay as they are)
+if A.desc_base:
+    import pandas as _pd
+    _nm=sorted(_pd.read_parquet('/SSD/dl_imp_vla/data/lerobot_libero/meta/tasks.parquet').index,key=len,reverse=True); _m=[n for n in _nm if desc.startswith(n)]
+    if _m: desc=_m[0]
+if A.desc_from_bddl: _li=R.parsed_problem['language_instruction']; desc=' '.join(_li) if isinstance(_li,(list,tuple)) else str(_li)
+
+def clip_setup(name='RN50',size=224):
+    import open_clip
+    m,_,_=open_clip.create_model_and_transforms(name,pretrained='openai',device=dev); m.eval(); tok=open_clip.get_tokenizer(name)
+    with torch.no_grad(): txt=torch.nn.functional.normalize(m.encode_text(tok([desc]).to(dev)).float(),dim=-1)
+    mean=torch.tensor([0.48145466,0.4578275,0.40821073],device=dev).view(1,3,1,1); std=torch.tensor([0.26862954,0.26130258,0.27577711],device=dev).view(1,3,1,1)
+    prep=lambda x:(torch.nn.functional.interpolate(x.float().to(dev),size=(size,size),mode='bicubic',align_corners=False,antialias=True).clamp(0,1)-mean)/std
+    return m,txt,prep
+def camfx(x):  # simulated camera: brightness gain, Gaussian blur (sigma in px), pixel noise (std, 0-1 scale)
+    if A.pbright!=1.0: x=(x*A.pbright).clamp(0,1)
+    if A.pblur>0:
+        r=int(3*A.pblur)+1; g=torch.exp(-torch.arange(-r,r+1,dtype=x.dtype,device=x.device)**2/(2*A.pblur**2)); g=g/g.sum(); C_=x.shape[1]
+        x=torch.nn.functional.conv2d(torch.nn.functional.pad(x,(r,r,0,0),mode='replicate'),g.view(1,1,1,-1).repeat(C_,1,1,1),groups=C_)
+        x=torch.nn.functional.conv2d(torch.nn.functional.pad(x,(0,0,r,r),mode='replicate'),g.view(1,1,-1,1).repeat(C_,1,1,1),groups=C_)
+    if A.pnoise: x=(x+A.pnoise*torch.randn_like(x)).clamp(0,1)
+    return x
+class GlobalP:
+    H=16
+    def __init__(s,ck='gate_RN50_flow_s0.pt'):
+        from common import Policy
+        C=torch.load(f'{S}/ckpt/{A.ckpt or ck}',weights_only=False,map_location='cpu'); s.C=C; s.p=Policy(dim=C['dim'],hist=C['hist'],H=C['H'],mode=C['mode'],views=C.get('views',2)).eval(); s.p.load_state_dict(C['sd'])
+        s.m,s.txt,s.prep=clip_setup(); s.Im,s.Is,s.sm,s.ss,s.amin,s.amax=[torch.tensor(C[k]) for k in ['Imean','Istd','smean','sstd','amin','amax']]
+    def feat(s,o):
+        with torch.no_grad(): I=torch.stack([s.m.encode_image(s.prep(o[k])).float() for k in ['observation.images.image','observation.images.image2']],1)
+        return (I-s.Im)/s.Is
+    def plan(s,o1,o0,f=None,pre_a=None,ref=None):
+        f=[s.feat(o1),s.feat(o0)]; st=[(o['observation.state']-s.sm)/s.ss for o in (o1,o0)]
+        pl=s.p.act(torch.stack(f,1),torch.stack(st,1),s.txt,steps=A.nfe)
+        return ((pl[0]+1)/2*(s.amax-s.amin)+s.amin).numpy()
+class SpP:
+    H=16
+    def __init__(s):
+        os.environ['MODE']='flow'; from train_sp import SpPolicy
+        C=torch.load(f"{S}/ckpt/{A.ckpt or 'sp_RN50_flow_s0.pt'}",weights_only=False,map_location='cpu'); s.C=C; s.H=C.get('H',16); s.p=SpPolicy(H=s.H,w=C.get('w',1024),blocks=C.get('blocks',4)).eval(); fe=C.get('feat','rn50sp')
+        s.m,s.txt,s.prep=clip_setup(); v=s.m.visual; s.trunk=lambda x:v.layer4(v.layer3(v.layer2(v.layer1(v.stem(x)))))
+        s.pi05=None
+        if fe=='pi05':  # T2: features come from pi0.5's vision tower, served on --feat_rport (serve_pi05.py feature endpoint)
+            _rp=A.rport; A.rport=A.feat_rport; s.pi05=RemoteP(); A.rport=_rp
+        elif fe!='rn50sp':  # encoder-sweep variant (enc_sweep/enc.py): its own trunk, input size, grid and PCA
+            sys.path.insert(0,'/NAS/SJ/POSTECH/dl_imp/project/enc_sweep'); from enc import trunk; s.trunk,size,G,_=trunk(fe,dev); _,_,s.prep=clip_setup(size=size)
+            y,x=torch.meshgrid(torch.linspace(-1,1,G),torch.linspace(-1,1,G),indexing='ij'); s.p.xy=torch.stack([x.flatten(),y.flatten()],-1)
+        s.rtc=C.get('rtc',0)
+        if s.rtc: from rtc_mod import add_mask; add_mask(s.p,s.H)
+        s.p.load_state_dict(C['sd']); s.p.to(dev)
+        if A.fq_head:
+            # P-Q: per-channel int8 weights + calibrated per-tensor int8 inputs on every Linear of the head
+            from fq_head import apply_fq; _z=np.load(A.fq_head); apply_fq(s.p,{k:_z[k] for k in _z.files})
+        # --head_ens a.pt,b.pt (head ensemble, 2026-11-24): extra heads with the same features / normalisation (training-seed replicas);
+        # each plan is the mean of all heads' chunks, every head sampled from the same flow noise
+        s.extra=[]
+        for ck_ in [x for x in A.head_ens.split(',') if x]:
+            C2=torch.load(f'{S}/ckpt/{ck_}',weights_only=False,map_location='cpu'); p2=SpPolicy(H=s.H,w=C2.get('w',1024),blocks=C2.get('blocks',4)).eval()
+            if hasattr(s.p,'xy'): p2.xy=s.p.xy.clone()
+            p2.load_state_dict(C2['sd']); p2.to(dev); s.extra.append(p2)
+        Pz=np.load(f'{S}/feat/{fe}_pca.npz') if fe!='pi05' else dict(P=np.eye(64,dtype=np.float32),mu=np.zeros(64,dtype=np.float32)); s.P=torch.tensor(Pz['P'],device=dev); s.mu=torch.tensor(Pz['mu'],device=dev); s.sm,s.ss,s.amin,s.amax=[torch.tensor(C[k]) for k in ['smean','sstd','amin','amax']]
+        if A.npu:
+            from npu_client import NPU; s.npu=NPU(n=49*64*4); s.Mp=np.load(f'{S}/sp_npu_map.npz') if fe=='rn50sp' else None  # x4d: chip already outputs the final 64 channels
+    def feat(s,o):
+        v=s.m.visual; r=[]
+        if s.pi05 is not None:
+            img={k:(o[k][0].permute(1,2,0).numpy()*255).round().astype(np.uint8) for k in ('observation.images.image','observation.images.image2')}
+            return torch.tensor(s.pi05._io(dict(feat=True,images=img))['feat'],dtype=torch.float32,device=dev)[None]/s.C['Is']
+        if A.npu:  # real Hailo-8L spatial features, then the linear channel map fitted on calibration frames only
+            for k in ['observation.images.image','observation.images.image2']:
+                x=torch.nn.functional.interpolate(o[k].float(),size=(224,224),mode='bicubic',align_corners=False,antialias=True).clamp(0,1)
+                u=(x*255).round().byte().permute(0,2,3,1).numpy()[0]; y=s.npu.embed(u).reshape(49,64); y=((y-s.Mp['mx'])@s.Mp['W']+s.Mp['my']) if s.Mp is not None else y; r.append(torch.tensor(y/s.C['Is'],dtype=torch.float32)[None])
+            return torch.stack(r,1).to(dev)
+        with torch.no_grad():
+            for k in ['observation.images.image','observation.images.image2']:
+                im_=camfx(o[k].float()); h=s.trunk(s.prep(im_)).float(); h=h.permute(0,2,3,1).reshape(1,-1,h.shape[1]); r.append((h-s.mu)@s.P/s.C['Is'])  # --pnoise: camera pixel noise (std, 0-1 scale)
+        return torch.stack(r,1)
+    def path(s,o1,o0,f):
+        # --vrec: the points x_s of the head's own Euler path at s = 0, 1/nfe, ..., (nfe-1)/nfe (normalised student units), and the s values
+        st=[((o['observation.state']-s.sm)/s.ss).to(dev) for o in (o1,o0)]; img,S_=torch.stack(list(f),1),torch.stack(st,1); X=[]
+        with torch.no_grad():
+            a=torch.randn(1,s.H,7,device=dev); dt=1/A.nfe
+            for j in range(A.nfe): X.append(a[0].cpu().numpy().copy()); a=a+dt*s.p.vel(img,S_,s.txt,a,torch.full((1,),j*dt,device=dev))
+        return np.stack(X),np.arange(A.nfe,dtype=np.float32)/A.nfe,a[0].cpu().numpy()
+    def plan(s,o1,o0,f=None,pre_a=None,ref=None):
+        st=[((o['observation.state']-s.sm)/s.ss).to(dev) for o in (o1,o0)]; f=f or (s.feat(o1),s.feat(o0)); img,S_=torch.stack(list(f),1),torch.stack(st,1)
+        if ref is not None and len(ref)>0 and A.bid>1:  # bidirectional decoding, backward-coherence term (Liu et al. 2024): sample K, keep the one closest to the old plan
+            K=A.bid; cands=s.p.act(img.repeat(K,1,1,1,1),S_.repeat(K,1,1),s.txt.repeat(K,1),steps=A.nfe).cpu(); cands=(cands+1)/2*(s.amax-s.amin)+s.amin
+            m=len(ref); r=torch.tensor(np.stack(ref),dtype=torch.float32); sc_=(s.amax-s.amin)+1e-6; dist=(((cands[:,:m]-r[None])/sc_)**2).sum((1,2))
+            return cands[int(dist.argmin())].numpy()
+        if A.rlrec and (pre_a is None or len(pre_a)==0):  # --rlrec: RL rollout. Keep the flow's start noise a0 and add Gaussian exploration (--explore, normalised units) to the chunk
+            with torch.no_grad():
+                a0=torch.randn(1,s.H,7,device=dev); a=a0.clone(); dt=1/A.nfe
+                for j in range(A.nfe): a=a+dt*s.p.vel(img,S_,s.txt,a,torch.full((1,),j*dt,device=dev))
+                eps=A.explore*torch.randn_like(a); pl=(a+eps).cpu()
+            RL['img'].append(img[0].half().cpu().numpy()); RL['st'].append(S_[0].cpu().numpy()); RL['a0'].append(a0[0].cpu().numpy()); RL['act'].append(pl[0].numpy()); RL['ep'].append(ep); RL['t'].append(pend[0])
+        elif pre_a is None or len(pre_a)==0:
+            if getattr(s,'extra',None):
+                sd_=int(torch.randint(0,2**31-1,(1,)).item()); outs_=[]
+                for h_ in [s.p]+s.extra:
+                    torch.manual_seed(sd_); outs_.append(h_.act(img,S_,s.txt,steps=A.nfe))
+                pl=torch.stack(outs_).mean(0).cpu()
+            elif A.sel_k>1:
+                # --sel_k K: K candidate chunks; the first is the default plan, all are kept (env units) for the selector
+                A_=s.p.act(img.repeat(A.sel_k,1,1,1,1),S_.repeat(A.sel_k,1,1),s.txt.repeat(A.sel_k,1),steps=A.nfe).cpu(); s.cands=((A_+1)/2*(s.amax-s.amin)+s.amin).numpy(); pl=A_[:1]
+            elif A.hyb=='u':
+                # --hyb u: hyb_ns flow samples from different noise; the first is the plan, the spread of the first 5 normalised actions is the trigger
+                A_=s.p.act(img.repeat(A.hyb_ns,1,1,1,1),S_.repeat(A.hyb_ns,1,1),s.txt.repeat(A.hyb_ns,1),steps=A.nfe).cpu(); s.u=float(A_[:,:5].std(0).mean()); pl=A_[:1]
+            else: pl=s.p.act(img,S_,s.txt,steps=A.nfe).cpu()
+        else:  # --inpaint: the first k actions are already committed (they run while this plan is computed); pin them on the flow path
+            k=min(len(pre_a),s.H); y=torch.tensor(np.clip(2*(np.asarray(pre_a[:k])-s.amin.numpy())/(s.amax-s.amin).numpy()-1,-1,1),dtype=torch.float32,device=dev)[None]
+            with torch.no_grad():
+                nz=torch.randn(1,s.H,7,device=dev); a=nz.clone(); dt=1/A.nfe
+                if s.rtc:  # training-time RTC: committed prefix is given clean, with its mask
+                    s.p.inp.mask=(torch.arange(s.H,device=dev)[None]<k).float(); a[:,:k]=y
+                    for j in range(A.nfe): a=a+dt*s.p.vel(img,S_,s.txt,a,torch.full((1,),j*dt,device=dev)); a[:,:k]=y
+                    s.p.inp.mask=None
+                else:
+                    for j in range(A.nfe):
+                        a=a+dt*s.p.vel(img,S_,s.txt,a,torch.full((1,),j*dt,device=dev)); a[:,:k]=nz[:,:k]+(y-nz[:,:k])*((j+1)*dt)
+            pl=a.cpu()
+        if A.resid:  # --resid theta.npy: learned linear residual on the policy's own keypoints (now, now-prev) and state, added to x/y/z/gripper of the whole chunk (normalised units)
+            if not hasattr(s,'th'): s.th=torch.tensor(np.load(A.resid),dtype=torch.float32).reshape(4,-1)
+            with torch.no_grad():
+                kp=s.p.cam(img)[...,:64].cpu()  # (1, 2 times, 2 cams, 64)
+                phi=torch.cat([kp[0,0].flatten(),10*(kp[0,0]-kp[0,1]).flatten(),S_[0,0].cpu().float(),torch.ones(1)])
+                r=(s.th@phi).clamp(-A.rclip,A.rclip); pl=pl.clone(); pl[0,:,[0,1,2,6]]=pl[0,:,[0,1,2,6]]+r  # no clamp: the base plan is not clamped either
+        return ((pl[0]+1)/2*(s.amax-s.amin)+s.amin).numpy()
+class SmolP:
+    H=50
+    def __init__(s):
+        from lerobot.policies.smolvla.modeling_smolvla import SmolVLAPolicy; from lerobot.policies.factory import make_pre_post_processors
+        path=f'{S}/smolvla_libero'; from lerobot.configs.policies import PreTrainedConfig; cfg_=PreTrainedConfig.from_pretrained('HuggingFaceVLA/smolvla_libero'); cfg_.device=A.dev; s.p=SmolVLAPolicy.from_pretrained('HuggingFaceVLA/smolvla_libero',config=cfg_).to(A.dev).eval()  # load straight onto --dev (config.device 'cuda' put every job's VLM on GPU 0 first)
+        s.pre,s.post=make_pre_post_processors(policy_cfg=s.p.config,pretrained_path='HuggingFaceVLA/smolvla_libero',preprocessor_overrides={'device_processor':{'device':A.dev}})
+    def plan(s,o1,o0,f=None,pre_a=None,ref=None):
+        o=add_envs_task(env,dict(o1))
+        if A.paraphrase: o['task']=[desc]  # reworded instruction for SmolVLA too
+        o=s.pre(o)
+        with torch.no_grad(): s.p.reset(); c=s.p.predict_action_chunk(o)
+        return s.post(c).float().cpu().numpy()[0]
+class PiP:  # --policy pi: the whole policy runs on the Raspberry Pi (Hailo encoder + NumPy flow head) through an SSH tunnel
+    # PI_PORT (2026-11-27, Q-Pi13): other server ports speaking the same protocol, comma list, one picked by pid (default 9912)
+    H=16
+    def __init__(s):
+        import socket,pandas as pd; _pp=[int(x) for x in os.environ.get('PI_PORT','9912').split(',')]; s.c=socket.create_connection(('127.0.0.1',_pp[os.getpid()%len(_pp)])); s.c.setsockopt(socket.IPPROTO_TCP,socket.TCP_NODELAY,1)
+        names=list(pd.read_parquet(f'{S}/data/lerobot_libero/meta/tasks.parquet').sort_values('task_index').index)
+        # PI_NAMES (2026-11-28, board LIBERO-Plus): a json list extending the 40 names with benchmark instructions, matching an extended T on the Pi
+        if os.environ.get('PI_NAMES'): names=json.load(open(os.environ['PI_NAMES']))
+        s.tid=names.index(desc); s.ms=[]
+    def fr(s,o,k):
+        im_=camfx(o[k].float())  # camera effects, as for --policy sp
+        x=torch.nn.functional.interpolate(im_,size=(224,224),mode='bicubic',align_corners=False,antialias=True).clamp(0,1); return (x*255).round().byte().permute(0,2,3,1).numpy()[0].tobytes()
+    def plan(s,o1,o0,f=None,pre_a=None,ref=None):
+        import struct; ks=['observation.images.image','observation.images.image2']
+        msg=struct.pack('ii',s.tid,A.nfe)+b''.join(s.fr(o,k) for o in (o1,o0) for k in ks)+np.concatenate([o1['observation.state'][0].numpy(),o0['observation.state'][0].numpy()]).astype(np.float32).tobytes()
+        t0=time.time(); s.c.sendall(msg); n=16*7*4+3*4; b=bytearray()
+        # an empty recv means the Pi server closed the socket; raise instead of spinning forever (2026-11-23 Q-Pi1 incident)
+        while len(b)<n:
+            d_=s.c.recv(n-len(b))
+            if not d_: raise ConnectionError('Pi policy server closed the connection')
+            b+=d_
+        a=np.frombuffer(bytes(b[:16*7*4]),dtype=np.float32).reshape(16,7).copy(); tm=np.frombuffer(bytes(b[16*7*4:]),dtype=np.float32)
+        s.last_ms=float(tm[0]+tm[2]); s.ms.append((float(tm[0]),float(tm[1]),float(tm[2]),1e3*(time.time()-t0))); return a
+if A.gspeed!=1.0:  # --gspeed k: the gripper opens / closes k times faster (robosuite PandaGripper ramps 0.01 per sim step)
+    import robosuite.models.grippers.panda_gripper as _pg; _pg.PandaGripper.speed=property(lambda self:0.01*A.gspeed)
+class ReplayP:  # --policy replay: re-executes the actions recorded by --rec (env REPLAY=f.npz), episode by episode; use with --d 0 --E 1
+    H=16
+    def __init__(s): s.Z=np.load(os.environ['REPLAY'])
+    def plan(s,o1,o0,f=None,pre_a=None,ref=None):
+        a=s.Z['act'][s.Z['ep']==ep]; i=pend[0]; c=a[i:i+s.H]
+        if len(c)<s.H: c=np.concatenate([c,np.tile(np.r_[np.zeros(6),c[-1,6] if len(c) else -1.0],(s.H-len(c),1))])
+        return c.astype(np.float32)
+class RemoteP:  # --policy remote: a baseline policy served from its own environment (baselines/serve_*.py) on 127.0.0.1:--rport.
+    # Sends the raw observation (two 256x256 uint8 cameras as LIBERO renders them through lerobot, the 8-D state, the task text);
+    # receives an (H, 7) action chunk in the environment's action units. Each episode starts with a reset message.
+    H=16
+    def __init__(s):
+        import socket; s.c=socket.create_connection(('127.0.0.1',A.rport)); s.c.setsockopt(socket.IPPROTO_TCP,socket.TCP_NODELAY,1); s.ep=None
+    def _io(s,msg):
+        import pickle,struct
+        b=pickle.dumps(msg); s.c.sendall(struct.pack('!I',len(b))+b); n=struct.unpack('!I',s._rd(4))[0]; return pickle.loads(s._rd(n))
+    def _rd(s,n):
+        b=bytearray()
+        while len(b)<n:
+            d=s.c.recv(n-len(b))
+            if not d: raise ConnectionError('remote policy closed the connection')
+            b+=d
+        return bytes(b)
+    def plan(s,o1,o0,f=None,pre_a=None,ref=None):
+        if s.ep!=ep: s._io(dict(reset=True,task=desc)); s.ep=ep
+        # --lab_camfx 1 (non-privileged teacher control, 2026-11-24): the labelling teacher sees the same camera-degraded frames as the student
+        fx_=(lambda x:camfx(x.float())) if (getattr(s,'fx',False)) else (lambda x:x)
+        img={k:(fx_(o1[k])[0].permute(1,2,0).numpy()*255).round().clip(0,255).astype(np.uint8) for k in ('observation.images.image','observation.images.image2')}
+        r=s._io(dict(images=img,state=o1['observation.state'][0].numpy().astype(np.float32),task=desc))
+        # --dauto with a remote policy (Q-Pi9 hardware-in-the-loop baselines): the server reports its compute time in 'ms'
+        s.last_ms=float(r.get('ms',0.0)); a=np.asarray(r['chunk'],dtype=np.float32); s.H=len(a); return a
+    def vel(s,o1,xs,ts,seed):
+        # --vrec: velocity-level query (baselines/pi05_vel.py); returns the reply dict (chunk, a, v)
+        if s.ep!=ep: s._io(dict(reset=True,task=desc)); s.ep=ep
+        img={k:(o1[k][0].permute(1,2,0).numpy()*255).round().clip(0,255).astype(np.uint8) for k in ('observation.images.image','observation.images.image2')}
+        return s._io(dict(vel=True,images=img,state=o1['observation.state'][0].numpy().astype(np.float32),task=desc,xs=xs.astype(np.float32),ts=ts.astype(np.float32),seed=int(seed)))
+P={'remote':RemoteP,'replay':ReplayP,'global':GlobalP,'sp':SpP,'smolvla':SmolP,'pi':PiP}[A.policy]()
+DSIG=np.load(A.dart).astype(np.float64) if A.dart else None
+# camera effects (--pblur / --pnoise / --pbright) also reach a remote baseline policy, so baselines and ours see the same degraded frames
+# (2026-11-25 fair camera-robustness comparison); the labelling teacher (LAB) keeps its own --lab_camfx switch
+if A.policy=='remote' and (A.pblur>0 or A.pnoise>0 or A.pbright!=1.0): P.fx=True
+# --label_rport PORT (D1, DAgger): with --rec, a teacher served on PORT (e.g. pi0.5) labels every recorded step with its action chunk.
+# The labels are saved as 'lbl' in the --rec file; they never act, so the rollout is the student's own.
+LAB=None
+if A.label_rport:
+    _rp=A.rport; A.rport=A.label_rport; LAB=RemoteP(); A.rport=_rp; LAB.fx=bool(A.lab_camfx)
+    if A.vrec: _nm=LAB._io(dict(norm=True)); VMU,VSD=np.asarray(_nm['mean'],np.float32),np.asarray(_nm['std'],np.float32)
+def _free(n_):  # object with a free joint (qpos address is a range); articulated fixtures (drawers, knobs) have a scalar address
+    try: return isinstance(R.sim.model.get_joint_qpos_addr(R.get_object(n_).joints[-1]),tuple) and n_ in R.obj_body_id
+    except Exception: return False
+_c=[n_ for n_ in R.obj_of_interest if _free(n_)] or ([n_ for n_ in R.objects_dict if _free(n_)] if A.v==0 else [])  # still runs on tasks whose target is a fixture (LIBERO-Goal drawer / stove): track any free object; t_lift / dmin then refer to it
+# --move_obj SUBSTR (T1b, moving destination): the belt moves the first free object whose name contains SUBSTR (e.g. plate) instead
+# of the bowl, for the whole episode; the bowl starts still. The release / lift logic below is skipped for it.
+if A.move_obj: _c=[n_ for n_ in R.objects_dict if A.move_obj in n_ and _free(n_)] or _c
+name=_c[0]; jn=R.get_object(name).joints[-1]; qa=R.sim.model.get_joint_qpos_addr(jn)[0]; va=R.sim.model.get_joint_qvel_addr(jn)[0]; bid=R.obj_body_id[name]
+if A.probe: exec(open(os.environ.get('PROBE','/NAS/SJ/POSTECH/dl_imp/project/rt_gate/track_gain.py')).read())
+noop_safe=np.zeros((1,7)); noop_safe[0,6]=-1.0; clear=[]; DD=[]
+FF_GAIN=0.0127  # measured: OSC moves the hand 0.0127 m per step per unit of action (steady state, linear 0.05-0.2)
+dt=R.control_timestep; rows=[]; t0=time.time(); w.init_state_id=A.init0
+RL=dict(img=[],st=[],a0=[],act=[],ep=[],t=[]); REC=dict(F=[],st=[],act=[],ep=[]); FR=[]; vset=[float(x) for x in A.vset.split(',')] if A.vset else None
+CAMTH=[]
+for ep in range(A.eps):
+    # --noise_seed K (2026-11-27): shift only the torch stream (our head's flow noise); the scene, belt and numpy streams stay as for K = 0
+    torch.manual_seed(A.seed+ep+1000003*A.noise_seed); np.random.seed(A.seed+ep)
+    br=np.random.RandomState(A.seed+ep+7777); v=float(br.choice(vset)) if vset else A.v
+    RAW=[]; OCL=False; RT=dict(n=0,closed=0,empty=0,open_left=0)  # --retry state  # --oclose latch: set once a close is accepted inside the grasp window
+    obs,_=env.reset(seed=[A.seed+ep]); z0=R.sim.data.qpos[qa+2]; start=R.sim.data.qpos[qa+A.axis]; sign=(1 if ep%2==0 else -1) if A.belt=='tri' else int(br.choice([-1,1])); off=0.0; held=False; TR=[]
+    if A.campose:
+        # viewpoint perturbation: mujoco quats are (w, x, y, z); a camera looks along -z of its frame
+        _ths,_dzs=A.campose.split(','); _dz=float(_dzs)
+        _th=float(br.uniform(-float(_ths[4:]),float(_ths[4:]))) if _ths.startswith('rand') else float(_ths); CAMTH.append(_th); _th=np.deg2rad(_th); _cid=R.sim.model.camera_name2id('agentview')
+        _p=R.sim.model.cam_pos[_cid].copy(); _w,_x,_y,_z=R.sim.model.cam_quat[_cid]
+        _M=np.array([[1-2*(_y*_y+_z*_z),2*(_x*_y-_z*_w),2*(_x*_z+_y*_w)],[2*(_x*_y+_z*_w),1-2*(_x*_x+_z*_z),2*(_y*_z-_x*_w)],[2*(_x*_z-_y*_w),2*(_y*_z+_x*_w),1-2*(_x*_x+_y*_y)]])
+        _f=-_M[:,2]; _L=_p+((z0-_p[2])/_f[2])*_f; _Rz=np.array([[np.cos(_th),-np.sin(_th),0],[np.sin(_th),np.cos(_th),0],[0,0,1]])
+        _p2=_L+_Rz@(_p-_L); _p2[2]+=_dz; _M2=_Rz@_M
+        _qw=np.sqrt(max(1e-12,1+_M2[0,0]+_M2[1,1]+_M2[2,2]))/2; _q=np.array([_qw,(_M2[2,1]-_M2[1,2])/(4*_qw),(_M2[0,2]-_M2[2,0])/(4*_qw),(_M2[1,0]-_M2[0,1])/(4*_qw)])
+        CAM0=(_cid,_p.copy(),R.sim.model.cam_quat[_cid].copy()); CAM1=(_cid,_p2.copy(),_q/np.linalg.norm(_q))
+        R.sim.model.cam_pos[_cid]=_p2; R.sim.model.cam_quat[_cid]=_q/np.linalg.norm(_q); R.sim.forward()
+        obs,*_=env.step(np.array([[0,0,0,0,0,0,-1.0]],dtype=np.float32))
+    SW=None
+    if A.swappos:
+        # --swappos 1 (P-SWAP, 2026-11-28): right after reset, exchange the xy positions of the target and one other free object (seeded choice),
+        # then re-render without a sim step, so object identity is decoupled from position (the LIBERO-PRO 'swap' perturbation, in our harness)
+        _sr=np.random.default_rng(A.seed*1000+ep+29); _oth=[n_ for n_ in R.objects_dict if n_!=name and _free(n_)]
+        if _oth:
+            _o=_oth[int(_sr.integers(len(_oth)))]; _ja=R.sim.model.get_joint_qpos_addr(R.get_object(_o).joints[-1])[0]
+            _a=R.sim.data.qpos[qa:qa+2].copy(); _b=R.sim.data.qpos[_ja:_ja+2].copy(); R.sim.data.qpos[qa:qa+2]=_b; R.sim.data.qpos[_ja:_ja+2]=_a
+            R.sim.data.qvel[va:va+6]=0; R.sim.forward()
+            _ro=w._format_raw_obs(R._get_observations(force_update=True))
+            obs['pixels']={k:v[None] for k,v in _ro['pixels'].items()}; obs['robot_state']={g:{k:np.asarray(v)[None] for k,v in d.items()} for g,d in _ro['robot_state'].items()}
+            SW=dict(other=_o,p_target=[float(x) for x in _a],p_other=[float(x) for x in _b])
+    IP=None
+    if A.initpos:
+        # --initpos CM (P-PRO, LIBERO-PRO-style position perturbation, 2026-11-27): right after reset, move the target CM cm in the first of
+        # 8 compass directions (seeded order) that keeps it >= 8 cm from every other object centre, and re-render the observation without a
+        # sim step, so with no valid direction (or CM = 0) the episode is identical to an unperturbed run
+        _ir=np.random.default_rng(A.seed*1000+ep+17); _cm=(float(_ir.uniform(0,float(A.initpos[4:]))) if A.initpos.startswith('rand') else float(A.initpos))/100; _p0=R.sim.data.body_xpos[bid][:2].copy(); _u=None
+        _oth=[R.sim.data.body_xpos[b_][:2].copy() for k_,b_ in R.obj_body_id.items() if k_!=name]
+        for _th in _ir.permutation(8)*np.pi/4:
+            _c=np.array([np.cos(_th),np.sin(_th)])
+            if all(np.linalg.norm(_p0+_cm*_c-q_)>=0.08 for q_ in _oth): _u=_c; break
+        # --initpos randX (P-LR collection): the shift is drawn per episode, CM ~ U[0, X] (a fixed CM draws nothing here, so its direction stream is unchanged)
+        IP=dict(p0=[float(x) for x in _p0],u=None if _u is None else [float(_u[0]),float(_u[1])],cm=_cm*100)
+        if _u is not None and _cm>0:
+            R.sim.data.qpos[qa:qa+2]+=_cm*_u; R.sim.data.qvel[va:va+6]=0; R.sim.forward()
+            _o=w._format_raw_obs(R._get_observations(force_update=True))
+            obs['pixels']={k:v[None] for k,v in _o['pixels'].items()}; obs['robot_state']={g:{k:np.asarray(v)[None] for k,v in d.items()} for g,d in _o['robot_state'].items()}
+        IP['p1']=[float(x) for x in R.sim.data.body_xpos[bid][:2]]
+
+    OZ0={k_:float(R.sim.data.body_xpos[b_][2]) for k_,b_ in R.obj_body_id.items()}; OZ={}; FCL=None
+    lo,hi=-A.amp/100,A.amp/100
+    if A.safe and v>0:  # --safe: shrink the belt range so the target never hits another object (dry run, then restore)
+        s0=R.sim.get_state().flatten().copy(); others={k:b for k,b in R.obj_body_id.items() if k!=name}; ref={k:R.sim.data.body_xpos[b].copy() for k,b in others.items()}
+        lim=[]
+        for sg in (1,-1):
+            R.sim.set_state_from_flattened(s0); R.sim.forward(); w0=start; L=A.amp/100
+            for k in range(1,int(A.amp/0.25)+1):
+                R.sim.data.qpos[qa+A.axis]=start+sg*k*0.0025; R.sim.data.qvel[va+A.axis]=0; R.sim.forward(); env.step(noop_safe)
+                moved=max(np.linalg.norm(R.sim.data.body_xpos[b]-ref[o_]) for o_,b in others.items()); rose=R.sim.data.qpos[qa+2]-z0
+                if moved>0.003 or rose>0.005: L=max((k-3)*0.0025,0.0); break
+            lim.append(L)
+        hi,lo=lim[0],-lim[1]; R.sim.set_state_from_flattened(s0); R.sim.forward(); clear.append((hi,lo))
+    # TK (--takeover): step at which the teacher took control, None = never
+    prev=obs; plan=None; t_plan=0; pend=None; nxt=0; t=0; acts=0; ok=False; t_ok=None; t_lift=None; grip=-1.0; ninf=0; holds=0; dmin=9.0; TK=None
+    done=False; FC={}; OB={}; PL=[]; DD.clear()
+    JP=dict(t=None,tinfo=None,closed=False,u=None); JRNG=np.random.default_rng(A.seed*1000+ep+13)
+    # --dd_mix p (Q-Pi14, 2026-11-27): with --dauto 1, each decision's delay is 2 steps with probability p, else 1 (seeded), instead of the measured compute time
+    DMR=np.random.default_rng(A.seed*1000+ep+19)
+    VRNG=np.random.default_rng(A.seed*1000+ep+11); DRNG=np.random.default_rng(A.seed*1000+ep+7); SELK=[]; HY=dict(dec=0,calls=0,acc=1.0-A.hyb_q,pend=None,hold=False); HYR=np.random.default_rng(A.seed*100+ep)
+    while acts<maxs and t<A.wallcap and not done:
+        OB[t]=obs; OB.pop(t-A.hgap-A.d-3,None)  # observation history; the policy's older frame is A.hgap steps back
+        if A.rec or (A.frames and ep==0):
+            oc=pre(preprocess_observation(obs))
+            if A.rec:
+                if LAB is not None and A.vrec:
+                    # P-V2: query points on pi0.5's own forward process toward the STUDENT's action: x_t = t n + (1 - t) a_student, with a_student
+                    # the head's clean chunk on this frame mapped to pi0.5's normalised space (env units, then (a - mean) / std) and n ~ N(0, I) in that
+                    # space, at t = 1, .75, .5, .25. (Mapping the head's raw path instead puts its noise ~9x outside pi0.5's noise scale on rotation dims.)
+                    FC[t]=P.feat(oc); _f1=FC[t]; _f0=FC.get(max(t-A.hgap,0),_f1)
+                    _xs,_ss,_ys=P.path(oc,pre(preprocess_observation(OB[max(t-A.hgap,0)])),(_f1,_f0)); _am,_ax=P.amin.numpy(),P.amax.numpy()
+                    _az=(((_ys+1)/2*(_ax-_am)+_am)-VMU)/VSD; _tq=1.0-_ss; _n=VRNG.standard_normal((len(_tq),)+_az.shape).astype(np.float32)
+                    _xq=_tq[:,None,None]*_n+(1-_tq[:,None,None])*_az[None]
+                    _r=LAB.vel(oc,_xq,_tq,A.seed*100000+ep*1000+t); _ch=np.asarray(_r['chunk'],dtype=np.float32)
+                    REC.setdefault('xq',[]).append(_xq.astype(np.float32)); REC.setdefault('tq',[]).append(_tq.astype(np.float32)); REC.setdefault('vq',[]).append(np.asarray(_r['v'],np.float32)); REC.setdefault('aq',[]).append(np.asarray(_r['a'],np.float32))
+                elif LAB is not None and A.pvlab and A.campose:
+                    # P-VP1: re-render the current state from the canonical camera for the teacher only, then restore the perturbed camera
+                    _c,_p0,_q0=CAM0; R.sim.model.cam_pos[_c]=_p0; R.sim.model.cam_quat[_c]=_q0; R.sim.forward()
+                    _raw=R._get_observations(force_update=True); _o=w._format_raw_obs(_raw)
+                    _ob={'pixels':{k:v[None] for k,v in _o['pixels'].items()},'robot_state':{g:{k:np.asarray(v)[None] for k,v in d.items()} for g,d in _o['robot_state'].items()}}
+                    _c,_p1,_q1=CAM1; R.sim.model.cam_pos[_c]=_p1; R.sim.model.cam_quat[_c]=_q1; R.sim.forward()
+                    _ch=LAB.plan(pre(preprocess_observation(_ob)),None)
+                elif LAB is not None:
+                    _ch=LAB.plan(oc,None)
+                if LAB is not None:
+                    # a teacher with a shorter chunk (OpenVLA-OFT: 8) is padded with NaN rows; train_t2.py fills them from the label 8 steps later
+                    _l=np.full((16,7),np.nan,dtype=np.float32); _c=np.asarray(_ch[:16],dtype=np.float32); _l[:len(_c)]=_c
+                    REC.setdefault('lbl',[]).append(_l)
+                FC[t]=P.feat(oc); FC.pop(t-A.d-A.hgap-3,None); REC['F'].append((FC[t][0]*P.C['Is']).half().cpu().numpy()); REC['st'].append(oc['observation.state'][0].numpy()); REC['ep'].append(ep); REC.setdefault('tk',[]).append(TK is not None)
+                # --rmd D1,D2,.. (response-matching distillation data): before the lift, every --rmd_every steps, displace the target by each
+                # delta (cm, belt axis) in a frozen copy of the scene, render it (one gripper-holding no-op step), save our features and the
+                # teacher's chunk for it, then restore the exact sim state. 'rix' points at the undisplaced record of the same step.
+                if A.rmd and LAB is not None and t_lift is None and not held and t%A.rmd_every==0:
+                    s0_=R.sim.get_state().flatten().copy(); b_=float(R.sim.data.qpos[qa+A.axis]); nz_=np.zeros((1,7)); nz_[0,6]=grip
+                    for dl_ in [float(x)/100 for x in A.rmd.split(',')]:
+                        R.sim.set_state_from_flattened(s0_); R.sim.data.qpos[qa+A.axis]=b_+dl_; R.sim.forward(); o2_,*_=env.step(nz_); oc2_=pre(preprocess_observation(o2_))
+                        REC.setdefault('rF',[]).append((P.feat(oc2_)[0]*P.C['Is']).half().cpu().numpy()); REC.setdefault('rlbl',[]).append(np.asarray(LAB.plan(oc2_,None)[:16],dtype=np.float32))
+                        REC.setdefault('rix',[]).append(len(REC['st'])-1); REC.setdefault('rd',[]).append(dl_)
+                    R.sim.set_state_from_flattened(s0_); R.sim.forward()
+            if A.frames and ep==0 and t%A.frames_every==0:
+                _fr=(oc['observation.images.image'][0].permute(1,2,0).numpy()*255).astype(np.uint8)
+                if A.frames_wrist: _fr=np.concatenate([_fr,(oc['observation.images.image2'][0].permute(1,2,0).numpy()*255).astype(np.uint8)],1)
+                FR.append(_fr)
+        for _ in range(2):  # twice, so a plan can arrive and the next inference start on the same step
+            if pend is None and t>=nxt:
+                pa=[]; g=grip
+                if A.inpaint and A.mode=='async':  # actions that will execute during the next A.d steps (current plan, else hold)
+                    for k in range(A.d):
+                        ix=t+k-t_plan
+                        if plan is not None and ix<P.H: pa.append(plan[ix][:7]); g=float(plan[ix][6])
+                        else: pa.append(np.array([0,0,0,0,0,0,g],dtype=np.float32))
+                ref=[plan[t+k-t_plan][:7] for k in range(P.H) if plan is not None and t+k-t_plan<P.H] if A.bid>1 else []  # --bid K: old plan's remaining actions, aligned to this plan
+                pend=(t,obs,OB[max(t-A.hgap,0)],pa,ref)
+                if A.dauto:  # --dauto: compute now and let the plan arrive after the time it really took (Pi compute, 50 ms per step)
+                    pl_=P.plan(pre(preprocess_observation(obs)),pre(preprocess_observation(pend[2]))); dd=(1+int(DMR.random()<A.dd_mix)) if A.dd_mix>0 else max(1,int(np.ceil(P.last_ms/50.0))); pend=pend+(pl_,dd); DD.append(dd)
+            if pend is not None and t==pend[0]+(pend[6] if A.dauto else A.d):
+                # --fresh 1 (mechanism probe): same pause, but the plan sees the observation at its arrival, i.e. zero staleness (impossible on hardware)
+                o1=pre(preprocess_observation(obs if A.fresh else pend[1])); o0=pre(preprocess_observation(OB[max(t-A.hgap,0)] if A.fresh else pend[2])); plan=pend[5] if A.dauto else P.plan(o1,o0,(FC[pend[0]],FC[max(pend[0]-A.hgap,0)]) if A.rec else None,pre_a=pend[3] if A.inpaint else None,ref=pend[4]); ninf+=1
+                # --takeover L,O (TILDE-style teacher takeover, arXiv 2610.25376; 2026-11-24): once the student has not lifted by step L, or
+                # has not succeeded by step O, the labelling teacher (--label_rport) plans for the rest of the episode. L / O are the 99th
+                # percentile of t_lift and the 90th percentile of t_ok of the student's own successful episodes (g141), not hand-tuned.
+                if A.takeover and LAB is not None:
+                    L_,O_=[int(x) for x in A.takeover.split(',')]
+                    if TK is None and ((t_lift is None and t>=L_) or (t>=O_ and not ok)): TK=t
+                    if TK is not None: plan=np.asarray(LAB.plan(o1,None),dtype=np.float32)
+                if A.sel=='oracle' and LAB is not None and getattr(P,'cands',None) is not None:
+                    # oracle selector: candidate nearest to pi0.5's first 5 actions on the frame the student planned from (range-normalised squared distance)
+                    L_=np.asarray(LAB.plan(o1,None),dtype=np.float32)[:5]; sc_=(P.amax-P.amin).numpy()+1e-6
+                    k_=int(np.argmin((((P.cands[:,:5]-L_[None])/sc_)**2).sum((1,2)))); plan=P.cands[k_]; SELK.append(k_)
+                if A.mode=='sync': t_plan=t; nxt=t+A.E
+                elif A.from_start:  # --from_start 1: asynchronous, but a late plan is executed from its first action when it arrives (not time-aligned); next plan requested after E actions
+                    t_plan=t; nxt=t+max(A.E-(pend[6] if A.dauto else A.d),0)
+                else: dcur=pend[6] if A.dauto else A.d; t_plan=pend[0]; nxt=t+max(min(A.E,P.H-dcur),dcur)-dcur  # next plan lands before this one runs out, or back-to-back if it cannot
+                if A.ens>=0: PL.append((t_plan,plan)); PL[:]=[q for q in PL if t-q[0]<P.H]  # --ens m: ACT temporal ensembling (Zhao et al. 2023)
+                if A.hyb and LAB is not None and HY['pend'] is None:
+                    # hybrid decision (see --hyb): ULAP accumulator starts at the local fraction rho and its first decision always calls
+                    HY['dec']+=1; rho_=1.0-A.hyb_q
+                    if A.hyb=='u': call_=P.u>=A.hyb_tau
+                    elif A.hyb=='fixed':
+                        if HY['dec']==1: call_=True
+                        else:
+                            HY['acc']+=rho_; call_=HY['acc']<1.0
+                            if not call_: HY['acc']-=1.0
+                    else: call_=bool(HYR.random()<A.hyb_q)
+                    if call_:
+                        HY['calls']+=1; HY['pend']=(t+A.hyb_dr,np.asarray(LAB.plan(pre(preprocess_observation(obs)),None),dtype=np.float32),t)
+                        HY['hold']=(A.hyb_exec=='hold')
+                        nxt=max(nxt,HY['pend'][0]+A.hyb_e-A.d)
+                # --jump: first plan arrival computed from an observation taken after the displacement (information latency)
+                if A.jump and JP['t'] is not None and JP['tinfo'] is None and pend[0]>JP['t']: JP['tinfo']=t
+                pend=None
+        if A.hyb and HY['pend'] is not None and t==HY['pend'][0]:
+            # the VLA plan arrives: execute it time-aligned to the frame it saw
+            plan=HY['pend'][1]; t_plan=(t if HY['hold'] else HY['pend'][2]); HY['pend']=None; HY['hold']=False
+        i=t-t_plan
+        cand=[(q[1][t-q[0]],q[0]) for q in PL if 0<=t-q[0]<P.H] if A.ens>=0 else []
+        if A.hyb and HY['hold']: act=np.array([0,0,0,0,0,0,grip],dtype=np.float64); holds+=1
+        elif cand:  # weights exp(-m*k), k=0 for the oldest prediction, as in ACT
+            cand.sort(key=lambda z:z[1]); wts=np.exp(-A.ens*np.arange(len(cand))); act=(np.stack([c[0] for c in cand])*wts[:,None]).sum(0)/wts.sum(); act=act.astype(np.float64); grip=float(act[6]); acts+=1
+        elif plan is not None and i<min(P.H,A.E if A.mode=='sync' else P.H): act=plan[i].astype(np.float64); grip=float(act[6]); acts+=1
+        else: act=np.array([0,0,0,0,0,0,grip],dtype=np.float64); holds+=1
+        if A.oclose and not OCL and t_lift is None:  # S2 probe: privileged close gate. 1: a close outside the grasp window (hand within --oc_r of the bowl centre in xy, height above it <= --oc_z) is held open; 2: also force the close inside the window
+            ee_=R.sim.data.site_xpos[R.robots[0].eef_site_id]; ob_=R.sim.data.body_xpos[bid]; win_=float(np.linalg.norm((ee_-ob_)[:2]))<=A.oc_r and float(ee_[2]-ob_[2])<=A.oc_z
+            if act[6]>0 and not win_: act=act.copy(); act[6]=-1.0; grip=-1.0
+            elif A.oclose==2 and win_ and act[6]<=0: act=act.copy(); act[6]=1.0; grip=1.0
+            if act[6]>0 and win_: OCL=True
+        if A.retry and t_lift is None:  # S6 probe: missed-grasp recovery. Fingers fully closed (opening < --rt_w) for 4 steps after >= 10 steps of closing and nothing lifted -> force the gripper open for 10 steps, at most --retry times
+            fq_=R.sim.data.qpos[R.robots[0]._ref_gripper_joint_pos_indexes]; w_=float(fq_[0]-fq_[1])
+            if RT['open_left']>0: act=act.copy(); act[6]=-1.0; grip=-1.0; RT['open_left']-=1; RT['closed']=0; RT['empty']=0
+            else:
+                RT['closed']=RT['closed']+1 if act[6]>0 else 0; RT['empty']=RT['empty']+1 if (RT['closed']>=10 and w_<A.rt_w) else 0
+                if RT['empty']>=4 and RT['n']<A.retry: RT['n']+=1; RT['open_left']=10; act=act.copy(); act[6]=-1.0; grip=-1.0
+        if A.dart:
+            # DART: perturb the executed arm command; the recorded action is the perturbed one (what was executed)
+            act=act.copy(); act[:6]=act[:6]+DSIG[:6]*DRNG.standard_normal(6)
+        if A.rec: REC['act'].append(act[:7].astype(np.float32))
+        if A.rec_raw:  # --rec_raw PREFIX: raw frames (uint8 256x256, both cameras, as RemoteP sends them), state and executed action at every step; successful episodes with v <= --rec_raw_vmax saved as PREFIX_epN.npz (self-imitation data for a baseline, C23)
+            oc_=pre(preprocess_observation(obs)); RAW.append((np.stack([(oc_[k][0].permute(1,2,0).numpy()*255).round().astype(np.uint8) for k in ('observation.images.image','observation.images.image2')]),oc_['observation.state'][0].numpy().astype(np.float32),act[:7].astype(np.float32)))
+        vcur=0.0
+        if v>0 and not held:
+            gd=float(np.linalg.norm((R.sim.data.site_xpos[R.robots[0].eef_site_id]-R.sim.data.body_xpos[bid])[:2]))
+            if not A.move_obj and R.sim.data.qpos[qa+2]-z0>A.rel: held=True; t_lift=t
+            elif not A.move_obj and A.grel and grip>0 and gd<A.grel: held=True; t_grel=t  # --grel r: belt also lets go once the gripper is closing within r m of the object (it holds it)
+            else:
+                if A.belt=='rand' and br.rand()<dt/A.tau: sign=-sign
+                s=v/100*dt*sign
+                if not (lo<=off+s<=hi): sign=-sign; s=-s
+                if not (lo<=off+s<=hi): s=0.0  # no room at all: the belt stays put
+                off+=s; R.sim.data.qpos[qa+A.axis]+=s; R.sim.data.qvel[va+A.axis]=s/dt; R.sim.forward()
+                vcur=s/dt
+        elif t_lift is None and R.sim.data.qpos[qa+2]-z0>0.005: t_lift=t
+        if A.jump and JP['t'] is None and t_lift is None and not JP['closed']:
+            if act[6]>0: JP['closed']=True
+            else:
+                _jcm,_jtr=[float(x)/100 for x in A.jump.split(',')]; _e=R.sim.data.site_xpos[R.robots[0].eef_site_id]; _o=R.sim.data.body_xpos[bid]
+                if float(np.linalg.norm((_e-_o)[:2]))<_jtr:
+                    _p0=_o[:2].copy(); _oth=[R.sim.data.body_xpos[b_][:2].copy() for k_,b_ in R.obj_body_id.items() if k_!=name]; _u=None
+                    for _th in JRNG.permutation(8)*np.pi/4:
+                        _c=np.array([np.cos(_th),np.sin(_th)])
+                        if all(np.linalg.norm(_p0+_jcm*_c-q_)>=0.08 for q_ in _oth): _u=_c; break
+                    # --jump_frac f (P-DD-mix): the jump is real in a seeded fraction f of episodes, a ghost (recorded, not moved) otherwise
+                    _gh=A.jump_ghost or (A.jump_frac<1.0 and not (np.random.default_rng(A.seed*1000+ep+23).random()<A.jump_frac))
+                    JP.update(t=t,u=None if _u is None else [float(_u[0]),float(_u[1])],p0=[float(x) for x in _p0],ee=[float(x) for x in _e],moved=bool(_u is not None and not _gh))
+                    if JP['moved']:
+                        R.sim.data.qpos[qa:qa+2]+=_jcm*_u; R.sim.data.qvel[va:va+6]=0; R.sim.forward()
+        if A.ff and vcur: act=act.copy(); act[A.axis]+=A.ff*vcur*dt/FF_GAIN  # --ff k: oracle feed-forward, arm co-moves with the belt (k=1: same speed) while the object rides it
+        ee=R.sim.data.site_xpos[R.robots[0].eef_site_id]; dmin=min(dmin,float(np.linalg.norm((ee-R.sim.data.body_xpos[bid])[:2])))
+        if A.trace:
+            # --trace (grounding probe, 2026-11-26): every object's highest rise over the episode, and all hand-object distances at the first close command
+            for k_,b_ in R.obj_body_id.items(): OZ[k_]=max(OZ.get(k_,-9.0),float(R.sim.data.body_xpos[b_][2]))
+            if FCL is None and act[6]>0:
+                e_=R.sim.data.site_xpos[R.robots[0].eef_site_id]; FCL=dict(t=t,d={k_:round(float(np.linalg.norm((R.sim.data.body_xpos[b_]-e_)[:2])),4) for k_,b_ in R.obj_body_id.items()})
+        if A.trace: TR.append([t]+[round(float(x),4) for x in R.sim.data.body_xpos[bid]]+[round(float(x),4) for x in R.sim.data.site_xpos[R.robots[0].eef_site_id]]+[round(float(act[6]),2),round(vcur,3),int(held)]+[round(float(x),5) for x in R.sim.data.qpos[R.robots[0]._ref_gripper_joint_pos_indexes]])  # t, object xyz, hand xyz, gripper command, belt velocity, held, finger joint positions (2)
+        if A.mblur_ms>0: q0_=R.sim.data.qpos.copy()
+        prev=obs; obs,r,term,trunc,info=env.step(act[None]); t+=1
+        if A.mblur_ms>0:
+            # --mblur_ms T (physical motion blur, 2026-11-24): the camera integrates light over an exposure of T ms ending at capture.
+            # Render K sub-frames at states linearly interpolated between the previous and the current control step (50 ms apart),
+            # covering the last T ms (robot arm, wrist camera, gripper and the belt-carried object all move), average them, restore.
+            s1_=R.sim.get_state().flatten().copy(); q1_=R.sim.data.qpos.copy(); acc_={}
+            for k_ in range(A.mblur_k):
+                a_=1.0-(k_/max(A.mblur_k-1,1))*min(A.mblur_ms/(1000*dt),1.0)
+                R.sim.data.qpos[:]=q0_+(q1_-q0_)*a_; R.sim.forward()
+                px_=w._format_raw_obs(R._get_observations(force_update=True))['pixels']
+                for kk_,v_ in px_.items(): acc_[kk_]=acc_.get(kk_,0)+np.asarray(v_,dtype=np.float32)
+            R.sim.set_state_from_flattened(s1_); R.sim.forward()
+            for kk_ in acc_: obs['pixels'][kk_][0]=np.clip(np.round(acc_[kk_]/A.mblur_k),0,255).astype(obs['pixels'][kk_].dtype)
+        if 'final_info' in info:
+            fi=info['final_info']['is_success']; ok|=bool(np.any(fi))
+        if 'is_success' in info: ok|=bool(np.any(info['is_success']))
+        if ok and t_ok is None: t_ok=t
+        done=bool(term[0] or trunc[0])
+    if A.rec_raw and ok and v<=A.rec_raw_vmax and RAW: np.savez_compressed(f'{A.rec_raw}_ep{ep}.npz',img=np.stack([x[0] for x in RAW]),state=np.stack([x[1] for x in RAW]),action=np.stack([x[2] for x in RAW]),task=desc,v=v,t_lift=-1 if t_lift is None else t_lift)
+    rows.append(dict(takeover=TK,retries=RT['n'],ep=ep,v=v,dd=(DD[:] if A.dauto else None),clear=(clear[-1] if A.safe and v>0 else None),ok=bool(ok),t_ok=t_ok,t_lift=t_lift,t=t,acts=acts,holds=holds,ninf=ninf,dmin=dmin,hyb=((HY['calls'],HY['dec']) if A.hyb else None),sel=(SELK if A.sel else None),camth=(CAMTH[-1] if A.campose else None))); print(A.policy,A.task,ep,rows[-1],round(time.time()-t0),flush=True)
+    if A.initpos: rows[-1]['initpos']=IP
+    if A.swappos: rows[-1]['swap']=SW
+    if A.jump: rows[-1]['jump']={k_:v_ for k_,v_ in JP.items() if k_!='closed'}
+    # poi: LIBERO-Goal's objects of interest include fixture regions (no body), skipped (2026-11-28 fix)
+    if A.trace: rows[-1].update(rise={k_:round(OZ[k_]-OZ0[k_],4) for k_ in OZ0},first_close=FCL,target=name,tr=TR,poi={k:[round(float(x),4) for x in R.sim.data.body_xpos[R.obj_body_id[k]]] for k in R.obj_of_interest if k in R.obj_body_id},z0=round(float(z0),4))
+if A.rlrec: np.savez(A.rlrec,img=np.stack(RL['img']),st=np.stack(RL['st']),a0=np.stack(RL['a0']),act=np.stack(RL['act']),ep=np.array(RL['ep']),t=np.array(RL['t']),ok=np.array([r['ok'] for r in rows]),excl=np.array([r['t_lift'] is not None and r['t_lift']<30 for r in rows]),task=A.task,desc=desc)
+if A.rec: np.savez(A.rec,**({'lbl':np.stack(REC['lbl'])} if REC.get('lbl') else {}),**({k:np.stack(REC[k]) for k in ('rF','rlbl','rix','rd')} if REC.get('rF') else {}),**({'tk':np.array(REC['tk'])} if REC.get('tk') else {}),**({k:np.stack(REC[k]) for k in ('xq','tq','vq','aq')} if REC.get('vq') else {}),F=np.stack(REC['F']),st=np.stack(REC['st']),act=np.stack(REC['act']),ep=np.array(REC['ep']),ok=np.array([r['ok'] for r in rows]),task=A.task)
+if A.frames: np.savez_compressed(A.frames,fr=np.stack(FR),ok=rows[0]['ok'],t_ok=rows[0]['t_ok'] or -1)
+A.dev=_dev_req; json.dump(dict(args=vars(A),desc=desc,pi_ms=getattr(P,'ms',None),rows=rows,rate=float(np.mean([r['ok'] for r in rows]))),open(A.out,'w')); print('RATE',np.mean([r['ok'] for r in rows]))

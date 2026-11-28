@@ -1,0 +1,35 @@
+Running streaming inference (/home/team6/llm_cost/hefs/yolov8s.hef):
+  Transform data: true
+    Type:      auto
+    Quantized: true
+Network yolov8s/yolov8s: 5% | 53 | FPS: 52.95 | ETA: 00:00:19
+[F[2KNetwork yolov8s/yolov8s: 10% | 107 | FPS: 53.44 | ETA: 00:00:18
+[F[2KNetwork yolov8s/yolov8s: 15% | 161 | FPS: 53.61 | ETA: 00:00:17
+[F[2KNetwork yolov8s/yolov8s: 20% | 215 | FPS: 53.69 | ETA: 00:00:16
+[F[2KNetwork yolov8s/yolov8s: 25% | 268 | FPS: 53.54 | ETA: 00:00:15
+[F[2KNetwork yolov8s/yolov8s: 30% | 322 | FPS: 53.61 | ETA: 00:00:14
+[F[2KNetwork yolov8s/yolov8s: 35% | 376 | FPS: 53.66 | ETA: 00:00:13
+[F[2KNetwork yolov8s/yolov8s: 40% | 430 | FPS: 53.70 | ETA: 00:00:12
+[F[2KNetwork yolov8s/yolov8s: 45% | 484 | FPS: 53.72 | ETA: 00:00:11
+[F[2KNetwork yolov8s/yolov8s: 50% | 537 | FPS: 53.65 | ETA: 00:00:10
+[F[2KNetwork yolov8s/yolov8s: 55% | 591 | FPS: 53.67 | ETA: 00:00:09
+[F[2KNetwork yolov8s/yolov8s: 60% | 645 | FPS: 53.70 | ETA: 00:00:08
+[F[2KNetwork yolov8s/yolov8s: 65% | 699 | FPS: 53.71 | ETA: 00:00:07
+[F[2KNetwork yolov8s/yolov8s: 70% | 753 | FPS: 53.73 | ETA: 00:00:06
+[F[2KNetwork yolov8s/yolov8s: 75% | 806 | FPS: 53.68 | ETA: 00:00:05
+[F[2KNetwork yolov8s/yolov8s: 80% | 860 | FPS: 53.69 | ETA: 00:00:04
+[F[2KNetwork yolov8s/yolov8s: 85% | 914 | FPS: 53.71 | ETA: 00:00:03
+[F[2KNetwork yolov8s/yolov8s: 90% | 968 | FPS: 53.72 | ETA: 00:00:02
+[F[2KNetwork yolov8s/yolov8s: 95% | 1022 | FPS: 53.73 | ETA: 00:00:01
+[F[2KNetwork yolov8s/yolov8s: 100% | 1074 | FPS: 53.68 | ETA: 00:00:00
+[2K> Inference result:
+ Network group: yolov8s
+    Frames count: 1074
+    FPS: 53.68
+    Send Rate: 527.72 Mbit/s
+    Recv Rate: 524.42 Mbit/s
+
+  Device: 0001:01:00.0
+    Minimum chip temperature: 44.9799C
+    Average chip temperature: 46.4875C
+    Maximum chip temperature: 48.091C

@@ -1,0 +1,6 @@
+Architecture HEF was compiled for: HAILO8L
+Network group name: clip_vit_b_16, Multi Context - Number of contexts: 26
+    Network name: clip_vit_b_16/clip_vit_b_16
+        VStream infos:
+            Input  clip_vit_b_16/input_layer1 UINT8, NHWC(224x224x3)
+            Output clip_vit_b_16/fc1 UINT16, NC(512)

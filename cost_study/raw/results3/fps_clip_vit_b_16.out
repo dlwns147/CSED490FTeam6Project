@@ -1,0 +1,31 @@
+Running streaming inference (/home/team6/llm_cost/hefs/clip_vit_b_16.hef):
+  Transform data: true
+    Type:      auto
+    Quantized: true
+Network clip_vit_b_16/clip_vit_b_16: 5% | 3 | FPS: 3.00 | ETA: 00:00:19
+[F[2KNetwork clip_vit_b_16/clip_vit_b_16: 10% | 7 | FPS: 3.50 | ETA: 00:00:18
+[F[2KNetwork clip_vit_b_16/clip_vit_b_16: 15% | 11 | FPS: 3.66 | ETA: 00:00:17
+[F[2KNetwork clip_vit_b_16/clip_vit_b_16: 20% | 15 | FPS: 3.75 | ETA: 00:00:16
+[F[2KNetwork clip_vit_b_16/clip_vit_b_16: 25% | 19 | FPS: 3.80 | ETA: 00:00:15
+[F[2KNetwork clip_vit_b_16/clip_vit_b_16: 30% | 23 | FPS: 3.83 | ETA: 00:00:14
+[F[2KNetwork clip_vit_b_16/clip_vit_b_16: 35% | 27 | FPS: 3.85 | ETA: 00:00:13
+[F[2KNetwork clip_vit_b_16/clip_vit_b_16: 40% | 31 | FPS: 3.87 | ETA: 00:00:12
+[F[2KNetwork clip_vit_b_16/clip_vit_b_16: 45% | 35 | FPS: 3.89 | ETA: 00:00:11
+[F[2KNetwork clip_vit_b_16/clip_vit_b_16: 50% | 39 | FPS: 3.90 | ETA: 00:00:10
+[F[2KNetwork clip_vit_b_16/clip_vit_b_16: 55% | 43 | FPS: 3.91 | ETA: 00:00:09
+[F[2KNetwork clip_vit_b_16/clip_vit_b_16: 60% | 47 | FPS: 3.91 | ETA: 00:00:08
+[F[2KNetwork clip_vit_b_16/clip_vit_b_16: 65% | 51 | FPS: 3.92 | ETA: 00:00:07
+[F[2KNetwork clip_vit_b_16/clip_vit_b_16: 70% | 55 | FPS: 3.92 | ETA: 00:00:06
+[F[2KNetwork clip_vit_b_16/clip_vit_b_16: 75% | 59 | FPS: 3.93 | ETA: 00:00:05
+[F[2KNetwork clip_vit_b_16/clip_vit_b_16: 80% | 63 | FPS: 3.93 | ETA: 00:00:04
+[F[2KNetwork clip_vit_b_16/clip_vit_b_16: 85% | 67 | FPS: 3.94 | ETA: 00:00:03
+[F[2KNetwork clip_vit_b_16/clip_vit_b_16: 90% | 71 | FPS: 3.94 | ETA: 00:00:02
+[F[2KNetwork clip_vit_b_16/clip_vit_b_16: 95% | 75 | FPS: 3.94 | ETA: 00:00:01
+[F[2KNetwork clip_vit_b_16/clip_vit_b_16: 100% | 79 | FPS: 3.95 | ETA: 00:00:00
+[2K> Inference result:
+ Network group: clip_vit_b_16
+    Frames count: 79
+    FPS: 3.95
+    Send Rate: 4.76 Mbit/s
+    Recv Rate: 0.03 Mbit/s
+

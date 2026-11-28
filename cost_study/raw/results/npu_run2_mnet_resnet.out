@@ -1,0 +1,48 @@
+[>                   ]   0% 00:00:15
+mobilenet_v2_1_0: fps: 0.00
+resnet_v1_50:     fps: 0.00
+[F[2K[F[2K[F[2K[>                   ]   6% 00:00:14
+mobilenet_v2_1_0: fps: 44.87
+resnet_v1_50:     fps: 42.87
+[F[2K[F[2K[F[2K[=>                  ]  13% 00:00:13
+mobilenet_v2_1_0: fps: 44.91
+resnet_v1_50:     fps: 42.91
+[F[2K[F[2K[F[2K[===>                ]  20% 00:00:12
+mobilenet_v2_1_0: fps: 43.26
+resnet_v1_50:     fps: 42.93
+[F[2K[F[2K[F[2K[====>               ]  26% 00:00:11
+mobilenet_v2_1_0: fps: 43.68
+resnet_v1_50:     fps: 42.93
+[F[2K[F[2K[F[2K[=====>              ]  33% 00:00:10
+mobilenet_v2_1_0: fps: 43.94
+resnet_v1_50:     fps: 42.94
+[F[2K[F[2K[F[2K[=======>            ]  40% 00:00:09
+mobilenet_v2_1_0: fps: 43.27
+resnet_v1_50:     fps: 43.11
+[F[2K[F[2K[F[2K[========>           ]  46% 00:00:08
+mobilenet_v2_1_0: fps: 43.51
+resnet_v1_50:     fps: 43.09
+[F[2K[F[2K[F[2K[=========>          ]  53% 00:00:07
+mobilenet_v2_1_0: fps: 43.69
+resnet_v1_50:     fps: 43.07
+[F[2K[F[2K[F[2K[===========>        ]  60% 00:00:06
+mobilenet_v2_1_0: fps: 43.28
+resnet_v1_50:     fps: 43.06
+[F[2K[F[2K[F[2K[============>       ]  66% 00:00:05
+mobilenet_v2_1_0: fps: 43.45
+resnet_v1_50:     fps: 43.05
+[F[2K[F[2K[F[2K[=============>      ]  73% 00:00:04
+mobilenet_v2_1_0: fps: 43.22
+resnet_v1_50:     fps: 43.13
+[F[2K[F[2K[F[2K[===============>    ]  80% 00:00:03
+mobilenet_v2_1_0: fps: 43.28
+resnet_v1_50:     fps: 43.11
+[F[2K[F[2K[F[2K[================>   ]  86% 00:00:02
+mobilenet_v2_1_0: fps: 43.41
+resnet_v1_50:     fps: 43.10
+[F[2K[F[2K[F[2K[=================>  ]  93% 00:00:01
+mobilenet_v2_1_0: fps: 43.16
+resnet_v1_50:     fps: 43.09
+[F[2K[F[2K[F[2K[===================>] 100% 00:00:00
+mobilenet_v2_1_0: fps: 43.29
+resnet_v1_50:     fps: 43.09

@@ -1,0 +1,31 @@
+Running streaming inference (/home/team6/llm_cost/hefs/mobilenet_v2_1.0.hef):
+  Transform data: true
+    Type:      auto
+    Quantized: true
+Network mobilenet_v2_1_0/mobilenet_v2_1_0: 5% | 1738 | FPS: 1736.31 | ETA: 00:00:19
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 10% | 3480 | FPS: 1738.01 | ETA: 00:00:18
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 15% | 5222 | FPS: 1738.60 | ETA: 00:00:17
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 20% | 6964 | FPS: 1739.14 | ETA: 00:00:16
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 25% | 8706 | FPS: 1739.31 | ETA: 00:00:15
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 30% | 10448 | FPS: 1739.51 | ETA: 00:00:14
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 35% | 12180 | FPS: 1738.14 | ETA: 00:00:13
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 40% | 13863 | FPS: 1730.63 | ETA: 00:00:12
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 45% | 15531 | FPS: 1723.45 | ETA: 00:00:11
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 50% | 17233 | FPS: 1720.57 | ETA: 00:00:10
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 55% | 18908 | FPS: 1716.22 | ETA: 00:00:09
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 60% | 20572 | FPS: 1711.72 | ETA: 00:00:08
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 65% | 22276 | FPS: 1710.96 | ETA: 00:00:07
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 70% | 23947 | FPS: 1707.96 | ETA: 00:00:06
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 75% | 25643 | FPS: 1707.04 | ETA: 00:00:05
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 80% | 27385 | FPS: 1709.11 | ETA: 00:00:04
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 85% | 29127 | FPS: 1710.93 | ETA: 00:00:03
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 90% | 30869 | FPS: 1712.56 | ETA: 00:00:02
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 95% | 32611 | FPS: 1714.01 | ETA: 00:00:01
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 100% | 34306 | FPS: 1714.81 | ETA: 00:00:00
+[2K> Inference result:
+ Network group: mobilenet_v2_1_0
+    Frames count: 34306
+    FPS: 1714.81
+    Send Rate: 2065.02 Mbit/s
+    Recv Rate: 13.83 Mbit/s
+

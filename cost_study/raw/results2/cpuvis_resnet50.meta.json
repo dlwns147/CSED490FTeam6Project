@@ -1,0 +1,1 @@
+{"tag": "cpuvis_resnet50", "cmd": "/home/team6/llm_cost/../hailo-venv/bin/python /home/team6/llm_cost/cpu_vision.py resnet50 /home/team6/llm_cost/results2/cpuvis_resnet50.json", "start": 1793951089.1614828, "end": 1793951125.1936028, "status": 0, "maxrss_kB": 985664, "user_s": 127.545811, "sys_s": 0.814504, "cpu_busy_frac": 0.8962048150974814}

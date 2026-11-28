@@ -1,0 +1,160 @@
+<title>Fast Beats Big</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column (~760px) with wide figure panels; numbers set in mono like a lab notebook. */
+:root{
+  --bg:#f6f7f6; --panel:#ffffff; --fg:#17201d; --muted:#5b6762; --line:#d9dfdc;
+  --accent:#0d7a63; --accent-soft:#e2f2ec; --warm:#b45d10; --warm-soft:#fbeee2; --bad:#a3352b;
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",Roboto,Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1513; --panel:#17201d; --fg:#e6ecea; --muted:#9aa8a2; --line:#2b3632;
+  --accent:#4cc9a6; --accent-soft:#163a30; --warm:#f0a35e; --warm-soft:#3a2716; --bad:#ef8a7f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1513; --panel:#17201d; --fg:#e6ecea; --muted:#9aa8a2; --line:#2b3632;
+  --accent:#4cc9a6; --accent-soft:#163a30; --warm:#f0a35e; --warm-soft:#3a2716; --bad:#ef8a7f; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6}
+.wrap{max-width:1040px;margin:0 auto;padding-block:40px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:48px}
+.col{max-width:760px}
+h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.1rem,5vw,3.2rem);font-weight:800;letter-spacing:-.01em}
+h2{font-size:1.55rem;font-weight:700}
+h3{font-size:1.1rem;font-weight:700}
+p{margin:0}
+.eyebrow{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lede{font-size:1.15rem;color:var(--fg);max-width:65ch}
+.muted{color:var(--muted)}
+header{display:flex;flex-direction:column;gap:14px}
+section{display:flex;flex-direction:column;gap:16px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.tile .num{font-family:var(--mono);font-size:1.7rem;font-weight:500;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1.2}
+.tile .num small{font-size:.95rem;color:var(--muted)}
+.tile .lab{font-size:.92rem;color:var(--muted)}
+.find{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.fig{background:#ffffff;border:1px solid var(--line);border-radius:6px;padding:8px;overflow-x:auto}
+.fig img{display:block;width:100%;height:auto;min-width:640px}
+.cap{font-size:.88rem;color:var(--muted);max-width:80ch}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:.93rem;min-width:520px}
+th,td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+td.n,th.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+tr.ours td{background:var(--accent-soft);font-weight:600}
+tr.them td:first-child{color:var(--warm)}
+.chip{display:inline-block;font-family:var(--mono);font-size:.72rem;padding:1px 8px;border-radius:999px;letter-spacing:.04em;white-space:nowrap}
+.go{background:var(--accent-soft);color:var(--accent)}
+.no{background:var(--warm-soft);color:var(--warm)}
+.open{border:1px solid var(--line);color:var(--muted)}
+ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+code{font-family:var(--mono);font-size:.88em}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.rule{border:0;border-top:1px solid var(--line);margin:0}
+footer{font-size:.85rem;color:var(--muted)}
+</style>
+
+<div class="wrap">
+<header class="col">
+  <p class="eyebrow">POSTECH dl_imp · Raspberry Pi 5 + Hailo-8L · LIBERO, moving objects</p>
+  <h1>Fast beats big?</h1>
+  <p class="lede">A robot arm has to pick up an object that slides on a belt. The policy runs on a $100 board. A 0.6B-parameter VLA needs 30 s per decision there, by which time the object has moved. We build a policy that decides in about 35 ms and ask what makes it work on moving objects.</p>
+</header>
+
+<section>
+  <div class="tiles">
+    <div class="tile"><span class="num">49–52% <small>vs 2–4%</small></span><span class="lab">success at 5 cm/s, at real Pi speed: ours vs. SmolVLA</span></div>
+    <div class="tile"><span class="num">9.6 <small>ms/frame</small></span><span class="lab">distilled encoder on the Hailo-8L (teacher: 57.2 ms)</span></div>
+    <div class="tile"><span class="num">35.5 <small>ms</small></span><span class="lab">median per decision, whole policy on the Pi, 8,221 decisions</span></div>
+    <div class="tile"><span class="num">0.31 <small>J</small></span><span class="lab">Pi SoC energy per decision (teacher: 0.74 J)</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="col"><p class="eyebrow">1 · Why speed matters</p><h2>At 30 s per decision, the picture is always stale</h2></div>
+  <div class="fig"><img src="figures/speed.png" alt="Success versus belt speed for SmolVLA at its real Pi latency and for our policy"></div>
+  <p class="cap">SmolVLA at its real Pi latency falls from 44% (still) to 14% at 2.5 cm/s and 2% at 5 cm/s. Our recipe holds 86% at 2.5 cm/s and 62% at 10 cm/s. Even with zero latency and replanning every step (its own setting), SmolVLA scores 74 / 44 / 32% (still / 5 / 10 cm/s) against our 93 / 70 / 56%: +18 to +26 points, all 95% intervals above 0. The gap is speed <i>and</i> fit to this task, not speed alone.</p>
+</section>
+
+<section>
+  <div class="col"><p class="eyebrow">1b · Moving objects, fair comparison</p><h2>Zero latency doesn't save the big model, and doesn't help ours</h2></div>
+  <div class="fig"><img src="figures/belt_curve.png" alt="Success versus belt speed under the standard and the release belt rule, ours versus SmolVLA at zero latency"></div>
+  <div class="fig"><img src="figures/moving.png" alt="Success on still, 5 cm/s and 10 cm/s belts for SmolVLA at zero latency, our recipe at the board's delay and at zero latency, our adopted self-imitation round, and our recipe when the belt releases a gripped bowl"></div>
+  <p class="cap">Same scenes for every bar (scene seeds 1000-4000). SmolVLA with no latency: 74 / 44 / 32%. Ours on the board: 92 / 70 / 56%. Zero latency changes nothing for ours (53% at 10 cm/s), so 10 cm/s is limited by skill. A third self-imitation round lifts 5 cm/s to 75%. If the belt lets go of a bowl once it is gripped, 10 cm/s reaches 74%: the moving numbers here are a lower bound. Under that belt SmolVLA also improves (49 / 50% at 10 / 5 cm/s), and ours still leads by +25 / +28.</p></section>
+
+<section>
+  <div class="col"><p class="eyebrow">2 · The chip</p><h2>On the Hailo-8L, time follows bytes, not compute</h2></div>
+  <div class="fig"><img src="figures/chip_bytes.png" alt="Time per frame against compiled model size for the encoders we compiled"></div>
+  <p class="cap">The chip cannot hold a ResNet-50's weights, so it streams them every frame: time per frame ≈ 0.60 ms per MB of compiled model − 1 ms (r = 0.998, 7 encoders). Halving compute with a 160-px input saves nothing (19.9 vs. 20.5 ms). We predicted 55–60 ms for the 4× model before measuring; it took 57.2 ms. So "smaller" has to mean fewer weights.</p>
+</section>
+
+<section>
+  <div class="col"><p class="eyebrow">3 · Method</p><h2>Shrink by bytes, then learn from your own successes</h2>
+  <ul>
+    <li><b>Byte-budget distillation.</b> A 9.5M-parameter student (ResNet-50 up to stage 3 + a small head) learns the big <code>rn50x4</code> encoder's 7×7×64 features. The policy head runs on the student unchanged. Training with pixel noise up to 3% makes it robust to camera noise.</li>
+    <li><b>Self-imitation.</b> Run the policy on moving objects at the board's real delay, keep the successful episodes, fine-tune on them. One round takes about a minute of training.</li>
+  </ul></div>
+  <div class="fig"><img src="figures/final.png" alt="Success of the deployed encoder, teacher and students on clean, noisy and blurred camera frames"></div>
+  <p class="cap">The noise-trained student matches the teacher on clean frames at a sixth of its chip time and beats it under 2% noise (89 vs. 85 still) and 1.5 px blur (68 vs. 37). A mild-blur student gains another +13 to +20 under blur but loses about 4 points on fast clean objects; the real camera decides which to deploy.</p>
+</section>
+
+<section>
+  <div class="col"><p class="eyebrow">4 · Against related work</p><h2>At the board's delay, data beats execution tricks</h2></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Method (same policy and scenes)</th><th>Source</th><th class="n">delay 2: still / 5 cm/s</th><th class="n">delay 6: still / 5 cm/s</th></tr></thead>
+    <tbody>
+      <tr><td>plain (same extra fine-tuning)</td><td>control</td><td class="n">82 / 67</td><td class="n">78 / 50</td></tr>
+      <tr><td>ACT temporal ensembling</td><td>Zhao et al. 2023</td><td class="n">92 / 64</td><td class="n">88 / 56</td></tr>
+      <tr><td>Bidirectional decoding</td><td>Liu et al. 2024</td><td class="n">82 / 64</td><td class="n">78 / 55</td></tr>
+      <tr><td>Training-time RTC (2 seeds)</td><td>Black et al. 2025</td><td class="n">84 / 64</td><td class="n">81 / 66</td></tr>
+      <tr class="ours"><td>Self-imitation (ours, 3 seeds)</td><td>this work</td><td class="n">92 / 77</td><td class="n">82 / 60</td></tr>
+      <tr><td>Ours + ACT ensembling</td><td>this work</td><td class="n">92 / 72</td><td class="n">90 / 72</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">Success %, belt-collision episodes excluded; n ≈ 40–50 per cell (±14 points). The board's real delay is 2 steps (100 ms). There, self-imitation leads every execution method by 10–13 points on moving objects. Execution methods start to matter only at delay 6 and beyond.</p>
+  <div class="fig"><img src="figures/delay.png" alt="Success against delay, executing the old plan versus stopping to think"></div>
+  <p class="cap">Delay hurts through the arm's own motion: fine up to about 200 ms, then a cliff. Stopping while thinking rescues 600 ms (76% still, 44% at 5 cm/s, against 6% and 2%). Every NPU encoder sits before the cliff.</p>
+</section>
+
+<section>
+  <div class="col"><p class="eyebrow">5 · On the real board</p><h2>The Pi in the loop matches simulation</h2></div>
+  <div class="fig"><img src="figures/pi_loop.png" alt="Success with the policy running on the Pi inside the simulation loop, compared with simulation alone"></div>
+  <p class="cap">The simulator runs on a GPU server and sends camera frames to the Pi over SSH. The Pi runs the encoder on the Hailo-8L and the policy head on its CPU, and each plan arrives after the time the Pi actually took. 8-bit compilation costs nothing measurable (chip cosine 0.998).</p>
+</section>
+
+<section class="col">
+  <p class="eyebrow">6 · What did not work</p><h2>Negative results, each tested against a rule fixed in advance</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Idea</th><th>Result</th><th>Verdict</th></tr></thead>
+    <tbody>
+      <tr><td>Remove all latency: zero delay and replan every step (is speed the bottleneck at 10 cm/s?)</td><td>53-54% vs. 56% on the board (−2 to −3, ~410 episodes per arm); motion still costs 40 points at zero delay. The gap is skill (no moving-object demonstrations), not latency</td><td><span class="chip no">NO-GO</span></td></tr>
+      <tr><td>Aim ahead: give the arm the object's <i>true</i> velocity (upper bound for any motion correction)</td><td>Half co-motion, ~410 episodes per arm: −2.6 at 10 cm/s (−8 to +3), +5.6 at 5 cm/s (+1 to +10); full co-motion −13. Fewer late closes, but more drops. Drops are slide-outs from a grip off the rim</td><td><span class="chip no">NO-GO</span></td></tr>
+      <tr><td>Make motion visible: older frame 4 or 8 steps back</td><td>36–41 vs. 48 at 10 cm/s</td><td><span class="chip no">NO-GO</span></td></tr>
+      <tr><td>Training at the board's delay (training-time RTC)</td><td>equal to control at delay 2; helps only at 6–8</td><td><span class="chip no">not at board delay</span></td></tr>
+      <tr><td>Advantage-weighted self-imitation</td><td>did not replicate across seeds</td><td><span class="chip no">NO-GO</span></td></tr>
+      <tr><td>Strong-blur student</td><td>loses item identity on LIBERO-Object (30 vs. 93)</td><td><span class="chip no">withdrawn</span></td></tr>
+      <tr><td>Mild-blur student</td><td>+13 / +20 under blur, −4 on fast clean objects</td><td><span class="chip open">camera decides</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="col">
+  <p class="eyebrow">7 · Takeaways</p><h2>What the hypotheses turned into</h2>
+  <ul>
+    <li><b>"Smaller is better when things move" holds only across the extremes.</b> A 30 s model collapses with speed; among NPU encoders all are fast enough, so choose for robustness and bytes.</li>
+    <li><b>Training at the board's conditions helps through data, not delay.</b> Self-imitation gives +15 at 5 cm/s; delay-specific training does not matter at 100 ms.</li>
+    <li><b>At 10 cm/s the policy lacks the skill, not the speed.</b> Zero delay and replanning every step change nothing (−2 to −3). Even with zero latency it beats SmolVLA by 18-26 points.</li>
+    <li><b>More of its own data helps, but only at speeds it already handles.</b> A third self-imitation round on episodes up to 7.5 cm/s adds +5 at 5 cm/s (70 → 75); also imitating the 10 cm/s successes costs 6 points there.</li>
+    <li><b>The moving-object numbers are a lower bound.</b> The simulated belt keeps pushing a bowl that is already gripped; releasing it at the close lifts 10 cm/s from 56% to 74%.</li>
+  </ul>
+  <p class="muted"><span class="chip open">open</span> Measure blur and noise on the real Pi camera. It now decides two things: noise-only vs. mild-blur student, and the new head vs. the previous one (the third self-imitation round matches it under 2% noise but loses 6 points under 1.5 px blur on still objects).</p>
+</section>
+
+<hr class="rule">
+<footer class="col">Simulation: LIBERO-Spatial and LIBERO-Object, 20 Hz, belt at 0–10 cm/s within ±5 cm, strict 3 cm lift. Success % pooled over training seeds and 2–4 scene seeds, 95% intervals on the figures. Hardware: Raspberry Pi 5 with a Hailo-8L NPU. Results as of 17 Nov 2026.</footer>
+</div>

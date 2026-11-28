@@ -1,0 +1,12 @@
+<section id="limit">
+<h2>What limits 10 cm/s: skill, not speed</h2>
+<table>
+<tr><th style="width:52%">Setting at 10 cm/s (≈410 episodes each)</th><th style="width:16%">Success</th><th style="width:32%">vs. board</th></tr>
+<tr><td>Board: 100 ms delay, 8-step chunks</td><td>56%</td><td>-</td></tr>
+<tr><td>Zero inference delay</td><td>53%</td><td>−3 [−8, +2]</td></tr>
+<tr><td>Zero delay, replan every step</td><td>54%</td><td>−2 [−9, +4]</td></tr>
+<tr><td>Belt lets go of a gripped bowl</td><td>74%</td><td>+18 [+13, +23]</td></tr>
+</table>
+<p>Latency is not the bottleneck, and neither is gripper speed: a 4× faster gripper, even with a retrained policy, loses 6 points. The simulated belt keeps pushing a gripped bowl, so moving-object numbers are a lower bound.</p>
+<aside>Our small model is already fast enough. What is missing is moving-object grasp skill, plus a harsh belt model.</aside>
+</section>

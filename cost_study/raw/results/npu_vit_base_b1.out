@@ -1,0 +1,31 @@
+Running streaming inference (/home/team6/llm_cost/hefs/vit_base.hef):
+  Transform data: true
+    Type:      auto
+    Quantized: true
+Network vit_base/vit_base: 5% | 8 | FPS: 7.99 | ETA: 00:00:19
+[F[2KNetwork vit_base/vit_base: 10% | 17 | FPS: 8.49 | ETA: 00:00:18
+[F[2KNetwork vit_base/vit_base: 15% | 25 | FPS: 8.32 | ETA: 00:00:17
+[F[2KNetwork vit_base/vit_base: 20% | 34 | FPS: 8.49 | ETA: 00:00:16
+[F[2KNetwork vit_base/vit_base: 25% | 43 | FPS: 8.59 | ETA: 00:00:15
+[F[2KNetwork vit_base/vit_base: 30% | 51 | FPS: 8.49 | ETA: 00:00:14
+[F[2KNetwork vit_base/vit_base: 35% | 60 | FPS: 8.56 | ETA: 00:00:13
+[F[2KNetwork vit_base/vit_base: 40% | 69 | FPS: 8.62 | ETA: 00:00:12
+[F[2KNetwork vit_base/vit_base: 45% | 77 | FPS: 8.55 | ETA: 00:00:11
+[F[2KNetwork vit_base/vit_base: 50% | 86 | FPS: 8.59 | ETA: 00:00:10
+[F[2KNetwork vit_base/vit_base: 55% | 95 | FPS: 8.63 | ETA: 00:00:09
+[F[2KNetwork vit_base/vit_base: 60% | 103 | FPS: 8.57 | ETA: 00:00:08
+[F[2KNetwork vit_base/vit_base: 65% | 112 | FPS: 8.61 | ETA: 00:00:07
+[F[2KNetwork vit_base/vit_base: 70% | 120 | FPS: 8.56 | ETA: 00:00:06
+[F[2KNetwork vit_base/vit_base: 75% | 129 | FPS: 8.59 | ETA: 00:00:05
+[F[2KNetwork vit_base/vit_base: 80% | 138 | FPS: 8.62 | ETA: 00:00:04
+[F[2KNetwork vit_base/vit_base: 85% | 146 | FPS: 8.58 | ETA: 00:00:03
+[F[2KNetwork vit_base/vit_base: 90% | 155 | FPS: 8.60 | ETA: 00:00:02
+[F[2KNetwork vit_base/vit_base: 95% | 164 | FPS: 8.62 | ETA: 00:00:01
+[F[2KNetwork vit_base/vit_base: 100% | 172 | FPS: 8.60 | ETA: 00:00:00
+[2K> Inference result:
+ Network group: vit_base
+    Frames count: 172
+    FPS: 8.60
+    Send Rate: 10.36 Mbit/s
+    Recv Rate: 0.07 Mbit/s
+

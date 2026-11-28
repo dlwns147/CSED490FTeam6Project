@@ -1,0 +1,1 @@
+{"tag": "cpuvis_vit_tiny", "cmd": "/home/team6/llm_cost/../hailo-venv/bin/python /home/team6/llm_cost/cpu_vision.py vit_tiny /home/team6/llm_cost/results/cpuvis_vit_tiny.json", "start": 1793947366.6752892, "end": 1793947391.4986482, "status": 256, "maxrss_kB": 548032, "user_s": 83.918669, "sys_s": 0.531586, "cpu_busy_frac": 0.8544794920890859}

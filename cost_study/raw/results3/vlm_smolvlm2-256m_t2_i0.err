@@ -1,0 +1,37 @@
+0.00.592.465 I cmn          init: llama threadpool init, n_threads = 2
+0.00.674.920 I mtmd_cli_context: chat template example:
+<|im_start|>You are a helpful assistant
+
+User: Hello<end_of_utterance>
+Assistant: Hi there<end_of_utterance>
+User: How are you?<end_of_utterance>
+Assistant:
+0.00.674.926 I main: loading model: /home/team6/llm_cost/vlm/SmolVLM2-256M-Video-Instruct-Q8_0.gguf
+0.00.675.009 W WARN: This is an experimental CLI for testing multimodal capability.
+0.00.675.010 W       For normal use cases, please use the standard llama-cli
+0.00.836.338 I encoding mtmd batch, n_chunks = 1 (done = 1, total = 27)
+0.05.695.059 I mtmd batch encoding done in 4858 ms
+0.05.854.960 I encoding mtmd batch, n_chunks = 1 (done = 3, total = 27)
+0.10.706.753 I mtmd batch encoding done in 4852 ms
+0.10.883.002 I encoding mtmd batch, n_chunks = 1 (done = 5, total = 27)
+0.15.757.912 I mtmd batch encoding done in 4875 ms
+0.15.952.499 I encoding mtmd batch, n_chunks = 1 (done = 7, total = 27)
+0.20.816.045 I mtmd batch encoding done in 4863 ms
+0.21.034.687 I encoding mtmd batch, n_chunks = 1 (done = 9, total = 27)
+0.25.901.613 I mtmd batch encoding done in 4867 ms
+0.26.132.971 I encoding mtmd batch, n_chunks = 1 (done = 11, total = 27)
+0.30.993.000 I mtmd batch encoding done in 4860 ms
+0.31.243.937 I encoding mtmd batch, n_chunks = 1 (done = 13, total = 27)
+0.36.110.242 I mtmd batch encoding done in 4866 ms
+0.36.378.945 I encoding mtmd batch, n_chunks = 1 (done = 15, total = 27)
+0.41.249.294 I mtmd batch encoding done in 4870 ms
+0.41.545.265 I encoding mtmd batch, n_chunks = 1 (done = 17, total = 27)
+0.46.447.309 I mtmd batch encoding done in 4902 ms
+0.46.756.751 I encoding mtmd batch, n_chunks = 1 (done = 19, total = 27)
+0.51.663.352 I mtmd batch encoding done in 4907 ms
+0.51.988.112 I encoding mtmd batch, n_chunks = 1 (done = 21, total = 27)
+0.56.854.499 I mtmd batch encoding done in 4867 ms
+0.57.195.961 I encoding mtmd batch, n_chunks = 1 (done = 23, total = 27)
+1.02.073.711 I mtmd batch encoding done in 4878 ms
+1.02.445.633 I encoding mtmd batch, n_chunks = 1 (done = 25, total = 27)
+1.07.317.278 I mtmd batch encoding done in 4871 ms

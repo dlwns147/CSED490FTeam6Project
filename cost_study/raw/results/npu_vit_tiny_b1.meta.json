@@ -1,0 +1,1 @@
+{"tag": "npu_vit_tiny_b1", "cmd": "hailortcli run /home/team6/llm_cost/hefs/vit_tiny.hef -t 20 --batch-size 1", "start": 1793947130.6412327, "end": 1793947151.04959, "status": 0, "maxrss_kB": 48112, "user_s": 0.284493, "sys_s": 0.105859, "cpu_busy_frac": 0.007117437722419906}

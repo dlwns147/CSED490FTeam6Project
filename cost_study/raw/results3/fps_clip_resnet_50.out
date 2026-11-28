@@ -1,0 +1,31 @@
+Running streaming inference (/home/team6/llm_cost/hefs/clip_resnet_50.hef):
+  Transform data: true
+    Type:      auto
+    Quantized: true
+Network clip_resnet_50/clip_resnet_50: 5% | 28 | FPS: 28.00 | ETA: 00:00:19
+[F[2KNetwork clip_resnet_50/clip_resnet_50: 10% | 56 | FPS: 27.98 | ETA: 00:00:18
+[F[2KNetwork clip_resnet_50/clip_resnet_50: 15% | 84 | FPS: 27.98 | ETA: 00:00:17
+[F[2KNetwork clip_resnet_50/clip_resnet_50: 20% | 112 | FPS: 27.98 | ETA: 00:00:16
+[F[2KNetwork clip_resnet_50/clip_resnet_50: 25% | 140 | FPS: 27.98 | ETA: 00:00:15
+[F[2KNetwork clip_resnet_50/clip_resnet_50: 30% | 168 | FPS: 27.98 | ETA: 00:00:14
+[F[2KNetwork clip_resnet_50/clip_resnet_50: 35% | 196 | FPS: 27.97 | ETA: 00:00:13
+[F[2KNetwork clip_resnet_50/clip_resnet_50: 40% | 224 | FPS: 27.97 | ETA: 00:00:12
+[F[2KNetwork clip_resnet_50/clip_resnet_50: 45% | 252 | FPS: 27.97 | ETA: 00:00:11
+[F[2KNetwork clip_resnet_50/clip_resnet_50: 50% | 280 | FPS: 27.97 | ETA: 00:00:10
+[F[2KNetwork clip_resnet_50/clip_resnet_50: 55% | 309 | FPS: 28.06 | ETA: 00:00:09
+[F[2KNetwork clip_resnet_50/clip_resnet_50: 60% | 337 | FPS: 28.06 | ETA: 00:00:08
+[F[2KNetwork clip_resnet_50/clip_resnet_50: 65% | 365 | FPS: 28.05 | ETA: 00:00:07
+[F[2KNetwork clip_resnet_50/clip_resnet_50: 70% | 393 | FPS: 28.04 | ETA: 00:00:06
+[F[2KNetwork clip_resnet_50/clip_resnet_50: 75% | 421 | FPS: 28.04 | ETA: 00:00:05
+[F[2KNetwork clip_resnet_50/clip_resnet_50: 80% | 449 | FPS: 28.04 | ETA: 00:00:04
+[F[2KNetwork clip_resnet_50/clip_resnet_50: 85% | 477 | FPS: 28.03 | ETA: 00:00:03
+[F[2KNetwork clip_resnet_50/clip_resnet_50: 90% | 505 | FPS: 28.03 | ETA: 00:00:02
+[F[2KNetwork clip_resnet_50/clip_resnet_50: 95% | 533 | FPS: 28.03 | ETA: 00:00:01
+[F[2KNetwork clip_resnet_50/clip_resnet_50: 100% | 561 | FPS: 28.04 | ETA: 00:00:00
+[2K> Inference result:
+ Network group: clip_resnet_50
+    Frames count: 561
+    FPS: 28.05
+    Send Rate: 33.78 Mbit/s
+    Recv Rate: 0.23 Mbit/s
+

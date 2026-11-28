@@ -1,0 +1,1 @@
+{"suite": "libero_spatial", "task": 0, "desc": "pick up the black bowl between the plate and the ramekin and place it on the plate", "succ": [true, false, true, false, true, true, false, false, false, true], "rate": 0.5, "exec": 8}

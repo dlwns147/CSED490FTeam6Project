@@ -1,0 +1,16 @@
+# local secrets / access details (never commit)
+pi.env
+*.local.md
+*.key
+id_*
+# large binaries
+demo/*.npz
+*.pt
+*.hef
+*.har
+*.onnx
+# python / tool noise
+__pycache__/
+*.pyc
+acceleras.log
+hailo_sdk*.log

@@ -1,0 +1,1 @@
+{"tag": "fps_clip_vit_b_16", "cmd": "hailortcli run /home/team6/llm_cost/hefs/clip_vit_b_16.hef -t 20", "start": 1793997864.6557424, "end": 1793997890.6669939, "status": 0, "maxrss_kB": 490480, "user_s": 1.9771869999999998, "sys_s": 0.50122, "cpu_busy_frac": 0.02695158340552506}

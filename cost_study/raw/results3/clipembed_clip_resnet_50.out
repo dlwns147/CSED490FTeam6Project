@@ -1,0 +1,1 @@
+input clip_resnet_50/input_layer1 (224, 224, 3) [('clip_resnet_50/conv59', (1, 1, 1024))]

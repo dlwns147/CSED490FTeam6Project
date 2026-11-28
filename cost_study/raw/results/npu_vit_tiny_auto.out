@@ -1,0 +1,35 @@
+Running streaming inference (/home/team6/llm_cost/hefs/vit_tiny.hef):
+  Transform data: true
+    Type:      auto
+    Quantized: true
+Network vit_tiny/vit_tiny: 5% | 49 | FPS: 48.95 | ETA: 00:00:19
+[F[2KNetwork vit_tiny/vit_tiny: 10% | 99 | FPS: 49.46 | ETA: 00:00:18
+[F[2KNetwork vit_tiny/vit_tiny: 15% | 149 | FPS: 49.62 | ETA: 00:00:17
+[F[2KNetwork vit_tiny/vit_tiny: 20% | 199 | FPS: 49.70 | ETA: 00:00:16
+[F[2KNetwork vit_tiny/vit_tiny: 25% | 249 | FPS: 49.75 | ETA: 00:00:15
+[F[2KNetwork vit_tiny/vit_tiny: 30% | 299 | FPS: 49.79 | ETA: 00:00:14
+[F[2KNetwork vit_tiny/vit_tiny: 35% | 349 | FPS: 49.81 | ETA: 00:00:13
+[F[2KNetwork vit_tiny/vit_tiny: 40% | 398 | FPS: 49.70 | ETA: 00:00:12
+[F[2KNetwork vit_tiny/vit_tiny: 45% | 448 | FPS: 49.73 | ETA: 00:00:11
+[F[2KNetwork vit_tiny/vit_tiny: 50% | 498 | FPS: 49.75 | ETA: 00:00:10
+[F[2KNetwork vit_tiny/vit_tiny: 55% | 548 | FPS: 49.77 | ETA: 00:00:09
+[F[2KNetwork vit_tiny/vit_tiny: 60% | 598 | FPS: 49.78 | ETA: 00:00:08
+[F[2KNetwork vit_tiny/vit_tiny: 65% | 648 | FPS: 49.80 | ETA: 00:00:07
+[F[2KNetwork vit_tiny/vit_tiny: 70% | 698 | FPS: 49.81 | ETA: 00:00:06
+[F[2KNetwork vit_tiny/vit_tiny: 75% | 748 | FPS: 49.82 | ETA: 00:00:05
+[F[2KNetwork vit_tiny/vit_tiny: 80% | 797 | FPS: 49.76 | ETA: 00:00:04
+[F[2KNetwork vit_tiny/vit_tiny: 85% | 847 | FPS: 49.77 | ETA: 00:00:03
+[F[2KNetwork vit_tiny/vit_tiny: 90% | 897 | FPS: 49.78 | ETA: 00:00:02
+[F[2KNetwork vit_tiny/vit_tiny: 95% | 947 | FPS: 49.79 | ETA: 00:00:01
+[F[2KNetwork vit_tiny/vit_tiny: 100% | 996 | FPS: 49.80 | ETA: 00:00:00
+[2K> Inference result:
+ Network group: vit_tiny
+    Frames count: 996
+    FPS: 49.80
+    Send Rate: 59.97 Mbit/s
+    Recv Rate: 0.40 Mbit/s
+
+  Device: 0001:01:00.0
+    Minimum chip temperature: 46.5734C
+    Average chip temperature: 47.2429C
+    Maximum chip temperature: 48.3439C

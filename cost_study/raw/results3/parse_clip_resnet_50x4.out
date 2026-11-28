@@ -1,0 +1,6 @@
+Architecture HEF was compiled for: HAILO8L
+Network group name: clip_resnet_50x4, Multi Context - Number of contexts: 14
+    Network name: clip_resnet_50x4/clip_resnet_50x4
+        VStream infos:
+            Input  clip_resnet_50x4/input_layer1 UINT8, NHWC(288x288x3)
+            Output clip_resnet_50x4/conv89 UINT8, FCR(1x1x640)

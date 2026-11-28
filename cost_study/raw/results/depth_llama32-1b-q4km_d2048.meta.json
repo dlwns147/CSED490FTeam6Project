@@ -1,0 +1,1 @@
+{"tag": "depth_llama32-1b-q4km_d2048", "cmd": "/home/team6/llm_cost/llama.cpp/build/bin/llama-bench -m /home/team6/llm_cost/models/llama32-1b-q4km.gguf -p 0 -n 32 -t 4 -r 1 -d 2048 -o jsonl", "start": 1793949067.1918912, "end": 1793949101.640454, "status": 0, "maxrss_kB": 1835312, "user_s": 127.37893, "sys_s": 0.335628, "cpu_busy_frac": 0.9329219600725953}

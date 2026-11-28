@@ -1,0 +1,19 @@
+Running streaming inference (/home/team6/llm_cost/hefs/resnet_v1_50.hef):
+  Transform data: true
+    Type:      auto
+    Quantized: true
+Network resnet_v1_50/resnet_v1_50: 10% | 47 | HW Latency: 15.29 ms | ETA: 00:00:09
+[F[2KNetwork resnet_v1_50/resnet_v1_50: 20% | 95 | HW Latency: 15.27 ms | ETA: 00:00:08
+[F[2KNetwork resnet_v1_50/resnet_v1_50: 30% | 143 | HW Latency: 15.26 ms | ETA: 00:00:07
+[F[2KNetwork resnet_v1_50/resnet_v1_50: 40% | 191 | HW Latency: 15.25 ms | ETA: 00:00:06
+[F[2KNetwork resnet_v1_50/resnet_v1_50: 50% | 238 | HW Latency: 15.25 ms | ETA: 00:00:05
+[F[2KNetwork resnet_v1_50/resnet_v1_50: 60% | 286 | HW Latency: 15.25 ms | ETA: 00:00:04
+[F[2KNetwork resnet_v1_50/resnet_v1_50: 70% | 334 | HW Latency: 15.25 ms | ETA: 00:00:03
+[F[2KNetwork resnet_v1_50/resnet_v1_50: 80% | 381 | HW Latency: 15.25 ms | ETA: 00:00:02
+[F[2KNetwork resnet_v1_50/resnet_v1_50: 90% | 429 | HW Latency: 15.25 ms | ETA: 00:00:01
+[F[2KNetwork resnet_v1_50/resnet_v1_50: 100% | 476 | HW Latency: 15.25 ms | ETA: 00:00:00
+[2K> Inference result:
+ Network group: resnet_v1_50
+    Frames count: 476
+    HW Latency: 15.25 ms
+

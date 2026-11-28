@@ -1,0 +1,2 @@
+0.00.007.491 I llama_completion: llama backend init
+0.00.016.438 I llama_completion: load the model and apply lora adapter, if any

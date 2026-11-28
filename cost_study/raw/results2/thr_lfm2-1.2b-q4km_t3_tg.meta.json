@@ -1,0 +1,1 @@
+{"tag": "thr_lfm2-1.2b-q4km_t3_tg", "cmd": "/home/team6/llm_cost/llama.cpp/build/bin/llama-bench -m /home/team6/llm_cost/models/lfm2-1.2b-q4km.gguf -p 0 -n 64 -t 3 -r 2 -d 0 -o jsonl", "start": 1793952495.0296407, "end": 1793952504.6422899, "status": 0, "maxrss_kB": 1458448, "user_s": 24.966141, "sys_s": 0.187805, "cpu_busy_frac": 0.6642335766423357}

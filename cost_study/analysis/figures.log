@@ -1,0 +1,28 @@
+MODEL TABLE
+{'model': 'Qwen3 0.6B Q4', 'GB': 0.397, 'tg': 28.15, 'tgxGB': 11.167, 'cold': 6.058, 'warm': 1.164, 'rssGB': 1.007, 'W': 7.884, 'J': 0.28, 'pp': 145.8}
+{'model': 'Llama 3.2 1B Q4', 'GB': 0.808, 'tg': 14.385, 'tgxGB': 11.619, 'cold': 11.482, 'warm': 2.622, 'rssGB': 1.628, 'W': 7.956, 'J': 0.556, 'pp': 72.69}
+{'model': 'Llama 3.2 1B Q8', 'GB': 1.321, 'tg': 8.78, 'tgxGB': 11.599, 'cold': 17.979, 'warm': 2.515, 'rssGB': 2.584, 'W': 6.855, 'J': 0.792, 'pp': 44.8}
+{'model': 'LFM2 1.2B Q4', 'GB': 0.731, 'tg': 15.77, 'tgxGB': 11.526, 'cold': 10.841, 'warm': 2.187, 'rssGB': 1.407, 'W': 6.893, 'J': 0.442, 'pp': 71.46}
+{'model': 'Llama 3.2 3B Q4', 'GB': 2.019, 'tg': 5.89, 'tgxGB': 11.894, 'cold': 29.864, 'warm': 6.069, 'rssGB': 4.041, 'W': 7.865, 'J': 1.331, 'pp': 26.05}
+{'model': 'Llama 3.1 8B Q4', 'GB': 4.921, 'tg': 2.4, 'tgxGB': 11.81, 'cold': 76.173, 'warm': 94.286, 'rssGB': 7.455, 'W': 7.236, 'J': 3.04, 'pp': 9.0}
+mean GB/s 11.602524669813333 11.167259036799999 11.89413462944
+DEPTH {"('llama32-1b-q4km', 4)": [14.53, 8.76, 5.13], "('llama32-1b-q4km', 2)": [15.43, 6.98, 3.61], "('lfm2-1.2b-q4km', 4)": [15.84, 12.73, 8.93], "('lfm2-1.2b-q4km', 2)": [17.09, 11.46, 7.24]}
+llama32-1b-q4km 4 slope us/tok 22.1 39.5
+llama32-1b-q4km 2 slope us/tok 38.3 65.4
+lfm2-1.2b-q4km 4 slope us/tok 7.5 16.3
+lfm2-1.2b-q4km 2 slope us/tok 14.0 24.8
+VISION
+{'model': 'MobileNetV2', 'params_M': 3.505, 'GMAC': 0.301, 'cpu_fps': 67.745, 'npu_fps': 1739.4, 'ratio': 25.676, 'cpu_W': 8.466, 'cpu_J': 0.125, 'npu_host_W': 2.376, 'npu_J_15': 0.002, 'npu_J_5': 0.004, 'J_ratio_15': 56.084, 'J_ratio_5': 29.471, 'cpu_GMACs': 20.376, 'npu_GMACs': 523.167, 'host_busy': 0.053, 'Tmax_cpu': 64.2}
+{'model': 'ViT-Tiny', 'params_M': 5.717, 'GMAC': 1.164, 'cpu_fps': 25.411, 'npu_fps': 49.8, 'ratio': 1.96, 'cpu_W': 8.92, 'cpu_J': 0.351, 'npu_host_W': 2.299, 'npu_J_15': 0.076, 'npu_J_5': 0.147, 'J_ratio_15': 4.601, 'J_ratio_5': 2.395, 'cpu_GMACs': 29.585, 'npu_GMACs': 57.981, 'host_busy': 0.007, 'Tmax_cpu': 75.2}
+{'model': 'ResNet-50', 'params_M': 25.557, 'GMAC': 4.089, 'cpu_fps': 9.632, 'npu_fps': 47.55, 'ratio': 4.937, 'cpu_W': 9.068, 'cpu_J': 0.941, 'npu_host_W': 2.318, 'npu_J_15': 0.08, 'npu_J_5': 0.154, 'J_ratio_15': 11.724, 'J_ratio_5': 6.117, 'cpu_GMACs': 39.387, 'npu_GMACs': 194.441, 'host_busy': 0.01, 'Tmax_cpu': 73.0}
+{'model': 'ViT-Small', 'params_M': 22.051, 'GMAC': 4.42, 'cpu_fps': 8.823, 'npu_fps': 27.2, 'ratio': 3.083, 'cpu_W': 10.093, 'cpu_J': 1.144, 'npu_host_W': 2.361, 'npu_J_15': 0.142, 'npu_J_5': 0.271, 'J_ratio_15': 8.059, 'J_ratio_5': 4.227, 'cpu_GMACs': 38.998, 'npu_GMACs': 120.225, 'host_busy': 0.012, 'Tmax_cpu': 78.5}
+{'model': 'ViT-Base', 'params_M': 86.568, 'GMAC': 17.206, 'cpu_fps': 2.631, 'npu_fps': 8.6, 'ratio': 3.269, 'cpu_W': 10.19, 'cpu_J': 3.873, 'npu_host_W': 2.285, 'npu_J_15': 0.44, 'npu_J_5': 0.847, 'J_ratio_15': 8.801, 'J_ratio_5': 4.572, 'cpu_GMACs': 45.268, 'npu_GMACs': 147.973, 'host_busy': 0.016, 'Tmax_cpu': 80.1}
+THREADS peak
+qwen3-0.6b-q4km [20.37, 29.8, 28.79, 28.63] [0.255, 0.234, 0.257, 0.268] t2 x GB 11.82 t2 vs t4 speed 0.041 energy -0.127
+lfm2-1.2b-q4km [12.0, 16.96, 16.43, 15.88] [0.455, 0.42, 0.45, 0.484] t2 x GB 12.39 t2 vs t4 speed 0.068 energy -0.132
+llama32-3b-q4km [4.33, 6.29, 6.04, 5.89] [1.282, 1.133, 1.258, 1.292] t2 x GB 12.7 t2 vs t4 speed 0.068 energy -0.123
+1B t2/t4 0.08259073467408151 -0.156942307215317
+1B 1.5t2 vs default -0.19470509682148973 -0.37546004831075086
+1.8t2 -0.05534585040378348 -0.25963143741055994
+pp 1.5t4 vs 2.4t4 -0.3574135014216746 -0.28126862713790346
+t1 per GHz [4.45, 4.42, 4.37, 4.35]

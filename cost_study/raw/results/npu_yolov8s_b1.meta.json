@@ -1,0 +1,1 @@
+{"tag": "npu_yolov8s_b1", "cmd": "hailortcli run /home/team6/llm_cost/hefs/yolov8s.hef -t 20 --batch-size 1", "start": 1793947077.635988, "end": 1793947098.048027, "status": 0, "maxrss_kB": 66384, "user_s": 4.993652, "sys_s": 0.42536799999999997, "cpu_busy_frac": 0.06886374815543528}

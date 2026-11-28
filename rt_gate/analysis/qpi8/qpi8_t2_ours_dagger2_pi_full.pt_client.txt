@@ -1,0 +1,1 @@
+window 1795745771.67 1795745951.72 decisions 1985 median enc-now 15.8 enc-prev 19.2 head 34.2 ms

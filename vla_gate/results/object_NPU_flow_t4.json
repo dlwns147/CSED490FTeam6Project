@@ -1,0 +1,1 @@
+{"suite": "libero_object", "task": 4, "desc": "pick up the ketchup and place it in the basket", "succ": [true, true, false, true, false, true, false, true, true, true], "rate": 0.7, "exec": 8}

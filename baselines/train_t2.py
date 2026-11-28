@@ -1,0 +1,187 @@
+# T2 (perception vs. control): train our flow head from scratch on the LIBERO-Spatial demos only, with either our encoder's features
+# (rn50x4 teacher features, which the x4dn3 student reproduces on the NPU) or pi0.5's image features (extract_pi05_feat.py).
+# Same head, recipe and iterations as enc_sweep/train_enc.py; only the feature source (and the Spatial-only subset) changes.
+# Optional --dagger RECS: also train on recorded rollouts whose action targets are pi0.5's labels ('lbl' from --label_rport), 50/50.
+#   python train_t2.py --feat ours|pi05 [--dagger '/path/*.npz'] --out NAME.pt [--dev cuda:N]
+import os,sys,glob,argparse,time,json,numpy as np,pandas as pd,torch,torch.nn as nn
+os.environ['MODE']='flow'; sys.path.insert(0,'/NAS/SJ/POSTECH/dl_imp/project/vla_gate'); sys.path.insert(0,'/NAS/SJ/POSTECH/dl_imp/project/enc_sweep')
+from train_sp import SpPolicy; import open_clip
+a=argparse.ArgumentParser(); a.add_argument('--feat',choices=['ours','pi05','rn50l3','rn50x4h'],required=True); a.add_argument('--dagger',default=''); a.add_argument('--dagger_lbl',choices=['teacher','self','self_ok'],default='teacher'); a.add_argument('--rmd_budget',type=int,default=0); a.add_argument('--rmd_lbl',choices=['teacher','analytic'],default='teacher'); a.add_argument('--out',required=True)
+a.add_argument('--dev',default='cuda:1'); a.add_argument('--txt_aug',default=''); a.add_argument('--suite',choices=['spatial','object','goal','both','ten','all'],default='spatial'); a.add_argument('--mix',choices=['half','uniform'],default='half'); a.add_argument('--stitch',type=int,default=0); a.add_argument('--w',type=int,default=1024); a.add_argument('--succ_only',type=int,default=0); a.add_argument('--fail_balance',type=int,default=0); a.add_argument('--space',choices=['own','teacher'],default='own'); a.add_argument('--dlbl',choices=['token','vel','both'],default='token'); a.add_argument('--aug_feat',default=''); a.add_argument('--blocks',type=int,default=4); a.add_argument('--iters',type=int,default=60000); a.add_argument('--seed',type=int,default=0); A=a.parse_args()
+torch.manual_seed(A.seed); np.random.seed(A.seed); dev=A.dev; S='/SSD/dl_imp_vla'; D=S+'/data/lerobot_libero'; K,H=2,16
+df=pd.concat([pd.read_parquet(f,columns=['observation.state','action','episode_index','index','task_index','frame_index']) for f in sorted(glob.glob(D+'/data/chunk-*/file-*.parquet'))]).sort_values('index').reset_index(drop=True)
+names=list(pd.read_parquet(D+'/meta/tasks.parquet').sort_values('task_index').index)
+SP=[i for i,n in enumerate(names) if n.startswith('pick up the black bowl') and 'place it on the plate' in n]
+IJ='/NAS/SJ/POSTECH/dl_imp/project/baselines/data/'+{'spatial':'spatial','object':'object','both':'object','goal':'goal','ten':'libero10','all':'object'}[A.suite]+'_instructions.json'
+if A.suite=='spatial':
+    M=np.load(f'{S}/turbo_ft/spatial_meta.npy',allow_pickle=True).item(); eps=list(M['episodes'])
+    rows=np.concatenate([np.where(df.episode_index.values==e)[0] for e in eps])   # same order as decode_spatial.py
+else:
+    # --suite object (LIBERO-Object replication, 2026-11-23): the episodes of the 10 Object tasks, in dataset order
+    # --suite both (one head for both suites, 2026-11-24): Spatial episodes (decode order) followed by the Object rows
+    IJO='/NAS/SJ/POSTECH/dl_imp/project/baselines/data/'+{'goal':'goal','ten':'libero10'}.get(A.suite,'object')+'_instructions.json'  # --suite goal (2026-11-25) / ten (LIBERO-10, 2026-11-26): further-suite replications
+    OBJ={names.index(v) for v in json.load(open(IJO)).values()}
+    if A.suite=='all':
+        # --suite all (one on-board head for all four suites, 2026-11-26): Spatial (decode order), then Object + Goal + LIBERO-10 rows
+        for j_ in ('goal','libero10'): OBJ|={names.index(v) for v in json.load(open(f'/NAS/SJ/POSTECH/dl_imp/project/baselines/data/{j_}_instructions.json')).values()}
+    rows=np.where(np.isin(df.task_index.values,list(OBJ)))[0]
+    if A.suite in ('both','all'):
+        M=np.load(f'{S}/turbo_ft/spatial_meta.npy',allow_pickle=True).item()
+        rows=np.concatenate([np.concatenate([np.where(df.episode_index.values==e)[0] for e in M['episodes']]),rows])
+st=np.stack(df['observation.state'].values[rows]).astype(np.float32); ac=np.stack(df['action'].values[rows]).astype(np.float32)
+if A.suite=='spatial': assert np.allclose(st,M['state'],atol=1e-5), 'row order mismatch with the decoded Spatial set'
+ep=df.episode_index.values[rows]; fi=df.frame_index.values[rows]; ti=df.task_index.values[rows]
+if A.feat=='ours':
+    F=np.stack([np.load(f'{S}/feat/rn50x4_image.npy',mmap_mode='r')[rows],np.load(f'{S}/feat/rn50x4_image2.npy',mmap_mode='r')[rows]],1)
+elif A.feat=='rn50x4h':
+    # --feat rn50x4h (resolution-only interface test, 2026-11-25): the same rn50x4 weights at 448 px -> 14 x 14 (enc_sweep/embed_x4h_spatial.py)
+    assert A.suite=='spatial'; F=np.load(f'{S}/turbo_ft/rn50x4h_spatial.npy',mmap_mode='r')
+elif A.feat=='rn50l3':
+    # --feat rn50l3 (perception-interface probe, 2026-11-25): the encoder-sweep variant with a 14 x 14 grid (RN50 to layer 3), 196 tokens x 64
+    F=np.stack([np.load(f'{S}/feat/rn50l3_image.npy',mmap_mode='r')[rows],np.load(f'{S}/feat/rn50l3_image2.npy',mmap_mode='r')[rows]],1)
+else:
+    F=np.load(f'{S}/turbo_ft/pi05feat_spatial.npz')['F']
+I=torch.from_numpy(np.asarray(F)).to(dev).half();
+# --aug_feat F.npy (corruption-augmentation baseline, 2026-11-25): per-frame features of the same demo frames after camera degradation, in
+# raw units; each demo sample uses them with probability 0.5 (both history frames together)
+IA=torch.from_numpy(np.asarray(np.load(A.aug_feat,mmap_mode='r'))).to(dev).half() if A.aug_feat else None
+print('features',A.feat,tuple(I.shape),flush=True)
+m,_,_=open_clip.create_model_and_transforms('RN50',pretrained='openai',device=dev); tok=open_clip.get_tokenizer('RN50')
+with torch.no_grad(): T=nn.functional.normalize(m.encode_text(tok(names).to(dev)).float(),dim=-1)
+# --txt_aug K,P (P-TXT, 2026-11-28): instruction-suffix robustness. For every instruction, K variants with 1-3 random distractor tokens appended
+# (integers 0-499 and neutral words that do not occur in LIBERO-Plus tags); each training sample uses a random variant with probability P
+TA=None
+if A.txt_aug:
+    _K,_P=int(A.txt_aug.split(',')[0]),float(A.txt_aug.split(',')[1]); _r=np.random.RandomState(7); _W=['alpha','beta','item','scene','mode','area','zone','case','set','run','one','two','north','south','red','blue']
+    _v=[n+' '+' '.join(str(_r.randint(500)) if _r.rand()<0.6 else _W[_r.randint(len(_W))] for _ in range(_r.randint(1,4))) for n in names for _ in range(_K)]
+    with torch.no_grad(): TA=nn.functional.normalize(torch.cat([m.encode_text(tok(_v[i:i+256]).to(dev)).float() for i in range(0,len(_v),256)]),dim=-1).reshape(len(names),_K,-1)
+def Tg(ix):
+    ix=torch.as_tensor(ix,device=T.device)
+    if TA is None: return T[ix]
+    u=torch.rand(ix.shape,device=T.device)<_P; k=torch.randint(0,TA.shape[1],ix.shape,device=T.device)
+    return torch.where(u[...,None],TA[ix,k],T[ix])
+del m; Is=I[::97].float().std().item(); smean,sstd=st.mean(0),st.std(0)+1e-6; amin,amax=ac.min(0),ac.max(0)
+nst=lambda x:(x-smean)/sstd; nac=lambda x:np.clip(2*(x-amin)/(amax-amin+1e-6)-1,-1,1)
+# --space teacher (P-V2, 2026-11-26): actions in pi0.5's normalised space z = (a - mean) / std (its post-processor is MEAN_STD), unclipped,
+# so pi0.5's velocity targets apply directly; amin / amax = mean -/+ std keep the harness's de-normalisation unchanged
+if A.space=='teacher':
+    _MS=np.load(f'{S}/turbo_ft/pi05_action_meanstd.npz'); amin,amax=_MS['mean']-_MS['std'],_MS['mean']+_MS['std']; nac=lambda x:2*(x-amin)/(amax-amin)-1
+end={e:np.where(ep==e)[0].max() for e in np.unique(ep)}; endidx=np.array([end[e] for e in ep])
+rng=np.random.RandomState(0); val_eps=set(rng.choice(np.unique(ep),len(np.unique(ep))//20,replace=False)); tr=np.where(~np.isin(ep,list(val_eps)))[0]; va=np.where(np.isin(ep,list(val_eps)))[0]
+STt,ACt=torch.tensor(nst(st),device=dev),torch.tensor(nac(ac),device=dev); fi_t,ti_t,endt=[torch.tensor(x,device=dev) for x in (fi,ti,endidx)]
+def batch(ix):
+    ix=torch.as_tensor(ix,device=dev); h=torch.stack([ix-torch.minimum(fi_t[ix],torch.tensor(k,device=dev)) for k in range(K)],1)
+    fut=torch.minimum(ix[:,None]+torch.arange(H,device=dev),endt[ix][:,None]); im_=I[h].float()
+    if IA is not None:
+        m_=(torch.rand(len(ix),device=dev)<0.5)[:,None,None,None,None]; im_=torch.where(m_,IA[h].float(),im_)
+    return im_/Is,STt[h],Tg(ti_t[ix]),ACt[fut]
+# DAgger rollouts: features recorded by our encoder (F, already in its teacher's units x Is), state, pi0.5 label chunks
+DG=None
+import json; LOCAL={int(k):v for k,v in json.load(open(IJ)).items()}
+LOCAL_O={int(k):v for k,v in json.load(open('/NAS/SJ/POSTECH/dl_imp/project/baselines/data/object_instructions.json')).items()}
+LOCAL_S={int(k):v for k,v in json.load(open('/NAS/SJ/POSTECH/dl_imp/project/baselines/data/spatial_instructions.json')).items()}
+LOCAL_G={int(k):v for k,v in json.load(open('/NAS/SJ/POSTECH/dl_imp/project/baselines/data/goal_instructions.json')).items()}
+LOCAL_T={int(k):v for k,v in json.load(open('/NAS/SJ/POSTECH/dl_imp/project/baselines/data/libero10_instructions.json')).items()}
+loc=lambda f:((LOCAL_O if 'dagger_obj' in f else LOCAL_G if 'dagger_goal' in f else LOCAL_T if 'dagger_l10' in f else LOCAL_S) if A.suite in ('both','all') else LOCAL)   # --rec task ids are suite-local
+if A.dagger:
+    Fs,Ss,Ls,Ts,Os=[],[],[],[],[]; Xq,Tq,Vq=[],[],[]
+    # --rmd_budget Q (RMD, QUEUE 2026-11-23 09:07): files carry displaced-bowl counterfactuals (rF, rlbl); whole files are taken in sorted
+    # order until base + displaced teacher queries reach Q, and the displaced records join the DAgger pool (each used for both history slots).
+    used=0; RF,RL,RT=[],[],[]
+    for f in sorted(sum([glob.glob(g) for g in A.dagger.split(',')],[])):  # comma-separated globs allowed
+        z=np.load(f); assert 'lbl' in z.files or ('_self' in f), f  # self-imitation rollouts (dagger_self*) carry no teacher labels
+        if A.rmd_budget:
+            q=len(z['st'])+len(z.get('rd',[]))
+            if used+q>A.rmd_budget: break
+            used+=q; RF.append(z['rF'])
+            if A.rmd_lbl=='teacher': RL.append(z['rlbl'])
+            else:
+                # SIDO-style analytic morphing (H-SIDO, arXiv 2607.27890), teacher-free: our own executed next-16 actions at the
+                # undisplaced step, plus a constant belt-axis increment that moves the hand by delta over the chunk (OSC 0.0127 m/step/unit)
+                e=z['ep']; idx=np.arange(len(e)); last=np.array([idx[e==x].max() for x in e]); ix=z['rix']
+                ch=z['act'][np.minimum(ix[:,None]+np.arange(H),last[ix][:,None])].copy(); ch[:,:,1]+=(z['rd']/(H*0.0127))[:,None]; RL.append(ch.astype(np.float32))
+            RT.append(np.full(len(z['rd']),names.index(loc(f)[int(z['task'])])))
+        LBL=('self_ok' if '_self' in f else A.dagger_lbl)
+        if LBL=='teacher' and A.stitch:
+            # --stitch K (teacher-horizon causal test, QUEUE 2026-11-23 17:5x): build each 16-step target from the teacher's FIRST K
+            # actions at t, t+K, t+2K, ... of the same rollout (clamped at the episode end), so no target action comes from the
+            # never-executed tail of a teacher chunk
+            e=z['ep']; idx=np.arange(len(e)); last=np.array([idx[e==x].max() for x in e]); lb=z['lbl']
+            L=np.concatenate([lb[np.minimum(idx+j*A.stitch,last)][:,0:A.stitch] for j in range((H+A.stitch-1)//A.stitch)],1)[:,:H]
+        elif LBL=='teacher':
+            L=z['lbl']
+            if np.isnan(L).any():
+                # shorter-chunk teacher (OpenVLA-OFT, 8 actions): fill rows k.. of the 16-step target from the label k steps later in the
+                # same episode (clamped at the end), so every target is the teacher's own first-k output
+                k_=int((~np.isnan(L[0,:,0])).sum()); e=z['ep']; idx=np.arange(len(e)); last=np.array([idx[e==x].max() for x in e])
+                L=np.concatenate([L[np.minimum(idx+j*k_,last)][:,0:k_] for j in range((H+k_-1)//k_)],1)[:,:H]
+                assert not np.isnan(L).any(), f
+        else:
+            # label-source control: the same rollout frames, labelled with our own executed actions (next H, clamped at the episode end)
+            e=z['ep']; idx=np.arange(len(e)); last=np.array([idx[e==x].max() for x in e])
+            L=z['act'][np.minimum(idx[:,None]+np.arange(H),last[:,None])]
+        keep=np.ones(len(z['st']),bool) if LBL!='self_ok' else z['ok'][z['ep']-z['ep'].min()] if z['ep'].max()-z['ep'].min()<len(z['ok']) else None
+        assert keep is not None, f'episode ids in {f} do not index ok'
+        if A.succ_only and '_self' not in f:
+            # --succ_only 1 (outcome-filtered DAgger, after "Do As I Do", arXiv 2610.20989): keep pi0.5's labels only from student
+            # episodes that succeeded, dropping supervision collected on trajectories that failed
+            e_=z['ep']; keep=keep&z['ok'][e_-e_.min()].astype(bool)
+        if 'tk' in z.files:
+            # TILDE-style takeover rounds: keep a takeover episode only if the teacher's recovery succeeded (as TILDE keeps recoveries
+            # only on teacher-confirmed success); student-only episodes are kept as in DAgger
+            e_=z['ep']; ok_=z['ok'][e_-e_.min()]; tk_=z['tk']; tkep={x for x in np.unique(e_) if tk_[e_==x].any()}
+            keep=keep&~np.array([(x in tkep) and not o for x,o in zip(e_,ok_)])
+        if A.dlbl!='token':
+            # P-V2: velocity-level labels (rt_eval_exp.py --vrec): query points x_t, times t (pi0.5 convention) and pi0.5's velocities
+            assert 'vq' in z.files, f; Xq.append(z['xq'][keep]); Tq.append(z['tq'][keep]); Vq.append(z['vq'][keep])
+        Os.append(z['ok'][z['ep']-z['ep'].min()][keep].astype(bool)); Fs.append(z['F'][keep]); Ss.append(z['st'][keep]); Ls.append(L[keep]); z={'st':z['st'][keep],'task':z['task']}
+        Ts.append(np.full(len(z['st']),names.index(loc(f)[int(z['task'])])))  # --rec stores the Spatial-local task id; map it to the 40-task text index
+    assert A.feat in ('ours','rn50l3','rn50x4h'), 'DAgger rollouts carry the driving encoder features only'
+    if A.rmd_budget:
+        # displaced records: state = the undisplaced record's state; appended after the base records, then the history index of a
+        # displaced record points at itself (a still object at the displaced position)
+        rS=[]; off=0
+        for k,f in enumerate(sorted(glob.glob(A.dagger))[:len(RF)]):
+            z=np.load(f); rS.append(z['st'][z['rix']])
+        NB=sum(len(x) for x in Ss); Fs+=RF; Ss+=rS; Ls+=RL; Ts+=RT; print('rmd files',len(RF),'teacher queries',used,'base',NB,'displaced',sum(len(x) for x in RF),flush=True)
+    DG=dict(F=torch.tensor(np.concatenate(Fs),device=dev).half(),st=torch.tensor(nst(np.concatenate(Ss)),device=dev),
+            y=torch.tensor(nac(np.concatenate(Ls).reshape(-1,7)).reshape(-1,H,7),device=dev),t=torch.tensor(np.concatenate(Ts),device=dev))
+    DG['nb']=NB if A.rmd_budget else len(DG['st'])
+    if A.dlbl!='token':
+        assert A.space=='teacher', 'velocity labels live in pi0.5 space: use --space teacher'
+        DG.update(xq=torch.tensor(np.concatenate(Xq),device=dev),tq=torch.tensor(np.concatenate(Tq),device=dev),vq=torch.tensor(np.concatenate(Vq),device=dev))
+    if A.fail_balance:
+        # --fail_balance 1 (class-balanced DAgger, 2026-11-24, after g187: labels on failed student episodes carry much of the value):
+        # sample DAgger frames so successful and failed episodes contribute equally; weight = n_success / n_fail, set by the data
+        o_=np.concatenate(Os); ns_,nf_=o_.sum(),(~o_).sum(); DG['w']=torch.tensor(np.where(o_,1.0,ns_/max(nf_,1)),device=dev,dtype=torch.float32)
+        print('fail_balance: frames success',int(ns_),'fail',int(nf_),'fail weight',round(float(ns_/max(nf_,1)),2),flush=True)
+    print('dagger frames',len(DG['st']),flush=True)
+def dbatch(n):
+    ix=torch.multinomial(DG['w'],n,replacement=True) if 'w' in DG else torch.randint(0,len(DG['st']),(n,),device=dev); h=torch.stack([ix,torch.where(ix>=DG['nb'],ix,torch.clamp(ix-1,min=0))],1)
+    return DG['F'][h].float()/Is,DG['st'][h],Tg(DG['t'][ix]),DG['y'][ix]
+def vloss(n):
+    # velocity regression at the recorded query points: student flow time s = 1 - t and student velocity = -(pi0.5 velocity)
+    ix=torch.randint(0,len(DG['st']),(n,),device=dev); h=torch.stack([ix,torch.clamp(ix-1,min=0)],1); k=torch.randint(0,DG['xq'].shape[1],(n,),device=dev)
+    x=DG['xq'][ix,k]; tt=1-DG['tq'][ix,k]; return ((p.vel(DG['F'][h].float()/Is,DG['st'][h],Tg(DG['t'][ix]),x,tt)+DG['vq'][ix,k])**2).mean()
+p=SpPolicy(H=H,w=A.w,blocks=A.blocks)
+GRID=14 if A.feat in ('rn50l3','rn50x4h') else 7
+if GRID!=7:
+    yy,xx=torch.meshgrid(torch.linspace(-1,1,GRID),torch.linspace(-1,1,GRID),indexing='ij'); p.xy=torch.stack([xx.flatten(),yy.flatten()],-1)
+p=p.to(dev); op=torch.optim.AdamW(p.parameters(),3e-4,weight_decay=1e-4); sc=torch.optim.lr_scheduler.CosineAnnealingLR(op,A.iters); t0=time.time()
+def fm(im,s,t,y):
+    tt=torch.rand(len(y),device=dev); n=torch.randn_like(y); x=n+(y-n)*tt[:,None,None]; return ((p.vel(im,s,t,x,tt)-(y-n))**2).mean()
+for it in range(A.iters):
+    if DG is not None and A.mix=='uniform':
+        # --mix uniform (plateau test, QUEUE 2026-11-23 13:0x): each frame of demos + all DAgger rounds equally likely, instead of a fixed 50/50
+        nd=int(np.random.binomial(512,len(DG['st'])/(len(DG['st'])+len(tr)))); nd=min(max(nd,1),511)
+        l=(fm(*batch(tr[np.random.randint(0,len(tr),512-nd)]))*(512-nd)+fm(*dbatch(nd))*nd)/512
+    else:
+        l=fm(*batch(tr[np.random.randint(0,len(tr),512 if DG is None else 256)]))
+        if DG is not None and A.dlbl=='vel': l=(l+vloss(256))/2
+        elif DG is not None and A.dlbl=='both': l=(l+(fm(*dbatch(256))+vloss(256))/2)/2
+        elif DG is not None: l=(l+fm(*dbatch(256)))/2
+    op.zero_grad(); l.backward(); nn.utils.clip_grad_norm_(p.parameters(),5); op.step(); sc.step()
+    if it%10000==0 or it==A.iters-1:
+        with torch.no_grad(): im,s,t,y=batch(va[:4096]); print(it,round(l.item(),4),'val L1',round((p.act(im,s,t)-y).abs().mean().item(),4),round(time.time()-t0),flush=True)
+torch.save(dict(sd=p.state_dict(),Is=Is,smean=smean,sstd=sstd,amin=amin,amax=amax,feat={'ours':'x4dn3','pi05':'pi05','rn50l3':'rn50l3','rn50x4h':'rn50x4h'}[A.feat],suite=A.suite,grid=GRID,H=H,w=A.w,blocks=A.blocks,t2=vars(A)),f'{S}/ckpt/{A.out}')
+print('saved',A.out,flush=True)

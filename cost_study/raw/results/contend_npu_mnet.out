@@ -1,0 +1,251 @@
+Running streaming inference (/home/team6/llm_cost/hefs/mobilenet_v2_1.0.hef):
+  Transform data: true
+    Type:      auto
+    Quantized: true
+Network mobilenet_v2_1_0/mobilenet_v2_1_0: 0% | 1738 | FPS: 1736.28 | ETA: 00:03:59
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 0% | 3480 | FPS: 1738.05 | ETA: 00:03:58
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 1% | 5222 | FPS: 1738.75 | ETA: 00:03:57
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 1% | 6964 | FPS: 1739.11 | ETA: 00:03:56
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 2% | 8706 | FPS: 1739.39 | ETA: 00:03:55
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 2% | 10448 | FPS: 1739.51 | ETA: 00:03:54
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 2% | 12190 | FPS: 1739.61 | ETA: 00:03:53
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 3% | 13926 | FPS: 1738.92 | ETA: 00:03:52
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 3% | 15652 | FPS: 1737.28 | ETA: 00:03:51
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 4% | 17264 | FPS: 1724.11 | ETA: 00:03:50
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 4% | 18896 | FPS: 1715.56 | ETA: 00:03:49
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 5% | 20534 | FPS: 1708.95 | ETA: 00:03:48
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 5% | 22155 | FPS: 1702.02 | ETA: 00:03:47
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 5% | 23788 | FPS: 1697.05 | ETA: 00:03:46
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 6% | 25432 | FPS: 1693.39 | ETA: 00:03:45
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 6% | 27093 | FPS: 1691.24 | ETA: 00:03:44
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 7% | 28756 | FPS: 1689.47 | ETA: 00:03:43
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 7% | 30463 | FPS: 1690.39 | ETA: 00:03:42
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 7% | 32054 | FPS: 1685.05 | ETA: 00:03:41
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 8% | 33625 | FPS: 1679.24 | ETA: 00:03:40
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 8% | 35259 | FPS: 1677.00 | ETA: 00:03:39
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 9% | 36918 | FPS: 1676.09 | ETA: 00:03:38
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 9% | 38553 | FPS: 1674.09 | ETA: 00:03:37
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 10% | 40188 | FPS: 1672.38 | ETA: 00:03:36
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 10% | 41804 | FPS: 1670.04 | ETA: 00:03:35
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 10% | 43432 | FPS: 1668.35 | ETA: 00:03:34
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 11% | 45068 | FPS: 1667.12 | ETA: 00:03:33
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 11% | 46775 | FPS: 1668.47 | ETA: 00:03:32
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 12% | 48517 | FPS: 1670.95 | ETA: 00:03:31
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 12% | 50237 | FPS: 1672.49 | ETA: 00:03:30
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 12% | 51945 | FPS: 1673.58 | ETA: 00:03:29
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 13% | 53633 | FPS: 1673.97 | ETA: 00:03:28
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 13% | 55334 | FPS: 1674.73 | ETA: 00:03:27
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 14% | 57028 | FPS: 1675.07 | ETA: 00:03:26
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 14% | 58706 | FPS: 1675.10 | ETA: 00:03:25
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 15% | 60444 | FPS: 1676.79 | ETA: 00:03:24
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 15% | 62157 | FPS: 1677.71 | ETA: 00:03:23
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 15% | 63855 | FPS: 1678.22 | ETA: 00:03:22
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 16% | 65555 | FPS: 1678.73 | ETA: 00:03:21
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 16% | 67248 | FPS: 1679.04 | ETA: 00:03:20
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 17% | 68952 | FPS: 1679.60 | ETA: 00:03:19
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 17% | 70646 | FPS: 1679.92 | ETA: 00:03:18
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 17% | 72354 | FPS: 1680.53 | ETA: 00:03:17
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 18% | 74056 | FPS: 1680.97 | ETA: 00:03:16
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 18% | 75761 | FPS: 1681.47 | ETA: 00:03:15
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 19% | 77502 | FPS: 1682.73 | ETA: 00:03:14
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 19% | 79244 | FPS: 1683.95 | ETA: 00:03:13
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 20% | 80986 | FPS: 1685.12 | ETA: 00:03:12
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 20% | 82728 | FPS: 1686.25 | ETA: 00:03:11
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 20% | 84470 | FPS: 1687.33 | ETA: 00:03:10
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 21% | 86212 | FPS: 1688.37 | ETA: 00:03:09
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 21% | 87954 | FPS: 1689.37 | ETA: 00:03:08
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 22% | 89696 | FPS: 1690.32 | ETA: 00:03:07
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 22% | 91437 | FPS: 1691.24 | ETA: 00:03:06
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 22% | 93179 | FPS: 1692.12 | ETA: 00:03:05
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 23% | 94921 | FPS: 1692.98 | ETA: 00:03:04
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 23% | 96663 | FPS: 1693.81 | ETA: 00:03:03
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 24% | 98404 | FPS: 1694.60 | ETA: 00:03:02
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 24% | 100146 | FPS: 1695.37 | ETA: 00:03:01
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 25% | 101888 | FPS: 1696.12 | ETA: 00:03:00
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 25% | 103630 | FPS: 1696.84 | ETA: 00:02:59
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 25% | 105372 | FPS: 1697.54 | ETA: 00:02:58
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 26% | 107114 | FPS: 1698.22 | ETA: 00:02:57
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 26% | 108856 | FPS: 1698.88 | ETA: 00:02:56
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 27% | 110598 | FPS: 1699.51 | ETA: 00:02:55
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 27% | 112339 | FPS: 1700.12 | ETA: 00:02:54
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 27% | 114081 | FPS: 1700.71 | ETA: 00:02:53
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 28% | 115823 | FPS: 1701.29 | ETA: 00:02:52
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 28% | 117570 | FPS: 1701.86 | ETA: 00:02:51
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 29% | 119312 | FPS: 1702.41 | ETA: 00:02:50
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 29% | 121054 | FPS: 1702.94 | ETA: 00:02:49
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 30% | 122795 | FPS: 1703.45 | ETA: 00:02:48
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 30% | 124537 | FPS: 1703.95 | ETA: 00:02:47
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 30% | 126274 | FPS: 1704.30 | ETA: 00:02:46
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 31% | 128016 | FPS: 1704.78 | ETA: 00:02:45
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 31% | 129758 | FPS: 1705.24 | ETA: 00:02:44
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 32% | 131500 | FPS: 1705.70 | ETA: 00:02:43
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 32% | 133242 | FPS: 1706.14 | ETA: 00:02:42
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 32% | 134984 | FPS: 1706.57 | ETA: 00:02:41
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 33% | 136725 | FPS: 1706.99 | ETA: 00:02:40
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 33% | 138467 | FPS: 1707.40 | ETA: 00:02:39
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 34% | 140208 | FPS: 1707.78 | ETA: 00:02:38
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 34% | 141950 | FPS: 1708.17 | ETA: 00:02:37
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 35% | 143692 | FPS: 1708.56 | ETA: 00:02:36
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 35% | 145434 | FPS: 1708.93 | ETA: 00:02:35
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 35% | 147175 | FPS: 1709.29 | ETA: 00:02:34
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 36% | 148917 | FPS: 1709.64 | ETA: 00:02:33
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 36% | 150659 | FPS: 1709.99 | ETA: 00:02:32
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 37% | 152400 | FPS: 1710.33 | ETA: 00:02:31
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 37% | 154142 | FPS: 1710.66 | ETA: 00:02:30
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 37% | 155884 | FPS: 1710.99 | ETA: 00:02:29
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 38% | 157626 | FPS: 1711.30 | ETA: 00:02:28
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 38% | 159367 | FPS: 1711.61 | ETA: 00:02:27
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 39% | 161109 | FPS: 1711.92 | ETA: 00:02:26
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 39% | 162851 | FPS: 1712.21 | ETA: 00:02:25
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 40% | 164592 | FPS: 1712.50 | ETA: 00:02:24
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 40% | 166334 | FPS: 1712.78 | ETA: 00:02:23
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 40% | 168081 | FPS: 1713.06 | ETA: 00:02:22
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 41% | 169823 | FPS: 1713.34 | ETA: 00:02:21
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 41% | 171565 | FPS: 1713.61 | ETA: 00:02:20
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 42% | 173307 | FPS: 1713.87 | ETA: 00:02:19
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 42% | 175048 | FPS: 1714.12 | ETA: 00:02:18
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 42% | 176790 | FPS: 1714.37 | ETA: 00:02:17
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 43% | 178532 | FPS: 1714.62 | ETA: 00:02:16
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 43% | 180274 | FPS: 1714.86 | ETA: 00:02:15
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 44% | 182016 | FPS: 1715.11 | ETA: 00:02:14
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 44% | 183756 | FPS: 1715.34 | ETA: 00:02:13
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 45% | 185498 | FPS: 1715.57 | ETA: 00:02:12
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 45% | 187240 | FPS: 1715.79 | ETA: 00:02:11
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 45% | 188982 | FPS: 1716.01 | ETA: 00:02:10
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 46% | 190723 | FPS: 1716.23 | ETA: 00:02:09
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 46% | 192465 | FPS: 1716.44 | ETA: 00:02:08
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 47% | 194206 | FPS: 1716.65 | ETA: 00:02:07
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 47% | 195948 | FPS: 1716.85 | ETA: 00:02:06
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 47% | 197690 | FPS: 1717.06 | ETA: 00:02:05
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 48% | 199431 | FPS: 1717.26 | ETA: 00:02:04
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 48% | 201172 | FPS: 1717.45 | ETA: 00:02:03
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 49% | 202914 | FPS: 1717.64 | ETA: 00:02:02
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 49% | 204656 | FPS: 1717.83 | ETA: 00:02:01
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 50% | 206398 | FPS: 1718.02 | ETA: 00:02:00
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 50% | 208140 | FPS: 1718.20 | ETA: 00:01:59
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 50% | 209882 | FPS: 1718.38 | ETA: 00:01:58
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 51% | 211624 | FPS: 1718.56 | ETA: 00:01:57
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 51% | 213365 | FPS: 1718.73 | ETA: 00:01:56
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 52% | 215107 | FPS: 1718.90 | ETA: 00:01:55
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 52% | 216849 | FPS: 1719.07 | ETA: 00:01:54
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 52% | 218591 | FPS: 1719.23 | ETA: 00:01:53
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 53% | 220333 | FPS: 1719.40 | ETA: 00:01:52
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 53% | 222074 | FPS: 1719.55 | ETA: 00:01:51
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 54% | 223816 | FPS: 1719.71 | ETA: 00:01:50
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 54% | 225558 | FPS: 1719.87 | ETA: 00:01:49
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 55% | 227300 | FPS: 1720.03 | ETA: 00:01:48
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 55% | 229042 | FPS: 1720.18 | ETA: 00:01:47
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 55% | 230784 | FPS: 1720.33 | ETA: 00:01:46
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 56% | 232526 | FPS: 1720.47 | ETA: 00:01:45
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 56% | 234267 | FPS: 1720.61 | ETA: 00:01:44
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 57% | 236009 | FPS: 1720.76 | ETA: 00:01:43
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 57% | 237751 | FPS: 1720.90 | ETA: 00:01:42
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 57% | 239493 | FPS: 1721.03 | ETA: 00:01:41
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 58% | 241235 | FPS: 1721.17 | ETA: 00:01:40
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 58% | 242976 | FPS: 1721.30 | ETA: 00:01:39
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 59% | 244718 | FPS: 1721.43 | ETA: 00:01:38
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 59% | 246460 | FPS: 1721.57 | ETA: 00:01:37
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 60% | 248202 | FPS: 1721.70 | ETA: 00:01:36
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 60% | 249944 | FPS: 1721.82 | ETA: 00:01:35
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 60% | 251686 | FPS: 1721.95 | ETA: 00:01:34
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 61% | 253428 | FPS: 1722.07 | ETA: 00:01:33
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 61% | 255169 | FPS: 1722.19 | ETA: 00:01:32
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 62% | 256911 | FPS: 1722.31 | ETA: 00:01:31
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 62% | 258652 | FPS: 1722.44 | ETA: 00:01:30
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 62% | 260393 | FPS: 1722.55 | ETA: 00:01:29
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 63% | 262135 | FPS: 1722.66 | ETA: 00:01:28
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 63% | 263877 | FPS: 1722.78 | ETA: 00:01:27
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 64% | 265619 | FPS: 1722.89 | ETA: 00:01:26
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 64% | 267360 | FPS: 1723.00 | ETA: 00:01:25
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 65% | 269102 | FPS: 1723.11 | ETA: 00:01:24
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 65% | 270844 | FPS: 1723.22 | ETA: 00:01:23
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 65% | 272586 | FPS: 1723.33 | ETA: 00:01:22
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 66% | 274328 | FPS: 1723.43 | ETA: 00:01:21
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 66% | 276070 | FPS: 1723.54 | ETA: 00:01:20
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 67% | 277811 | FPS: 1723.64 | ETA: 00:01:19
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 67% | 279553 | FPS: 1723.74 | ETA: 00:01:18
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 67% | 281295 | FPS: 1723.84 | ETA: 00:01:17
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 68% | 283037 | FPS: 1723.94 | ETA: 00:01:16
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 68% | 284779 | FPS: 1724.04 | ETA: 00:01:15
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 69% | 286521 | FPS: 1724.13 | ETA: 00:01:14
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 69% | 288263 | FPS: 1724.23 | ETA: 00:01:13
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 70% | 290005 | FPS: 1724.32 | ETA: 00:01:12
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 70% | 291746 | FPS: 1724.42 | ETA: 00:01:11
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 70% | 293488 | FPS: 1724.51 | ETA: 00:01:10
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 71% | 295230 | FPS: 1724.60 | ETA: 00:01:09
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 71% | 296972 | FPS: 1724.69 | ETA: 00:01:08
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 72% | 298713 | FPS: 1724.78 | ETA: 00:01:07
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 72% | 300455 | FPS: 1724.87 | ETA: 00:01:06
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 72% | 302197 | FPS: 1724.95 | ETA: 00:01:05
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 73% | 303939 | FPS: 1725.04 | ETA: 00:01:04
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 73% | 305681 | FPS: 1725.13 | ETA: 00:01:03
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 74% | 307423 | FPS: 1725.21 | ETA: 00:01:02
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 74% | 309165 | FPS: 1725.29 | ETA: 00:01:01
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 75% | 310907 | FPS: 1725.38 | ETA: 00:01:00
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 75% | 312648 | FPS: 1725.46 | ETA: 00:00:59
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 75% | 314390 | FPS: 1725.54 | ETA: 00:00:58
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 76% | 316132 | FPS: 1725.62 | ETA: 00:00:57
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 76% | 317874 | FPS: 1725.70 | ETA: 00:00:56
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 77% | 319615 | FPS: 1725.77 | ETA: 00:00:55
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 77% | 321357 | FPS: 1725.85 | ETA: 00:00:54
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 78% | 323099 | FPS: 1725.93 | ETA: 00:00:53
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 78% | 324841 | FPS: 1726.00 | ETA: 00:00:52
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 78% | 326583 | FPS: 1726.08 | ETA: 00:00:51
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 79% | 328325 | FPS: 1726.15 | ETA: 00:00:50
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 79% | 330066 | FPS: 1726.22 | ETA: 00:00:49
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 80% | 331808 | FPS: 1726.29 | ETA: 00:00:48
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 80% | 333550 | FPS: 1726.37 | ETA: 00:00:47
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 80% | 335292 | FPS: 1726.44 | ETA: 00:00:46
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 81% | 337034 | FPS: 1726.51 | ETA: 00:00:45
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 81% | 338776 | FPS: 1726.58 | ETA: 00:00:44
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 82% | 340517 | FPS: 1726.64 | ETA: 00:00:43
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 82% | 342259 | FPS: 1726.71 | ETA: 00:00:42
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 83% | 344001 | FPS: 1726.78 | ETA: 00:00:41
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 83% | 345743 | FPS: 1726.85 | ETA: 00:00:40
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 83% | 347485 | FPS: 1726.91 | ETA: 00:00:39
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 84% | 349227 | FPS: 1726.98 | ETA: 00:00:38
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 84% | 350968 | FPS: 1727.04 | ETA: 00:00:37
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 85% | 352709 | FPS: 1727.11 | ETA: 00:00:36
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 85% | 354451 | FPS: 1727.17 | ETA: 00:00:35
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 85% | 356193 | FPS: 1727.23 | ETA: 00:00:34
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 86% | 357935 | FPS: 1727.30 | ETA: 00:00:33
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 86% | 359676 | FPS: 1727.36 | ETA: 00:00:32
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 87% | 361418 | FPS: 1727.42 | ETA: 00:00:31
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 87% | 363159 | FPS: 1727.48 | ETA: 00:00:30
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 88% | 364901 | FPS: 1727.54 | ETA: 00:00:29
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 88% | 366643 | FPS: 1727.60 | ETA: 00:00:28
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 88% | 368385 | FPS: 1727.65 | ETA: 00:00:27
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 89% | 370127 | FPS: 1727.71 | ETA: 00:00:26
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 89% | 371869 | FPS: 1727.77 | ETA: 00:00:25
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 90% | 373611 | FPS: 1727.83 | ETA: 00:00:24
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 90% | 375352 | FPS: 1727.88 | ETA: 00:00:23
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 90% | 377094 | FPS: 1727.94 | ETA: 00:00:22
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 91% | 378836 | FPS: 1728.00 | ETA: 00:00:21
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 91% | 380578 | FPS: 1728.05 | ETA: 00:00:20
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 92% | 382320 | FPS: 1728.11 | ETA: 00:00:19
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 92% | 384061 | FPS: 1728.16 | ETA: 00:00:18
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 93% | 385803 | FPS: 1728.21 | ETA: 00:00:17
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 93% | 387545 | FPS: 1728.26 | ETA: 00:00:16
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 93% | 389287 | FPS: 1728.32 | ETA: 00:00:15
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 94% | 391029 | FPS: 1728.37 | ETA: 00:00:14
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 94% | 392771 | FPS: 1728.42 | ETA: 00:00:13
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 95% | 394513 | FPS: 1728.47 | ETA: 00:00:12
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 95% | 396255 | FPS: 1728.52 | ETA: 00:00:11
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 95% | 397996 | FPS: 1728.57 | ETA: 00:00:10
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 96% | 399738 | FPS: 1728.62 | ETA: 00:00:09
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 96% | 401480 | FPS: 1728.67 | ETA: 00:00:08
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 97% | 403222 | FPS: 1728.72 | ETA: 00:00:07
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 97% | 404963 | FPS: 1728.77 | ETA: 00:00:06
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 98% | 406705 | FPS: 1728.82 | ETA: 00:00:05
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 98% | 408447 | FPS: 1728.87 | ETA: 00:00:04
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 98% | 410189 | FPS: 1728.91 | ETA: 00:00:03
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 99% | 411931 | FPS: 1728.96 | ETA: 00:00:02
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 99% | 413673 | FPS: 1729.01 | ETA: 00:00:01
+[F[2KNetwork mobilenet_v2_1_0/mobilenet_v2_1_0: 100% | 414971 | FPS: 1729.00 | ETA: 00:00:00
+[2K> Inference result:
+ Network group: mobilenet_v2_1_0
+    Frames count: 414971
+    FPS: 1729.00
+    Send Rate: 2082.11 Mbit/s
+    Recv Rate: 13.94 Mbit/s
+

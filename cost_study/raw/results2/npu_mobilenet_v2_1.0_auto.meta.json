@@ -1,0 +1,1 @@
+{"tag": "npu_mobilenet_v2_1.0_auto", "cmd": "hailortcli run /home/team6/llm_cost/hefs/mobilenet_v2_1.0.hef -t 20", "start": 1793951032.634078, "end": 1793951053.043642, "status": 0, "maxrss_kB": 25360, "user_s": 1.57322, "sys_s": 2.580567, "cpu_busy_frac": 0.05265772478887232}

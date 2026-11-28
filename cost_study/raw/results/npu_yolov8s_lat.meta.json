@@ -1,0 +1,1 @@
+{"tag": "npu_yolov8s_lat", "cmd": "hailortcli run /home/team6/llm_cost/hefs/yolov8s.hef -t 10 --measure-latency --batch-size 1", "start": 1793947098.6380606, "end": 1793947109.0443115, "status": 0, "maxrss_kB": 67440, "user_s": 2.277172, "sys_s": 0.222912, "cpu_busy_frac": 0.06534844465878953}

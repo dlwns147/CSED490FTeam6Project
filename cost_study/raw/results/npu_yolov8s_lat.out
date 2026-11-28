@@ -1,0 +1,19 @@
+Running streaming inference (/home/team6/llm_cost/hefs/yolov8s.hef):
+  Transform data: true
+    Type:      auto
+    Quantized: true
+Network yolov8s/yolov8s: 10% | 52 | HW Latency: 16.00 ms | ETA: 00:00:09
+[F[2KNetwork yolov8s/yolov8s: 20% | 105 | HW Latency: 16.01 ms | ETA: 00:00:08
+[F[2KNetwork yolov8s/yolov8s: 30% | 158 | HW Latency: 16.01 ms | ETA: 00:00:07
+[F[2KNetwork yolov8s/yolov8s: 40% | 211 | HW Latency: 16.01 ms | ETA: 00:00:06
+[F[2KNetwork yolov8s/yolov8s: 50% | 262 | HW Latency: 15.93 ms | ETA: 00:00:05
+[F[2KNetwork yolov8s/yolov8s: 60% | 313 | HW Latency: 15.87 ms | ETA: 00:00:04
+[F[2KNetwork yolov8s/yolov8s: 70% | 364 | HW Latency: 15.82 ms | ETA: 00:00:03
+[F[2KNetwork yolov8s/yolov8s: 80% | 414 | HW Latency: 15.78 ms | ETA: 00:00:02
+[F[2KNetwork yolov8s/yolov8s: 90% | 465 | HW Latency: 15.75 ms | ETA: 00:00:01
+[F[2KNetwork yolov8s/yolov8s: 100% | 515 | HW Latency: 15.73 ms | ETA: 00:00:00
+[2K> Inference result:
+ Network group: yolov8s
+    Frames count: 515
+    HW Latency: 15.73 ms
+

@@ -1,0 +1,1 @@
+{"tag": "npu_resnet_v1_50_b1", "cmd": "hailortcli run /home/team6/llm_cost/hefs/resnet_v1_50.hef -t 20 --batch-size 1", "start": 1793947024.63066, "end": 1793947045.2387023, "status": 0, "maxrss_kB": 79184, "user_s": 0.379623, "sys_s": 0.10921, "cpu_busy_frac": 0.007777372706282648}

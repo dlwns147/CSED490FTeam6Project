@@ -1,0 +1,61 @@
+# Same as pi_policy_server.py, but the head width / depth come from the checkpoint (P-S / Q-Pi7, 2026-11-26).
+# Runs on the Pi (~/hailo-venv/bin/python): the whole policy on the board. Needs npu_server.py x4d running (Hailo encoder).
+# A client (the GS11 simulator, rt_eval.py --policy pi) sends task id, flow steps, 4 uint8 frames (2 cameras x [now, previous])
+# and the raw robot state for both steps. Reply: 16x7 action chunk + timings in ms (encode now-frames, encode previous frames, head).
+# In a live robot the previous frames are already encoded, so the board latency is encode-now + head.
+#   python pi_policy_server.py x4d_pi_full.pt   (port 9912, stops after PI_SERVER_HOURS, default 3)
+import sys,os,time,socket,struct,numpy as np,torch,torch.nn as nn
+sys.path.insert(0,os.path.expanduser('~/llm_cost/vla_rt')); from common import Block; from npu_client import NPU
+torch.set_num_threads(1); H,A=16,7
+class SpPolicy(nn.Module):
+    def __init__(s,ch=64,kp=32,state=8,w=1024,blocks=4):
+        super().__init__(); s.H,s.A=H,A; s.c=nn.Sequential(nn.Linear(ch,128),nn.GELU(),nn.Linear(128,kp)); s.v=nn.Linear(ch,128)
+        y,x=torch.meshgrid(torch.linspace(-1,1,7),torch.linspace(-1,1,7),indexing='ij'); s.register_buffer('xy',torch.stack([x.flatten(),y.flatten()],-1))
+        s.txt=nn.Sequential(nn.Linear(1024,256),nn.GELU(),nn.Linear(256,256)); s.state=nn.Sequential(nn.Linear(state*2,128),nn.GELU())
+        s.inp=nn.Linear((kp*2+128)*2*2+128+H*A+64,w); s.b=nn.ModuleList(Block(w,256) for _ in range(blocks)); s.out=nn.Sequential(nn.LayerNorm(w),nn.Linear(w,H*A))
+    def cam(s,f):
+        a=s.c(f).softmax(-2); kp=(a[...,None]*s.xy[:,None]).sum(-3).flatten(-2); return torch.cat([kp,s.v(f.mean(-2))],-1)
+    def pre(s,img,st): return torch.cat([s.cam(img).reshape(1,-1),s.state(st.reshape(1,-1))],-1)
+Z=torch.load(os.path.expanduser(f'~/llm_cost/vla_rt/{sys.argv[1]}'),map_location='cpu',weights_only=False); p=SpPolicy(w=int(Z.get("w",1024)),blocks=int(Z.get("blocks",4))).eval(); WH=int(Z.get("w",1024)); p.load_state_dict(Z['sd'])
+Is=float(Z['Is']); smean,sstd,amin,amax=[np.asarray(Z[k],np.float32) for k in ('smean','sstd','amin','amax')]; TXT=Z['T']
+N=lambda m:(m.weight.detach().numpy().T.copy(),m.bias.detach().numpy().copy())
+Wi,bi=N(p.inp); B=[(N(b.a),N(b.b),N(b.f),b.n.weight.detach().numpy().copy(),b.n.bias.detach().numpy().copy()) for b in p.b]; Wo,bo=N(p.out[1]); lo=(p.out[0].weight.detach().numpy().copy(),p.out[0].bias.detach().numpy().copy())
+k=np.arange(32,dtype=np.float32); fr=(2**(k/4)*3).astype(np.float32); nfix=(64+128)*4+128; Wv=Wi[nfix:]
+gelu=lambda x:torch.nn.functional.gelu(torch.from_numpy(x)).numpy(); FT={}
+def ln(x,w,b): return (x-x.mean())/np.sqrt(x.var()+1e-5)*w+b
+def film(tid):
+    if tid not in FT:
+        with torch.inference_mode(): c=p.txt(TXT[tid:tid+1]).numpy()[0]
+        FT[tid]=[c@b[2][0]+b[2][1] for b in B]
+    return FT[tid]
+def head(img,st,tid,steps,rng):
+    with torch.inference_mode(): f0=p.pre(img,st).numpy()[0]
+    fixed=f0@Wi[:nfix]+bi; a=rng.standard_normal(H*A).astype(np.float32); dt=1/steps; F=film(tid)
+    for i in range(steps):
+        t=np.float32(i*dt); e=np.concatenate([np.sin(t*fr),np.cos(t*fr)]); h=fixed+np.concatenate([a,e])@Wv
+        for (ba,bb,_,nw,nb),f in zip(B,F): u=(ln(h,nw,nb)@ba[0]+ba[1])*(1+f[:WH])+f[WH:]; h=h+gelu(u)@bb[0]+bb[1]
+        a=a+dt*(ln(h,*lo)@Wo+bo)
+    a=a.reshape(H,A); return (a+1)/2*(amax-amin)+amin
+npu=NPU(n=49*64*4); FR=224*224*3; MSG=8+4*FR+16*4; rng=np.random.default_rng(0)
+def rd(c,n):
+    b=bytearray()
+    while len(b)<n:
+        d=c.recv(n-len(b))
+        if not d: return None
+        b+=d
+    return bytes(b)
+srv=socket.socket(); srv.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1); srv.bind(('127.0.0.1',9912)); srv.listen(8); srv.settimeout(30); print('ready',flush=True)
+end=time.time()+float(os.environ.get('PI_SERVER_HOURS','3'))*3600
+while time.time()<end:
+    try: c,_=srv.accept()
+    except socket.timeout: continue
+    c.setsockopt(socket.IPPROTO_TCP,socket.TCP_NODELAY,1)
+    while True:
+        m=rd(c,MSG)
+        if m is None: c.close(); break
+        tid,steps=struct.unpack('ii',m[:8]); fr4=[np.frombuffer(m[8+i*FR:8+(i+1)*FR],dtype=np.uint8).reshape(224,224,3) for i in range(4)]
+        st=np.frombuffer(m[8+4*FR:],dtype=np.float32).reshape(2,8)
+        t0=time.perf_counter(); now=[npu.embed(f).reshape(49,64) for f in fr4[:2]]; t1=time.perf_counter(); prev=[npu.embed(f).reshape(49,64) for f in fr4[2:]]; t2=time.perf_counter()
+        img=torch.from_numpy(np.stack([np.stack(now),np.stack(prev)])[None].astype(np.float32)/Is); stn=torch.from_numpy(((st-smean)/sstd)[None].astype(np.float32))
+        act=head(img,stn,tid,steps,rng); t3=time.perf_counter()
+        c.sendall(act.astype(np.float32).tobytes()+np.array([1e3*(t1-t0),1e3*(t2-t1),1e3*(t3-t2)],dtype=np.float32).tobytes())

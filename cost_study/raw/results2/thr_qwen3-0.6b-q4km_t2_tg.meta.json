@@ -1,0 +1,1 @@
+{"tag": "thr_qwen3-0.6b-q4km_t2_tg", "cmd": "/home/team6/llm_cost/llama.cpp/build/bin/llama-bench -m /home/team6/llm_cost/models/qwen3-0.6b-q4km.gguf -p 0 -n 64 -t 2 -r 2 -d 0 -o jsonl", "start": 1793952726.6436605, "end": 1793952732.448221, "status": 0, "maxrss_kB": 850384, "user_s": 9.97703, "sys_s": 0.09193499999999999, "cpu_busy_frac": 0.44084628670120896}

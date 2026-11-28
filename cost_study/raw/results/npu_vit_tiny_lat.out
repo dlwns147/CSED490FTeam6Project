@@ -1,0 +1,19 @@
+Running streaming inference (/home/team6/llm_cost/hefs/vit_tiny.hef):
+  Transform data: true
+    Type:      auto
+    Quantized: true
+Network vit_tiny/vit_tiny: 10% | 49 | HW Latency: 19.29 ms | ETA: 00:00:09
+[F[2KNetwork vit_tiny/vit_tiny: 20% | 99 | HW Latency: 19.29 ms | ETA: 00:00:08
+[F[2KNetwork vit_tiny/vit_tiny: 30% | 149 | HW Latency: 19.29 ms | ETA: 00:00:07
+[F[2KNetwork vit_tiny/vit_tiny: 40% | 199 | HW Latency: 19.29 ms | ETA: 00:00:06
+[F[2KNetwork vit_tiny/vit_tiny: 50% | 249 | HW Latency: 19.30 ms | ETA: 00:00:05
+[F[2KNetwork vit_tiny/vit_tiny: 60% | 299 | HW Latency: 19.30 ms | ETA: 00:00:04
+[F[2KNetwork vit_tiny/vit_tiny: 70% | 349 | HW Latency: 19.30 ms | ETA: 00:00:03
+[F[2KNetwork vit_tiny/vit_tiny: 80% | 399 | HW Latency: 19.30 ms | ETA: 00:00:02
+[F[2KNetwork vit_tiny/vit_tiny: 90% | 448 | HW Latency: 19.30 ms | ETA: 00:00:01
+[F[2KNetwork vit_tiny/vit_tiny: 100% | 498 | HW Latency: 19.30 ms | ETA: 00:00:00
+[2K> Inference result:
+ Network group: vit_tiny
+    Frames count: 498
+    HW Latency: 19.30 ms
+

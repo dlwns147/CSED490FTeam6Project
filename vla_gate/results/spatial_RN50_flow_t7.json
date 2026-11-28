@@ -1,0 +1,1 @@
+{"suite": "libero_spatial", "task": 7, "desc": "pick up the black bowl on the stove and place it on the plate", "succ": [true, false, false, false, false, true, true, true, true, false], "rate": 0.5, "exec": 8}
