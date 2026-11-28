@@ -2437,3 +2437,26 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 
 ## Tick 2026-11-28 21:29 UTC
 - P-APP (a) ✓ on held-out LIBERO-Plus noise / background tasks: Spatial +36.7 [+25, +48] (noise 77 vs 27), Object +13.3 [+2, +25]; removes failed lifts; (b) running. P-SWAP collection Ob 32/40; Q-Pi21 board 1/40. GPU 16-33 GB. No processes of mine older than 1 day.
+
+## Tick 2026-11-28 22:29 UTC
+- P-APP no-harm eval 302/400 (belt arms running); P-SWAP collection Ob 40/40, L10 13/40; Q-Pi21 board 9/40. No errors. GPU 16-33 GB. No processes of mine older than 1 day. Next progress review due 22:29+ (next tick).
+
+## Progress review 44 (2026-11-28 23:29 UTC; previous 19:29)
+**Settled since review 43:**
+- **Q-Pi20 (board):** LIBERO-PRO object / language = sim (73.8 / 73.8); noise = sim (21.7 / 21.7). The int8-noise hypothesis is rejected.
+- **P-APP:** appearance DAgger on held-out LIBERO-Plus noise / background tasks, Spatial +36.7 [+25, +48] (noise 77 vs. 27), Object +13.3. Spatial no-harm ✓ (+2.0 [−1.5, +5.5]). It removes failed lifts.
+- **Repository:** now in the NAS project dir (git), pushed as dlwns147.
+
+**Constructive criticism:**
+- **The perturbation-DAgger story now covers four perturbation families:** viewpoint, layout shift, disturbance, appearance. Each closes most of the student's gap on its own perturbation, at equal data, without belt harm (except disturbance, −4).
+  - What is missing is **composition**: one head trained on all perturbations together, versus the single-factor heads. Without it, a deployment needs to know which perturbation to expect.
+  - Proposal (P-MIX): one round mixing viewpoint, layout, appearance and disturbance states, at the *same total* data as one single-factor round. Rule: each factor within 5 points of its single-factor head.
+- **Held-out caveat:** P-APP's test tasks share the LIBERO-Plus generator with training. A cross-generator check would be LIBERO-PRO object (appearance) for the app head: different textures from a different benchmark.
+
+| Direction | Purpose | Decision | Criterion |
+|---|---|---|---|
+| Q-Pi21 | LIBERO-10 viewpoint fix on the board | GO (17 / 40) | board vp − dagger2 CI > 0 |
+| Q-Pi22 | appearance fix on the board | GO (queued) | board app − ctl CI > 0 |
+| P-SWAP | identity via permutation DAgger | GO (collecting) | official swap CI > 0 |
+| App head on LIBERO-PRO object (cross-generator) | does appearance DAgger generalise across generators | PROPOSE (cheap, sim) | app − ctl CI > 0 |
+| P-MIX | one robust head for all four perturbations | PROPOSE | each factor within 5 of its single-factor head |

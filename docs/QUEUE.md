@@ -3982,3 +3982,7 @@ By the rule, latency up to 1.2 s does **not** matter at any tested speed (10 / 1
 - **For scale:** the student's LIBERO-Plus gap to π0.5 was −68 on sensor noise; on these held-out Spatial noise tasks it moves from 27 to 77 (π0.5 ~90).
 - **Caveat (constructive):** held-out = disjoint task instances (odd ids) of the *same* perturbation generator. The noise types / texture pools can overlap between even and odd ids, so this is in-distribution for the generator, not a new perturbation family. That is the same scope as the viewpoint result.
 - Rule (b) (10 cm/s no-harm, 400 episodes) is running.
+[2026-11-28 23:28 UTC] **P-APP rule (b), Spatial (10 cm/s belt, 400 episodes per arm): app 63.5 vs. ctl 61.5, +2.0 [−1.5, +5.5] → SUPPORTED (no harm).** Object (b) waits for its last arms (30 / 40).
+- **Q-Pi22 (pre-registered now; starts after Q-Pi21):** the appearance-DAgger fix on the real Pi.
+  - Spatial app head vs. the clean-round control head on the 60 held-out LIBERO-Plus Sensor-Noise + Background tasks of P-APP; same tasks, init state 0, extended text tables for the exact benchmark instructions.
+  - **Rules:** (a) board app − board ctl, paired CI > 0; (b) board app within 10 of sim (81.7).
