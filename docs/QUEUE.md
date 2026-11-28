@@ -3957,3 +3957,5 @@ By the rule, latency up to 1.2 s does **not** matter at any tested speed (10 / 1
   - **(b)** no-harm, lower bound > −5;
   - **(c)** first-close object identity (target vs. swapped-in) reported.
 - **Prediction:** gains are bounded by π0.5's own swap ability (22.5% official). Expect (a) small on official swap, larger in-harness.
+[2026-11-28 18:51 UTC] **Repository reorganised and published (user request).** All write-ups moved to `docs/`: this notebook is now docs/QUEUE.md, plus REVIEW.md, PI_RESULTS.md, LOOP.md, and the old README as docs/CLAIMS.md. The root README is a follow-up guide. Pushed to the public GitHub repo dlwns147/CSED490FTeam6Project as dlwns147 only. Pi host / port / user / key were replaced by placeholders, with local values in the untracked `pi.env`. Future pushes: /SSD/dl_imp_vla/gitrepo/sync_push.sh.
+[2026-11-28 18:52 UTC] **User re-set the 24-hour /goal with hourly checks** (window to ~2026-11-29 18:52 UTC). The 30-min cron was replaced by an hourly one (48d04c74). Running: Q-Pi20 (board LIBERO-PRO + noise), P-APP collection, P-SWAP queued.
