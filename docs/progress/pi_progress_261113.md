@@ -2,23 +2,20 @@
 
 **Problem.** Robot VLAs are too slow on a Raspberry Pi 5 + Hailo-8L: π0.5 (3.6B) does not fit, SmolVLA takes 30 s per decision, TurboVLA 1.2 s (0.34 s with its vision on the NPU). **Our answer:** a ~12M policy split across NPU and CPU, distilled from π0.5, deciding in 32 ms.
 
-*Updated 2026-11-28 21:45 UTC.*
+*Updated 2026-11-29 00:40 UTC.*
 - *Board results come first.*
 - *"On the board" = hardware-in-the-loop: the Pi runs the policy on frames streamed from the simulator.*
 - *Numbers: success %, no exclusion, [95% paired bootstrap CI], checked with `cmp.py` or a bootstrap over tasks.*
 - *"Trend" = partial data, shown with n / N.*
-- *The repo was reorganised at 18:51: the notebook is now `docs/QUEUE.md` (public GitHub repo, Pi details replaced by placeholders).*
-- *Full record: [pi_progress_261113_full.md](pi_progress_261113_full.md) and the [appendix](pi_progress_261113_appendix.md).*
+- *Notebook: `docs/QUEUE.md`. Full record: [pi_progress_261113_full.md](pi_progress_261113_full.md) and the [appendix](pi_progress_261113_appendix.md).*
 
 ## In five lines
 
-1. **Every official-benchmark run on the real Pi matches simulation:** LIBERO-Plus +4.2, LIBERO-PRO **+0.0** (73.8 vs. 73.8), sensor noise **+0.0** (21.7 vs. 21.7).
-2. **The sensor-noise dip on the board was sampling noise,** not the int8 encoder. With 60 tasks, the board equals simulation.
-3. **New method works: appearance DAgger closes much of our biggest gap.**
-   - On held-out official LIBERO-Plus noise / background tasks: Spatial **45 → 82, +36.7 [+25, +48]**; Object 73 → 87, +13.3 [+1.7, +25].
-   - Spatial sensor noise alone: 27 → 77 (π0.5 ~90).
-4. **What it fixes is the grasp, not the aim.** Failed lifts drop from 18 to 2 per 60 episodes, while misses were ~0 in both arms.
-5. **Next on the board (Q-Pi21, running):** the LIBERO-10 camera fix (61 vs. 15 in simulation), about 8 h.
+1. **Board check 16 / 16:** the LIBERO-10 camera-fix head scores **61.0 on the Pi vs. 61.0 in simulation** (100 episodes, +0.0 [−11, +11]). No check has been more than 10 points worse on the board.
+2. **Appearance DAgger is now fully confirmed:** +36.7 Spatial / +13.3 Object on unseen tasks, and **no cost on the normal belt** (+2.0 [−1.5, +5.5] / −0.7 [−3.5, +2.5]). It is the first fix to pass every rule on two suites.
+3. **But it does not carry over to a different generator:** on LIBERO-PRO's new-object suites, −2 / −2 (near ceiling, 86-94). The fix is specific to image-level noise / background.
+4. **Swap DAgger fails on object identity (Object, complete):** 0 vs. 2 %. In 48 of 50 episodes the head lifts the *wrong* object.
+5. **Two of last tick's proposals were adopted:** P-APP on the board (Q-Pi22, after Q-Pi21) and a combined head (P-MIX, queued).
 
 ---
 
@@ -26,84 +23,82 @@
 
 ![board](../../figures/board_fix.png)
 
-*(b) 15 board-vs-simulation checks on the same episodes. None is more than 10 points lower; the new official-benchmark dots sit on the diagonal.*
+*(b) 16 board-vs-simulation checks on the same episodes; the new dot is "L10 camera 30°, fixed", on the diagonal.*
 
-| On the real Pi (new this tick) | Board | Simulation, same episodes |
+| On the real Pi | Board | Simulation, same episodes |
 |---|---|---|
-| LIBERO-PRO object looks + reworded instructions (80 episodes) | **73.8** (67.5 / 80.0) | 73.8 (65.0 / 82.5), +0.0 [−8.8, +8.8] ✓ |
-| LIBERO-Plus sensor noise (all 60 tasks) | **21.7** | 21.7, +0.0 [−8.3, +8.3] |
-| *Earlier:* LIBERO-Plus 120 tasks | 48.3 | 44.2, +4.2 ✓ |
+| **LIBERO-10, camera turned 30°, fixed head (new, 100 episodes)** | **61.0** | 61.0, +0.0 [−11, +11] ✓ rule (b) |
+| Same cell, old head (Q-Pi21 rule (a)) | trend 0 / 15 episodes (3 / 20 jobs) | 15.0 |
+| *Earlier:* LIBERO-PRO object + reworded instructions | 73.8 | 73.8 |
+| *Earlier:* LIBERO-Plus sensor noise (60 tasks) | 21.7 | 21.7 |
 | *Earlier:* ours vs. TurboVLA, both on the Pi (Object, moving) | 83 vs. 53 | – |
 
-- **Example of a hypothesis that failed honestly:**
-  - At n = 20, the board looked 10 points worse on noisy images (15 vs. 25). That suggested the int8 NPU encoder was fragile.
-  - Q-Pi20 tested it on all 60 tasks: 21.7 vs. 21.7. Failure phases also match (no lift 21 / 22%, after lift 23 / 20%).
-- **The int8 encoder is not a source of error on any benchmark we have.**
+- **The camera fix holds on the hardware on both suites it was built for** (Spatial 94 vs. 92; LIBERO-10 61 vs. 61).
+- Next board run, **Q-Pi22**: the appearance head vs. its control on the 60 held-out noise / background tasks (sim 81.7).
 
-## 2. New method: appearance DAgger (P-APP)
-
-![appearance DAgger](../../figures/app.png)
-
-**How it works:**
-- The student drives on even-id LIBERO-Plus sensor-noise / background tasks, and π0.5 labels the states it reaches.
-- It is tested against an equal-data clean round on **odd-id tasks it never trained on** (60 per suite).
-
-- **Example:**
-  - On Spatial with sensor noise, the clean head closes on the bowl and then fails to lift it (18 of 60 episodes).
-  - The appearance-trained head lifts it: 2 of 60 fail at that phase.
-  - The noise wasn't making the policy look in the wrong place; it was breaking the fine grasp.
-- **Scope:** the held-out tasks come from the *same* perturbation generator (same noise and texture families). It is "unseen instances", not "unseen kinds of perturbation".
-- Rule (b), no harm on the normal 10 cm/s belt (400 episodes), is running.
-
-## 3. Training under a perturbation: full record
+## 2. Appearance DAgger: complete, and where it stops
 
 ![fix record](../../figures/fix_record.png)
 
-- **Pattern:** the fix works whenever training and test share the perturbation family. That covers camera, layout shift, jump, and now noise / background (diamonds). It fails when the benchmark lumps a different perturbation under the same name: LIBERO-Plus "layout" adds distractors (red).
+| P-APP rule | Spatial | Object |
+|---|---|---|
+| (a) unseen LIBERO-Plus noise / background tasks | **+36.7 [+25, +48]** ✓ | **+13.3 [+1.7, +25]** ✓ |
+| (b) no harm on the 10 cm/s belt, 400 episodes | +2.0 [−1.5, +5.5] ✓ | −0.7 [−3.5, +2.5] ✓ |
+| (X) LIBERO-PRO new objects (other generator) | −2.0 [−12, +6] ✗ | −2.0 [−6, 0] ✗ |
+
+- **Reading of (X):** the controls already score 86-94 there, so new object *textures and shapes* barely hurt our student. Its weakness is *image-level* (sensor noise, background), and that is what P-APP fixes. "No transfer" here means "nothing to fix", not a failure of the method.
+- **Pattern across all rows:** every fix works inside its own perturbation family, and none transfers to a different one (red ✕ and squares).
+
+## 3. Object identity: swap DAgger (P-SWAP, Object complete)
+
+![swap](../../figures/swap.png)
+
+- **Setup:** in collection, right after reset the target swaps places with another object, and π0.5 labels the states the student reaches. Tested on the official LIBERO-PRO Object swap suite (10 tasks × 5 init states).
+- **Result:** swap head 0 / 50 vs. clean control 1 / 50, −2.0 [−6, 0]. **Rule (a) fails on Object.** LIBERO-10 is still running (4 / 10 tasks, trend 0 vs. 0).
+- **Example:**
+  - "Pick up the butter", with the objects rearranged by the benchmark.
+  - The swap head first closes on the tomato sauce (1.3 cm away; butter 23 cm away) and lifts it.
+  - Rule (c): the first close is on the target in **0 / 50** episodes for both heads.
+- **Training on swaps made it *more* decisive, not more correct:** it lifts some object in 48 / 50 episodes (control 38), always the wrong one.
 
 ## 4. Claims
 
-| Claim | Verdict | Change since 18:45 |
+| Claim | Verdict | Change since 21:45 |
 |---|---|---|
 | Ours beats TurboVLA on the real board | **Yes, Object +30.0** | – |
-| Official benchmarks reproduce on the board | **Yes, 3 / 3** (Plus +4.2, PRO +0.0, noise +0.0) | ▲ PRO, noise |
+| Official benchmarks and fixes reproduce on the board | **Yes, 16 / 16 checks within 10** | ▲ L10 camera |
 | Ours ≥ TurboVLA on official benchmarks (no-latency protocol) | **Yes, 2 / 2** | – |
-| Appearance DAgger fixes noise / background on unseen tasks | **Yes, 2 / 2 suites** (+36.7, +13.3); no-harm pending | ▲ new |
-| int8 NPU encoder hurts under noise | **No** (21.7 vs. 21.7) | ▼ rejected |
+| Appearance DAgger fixes noise / background, no harm | **Yes, all rules, 2 / 2 suites** | ▲ (b) passed |
+| …and generalises to another generator | **No** (−2 / −2, near ceiling) | ▼ new |
+| Data alone (swap DAgger) teaches object identity | **No on Object** (0 / 50 on target) | ▼ new |
 
-## 5. Constructive criticism (21:45 UTC)
+## 5. Constructive criticism (00:40 UTC)
 
-1. **P-APP trained on LIBERO-Plus tasks, so any new official LIBERO-Plus score must exclude them.**
-   - The appearance head saw the even-id noise / background tasks.
-   - If it is re-run on the official sample, report **only the odd-id tasks** (or all categories except those two). Say so in every table.
-   - Otherwise the "ours vs. TurboVLA / π0.5" comparison mixes training and test tasks.
-2. **Test a perturbation family P-APP never saw.**
-   - Run the existing heads under a few image corruptions LIBERO-Plus does not generate (blur, JPEG artefacts, colour shift), in our harness.
-   - That is evaluation only, no new collection, and it answers whether the head learned robustness or the generator's textures.
-3. **Q-Pi21 (8 h of board time) has low information value.**
-   - The camera fix is already confirmed on the board for Spatial (+15), and every board check matches simulation.
-   - **Putting P-APP on the board next** is more informative: it is a new perturbation family, and the gain lives in grasp execution, the part most sensitive to int8 and timing. It is also the biggest gap.
-   - If Q-Pi21 is already half done, finish it, but put P-APP first in the board queue.
-4. **Four fixes, four heads per suite: the combined model is now the main gap.**
-   - The proposal's first plan item is "one model for every change".
-   - Camera + layout + appearance can share one DAgger round; their data already exist.
-   - A combined head trained on the union, with the same no-harm rule, is the run that turns these results into a demo.
-5. **Watch no-harm.** The jump head paid −4 on the normal belt. Appearance training changes the visual input distribution more than any earlier fix. If rule (b) shows a cost, the half-mix used for the jump (−2) is the known remedy.
+1. **P-SWAP's teacher cannot teach the skill it is asked to teach.**
+   - π0.5 itself solves only ~22% of official swap episodes, so most of the swap labels the student copies are wrong-object grasps.
+   - Before blaming the student's FiLM text path, **check how often π0.5's own labelled swap episodes in `dagger_obj_sw1` lift the target.** If it is ~20%, P-SWAP was a teacher-limited test, and its failure says little about the student.
+   - That points to the text-attention candidate, but only with its **privileged target-position loss** from the simulator, which does not depend on π0.5. Drop the π0.5-only baseline version of it.
+2. **Do not read P-APP-X as a failure of the method.** The controls were at 86-94, so there was no gap to close. The cross-generator question is still open for *image-level* corruptions (blur, JPEG, colour shift), which is where P-APP gains. That evaluation-only test (no new collection) remains the clean test of "robustness vs. memorising the generator".
+3. **P-MIX leaves out the one fix that passed every rule.** It mixes camera + layout + jump on LIBERO-10, while appearance DAgger was trained on Spatial / Object. The demo needs one head per suite with all fixes. Either add an appearance quarter to P-MIX or run the mix on Spatial, where camera and appearance both have data.
+4. **Still open from last tick:** any new official LIBERO-Plus score must leave out the even-id noise / background tasks P-APP trained on. Say so in every table.
+5. **Q-Pi21's remaining arm (old head on the Pi) adds little:** rule (b) has already passed, and the old head is at 15 in simulation. If board time is short, Q-Pi22 matters more. This is a recommendation only; finishing the arm costs nothing but time.
 
 ## 6. Next
 
 | Direction | Purpose | Criterion | State |
 |---|---|---|---|
-| **Q-Pi21** | LIBERO-10 camera fix on the Pi | CI > 0; within 10 of sim (61) | running (2 / 40 jobs) |
-| **P-APP (b)** | No harm at 10 cm/s | lower bound > −5 | running |
-| **P-SWAP** (g265) | Swap DAgger | official swap CI > 0 | waits for GPU |
-| P-APP on the board (#3) | Appearance fix on the hardware | board within 10 of sim | proposal |
+| **Q-Pi21** | LIBERO-10 camera fix on the Pi | (a) CI > 0; (b) within 10 of sim | (b) ✓ 61 vs. 61; (a) 3 / 20 jobs |
+| **Q-Pi22** | Appearance fix on the Pi | CI > 0; within 10 of sim (81.7) | pre-registered, after Q-Pi21 |
+| **P-SWAP** LIBERO-10 | Swap DAgger, second suite | official swap CI > 0 | 4 / 10 tasks, trend 0 vs. 0 |
+| **P-MIX** (g268) | One round, three perturbations | (a) mix > d3; (b) within 5 of single; (c) no harm | queued after P-SWAP |
+| Teacher check (#1) | Is P-SWAP teacher-limited? | π0.5 target-lift rate on swap labels | proposal, no GPU |
+| Text attention + target loss | Object identity | official swap CI > 0 | proposal, prior art checked |
 | Unseen corruptions (#2) | Robustness vs. generator memory | – | proposal, eval only |
-| Combined head (#4) | One model for the demo | keeps each fix; no harm | proposal |
 
-**Closed since 18:45:**
-- Q-Pi20: pass, with the int8-noise hypothesis rejected.
-- P-APP (a): pass on both suites, after a training fix (benchmark task ids mapped to base instructions).
-- Repo published.
+**Closed since 21:45:**
+- P-APP: (b) passed on both suites, so it is complete.
+- P-APP-X: not supported; both arms near ceiling.
+- P-SWAP Object: not supported; wrong object in 48 / 50.
+- Q-Pi21 rule (b): passed.
 
 Earlier: [full record](pi_progress_261113_full.md#9-next).

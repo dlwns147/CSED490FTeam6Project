@@ -2460,3 +2460,9 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 | P-SWAP | identity via permutation DAgger | GO (collecting) | official swap CI > 0 |
 | App head on LIBERO-PRO object (cross-generator) | does appearance DAgger generalise across generators | PROPOSE (cheap, sim) | app − ctl CI > 0 |
 | P-MIX | one robust head for all four perturbations | PROPOSE | each factor within 5 of its single-factor head |
+
+## Tick 2026-11-29 00:29 UTC
+- P-SWAP heads trained, eval 20/280; P-MIX collection 9/40; Q-Pi21 board 22/40 (vp arm done, dagger2 arm running). No errors. GPU 16-34 GB. No processes of mine older than 1 day.
+
+## Tick 2026-11-29 01:29 UTC
+- P-SWAP (a) ✗ (0 vs 2 / 0 vs 0 on official swap; in-harness swap 0 vs 0). π0.5 grasps the target first in only 49% of swaps, so its labels are half-right; the student's pooled-sentence FiLM cannot learn identity from them → architecture candidate (text-conditioned spatial attention with a privileged heatmap loss) is next. P-MIX collection 34/40; Q-Pi21 board 29/40. No processes of mine older than 1 day.

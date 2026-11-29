@@ -4004,3 +4004,23 @@ By the rule, latency up to 1.2 s does **not** matter at any tested speed (10 / 1
 - **Beyond success:** both arms are near ceiling on LIBERO-PRO object (controls 86 / 94), and their failure kinds are the same (a few after-lift failures). There is little room, and the app head neither gains nor loses.
 - **Reading:** LIBERO-PRO's object-appearance change (new object textures / shapes) costs our student little to begin with (controls 86-94 here, 67.5 on the full LIBERO-PRO object suite). The appearance weakness that P-APP fixes is *image-level* (noise / background), not object-level.
   - So "fixes are perturbation-specific" holds again, and the P-APP claim stays scoped to scene-level appearance (LIBERO-Plus noise / background).
+[2026-11-28 23:53 UTC] **Prior-art check for the "text-conditioned spatial attention" candidate (identity grounding):**
+- Compact-policy work (2610.08183) uses a tiny T5 + learned query tokens per view. HiRT (2410.05273) compares FiLM vs. cross-attention conditioning. A 2026 VLA (2606.21496, declarative / procedural decoupling) conditions the action expert on target-object heatmaps via FiLM, which is the closest to our idea.
+- **Not found:** a measured FiLM-sentence-vector vs. text-to-patch attention comparison on *object-identity* tests (LIBERO-PRO swap) for an on-device policy.
+- **Design implied for our candidate:**
+  - word / sentence tokens attend over the 7 × 7 × 64 Hailo features and produce a target heatmap that re-weights the keypoint head;
+  - the heatmap is supervised for free from the simulator (target object position), a privileged auxiliary loss;
+  - baseline: the current FiLM-only head trained on the same P-SWAP data.
+- Still a proposal: it waits for P-SWAP, which tests the data-only route first.
+[2026-11-29 01:28 UTC] **P-SWAP rule (a) (official LIBERO-PRO swap, 10 tasks × 5 init states; object-permutation DAgger head vs. equal-data clean round):**
+- Object 0.0 vs. 2.0 (−2.0 [−6, 0]); LIBERO-10 0.0 vs. 0.0. **NOT SUPPORTED on both suites.**
+- **Beyond success: which object is grasped first.**
+  - Object: 50 / 50 first closes on a non-target object for *both* heads.
+  - LIBERO-10: the swap head closes on the target 16 / 50 vs. 5 / 50 for the control (its policy moves toward the right object more often) but never completes.
+  - **In-harness swap (descriptive, 95 / 100 episodes):** success 0 vs. 0; first close on the target 3 vs. 0. Even on the perturbation it was trained on, the head barely changes where it grasps.
+- **Why (teacher diagnostic, g258):**
+  - On official swaps π0.5's first close is on the target in 59 / 120 episodes (49%; success 22.5%). Ours: 28 / 120, TurboVLA 18 / 120.
+  - So π0.5's labels point to the right object only about half the time under swaps, and the student, which conditions on a pooled sentence vector, cannot learn identity from half-right labels at this dose.
+- **Reading:** this is the first perturbation where perturbation DAgger fails outright, and the teacher-better-than-student condition holds (49% vs. 23% target-first). The failure points to **the student's architecture**, not the data. A single FiLM sentence vector cannot bind "alphabet soup" to an image region.
+  - **The text-conditioned spatial attention candidate (23:53 entry) is now the principled next step.** It gets a privileged heatmap loss from the simulator's target position, so it does not depend on π0.5's half-right labels.
+- Rules (b) (no-harm) and (c) are pending; the in-harness swap arms are finishing.
