@@ -4487,3 +4487,28 @@ None gives a Pi-scale student significant swap success. The diagnosed cause is t
 - [16:47] **Episode-level CI for P-CSHIFT-PH (i)** (`cov_shift_phase_ci.py`, 20 test episodes per head, cluster bootstrap).
   - Post-close minus pre-close coverage gap: lr head +0.18 [−1.57, +1.89]; BClr head +0.58 [−1.44, +2.43].
   - The direction holds for both heads, **but the CI includes 0**. The frame-pooled medians overstated the precision. The coverage account stays a *descriptive* mechanism, not an established one; it is kept out of PI_RESULTS.
+[2026-11-29 17:28 UTC] **P-BCAPP rule (a), complete (60 held-out LIBERO-Plus Spatial noise / background tasks, paired by task): app (DAgger) 81.7 vs. BCapp (π0.5 drives, student copies) 91.7, −10.0 [−20.0, −1.7] → NOT SUPPORTED, and reversed: teacher-driven BC is significantly *better*.**
+- **(b) BCapp − ctl: 91.7 vs. 45.0, +46.7 [+35, +58].**
+  - background: app 87, BCapp 97, ctl 63;
+  - sensor noise: 77 / 87 / 27.
+- **Beyond success:**
+  - **Failures** (no-lift / after-lift): app 2 / 9, BCapp 1 / 4, ctl 18 / 15. BC removes after-lift failures more completely.
+  - **BC used 35% fewer frames:** 65,289 vs. 99,716. π0.5 finishes faster; it succeeded in 70.8% of its own perturbed rollouts.
+- **My prediction (a DAgger edge, because the fix acts on grasp execution) was wrong.** The P-PHASE logic does not transfer: under appearance perturbations, π0.5's own rollouts contain *better-executed* grasps to copy, and the student's own states add nothing.
+- **Across all three fixes the proper baseline now reads:**
+
+  | Fix | DAgger | BC from perturbed teacher | DAgger − BC |
+  |---|---|---|---|
+  | viewpoint | 61 | 68 | −7 [−19, +5] |
+  | layout | 76 | 65 | +11 [−2, +23] |
+  | appearance | 81.7 | 91.7 | **−10 [−20, −2]** |
+
+- **For the report:** the method is **distillation from perturbed teacher rollouts**. On-policy DAgger collection is never significantly better and is significantly worse once. It also costs more teacher queries, and BC data are 20-35% smaller.
+- (c) no harm at 10 cm/s is running (12 / 40).
+
+**Q-Pi27 (pre-registered now; starts after Q-Pi26): the BCapp head on the real Pi.**
+- Same 60 tasks, extended text table and block alternation as Q-Pi22.
+- Arms: BCapp vs. the board app head (DAgger); the Q-Pi22 board ctl stays the reference.
+- **Rules:**
+  - **(a)** board BCapp − board app, paired CI reported (the board version of P-BCAPP (a));
+  - **(b)** board BCapp within 10 of sim (91.7).
