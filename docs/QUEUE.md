@@ -4203,3 +4203,12 @@ By the rule, latency up to 1.2 s does **not** matter at any tested speed (10 / 1
 - **Rule H2:** CF2-π0.5 − π0.5 swap success, CI > 0. Also reported: first close on the target, offset at the first rise, fallbacks.
 - **If H2 passes:** a student round with `--cf_label 1 --cf_near 6` under the P-SWAP rules. **If it fails:** the counterfactual route to identity is closed.
 - [07:31] **g273 chain bug:** its bare `wait` also waited for the two π0.5 servers it had started, so it hung after the last job. I stopped them by PID (the data were complete, 40 / 40). g274 now waits only for its job streams. It runs on 4 servers on GPU 0.
+[2026-11-29 07:33 UTC] **Q-Pi22 verdict (real Pi 5 + Hailo-8L, 60 held-out LIBERO-Plus Spatial tasks: 30 sensor noise + 30 background; paired by task):**
+- **(a) board app 85.0 vs. board ctl 45.0, +40.0 [+28.3, +51.7] → SUPPORTED.**
+- **(b) board app vs. sim app (81.7): +3.3 [−3.3, +10.0] → SUPPORTED** (within 10). Board ctl = sim ctl (45.0 / 45.0).
+- **Per category** (board app / ctl, sim app / ctl): background 90 / 53, 87 / 63; sensor noise **80 / 37**, 77 / 27.
+- **Beyond success:**
+  - **Failure kinds:** board app 3 no-lift + 6 after-lift; board ctl 15 + 18; sim app 2 + 9; sim ctl 18 + 15. The fix removes failures in both phases on the board, as in simulation.
+  - **Timing:** median time to success 105 vs. 103 steps.
+  - **Board compute:** encode 15.9 ms, head 33.3 ms, round trip 76.9 ms. 42 / 37% of decisions took 2 steps (vs. ~20% on plain LIBERO-10). The LIBERO-Plus renders carry more per-step work, and the delay was equal across arms.
+- **The int8 Hailo encoder does not erase the appearance fix:** on sensor noise the board gain (+43) matches simulation (+50).

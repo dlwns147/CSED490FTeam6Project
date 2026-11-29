@@ -15,7 +15,8 @@ We distil π0.5 (3.6B) into a small policy that runs **entirely on a Raspberry P
 | TurboVLA (216M) on the Pi CPU loses by 30 points on Object (53 vs. 83); on official LIBERO-Plus / LIBERO-PRO ours ≈ TurboVLA, π0.5 far ahead | board + sim |
 | Perturbation DAgger (π0.5 labels the student's own states under a perturbation) fixes camera rotation (board: +15 on Spatial, +55 on LIBERO-10) and object-position shifts (+33 / +18 board) | board + sim |
 | The fixes are perturbation-specific: the camera fix transfers to LIBERO-Plus camera tasks, the position fix does not transfer to added-distractor layouts | sim |
-| Weakest points vs. π0.5: appearance (sensor noise −68, background −53 on LIBERO-Plus) and object identity (LIBERO-PRO position swap: ours 0.8%, π0.5 22.5%) | sim |
+| Appearance-perturbation DAgger fixes LIBERO-Plus sensor noise / background on held-out tasks: 85 vs. 45 on the board (sim 82) | board |
+| Weakest point vs. π0.5: object identity (before the appearance fix also sensor noise −68, background −53 on LIBERO-Plus) (LIBERO-PRO position swap: ours 0.8%, π0.5 22.5%) | sim |
 | Board and simulation agree within 10 points in the board tests (layout, jumps, 20 cm/s belt, LIBERO-Plus), with one exception: the fixed-camera head at 30° scores 19 points *higher* on the board than in simulation (cause not found) | board |
 
 ## Repository layout
