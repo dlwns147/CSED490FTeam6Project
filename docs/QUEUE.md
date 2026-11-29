@@ -4244,3 +4244,30 @@ By the rule, latency up to 1.2 s does **not** matter at any tested speed (10 / 1
   - the pre-registered covariate-shift measure (test frames recorded, `cshift/`);
   - (c) at 10 cm/s;
   - the layout version P-BCLR, where π0.5's own robustness differs.
+[2026-11-29 08:38 UTC] **P-CFQ2 rule H2 (fresh seeds 7000 / 8000, in-harness swap, Object, 100 episodes per arm): CF2-π0.5 17.0 vs. π0.5 7.0, +10.0 [+4, +16] → SUPPORTED.**
+- **First close on the target:** 55 vs. 22. Every success came from a target-first episode (17 / 55 vs. 7 / 22).
+- **Counterfactual use:** median 29 queries per episode; on average 10.3 queries per episode (30 episodes) fell back to the real observation because of IK.
+- **Offset at the first rise:** 1.51 vs. 1.28 cm. Keeping the counterfactual away from the final 6 cm fixed most of P-CFQ's alignment loss (2.05 cm).
+- **Remaining failure kind:** place failures (23 vs. 8). The target is grasped and lifted, but the task check fails.
+- **By the pre-registration, the student round runs next.**
+
+**P-CFQ2 student round (launched now, g277; rules fixed before data):**
+- **Collection:** the P-SWAP Object job lines (`g265c`: same student, seeds, swaps) with `--cf_label 1 --cf_near 6` → `dagger_obj_cfq1`. The student drives, so the states are identical to `dagger_obj_sw1`; **only the labels differ.** This is the cleanest control we can have: same states, real vs. counterfactual teacher queries.
+- **Head:** `t2_obj_dagger3cfq` (FiLM, r1 + r2 + cfq1); control `t2_obj_dagger3sw` (r1 + r2 + sw1).
+- **Rules:**
+  - **(a)** cfq − sw on the in-harness swap (seeds 5000 / 6000, 100 episodes), CI > 0;
+  - **(b)** cfq − sw on the official LIBERO-PRO object swap (50 episodes), CI reported (the primary of P-SWAP, a held-out generator);
+  - **(c)** no harm at 10 cm/s vs. d3, lower bound > −5;
+  - **(d)** label check: share of the cfq1 labels pointing at the target on the discriminative pre-grasp frames, vs. 12.7% for sw1 (`teacher_identity.py`).
+
+**P-BCVP rule (c) (10 cm/s, 200 episodes):** BCvp 64.0 vs. d3 62.5, +1.5 [−6.5, +9.5]; vp +5.5.
+- **Mechanism, covariate shift** (`rt_gate/analysis/cov_shift.py`; median nearest-training-frame distance of 30° test frames, agentview features):
+
+  | Test frames from | to vp3 (DAgger) | to bcvp3 (π0.5-driven) | to clean round 3 |
+  |---|---|---|---|
+  | vp head | 65.5 | 53.7 | 149.3 |
+  | BCvp head | 60.9 | 51.4 | 150.6 |
+  | d3 head | 57.1 | 61.7 | 151.1 |
+
+- The teacher-driven round covers the trained heads' test states **better** than the student-driven round, even the DAgger head's own. Rotation itself (distance ~150 to clean data) is the shift that matters, not who drives.
+- **This is why on-policy collection adds nothing here.** DAgger's student-driven states include many failing states (63% failures) that a trained head no longer visits.
