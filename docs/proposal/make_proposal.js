@@ -60,7 +60,7 @@ const doc=new Document({
   IMG('fig_board_design.png',500,177),
   CAP('Figure 3. Board limits (grey) and the design choice each one led to (NPU blue, CPU green); grey notes show the alternative we measured.'),
   H2('2.2 Model optimization and implementation'),
-  BL('**Lower latency.** We distill a big CNN into a 9.5M one (57 → 10 ms per frame), compile it to int8 for the NPU, and shrink the CPU head 4× (47 → 32 ms per decision).'),
+  BL('**Lower latency.** We distill CLIP RN50x4 into the first three stages of CLIP RN50 plus a small head (9.5M; 57 → 10 ms per frame), compile it to int8 for the NPU, and shrink the CPU head 4× (47 → 32 ms per decision).'),
   BL('**Higher throughput.** The arm runs 8 planned actions (400 ms) while the next plan is computed (Fig. 4): it never waits, and the Pi is busy 8% of the time.'),
   BL('**Keep the skill.** π0.5 (GPU server, training only) corrects our model on the states it reaches, also with a turned camera or moved objects.'),
   BL('**Implementation.** Hailo int8 encoder on the NPU, NumPy head on the 4 ARM cores; a simulator streams camera frames to the Pi.'),

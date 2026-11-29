@@ -16,6 +16,7 @@ We distil π0.5 (3.6B) into a small policy that runs **entirely on a Raspberry P
 | Distillation from perturbed teacher data fixes camera rotation (board: +15 on Spatial, +55 / +60 on LIBERO-10) and object-position shifts (+33 / +18 board). The proper baseline, π0.5 driving under the perturbation with the student copying it (behaviour cloning), matches or beats DAgger on every fix (viewpoint 68 vs. 61, board 66; appearance 91.7 vs. 81.7, −10 [−20, −2] for DAgger; layout 65 vs. 76, n.s.) | board + sim |
 | The fixes are perturbation-specific: the camera fix transfers to LIBERO-Plus camera tasks, the position fix does not transfer to added-distractor layouts | sim |
 | Appearance-perturbation training fixes LIBERO-Plus sensor noise / background on held-out tasks: 85 vs. 45 on the board for Spatial (sim 82), 86.7 vs. 71.7 for Object (sim 86.7) | board |
+| Official LIBERO-Plus on the board with the fixed heads: 65.9 vs. 50.0 for the unfixed distilled heads on 82 held-out tasks (+15.9 [+6, +27]) | board |
 | Weakest point vs. π0.5: object identity (before the appearance fix also sensor noise −68, background −53 on LIBERO-Plus) (LIBERO-PRO position swap: ours 0.8%, π0.5 22.5%) | sim |
 | Board and simulation agree within 10 points in the board tests (layout, jumps, 20 cm/s belt, LIBERO-Plus), with one exception: the fixed-camera head at 30° scores 19 points *higher* on the board than in simulation (cause not found) | board |
 

@@ -4541,3 +4541,19 @@ None gives a Pi-scale student significant swap success. The diagnosed cause is t
   - **(a)** BC-25% − app DAgger, CI reported: "a quarter of the teacher rollouts matches DAgger" if the lower bound is > −5;
   - **(b)** BC-50% − BC-100%, CI reported;
   - both reported with teacher queries per percentage point gained over ctl.
+[2026-11-29 20:28 UTC] **Q-Pi26 verdict (real Pi, official LIBERO-Plus, Q-Pi19 tasks for Spatial / Object / LIBERO-10, fixed heads vs. Q-Pi19 dagger2, paired by task):**
+- **(a) primary, 82 tasks not used in training: fixed 65.9 vs. dagger2 50.0, +15.9 [+6.1, +26.8] → SUPPORTED.** All 90 tasks: 67.8 vs. 48.9, +18.9 [+8.9, +28.9].
+- **(b) per category** (fixed / dagger2 successes on the primary tasks):
+
+  | Suite | Background | Camera | Light | Objects | Robot init | Sensor noise |
+  |---|---|---|---|---|---|---|
+  | Spatial | 4/4 | **4/1** | 5/4 | 3/3 | 4/4 | **2/0** (n 4) |
+  | Object | 1/0 (n 1) | **5/3** | 5/5 | 2/2 | 3/3 | 2/2 (n 2) |
+  | LIBERO-10 | 1/1 | **3/1** | 2/2 | 3/2 | 5/4 | 0/0 |
+
+  - The largest gain is the **camera category in all three suites** (12 vs. 5).
+  - My prediction placed camera gains only on LIBERO-10 (the viewpoint head). The Spatial and Object *appearance* heads also gained on camera, so appearance-perturbed training transfers to LIBERO-Plus's camera shifts.
+  - Sensor-noise and background gains are partly hidden: the contamination exclusion removed 7 of the Object noise / background tasks.
+  - Light and robot-init: unchanged, as predicted.
+- **(c) failures:** no-lift 12 vs. 18, after-lift 16 vs. 23. Board compute is equal: head 31.4 vs. 32.0 ms, round trip 74.5 vs. 75.2 ms.
+- **On the hardest public benchmark, on the real Pi, the deployable fixed heads gain +16 points over the distilled baseline.** Q-Pi27 (BC appearance head on the board) starts now.
