@@ -4354,3 +4354,16 @@ By the rule, latency up to 1.2 s does **not** matter at any tested speed (10 / 1
   - Collection was ~6 h with 6 servers. A second launcher (`g279_rev.sh`: 6 more π0.5 servers on GPUs 0 / 1) runs the not-yet-started jobs in reverse order.
   - The job wrapper now takes an atomic per-output lock for `--takeover` jobs, so each job runs once.
   - The original chain shell was stopped (its running jobs continue). `g279_tail.sh` waits for both launchers before reruns, training and evaluation, so no head trains on partial data.
+[2026-11-29 12:12 UTC] **P-CFQ2 student round verdicts (Object; cfq = counterfactual labels on student states, vs. sw = real labels):**
+- **(a) in-harness swap (100 episodes): 1.0 vs. 0.0, +1 [0, +3] → NOT SUPPORTED.**
+- **(b) official LIBERO-PRO swap (50 episodes):** 0 vs. 0.
+- **(c) no harm at 10 cm/s (400 episodes): cfq 80.0 vs. d3 83.5, −3.5 [−7.5, +0.2] → NOT SUPPORTED** (strict bound).
+- **(d) labels:** toward the target 17.8 vs. 11.5% (above).
+- **Beyond success, the label shift does transfer, in proportion:**
+  - first close on the target **15 / 100 vs. 7 / 100** (d3: 0);
+  - failed lifts 11 vs. 6;
+  - median closest hand-target distance 13.3 vs. 13.4 cm.
+  - The student copies the identity mix of its labels: ~+6 points of target-directed labels gave ~+8 points of target-first grasps. That is far too little to turn into successes.
+- **Reading:**
+  - Label-side correction on student states is capped by how much the teacher can be moved there. The paired probe showed the cap: cosine 0.97 between real and counterfactual labels.
+  - The remaining identity test is P-CFBC, counterfactual teacher *rollouts*. There, π0.5 picks the target first 55 vs. 22 as a driver.
