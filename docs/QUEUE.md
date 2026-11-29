@@ -4345,3 +4345,8 @@ By the rule, latency up to 1.2 s does **not** matter at any tested speed (10 / 1
   - **(b)** official LIBERO-PRO object swap, cfbc − bcsw, CI reported;
   - **(c)** no harm at 10 cm/s vs. d3, lower bound > −5;
   - **(d)** reported: first close on the target; label identity of cfbc1 vs. bcsw1 (`label_identity_round.py`); π0.5's own success in each collection.
+[2026-11-29 11:28 UTC] **P-CFQ2 student round, rule (d), label check (complete, 40 / 40 files; per-round, each on its own discriminative pre-grasp frames):**
+- Labels toward the target: cfq1 **17.8%** vs. sw1 11.5%.
+- Toward the target's old place: 60.1% vs. 71.8%.
+- Neither: 22.2% vs. 16.7%.
+- The counterfactual shifts the label mix toward the target by +6 points and away from the old place by −12. That matches the paired probe, and is far from an identity-correct label set. The head `t2_obj_dagger3cfq` is trained (val L1 0.097); its evaluation (70 jobs) runs now.

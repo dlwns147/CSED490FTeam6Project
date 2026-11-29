@@ -2588,3 +2588,9 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 - **P-PHASE:** A 75 = lr 76, B 66 = bclr 65. The ~10-point DAgger edge follows the execution-phase frames, not the approach frames. Rule (a) is +9 [0, +19] → strict ✗ (bound exactly 0).
 - **Running:** P-CFQ2 student round (collection near done); Q-Pi23 board.
 - **Housekeeping:** GPUs 2 / 3 free again (P-PHASE done); no stale servers.
+
+### Tick 2026-11-29 11:28 UTC
+- **P-CFQ2 student round:** labels only modestly corrected (toward target 17.8 vs. 11.5%); evaluation running.
+- **P-CFBC:** collection slow (π0.5 drives and labels: 3 + 4 / 80 files after 30 min; estimated ~6 h).
+- **Q-Pi23:** 29 / 40 on the board.
+- **Housekeeping:** no stale processes or servers.
