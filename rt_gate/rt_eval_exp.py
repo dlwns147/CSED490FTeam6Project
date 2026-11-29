@@ -98,7 +98,7 @@ class SpP:
     H=16
     def __init__(s):
         os.environ['MODE']='flow'; from train_sp import SpPolicy
-        C=torch.load(f"{S}/ckpt/{A.ckpt or 'sp_RN50_flow_s0.pt'}",weights_only=False,map_location='cpu'); s.C=C; s.H=C.get('H',16); s.p=SpPolicy(H=s.H,w=C.get('w',1024),blocks=C.get('blocks',4)).eval(); fe=C.get('feat','rn50sp')
+        C=torch.load(f"{S}/ckpt/{A.ckpt or 'sp_RN50_flow_s0.pt'}",weights_only=False,map_location='cpu'); s.C=C; s.H=C.get('H',16); s.p=SpPolicy(H=s.H,w=C.get('w',1024),blocks=C.get('blocks',4),tsa=C.get('tsa',0)).eval(); fe=C.get('feat','rn50sp')
         s.m,s.txt,s.prep=clip_setup(); v=s.m.visual; s.trunk=lambda x:v.layer4(v.layer3(v.layer2(v.layer1(v.stem(x)))))
         s.pi05=None
         if fe=='pi05':  # T2: features come from pi0.5's vision tower, served on --feat_rport (serve_pi05.py feature endpoint)

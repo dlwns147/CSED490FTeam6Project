@@ -4024,3 +4024,18 @@ By the rule, latency up to 1.2 s does **not** matter at any tested speed (10 / 1
 - **Reading:** this is the first perturbation where perturbation DAgger fails outright, and the teacher-better-than-student condition holds (49% vs. 23% target-first). The failure points to **the student's architecture**, not the data. A single FiLM sentence vector cannot bind "alphabet soup" to an image region.
   - **The text-conditioned spatial attention candidate (23:53 entry) is now the principled next step.** It gets a privileged heatmap loss from the simulator's target position, so it does not depend on π0.5's half-right labels.
 - Rules (b) (no-harm) and (c) are pending; the in-harness swap arms are finishing.
+[2026-11-29 01:32 UTC] **P-TSA (pre-registered now, g269): an architecture fix for object identity, text-conditioned spatial attention.**
+- **Method:** `SpPolicy(tsa=1)` (new; default 0 is unchanged, g69 replay 282 / 280).
+  - The instruction embedding (after the text MLP) forms a query; each view / frame's 7×7×64 feature map forms keys / values; softmax attention over the 49 cells yields a 128-d feature per view / frame, appended to the head's input.
+  - +0.55M parameters (12.1M → 12.6M); the extra CPU cost is one 49-way attention per view on the Pi.
+  - Unlike FiLM, this lets the words select an image region.
+- **2 × 2 design, Object, same seeds and protocol as P-SWAP:**
+  - FiLM-clean = `t2_obj_dagger3` (exists); FiLM-swap = `t2_obj_dagger3sw` (exists);
+  - **TSA-clean** = `t2_obj_dagger3tsa` (r1 + r2 + obj3); **TSA-swap** = `t2_obj_dagger3tsasw` (r1 + r2 + sw1).
+- **Eval:** in-harness swap (seeds 5000 / 6000, 100 episodes), official LIBERO-PRO object swap (10 × 5), 10 cm/s no-harm for TSA-swap (400 episodes).
+- **Rules:**
+  - **(a)** TSA-swap − FiLM-swap on in-harness swap, CI > 0: the architecture lets the swap data teach identity;
+  - **(b)** first-close-on-target share, TSA-swap vs. FiLM-swap (3 / 95 in-harness), reported with a bootstrap CI;
+  - **(c)** official swap reported;
+  - **(d)** no-harm vs. FiLM-swap at 10 cm/s, lower bound > −5.
+- **Honest prior:** π0.5's labels point to the right object only ~49% of the time under swaps, so (a) may fail even with the right architecture. The planned privileged heatmap loss (simulator target position supervising the attention) is the follow-up if TSA alone does not move (b).

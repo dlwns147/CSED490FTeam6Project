@@ -3,15 +3,21 @@ sys.path.insert(0,os.path.dirname(__file__)); from common import Block
 MODE=os.environ.get('MODE','l1'); S='/SSD/dl_imp_vla'; D=S+'/data/lerobot_libero'; dev='cuda:1'; torch.manual_seed(0); np.random.seed(0); H,K,ITERS=16,2,60000
 class SpPolicy(nn.Module):
     """Same head as the global policy, but each camera gets spatial-softmax keypoints plus attention pooling over the 7x7 map."""
-    def __init__(s,ch=64,kp=32,state=8,H=16,A=7,w=1024,blocks=4):
-        super().__init__(); s.H,s.A=H,A; s.c=nn.Sequential(nn.Linear(ch,128),nn.GELU(),nn.Linear(128,kp)); s.v=nn.Linear(ch,128)
+    def __init__(s,ch=64,kp=32,state=8,H=16,A=7,w=1024,blocks=4,tsa=0):
+        super().__init__(); s.H,s.A=H,A; s.tsa=tsa; s.c=nn.Sequential(nn.Linear(ch,128),nn.GELU(),nn.Linear(128,kp)); s.v=nn.Linear(ch,128)
         y,x=torch.meshgrid(torch.linspace(-1,1,7),torch.linspace(-1,1,7),indexing='ij'); s.register_buffer('xy',torch.stack([x.flatten(),y.flatten()],-1))
         s.txt=nn.Sequential(nn.Linear(1024,256),nn.GELU(),nn.Linear(256,256)); s.state=nn.Sequential(nn.Linear(state*2,128),nn.GELU())
-        s.inp=nn.Linear((kp*2+128)*2*2+128+(H*A+64 if MODE=='flow' else 0),w); s.b=nn.ModuleList(Block(w,256) for _ in range(blocks)); s.out=nn.Sequential(nn.LayerNorm(w),nn.Linear(w,H*A))
+        # tsa=1 (P-TSA, 2026-11-29): text-conditioned spatial attention. The instruction embedding queries the 7x7 feature map of every view and
+        # frame; the attended 128-d feature is appended to the input, so the head can look at the region the words refer to (FiLM alone sees no image)
+        if tsa: s.tq=nn.Linear(256,64); s.tk=nn.Linear(ch,64); s.tv=nn.Linear(ch,128)
+        s.inp=nn.Linear((kp*2+128)*2*2+128+(H*A+64 if MODE=='flow' else 0)+(128*2*2 if tsa else 0),w); s.b=nn.ModuleList(Block(w,256) for _ in range(blocks)); s.out=nn.Sequential(nn.LayerNorm(w),nn.Linear(w,H*A))
     def cam(s,f):
         a=s.c(f).softmax(-2); kp=(a[...,None]*s.xy[:,None]).sum(-3).flatten(-2); return torch.cat([kp,s.v(f.mean(-2))],-1)
     def forward(s,img,st,txt,extra=None):
         B=img.shape[0]; c=s.txt(txt); x=[s.cam(img).reshape(B,-1),s.state(st.reshape(B,-1))]
+        if s.tsa:
+            q=s.tq(c)[:,None,None,None,:]; att=((q*s.tk(img)).sum(-1)/8.0).softmax(-1); s.last_att=att
+            x.append((att[...,None]*s.tv(img)).sum(-2).reshape(B,-1))
         if extra is not None: x+=extra
         h=s.inp(torch.cat(x,-1))
         for b in s.b: h=b(h,c)

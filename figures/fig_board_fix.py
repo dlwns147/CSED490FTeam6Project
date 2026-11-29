@@ -15,16 +15,18 @@ a.axhline(78,color=P,ls='--',lw=1.2); a.text(-.45,80,'π0.5 (sim) 78',color=P,fo
 a.plot([0,0,1,1],[93,96,96,93],color='#333',lw=1); a.text(.5,98,'+33.0 [+22, +44]',ha='center',fontsize=10,weight='bold')
 a.set(xlim=(-.6,1.9),ylim=(0,108),xticks=[0,1],ylabel='success % on the real Pi',title='(a) Layout fix on the board (Object, 8 cm shift)'); a.set_xticklabels(['ours before','ours + shifted\nround'])
 D=[('Object 10 cm/s',85,83,0),('Spatial 20 cm/s',58,62,0),('Object 20 cm/s',71,76,0),('camera 30°, fixed',92,94,0),('camera 30°, old',60,79,0),
-   ('layout, before',48,45,0),('layout, fixed',76,78,0),('Spatial jump',56,56,0),('Object jump, fixed',91,86,0),('L10 layout, before',47,48,0),('L10 layout, fixed',59,66,0),('LIBERO-Plus (official)',44.2,48.3,0),('LIBERO-PRO (trend)',75.0,77.5,1)]
-b.fill_between([40,100],[30,90],[50,110],color='#eee'); b.plot([40,100],[40,100],color='#999',lw=1)
+   ('layout, before',48,45,0),('layout, fixed',76,78,0),('Spatial jump',56,56,0),('Object jump, fixed',91,86,0),('L10 layout, before',47,48,0),('L10 layout, fixed',59,66,0),('LIBERO-Plus (official)',44.2,48.3,0),('LIBERO-PRO (official)',73.8,73.8,0),('sensor noise (official)',21.7,21.7,0),('L10 camera 30°, fixed',61,61,0)]
+b.fill_between([15,100],[5,90],[25,110],color='#eee'); b.plot([15,100],[15,100],color='#999',lw=1)
 for n,x,y,p in D:
     b.plot(x,y,'o',color=B,mfc='white' if p else B,mew=1.8,ms=8)
-off={'Object 10 cm/s':(-1,2,'right'),'Spatial 20 cm/s':(-1,2,'right'),'Object 20 cm/s':(1,-3.5,'left'),'camera 30°, fixed':(-1,2,'right'),'camera 30°, old':(-1.2,0,'right'),
-     'layout, before':(1.2,-2.5,'left'),'layout, fixed':(1.2,-2.5,'left'),'Spatial jump':(-1.2,2,'right'),'Object jump, fixed':(1.2,-3,'left'),'L10 layout, before':(1.2,1.5,'left'),'L10 layout, fixed':(-1.2,2,'right'),'LIBERO-Plus (official)':(-0.5,2.5,'right'),'LIBERO-PRO (trend)':(-0.5,4,'right')}
+off={'Object 10 cm/s':(-1,2,'right'),'Spatial 20 cm/s':(-1,2,'right'),'Object 20 cm/s':(-1.2,-3.5,'right'),'camera 30°, fixed':(-1,2,'right'),'camera 30°, old':(-1.2,0,'right'),
+     'layout, before':(1.2,-2.5,'left'),'layout, fixed':(1.2,-2.5,'left'),'Spatial jump':(-1.2,2,'right'),'Object jump, fixed':(1.2,-3,'left'),'L10 layout, before':(1.2,1.5,'left'),'L10 layout, fixed':(-1.2,2,'right'),'LIBERO-Plus (official)':(-0.5,2.5,'right'),'LIBERO-PRO (official)':(1.2,-4.5,'left'),'sensor noise (official)':(1.2,-1,'left'),'L10 camera 30°, fixed':(1.2,-3.5,'left')}
 for n,x,y,p in D: dx,dy,ha=off[n]; b.text(x+dx,y+dy,n,fontsize=8,ha=ha)
 b.text(97,103,'± 10',fontsize=8,color='#888',ha='right')
-b.set(xlim=(40,102),ylim=(38,104),xlabel='simulation, success %',ylabel='real Pi, success %',title='(b) Board vs. simulation, all checks: none worse by > 10')
+b.set(xlim=(15,102),ylim=(15,104),xlabel='simulation, success %',ylabel='real Pi, success %',title='(b) Board vs. simulation, all checks: none worse by > 10')
 for x in (a,b): x.spines[['top','right']].set_visible(False)
 plt.tight_layout(); plt.savefig('/NAS/SJ/POSTECH/dl_imp/project/figures/board_fix.png',dpi=150); print('ok')
 
 # 18:45 UTC: Q-Pi19 complete 120 tasks board 48.3 vs sim 44.2 (+4.2 [-4.2,+12.5]); Q-Pi20 LIBERO-PRO lan/object trend 40/80 board 77.5 vs sim 75.0 (hollow).
+# 21:40 UTC: Q-Pi20 complete: LIBERO-PRO object+lan 80 eps board 73.8 / sim 73.8; sensor noise 60 tasks board 21.7 / sim 21.7. x/y range widened to 15.
+# 00:40 UTC Nov 29: Q-Pi21 vp arm complete: board 61.0 vs sim 61.0 (g266 vs g255, n=100, +0.0 [-11,+11]).

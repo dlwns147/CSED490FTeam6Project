@@ -7,7 +7,8 @@ import os,sys,glob,argparse,time,json,numpy as np,pandas as pd,torch,torch.nn as
 os.environ['MODE']='flow'; sys.path.insert(0,'/NAS/SJ/POSTECH/dl_imp/project/vla_gate'); sys.path.insert(0,'/NAS/SJ/POSTECH/dl_imp/project/enc_sweep')
 from train_sp import SpPolicy; import open_clip
 a=argparse.ArgumentParser(); a.add_argument('--feat',choices=['ours','pi05','rn50l3','rn50x4h'],required=True); a.add_argument('--dagger',default=''); a.add_argument('--dagger_lbl',choices=['teacher','self','self_ok'],default='teacher'); a.add_argument('--rmd_budget',type=int,default=0); a.add_argument('--rmd_lbl',choices=['teacher','analytic'],default='teacher'); a.add_argument('--out',required=True)
-a.add_argument('--dev',default='cuda:1'); a.add_argument('--txt_aug',default=''); a.add_argument('--suite',choices=['spatial','object','goal','both','ten','all'],default='spatial'); a.add_argument('--mix',choices=['half','uniform'],default='half'); a.add_argument('--stitch',type=int,default=0); a.add_argument('--w',type=int,default=1024); a.add_argument('--succ_only',type=int,default=0); a.add_argument('--fail_balance',type=int,default=0); a.add_argument('--space',choices=['own','teacher'],default='own'); a.add_argument('--dlbl',choices=['token','vel','both'],default='token'); a.add_argument('--aug_feat',default=''); a.add_argument('--blocks',type=int,default=4); a.add_argument('--iters',type=int,default=60000); a.add_argument('--seed',type=int,default=0); A=a.parse_args()
+a.add_argument('--dev',default='cuda:1'); a.add_argument('--txt_aug',default=''); a.add_argument('--task_text',default=''); a.add_argument('--tsa',type=int,default=0); a.add_argument('--suite',choices=['spatial','object','goal','both','ten','all'],default='spatial'); a.add_argument('--mix',choices=['half','uniform'],default='half'); a.add_argument('--stitch',type=int,default=0); a.add_argument('--w',type=int,default=1024); a.add_argument('--succ_only',type=int,default=0); a.add_argument('--fail_balance',type=int,default=0); a.add_argument('--space',choices=['own','teacher'],default='own'); a.add_argument('--dlbl',choices=['token','vel','both'],default='token'); a.add_argument('--aug_feat',default=''); a.add_argument('--blocks',type=int,default=4); a.add_argument('--iters',type=int,default=60000); a.add_argument('--seed',type=int,default=0); A=a.parse_args()
+TT=json.load(open(A.task_text)) if A.task_text else {}  # --task_text: {round dir: {task id: base instruction}}
 torch.manual_seed(A.seed); np.random.seed(A.seed); dev=A.dev; S='/SSD/dl_imp_vla'; D=S+'/data/lerobot_libero'; K,H=2,16
 df=pd.concat([pd.read_parquet(f,columns=['observation.state','action','episode_index','index','task_index','frame_index']) for f in sorted(glob.glob(D+'/data/chunk-*/file-*.parquet'))]).sort_values('index').reset_index(drop=True)
 names=list(pd.read_parquet(D+'/meta/tasks.parquet').sort_values('task_index').index)
@@ -135,7 +136,11 @@ if A.dagger:
             # P-V2: velocity-level labels (rt_eval_exp.py --vrec): query points x_t, times t (pi0.5 convention) and pi0.5's velocities
             assert 'vq' in z.files, f; Xq.append(z['xq'][keep]); Tq.append(z['tq'][keep]); Vq.append(z['vq'][keep])
         Os.append(z['ok'][z['ep']-z['ep'].min()][keep].astype(bool)); Fs.append(z['F'][keep]); Ss.append(z['st'][keep]); Ls.append(L[keep]); z={'st':z['st'][keep],'task':z['task']}
-        Ts.append(np.full(len(z['st']),names.index(loc(f)[int(z['task'])])))  # --rec stores the Spatial-local task id; map it to the 40-task text index
+        _d=os.path.basename(os.path.dirname(f))
+        if _d in TT:
+            # --task_text (P-APP, 2026-11-28): rounds collected in LIBERO-Plus store the benchmark task id; map it to its base instruction
+            Ts.append(np.full(len(z['st']),names.index(TT[_d][str(int(z['task']))])))
+        else: Ts.append(np.full(len(z['st']),names.index(loc(f)[int(z['task'])])))  # --rec stores the Spatial-local task id; map it to the 40-task text index
     assert A.feat in ('ours','rn50l3','rn50x4h'), 'DAgger rollouts carry the driving encoder features only'
     if A.rmd_budget:
         # displaced records: state = the undisplaced record's state; appended after the base records, then the history index of a
@@ -163,7 +168,7 @@ def vloss(n):
     # velocity regression at the recorded query points: student flow time s = 1 - t and student velocity = -(pi0.5 velocity)
     ix=torch.randint(0,len(DG['st']),(n,),device=dev); h=torch.stack([ix,torch.clamp(ix-1,min=0)],1); k=torch.randint(0,DG['xq'].shape[1],(n,),device=dev)
     x=DG['xq'][ix,k]; tt=1-DG['tq'][ix,k]; return ((p.vel(DG['F'][h].float()/Is,DG['st'][h],Tg(DG['t'][ix]),x,tt)+DG['vq'][ix,k])**2).mean()
-p=SpPolicy(H=H,w=A.w,blocks=A.blocks)
+p=SpPolicy(H=H,w=A.w,blocks=A.blocks,tsa=A.tsa)
 GRID=14 if A.feat in ('rn50l3','rn50x4h') else 7
 if GRID!=7:
     yy,xx=torch.meshgrid(torch.linspace(-1,1,GRID),torch.linspace(-1,1,GRID),indexing='ij'); p.xy=torch.stack([xx.flatten(),yy.flatten()],-1)
@@ -183,5 +188,5 @@ for it in range(A.iters):
     op.zero_grad(); l.backward(); nn.utils.clip_grad_norm_(p.parameters(),5); op.step(); sc.step()
     if it%10000==0 or it==A.iters-1:
         with torch.no_grad(): im,s,t,y=batch(va[:4096]); print(it,round(l.item(),4),'val L1',round((p.act(im,s,t)-y).abs().mean().item(),4),round(time.time()-t0),flush=True)
-torch.save(dict(sd=p.state_dict(),Is=Is,smean=smean,sstd=sstd,amin=amin,amax=amax,feat={'ours':'x4dn3','pi05':'pi05','rn50l3':'rn50l3','rn50x4h':'rn50x4h'}[A.feat],suite=A.suite,grid=GRID,H=H,w=A.w,blocks=A.blocks,t2=vars(A)),f'{S}/ckpt/{A.out}')
+torch.save(dict(sd=p.state_dict(),Is=Is,smean=smean,sstd=sstd,amin=amin,amax=amax,feat={'ours':'x4dn3','pi05':'pi05','rn50l3':'rn50l3','rn50x4h':'rn50x4h'}[A.feat],suite=A.suite,grid=GRID,H=H,w=A.w,blocks=A.blocks,tsa=A.tsa,t2=vars(A)),f'{S}/ckpt/{A.out}')
 print('saved',A.out,flush=True)
