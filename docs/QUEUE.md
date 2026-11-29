@@ -4633,3 +4633,8 @@ None gives a Pi-scale student significant swap success. The diagnosed cause is t
 - in simulation, every DAgger-based mixed round already matches the single-factor layout head on LIBERO-10.
 
 So there is **no layout composition loss in simulation on LIBERO-10**, and "layout needs dose" was a misreading. P-HYB2 tested a non-problem, and its (a) result is consistent with that. The composition loss that remains real is the board one: Q-Pi23, board mix 50 vs. board lr 66 at 8 cm. That is a *board-vs-sim* gap for the mixed head at 8 cm (−8 vs. sim) that the single-factor lr head did not show (Q-Pi18 board +7 vs. sim). The next useful board test is the hybrid (hyb, best sim on both cells) at 8 cm on the board, to see whether the gap is specific to the DAgger mix. Pre-registered as Q-Pi29 after Q-Pi28.
+[2026-11-29 22:39 UTC] **Q-Pi29 (pre-registered now, g291; starts after Q-Pi28): the P-HYB head on the real Pi** (LIBERO-10, the Q-Pi23 cells, 100 episodes each, cells alternating).
+- **Rules:**
+  - **(a)** board hyb at 8 cm within 10 of sim hyb (57). This tests whether the Q-Pi23 board-vs-sim gap (−8) is specific to the DAgger mix.
+  - **(b)** board hyb − board mix at 30° (Q-Pi23: 47), CI > 0.
+  - **(c)** reported: vs. the board single-factor heads (lr 66, vp 61, BCvp 66).
