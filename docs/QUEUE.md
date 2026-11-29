@@ -4319,3 +4319,14 @@ By the rule, latency up to 1.2 s does **not** matter at any tested speed (10 / 1
   - **(c)** A vs. lr and B vs. bclr reported (prediction: A ≈ lr 76, B ≈ bclr 65);
   - first close at the old position reported (prediction: equal, ~20%).
 - **What it decides:** if (a) holds, on-policy teacher queries are only needed after the first close, and the approach can come from cheap teacher rollouts. That would cut teacher queries by ~27% per round (pre-close share). If (a) fails, the DAgger edge is not phase-local.
+[2026-11-29 10:55 UTC] **P-PHASE verdicts (Object, 8 cm shift, 100 episodes per arm):**
+- **(a) A (BC approach + DAgger execution) 75.0 vs. B (DAgger approach + BC execution) 66.0, +9.0 [+0.0, +19.0] → NOT SUPPORTED by the strict rule** (the lower bound is exactly 0, not > 0).
+- **(b) grasp failures** (no-lift + drop): A 16 vs. B 23. A < B as predicted (descriptive).
+- **(c) predictions confirmed to the point:** A = 75 vs. lr 76 (−1 [−10, +9]); B = 66 vs. bclr 65 (+1 [−9, +11]).
+  - Swapping the approach frames between the two rounds changes nothing. Swapping the execution frames moves the result from one round's level to the other's.
+  - First close at the old position: A 23%, B 19% (both fixed equally); offset at the first rise 1.59 / 1.61 cm.
+- **10 cm/s:** A 84.5, B 83.5 vs. d3 85.5 (no harm, −1.0 / −2.0).
+- **Reading:**
+  - Both contrasts show the same ~10-point DAgger edge, and in both it sits in the execution phase: lr − bclr = +11 [−2, +23], A − B = +9 [0, +19].
+  - Neither alone clears the pre-registered CI bar. The point estimates are consistent with "on-policy labels matter only after the first close" (not pooled; pooling was not pre-registered).
+  - Practical implication, to be confirmed: teacher queries before the first close (27% of a round's frames) can be replaced by cheap teacher rollouts.

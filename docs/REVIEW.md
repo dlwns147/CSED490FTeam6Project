@@ -2583,3 +2583,8 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 | Q-Pi23 | mixed head on the board | GO (22 / 40) | board mix − board dagger2 CI > 0 at both cells |
 | Counterfactual *teacher rollouts* as BC data for identity | follows from P-BCVP + H2 + the paired probe | PROPOSE (pre-register if the cfq student round fails (a)) | swap success vs. sw head |
 | More student-side identity methods (architecture, attention) | — | NO-GO | the labels, not the student, are the bottleneck (3 tests) |
+
+### Tick 2026-11-29 10:55 UTC
+- **P-PHASE:** A 75 = lr 76, B 66 = bclr 65. The ~10-point DAgger edge follows the execution-phase frames, not the approach frames. Rule (a) is +9 [0, +19] → strict ✗ (bound exactly 0).
+- **Running:** P-CFQ2 student round (collection near done); Q-Pi23 board.
+- **Housekeeping:** GPUs 2 / 3 free again (P-PHASE done); no stale servers.
