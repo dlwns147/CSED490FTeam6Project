@@ -2705,3 +2705,11 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 | P-BCMIX | composition with BC | GO (training) | BCmix − mix at 8 cm CI > 0 |
 | P-BCSCALE | teacher-query cost curve | GO (launched) | BC-25% vs. DAgger lower bound > −5 |
 | Board LIBERO-Plus *language* category | harder board benchmark | PROPOSE for after Q-Pi27 | board − sim within 10; board vs. dagger2 |
+
+### Tick 2026-11-29 20:35 UTC
+- **Q-Pi26 board ✓:** fixed heads +15.9 on official LIBERO-Plus (82 held-out tasks).
+- **P-BCSCALE:** BC saturates at 50% of the teacher rollouts (91.7 = 100%), ~3× fewer teacher-labelled frames than DAgger.
+- **P-BCMIX:** BC composes for viewpoint (+15 at 30°), not for layout (−9 at 8 cm).
+- **P-HYB** (factor-wise hybrid from existing data) is training.
+- **Board:** Q-Pi27 3 / 60, Q-Pi28 (language) queued.
+- **Housekeeping:** GPU 0 training only; no servers left; no old processes.
