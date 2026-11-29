@@ -10,8 +10,10 @@ def cls(d,ut,uo):
     if n<0.05: return 'N'
     ct,co=d@ut/n,d@uo/n
     return 'T' if ct>0.7 and ct>co+0.2 else 'O' if co>0.7 and co>ct+0.2 else 'N'
-for f in sorted(glob.glob(f'{D}/dagger_obj_sw1g/*.npz')):
-    a=np.load(f); b=np.load(f.replace('sw1g','sw1')); j=json.load(open(f.replace('sw1g','sw1').replace('.npz','.json'))); e=a['ep']
+# optional: python teacher_identity.py ROUND_A ROUND_B (rounds over identical states; default sw1g vs. sw1)
+RA,RB=(sys.argv[1],sys.argv[2]) if len(sys.argv)>2 else ('dagger_obj_sw1g','dagger_obj_sw1')
+for f in sorted(glob.glob(f'{D}/{RA}/*.npz')):
+    a=np.load(f); b=np.load(f.replace(RA,RB)); j=json.load(open(f.replace(RA,RB).replace('.npz','.json'))); e=a['ep']
     assert np.array_equal(a['st'],b['st'])
     for k,r in enumerate(j['rows']):
         tr=np.array(r['tr']); ix=np.where(e==k)[0]; sw=r['swap']

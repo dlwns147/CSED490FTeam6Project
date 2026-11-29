@@ -4271,3 +4271,12 @@ By the rule, latency up to 1.2 s does **not** matter at any tested speed (10 / 1
 
 - The teacher-driven round covers the trained heads' test states **better** than the student-driven round, even the DAgger head's own. Rotation itself (distance ~150 to clean data) is the shift that matters, not who drives.
 - **This is why on-policy collection adds nothing here.** DAgger's student-driven states include many failing states (63% failures) that a trained head no longer visits.
+[2026-11-29 09:29 UTC] **Correction and interim check for the P-CFQ2 student round (g277).**
+- **Correction:** the cfq1 round does **not** visit bit-identical states to sw1, as I claimed at 08:3x.
+  - `restore()` puts qpos / qvel back exactly, but the trajectories differ from step 1 on (state differences 0.005 at step 50, 0.04-0.34 by step 150). Likely cause: solver warm-start / controller internals that a counterfactual query disturbs.
+  - The comparison stays equal-distribution (same student, seeds, swaps, protocol), not paired.
+  - The 03:00 / 07:3x "exact restore" checks were of positions only.
+- **Interim label check, rule (d)** (12 / 40 files, per-round on each round's own discriminative pre-grasp frames, `label_identity_round.py`): labels toward the target **17.5%** (cfq1) vs. 15.9% (sw1); toward the target's old place 61.1% vs. 66.9%.
+  - The counterfactual was used in ~195 of 282 steps per episode, with no IK fallbacks.
+  - **So, as labels on the student's states, the counterfactual queries barely move π0.5's direction**, unlike when π0.5 drives (first grasp on the target 55 vs. 22).
+- **Paired probe started** (`cfprobe/`, 6 episodes, own π0.5 server on GPU 3, `CFQ_BOTH=1`): on each labelled state the real and the counterfactual label are recorded together. This separates "the counterfactual does not change π0.5's label on student states" from "the student's states differ".

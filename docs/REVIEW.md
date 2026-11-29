@@ -2551,3 +2551,9 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 - **P-CFQ2 H2 ✓:** counterfactual queries make π0.5 itself better at swaps (17 vs. 7; first grasp on target 55 vs. 22). The student round (g277: same states as sw1, only the labels differ) is launched.
 - **Board:** Q-Pi23 (mixed head) running, slow (5 / 40 jobs at 08:28).
 - **Housekeeping:** the g274 servers were stopped by its chain; the covariate-shift recordings (`rt/cshift`, 30 small files) are kept as evidence.
+
+### Tick 2026-11-29 09:29 UTC
+- **P-BCLR:** collection done, training / eval next.
+- **P-CFQ2 student round:** collection 12 / 40. **Constructive self-correction:** its states are not bit-identical to sw1 (dynamics diverge after counterfactual queries). Early labels barely shift toward the target (17.5 vs. 15.9%); a paired probe is testing why.
+- **Q-Pi23:** 15 / 40 board jobs.
+- **Housekeeping:** one probe π0.5 server (GPU 3, 2 h timeout) is mine and will be stopped after the probe.

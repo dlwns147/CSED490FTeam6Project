@@ -410,6 +410,7 @@ for ep in range(A.eps):
                 elif LAB is not None and A.cf_label and SW is not None and t_lift is None and grip<0 and _cf_far(R,bid,A.cf_near):
                     _ob_cf,_r_cf,_s_cf=cf_obs(R,w,qa,SW['ja'],SW['p_target'],SW['p_other']); restore(R,_s_cf); CFN.append(_r_cf)
                     _ch=LAB.plan(pre(preprocess_observation({**obs,**_ob_cf})) if (A.cf_near<=0 or _r_cf<=1e-3) else oc,None)
+                    if os.environ.get('CFQ_BOTH'): _l2=np.full((16,7),np.nan,np.float32); _c2=np.asarray(LAB.plan(oc,None)[:16],np.float32); _l2[:len(_c2)]=_c2; REC.setdefault('lbl2',[]).append(_l2); REC.setdefault('l2t',[]).append(len(REC['F']))
                 elif LAB is not None:
                     _ch=LAB.plan(oc,None)
                 if LAB is not None:
@@ -578,6 +579,6 @@ for ep in range(A.eps):
     # poi: LIBERO-Goal's objects of interest include fixture regions (no body), skipped (2026-11-28 fix)
     if A.trace: rows[-1].update(rise={k_:round(OZ[k_]-OZ0[k_],4) for k_ in OZ0},first_close=FCL,target=name,tr=TR,poi={k:[round(float(x),4) for x in R.sim.data.body_xpos[R.obj_body_id[k]]] for k in R.obj_of_interest if k in R.obj_body_id},z0=round(float(z0),4))
 if A.rlrec: np.savez(A.rlrec,img=np.stack(RL['img']),st=np.stack(RL['st']),a0=np.stack(RL['a0']),act=np.stack(RL['act']),ep=np.array(RL['ep']),t=np.array(RL['t']),ok=np.array([r['ok'] for r in rows]),excl=np.array([r['t_lift'] is not None and r['t_lift']<30 for r in rows]),task=A.task,desc=desc)
-if A.rec: np.savez(A.rec,**({'lbl':np.stack(REC['lbl'])} if REC.get('lbl') else {}),**({k:np.stack(REC[k]) for k in ('rF','rlbl','rix','rd')} if REC.get('rF') else {}),**({'tk':np.array(REC['tk'])} if REC.get('tk') else {}),**({'tg':np.stack(REC['tg'])} if REC.get('tg') else {}),**({k:np.stack(REC[k]) for k in ('xq','tq','vq','aq')} if REC.get('vq') else {}),F=np.stack(REC['F']),st=np.stack(REC['st']),act=np.stack(REC['act']),ep=np.array(REC['ep']),ok=np.array([r['ok'] for r in rows]),task=A.task)
+if A.rec: np.savez(A.rec,**({'lbl':np.stack(REC['lbl'])} if REC.get('lbl') else {}),**({k:np.stack(REC[k]) for k in ('rF','rlbl','rix','rd')} if REC.get('rF') else {}),**({'tk':np.array(REC['tk'])} if REC.get('tk') else {}),**({'tg':np.stack(REC['tg'])} if REC.get('tg') else {}),**({'lbl2':np.stack(REC['lbl2']),'l2t':np.array(REC['l2t'])} if REC.get('lbl2') else {}),**({k:np.stack(REC[k]) for k in ('xq','tq','vq','aq')} if REC.get('vq') else {}),F=np.stack(REC['F']),st=np.stack(REC['st']),act=np.stack(REC['act']),ep=np.array(REC['ep']),ok=np.array([r['ok'] for r in rows]),task=A.task)
 if A.frames: np.savez_compressed(A.frames,fr=np.stack(FR),ok=rows[0]['ok'],t_ok=rows[0]['t_ok'] or -1)
 A.dev=_dev_req; json.dump(dict(args=vars(A),desc=desc,pi_ms=getattr(P,'ms',None),rows=rows,rate=float(np.mean([r['ok'] for r in rows]))),open(A.out,'w')); print('RATE',np.mean([r['ok'] for r in rows]))
