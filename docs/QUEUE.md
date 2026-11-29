@@ -4223,3 +4223,13 @@ By the rule, latency up to 1.2 s does **not** matter at any tested speed (10 / 1
   - **(a)** board mix − board dagger2, CI > 0 at both 30° and 8 cm;
   - **(b)** board mix within 10 of sim mix (49 / 58) on each;
   - **(c)** board mix vs. the board single-factor heads, reported (sim: −12 at 30°, −1 at 8 cm).
+[2026-11-29 07:38 UTC] **P-BCLR (pre-registered now, g276): the same proper baseline for the layout fix (Object; board-confirmed in Q-Pi16, 78 vs. 45).** GPUs 2 / 3 are idle.
+- **Collection:** the identical 40 P-LR Object job lines (`g240c`, `--initpos rand8`) with `--takeover 0,0` (π0.5 drives and labels) → `dagger_objbclr1`.
+- **Head:** `t2_obj_dagger3bclr` = r1 + r2 + bclr1, `--tk_filter 0` (equal data, all frames).
+- **Eval:** the g240 cells: 8 cm shift (100 episodes), unshifted, 10 cm/s (400).
+- **Rules:**
+  - **(a)** lr − BClr at 8 cm, CI > 0;
+  - **(b)** BClr − d3 at 8 cm reported;
+  - **(c)** BClr − d3 at 10 cm/s reported;
+  - mechanism: first grasp at the object's *old* position (lr 23%, d3 64%) reported for BClr.
+- **Prediction:** smaller DAgger advantage than for viewpoint. π0.5 is robust to position shifts on Object (78 at 8 cm; old-position first grasps 6%), so its own rollouts cover the shifted states fairly well.
