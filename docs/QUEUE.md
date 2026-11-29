@@ -4374,3 +4374,12 @@ By the rule, latency up to 1.2 s does **not** matter at any tested speed (10 / 1
   - **(a)** board BCvp − board dagger2 (6.0, Q-Pi21), CI > 0;
   - **(b)** board BCvp within 10 of sim (68.0);
   - **(c)** board BCvp − board vp (61.0, Q-Pi21) reported, the board version of P-BCVP (a).
+[2026-11-29 12:50 UTC] **Q-Pi23 verdict (real Pi, LIBERO-10, mixed-perturbation head, 100 episodes per cell):**
+- **(a) board mix − board dagger2:** 30°: **47 vs. 6, +41 [+25, +57]** ✓; 8 cm: 50 vs. 48, +2 [−11, +15] ✗ → **NOT SUPPORTED** (rule needs both cells).
+- **(b) board vs. sim:** 30°: 47 vs. 49, −2 [−11, +7]; 8 cm: 50 vs. 58, −8 [−19, +4]. Both point estimates are within 10 → **SUPPORTED** (same reading as Q-Pi21 (b)). The 8 cm CI is wide.
+- **(c) vs. the single-factor heads on the board:** 30°: −14 [−30, 0] vs. vp; 8 cm: −16 [−28, −4] vs. lr.
+- **Beyond success:**
+  - **At 30° the board matches the sim's failure profile:** no-close 23 vs. 28, place 15 vs. 9. The mixed head's reaching deficit under rotation (vs. vp) is reproduced.
+  - **At 8 cm the layout memorisation is only partly fixed,** on the board and in sim alike: first close nearer the old position 38% (board) / 37% (sim), vs. 23% for the full-dose lr head and 64% for d3. The board's lower 8 cm score is in failed lifts (21 vs. 19) and place (9 vs. 4).
+  - **Timing:** encode 15.7 ms, head 30.2 ms, round trip 73.6 ms; 18% of decisions took 2 steps, same as Q-Pi21.
+- **Reading:** a quarter dose of layout data, which looked sufficient in simulation (58 vs. lr 59), is **not** sufficient on the board (50 vs. lr 66). On the board the mixed head's layout gain over dagger2 vanishes. The composition cost is larger on hardware than in simulation. Deploy single-factor heads, or a mixed round with more layout data. P-MIX (b) "composition costs a third of the viewpoint gain" understates the board cost for layout.
