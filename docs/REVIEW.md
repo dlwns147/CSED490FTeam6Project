@@ -2668,3 +2668,11 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 | Q-Pi25 | appearance fix on a 2nd suite on the board | GO (running) | app − ctl CI > 0; within 10 of sim |
 | Identity methods | — | NO-GO | teacher-bounded (six methods) |
 | Rewrite CLAIMS / README around "perturbed-teacher distillation" | report accuracy | GO after P-BCAPP | all three baselines in |
+
+### Tick 2026-11-29 17:29 UTC
+- **P-BCAPP (a): teacher-driven BC beats appearance DAgger, 91.7 vs. 81.7, −10 [−20, −2].** Across the three fixes BC is never significantly worse and is once significantly better.
+  - Constructive consequence: the project's method is perturbed-teacher distillation; DAgger is not needed for any of the board-confirmed fixes.
+  - Q-Pi27 (BCapp head on the board) is queued behind Q-Pi26.
+- **P-CSHIFT-PH:** phase-local coverage in the expected direction, but the episode-level CI includes 0 (kept descriptive).
+- **Board:** Q-Pi25 95 / 120, then Q-Pi26 → Q-Pi27.
+- **Housekeeping:** GPUs nearly idle (P-BCAPP no-harm eval only); no stale servers; no old processes.
