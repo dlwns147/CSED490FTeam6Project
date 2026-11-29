@@ -4146,3 +4146,15 @@ By the rule, latency up to 1.2 s does **not** matter at any tested speed (10 / 1
   - (π0.5 driving its own episodes picks the target first in 49%; on the student's states it is far worse.)
 - **Prediction for P-GND, written before its training finishes** (rules unchanged): the grounding loss may move the attention (M ✓), but rules (a) and (b) are expected to fail. ~70-97% of the action labels on these states point to the wrong object, so the action head is trained *against* the grounded feature. The ORACLE arm will show whether the head can use a correct attention map at all.
 - **Consequence for the next method:** identity needs an action-label source that knows the target. Distillation from this teacher cannot provide it. Candidate (to be pre-registered after P-GND): privileged relabelling of the approach phase from the simulator's target position, with π0.5 kept for the grasp.
+[2026-11-29 05:16 UTC] **P-CFQ (pre-registered now, g273): counterfactual teacher queries, an identity-correct label source from the same teacher.**
+- **Motivation:** π0.5's labels on swaps are location-anchored and deterministic (teacher-label analysis above). Neither more teacher data (P-SWAP) nor architecture (P-TSA) nor attention supervision alone (P-GND, predicted) can undo that.
+- **Method** (`rt_gate/cf_query.py`; harness `--cf_teacher` / `--cf_label`): before the first grasp, the teacher is queried on a **counterfactual of the current state**:
+  - the swap is undone, so the layout is the one π0.5 was trained on;
+  - the hand is moved by the same offset (damped-least-squares IK, orientation kept; residual ≤ 0.1 mm in the smokes), so the hand-to-target vector equals the real one;
+  - the simulator state is restored exactly afterwards (checked: 0.0 difference).
+  - Assumption to test: π0.5's approach motion is translation-equivariant in the hand-target offset. The action then points at the real target.
+- **Related approach:** object-centric re-targeting of demonstrations (MimicGen transforms demo segments into new object frames). Here it is applied to *teacher queries inside DAgger*, to cancel a teacher bias, not to generate demos.
+- **Step H (headroom, teacher level; decides whether to continue):** π0.5 with counterfactual queries (CF-π0.5) vs. plain π0.5, both driving, on the in-harness swap (Object, seeds 5000 / 6000, 10 tasks × 5 × 2 = 100 episodes each; π0.5 protocol E 5, d 0, sync).
+  - **Rule H:** CF-π0.5 − π0.5 swap success, CI > 0. Also reported: first close on the target, failure phases, IK residuals.
+  - **If H fails:** the equivariance assumption is false; P-CFQ stops (no student round).
+  - **If H passes:** a cf-labelled DAgger round (P-SWAP jobs + `--cf_label 1`) trains the student, with the P-SWAP rules (official swap, in-harness swap, no harm).

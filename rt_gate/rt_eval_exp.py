@@ -51,6 +51,12 @@ a.add_argument('--noise_seed',type=int,default=0); a.add_argument('--desc_from_b
 a.add_argument('--rec_tgt',type=int,default=0)
 # --gnd_oracle 1 (P-GND oracle arm): a tsa head's agentview attention is replaced by the true target map at the frames it plans from (privileged)
 a.add_argument('--gnd_oracle',type=int,default=0)
+# --cf_probe PREFIX (P-CFQ feasibility, 2026-11-29): after the swap, render the counterfactual of rt_gate/cf_query.py (swap undone, hand moved by
+# the same offset), save real and counterfactual views, restore the exact state
+a.add_argument('--cf_probe',default='')
+# --cf_teacher 1 / --cf_label 1 (P-CFQ, 2026-11-29): on --swappos episodes, before the gripper first closes, the driving policy (cf_teacher) or the
+# labelling teacher (cf_label) sees the counterfactual observation of rt_gate/cf_query.py instead of the real one (sim state restored exactly)
+a.add_argument('--cf_teacher',type=int,default=0); a.add_argument('--cf_label',type=int,default=0)
 a.add_argument('--frames_every',type=int,default=4); a.add_argument('--frames_wrist',type=int,default=0)
 a.add_argument('--belt',default='tri'); a.add_argument('--tau',type=float,default=1.0); a.add_argument('--vset',default=''); a.add_argument('--rec',default=''); a.add_argument('--frames',default=''); a.add_argument('--probe',type=int,default=0); a.add_argument('--hgap',type=int,default=1); a.add_argument('--inpaint',type=int,default=0); a.add_argument('--safe',type=int,default=0); a.add_argument('--ens',type=float,default=-1); a.add_argument('--bid',type=int,default=0); a.add_argument('--grel',type=float,default=0); a.add_argument('--dauto',type=int,default=0); a.add_argument('--pnoise',type=float,default=0); a.add_argument('--pblur',type=float,default=0); a.add_argument('--pbright',type=float,default=1.0); a.add_argument('--pi',default=''); a.add_argument('--ff',type=float,default=0); a.add_argument('--trace',type=int,default=0); a.add_argument('--resid',default=''); a.add_argument('--rclip',type=float,default=0.5); a.add_argument('--explore',type=float,default=0); a.add_argument('--rlrec',default=''); a.add_argument('--gspeed',type=float,default=1.0); a.add_argument('--rport',type=int,default=9920); a.add_argument('--from_start',type=int,default=0); a.add_argument('--paraphrase',default=''); a.add_argument('--rec_raw',default=''); a.add_argument('--oclose',type=int,default=0); a.add_argument('--retry',type=int,default=0); a.add_argument('--fresh',type=int,default=0); a.add_argument('--label_rport',type=int,default=0); a.add_argument('--move_obj',default=''); a.add_argument('--feat_rport',type=int,default=10310); a.add_argument('--rt_w',type=float,default=0.0045); a.add_argument('--oc_r',type=float,default=0.06); a.add_argument('--oc_z',type=float,default=0.055); a.add_argument('--rec_raw_vmax',type=float,default=7.5); a.add_argument('--rmd',default=''); a.add_argument('--mblur_ms',type=float,default=0.0); a.add_argument('--lab_camfx',type=int,default=0); a.add_argument('--takeover',default=''); a.add_argument('--head_ens',default=''); a.add_argument('--mblur_k',type=int,default=5); a.add_argument('--rmd_every',type=int,default=4); A=a.parse_args()
 _dev_req=A.dev
@@ -320,6 +326,13 @@ for ep in range(A.eps):
             _ro=w._format_raw_obs(R._get_observations(force_update=True))
             obs['pixels']={k:v[None] for k,v in _ro['pixels'].items()}; obs['robot_state']={g:{k:np.asarray(v)[None] for k,v in d.items()} for g,d in _ro['robot_state'].items()}
             SW=dict(other=_o,p_target=[float(x) for x in _a],p_other=[float(x) for x in _b])
+            SW['ja']=int(_ja)
+            if A.cf_probe:
+                sys.path.insert(0,os.path.dirname(__file__)); from cf_query import cf_obs,restore
+                _rs=_site=None; _h0=R.sim.data.site_xpos[R.robots[0].eef_site_id['right'] if isinstance(R.robots[0].eef_site_id,dict) else R.robots[0].eef_site_id].copy()
+                _ob,_res,_s0=cf_obs(R,w,qa,_ja,_a,_b); _h1=R.sim.data.site_xpos[R.robots[0].eef_site_id['right'] if isinstance(R.robots[0].eef_site_id,dict) else R.robots[0].eef_site_id].copy(); restore(R,_s0)
+                _h2=R.sim.data.site_xpos[R.robots[0].eef_site_id['right'] if isinstance(R.robots[0].eef_site_id,dict) else R.robots[0].eef_site_id].copy()
+                np.savez(f'{A.cf_probe}_ep{ep}.npz',real=obs['pixels']['image'][0],cf=_ob['pixels']['image'][0],real_w=obs['pixels']['image2'][0],cf_w=_ob['pixels']['image2'][0],res=_res,h0=_h0,h1=_h1,h2=_h2,pt=_b,po=_a)
     IP=None
     if A.initpos:
         # --initpos CM (P-PRO, LIBERO-PRO-style position perturbation, 2026-11-27): right after reset, move the target CM cm in the first of
@@ -353,6 +366,8 @@ for ep in range(A.eps):
         hi,lo=lim[0],-lim[1]; R.sim.set_state_from_flattened(s0); R.sim.forward(); clear.append((hi,lo))
     # TK (--takeover): step at which the teacher took control, None = never
     TGP={}
+    CFN=[]
+    if A.cf_teacher or A.cf_label: sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from cf_query import cf_obs,restore
     prev=obs; plan=None; t_plan=0; pend=None; nxt=0; t=0; acts=0; ok=False; t_ok=None; t_lift=None; grip=-1.0; ninf=0; holds=0; dmin=9.0; TK=None
     done=False; FC={}; OB={}; PL=[]; DD.clear()
     JP=dict(t=None,tinfo=None,closed=False,u=None); JRNG=np.random.default_rng(A.seed*1000+ep+13)
@@ -385,6 +400,8 @@ for ep in range(A.eps):
                     _ob={'pixels':{k:v[None] for k,v in _o['pixels'].items()},'robot_state':{g:{k:np.asarray(v)[None] for k,v in d.items()} for g,d in _o['robot_state'].items()}}
                     _c,_p1,_q1=CAM1; R.sim.model.cam_pos[_c]=_p1; R.sim.model.cam_quat[_c]=_q1; R.sim.forward()
                     _ch=LAB.plan(pre(preprocess_observation(_ob)),None)
+                elif LAB is not None and A.cf_label and SW is not None and t_lift is None and grip<0:
+                    _ob_cf,_r_cf,_s_cf=cf_obs(R,w,qa,SW['ja'],SW['p_target'],SW['p_other']); restore(R,_s_cf); CFN.append(_r_cf); _ch=LAB.plan(pre(preprocess_observation({**obs,**_ob_cf})),None)
                 elif LAB is not None:
                     _ch=LAB.plan(oc,None)
                 if LAB is not None:
@@ -421,6 +438,8 @@ for ep in range(A.eps):
                         else: pa.append(np.array([0,0,0,0,0,0,g],dtype=np.float32))
                 ref=[plan[t+k-t_plan][:7] for k in range(P.H) if plan is not None and t+k-t_plan<P.H] if A.bid>1 else []  # --bid K: old plan's remaining actions, aligned to this plan
                 pend=(t,obs,OB[max(t-A.hgap,0)],pa,ref)
+                if A.cf_teacher and SW is not None and t_lift is None and grip<0:
+                    _ob_cf,_r_cf,_s_cf=cf_obs(R,w,qa,SW['ja'],SW['p_target'],SW['p_other']); restore(R,_s_cf); CFN.append(_r_cf); pend=(t,{**obs,**_ob_cf})+pend[2:]
                 if A.dauto:  # --dauto: compute now and let the plan arrive after the time it really took (Pi compute, 50 ms per step)
                     pl_=P.plan(pre(preprocess_observation(obs)),pre(preprocess_observation(pend[2]))); dd=(1+int(DMR.random()<A.dd_mix)) if A.dd_mix>0 else max(1,int(np.ceil(P.last_ms/50.0))); pend=pend+(pl_,dd); DD.append(dd)
             if pend is not None and t==pend[0]+(pend[6] if A.dauto else A.d):
@@ -543,7 +562,8 @@ for ep in range(A.eps):
     if A.rec_raw and ok and v<=A.rec_raw_vmax and RAW: np.savez_compressed(f'{A.rec_raw}_ep{ep}.npz',img=np.stack([x[0] for x in RAW]),state=np.stack([x[1] for x in RAW]),action=np.stack([x[2] for x in RAW]),task=desc,v=v,t_lift=-1 if t_lift is None else t_lift)
     rows.append(dict(takeover=TK,retries=RT['n'],ep=ep,v=v,dd=(DD[:] if A.dauto else None),clear=(clear[-1] if A.safe and v>0 else None),ok=bool(ok),t_ok=t_ok,t_lift=t_lift,t=t,acts=acts,holds=holds,ninf=ninf,dmin=dmin,hyb=((HY['calls'],HY['dec']) if A.hyb else None),sel=(SELK if A.sel else None),camth=(CAMTH[-1] if A.campose else None))); print(A.policy,A.task,ep,rows[-1],round(time.time()-t0),flush=True)
     if A.initpos: rows[-1]['initpos']=IP
-    if A.swappos: rows[-1]['swap']=SW
+    if A.swappos: rows[-1]['swap']={k:v for k,v in SW.items() if k!='ja'} if SW else SW
+    if A.cf_teacher or A.cf_label: rows[-1]['cf']=dict(n=len(CFN),ik_max_mm=round(1000*max(CFN),2) if CFN else None)
     if A.jump: rows[-1]['jump']={k_:v_ for k_,v_ in JP.items() if k_!='closed'}
     # poi: LIBERO-Goal's objects of interest include fixture regions (no body), skipped (2026-11-28 fix)
     if A.trace: rows[-1].update(rise={k_:round(OZ[k_]-OZ0[k_],4) for k_ in OZ0},first_close=FCL,target=name,tr=TR,poi={k:[round(float(x),4) for x in R.sim.data.body_xpos[R.obj_body_id[k]]] for k in R.obj_of_interest if k in R.obj_body_id},z0=round(float(z0),4))
