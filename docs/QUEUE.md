@@ -4130,3 +4130,19 @@ By the rule, latency up to 1.2 s does **not** matter at any tested speed (10 / 1
   - **(c)** BCvp − d3 at 10 cm/s reported.
 - **Mechanism measure (fixed now): covariate shift.** For 30° test frames of each head, the distance from each frame's agentview feature to its nearest training frame (vp3 vs. bcvp3 rounds, same feature space) is reported. DAgger's claim is that its training states cover the student's test states; BC's do not.
 - **Prediction:** (a) holds. π0.5 is fragile at 30° on LIBERO-10, so its own rollouts leave the states where the student fails under-covered.
+[2026-11-29 05:10 UTC] **Teacher-label analysis on swaps (`rt_gate/analysis/teacher_identity.py`).**
+- **Setup:**
+  - The P-GND re-collection (sw1g) visits bit-identical states to the P-SWAP round (sw1): same student, seeds and scenes; F and st are identical. So every frame carries **two independent π0.5 label samples**.
+  - On discriminative pre-grasp frames (hand ≥ 4 cm from both objects, the two objects ≥ 30° apart as seen from the hand), the direction of the label's first 8 xy actions is classified as toward the target, toward the swapped-in object (which sits at the target's *original* place), or neither.
+  - Action xy = world xy, checked against hand motion: corr .82 / .98.
+- **Results (31 files, 307 episodes, 10,686 frames):**
+  - Labels point to the target in **13.9%** of frames, to the swapped-in object in **69.2%**. In the first 40 steps: 7.8% vs. **76.8%**.
+  - **The two samples agree:** T/O split in 1.3% of frames. ICC of "toward target" = 0.84 (first 40 steps: 0.94). Per-episode T shares of the two samples correlate at 1.00.
+  - **Even when the target is nearer the hand, the label goes to the target's original place in 96.7% of frames** (toward target: 0.2%).
+- **Reading:**
+  - On the student's states, π0.5's labels are **location-anchored and deterministic**: they send the hand to where the target was during training, whatever the instruction names and whatever is nearer.
+  - This is not sampling noise, so consensus over several teacher samples cannot fix it.
+  - It explains P-SWAP exactly: the swap round taught the student the target's old place.
+  - (π0.5 driving its own episodes picks the target first in 49%; on the student's states it is far worse.)
+- **Prediction for P-GND, written before its training finishes** (rules unchanged): the grounding loss may move the attention (M ✓), but rules (a) and (b) are expected to fail. ~70-97% of the action labels on these states point to the wrong object, so the action head is trained *against* the grounded feature. The ORACLE arm will show whether the head can use a correct attention map at all.
+- **Consequence for the next method:** identity needs an action-label source that knows the target. Distillation from this teacher cannot provide it. Candidate (to be pre-registered after P-GND): privileged relabelling of the approach phase from the simulator's target position, with π0.5 kept for the grasp.
