@@ -2488,3 +2488,10 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 | P-MIX | composition of fixes | GO (training next) | registered |
 | P-GND (privileged grounding loss on TSA) | identity via direct supervision | PROPOSE → register now | target-first share CI > FiLM-swap; swap success CI > 0 |
 | More π0.5-labelled swap data | — | NO-GO | the teacher ceiling is measured |
+
+### Tick 2026-11-29 03:29 UTC
+- **P-MIX:** (a) ✓ at 30° (+34), (b) ✗ (−12 vs. vp; the whole gap is in reaching, no-close 28 vs. 11), (c) ✓ (+11 at 10 cm/s, from fewer failed lifts). The 8 cm arms are running.
+- **P-TSA closed** (all rules ✗ or 0 = 0).
+- **P-GND:** collection running, about 45 of 400 episodes; then training, the attention check and evaluation.
+- **Board:** Q-Pi21 at 38 / 40; Q-Pi22 (appearance fix on 60 held-out LIBERO-Plus tasks) queued to start right after it.
+- **Housekeeping:** GPUs are used by chains P-GND / P-MIX / P-TSA / P-SWAP; no idle servers; none of my processes is older than one day.

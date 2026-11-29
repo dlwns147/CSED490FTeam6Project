@@ -4073,3 +4073,19 @@ By the rule, latency up to 1.2 s does **not** matter at any tested speed (10 / 1
 - **Text table:** 40 + 60 exact held-out instructions (`g271_names.json`).
 - **Order:** the arms alternate in four blocks of 15 tasks (app, ctl, app, ctl …), so board drift over the ~8 h cannot favour one arm.
 - Starts automatically after Q-Pi21 (`g271.sh`).
+[2026-11-29 03:29 UTC] **P-MIX partial verdicts (complete arms only; LIBERO-10):**
+- **(a) at 30° (100 episodes): mix 49.0 vs. d3 15.0, +34.0 [+20, +48] → SUPPORTED.** The 8 cm arm is running (13 / 20).
+- **(b) at 30°: mix 49.0 vs. vp 61.0, −12.0 [−25, 0] → NOT SUPPORTED** (as predicted). Composition at a quarter dose costs about a third of the viewpoint gain.
+- **(c) no harm at 10 cm/s (200 episodes): mix 73.5 vs. d3 62.5, +11.0 [+4.5, +18.0] → SUPPORTED.** It is a gain, not just no harm.
+- Unperturbed camera, descriptive: 93 vs. 94.
+- **Beyond success:**
+  - **At 30°, the whole mix−vp gap is in reaching:** no-close 28 vs. 11 of 100. No-lift (10 / 11), drop (4 / 4) and place (9 / 13) are equal. So a quarter dose of viewpoint states teaches grasping under rotation as well as a full dose, but not locating the object.
+  - **Against d3,** mix removes 19 of 47 no-closes and 6 of 11 drops.
+  - **At 10 cm/s, the gain is failed lifts:** 13.0% → 5.0% of episodes. Failures after the lift are unchanged (24.5 → 21.5) and timing is unchanged (median lift at step 97 vs. 94). This is consistent with the jump data teaching re-grasping of a displaced object.
+
+**P-TSA rules (c) and (d), complete:**
+- **(c) official LIBERO-PRO object swap (50 episodes):** TSA-swap 0 vs. FiLM-swap 0.
+- **(d) no harm at 10 cm/s (400 episodes):** TSA-swap 80.5 vs. FiLM-swap 82.8, −2.2 [−6.5, +1.8] → **NOT SUPPORTED (strict)**.
+  - The small loss is failed lifts (9.2 vs. 7.2%); after-lift failures (10.2 / 10.0) and timing (lift at step 63 / 65) match.
+- TSA-clean in-harness swap: 0 / 100 (as FiLM-clean).
+- **P-TSA is closed:** (a) ✗, (b) ✗, (c) 0 = 0, (d) ✗ strict. The attention probe (03:00) gives the mechanism. P-GND is the follow-up.
