@@ -4566,3 +4566,18 @@ None gives a Pi-scale student significant swap success. The diagnosed cause is t
   - **(b)** board vs. sim π0.5 (54 / 60) reported per suite;
   - **(c)** failure kinds.
 - **Deployment caveat (stated now):** the board looks up precomputed sentence embeddings, so a truly *new* instruction needs the CLIP text encoder on the Pi CPU. Its cost is not measured. Measuring it needs open_clip on the Pi, which needs the user's OK to install.
+[2026-11-29 20:31 UTC] **P-BCSCALE verdicts (60 held-out LIBERO-Plus Spatial tasks, paired):**
+
+| Head | Score |
+|---|---|
+| ctl | 45.0 |
+| DAgger app (99,716 labelled frames) | 81.7 |
+| BC 25% (76 jobs, ~15.6k frames) | 73.3 |
+| **BC 50% (152 jobs, ~32.0k frames)** | **91.7** |
+| BC 100% (305 jobs, 65.3k frames) | 91.7 |
+
+- **(a) BC-25% − DAgger: −8.3 [−16.7, 0.0] → NOT SUPPORTED** (lower bound below −5): a quarter is not enough.
+- **(b) BC-50% − BC-100%: 0.0 [−8.3, +8.3].** Saturated at half. BC-25% − BC-100% = −18.3 [−30, −8].
+- **Failures** (no-lift / after-lift): BC-25% 7 / 9; BC-50% 0 / 5.
+- **Cost reading:** half the teacher rollouts (~32k teacher-labelled frames, about a third of DAgger's 100k) give the full BC result, which is 10 points above DAgger. The curve rises steeply between 25% and 50%, then is flat.
+- **For the report:** perturbed-teacher distillation reaches its plateau with ~3× fewer teacher queries than the DAgger round it replaces (one data set, one suite).
