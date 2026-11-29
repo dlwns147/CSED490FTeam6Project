@@ -4657,3 +4657,15 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
   - Language is where π0.5's 3B VLM helps most on Goal and LIBERO-10 (−4 / −7 tasks), not on Object. The student's frozen CLIP sentence vector + FiLM handles object-noun paraphrases but not multi-step or goal rewordings.
   - The board still needs the text encoder offline (caveat in Q-Pi28's pre-registration).
 - Q-Pi29 (hybrid head) starts now.
+[2026-11-29 23:17 UTC] **P-BCLANG (pre-registered now, g293; GPUs mostly idle): can perturbed-teacher distillation close the language gap that Q-Pi28 found on the board** (Goal −4, LIBERO-10 −7 tasks vs. π0.5)?
+- **Collection:** π0.5 drives (`--takeover 0,0`) on 150 even-id LIBERO-Plus *language* tasks per suite (Goal, LIBERO-10; seeded; none of the 30 evaluation tasks), 2 episodes each, LIBERO-Plus env. π0.5 sees the paraphrased instruction.
+- **Two heads per suite on the identical data:**
+  - **BClang:** conditioned on the exact paraphrase (new `--task_text_raw 1`; paraphrases embedded with the same CLIP RN50);
+  - **BCbase:** conditioned on the base instruction.
+  - This isolates the effect of training on paraphrased *text* from the effect of more teacher data.
+- **Eval:** the 30 Q-Pi28 language tasks (Goal 15 + LIBERO-10 15), 3 init states each (90 episodes per head).
+- **Rules:**
+  - **(a)** BClang − BCbase, paired by task / init, CI > 0;
+  - **(b)** BClang vs. the sim dagger2 heads on the same tasks (8 / 15, 8 / 15 at init 0) and π0.5 (12 / 15, 14 / 15), reported.
+- **Prediction:** a modest (a). The frozen CLIP sentence vector limits how much paraphrase training can teach. If (a) fails, the language gap is in the text encoder, not in the data.
+- **If (a) holds,** a board run with the extended text table follows (Q-Pi30).
