@@ -4089,3 +4089,12 @@ By the rule, latency up to 1.2 s does **not** matter at any tested speed (10 / 1
   - The small loss is failed lifts (9.2 vs. 7.2%); after-lift failures (10.2 / 10.0) and timing (lift at step 63 / 65) match.
 - TSA-clean in-harness swap: 0 / 100 (as FiLM-clean).
 - **P-TSA is closed:** (a) ✗, (b) ✗, (c) 0 = 0, (d) ✗ strict. The attention probe (03:00) gives the mechanism. P-GND is the follow-up.
+[2026-11-29 04:12 UTC] **P-SWAP complete (g265 done). LIBERO-10:**
+- **(a) official LIBERO-PRO swap (50 episodes): sw 0 vs. d3 0 → NOT SUPPORTED** (Object: 0 vs. 2, also ✗).
+- **(b) no harm at 10 cm/s (400 episodes): sw 68.2 vs. d3 65.2, +3.0 [−2.5, +8.7] → SUPPORTED.**
+- **In-harness swap:** 20 vs. 17, +3 [−2, +8], n.s.
+- **(c) identity at the first close** (hand nearer the moved target than the swapped-in object; a two-way split of the traces, coarser than the 02:30 nearest-object count):
+  - LIBERO-10: sw 35 / 100 on target vs. d3 29 / 100;
+  - Object: 7 vs. 0 (the 02:30 nearest-object count was 3 vs. 0).
+- **Beyond success, LIBERO-10 in-harness swap:** sw cuts never-closing from 79 to 61 of 100. Most of that becomes failed lifts (3 → 12), not successes. The swap data makes the hand commit to *an* object more often, but not to the right one.
+- **P-SWAP overall:** ✗ on the primary rule on both suites; ✓ no harm on both (Object strict ✗ at −5.0 exactly). The teacher-ceiling reading stands, and P-GND tests a non-teacher signal.

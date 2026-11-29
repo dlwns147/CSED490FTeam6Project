@@ -2,7 +2,7 @@
 
 **Problem.** Robot VLAs are too slow on a Raspberry Pi 5 + Hailo-8L: π0.5 (3.6B) does not fit, SmolVLA takes 30 s per decision, TurboVLA 1.2 s (0.34 s with its vision on the NPU). **Our answer:** a ~12M policy split across NPU and CPU, distilled from π0.5, deciding in 32 ms.
 
-*Updated 2026-11-29 00:40 UTC.*
+*Updated 2026-11-29 03:40 UTC.*
 - *Board results come first.*
 - *"On the board" = hardware-in-the-loop: the Pi runs the policy on frames streamed from the simulator.*
 - *Numbers: success %, no exclusion, [95% paired bootstrap CI], checked with `cmp.py` or a bootstrap over tasks.*
@@ -11,11 +11,15 @@
 
 ## In five lines
 
-1. **Board check 16 / 16:** the LIBERO-10 camera-fix head scores **61.0 on the Pi vs. 61.0 in simulation** (100 episodes, +0.0 [−11, +11]). No check has been more than 10 points worse on the board.
-2. **Appearance DAgger is now fully confirmed:** +36.7 Spatial / +13.3 Object on unseen tasks, and **no cost on the normal belt** (+2.0 [−1.5, +5.5] / −0.7 [−3.5, +2.5]). It is the first fix to pass every rule on two suites.
-3. **But it does not carry over to a different generator:** on LIBERO-PRO's new-object suites, −2 / −2 (near ceiling, 86-94). The fix is specific to image-level noise / background.
-4. **Swap DAgger fails on object identity (Object, complete):** 0 vs. 2 %. In 48 of 50 episodes the head lifts the *wrong* object.
-5. **Two of last tick's proposals were adopted:** P-APP on the board (Q-Pi22, after Q-Pi21) and a combined head (P-MIX, queued).
+1. **On the Pi, the LIBERO-10 camera fix beats the old head by a wide margin:** 63.3 vs. 6.7, +56.7 [+40, +73] (trend, 90 / 100 episodes). It matches simulation (61 vs. 61). Q-Pi22, the appearance fix on the Pi, is next.
+2. **One mixed training round fixes three perturbations at once** (LIBERO-10):
+   - camera 30°: +34 over the clean round;
+   - object moved 8 cm: +12.6 (trend);
+   - normal belt: **+11**, a gain, not just no harm.
+   It matches the single-fix head on layout but loses 12 on camera, all of it in reaching.
+3. **Object identity is still unsolved.** Swap data (P-SWAP), text attention (P-TSA), and both together each reach the target first in **0-3 of 100** episodes.
+4. **Why:** the attention head ignores the words and looks *away* from the target (0.08 of its mass vs. 0.18 for uniform). And π0.5, the teacher, reaches for the right object first in only **5 / 30** official Object swaps.
+5. **Next for identity:** P-GND, a grounding loss from the simulator's true target position, with a pre-registered interpretation map.
 
 ---
 
@@ -23,82 +27,88 @@
 
 ![board](../../figures/board_fix.png)
 
-*(b) 16 board-vs-simulation checks on the same episodes; the new dot is "L10 camera 30°, fixed", on the diagonal.*
-
-| On the real Pi | Board | Simulation, same episodes |
+| On the real Pi | Board | Simulation |
 |---|---|---|
-| **LIBERO-10, camera turned 30°, fixed head (new, 100 episodes)** | **61.0** | 61.0, +0.0 [−11, +11] ✓ rule (b) |
-| Same cell, old head (Q-Pi21 rule (a)) | trend 0 / 15 episodes (3 / 20 jobs) | 15.0 |
-| *Earlier:* LIBERO-PRO object + reworded instructions | 73.8 | 73.8 |
-| *Earlier:* LIBERO-Plus sensor noise (60 tasks) | 21.7 | 21.7 |
+| **LIBERO-10, camera 30°: fixed head vs. old head** | **63.3 vs. 6.7, +56.7 [+40, +73]** (trend, 18 / 20 jobs) | 61 vs. 15 |
+| Fixed head alone (complete, 100 episodes) | 61.0 | 61.0 ✓ |
+| *Earlier:* LIBERO-PRO / sensor noise / LIBERO-Plus | 73.8 / 21.7 / 48.3 | 73.8 / 21.7 / 44.2 |
 | *Earlier:* ours vs. TurboVLA, both on the Pi (Object, moving) | 83 vs. 53 | – |
 
-- **The camera fix holds on the hardware on both suites it was built for** (Spatial 94 vs. 92; LIBERO-10 61 vs. 61).
-- Next board run, **Q-Pi22**: the appearance head vs. its control on the 60 held-out noise / background tasks (sim 81.7).
+- **Watch:** the old head scores 6.7 on the board vs. 15 in simulation. That is within the 10-point rule, but it is the second-largest board-below-sim gap so far. Check its failure phases when the arm completes.
+- **Q-Pi22 is ready:** the appearance head vs. its control. Board files were checked bit-exact against the Q-Pi19 export. The two arms alternate in blocks of 15 tasks, so drift over the 8 h cannot favour one arm.
 
-## 2. Appearance DAgger: complete, and where it stops
+## 2. One mixed round (P-MIX, LIBERO-10)
 
-![fix record](../../figures/fix_record.png)
+![mix](../../figures/mix.png)
 
-| P-APP rule | Spatial | Object |
+- **Recipe:** one round of 400 episodes, a quarter each of camera turns, layout shifts, jumps and clean episodes; the same total data as one single-fix round.
+
+| Rule | Result | Verdict |
 |---|---|---|
-| (a) unseen LIBERO-Plus noise / background tasks | **+36.7 [+25, +48]** ✓ | **+13.3 [+1.7, +25]** ✓ |
-| (b) no harm on the 10 cm/s belt, 400 episodes | +2.0 [−1.5, +5.5] ✓ | −0.7 [−3.5, +2.5] ✓ |
-| (X) LIBERO-PRO new objects (other generator) | −2.0 [−12, +6] ✗ | −2.0 [−6, 0] ✗ |
+| (a) mix > clean round | 30°: +34.0 [+20, +48]; 8 cm: +12.6 [+3, +22] (trend 95 / 100) | ✓ / trend ✓ |
+| (b) within 5 of single-fix | 30°: −12.0 [−25, 0]; 8 cm: ±0 [−13, +13] (trend) | ✗ / trend open |
+| (c) no harm at 10 cm/s (200 episodes) | **+11.0 [+4.5, +18.0]** | ✓ |
 
-- **Reading of (X):** the controls already score 86-94 there, so new object *textures and shapes* barely hurt our student. Its weakness is *image-level* (sensor noise, background), and that is what P-APP fixes. "No transfer" here means "nothing to fix", not a failure of the method.
-- **Pattern across all rows:** every fix works inside its own perturbation family, and none transfers to a different one (red ✕ and squares).
+- **The prediction was half wrong:** it expected camera to tolerate the smaller dose better than layout. The reverse happened.
+- **Example (30°):**
+  - The mixed head never closes on an object in 28 of 100 episodes; the camera-only head, in 11.
+  - Once the gripper is on the object, the two heads are equal (failed lifts 10 / 11, drops 4 / 4, place failures 9 / 13).
+  - So a quarter dose teaches grasping under rotation, but not *finding* the object.
+- **Belt gain:** failed lifts drop from 13% to 5%, consistent with the jump data teaching re-grasps.
 
-## 3. Object identity: swap DAgger (P-SWAP, Object complete)
+## 3. Object identity: three attempts, and why they fail
 
-![swap](../../figures/swap.png)
+![identity](../../figures/identity.png)
 
-- **Setup:** in collection, right after reset the target swaps places with another object, and π0.5 labels the states the student reaches. Tested on the official LIBERO-PRO Object swap suite (10 tasks × 5 init states).
-- **Result:** swap head 0 / 50 vs. clean control 1 / 50, −2.0 [−6, 0]. **Rule (a) fails on Object.** LIBERO-10 is still running (4 / 10 tasks, trend 0 vs. 0).
-- **Example:**
-  - "Pick up the butter", with the objects rearranged by the benchmark.
-  - The swap head first closes on the tomato sauce (1.3 cm away; butter 23 cm away) and lifts it.
-  - Rule (c): the first close is on the target in **0 / 50** episodes for both heads.
-- **Training on swaps made it *more* decisive, not more correct:** it lifts some object in 48 / 50 episodes (control 38), always the wrong one.
+| Attempt (Object, in-harness swap, 100 episodes) | First close on target | Success |
+|---|---|---|
+| FiLM, clean / + swap data (P-SWAP) | 0 / 3 | 0 / 0 |
+| Text attention, clean / + swap data (P-TSA) | 0 / 0 | 0 / 1 |
+| Official LIBERO-PRO swap, both suites (P-SWAP) | Object 0 vs. 0; LIBERO-10 **16 vs. 5** of 50 | 0 / 0 |
+
+- **Mechanism (probe, 20 held-out swap episodes):**
+  - The attention puts its mass on the floor and the table edges, 0.08 on the target vs. 0.18 for uniform attention.
+  - It barely depends on the words: the attention maps for different instructions differ by only 0.02 nats (JS divergence).
+  - Words already reach the head through FiLM, so imitation never pushes the attention to ground them.
+- **Teacher limit (a):** π0.5 reaches for the right object first in 59 / 120 official swaps overall, but in only **5 / 30 on Object**.
+- **Closed:** P-SWAP (a) ✗ on both suites; P-TSA ✗ on all rules (no-harm −2.2 [−6.5, +1.8] misses the strict bound by 1.5).
+- **P-GND (pre-registered 03:00):**
+  - Training: attention heads with a cross-entropy loss pulling the attention toward a map of the simulator's true target position, with an equal-data λ = 0 control.
+  - Test: an oracle arm feeds the true map at test time.
+  - Manipulation check: at least 0.5 of the attention mass on the target before any verdict is read.
 
 ## 4. Claims
 
-| Claim | Verdict | Change since 21:45 |
+| Claim | Verdict | Change since 00:40 |
 |---|---|---|
-| Ours beats TurboVLA on the real board | **Yes, Object +30.0** | – |
-| Official benchmarks and fixes reproduce on the board | **Yes, 16 / 16 checks within 10** | ▲ L10 camera |
-| Ours ≥ TurboVLA on official benchmarks (no-latency protocol) | **Yes, 2 / 2** | – |
-| Appearance DAgger fixes noise / background, no harm | **Yes, all rules, 2 / 2 suites** | ▲ (b) passed |
-| …and generalises to another generator | **No** (−2 / −2, near ceiling) | ▼ new |
-| Data alone (swap DAgger) teaches object identity | **No on Object** (0 / 50 on target) | ▼ new |
+| Fixes reproduce on the board | **Yes, 16 / 16 within 10**; L10 camera +56.7 on the Pi (trend) | ▲ |
+| Appearance DAgger fixes noise / background, no harm | **Yes, all rules, 2 / 2 suites** | – |
+| One mixed round fixes several perturbations | **Yes vs. clean** (+34, +12.6, belt +11); **no** at full single-fix strength on camera (−12) | ▲ new |
+| Data or attention alone teaches object identity | **No** (≤ 3 / 100 target-first) | ▼ P-TSA added |
 
-## 5. Constructive criticism (00:40 UTC)
+## 5. Constructive criticism (03:40 UTC)
 
-1. **P-SWAP's teacher cannot teach the skill it is asked to teach.**
-   - π0.5 itself solves only ~22% of official swap episodes, so most of the swap labels the student copies are wrong-object grasps.
-   - Before blaming the student's FiLM text path, **check how often π0.5's own labelled swap episodes in `dagger_obj_sw1` lift the target.** If it is ~20%, P-SWAP was a teacher-limited test, and its failure says little about the student.
-   - That points to the text-attention candidate, but only with its **privileged target-position loss** from the simulator, which does not depend on π0.5. Drop the π0.5-only baseline version of it.
-2. **Do not read P-APP-X as a failure of the method.** The controls were at 86-94, so there was no gap to close. The cross-generator question is still open for *image-level* corruptions (blur, JPEG, colour shift), which is where P-APP gains. That evaluation-only test (no new collection) remains the clean test of "robustness vs. memorising the generator".
-3. **P-MIX leaves out the one fix that passed every rule.** It mixes camera + layout + jump on LIBERO-10, while appearance DAgger was trained on Spatial / Object. The demo needs one head per suite with all fixes. Either add an appearance quarter to P-MIX or run the mix on Spatial, where camera and appearance both have data.
-4. **Still open from last tick:** any new official LIBERO-Plus score must leave out the even-id noise / background tasks P-APP trained on. Say so in every table.
-5. **Q-Pi21's remaining arm (old head on the Pi) adds little:** rule (b) has already passed, and the old head is at 15 in simulation. If board time is short, Q-Pi22 matters more. This is a recommendation only; finishing the arm costs nothing but time.
+1. **P-GND is run on the one suite where the teacher is almost always wrong.**
+   - On Object swaps π0.5 reaches for the target first in only 5 / 30 episodes (Spatial 26 / 30).
+   - The grounding loss will pull attention toward the target while π0.5's action labels pull the hand toward another object. The two signals conflict, so a GND failure could be the labels, not the method.
+   - The interpretation map has no branch for this case. Add it, and log π0.5's target-first rate on the re-collected `dagger_obj_sw1g` labels before reading (a)-(c). This is free: the logged runs already record it.
+2. **On Spatial, identity is not the bottleneck.** Ours already reaches for the target first in 19 / 30 official Spatial swaps, but succeeds in 0. The Spatial swap failure happens after the grasp. Look at its failure phases before calling swap "an identity problem" in the write-up.
+3. **P-MIX's camera loss is a dose question, so test it as one.** Reaching under rotation needs more camera-turn states than a quarter dose gives. The data for a dose curve already exists: the camera-only round is full dose and the mix is a quarter. One half-dose collection would locate the knee, and dose could then be set by measured gain per episode, not by equal quarters.
+4. **The +11 belt gain depends on which clean baseline it is measured against.** Against the clean head re-run on P-SWAP's cells (120 episodes), it is +7.5 [0, +15.8]. Report it as "no harm, likely gain" until the other baseline agrees.
+5. **Still open:** unseen image corruptions (blur, JPEG, colour) for the appearance head, evaluation only; and leaving P-APP's training tasks out of any new official LIBERO-Plus score.
 
 ## 6. Next
 
 | Direction | Purpose | Criterion | State |
 |---|---|---|---|
-| **Q-Pi21** | LIBERO-10 camera fix on the Pi | (a) CI > 0; (b) within 10 of sim | (b) ✓ 61 vs. 61; (a) 3 / 20 jobs |
-| **Q-Pi22** | Appearance fix on the Pi | CI > 0; within 10 of sim (81.7) | pre-registered, after Q-Pi21 |
-| **P-SWAP** LIBERO-10 | Swap DAgger, second suite | official swap CI > 0 | 4 / 10 tasks, trend 0 vs. 0 |
-| **P-MIX** (g268) | One round, three perturbations | (a) mix > d3; (b) within 5 of single; (c) no harm | queued after P-SWAP |
-| Teacher check (#1) | Is P-SWAP teacher-limited? | π0.5 target-lift rate on swap labels | proposal, no GPU |
-| Text attention + target loss | Object identity | official swap CI > 0 | proposal, prior art checked |
-| Unseen corruptions (#2) | Robustness vs. generator memory | – | proposal, eval only |
+| **Q-Pi21** | LIBERO-10 camera fix on the Pi | (a) CI > 0; (b) within 10 | (b) ✓; (a) trend +56.7, 18 / 20 jobs |
+| **Q-Pi22** | Appearance fix on the Pi | CI > 0; within 10 of 81.7 | starts after Q-Pi21 |
+| **P-MIX** 8 cm | Layout part of the mix | (a), (b) | 19 / 20 jobs |
+| **P-GND** | Grounding loss for identity | Manipulation check, then (a)-(d) | collection pending |
+| P-GND teacher branch (#1) | Separate method from teacher failure | π0.5 target-first on sw1g | proposal, no GPU |
+| Camera dose (#3) | Where the mix loses | half-dose vs. quarter / full | proposal |
+| Unseen corruptions | Robustness vs. generator memory | – | proposal, eval only |
 
-**Closed since 21:45:**
-- P-APP: (b) passed on both suites, so it is complete.
-- P-APP-X: not supported; both arms near ceiling.
-- P-SWAP Object: not supported; wrong object in 48 / 50.
-- Q-Pi21 rule (b): passed.
+**Closed since 00:40:** P-SWAP (both suites ✗), P-TSA (✗), P-MIX (a), (c) ✓ and (b) ✗ at 30°, Q-Pi21 (b) ✓.
 
 Earlier: [full record](pi_progress_261113_full.md#9-next).
