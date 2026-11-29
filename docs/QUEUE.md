@@ -4410,3 +4410,27 @@ By the rule, latency up to 1.2 s does **not** matter at any tested speed (10 / 1
   - **(b)** board app within 10 of sim (86.7);
   - per-category and failure-kind breakdown reported.
 - About 3.5 h; it will end after the 24 h window, and its verdict is recorded when complete.
+[2026-11-29 15:22 UTC] **P-CFBC verdicts (Object; cfbc = π0.5-driven rollouts with counterfactual queries, bcsw = plain π0.5-driven rollouts; equal episodes):**
+- **(a) in-harness swap (100 episodes): 2 vs. 2, +0 [−3, +3] → NOT SUPPORTED.**
+- **(b) official LIBERO-PRO object swap (50 episodes): 2 vs. 0, +2 [0, +6].** This is the first non-zero official-swap success of any of our students (P-SWAP 0, P-GND 0, P-CFQ2 0), but not significant.
+- **(c) no harm at 10 cm/s (400 episodes): cfbc 79.8 vs. d3 83.5, −3.7 [−7.8, +0.2] → NOT SUPPORTED (strict).** bcsw shows the same drop (−3.7 [−8.0, +0.3]), so swap-round data, not the counterfactual, costs a few belt points.
+- **(d) beyond success:**
+  - **The counterfactual-driven teacher data are clearly more identity-correct:** labels toward the target 31.4% vs. 20.0%, toward the old place 35.1% vs. 55.8%. π0.5's own success while collecting 19.2% vs. 7.2%.
+  - **The student moves in the same direction:** first close on the target 22 vs. 16 / 100. But it converts no more of those into successes. No-lift failures are higher, 8 vs. 4.
+- **Reading:** the strongest identity signal we produced, π0.5 driving with counterfactual queries, is itself only 19% successful on swaps. A student distilled from it reaches the target first more often but stays at ~2%.
+
+**P-PHASE-VP verdict (LIBERO-10, 30°, 100 episodes per arm): A 67 vs. B 69, −2 [−15, +12] → NOT SUPPORTED, as predicted.**
+- Both phase splits score like both parents (vp 61, BCvp 68).
+- Failure kinds differ: A has more no-lift (17 vs. 9), B more place (11 vs. 3).
+- At 10 cm/s: A +7.0 [+1, +14] vs. d3, B +3.5.
+- **So the Object result ("on-policy labels matter after the first close") does not generalise to rotation.** It holds where the student's grasps differ from the teacher's (Object layout), not as a general rule.
+
+**Identity under position swaps, summary of six methods:**
+- data: P-SWAP;
+- architecture: P-TSA;
+- attention supervision: P-GND;
+- teacher labels on student states: P-CFQ2;
+- counterfactual teacher rollouts: P-CFBC;
+- plus the teacher-level counterfactual (P-CFQ2 H2 ✓).
+
+None gives a Pi-scale student significant swap success. The diagnosed cause is the teacher: π0.5's swap behaviour is location-anchored. Its best corrected version reaches 17-19%. A student distilled from it inherits the direction (target-first grasps up to 22%) but not the success. **For the report: identity under swaps is bounded by the teacher with every label source we tried. A real fix needs a teacher with identity grounding, e.g. a stronger VLA or an RL-trained privileged expert, outside this project's budget.**
