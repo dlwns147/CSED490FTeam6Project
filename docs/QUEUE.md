@@ -4533,3 +4533,11 @@ None gives a Pi-scale student significant swap success. The diagnosed cause is t
   - first close at the old position (mix 37%) reported.
 - **If (a) holds,** Q-Pi28 puts BCmix on the board at both cells.
 [2026-11-29 17:55 UTC] **P-BCAPP rule (c), no harm at 10 cm/s (400 episodes): BCapp 65.0 vs. ctl 61.5, +3.5 [0.0, +7.3] → SUPPORTED** (app DAgger +2.0). P-BCAPP complete: (a) reversed (BC significantly better), (b) +46.7, (c) ✓.
+[2026-11-29 19:28 UTC] **P-BCSCALE (pre-registered now, g287; GPUs 1-3 idle; existing data): how few teacher rollouts does perturbed-teacher distillation need?** The method claim now includes "cheaper than DAgger"; this measures it.
+- **Arms:** BC appearance heads (Spatial) trained on r1 + r2 + a seeded 25% (76 jobs) or 50% (152 jobs) subset of the 305 bcapp jobs; same recipe, `--tk_filter 0`.
+- **Eval:** the same 60 held-out tasks.
+- **Reference points** (same tasks): BCapp 100% = 91.7 (65,289 frames, 610 teacher rollouts); app DAgger 81.7 (99,716 frames); ctl 45.0.
+- **Rules:**
+  - **(a)** BC-25% − app DAgger, CI reported: "a quarter of the teacher rollouts matches DAgger" if the lower bound is > −5;
+  - **(b)** BC-50% − BC-100%, CI reported;
+  - both reported with teacher queries per percentage point gained over ctl.
