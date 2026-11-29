@@ -121,3 +121,8 @@ The best success on their benchmarks with 3B-parameter VLAs on H100 servers and 
   - but sometimes only marginally (AutoMate assembly: 28.8 → 31.1%, [arXiv 2407.08028](https://arxiv.org/pdf/2407.08028)).
   
   Our P-BCVP result (BC 68 ≥ DAgger 61 under 30° rotation) fits the second pattern, and our covariate-shift measure says why: a robust teacher's own perturbed rollouts already cover the student's test states.
+
+## Recent robustness work (checked 2026-11-29 evening)
+- **LIBERO-PRO** (revised May 2026, [arXiv 2510.03827](https://arxiv.org/html/2510.03827v2)), **Robust Skills, Brittle Grounding** ([arXiv 2602.24143](https://arxiv.org/html/2602.24143)), **LIBERO-X** ([arXiv 2602.06556](https://arxiv.org/pdf/2602.06556)) and **LIBERO-Para** ([EMNLP 2026](https://aclanthology.org/2026.emnlp-main.101.pdf)) all report grounding as unsolved. None reports a position-swap fix. This is consistent with our teacher-bounded identity result.
+- **StarVLA-α** ([arXiv 2604.11757](https://arxiv.org/pdf/2604.11757)) reports LIBERO-Plus robustness without robustness-specific augmentation (strong initialisation). It is a candidate *stronger teacher* for the perturbed-teacher distillation recipe.
+- No paper found that distils camera / appearance robustness into a small on-device policy from perturbed teacher rollouts. That is our Q-Pi24 / Q-Pi25 / Q-Pi26 / P-BCAPP / P-BCSCALE line.
