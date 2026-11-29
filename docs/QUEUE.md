@@ -4233,3 +4233,14 @@ By the rule, latency up to 1.2 s does **not** matter at any tested speed (10 / 1
   - **(c)** BClr − d3 at 10 cm/s reported;
   - mechanism: first grasp at the object's *old* position (lr 23%, d3 64%) reported for BClr.
 - **Prediction:** smaller DAgger advantage than for viewpoint. π0.5 is robust to position shifts on Object (78 at 8 cm; old-position first grasps 6%), so its own rollouts cover the shifted states fairly well.
+[2026-11-29 08:28 UTC] **P-BCVP verdicts (LIBERO-10, 30° orbit, 100 episodes per arm):**
+- **(a) vp (DAgger) 61.0 vs. BCvp (π0.5 drives, student copies) 68.0, −7.0 [−19, +5] → NOT SUPPORTED.** On-policy labelling is *not* what makes the viewpoint fix work. Perturbed teacher rollouts do at least as well.
+- **(b) BCvp − d3: 68.0 vs. 15.0, +53.0 [+38, +68].** Unrotated: 95 vs. 94.
+- **Beyond success:**
+  - BCvp's failure phases are like vp's (no-close 10 / 11, no-lift 6 / 11, drop 5 / 4, place 11 / 13), with the same offset at the first rise (2.80 / 2.81 cm).
+  - **BC had less data:** 140,640 vs. 174,620 frames (π0.5 finishes faster: it succeeded in 69.2% of its rand30 rollouts vs. the student's 36.8%). The baseline wins with ~20% fewer frames.
+- **Consequence for our claims (constructive, and it matters):** "perturbation DAgger fixes viewpoint" has to become **"distillation from perturbed teacher data fixes viewpoint; collecting it on-policy adds nothing measurable here."** DAgger's advantage needs states the teacher does not visit. Under rotation, π0.5 is robust enough (69%) that its own rollouts already cover them.
+- **Running:**
+  - the pre-registered covariate-shift measure (test frames recorded, `cshift/`);
+  - (c) at 10 cm/s;
+  - the layout version P-BCLR, where π0.5's own robustness differs.
