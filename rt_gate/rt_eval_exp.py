@@ -46,6 +46,11 @@ a.add_argument('--pvlab',type=int,default=0)
 # before any close command, the target is teleported CM cm in the first of 8 compass directions (seeded order) whose new position stays
 # >= 8 cm from every other object centre; --jump_ghost 1 draws and records the same trigger and direction without moving anything (control arm)
 a.add_argument('--noise_seed',type=int,default=0); a.add_argument('--desc_from_bddl',type=int,default=0); a.add_argument('--desc_base',type=int,default=0); a.add_argument('--swappos',type=int,default=0); a.add_argument('--dd_mix',type=float,default=0.0); a.add_argument('--initpos',default=''); a.add_argument('--jump',default=''); a.add_argument('--jump_ghost',type=int,default=0); a.add_argument('--jump_frac',type=float,default=1.0)
+# --rec_tgt 1 (P-GND, 2026-11-29): with --rec, also store the target object's position in the agentview image fed to the encoder, as (row, col)
+# fractions of the image size ('tg', object body origin), from the simulator; train_t2.py --gnd uses it as a privileged grounding target for the tsa attention
+a.add_argument('--rec_tgt',type=int,default=0)
+# --gnd_oracle 1 (P-GND oracle arm): a tsa head's agentview attention is replaced by the true target map at the frames it plans from (privileged)
+a.add_argument('--gnd_oracle',type=int,default=0)
 a.add_argument('--frames_every',type=int,default=4); a.add_argument('--frames_wrist',type=int,default=0)
 a.add_argument('--belt',default='tri'); a.add_argument('--tau',type=float,default=1.0); a.add_argument('--vset',default=''); a.add_argument('--rec',default=''); a.add_argument('--frames',default=''); a.add_argument('--probe',type=int,default=0); a.add_argument('--hgap',type=int,default=1); a.add_argument('--inpaint',type=int,default=0); a.add_argument('--safe',type=int,default=0); a.add_argument('--ens',type=float,default=-1); a.add_argument('--bid',type=int,default=0); a.add_argument('--grel',type=float,default=0); a.add_argument('--dauto',type=int,default=0); a.add_argument('--pnoise',type=float,default=0); a.add_argument('--pblur',type=float,default=0); a.add_argument('--pbright',type=float,default=1.0); a.add_argument('--pi',default=''); a.add_argument('--ff',type=float,default=0); a.add_argument('--trace',type=int,default=0); a.add_argument('--resid',default=''); a.add_argument('--rclip',type=float,default=0.5); a.add_argument('--explore',type=float,default=0); a.add_argument('--rlrec',default=''); a.add_argument('--gspeed',type=float,default=1.0); a.add_argument('--rport',type=int,default=9920); a.add_argument('--from_start',type=int,default=0); a.add_argument('--paraphrase',default=''); a.add_argument('--rec_raw',default=''); a.add_argument('--oclose',type=int,default=0); a.add_argument('--retry',type=int,default=0); a.add_argument('--fresh',type=int,default=0); a.add_argument('--label_rport',type=int,default=0); a.add_argument('--move_obj',default=''); a.add_argument('--feat_rport',type=int,default=10310); a.add_argument('--rt_w',type=float,default=0.0045); a.add_argument('--oc_r',type=float,default=0.06); a.add_argument('--oc_z',type=float,default=0.055); a.add_argument('--rec_raw_vmax',type=float,default=7.5); a.add_argument('--rmd',default=''); a.add_argument('--mblur_ms',type=float,default=0.0); a.add_argument('--lab_camfx',type=int,default=0); a.add_argument('--takeover',default=''); a.add_argument('--head_ens',default=''); a.add_argument('--mblur_k',type=int,default=5); a.add_argument('--rmd_every',type=int,default=4); A=a.parse_args()
 _dev_req=A.dev
@@ -347,6 +352,7 @@ for ep in range(A.eps):
             lim.append(L)
         hi,lo=lim[0],-lim[1]; R.sim.set_state_from_flattened(s0); R.sim.forward(); clear.append((hi,lo))
     # TK (--takeover): step at which the teacher took control, None = never
+    TGP={}
     prev=obs; plan=None; t_plan=0; pend=None; nxt=0; t=0; acts=0; ok=False; t_ok=None; t_lift=None; grip=-1.0; ninf=0; holds=0; dmin=9.0; TK=None
     done=False; FC={}; OB={}; PL=[]; DD.clear()
     JP=dict(t=None,tinfo=None,closed=False,u=None); JRNG=np.random.default_rng(A.seed*1000+ep+13)
@@ -354,7 +360,11 @@ for ep in range(A.eps):
     DMR=np.random.default_rng(A.seed*1000+ep+19)
     VRNG=np.random.default_rng(A.seed*1000+ep+11); DRNG=np.random.default_rng(A.seed*1000+ep+7); SELK=[]; HY=dict(dec=0,calls=0,acc=1.0-A.hyb_q,pend=None,hold=False); HYR=np.random.default_rng(A.seed*100+ep)
     while acts<maxs and t<A.wallcap and not done:
-        OB[t]=obs; OB.pop(t-A.hgap-A.d-3,None)  # observation history; the policy's older frame is A.hgap steps back
+        OB[t]=obs; OB.pop(t-A.hgap-A.d-3,None)
+        if A.gnd_oracle:
+            from train_sp import gnd_map
+            from robosuite.utils.camera_utils import get_camera_transform_matrix as _gctm, project_points_from_world_to_camera as _pp
+            _rc=_pp(R.sim.data.body_xpos[bid][None].astype(np.float64),_gctm(R.sim,'agentview',256,256),256,256)[0]; TGP[t]=np.array([_rc[0]/256,1-_rc[1]/256],np.float32); TGP.pop(t-A.hgap-A.d-3,None)  # observation history; the policy's older frame is A.hgap steps back
         if A.rec or (A.frames and ep==0):
             oc=pre(preprocess_observation(obs))
             if A.rec:
@@ -382,6 +392,11 @@ for ep in range(A.eps):
                     _l=np.full((16,7),np.nan,dtype=np.float32); _c=np.asarray(_ch[:16],dtype=np.float32); _l[:len(_c)]=_c
                     REC.setdefault('lbl',[]).append(_l)
                 FC[t]=P.feat(oc); FC.pop(t-A.d-A.hgap-3,None); REC['F'].append((FC[t][0]*P.C['Is']).half().cpu().numpy()); REC['st'].append(oc['observation.state'][0].numpy()); REC['ep'].append(ep); REC.setdefault('tk',[]).append(TK is not None)
+                if A.rec_tgt:
+                    from robosuite.utils.camera_utils import get_camera_transform_matrix as _gctm, project_points_from_world_to_camera as _pp
+                    _hh,_ww=oc['observation.images.image'].shape[-2:]; _rc=_pp(R.sim.data.body_xpos[bid][None].astype(np.float64),_gctm(R.sim,'agentview',_hh,_ww),_hh,_ww)[0]
+                    REC.setdefault('tg',[]).append(np.array([_rc[0]/_hh,1-_rc[1]/_ww],np.float32))  # the policy image is the render rotated 180 deg: robosuite's projection gives the row directly, the column mirrored (checked on all objects of a scene)
+                    if os.environ.get('GND_DBG') and len(REC['tg'])<=3: np.savez(os.environ['GND_DBG']+f"_{len(REC['tg'])}.npz",img=oc['observation.images.image'][0].cpu().numpy(),tg=REC['tg'][-1],target=name,names=np.array(list(R.obj_body_id)),allp=np.stack([_pp(R.sim.data.body_xpos[b_][None].astype(np.float64),_gctm(R.sim,'agentview',_hh,_ww),_hh,_ww)[0]/np.array([_hh,_ww])*np.array([1,-1])+np.array([0,1]) for b_ in R.obj_body_id.values()]))
                 # --rmd D1,D2,.. (response-matching distillation data): before the lift, every --rmd_every steps, displace the target by each
                 # delta (cm, belt axis) in a frozen copy of the scene, render it (one gripper-holding no-op step), save our features and the
                 # teacher's chunk for it, then restore the exact sim state. 'rix' points at the undisplaced record of the same step.
@@ -410,7 +425,7 @@ for ep in range(A.eps):
                     pl_=P.plan(pre(preprocess_observation(obs)),pre(preprocess_observation(pend[2]))); dd=(1+int(DMR.random()<A.dd_mix)) if A.dd_mix>0 else max(1,int(np.ceil(P.last_ms/50.0))); pend=pend+(pl_,dd); DD.append(dd)
             if pend is not None and t==pend[0]+(pend[6] if A.dauto else A.d):
                 # --fresh 1 (mechanism probe): same pause, but the plan sees the observation at its arrival, i.e. zero staleness (impossible on hardware)
-                o1=pre(preprocess_observation(obs if A.fresh else pend[1])); o0=pre(preprocess_observation(OB[max(t-A.hgap,0)] if A.fresh else pend[2])); plan=pend[5] if A.dauto else P.plan(o1,o0,(FC[pend[0]],FC[max(pend[0]-A.hgap,0)]) if A.rec else None,pre_a=pend[3] if A.inpaint else None,ref=pend[4]); ninf+=1
+                o1=pre(preprocess_observation(obs if A.fresh else pend[1])); o0=pre(preprocess_observation(OB[max(t-A.hgap,0)] if A.fresh else pend[2])); plan=pend[5] if A.dauto else (setattr(P.p,'att_override',gnd_map(np.stack([TGP[pend[0]],TGP[max(pend[0]-A.hgap,0)]]))[None]) if A.gnd_oracle else None, P.plan(o1,o0,(FC[pend[0]],FC[max(pend[0]-A.hgap,0)]) if A.rec else None,pre_a=pend[3] if A.inpaint else None,ref=pend[4]))[1]; ninf+=1
                 # --takeover L,O (TILDE-style teacher takeover, arXiv 2610.25376; 2026-11-24): once the student has not lifted by step L, or
                 # has not succeeded by step O, the labelling teacher (--label_rport) plans for the rest of the episode. L / O are the 99th
                 # percentile of t_lift and the 90th percentile of t_ok of the student's own successful episodes (g141), not hand-tuned.
@@ -533,6 +548,6 @@ for ep in range(A.eps):
     # poi: LIBERO-Goal's objects of interest include fixture regions (no body), skipped (2026-11-28 fix)
     if A.trace: rows[-1].update(rise={k_:round(OZ[k_]-OZ0[k_],4) for k_ in OZ0},first_close=FCL,target=name,tr=TR,poi={k:[round(float(x),4) for x in R.sim.data.body_xpos[R.obj_body_id[k]]] for k in R.obj_of_interest if k in R.obj_body_id},z0=round(float(z0),4))
 if A.rlrec: np.savez(A.rlrec,img=np.stack(RL['img']),st=np.stack(RL['st']),a0=np.stack(RL['a0']),act=np.stack(RL['act']),ep=np.array(RL['ep']),t=np.array(RL['t']),ok=np.array([r['ok'] for r in rows]),excl=np.array([r['t_lift'] is not None and r['t_lift']<30 for r in rows]),task=A.task,desc=desc)
-if A.rec: np.savez(A.rec,**({'lbl':np.stack(REC['lbl'])} if REC.get('lbl') else {}),**({k:np.stack(REC[k]) for k in ('rF','rlbl','rix','rd')} if REC.get('rF') else {}),**({'tk':np.array(REC['tk'])} if REC.get('tk') else {}),**({k:np.stack(REC[k]) for k in ('xq','tq','vq','aq')} if REC.get('vq') else {}),F=np.stack(REC['F']),st=np.stack(REC['st']),act=np.stack(REC['act']),ep=np.array(REC['ep']),ok=np.array([r['ok'] for r in rows]),task=A.task)
+if A.rec: np.savez(A.rec,**({'lbl':np.stack(REC['lbl'])} if REC.get('lbl') else {}),**({k:np.stack(REC[k]) for k in ('rF','rlbl','rix','rd')} if REC.get('rF') else {}),**({'tk':np.array(REC['tk'])} if REC.get('tk') else {}),**({'tg':np.stack(REC['tg'])} if REC.get('tg') else {}),**({k:np.stack(REC[k]) for k in ('xq','tq','vq','aq')} if REC.get('vq') else {}),F=np.stack(REC['F']),st=np.stack(REC['st']),act=np.stack(REC['act']),ep=np.array(REC['ep']),ok=np.array([r['ok'] for r in rows]),task=A.task)
 if A.frames: np.savez_compressed(A.frames,fr=np.stack(FR),ok=rows[0]['ok'],t_ok=rows[0]['t_ok'] or -1)
 A.dev=_dev_req; json.dump(dict(args=vars(A),desc=desc,pi_ms=getattr(P,'ms',None),rows=rows,rate=float(np.mean([r['ok'] for r in rows]))),open(A.out,'w')); print('RATE',np.mean([r['ok'] for r in rows]))

@@ -5,9 +5,9 @@
 #   python train_t2.py --feat ours|pi05 [--dagger '/path/*.npz'] --out NAME.pt [--dev cuda:N]
 import os,sys,glob,argparse,time,json,numpy as np,pandas as pd,torch,torch.nn as nn
 os.environ['MODE']='flow'; sys.path.insert(0,'/NAS/SJ/POSTECH/dl_imp/project/vla_gate'); sys.path.insert(0,'/NAS/SJ/POSTECH/dl_imp/project/enc_sweep')
-from train_sp import SpPolicy; import open_clip
+from train_sp import SpPolicy,gnd_map; import open_clip
 a=argparse.ArgumentParser(); a.add_argument('--feat',choices=['ours','pi05','rn50l3','rn50x4h'],required=True); a.add_argument('--dagger',default=''); a.add_argument('--dagger_lbl',choices=['teacher','self','self_ok'],default='teacher'); a.add_argument('--rmd_budget',type=int,default=0); a.add_argument('--rmd_lbl',choices=['teacher','analytic'],default='teacher'); a.add_argument('--out',required=True)
-a.add_argument('--dev',default='cuda:1'); a.add_argument('--txt_aug',default=''); a.add_argument('--task_text',default=''); a.add_argument('--tsa',type=int,default=0); a.add_argument('--suite',choices=['spatial','object','goal','both','ten','all'],default='spatial'); a.add_argument('--mix',choices=['half','uniform'],default='half'); a.add_argument('--stitch',type=int,default=0); a.add_argument('--w',type=int,default=1024); a.add_argument('--succ_only',type=int,default=0); a.add_argument('--fail_balance',type=int,default=0); a.add_argument('--space',choices=['own','teacher'],default='own'); a.add_argument('--dlbl',choices=['token','vel','both'],default='token'); a.add_argument('--aug_feat',default=''); a.add_argument('--blocks',type=int,default=4); a.add_argument('--iters',type=int,default=60000); a.add_argument('--seed',type=int,default=0); A=a.parse_args()
+a.add_argument('--dev',default='cuda:1'); a.add_argument('--txt_aug',default=''); a.add_argument('--task_text',default=''); a.add_argument('--tsa',type=int,default=0); a.add_argument('--gnd',type=float,default=0.0); a.add_argument('--suite',choices=['spatial','object','goal','both','ten','all'],default='spatial'); a.add_argument('--mix',choices=['half','uniform'],default='half'); a.add_argument('--stitch',type=int,default=0); a.add_argument('--w',type=int,default=1024); a.add_argument('--succ_only',type=int,default=0); a.add_argument('--fail_balance',type=int,default=0); a.add_argument('--space',choices=['own','teacher'],default='own'); a.add_argument('--dlbl',choices=['token','vel','both'],default='token'); a.add_argument('--aug_feat',default=''); a.add_argument('--blocks',type=int,default=4); a.add_argument('--iters',type=int,default=60000); a.add_argument('--seed',type=int,default=0); A=a.parse_args()
 TT=json.load(open(A.task_text)) if A.task_text else {}  # --task_text: {round dir: {task id: base instruction}}
 torch.manual_seed(A.seed); np.random.seed(A.seed); dev=A.dev; S='/SSD/dl_imp_vla'; D=S+'/data/lerobot_libero'; K,H=2,16
 df=pd.concat([pd.read_parquet(f,columns=['observation.state','action','episode_index','index','task_index','frame_index']) for f in sorted(glob.glob(D+'/data/chunk-*/file-*.parquet'))]).sort_values('index').reset_index(drop=True)
@@ -85,7 +85,7 @@ LOCAL_G={int(k):v for k,v in json.load(open('/NAS/SJ/POSTECH/dl_imp/project/base
 LOCAL_T={int(k):v for k,v in json.load(open('/NAS/SJ/POSTECH/dl_imp/project/baselines/data/libero10_instructions.json')).items()}
 loc=lambda f:((LOCAL_O if 'dagger_obj' in f else LOCAL_G if 'dagger_goal' in f else LOCAL_T if 'dagger_l10' in f else LOCAL_S) if A.suite in ('both','all') else LOCAL)   # --rec task ids are suite-local
 if A.dagger:
-    Fs,Ss,Ls,Ts,Os=[],[],[],[],[]; Xq,Tq,Vq=[],[],[]
+    Fs,Ss,Ls,Ts,Os,Gs=[],[],[],[],[],[]; Xq,Tq,Vq=[],[],[]
     # --rmd_budget Q (RMD, QUEUE 2026-11-23 09:07): files carry displaced-bowl counterfactuals (rF, rlbl); whole files are taken in sorted
     # order until base + displaced teacher queries reach Q, and the displaced records join the DAgger pool (each used for both history slots).
     used=0; RF,RL,RT=[],[],[]
@@ -135,6 +135,8 @@ if A.dagger:
         if A.dlbl!='token':
             # P-V2: velocity-level labels (rt_eval_exp.py --vrec): query points x_t, times t (pi0.5 convention) and pi0.5's velocities
             assert 'vq' in z.files, f; Xq.append(z['xq'][keep]); Tq.append(z['tq'][keep]); Vq.append(z['vq'][keep])
+        # --gnd L (P-GND, 2026-11-29): rounds recorded with --rec_tgt carry the target's image position 'tg'; other frames get NaN (no grounding loss)
+        Gs.append(z['tg'][keep].astype(np.float32) if 'tg' in z.files else np.full((len(z['st'][keep]),2),np.nan,np.float32))
         Os.append(z['ok'][z['ep']-z['ep'].min()][keep].astype(bool)); Fs.append(z['F'][keep]); Ss.append(z['st'][keep]); Ls.append(L[keep]); z={'st':z['st'][keep],'task':z['task']}
         _d=os.path.basename(os.path.dirname(f))
         if _d in TT:
@@ -152,6 +154,7 @@ if A.dagger:
     DG=dict(F=torch.tensor(np.concatenate(Fs),device=dev).half(),st=torch.tensor(nst(np.concatenate(Ss)),device=dev),
             y=torch.tensor(nac(np.concatenate(Ls).reshape(-1,7)).reshape(-1,H,7),device=dev),t=torch.tensor(np.concatenate(Ts),device=dev))
     DG['nb']=NB if A.rmd_budget else len(DG['st'])
+    if A.gnd: assert not A.rmd_budget; DG['tg']=torch.tensor(np.concatenate(Gs),device=dev); print('grounding frames',int((~torch.isnan(DG['tg'][:,0])).sum()),flush=True)
     if A.dlbl!='token':
         assert A.space=='teacher', 'velocity labels live in pi0.5 space: use --space teacher'
         DG.update(xq=torch.tensor(np.concatenate(Xq),device=dev),tq=torch.tensor(np.concatenate(Tq),device=dev),vq=torch.tensor(np.concatenate(Vq),device=dev))
@@ -163,6 +166,7 @@ if A.dagger:
     print('dagger frames',len(DG['st']),flush=True)
 def dbatch(n):
     ix=torch.multinomial(DG['w'],n,replacement=True) if 'w' in DG else torch.randint(0,len(DG['st']),(n,),device=dev); h=torch.stack([ix,torch.where(ix>=DG['nb'],ix,torch.clamp(ix-1,min=0))],1)
+    global LASTH; LASTH=h
     return DG['F'][h].float()/Is,DG['st'][h],Tg(DG['t'][ix]),DG['y'][ix]
 def vloss(n):
     # velocity regression at the recorded query points: student flow time s = 1 - t and student velocity = -(pi0.5 velocity)
@@ -185,6 +189,12 @@ for it in range(A.iters):
         if DG is not None and A.dlbl=='vel': l=(l+vloss(256))/2
         elif DG is not None and A.dlbl=='both': l=(l+(fm(*dbatch(256))+vloss(256))/2)/2
         elif DG is not None: l=(l+fm(*dbatch(256)))/2
+        if DG is not None and A.gnd:
+            # P-GND: cross-entropy from the true target map to the tsa agentview attention of both frames of the DAgger batch just used
+            tg_=DG['tg'][LASTH]; ok_=~torch.isnan(tg_[...,0]); la_=torch.log(p.last_att[:,:,0,:]+1e-9)
+            if ok_.any():
+                T_=gnd_map(tg_[ok_]); ce_=-(T_*la_[ok_]).sum(-1).mean(); l=l+A.gnd*ce_
+                if it%10000==0: print('gnd ce',round(ce_.item(),3),'(target-map entropy',round(-(T_*torch.log(T_+1e-9)).sum(-1).mean().item(),3),') attention mass on target cells',round((p.last_att[:,:,0,:][ok_]*(T_>0.05)).sum(-1).mean().item(),3),flush=True)
     op.zero_grad(); l.backward(); nn.utils.clip_grad_norm_(p.parameters(),5); op.step(); sc.step()
     if it%10000==0 or it==A.iters-1:
         with torch.no_grad(): im,s,t,y=batch(va[:4096]); print(it,round(l.item(),4),'val L1',round((p.act(im,s,t)-y).abs().mean().item(),4),round(time.time()-t0),flush=True)

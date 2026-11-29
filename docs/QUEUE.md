@@ -4044,3 +4044,27 @@ By the rule, latency up to 1.2 s does **not** matter at any tested speed (10 / 1
 - **Reading:** an architecture that *could* bind words to regions does not learn to when its supervision is π0.5's action labels, which are right about the object only ~half the time under swaps. Neither data alone (P-SWAP) nor architecture alone (P-TSA) fixes identity.
 - **The remaining principled lever is direct grounding supervision:** the simulator knows the target's position, so the attention map can be trained to point at it (a privileged auxiliary loss, available at training time only). This removes the dependence on half-right teacher labels.
 - **P-SWAP rule (b), Object (10 cm/s, 400 episodes):** sw 82.8 vs. d3 83.5, −0.7 [−5.0, +3.7]; the lower bound sits exactly at −5 → NOT SUPPORTED by the strict rule (n.s.). LIBERO-10 (b) is pending.
+
+[2026-11-29 03:00 UTC] **Mechanism probe on the P-TSA heads (before any P-GND data).**
+- **Setup:** 20 held-out swap episodes (seed 31000; 5,640 frames). The simulator target position is projected into the 256×256 policy image (`--rec_tgt 1`). The projection was checked on every object of two scenes: robosuite's projection gives the row directly and the column mirrored, because the policy image is the render rotated 180°.
+- **Attention mass on the target's 3×3 cells:** TSA-swap **0.083** and TSA-clean **0.077**, *below* the 0.184 that uniform attention would give. The heads look away from the target.
+- **The attention barely depends on the words:** mean JS divergence across the 10 Object instructions is 0.020 / 0.017 nats on the same frames.
+- **Where the mass sits:** on the bottom image row and the left/right borders (floor and table edge); objects in the centre get 0.2-0.5% per cell.
+- **Reading:** trained only on π0.5 action labels, the text-conditioned attention became a fixed, word-independent background pool. The words already reach the head through FiLM, so imitation gives no gradient toward grounding. This explains P-TSA = FiLM on swaps.
+
+**P-GND (pre-registered 2026-11-29 03:00 UTC, before data): privileged grounding loss.**
+- **Data:** re-collect the P-SWAP Object round with the identical 40 job lines (same student t2_obj_dagger2, seeds, swaps, π0.5 labels) plus `--rec_tgt 1` → `dagger_obj_sw1g`.
+- **Arms** (all TSA heads, data obj rounds 1-2 + sw1g):
+  - **GND:** flow loss + λ·CE(true target map → agentview tsa attention, both frames). λ = 0.05, fixed, no sweep. The target map is a Gaussian of σ = 0.5 cells on the 7×7 grid, from the simulator; it is used at training time only.
+  - **TSA-g:** the same data with λ = 0 (equal-data control).
+  - **ORACLE:** the GND head with its agentview attention replaced at test time by the true target map (`--gnd_oracle 1`, sim only). It measures how much the action head *uses* the attended feature.
+- **Manipulation check M** (offline, the seed-31000 probe set above): GND attention mass on the target 3×3 ≥ 0.5 and above TSA-g. If M fails, the loss did not take, and no behavioural verdict is drawn from (a)-(c).
+- **Rules** (Object, in-harness swap = the P-TSA seeds 5000/6000, 100 episodes per arm; cluster bootstrap over tasks):
+  - (a) first close on the target: GND − TSA-g CI > 0;
+  - (b) swap success: GND − TSA-g CI > 0;
+  - (c) official LIBERO-PRO object swap (50 episodes): GND − TSA-g, descriptive with CI;
+  - (d) no harm at 10 cm/s (400 episodes): GND − d3 lower bound > −5.
+- **Interpretation map, fixed now:**
+  - M ✓, ORACLE ≈ TSA-g → the action head ignores the attended feature. Next: make the action *relative to* the attended location (target-relative keypoint input), not more grounding.
+  - M ✓, ORACLE ✓, GND ✗ → test-time grounding is not accurate enough.
+  - M ✓, GND ✓ → identity can be distilled from a privileged signal π0.5 does not have. Board follow-up (Q-Pi23): GND head vs. TSA-g on swaps on the Pi.

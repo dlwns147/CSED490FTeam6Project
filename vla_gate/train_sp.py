@@ -1,6 +1,11 @@
 import numpy as np,pandas as pd,glob,torch,torch.nn as nn,sys,time,open_clip,os
 sys.path.insert(0,os.path.dirname(__file__)); from common import Block
 MODE=os.environ.get('MODE','l1'); S='/SSD/dl_imp_vla'; D=S+'/data/lerobot_libero'; dev='cuda:1'; torch.manual_seed(0); np.random.seed(0); H,K,ITERS=16,2,60000
+def gnd_map(tg,sig=0.5,G=7):
+    # P-GND (2026-11-29): target distribution over the GxG agentview cells for a target at (row, col) image fractions; Gaussian of sig cells
+    tg=torch.as_tensor(tg,dtype=torch.float32); c=(torch.arange(G,dtype=torch.float32,device=tg.device)+0.5)/G
+    d2=((tg[...,0,None,None]-c[:,None])**2+(tg[...,1,None,None]-c[None,:])**2)*G*G
+    return (-d2/(2*sig*sig)).reshape(*tg.shape[:-1],G*G).softmax(-1)
 class SpPolicy(nn.Module):
     """Same head as the global policy, but each camera gets spatial-softmax keypoints plus attention pooling over the 7x7 map."""
     def __init__(s,ch=64,kp=32,state=8,H=16,A=7,w=1024,blocks=4,tsa=0):
@@ -17,6 +22,8 @@ class SpPolicy(nn.Module):
         B=img.shape[0]; c=s.txt(txt); x=[s.cam(img).reshape(B,-1),s.state(st.reshape(B,-1))]
         if s.tsa:
             q=s.tq(c)[:,None,None,None,:]; att=((q*s.tk(img)).sum(-1)/8.0).softmax(-1); s.last_att=att
+            # P-GND oracle arm: the harness may replace the agentview attention by the true target map (privileged, simulation only)
+            if getattr(s,'att_override',None) is not None: att=att.clone(); att[:,:,0,:]=s.att_override.to(att)
             x.append((att[...,None]*s.tv(img)).sum(-2).reshape(B,-1))
         if extra is not None: x+=extra
         h=s.inp(torch.cat(x,-1))
