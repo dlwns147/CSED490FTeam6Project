@@ -4330,3 +4330,18 @@ By the rule, latency up to 1.2 s does **not** matter at any tested speed (10 / 1
   - Both contrasts show the same ~10-point DAgger edge, and in both it sits in the execution phase: lr − bclr = +11 [−2, +23], A − B = +9 [0, +19].
   - Neither alone clears the pre-registered CI bar. The point estimates are consistent with "on-policy labels matter only after the first close" (not pooled; pooling was not pre-registered).
   - Practical implication, to be confirmed: teacher queries before the first close (27% of a round's frames) can be replaced by cheap teacher rollouts.
+[2026-11-29 10:55 UTC] **P-CFBC (pre-registered now, g279; GPUs 2 / 3 idle): identity-correct teacher rollouts as BC data.**
+- **Why:** three results point the same way.
+  - P-BCVP / P-BCLR: perturbed *teacher* rollouts suffice for the perceptual part of a fix.
+  - P-CFQ2 H2: π0.5 *driving* with counterfactual queries picks the target first 55 vs. 22.
+  - Paired probe: on *student* states the counterfactual moves labels only modestly.
+  - So the identity signal is strongest in counterfactual-driven teacher rollouts. This arm tests it as data. It does not wait for the cfq student round; it is an independent arm.
+- **Collections** (the P-SWAP Object job lines `g265c`, student t2_obj_dagger2 recorded, π0.5 drives from the first decision via `--takeover 0,0`):
+  - **cfbc1:** + `--cf_teacher 1 --cf_label 1 --cf_near 6` (driving and labels both from counterfactual queries beyond 6 cm);
+  - **bcsw1:** the same without the counterfactual (equal-data control: plain π0.5 rollouts on swaps).
+- **Heads:** r1 + r2 + each, `--tk_filter 0`.
+- **Rules:**
+  - **(a)** cfbc − bcsw on the in-harness swap (seeds 5000 / 6000, 100 episodes), CI > 0;
+  - **(b)** official LIBERO-PRO object swap, cfbc − bcsw, CI reported;
+  - **(c)** no harm at 10 cm/s vs. d3, lower bound > −5;
+  - **(d)** reported: first close on the target; label identity of cfbc1 vs. bcsw1 (`label_identity_round.py`); π0.5's own success in each collection.
