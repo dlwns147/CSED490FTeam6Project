@@ -4158,3 +4158,10 @@ By the rule, latency up to 1.2 s does **not** matter at any tested speed (10 / 1
   - **Rule H:** CF-π0.5 − π0.5 swap success, CI > 0. Also reported: first close on the target, failure phases, IK residuals.
   - **If H fails:** the equivariance assumption is false; P-CFQ stops (no student round).
   - **If H passes:** a cf-labelled DAgger round (P-SWAP jobs + `--cf_label 1`) trains the student, with the P-SWAP rules (official swap, in-harness swap, no harm).
+[2026-11-29 06:21 UTC] **P-GND manipulation check M (held-out probe set, seed 31000, 5,640 frames): SUPPORTED.**
+- **Attention mass on the target's 3×3 cells:** GND **0.852** vs. TSA-g 0.084 (uniform 0.184; old TSA-swap 0.083).
+- **Attention centroid to target:** 0.42 vs. 1.55 cells. **Entropy:** 1.80 vs. 3.40 nats.
+- **The attention now depends on the words:** mean JS divergence across the 10 instructions on the same frames is **0.71** nats (TSA-g 0.019). The average map moved from the image border to the object area in the centre.
+- **Training:** grounding cross-entropy 3.86 → 1.76 (target-map entropy 1.46); the attention mass on the target in training batches is 0.81.
+- **Re-collection:** sw1g reproduces sw1 in all 40 / 40 files (112,442 frames identical).
+- **What this means:** the grounding loss took. The behavioural rules (a)-(d) and the ORACLE arm are being evaluated now (g270, 120 jobs). The 04:3x prediction stands: on these states most action labels point the other way.
