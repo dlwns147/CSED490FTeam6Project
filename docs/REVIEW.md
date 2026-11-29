@@ -2622,3 +2622,9 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 | Q-Pi24 | BC viewpoint head on the board | GO (6 / 20) | board − dagger2 CI > 0; within 10 of sim |
 | P-PHASE-VP | replication of the phase result | GO (training) | A − B at 30° CI > 0 (predicted ✗) |
 | Further identity methods on the student side | — | NO-GO | 4 failures with one diagnosed cause (teacher labels) |
+
+### Tick 2026-11-29 14:28 UTC
+- **P-CFBC:** collection complete (40 + 40, reruns 0); both heads trained; evaluation 43 / 140.
+- **P-PHASE-VP:** evaluation 86 / 120.
+- **Q-Pi24 board:** 13 / 20.
+- **Housekeeping:** all P-CFBC π0.5 servers stopped by their launchers; the lock files were removed by the tail script; no process older than one day.
