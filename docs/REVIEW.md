@@ -2529,3 +2529,12 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 | P-BCVP | proper baseline (DR-BC vs. DAgger) | GO (collection) | (a) vp − BCvp CI > 0 |
 | Q-Pi22 | board check of the appearance fix | GO (38 / 120) | (a) app − ctl CI > 0; (b) within 10 of sim |
 | More π0.5-labelled identity data, or consensus over teacher samples | — | NO-GO | labels are deterministic and wrong (ICC 0.84-0.94) |
+
+### Tick 2026-11-29 06:29 UTC
+- **P-GND:** M ✓ (attention on target 0.85), but behaviour ✗ ((a), (b); ORACLE 0 / 100). The head ignores its own grounded attention (action sensitivity 1.44× noise). This confirms the label diagnosis.
+- **Running:**
+  - P-GND (c) / (d);
+  - P-CFQ step H (24 / 40 jobs);
+  - P-BCVP collection (27 / 40);
+  - Q-Pi22 board (73 / 120).
+- **Housekeeping:** GPU 0 is free after P-GND training (nothing pre-registered is waiting for it); no stale servers.
