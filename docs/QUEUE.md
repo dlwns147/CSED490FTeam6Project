@@ -4350,3 +4350,7 @@ By the rule, latency up to 1.2 s does **not** matter at any tested speed (10 / 1
 - Toward the target's old place: 60.1% vs. 71.8%.
 - Neither: 22.2% vs. 16.7%.
 - The counterfactual shifts the label mix toward the target by +6 points and away from the old place by −12. That matches the paired probe, and is far from an identity-correct label set. The head `t2_obj_dagger3cfq` is trained (val L1 0.097); its evaluation (70 jobs) runs now.
+- [11:29] **P-CFBC speed-up, no design change:**
+  - Collection was ~6 h with 6 servers. A second launcher (`g279_rev.sh`: 6 more π0.5 servers on GPUs 0 / 1) runs the not-yet-started jobs in reverse order.
+  - The job wrapper now takes an atomic per-output lock for `--takeover` jobs, so each job runs once.
+  - The original chain shell was stopped (its running jobs continue). `g279_tail.sh` waits for both launchers before reruns, training and evaluation, so no head trains on partial data.
