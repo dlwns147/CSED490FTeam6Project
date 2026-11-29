@@ -4383,3 +4383,13 @@ By the rule, latency up to 1.2 s does **not** matter at any tested speed (10 / 1
   - **At 8 cm the layout memorisation is only partly fixed,** on the board and in sim alike: first close nearer the old position 38% (board) / 37% (sim), vs. 23% for the full-dose lr head and 64% for d3. The board's lower 8 cm score is in failed lifts (21 vs. 19) and place (9 vs. 4).
   - **Timing:** encode 15.7 ms, head 30.2 ms, round trip 73.6 ms; 18% of decisions took 2 steps, same as Q-Pi21.
 - **Reading:** a quarter dose of layout data, which looked sufficient in simulation (58 vs. lr 59), is **not** sufficient on the board (50 vs. lr 66). On the board the mixed head's layout gain over dagger2 vanishes. The composition cost is larger on hardware than in simulation. Deploy single-factor heads, or a mixed round with more layout data. P-MIX (b) "composition costs a third of the viewpoint gain" understates the board cost for layout.
+[2026-11-29 13:28 UTC] **P-PHASE-VP (pre-registered now, g281; GPUs 0 / 1 idle; existing data): does the phase result replicate under rotation (LIBERO-10)?**
+- **Arms:**
+  - A = bcvp3 pre-close + vp3 post-close;
+  - B = vp3 pre-close + bcvp3 post-close;
+  - both on r1 + r2, `--phase_keep`, same recipe.
+- **Eval:** 30° (100 episodes) and 10 cm/s (200 episodes).
+- **Rules:**
+  - **(a)** A − B at 30°, CI > 0;
+  - **(b)** grasp failures (no-lift + drop) A vs. B, reported.
+- **Prediction:** A ≈ B (rule (a) fails). Under rotation the DAgger head had no execution advantage: grasp failures vp 15 vs. BCvp 11 (P-BCVP), and BC ≥ DAgger overall. So the Object finding ("on-policy labels matter after the first close") is expected to be suite- and perturbation-specific: it shows up where the student's grasps differ from the teacher's.
