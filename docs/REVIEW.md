@@ -2545,3 +2545,9 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 - **P-CFQ2** (counterfactual only beyond 6 cm, IK fallback) is pre-registered with fresh seeds and running on 4 servers on GPU 0.
 - **Q-Pi22** 118 / 120; P-BCVP collection 38 / 40.
 - **Housekeeping:** the hung g273 servers were stopped by PID (chain `wait` bug, fixed in g274).
+
+### Tick 2026-11-29 08:39 UTC
+- **P-BCVP (proper baseline):** domain-randomised BC ≥ viewpoint DAgger (68 vs. 61), with fewer frames; the covariate-shift measure explains it. The project's viewpoint claim is restated as distillation from perturbed teacher data. P-BCLR (layout) is running.
+- **P-CFQ2 H2 ✓:** counterfactual queries make π0.5 itself better at swaps (17 vs. 7; first grasp on target 55 vs. 22). The student round (g277: same states as sw1, only the labels differ) is launched.
+- **Board:** Q-Pi23 (mixed head) running, slow (5 / 40 jobs at 08:28).
+- **Housekeeping:** the g274 servers were stopped by its chain; the covariate-shift recordings (`rt/cshift`, 30 small files) are kept as evidence.
