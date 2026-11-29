@@ -2506,3 +2506,26 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
   - **P-BCVP**, the new proper baseline (domain-randomised BC vs. viewpoint DAgger): teacher-driven collection started. Takeover is checked at step 2 in every episode, so π0.5 drives everything; 14 episodes so far.
   - Q-Pi22 on the board: 15 / 120, first app block 11 / 15. No verdict before both arms are complete.
 - **Housekeeping:** all 4 GPUs busy; no stale servers; no process of mine older than one day.
+
+## Progress review 46 (2026-11-29 05:28 UTC; previous 02:31)
+**Settled in the last 3 h:**
+- **Q-Pi21 (board):** LIBERO-10 viewpoint fix **61 vs. 6** on the Pi, equal to simulation (61). This is the strongest board result of the project.
+- **P-MIX ✓/✗/✓:** one mixed round fixes rotation and shift and helps the belt. Composition costs a third of the viewpoint gain, all in reaching.
+- **P-SWAP ✗** and **P-TSA ✗**, with mechanisms:
+  - the TSA attention ignores the words and looks at the background;
+  - π0.5's swap labels are **location-anchored and deterministic** (70% toward the target's old place, two independent samples agree in 99%, ICC 0.84-0.94).
+
+**Constructive criticism:**
+1. **Our perturbation fixes lacked the textbook baseline** (domain-randomised BC from the teacher). Every comparison was against a clean round. P-BCVP fixes this for viewpoint. If BC matches DAgger, the "DAgger" in our claims has to go.
+2. **Distillation cannot exceed the teacher's identity grounding.** Three methods failed for one reason: wrong labels on exactly the states that matter. The new P-CFQ attacks the labels, not the student. Its weakest point is the translation-equivariance assumption, hence the teacher-level headroom gate H first.
+3. **Board time:** Q-Pi22 is an interim, not a verdict; the arms alternate in blocks of 15, and the second ctl block is not in.
+
+**Interim (no verdict):** Q-Pi22 app 19 / 24 vs. ctl 5 / 15 on the board.
+
+| Direction | Purpose | Decision | Criterion |
+|---|---|---|---|
+| P-CFQ step H | identity-correct label source | GO (running) | H: CF-π0.5 − π0.5 swap success CI > 0; else stop |
+| P-GND | attention supervision | GO (collection 39 / 40) | M check, then rules (a)-(d) |
+| P-BCVP | proper baseline (DR-BC vs. DAgger) | GO (collection) | (a) vp − BCvp CI > 0 |
+| Q-Pi22 | board check of the appearance fix | GO (38 / 120) | (a) app − ctl CI > 0; (b) within 10 of sim |
+| More π0.5-labelled identity data, or consensus over teacher samples | — | NO-GO | labels are deterministic and wrong (ICC 0.84-0.94) |
