@@ -4606,3 +4606,11 @@ None gives a Pi-scale student significant swap success. The diagnosed cause is t
   - at 8 cm, first close at the old position 38% (both parents 37%).
 - **What it means:** the factor-wise source choice is free, needing no extra teacher queries, and loses nothing on either cell. But the layout cell itself stays at ~57 for every mixed round, against the full-dose single-factor 76 (sim) / 66 (board). So layout needs *dose*, not a different source.
 - No board run follows (gated by (b)).
+[2026-11-29 21:36 UTC] **P-HYB2 (pre-registered now, g290; GPUs idle; existing data): does layout need dose inside a single mixed round?**
+- **Data:** like P-HYB (layout from DAgger, viewpoint + jump from BC), but the 10 *clean* jobs are replaced by 10 layout-DAgger jobs from the P-LR-L10 round (`dagger_l10_lr3`, same seeds / tasks as the replaced jobs). The layout dose goes from 25% to 50% of the round, with equal total jobs (40).
+- **Head:** `t2_l10_dagger3hyb2`; g268 cells.
+- **Rules:**
+  - **(a)** hyb2 − hyb at 8 cm, CI > 0;
+  - **(b)** at 30°, hyb2 − hyb lower bound > −5 (no viewpoint loss);
+  - **(c)** no harm at 10 cm/s vs. d3.
+- **If (a) and (b) hold,** hyb2 is the single-head candidate for the board (Q-Pi29, both cells).
