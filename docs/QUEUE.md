@@ -4068,3 +4068,8 @@ By the rule, latency up to 1.2 s does **not** matter at any tested speed (10 / 1
   - M ✓, ORACLE ≈ TSA-g → the action head ignores the attended feature. Next: make the action *relative to* the attended location (target-relative keypoint input), not more grounding.
   - M ✓, ORACLE ✓, GND ✗ → test-time grounding is not accurate enough.
   - M ✓, GND ✓ → identity can be distilled from a privileged signal π0.5 does not have. Board follow-up (Q-Pi23): GND head vs. TSA-g on swaps on the Pi.
+[2026-11-29 03:08 UTC] **Q-Pi22 launch details (rules unchanged from 2026-11-28 23:28):**
+- **Board checkpoints:** written by the new `rt_gate/export_pi_full.py`, which exports a head plus an extended text table. Checked first: re-exporting `t2_ours_dagger2` with the g257 list reproduces the board file used in Q-Pi19 bit-for-bit (T max diff 0.0, weights equal).
+- **Text table:** 40 + 60 exact held-out instructions (`g271_names.json`).
+- **Order:** the arms alternate in four blocks of 15 tasks (app, ctl, app, ctl …), so board drift over the ~8 h cannot favour one arm.
+- Starts automatically after Q-Pi21 (`g271.sh`).
