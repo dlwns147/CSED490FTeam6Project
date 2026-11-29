@@ -4102,3 +4102,11 @@ By the rule, latency up to 1.2 s does **not** matter at any tested speed (10 / 1
 - `pi_policy_server.py` now runs `tsa` heads (detected from the checkpoint); the attention query is computed from the instruction in the text table.
 - **Check** (`rt_gate/analysis/board_head_check.py`): the NumPy board head vs. the training model on random inputs with the same flow noise, max |Δaction| = 9.5e-7 for a TSA head and for an existing non-TSA board file (unchanged).
 - Not yet copied to the Pi, so Q-Pi21 / Q-Pi22 run the file they were registered with.
+[2026-11-29 04:15 UTC] **P-MIX complete (8 cm and unshifted arms in):**
+- **(a) 8 cm: mix 58 vs. d3 45, +13 [+4, +22] → SUPPORTED.** With 30° (+34), **(a) holds on both.**
+- **(b) 8 cm: mix 58 vs. lr 59, −1 [−13, +12]** → NOT SUPPORTED by the strict bound (the CI is wide; the point estimate is equal). With 30° (−12), **(b) ✗.**
+- **Unshifted:** 93 vs. 91.
+- **Beyond success at 8 cm:** mix ≈ lr in every failure phase (no-close 12 / 11, no-lift 19 / 16, drop 7 / 6, place 4 / 8). A quarter dose of layout states is as good as a full dose, while a quarter dose of viewpoint states loses a third of the gain, all in reaching.
+- **Reading:** the layout correction saturates with little data; viewpoint needs dose. A mixed round is a good default, with extra viewpoint data where cameras move.
+- **P-MIX overall:** (a) ✓, (b) ✗, (c) ✓ (+11 at 10 cm/s). Added to PI_RESULTS section 5 with the identity results.
+- **P-GND collection check:** 16 / 40 files so far reproduce the P-SWAP scenes exactly (first frame identical 16 / 16, 45,120 frames each). π0.5's labels differ (max |Δ| 0.06-0.11 on the same first frame), because its flow sampling is stochastic. So the TSA-g equal-data control is needed (it is in the chain).
