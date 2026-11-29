@@ -2676,3 +2676,12 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 - **P-CSHIFT-PH:** phase-local coverage in the expected direction, but the episode-level CI includes 0 (kept descriptive).
 - **Board:** Q-Pi25 95 / 120, then Q-Pi26 → Q-Pi27.
 - **Housekeeping:** GPUs nearly idle (P-BCAPP no-harm eval only); no stale servers; no old processes.
+
+### Tick 2026-11-29 18:28 UTC
+- **Q-Pi25 board ✓✓** (Object appearance +15, = sim).
+- **P-BCAPP complete:** BC 91.7 vs. DAgger 81.7 (significant), no harm ✓. README and CLAIMS restated around perturbed-teacher distillation.
+- **Running:**
+  - Q-Pi26 board (official LIBERO-Plus with fixed heads), 27 / 90 (Spatial interim 22 / 27, no verdict);
+  - P-BCMIX collection 14 / 40;
+  - Q-Pi27 queued.
+- **Housekeeping:** GPUs used by P-BCMIX; no stale servers or old processes.
