@@ -2495,3 +2495,14 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 - **P-GND:** collection running, about 45 of 400 episodes; then training, the attention check and evaluation.
 - **Board:** Q-Pi21 at 38 / 40; Q-Pi22 (appearance fix on 60 held-out LIBERO-Plus tasks) queued to start right after it.
 - **Housekeeping:** GPUs are used by chains P-GND / P-MIX / P-TSA / P-SWAP; no idle servers; none of my processes is older than one day.
+
+### Tick 2026-11-29 04:28 UTC
+- **Verdicts since the last tick:**
+  - P-SWAP complete (✗ primary on both suites, ✓ no harm on LIBERO-10).
+  - P-MIX complete ((a) ✓ both, (b) ✗, (c) ✓ +11).
+  - **Q-Pi21 board ✓✓:** LIBERO-10 viewpoint fix 61 vs. 6 on the Pi, = sim 61.
+- **Running:**
+  - P-GND collection 21 / 40 files.
+  - **P-BCVP**, the new proper baseline (domain-randomised BC vs. viewpoint DAgger): teacher-driven collection started. Takeover is checked at step 2 in every episode, so π0.5 drives everything; 14 episodes so far.
+  - Q-Pi22 on the board: 15 / 120, first app block 11 / 15. No verdict before both arms are complete.
+- **Housekeeping:** all 4 GPUs busy; no stale servers; no process of mine older than one day.
