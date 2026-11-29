@@ -2742,3 +2742,12 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 | Q-Pi28 | language on the board | GO (29 / 60) | board within 10 of sim 41 / 60 |
 | P-HYB2 | layout dose in a mixed round | GO (finishing) | (a) 8 cm gain CI > 0; (b) already ✗ |
 | A larger single round (more jobs, not reallocated shares) | composition without trade-off | PROPOSE after P-HYB2 | both cells vs. the single-factor heads |
+
+### Tick 2026-11-29 23:28 UTC
+- **Q-Pi27 board ✓** (BC appearance 90 = sim); **Q-Pi28 board ✓** (language 65 = sim 68; π0.5 90). All seven LIBERO-Plus categories have now been run on the Pi.
+- **P-HYB / P-HYB2:** strict ✗. Correction recorded: the layout comparator was wrong (LIBERO-10 lr = 59, not 76). The remaining composition gap is the board one.
+- **Running:**
+  - Q-Pi29 board (hybrid head) 1 / 40;
+  - P-COMB (combined perturbations, 7 heads) 89 / 280;
+  - P-BCLANG collection 18 / 300 (paraphrase recorded correctly).
+- **Housekeeping:** GPUs busy with π0.5 servers + sims; no old processes.
