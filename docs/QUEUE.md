@@ -4280,3 +4280,20 @@ By the rule, latency up to 1.2 s does **not** matter at any tested speed (10 / 1
   - The counterfactual was used in ~195 of 282 steps per episode, with no IK fallbacks.
   - **So, as labels on the student's states, the counterfactual queries barely move π0.5's direction**, unlike when π0.5 drives (first grasp on the target 55 vs. 22).
 - **Paired probe started** (`cfprobe/`, 6 episodes, own π0.5 server on GPU 3, `CFQ_BOTH=1`): on each labelled state the real and the counterfactual label are recorded together. This separates "the counterfactual does not change π0.5's label on student states" from "the student's states differ".
+[2026-11-29 09:46 UTC] **Paired probe, real vs. counterfactual π0.5 label on the same student states** (6 episodes, 421 discriminative pre-grasp frames, `cfprobe/`):
+
+| Real label → | cf toward target | cf toward old place | cf neither |
+|---|---|---|---|
+| toward target (28%) | 25.2% | 0.7% | 2.4% |
+| toward old place (49%) | 9.5% | 17.8% | 21.9% |
+| neither (23%) | 4.5% | 8.1% | 10.0% |
+
+- **Net effect:** toward-target 28 → 39%, toward-old-place 49 → 27%.
+- **Yet the two labels point the same way:** median cosine **0.97**; 55% of pairs have cos > 0.9.
+- **Reading:**
+  - On the student's states, π0.5's next motion depends mostly on its current arm state and motion, and much less on where the objects are. Moving the scene and the hand together changes the direction only modestly.
+  - So the counterfactual relabels about a fifth of the wrong labels toward the target, and turns many more into "neither".
+  - That is far weaker than when π0.5 drives from the start (first grasp on the target 55 vs. 22). There, the counterfactual acts from the first step, before the arm has committed to a motion.
+- **Prediction for the student round** (rules unchanged): a small shift at most; the label signal moves only ~10 points toward the target.
+- **What it implies for future work:** a counterfactual label source for DAgger must act where the teacher is still deciding, i.e. early in the approach. One option is cf queries only for t < the teacher's commitment time. This is only a note for now, to pre-register if the student round shows a partial effect.
+- The probe server was stopped.
