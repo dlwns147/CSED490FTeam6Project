@@ -4648,3 +4648,12 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
   - **(b) Independence test**, per head: predicted C1 success under independent failure modes = s(30°) × s(10 cm/s) / s(unperturbed), from the existing single-perturbation cells. Reported: observed − predicted, with CI. A negative interaction means the perturbations compound beyond independence.
   - **(c)** reported: the ranking of the seven heads at C2, and failure phases.
 - **Prediction:** viewpoint heads keep most of their gain at C1. The interaction is negative for heads trained without the belt in their perturbed data (vp and BCvp collections did include belt speeds 0 / 5 / 10, so near-independence is expected for them).
+[2026-11-29 23:16 UTC] **Q-Pi28 verdict (real Pi, LIBERO-Plus *language* category, 60 tasks = 15 per suite, dagger2 heads, exact paraphrased instructions via the extended text table):**
+- **(a) board 65.0 vs. sim 68.3, −3.3 [−10.0, +3.3] → SUPPORTED** (within 10). Per-task outcome agreement board / sim: 93%.
+- **(b) board vs. sim π0.5: 65.0 vs. 90.0, −25.0 [−36.7, −13.3].** Per suite (board / sim ours / π0.5, of 15): Spatial 11 / 12 / 15, Object 13 / 13 / 13, Goal 8 / 8 / 12, LIBERO-10 7 / 8 / 14.
+- **(c) failures:** board no-lift 7, after-lift 14 (sim 9 / 10). Compute: head 30.7 ms, round trip 73.8 ms.
+- **Reading:**
+  - The board reproduces the simulator on language too. **All seven LIBERO-Plus categories have now been run on the Pi.**
+  - Language is where π0.5's 3B VLM helps most on Goal and LIBERO-10 (−4 / −7 tasks), not on Object. The student's frozen CLIP sentence vector + FiLM handles object-noun paraphrases but not multi-step or goal rewordings.
+  - The board still needs the text encoder offline (caveat in Q-Pi28's pre-registration).
+- Q-Pi29 (hybrid head) starts now.
