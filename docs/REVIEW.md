@@ -2557,3 +2557,29 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 - **P-CFQ2 student round:** collection 12 / 40. **Constructive self-correction:** its states are not bit-identical to sw1 (dynamics diverge after counterfactual queries). Early labels barely shift toward the target (17.5 vs. 15.9%); a paired probe is testing why.
 - **Q-Pi23:** 15 / 40 board jobs.
 - **Housekeeping:** one probe π0.5 server (GPU 3, 2 h timeout) is mine and will be stopped after the probe.
+
+## Progress review 47 (2026-11-29 10:28 UTC; previous 05:28)
+**Settled in the last 5 h:**
+- **Q-Pi22 board ✓✓:** appearance fix 85 vs. 45 on the Pi (sim 82).
+- **P-GND complete:** attention grounded (0.85), behaviour ✗. The head ignores the feature.
+- **P-BCVP / P-BCLR, the proper baselines:**
+  - teacher-driven BC ≥ DAgger for viewpoint (68 vs. 61);
+  - DAgger +11 n.s. for layout, with the edge in grasp execution (9 vs. 25 grasp failures);
+  - the covariate-shift measure explains the viewpoint case.
+- **P-CFQ:** H ✗, then the redesigned P-CFQ2 **H2 ✓** (π0.5 swap success 17 vs. 7 with counterfactual queries).
+  - But a paired probe shows that on *student* states the counterfactual moves labels only modestly (toward target 28 → 39%; cos 0.97 between real and cf labels).
+
+**Constructive criticism:**
+1. **Our headline method name was wrong for two of our fixes.** "Perturbation DAgger" should read "perturbed-teacher distillation"; DAgger may add grasp recovery (P-PHASE tests this directly). The claims table needs the edit when P-PHASE reports.
+2. **Identity remains unsolved for the student.** π0.5's labels on the student's states follow the arm's motion more than the scene, which caps any label-side fix applied mid-approach. If the P-CFQ2 student round is weak, the principled next step is to intervene where the teacher still decides: counterfactual queries from the episode start, with π0.5 driving the approach (the H2 setting), as a data source of identity-correct *teacher* rollouts (BC), since P-BCVP showed BC data suffice for perception.
+3. **Process errors this block:** a wrong-env chain (g270 official swap), a hanging `wait` (g273), a log-name mismatch (g276), and a false "identical states" claim (g277). The first two were automated away (wrapper routing, explicit PIDs). The last was corrected in QUEUE.
+
+**Interim (no verdicts):** Q-Pi23 board mix 28 / 55 at 30°, 33 / 55 at 8 cm (sim 49 / 58); P-PHASE A at 10 cm/s 169 / 200.
+
+| Direction | Purpose | Decision | Criterion |
+|---|---|---|---|
+| P-PHASE | where on-policy labels matter | GO (running) | A − B at 8 cm CI > 0 |
+| P-CFQ2 student round | identity via label correction | GO (collection 28 / 40) | cfq − sw in-harness swap CI > 0 |
+| Q-Pi23 | mixed head on the board | GO (22 / 40) | board mix − board dagger2 CI > 0 at both cells |
+| Counterfactual *teacher rollouts* as BC data for identity | follows from P-BCVP + H2 + the paired probe | PROPOSE (pre-register if the cfq student round fails (a)) | swap success vs. sw head |
+| More student-side identity methods (architecture, attention) | — | NO-GO | the labels, not the student, are the bottleneck (3 tests) |
