@@ -4179,3 +4179,27 @@ By the rule, latency up to 1.2 s does **not** matter at any tested speed (10 / 1
 - median lift at step 64 in both;
 - vs. TSA-swap +2.0 [−1.8, +5.8].
 - **(c) official swap: a chain error.** g270 ran its official-swap lines with the plain LIBERO wrapper instead of the LIBERO-PRO one; all 20 failed at env creation, no data. They are rerunning now with `rt_run_pro.sh` (`g270p`), same lines. Launch-checklist lesson: a chain mixing benchmark suites must route each line by its suite (g269 did; g270 did not).
+[2026-11-29 07:30 UTC] **P-GND rule (c), official LIBERO-PRO object swap (rerun, 50 episodes): GND 0 vs. TSA-g 0.** P-GND is complete:
+- M ✓;
+- (a) ✗, (b) ✗, (c) 0 = 0;
+- (d) ✗ by the strict bound (−1.0, no detectable harm);
+- ORACLE 0. The head ignores its grounded attention.
+
+**P-CFQ step H verdict (in-harness swap, Object, 100 episodes per arm): CF-π0.5 13.0 vs. π0.5 13.0, +0.0 [−9, +9] → NOT SUPPORTED. Per the rule, P-CFQ (student round) stops.** Beyond success, the counterfactual did change the teacher's choice:
+- **First close on the target:** 51 / 100 vs. 27 / 100. Among the 72 episodes with a clean IK (residual < 1 mm): **50 / 72 = 69%**.
+- **IK failed in 25 / 100 episodes** (residual up to 2.2 m, a diverged solve). These were the far swaps: median swap distance 38.5 vs. 22.4 cm. All 25 failed.
+- **Choosing the target did not turn into success:**
+  - CF-π0.5 succeeded in 13 of its 50 target-first episodes (26%), plain π0.5 in 13 of 27 (48%);
+  - median hand-object offset at the first rise 2.05 vs. 0.91 cm;
+  - more failed lifts, drops and place failures (7 / 6 / 16 vs. 4 / 2 / 10).
+- **Reading:** the translation-equivariance assumption holds for the *coarse direction*: the counterfactual fixes which object π0.5 heads for. It fails for *fine alignment*: grasp precision depends on the absolute arm configuration, which the hand shift changes. Unreachable shifts are a second, separate failure.
+
+**P-CFQ2 (pre-registered now, g274): counterfactual queries for the identity decision only.**
+- **Design:**
+  - the counterfactual is used only while the hand is > 6 cm (xy) from the target (`--cf_near 6`); final alignment and the grasp use the real observation;
+  - when the IK residual > 1 mm, the real observation is used for that query.
+- **Why 6 cm:** fixed now, no sweep. Identity is decided at ≥ 4 cm (the discriminative frames of the teacher-label analysis), and the offset at the first rise is ≤ 2 cm.
+- **Fresh seeds** 7000 / 8000 (Object, 10 tasks × 5 × 2 = 100 episodes per arm), both arms re-run: CF2-π0.5 vs. π0.5.
+- **Rule H2:** CF2-π0.5 − π0.5 swap success, CI > 0. Also reported: first close on the target, offset at the first rise, fallbacks.
+- **If H2 passes:** a student round with `--cf_label 1 --cf_near 6` under the P-SWAP rules. **If it fails:** the counterfactual route to identity is closed.
+- [07:31] **g273 chain bug:** its bare `wait` also waited for the two π0.5 servers it had started, so it hung after the last job. I stopped them by PID (the data were complete, 40 / 40). g274 now waits only for its job streams. It runs on 4 servers on GPU 0.
