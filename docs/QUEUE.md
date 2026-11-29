@@ -4212,3 +4212,14 @@ By the rule, latency up to 1.2 s does **not** matter at any tested speed (10 / 1
   - **Timing:** median time to success 105 vs. 103 steps.
   - **Board compute:** encode 15.9 ms, head 33.3 ms, round trip 76.9 ms. 42 / 37% of decisions took 2 steps (vs. ~20% on plain LIBERO-10). The LIBERO-Plus renders carry more per-step work, and the delay was equal across arms.
 - **The int8 Hailo encoder does not erase the appearance fix:** on sensor noise the board gain (+43) matches simulation (+50).
+[2026-11-29 07:34 UTC] **Q-Pi23 (pre-registered now, g275; the Pi is free after Q-Pi22): one mixed-perturbation head on the board, LIBERO-10.** The deployment question: can a single head carry several fixes on the real board?
+- **Head:** `t2_l10_dagger3mix` (P-MIX), exported with `export_pi_full.py`.
+- **Cells:** the Q-Pi21 30° orbit cells (100 episodes) and the Q-Pi18 8 cm shift cells (100 episodes), same seeds. Hardware-in-the-loop, `--dauto 1`, serial; Pi servers started and stopped by the chain.
+- **Comparators:** the existing board runs on the same cells:
+  - board dagger2: 6.0 at 30° (Q-Pi21), 48.0 at 8 cm (Q-Pi18);
+  - board single-factor heads: vp 61.0, lr 66.0.
+  They are earlier in time; Q-Pi21 / Q-Pi22 showed board = sim within CI.
+- **Rules:**
+  - **(a)** board mix − board dagger2, CI > 0 at both 30° and 8 cm;
+  - **(b)** board mix within 10 of sim mix (49 / 58) on each;
+  - **(c)** board mix vs. the board single-factor heads, reported (sim: −12 at 30°, −1 at 8 cm).
