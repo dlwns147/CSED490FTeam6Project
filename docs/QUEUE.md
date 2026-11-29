@@ -4297,3 +4297,15 @@ By the rule, latency up to 1.2 s does **not** matter at any tested speed (10 / 1
 - **Prediction for the student round** (rules unchanged): a small shift at most; the label signal moves only ~10 points toward the target.
 - **What it implies for future work:** a counterfactual label source for DAgger must act where the teacher is still deciding, i.e. early in the approach. One option is cf queries only for t < the teacher's commitment time. This is only a note for now, to pre-register if the student round shows a partial effect.
 - The probe server was stopped.
+[2026-11-29 10:03 UTC] **P-BCLR verdicts (Object, 8 cm shift, 100 episodes per arm):**
+- **(a) lr (DAgger) 76.0 vs. BClr (π0.5 drives) 65.0, +11.0 [−2, +23] → NOT SUPPORTED** (CI includes 0; the point estimate favours DAgger).
+- **(b) BClr − d3: 65.0 vs. 46.0, +19.0 [+8, +30].**
+- **(c) 10 cm/s:** BClr 84.0 vs. d3 85.5, −1.5 [−4.5, +1.0]. Unshifted: 100 / 100.
+- **Beyond success, where the two heads differ:**
+  - **The layout memorisation is fixed equally:** first close nearer the *old* position 20% (BClr) vs. 23% (lr) vs. 64% (d3); median hand-new-position distance at first close 3.1 / 2.8 / 5.4 cm. So the perceptual part of the fix comes from perturbed teacher data alone, as for viewpoint.
+  - **The gap is in grasp execution:** failed lifts 11 vs. 5, drops 14 vs. 4 (25 vs. 9 grasp failures); offset at the first rise 1.98 vs. 1.52 cm.
+  - **The data differ in success:** BC data come from successful-looking teacher rollouts (π0.5 succeeded 84.5%; student-driven lr round 74.2%), with fewer frames (68,758 vs. 76,604). They contain fewer of the student's own imperfect grasps, and those are where on-policy labels teach recovery.
+- **Joint reading of P-BCVP and P-BCLR (two perturbations):**
+  - The perception part of each fix (finding the object under rotation or shift) comes from perturbed teacher data; on-policy collection adds nothing measurable there.
+  - What on-policy (DAgger) labels may add is **grasp-execution recovery**: −16 grasp failures here, n.s. overall. Under rotation the student's grasp failures were similar in both arms.
+  - **For the report:** the claim is now "perturbed-teacher distillation", and DAgger is an optional extra for execution robustness.
