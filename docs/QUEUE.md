@@ -4470,3 +4470,17 @@ None gives a Pi-scale student significant swap success. The diagnosed cause is t
   - **(i)** post-close test frames are closer to lr1 than to bclr1, by more than pre-close frames are (Object; P-PHASE located the gain there);
   - **(ii)** for LIBERO-10 viewpoint (existing `cshift/` frames), no phase shows lr-side (vp3) advantage. Pre-close already favoured bcvp3, 51-54 vs. 61-66.
 - **If (i) fails,** the coverage account does not explain the Object DAgger edge, and the edge would be about label *quality* on student states rather than coverage.
+[2026-11-29 16:47 UTC] **P-CSHIFT-PH result** (`cov_shift_phase.py`; median nearest-training-frame distance, agentview features; test frames from 20 episodes per head):
+
+| Test frames | pre-close → DAgger round | pre-close → BC round | post-close → DAgger round | post-close → BC round |
+|---|---|---|---|---|
+| Object 8 cm, lr head | 22.5 | 22.7 | **23.8** | 25.1 |
+| Object 8 cm, BClr head | 22.2 | 22.4 | **24.2** | 25.9 |
+| LIBERO-10 30°, vp head | 54.7 | **47.2** | 71.1 | **56.9** |
+| LIBERO-10 30°, BCvp head | 58.2 | **50.3** | 71.7 | **54.3** |
+
+- **(i) supported (descriptive; no CI was pre-registered).** On Object, the DAgger round's extra coverage is confined to the execution phase: post-close gap 1.3-1.7 vs. pre-close 0.2. This holds for test frames of *either* head.
+- **(ii) supported.** Under rotation, the teacher-driven round covers test states better in *both* phases, most of all after the close (14-17).
+- **Mechanism, now consistent across five results** (P-BCVP, P-BCLR, P-PHASE, P-PHASE-VP, this): on-policy (DAgger) collection helps exactly where the student's test states fall outside the teacher's own rollouts. On Object layout that is grasp execution; under rotation it is nowhere, because the robust teacher's rotated rollouts already cover the student.
+- **A usable decision rule:** measure test-to-training coverage per phase *before* paying for DAgger queries.
+- **Limit:** the distances are in the student's own encoder space, and the post-close effect is small (~6%). A CI over episodes is the next check if this goes into the report.
