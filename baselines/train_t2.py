@@ -3,11 +3,11 @@
 # Same head, recipe and iterations as enc_sweep/train_enc.py; only the feature source (and the Spatial-only subset) changes.
 # Optional --dagger RECS: also train on recorded rollouts whose action targets are pi0.5's labels ('lbl' from --label_rport), 50/50.
 #   python train_t2.py --feat ours|pi05 [--dagger '/path/*.npz'] --out NAME.pt [--dev cuda:N]
-import os,sys,glob,argparse,time,json,numpy as np,pandas as pd,torch,torch.nn as nn
+import os,sys,glob,argparse,time,json,fnmatch,numpy as np,pandas as pd,torch,torch.nn as nn
 os.environ['MODE']='flow'; sys.path.insert(0,'/NAS/SJ/POSTECH/dl_imp/project/vla_gate'); sys.path.insert(0,'/NAS/SJ/POSTECH/dl_imp/project/enc_sweep')
 from train_sp import SpPolicy,gnd_map; import open_clip
 a=argparse.ArgumentParser(); a.add_argument('--feat',choices=['ours','pi05','rn50l3','rn50x4h'],required=True); a.add_argument('--dagger',default=''); a.add_argument('--dagger_lbl',choices=['teacher','self','self_ok'],default='teacher'); a.add_argument('--rmd_budget',type=int,default=0); a.add_argument('--rmd_lbl',choices=['teacher','analytic'],default='teacher'); a.add_argument('--out',required=True)
-a.add_argument('--dev',default='cuda:1'); a.add_argument('--txt_aug',default=''); a.add_argument('--task_text',default=''); a.add_argument('--tsa',type=int,default=0); a.add_argument('--gnd',type=float,default=0.0); a.add_argument('--tk_filter',type=int,default=1); a.add_argument('--suite',choices=['spatial','object','goal','both','ten','all'],default='spatial'); a.add_argument('--mix',choices=['half','uniform'],default='half'); a.add_argument('--stitch',type=int,default=0); a.add_argument('--w',type=int,default=1024); a.add_argument('--succ_only',type=int,default=0); a.add_argument('--fail_balance',type=int,default=0); a.add_argument('--space',choices=['own','teacher'],default='own'); a.add_argument('--dlbl',choices=['token','vel','both'],default='token'); a.add_argument('--aug_feat',default=''); a.add_argument('--blocks',type=int,default=4); a.add_argument('--iters',type=int,default=60000); a.add_argument('--seed',type=int,default=0); A=a.parse_args()
+a.add_argument('--dev',default='cuda:1'); a.add_argument('--txt_aug',default=''); a.add_argument('--task_text',default=''); a.add_argument('--tsa',type=int,default=0); a.add_argument('--gnd',type=float,default=0.0); a.add_argument('--tk_filter',type=int,default=1); a.add_argument('--phase_keep',default=''); a.add_argument('--suite',choices=['spatial','object','goal','both','ten','all'],default='spatial'); a.add_argument('--mix',choices=['half','uniform'],default='half'); a.add_argument('--stitch',type=int,default=0); a.add_argument('--w',type=int,default=1024); a.add_argument('--succ_only',type=int,default=0); a.add_argument('--fail_balance',type=int,default=0); a.add_argument('--space',choices=['own','teacher'],default='own'); a.add_argument('--dlbl',choices=['token','vel','both'],default='token'); a.add_argument('--aug_feat',default=''); a.add_argument('--blocks',type=int,default=4); a.add_argument('--iters',type=int,default=60000); a.add_argument('--seed',type=int,default=0); A=a.parse_args()
 TT=json.load(open(A.task_text)) if A.task_text else {}  # --task_text: {round dir: {task id: base instruction}}
 torch.manual_seed(A.seed); np.random.seed(A.seed); dev=A.dev; S='/SSD/dl_imp_vla'; D=S+'/data/lerobot_libero'; K,H=2,16
 df=pd.concat([pd.read_parquet(f,columns=['observation.state','action','episode_index','index','task_index','frame_index']) for f in sorted(glob.glob(D+'/data/chunk-*/file-*.parquet'))]).sort_values('index').reset_index(drop=True)
@@ -123,6 +123,12 @@ if A.dagger:
             L=z['act'][np.minimum(idx[:,None]+np.arange(H),last[:,None])]
         keep=np.ones(len(z['st']),bool) if LBL!='self_ok' else z['ok'][z['ep']-z['ep'].min()] if z['ep'].max()-z['ep'].min()<len(z['ok']) else None
         assert keep is not None, f'episode ids in {f} do not index ok'
+        _ph=[x.rsplit(':',1) for x in A.phase_keep.split(',') if x]; _ph=[q for g,q in _ph if fnmatch.fnmatch(f,g)]
+        if _ph:
+            # --phase_keep GLOB:pre|post,... (P-PHASE, 2026-11-29): from matching rounds keep only frames before (pre) or from (post) each
+            # episode's first gripper-close command, to split approach (perception) states from grasp / lift / place (execution) states
+            e_=z['ep']; cl_=z['act'][:,6]>0; first_={x:(np.where(cl_&(e_==x))[0].min() if (cl_&(e_==x)).any() else 10**9) for x in np.unique(e_)}
+            post_=np.arange(len(e_))>=np.array([first_[x] for x in e_]); keep=keep&(post_ if _ph[0]=='post' else ~post_)
         if A.succ_only and '_self' not in f:
             # --succ_only 1 (outcome-filtered DAgger, after "Do As I Do", arXiv 2610.20989): keep pi0.5's labels only from student
             # episodes that succeeded, dropping supervision collected on trajectories that failed

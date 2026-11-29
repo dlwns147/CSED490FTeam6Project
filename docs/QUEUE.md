@@ -4309,3 +4309,13 @@ By the rule, latency up to 1.2 s does **not** matter at any tested speed (10 / 1
   - The perception part of each fix (finding the object under rotation or shift) comes from perturbed teacher data; on-policy collection adds nothing measurable there.
   - What on-policy (DAgger) labels may add is **grasp-execution recovery**: −16 grasp failures here, n.s. overall. Under rotation the student's grasp failures were similar in both arms.
   - **For the report:** the claim is now "perturbed-teacher distillation", and DAgger is an optional extra for execution robustness.
+[2026-11-29 10:04 UTC] **P-PHASE (pre-registered now, g278; existing data only, GPUs 2 / 3 idle): which phase needs on-policy labels?** A 2 × 2 split of the two Object layout rounds at each episode's first gripper-close command (`train_t2.py --phase_keep`).
+- **PHASE-A:** BC approach states + DAgger execution states = bclr1 pre-close (20,780) + lr1 post-close (56,135) = 76,915 frames (≈ lr1's 76,604).
+- **PHASE-B (reverse):** lr1 pre-close (20,469) + bclr1 post-close (47,978) = 68,447 frames (≈ bclr1's 68,758).
+- Both on r1 + r2, same recipe; eval at 8 cm (100 episodes) and 10 cm/s (400).
+- **Rules:**
+  - **(a)** A − B at 8 cm, CI > 0;
+  - **(b)** grasp failures (no-lift + drop) A < B, reported with counts;
+  - **(c)** A vs. lr and B vs. bclr reported (prediction: A ≈ lr 76, B ≈ bclr 65);
+  - first close at the old position reported (prediction: equal, ~20%).
+- **What it decides:** if (a) holds, on-policy teacher queries are only needed after the first close, and the approach can come from cheap teacher rollouts. That would cut teacher queries by ~27% per round (pre-close share). If (a) fails, the DAgger edge is not phase-local.
