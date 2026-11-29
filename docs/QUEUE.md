@@ -4165,3 +4165,12 @@ By the rule, latency up to 1.2 s does **not** matter at any tested speed (10 / 1
 - **Training:** grounding cross-entropy 3.86 → 1.76 (target-map entropy 1.46); the attention mass on the target in training batches is 0.81.
 - **Re-collection:** sw1g reproduces sw1 in all 40 / 40 files (112,442 frames identical).
 - **What this means:** the grounding loss took. The behavioural rules (a)-(d) and the ORACLE arm are being evaluated now (g270, 120 jobs). The 04:3x prediction stands: on these states most action labels point the other way.
+[2026-11-29 06:29 UTC] **P-GND rules (a), (b) and the ORACLE arm (in-harness swap, Object, 100 episodes per arm; complete):**
+- **(b) swap success:** GND 0 vs. TSA-g 1, −1 [−3, 0] → **NOT SUPPORTED**. ORACLE (true target map at test time) 0.
+- **(a) first close on the target:** GND 4 / 100 vs. TSA-g 5 / 100, −0.01 [−0.06, +0.03] → **NOT SUPPORTED**. ORACLE 4; P-SWAP FiLM 7.
+- **Failure phases are the same in all three arms:** never closing on the target 93-94, failed lift 5-7.
+- **Per the pre-registered map, M ✓ and ORACLE ≈ TSA-g mean the action head ignores the attended feature.**
+- **Direct check** (`rt_gate/analysis/gnd_att_use.py`, held-out probe frames, same flow noise): moving the GND head's attention from the target to a mirrored location changes its 8-step xy motion by only **1.44×** the spread between flow-noise samples. The head learned to act without the grounded feature. (The TSA-g head reacts 8.1×, because a centred map is out of distribution for it.)
+- **Reading:** a correct attention map is available to the GND head and unused. Its action labels (70% toward the target's old place; teacher-label analysis) train it to ignore exactly that feature.
+- **What the map's next step became:** the pre-registered next step was a target-relative keypoint input. It is superseded by the label finding, since any input is ignored if the labels contradict it. The label-side fix P-CFQ is the live test.
+- Rules (c) official swap and (d) no harm are still running.
