@@ -2600,3 +2600,25 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 - **P-CFBC** collection 42 / 80 on two launchers (~1.5 h left).
 - **Q-Pi23** board 37 / 40. **Q-Pi24** (BC viewpoint head on the board) is queued behind it.
 - **Housekeeping:** all 4 GPUs busy with own chains; no stale processes.
+
+## Progress review 48 (2026-11-29 13:29 UTC; previous 10:28)
+**Settled in the last 3 h:**
+- **P-PHASE:** the ~10-point DAgger edge on Object layout follows the execution-phase frames (A 75 = lr 76, B 66 = bclr 65). Strict rule ✗ (+9 [0, +19]).
+- **P-CFQ2 student round ✗:** counterfactual labels on student states moved identity in proportion to the label shift (target-first 7 → 15) but not success.
+- **Q-Pi23 board:** the mixed head keeps the viewpoint fix (47 vs. 6) and loses the layout fix (50 vs. 48) on the Pi. The board shows a composition cost that simulation understated.
+
+**Constructive criticism:**
+1. **Two sim-only "fine" readings were wrong on hardware or under the proper baseline:**
+   - "quarter-dose layout is enough" (P-MIX sim 58 ≈ 59) failed on the board (50 vs. 66);
+   - "perturbation DAgger" was really perturbed-teacher distillation (P-BCVP).
+   
+   Rule for the remaining hours: no new claim enters PI_RESULTS without either a board run or the BC baseline.
+2. **Identity:** four student-side or label-side methods failed (P-SWAP, P-TSA, P-GND, P-CFQ2 student). The one remaining live test is teacher-side data (P-CFBC). If it fails, the honest conclusion for the report is: identity under swaps is bounded by the teacher, and a Pi-scale student cannot exceed a location-anchored teacher with any of the label sources we tried.
+3. **Replication:** P-PHASE's claim is one suite / one perturbation. P-PHASE-VP (launched, existing data) tests it on LIBERO-10 rotation, with the pre-registered prediction that it does *not* replicate there.
+
+| Direction | Purpose | Decision | Criterion |
+|---|---|---|---|
+| P-CFBC | identity from counterfactual teacher rollouts | GO (collection 78 / 80) | cfbc − bcsw swap CI > 0 |
+| Q-Pi24 | BC viewpoint head on the board | GO (6 / 20) | board − dagger2 CI > 0; within 10 of sim |
+| P-PHASE-VP | replication of the phase result | GO (training) | A − B at 30° CI > 0 (predicted ✗) |
+| Further identity methods on the student side | — | NO-GO | 4 failures with one diagnosed cause (teacher labels) |
