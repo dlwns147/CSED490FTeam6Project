@@ -2594,3 +2594,9 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 - **P-CFBC:** collection slow (π0.5 drives and labels: 3 + 4 / 80 files after 30 min; estimated ~6 h).
 - **Q-Pi23:** 29 / 40 on the board.
 - **Housekeeping:** no stale processes or servers.
+
+### Tick 2026-11-29 12:28 UTC
+- **P-CFQ2 student round closed:** (a) ✗, (b) 0 = 0, (c) ✗ strict. The label shift (+6 points toward target) transferred proportionally (target-first 15 vs. 7), too small to matter.
+- **P-CFBC** collection 42 / 80 on two launchers (~1.5 h left).
+- **Q-Pi23** board 37 / 40. **Q-Pi24** (BC viewpoint head on the board) is queued behind it.
+- **Housekeeping:** all 4 GPUs busy with own chains; no stale processes.
