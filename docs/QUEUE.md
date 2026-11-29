@@ -4110,3 +4110,12 @@ By the rule, latency up to 1.2 s does **not** matter at any tested speed (10 / 1
 - **Reading:** the layout correction saturates with little data; viewpoint needs dose. A mixed round is a good default, with extra viewpoint data where cameras move.
 - **P-MIX overall:** (a) ✓, (b) ✗, (c) ✓ (+11 at 10 cm/s). Added to PI_RESULTS section 5 with the identity results.
 - **P-GND collection check:** 16 / 40 files so far reproduce the P-SWAP scenes exactly (first frame identical 16 / 16, 45,120 frames each). π0.5's labels differ (max |Δ| 0.06-0.11 on the same first frame), because its flow sampling is stochastic. So the TSA-g equal-data control is needed (it is in the chain).
+[2026-11-29 04:16 UTC] **Q-Pi21 verdict (board, LIBERO-10, 30° camera orbit, 100 episodes per arm, hardware-in-the-loop):**
+- **(a) board vp 61.0 vs. board dagger2 6.0, +55.0 [+39, +71] → SUPPORTED.**
+- **(b) board vp 61.0 vs. sim 61.0, +0.0 [−11, +11] → SUPPORTED.**
+- **Beyond success:**
+  - The board failure phases match the simulation (vp board / sim: no-close 13 / 11, no-lift 8 / 11, drop 3 / 4, place 15 / 13).
+  - Against dagger2, vp removes never-closing (58 → 13) and failed lifts (24 → 8).
+  - **Board timing** (vp / dagger2): median encode 15.8 ms, head 30.3 / 30.7 ms, round trip 73.5 / 74.6 ms. Delay of 1 step in 80.7 / 78.5% of decisions, 2 steps otherwise, so equal latency in both arms.
+- Unlike Spatial's Q-Pi10 (board 19 points *above* simulation at 30°), LIBERO-10 shows **no board-sim gap**. The Spatial gap stays specific to that head and suite.
+- Q-Pi22 started on the board at 03:49 (9 / 120 so far).
