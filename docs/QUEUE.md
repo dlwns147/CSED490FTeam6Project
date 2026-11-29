@@ -4614,3 +4614,11 @@ None gives a Pi-scale student significant swap success. The diagnosed cause is t
   - **(b)** at 30°, hyb2 − hyb lower bound > −5 (no viewpoint loss);
   - **(c)** no harm at 10 cm/s vs. d3.
 - **If (a) and (b) hold,** hyb2 is the single-head candidate for the board (Q-Pi29, both cells).
+[2026-11-29 21:53 UTC] **Q-Pi27 verdict (real Pi, 60 held-out LIBERO-Plus Spatial tasks): the teacher-driven BC appearance head.**
+- **(a) board BCapp 90.0 vs. board app (DAgger, Q-Pi22) 85.0, +5.0 [0.0, +11.7]** (reported; point estimate in BC's favour, as in sim).
+- **(b) board 90.0 vs. sim 91.7, −1.7 [−8.3, +3.3] → SUPPORTED.**
+- **Board BCapp − board ctl: +45.0 [+31.7, +58.3].**
+- **Per category** (board BCapp / app / ctl): background 97 / 90 / 53; sensor noise 83 / 80 / 37.
+- **Failures:** no-lift 3, after-lift 3 (board app: 3 / 6).
+- **Board compute:** encode 15.8 ms, head 32.6 ms, round trip 75.7 ms; 34% two-step decisions (LIBERO-Plus scenes).
+- **All three proper-baseline heads are now on the board:** viewpoint BC 66 (vs. DAgger 61), appearance BC 90 (vs. DAgger 85), layout DAgger 66 (BC not run on the board). **The restated method is board-confirmed on two of three fixes.** The board is free for Q-Pi28 (language), which starts now.
