@@ -4557,3 +4557,12 @@ None gives a Pi-scale student significant swap success. The diagnosed cause is t
   - Light and robot-init: unchanged, as predicted.
 - **(c) failures:** no-lift 12 vs. 18, after-lift 16 vs. 23. Board compute is equal: head 31.4 vs. 32.0 ms, round trip 74.5 vs. 75.2 ms.
 - **On the hardest public benchmark, on the real Pi, the deployable fixed heads gain +16 points over the distilled baseline.** Q-Pi27 (BC appearance head on the board) starts now.
+[2026-11-29 20:30 UTC] **Q-Pi28 (pre-registered now, g288; starts after Q-Pi27): the LIBERO-Plus *language* category on the real Pi**, the one category never run on the board.
+- **Tasks:** the 15 language tasks per suite of the g256 sample (60 tasks). Instructions are paraphrased or extended, e.g. "could you put the black bowl thats next to the ramekin onto the plate".
+- **Setup:** dagger2 heads with an extended text table: 40 + the 60 exact instructions, embedded on GS11 with the same CLIP RN50 (`g288_names.json`).
+- **Sim reference** (same tasks, ours / π0.5): Spatial 12 / 15, Object 13 / 13, Goal 8 / 12, LIBERO-10 8 / 14 of 15; ours 41 / 60 in total.
+- **Rules:**
+  - **(a)** board − sim (ours), paired, within 10;
+  - **(b)** board vs. sim π0.5 (54 / 60) reported per suite;
+  - **(c)** failure kinds.
+- **Deployment caveat (stated now):** the board looks up precomputed sentence embeddings, so a truly *new* instruction needs the CLIP text encoder on the Pi CPU. Its cost is not measured. Measuring it needs open_clip on the Pi, which needs the user's OK to install.
