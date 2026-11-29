@@ -4581,3 +4581,10 @@ None gives a Pi-scale student significant swap success. The diagnosed cause is t
 - **Failures** (no-lift / after-lift): BC-25% 7 / 9; BC-50% 0 / 5.
 - **Cost reading:** half the teacher rollouts (~32k teacher-labelled frames, about a third of DAgger's 100k) give the full BC result, which is 10 points above DAgger. The curve rises steeply between 25% and 50%, then is flat.
 - **For the report:** perturbed-teacher distillation reaches its plateau with ~3× fewer teacher queries than the DAgger round it replaces (one data set, one suite).
+[2026-11-29 20:33 UTC] **P-BCMIX verdicts (LIBERO-10; BCmix = teacher-driven BC on the P-MIX jobs vs. mix = DAgger on the same jobs):**
+- **(a) 8 cm: BCmix 49 vs. mix 58, −9 [−22, +3] → NOT SUPPORTED.** The layout memorisation is the same: first close nearer the old position 37.4 vs. 37.0%. BC does not fix the composition failure for layout. As a single fix, layout was the one where DAgger led (+11).
+- **(b) 30°: BCmix 64 vs. mix 49, +15 [+3, +27].** The mixed BC head reaches the full single-factor viewpoint level (vp 61, +3 [−14, +19]): the never-closing failures drop from 28 to 12.
+- **(c) 10 cm/s: +4.0 [−3, +11] vs. d3 → SUPPORTED.** Unshifted: 96 vs. 93.
+- **Reading:** composition follows the single-factor pattern. Perceptual factors (viewpoint) compose under BC at a quarter dose. Layout needs on-policy labels (or more dose) in both BC and DAgger form.
+- **A principled hybrid follows from the evidence:** teacher rollouts for perceptual factors plus student-driven labels for layout, in one round. Proposal only, to be pre-registered with its own rule.
+- No board run follows, since (a) gated Q-Pi28-BCmix. The board slot goes to the language category (Q-Pi28, queued).
