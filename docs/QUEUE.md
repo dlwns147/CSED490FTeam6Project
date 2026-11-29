@@ -4596,3 +4596,13 @@ None gives a Pi-scale student significant swap success. The diagnosed cause is t
   - **(b)** hyb − BCmix at 8 cm, CI > 0 (keeps DAgger's layout edge);
   - **(c)** no harm at 10 cm/s vs. d3, lower bound > −5.
 - **If (a) and (b) hold,** Q-Pi29 puts it on the board at both cells.
+[2026-11-29 21:36 UTC] **P-HYB verdicts (LIBERO-10; hybrid = layout jobs from the DAgger round + the rest from the BC round):**
+- **(a) 30°: hyb 63 vs. mix 49, +14 [+1, +28] → SUPPORTED.** It equals BCmix (64).
+- **(b) 8 cm: hyb 57 vs. BCmix 49, +8 [−5, +22] → NOT SUPPORTED** (CI includes 0). It equals mix (58).
+- **(c) 10 cm/s: +4.0 [−3.5, +12] vs. d3 → SUPPORTED.** Unshifted 96 / 95.
+- **"The hybrid composes" needed (a) and (b): NOT SUPPORTED by the strict rule.**
+- **Descriptively the hybrid takes the better point estimate of the two parents on each cell** (63 ≈ 64 at 30°, 57 ≈ 58 at 8 cm), with failure profiles to match:
+  - at 30°, no-close 16 (BCmix 12, mix 28);
+  - at 8 cm, first close at the old position 38% (both parents 37%).
+- **What it means:** the factor-wise source choice is free, needing no extra teacher queries, and loses nothing on either cell. But the layout cell itself stays at ~57 for every mixed round, against the full-dose single-factor 76 (sim) / 66 (board). So layout needs *dose*, not a different source.
+- No board run follows (gated by (b)).
