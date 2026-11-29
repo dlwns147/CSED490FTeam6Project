@@ -2628,3 +2628,11 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 - **P-PHASE-VP:** evaluation 86 / 120.
 - **Q-Pi24 board:** 13 / 20.
 - **Housekeeping:** all P-CFBC π0.5 servers stopped by their launchers; the lock files were removed by the tail script; no process older than one day.
+
+### Tick 2026-11-29 15:28 UTC
+- **Q-Pi24 board ✓✓:** the BC viewpoint head scores 66 on the Pi (= sim 68; DAgger head 61). The restated viewpoint claim is board-confirmed.
+- **P-CFBC ✗** and **P-PHASE-VP ✗** (as predicted). Identity under swaps is closed as teacher-bounded after six methods (QUEUE summary).
+- **Running:**
+  - Q-Pi25 board (Object appearance fix, 5 / 120);
+  - P-BCAPP (proper baseline for the appearance fix; collection 3 / 305, 8 π0.5 servers).
+- **Housekeeping:** all GPUs busy with P-BCAPP; no stale processes.
