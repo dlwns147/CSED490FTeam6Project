@@ -4393,3 +4393,20 @@ By the rule, latency up to 1.2 s does **not** matter at any tested speed (10 / 1
   - **(a)** A − B at 30°, CI > 0;
   - **(b)** grasp failures (no-lift + drop) A vs. B, reported.
 - **Prediction:** A ≈ B (rule (a) fails). Under rotation the DAgger head had no execution advantage: grasp failures vp 15 vs. BCvp 11 (P-BCVP), and BC ≥ DAgger overall. So the Object finding ("on-policy labels matter after the first close") is expected to be suite- and perturbation-specific: it shows up where the student's grasps differ from the teacher's.
+[2026-11-29 15:19 UTC] **Q-Pi24 verdict (real Pi, LIBERO-10, 30° orbit, 100 episodes): the domain-randomised BC viewpoint head.**
+- **(a) board BCvp 66.0 vs. board dagger2 6.0, +60.0 [+47, +73] → SUPPORTED.**
+- **(b) board 66.0 vs. sim 68.0, −2.0 [−10, +6] → SUPPORTED.**
+- **(c) board BCvp − board vp (DAgger, Q-Pi21):** 66 vs. 61, +5 [−5, +15]. The board reproduces P-BCVP: teacher-driven BC is at least as good as DAgger for viewpoint, on hardware.
+- **Beyond success:**
+  - **Failure phases** (board BCvp / board vp / sim BCvp): no-close 13 / 13 / 10, no-lift 5 / 8 / 6, drop 4 / 3 / 5, place 12 / 15 / 11.
+  - **Board timing:** encode 15.7 ms, head 30.2 ms, round trip 73.5 ms; 18.5% two-step decisions, as in Q-Pi21 / Q-Pi23.
+- **The restated viewpoint claim ("perturbed-teacher distillation") is now board-confirmed.**
+
+**Q-Pi25 (pre-registered now, g282; the Pi is free): the appearance fix on a second suite on the board.** Object app head `t2_obj_dagger3app` vs. its equal-data control `t2_obj_dagger3` on the 60 held-out LIBERO-Plus Object sensor-noise + background tasks of P-APP.
+- **Sim:** 86.7 vs. 73.3.
+- **Setup:** extended text table (`g282_names.json`, 40 + 60); the arms alternate in blocks of 15 tasks; hardware-in-the-loop.
+- **Rules:**
+  - **(a)** board app − board ctl, paired CI > 0;
+  - **(b)** board app within 10 of sim (86.7);
+  - per-category and failure-kind breakdown reported.
+- About 3.5 h; it will end after the 24 h window, and its verdict is recorded when complete.
