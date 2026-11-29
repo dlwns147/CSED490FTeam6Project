@@ -4588,3 +4588,11 @@ None gives a Pi-scale student significant swap success. The diagnosed cause is t
 - **Reading:** composition follows the single-factor pattern. Perceptual factors (viewpoint) compose under BC at a quarter dose. Layout needs on-policy labels (or more dose) in both BC and DAgger form.
 - **A principled hybrid follows from the evidence:** teacher rollouts for perceptual factors plus student-driven labels for layout, in one round. Proposal only, to be pre-registered with its own rule.
 - No board run follows, since (a) gated Q-Pi28-BCmix. The board slot goes to the language category (Q-Pi28, queued).
+[2026-11-29 20:34 UTC] **P-HYB (pre-registered now, g289; GPUs idle; existing data): a factor-wise hybrid round.** The evidence says perceptual factors are best learned from teacher rollouts (BC) and layout from student-driven labels (DAgger).
+- **Data:** the same 40 P-MIX jobs, taking for each job the file from the matching source: the 10 layout jobs from the DAgger round (mix3); the 10 viewpoint, 10 jump and 10 clean jobs from the BC round (bcmix3). Equal jobs, no new teacher queries.
+- **Head:** `t2_l10_dagger3hyb` (r1 + r2 + hyb3, `--tk_filter 0`); g268 cells.
+- **Rules (both needed for "the hybrid composes"):**
+  - **(a)** hyb − mix at 30°, CI > 0 (keeps BC's viewpoint gain);
+  - **(b)** hyb − BCmix at 8 cm, CI > 0 (keeps DAgger's layout edge);
+  - **(c)** no harm at 10 cm/s vs. d3, lower bound > −5.
+- **If (a) and (b) hold,** Q-Pi29 puts it on the board at both cells.
