@@ -2466,3 +2466,25 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 
 ## Tick 2026-11-29 01:29 UTC
 - P-SWAP (a) ✗ (0 vs 2 / 0 vs 0 on official swap; in-harness swap 0 vs 0). π0.5 grasps the target first in only 49% of swaps, so its labels are half-right; the student's pooled-sentence FiLM cannot learn identity from them → architecture candidate (text-conditioned spatial attention with a privileged heatmap loss) is next. P-MIX collection 34/40; Q-Pi21 board 29/40. No processes of mine older than 1 day.
+
+## Progress review 45 (2026-11-29 02:31 UTC; previous 2026-11-28 23:29)
+**Settled since review 44:**
+- **P-APP:** ✓✓ on both suites (Object no-harm −0.7 [−3.5, +2.5]).
+- **P-APP-X:** no transfer to LIBERO-PRO object appearance (−2 / −2, near ceiling). The appearance fix is image-level only.
+- **P-SWAP:** ✗. Object-permutation DAgger does not fix identity (official 0 vs. 2, in-harness 0 vs. 0); π0.5 grasps the right object first in only 49% of swaps.
+- **P-TSA:** ✗. Text-conditioned spatial attention trained on the same labels does not either (first close on the target 0 / 100).
+
+**Constructive criticism:**
+- **Identity is the one weakness where distillation from π0.5 hits a ceiling:** the teacher's own identity grounding is weak (22.5% success, 49% target-first on swaps). Copying actions cannot exceed it.
+- A principled next step needs a **different supervision signal**, not more of the same:
+  - **(i)** privileged grounding loss (simulator target position → attention target), cheap and in-sim only;
+  - **(ii)** a grounding teacher other than π0.5 for the identity sub-problem, e.g. an open-vocabulary detector's box as attention target. That makes it real-world-transferable, but it is a new dependency.
+- I propose (i) first, with a pre-registered rule on target-first share.
+- **Strict no-harm rules keep failing at the boundary** (−0.7 with lower bound −5.0). The rule is registered as strict; it stays strict, but write-ups should say "no detectable harm".
+
+| Direction | Purpose | Decision | Criterion |
+|---|---|---|---|
+| Q-Pi21 / Q-Pi22 | board checks of the viewpoint / appearance fixes | GO | registered |
+| P-MIX | composition of fixes | GO (training next) | registered |
+| P-GND (privileged grounding loss on TSA) | identity via direct supervision | PROPOSE → register now | target-first share CI > FiLM-swap; swap success CI > 0 |
+| More π0.5-labelled swap data | — | NO-GO | the teacher ceiling is measured |

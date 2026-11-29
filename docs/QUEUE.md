@@ -4039,3 +4039,8 @@ By the rule, latency up to 1.2 s does **not** matter at any tested speed (10 / 1
   - **(c)** official swap reported;
   - **(d)** no-harm vs. FiLM-swap at 10 cm/s, lower bound > −5.
 - **Honest prior:** π0.5's labels point to the right object only ~49% of the time under swaps, so (a) may fail even with the right architecture. The planned privileged heatmap loss (simulator target position supervising the attention) is the follow-up if TSA alone does not move (b).
+[2026-11-29 02:30 UTC] **P-TSA rule (a) (in-harness swap, Object, 100 episodes per arm): TSA-swap 1.0 vs. FiLM-swap 0.0 → NOT SUPPORTED** (one success; the CI includes 0).
+- **(b) first close on the target:** TSA-swap **0 / 100** (99 on another object) vs. FiLM-swap 3 / 100. The attention head changes nothing about *where* the hand goes.
+- **Reading:** an architecture that *could* bind words to regions does not learn to when its supervision is π0.5's action labels, which are right about the object only ~half the time under swaps. Neither data alone (P-SWAP) nor architecture alone (P-TSA) fixes identity.
+- **The remaining principled lever is direct grounding supervision:** the simulator knows the target's position, so the attention map can be trained to point at it (a privileged auxiliary loss, available at training time only). This removes the dependence on half-right teacher labels.
+- **P-SWAP rule (b), Object (10 cm/s, 400 episodes):** sw 82.8 vs. d3 83.5, −0.7 [−5.0, +3.7]; the lower bound sits exactly at −5 → NOT SUPPORTED by the strict rule (n.s.). LIBERO-10 (b) is pending.
