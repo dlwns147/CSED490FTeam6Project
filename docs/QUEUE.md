@@ -4174,3 +4174,8 @@ By the rule, latency up to 1.2 s does **not** matter at any tested speed (10 / 1
 - **Reading:** a correct attention map is available to the GND head and unused. Its action labels (70% toward the target's old place; teacher-label analysis) train it to ignore exactly that feature.
 - **What the map's next step became:** the pre-registered next step was a target-relative keypoint input. It is superseded by the label finding, since any input is ignored if the labels contradict it. The label-side fix P-CFQ is the live test.
 - Rules (c) official swap and (d) no harm are still running.
+[2026-11-29 06:46 UTC] **P-GND rule (d), no harm at 10 cm/s (400 episodes): GND 82.5 vs. d3 83.5, −1.0 [−5.2, +3.5] → NOT SUPPORTED by the strict bound** (lower bound −5.2). Descriptively no detectable harm:
+- failures without a lift 8.8 vs. 8.5%, after a lift 8.8 vs. 8.0%;
+- median lift at step 64 in both;
+- vs. TSA-swap +2.0 [−1.8, +5.8].
+- **(c) official swap: a chain error.** g270 ran its official-swap lines with the plain LIBERO wrapper instead of the LIBERO-PRO one; all 20 failed at env creation, no data. They are rerunning now with `rt_run_pro.sh` (`g270p`), same lines. Launch-checklist lesson: a chain mixing benchmark suites must route each line by its suite (g269 did; g270 did not).
