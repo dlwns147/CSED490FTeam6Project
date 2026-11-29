@@ -2538,3 +2538,10 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
   - P-BCVP collection (27 / 40);
   - Q-Pi22 board (73 / 120).
 - **Housekeeping:** GPU 0 is free after P-GND training (nothing pre-registered is waiting for it); no stale servers.
+
+### Tick 2026-11-29 07:31 UTC
+- **P-GND complete:** M ✓, behaviour ✗.
+- **P-CFQ H ✗ (13 = 13):** but the counterfactual moves π0.5's first close to the target (27 → 51%; 69% with a clean IK). The losses are in fine alignment (offset 0.9 → 2.1 cm) and unreachable shifts (25%).
+- **P-CFQ2** (counterfactual only beyond 6 cm, IK fallback) is pre-registered with fresh seeds and running on 4 servers on GPU 0.
+- **Q-Pi22** 118 / 120; P-BCVP collection 38 / 40.
+- **Housekeeping:** the hung g273 servers were stopped by PID (chain `wait` bug, fixed in g274).
