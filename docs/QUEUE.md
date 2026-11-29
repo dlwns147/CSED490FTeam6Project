@@ -4367,3 +4367,10 @@ By the rule, latency up to 1.2 s does **not** matter at any tested speed (10 / 1
 - **Reading:**
   - Label-side correction on student states is capped by how much the teacher can be moved there. The paired probe showed the cap: cosine 0.97 between real and counterfactual labels.
   - The remaining identity test is P-CFBC, counterfactual teacher *rollouts*. There, π0.5 picks the target first 55 vs. 22 as a driver.
+[2026-11-29 12:13 UTC] **Q-Pi24 (pre-registered now, g280; starts automatically after Q-Pi23): the domain-randomised BC viewpoint head on the real Pi.** The report's viewpoint claim now rests on P-BCVP (teacher-driven BC 68 ≥ DAgger 61, sim), so the board has to confirm it.
+- **Head:** `t2_l10_dagger3bcvp`.
+- **Cells:** the Q-Pi21 30° cells (100 episodes), hardware-in-the-loop.
+- **Rules:**
+  - **(a)** board BCvp − board dagger2 (6.0, Q-Pi21), CI > 0;
+  - **(b)** board BCvp within 10 of sim (68.0);
+  - **(c)** board BCvp − board vp (61.0, Q-Pi21) reported, the board version of P-BCVP (a).
