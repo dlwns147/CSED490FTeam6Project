@@ -4445,3 +4445,8 @@ None gives a Pi-scale student significant swap success. The diagnosed cause is t
   - failure kinds (no-lift vs. after-lift) reported. P-APP's gain was mostly removed failed lifts, an *execution* failure, so the P-PHASE logic predicts a DAgger edge here.
 - **Prediction:** app > BCapp, because the appearance fix acts on grasp execution, where on-policy labels mattered for Object layout. This would make appearance the case where the DAgger part is needed.
 - **Timing:** ~5 h; ends after the 24 h window, and the verdict is recorded when complete.
+[2026-11-29 16:40 UTC] **User re-set the 24-hour goal** (window to ~2026-11-30 16:40 UTC), adding: "keep testing on harder benchmarks and tasks in pi board". Hourly checks continue (cron 81140984).
+- **Board plan, in order, each pre-registered before launch:**
+  1. Q-Pi25 (running): appearance fix on Object.
+  2. Q-Pi26: the official LIBERO-Plus benchmark on the board with the *fixed* heads instead of dagger2 (Q-Pi19 baseline 48.3 on the same 120 tasks).
+  3. Harder board tasks beyond LIBERO-Plus / PRO categories: combined perturbations (camera + noise), LIBERO-10 long-horizon under the moving belt.
