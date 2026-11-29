@@ -4463,3 +4463,10 @@ None gives a Pi-scale student significant swap success. The diagnosed cause is t
   - **(a)** board fixed − board dagger2 over the 82 tasks, paired CI > 0;
   - **(b)** per category, reported. Prediction: gains on sensor noise and background (Spatial / Object), and camera (LIBERO-10); no change on light / robot initial state.
   - **(c)** failure kinds and decision delays vs. Q-Pi19.
+[2026-11-29 16:42 UTC] **P-CSHIFT-PH (pre-registered now; analysis only, light sim jobs): a coverage account of when DAgger beats teacher-driven BC.**
+- **Claim to test:** DAgger's advantage equals how much of the student's *test-time* state mass lies outside the teacher-driven data's support. Our results suggest that mass sits in the execution phase for Object layout, and nowhere for viewpoint.
+- **Measure:** `cov_shift.py`, extended to split frames at the first gripper-close: test frames recorded from the lr and BClr heads at the 8 cm cells (20 episodes each, seed 9100) vs. the training rounds lr1 (DAgger) and bclr1 (BC). Median nearest-training-frame distance, pre-close and post-close separately.
+- **Predictions (fixed now):**
+  - **(i)** post-close test frames are closer to lr1 than to bclr1, by more than pre-close frames are (Object; P-PHASE located the gain there);
+  - **(ii)** for LIBERO-10 viewpoint (existing `cshift/` frames), no phase shows lr-side (vp3) advantage. Pre-close already favoured bcvp3, 51-54 vs. 61-66.
+- **If (i) fails,** the coverage account does not explain the Object DAgger edge, and the edge would be about label *quality* on student states rather than coverage.
