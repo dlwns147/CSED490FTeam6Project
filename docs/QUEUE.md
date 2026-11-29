@@ -4638,3 +4638,13 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
   - **(a)** board hyb at 8 cm within 10 of sim hyb (57). This tests whether the Q-Pi23 board-vs-sim gap (−8) is specific to the DAgger mix.
   - **(b)** board hyb − board mix at 30° (Q-Pi23: 47), CI > 0.
   - **(c)** reported: vs. the board single-factor heads (lr 66, vp 61, BCvp 66).
+[2026-11-29 22:41 UTC] **P-COMB (pre-registered now, g292; GPUs idle): harder combined perturbations, and whether failure modes compose independently.** LIBERO-10.
+- **Cells:**
+  - **C1:** 30° camera orbit + moving belt at 10 cm/s;
+  - **C2:** C1 + camera pixel noise σ = 0.03.
+- **Heads:** dagger2, d3, vp (DAgger viewpoint), BCvp, mix, BCmix, hyb. 100 episodes per head and cell (seeds 5000-8000 × 10 tasks × ...).
+- **Rules:**
+  - **(a)** BCvp − dagger2 at C1 and at C2, CI > 0 (the board-confirmed fix survives the harder combination).
+  - **(b) Independence test**, per head: predicted C1 success under independent failure modes = s(30°) × s(10 cm/s) / s(unperturbed), from the existing single-perturbation cells. Reported: observed − predicted, with CI. A negative interaction means the perturbations compound beyond independence.
+  - **(c)** reported: the ranking of the seven heads at C2, and failure phases.
+- **Prediction:** viewpoint heads keep most of their gain at C1. The interaction is negative for heads trained without the belt in their perturbed data (vp and BCvp collections did include belt speeds 0 / 5 / 10, so near-independence is expected for them).
