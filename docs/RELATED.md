@@ -112,3 +112,12 @@ The best success on their benchmarks with 3B-parameter VLAs on H100 servers and 
   - it comes with an oracle-attention arm that tells whether the action head uses the grounded feature at all;
   - the target deployment is a 12M head on a Pi CPU.
 - No LIBERO-PRO swap fix was found in this search.
+
+## Counterfactual teacher queries and the DAgger-vs-BC baseline (checked 2026-11-29)
+- **Causal confusion in imitation learning** ([de Haan et al., arXiv 1905.11979](https://arxiv.org/pdf/1905.11979)): the *student* latches onto nuisance features; it is resolved with targeted interventions. **Counterfactual BC** ([arXiv 2505.10760](https://arxiv.org/html/2505.10760v1)) expands imperfect demonstrations with nearby counterfactual actions.
+- **Our case is different:** the *teacher* (π0.5) is the confused one. Its labels are location-anchored (teacher-label analysis), so no student-side remedy can work: P-SWAP, P-TSA and P-GND all failed. P-CFQ intervenes on the teacher's *input* instead (swap undone, hand shifted by the same offset), and uses it only where its translation equivariance holds (> 6 cm from the target). No prior work found that queries a VLA teacher on a counterfactual state to cancel a teacher bias inside DAgger.
+- **DAgger vs. BC from teacher rollouts:**
+  - in privileged-teacher distillation, DAgger usually wins ([arXiv 2411.01894](https://arxiv.org/pdf/2411.01894v2.pdf));
+  - but sometimes only marginally (AutoMate assembly: 28.8 → 31.1%, [arXiv 2407.08028](https://arxiv.org/pdf/2407.08028)).
+  
+  Our P-BCVP result (BC 68 ≥ DAgger 61 under 30° rotation) fits the second pattern, and our covariate-shift measure says why: a robust teacher's own perturbed rollouts already cover the student's test states.
