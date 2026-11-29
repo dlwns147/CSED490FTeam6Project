@@ -4119,3 +4119,14 @@ By the rule, latency up to 1.2 s does **not** matter at any tested speed (10 / 1
   - **Board timing** (vp / dagger2): median encode 15.8 ms, head 30.3 / 30.7 ms, round trip 73.5 / 74.6 ms. Delay of 1 step in 80.7 / 78.5% of decisions, 2 steps otherwise, so equal latency in both arms.
 - Unlike Spatial's Q-Pi10 (board 19 points *above* simulation at 30°), LIBERO-10 shows **no board-sim gap**. The Spatial gap stays specific to that head and suite.
 - Q-Pi22 started on the board at 03:49 (9 / 120 so far).
+[2026-11-29 04:18 UTC] **P-BCVP (pre-registered now, g272): the proper baseline for our perturbation fixes. Is it the *DAgger* part, or just perturbed data?**
+- **Why:** every perturbation fix so far (viewpoint, layout, jump, appearance) was compared with an equal-data *clean* round. The textbook alternative is domain-randomised behaviour cloning: the teacher drives under the same perturbation, and the student copies it. Without this arm we cannot say that on-policy (student-state) labelling is what fixes the policy.
+- **Collection:** the identical 40 P-VP-L10 job lines (`g255c`: same seeds, rand30 camera, belt) with `--takeover 0,0`. π0.5 drives every step and labels every frame (`dagger_l10_bcvp3`), with the same deployment delay.
+- **Head:** `t2_l10_dagger3bcvp` = r1 + r2 + bcvp3 with `--tk_filter 0` (all teacher-driven frames kept: equal data, no success filter).
+- **Eval:** the g255 cells: 30° orbit (100 episodes), unshifted, 10 cm/s (200).
+- **Rules:**
+  - **(a)** vp − BCvp at 30°, CI > 0: student-state labelling matters for viewpoint;
+  - **(b)** BCvp − d3 at 30° reported: what perturbed teacher data alone buys;
+  - **(c)** BCvp − d3 at 10 cm/s reported.
+- **Mechanism measure (fixed now): covariate shift.** For 30° test frames of each head, the distance from each frame's agentview feature to its nearest training frame (vp3 vs. bcvp3 rounds, same feature space) is reported. DAgger's claim is that its training states cover the student's test states; BC's do not.
+- **Prediction:** (a) holds. π0.5 is fragile at 30° on LIBERO-10, so its own rollouts leave the states where the student fails under-covered.
