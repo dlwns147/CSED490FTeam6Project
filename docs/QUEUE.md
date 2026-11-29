@@ -4512,3 +4512,4 @@ None gives a Pi-scale student significant swap success. The diagnosed cause is t
 - **Rules:**
   - **(a)** board BCapp − board app, paired CI reported (the board version of P-BCAPP (a));
   - **(b)** board BCapp within 10 of sim (91.7).
+- [17:29] Q-Pi27 runs the BCapp head only (60 board episodes, `g285.sh`, queued behind Q-Pi26). Its comparator for (a) is the Q-Pi22 board app arm on the same tasks (time-separated, as in Q-Pi24).
