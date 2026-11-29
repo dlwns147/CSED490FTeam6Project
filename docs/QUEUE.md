@@ -4484,3 +4484,6 @@ None gives a Pi-scale student significant swap success. The diagnosed cause is t
 - **Mechanism, now consistent across five results** (P-BCVP, P-BCLR, P-PHASE, P-PHASE-VP, this): on-policy (DAgger) collection helps exactly where the student's test states fall outside the teacher's own rollouts. On Object layout that is grasp execution; under rotation it is nowhere, because the robust teacher's rotated rollouts already cover the student.
 - **A usable decision rule:** measure test-to-training coverage per phase *before* paying for DAgger queries.
 - **Limit:** the distances are in the student's own encoder space, and the post-close effect is small (~6%). A CI over episodes is the next check if this goes into the report.
+- [16:47] **Episode-level CI for P-CSHIFT-PH (i)** (`cov_shift_phase_ci.py`, 20 test episodes per head, cluster bootstrap).
+  - Post-close minus pre-close coverage gap: lr head +0.18 [−1.57, +1.89]; BClr head +0.58 [−1.44, +2.43].
+  - The direction holds for both heads, **but the CI includes 0**. The frame-pooled medians overstated the precision. The coverage account stays a *descriptive* mechanism, not an established one; it is kept out of PI_RESULTS.
