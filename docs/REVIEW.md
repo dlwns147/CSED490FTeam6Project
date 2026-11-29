@@ -2636,3 +2636,35 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
   - Q-Pi25 board (Object appearance fix, 5 / 120);
   - P-BCAPP (proper baseline for the appearance fix; collection 3 / 305, 8 π0.5 servers).
 - **Housekeeping:** all GPUs busy with P-BCAPP; no stale processes.
+
+## Progress review 49 (2026-11-29 16:28 UTC; previous 13:29)
+**Settled in the last 3 h:**
+- **Q-Pi24 board ✓✓:** BC viewpoint head 66 on the Pi.
+- **P-CFBC ✗:** counterfactual teacher rollouts make labels more target-directed (31 vs. 20%), not the student successful. Official swap 2 vs. 0 n.s.
+- **P-PHASE-VP ✗** as predicted: the execution-phase effect is Object-layout-specific.
+- **Identity closed as teacher-bounded** (six methods).
+
+**What the 24 h block changed in the project's claims (for the report):**
+1. **Board-confirmed fixes:**
+   - viewpoint: Q-Pi21 +55, Q-Pi24 +60;
+   - appearance: Q-Pi22 +40.
+   
+   The viewpoint fix is now attributed correctly to perturbed-teacher distillation (P-BCVP + Q-Pi24).
+2. **The proper baseline was missing for all fixes:**
+   - two of three are now measured (viewpoint: BC ≥ DAgger; layout: DAgger +11 n.s., in grasp execution);
+   - the third (appearance) is running (P-BCAPP).
+3. **Composition costs more on hardware** (Q-Pi23).
+4. **Identity is bounded by the teacher.** π0.5's labels on swaps are location-anchored and deterministic (ICC 0.84-0.94); the strongest correction tried (counterfactual queries) lifts π0.5 to 17-19% and the student not at all.
+
+**Constructive criticism:**
+- Most of this block's positive findings are *negative* results about our own earlier claims (BC baseline, composition on hardware, phase non-replication). That is the right direction for a credible report, but the report must lead with them, not bury them.
+- **Open risk:** the appearance result may also be "teacher data, not DAgger". P-BCAPP decides it.
+
+**Interim (no verdicts):** Q-Pi25 board 43 / 120 (first app block strong). P-BCAPP collection 199 / 305.
+
+| Direction | Purpose | Decision | Criterion |
+|---|---|---|---|
+| P-BCAPP | the third proper baseline | GO (running) | app − BCapp CI > 0 |
+| Q-Pi25 | appearance fix on a 2nd suite on the board | GO (running) | app − ctl CI > 0; within 10 of sim |
+| Identity methods | — | NO-GO | teacher-bounded (six methods) |
+| Rewrite CLAIMS / README around "perturbed-teacher distillation" | report accuracy | GO after P-BCAPP | all three baselines in |
