@@ -2685,3 +2685,23 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
   - P-BCMIX collection 14 / 40;
   - Q-Pi27 queued.
 - **Housekeeping:** GPUs used by P-BCMIX; no stale servers or old processes.
+
+## Progress review 50 (2026-11-29 19:29 UTC; previous 16:28)
+**Settled in the last 3 h:**
+- **Q-Pi25 board ✓✓:** Object appearance +15, board = sim.
+- **P-BCAPP complete:** teacher-driven BC 91.7 vs. DAgger 81.7 (significant), no harm.
+- **README / CLAIMS restated:** the method is distillation from perturbed teacher data.
+- **P-CSHIFT-PH** kept descriptive (episode CI includes 0).
+
+**Constructive criticism:**
+1. **The restated method still lacks a scaling / cost curve.** "Cheaper than DAgger" is asserted from one data point. P-BCSCALE (launched) measures 25% and 50% of the teacher rollouts.
+2. **Composition on hardware is the main open weakness** of a single deployable head. P-BCMIX tests whether BC composes better; if it does, Q-Pi28 puts it on the board.
+3. **Board coverage of LIBERO-Plus categories:** Q-Pi26 covers 6 categories. Language perturbations have never been run on the board, only the tag diagnostic in sim. That is a candidate for the next board slot after Q-Pi27.
+
+| Direction | Purpose | Decision | Criterion |
+|---|---|---|---|
+| Q-Pi26 | fixed heads on official LIBERO-Plus, board | GO (68 / 90) | fixed − dagger2 over 82 tasks CI > 0 |
+| Q-Pi27 | BC appearance head on the board | GO (queued) | within 10 of sim 91.7 |
+| P-BCMIX | composition with BC | GO (training) | BCmix − mix at 8 cm CI > 0 |
+| P-BCSCALE | teacher-query cost curve | GO (launched) | BC-25% vs. DAgger lower bound > −5 |
+| Board LIBERO-Plus *language* category | harder board benchmark | PROPOSE for after Q-Pi27 | board − sim within 10; board vs. dagger2 |
