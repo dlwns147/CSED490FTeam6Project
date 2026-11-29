@@ -4622,3 +4622,14 @@ None gives a Pi-scale student significant swap success. The diagnosed cause is t
 - **Failures:** no-lift 3, after-lift 3 (board app: 3 / 6).
 - **Board compute:** encode 15.8 ms, head 32.6 ms, round trip 75.7 ms; 34% two-step decisions (LIBERO-Plus scenes).
 - **All three proper-baseline heads are now on the board:** viewpoint BC 66 (vs. DAgger 61), appearance BC 90 (vs. DAgger 85), layout DAgger 66 (BC not run on the board). **The restated method is board-confirmed on two of three fixes.** The board is free for Q-Pi28 (language), which starts now.
+[2026-11-29 22:39 UTC] **P-HYB2 verdicts (LIBERO-10, 50% layout dose):**
+- **(a) 8 cm: hyb2 60 vs. hyb 57, +3 [−9, +14] → NOT SUPPORTED.** The interim at 80 episodes, +7.5, regressed.
+- **(b) 30°: 59 vs. 63, −4 [−14, +6] → NOT SUPPORTED.**
+- **(c) 10 cm/s: +9.5 [+3, +16.5] vs. d3 → SUPPORTED.**
+- First close at the old position: 34% (hyb 38%).
+
+**Correction to my reasoning (progress review 51 and the P-HYB note):** I compared the mixed rounds' 8 cm score (~57) with **Object's** single-factor layout head (76). The right comparator is **LIBERO-10's** single-factor layout head at 8 cm: **59** (g250 lr). Against it:
+- mix 58, BCmix 49, hyb 57, hyb2 60 (hyb2 − lr = +1 [−9, +11]);
+- in simulation, every DAgger-based mixed round already matches the single-factor layout head on LIBERO-10.
+
+So there is **no layout composition loss in simulation on LIBERO-10**, and "layout needs dose" was a misreading. P-HYB2 tested a non-problem, and its (a) result is consistent with that. The composition loss that remains real is the board one: Q-Pi23, board mix 50 vs. board lr 66 at 8 cm. That is a *board-vs-sim* gap for the mixed head at 8 cm (−8 vs. sim) that the single-factor lr head did not show (Q-Pi18 board +7 vs. sim). The next useful board test is the hybrid (hyb, best sim on both cells) at 8 cm on the board, to see whether the gap is specific to the DAgger mix. Pre-registered as Q-Pi29 after Q-Pi28.

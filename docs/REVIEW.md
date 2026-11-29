@@ -2732,7 +2732,7 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 4. Object identity under swaps is bounded by the teacher (six methods).
 
 **Constructive criticism:**
-- **Layout is now the weakest link of a single deployable head.** Every mixed round stays at ~57 at 8 cm vs. 76 single-factor. P-HYB2 (50% layout dose) is the test.
+- **Layout is now the weakest link of a single deployable head.** Every mixed round stays at ~57 at 8 cm vs. 76 single-factor. *(Corrected 22:4x: the comparator was wrong; LIBERO-10's single-factor layout head scores 59 at 8 cm, so in simulation the mixed rounds do not lose layout. The real gap is on the board, Q-Pi23.)* P-HYB2 (50% layout dose) is the test.
   - Interim: 8 cm 65.0 (n 80) vs. hyb 57.5, but **30° drops (59 vs. 63, −4 [−14, +6] → its rule (b) fails)**.
   - The trade-off is real: viewpoint and layout compete for the round's share.
 - **The board story still lacks LIBERO-Plus language.** Q-Pi28 is running (interim 24 / 29).
