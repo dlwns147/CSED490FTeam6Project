@@ -4434,3 +4434,14 @@ By the rule, latency up to 1.2 s does **not** matter at any tested speed (10 / 1
 - plus the teacher-level counterfactual (P-CFQ2 H2 ✓).
 
 None gives a Pi-scale student significant swap success. The diagnosed cause is the teacher: π0.5's swap behaviour is location-anchored. Its best corrected version reaches 17-19%. A student distilled from it inherits the direction (target-first grasps up to 22%) but not the success. **For the report: identity under swaps is bounded by the teacher with every label source we tried. A real fix needs a teacher with identity grounding, e.g. a stronger VLA or an RL-trained privileged expert, outside this project's budget.**
+[2026-11-29 15:23 UTC] **P-BCAPP (pre-registered now, g283; all 4 GPUs idle): the proper baseline for the third fix, appearance** (Spatial; board-confirmed in Q-Pi22, 85 vs. 45).
+- **Collection:** the identical 305 P-APP Spatial job lines (`g262c`, LIBERO-Plus even-id noise / background tasks, 2 episodes each) with `--takeover 0,0` (π0.5 drives and labels) → `dagger_bcapp_Sp`. LIBERO-Plus env via `rt_run_plus.sh`.
+- **Head:** `t2_ours_dagger3bcapp` = r1 + r2 + bcapp, `--tk_filter 0`, `--task_text` (same map as P-APP).
+- **Eval:** the 60 held-out odd-id noise / background tasks (as P-APP / Q-Pi22) and 10 cm/s (400 episodes).
+- **Rules:**
+  - **(a)** app − BCapp on the 60 held-out tasks, paired CI > 0;
+  - **(b)** BCapp − ctl (45.0) reported;
+  - **(c)** no harm at 10 cm/s vs. ctl, lower bound > −5;
+  - failure kinds (no-lift vs. after-lift) reported. P-APP's gain was mostly removed failed lifts, an *execution* failure, so the P-PHASE logic predicts a DAgger edge here.
+- **Prediction:** app > BCapp, because the appearance fix acts on grasp execution, where on-policy labels mattered for Object layout. This would make appearance the case where the DAgger part is needed.
+- **Timing:** ~5 h; ends after the 24 h window, and the verdict is recorded when complete.
