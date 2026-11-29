@@ -13,9 +13,9 @@ We distil π0.5 (3.6B) into a small policy that runs **entirely on a Raspberry P
 | The whole policy runs on the board: 32-47 ms per decision, 0.42-0.56 J, stable for 30 min | board |
 | DAgger from π0.5 beats demo-only training on all four LIBERO suites (+9.5 to +20.8 points) | board |
 | TurboVLA (216M) on the Pi CPU loses by 30 points on Object (53 vs. 83); on official LIBERO-Plus / LIBERO-PRO ours ≈ TurboVLA, π0.5 far ahead | board + sim |
-| Perturbation DAgger (π0.5 labels the student's own states under a perturbation) fixes camera rotation (board: +15 on Spatial, +55 on LIBERO-10) and object-position shifts (+33 / +18 board) | board + sim |
+| Distillation from perturbed teacher data fixes camera rotation (board: +15 on Spatial, +55 / +60 on LIBERO-10) and object-position shifts (+33 / +18 board). The proper baseline, π0.5 driving under the perturbation with the student copying it (behaviour cloning), matches or beats DAgger on every fix (viewpoint 68 vs. 61, board 66; appearance 91.7 vs. 81.7, −10 [−20, −2] for DAgger; layout 65 vs. 76, n.s.) | board + sim |
 | The fixes are perturbation-specific: the camera fix transfers to LIBERO-Plus camera tasks, the position fix does not transfer to added-distractor layouts | sim |
-| Appearance-perturbation DAgger fixes LIBERO-Plus sensor noise / background on held-out tasks: 85 vs. 45 on the board (sim 82) | board |
+| Appearance-perturbation training fixes LIBERO-Plus sensor noise / background on held-out tasks: 85 vs. 45 on the board for Spatial (sim 82), 86.7 vs. 71.7 for Object (sim 86.7) | board |
 | Weakest point vs. π0.5: object identity (before the appearance fix also sensor noise −68, background −53 on LIBERO-Plus) (LIBERO-PRO position swap: ours 0.8%, π0.5 22.5%) | sim |
 | Board and simulation agree within 10 points in the board tests (layout, jumps, 20 cm/s belt, LIBERO-Plus), with one exception: the fixed-camera head at 30° scores 19 points *higher* on the board than in simulation (cause not found) | board |
 
@@ -82,7 +82,7 @@ scripts/rt_run_exp.sh --policy sp --ckpt t2_ours_dagger2.pt --suite libero_spati
 - See the 2026-11-28 entries of [docs/QUEUE.md](docs/QUEUE.md).
 
 ### 6. Open directions (from the last progress reviews)
-- **Object identity:** on LIBERO-PRO position swap every LIBERO-trained policy fails (π0.5 22.5%). Object-permutation DAgger (`--swappos`) is the next test.
-- **Appearance robustness:** sensor noise / background are the largest gaps to π0.5. Appearance-perturbation DAgger with a held-out LIBERO-Plus split was in progress.
+- **Object identity:** on LIBERO-PRO position swap every LIBERO-trained policy fails (π0.5 22.5%). Six methods (swap data, text-attention, attention supervision, counterfactual teacher queries as labels and as rollouts) did not give the student swap success. π0.5's swap labels are location-anchored, so identity is bounded by the teacher (docs/QUEUE.md, 2026-11-29). A teacher with identity grounding is needed.
+- **Collect teacher rollouts, not DAgger:** for perturbation robustness, recording π0.5's own rollouts under the perturbation (`--takeover 0,0`, train with `--tk_filter 0`) is cheaper and at least as good. Composition of several perturbations in one round is the open problem (mixed DAgger lost the layout fix on the board; P-BCMIX tests the BC version).
 - **Instruction robustness:** LIBERO-Plus's tagged instructions cost our CLIP-conditioned head ~13 points. Instruction-suffix augmentation recovered about half (not significant at n = 90).
 - Conventions: fix each rule in `docs/QUEUE.md` *before* collecting data, compare against an equal-data control, and report failure phases / decision delays, not only success rates.

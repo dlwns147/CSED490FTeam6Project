@@ -6,6 +6,17 @@
 
 *Board: Raspberry Pi 5 + Hailo-8L (Raspberry Pi AI Kit), roughly $130-150 in parts; the title's "$100" is the Pi-class price point, not the exact bill.*
 
+## Update 2026-11-29: method restated after the proper baseline
+Every perturbation fix was first compared only with an equal-data *clean* round. The textbook baseline is behaviour cloning on the teacher's own rollouts under the same perturbation. Measured for all three fixes, with the same jobs and seeds:
+
+| Fix | DAgger (student-driven) | BC (π0.5-driven) | DAgger − BC | Board |
+|---|---|---|---|---|
+| viewpoint (LIBERO-10, 30°) | 61 | 68 | −7 [−19, +5] | BC 66 vs. DAgger 61 (Q-Pi24, Q-Pi21) |
+| layout (Object, 8 cm) | 76 | 65 | +11 [−2, +23] | — |
+| appearance (Spatial, 60 held-out LIBERO-Plus tasks) | 81.7 | 91.7 | **−10 [−20, −2]** | DAgger 85 (Q-Pi22); BC queued (Q-Pi27) |
+
+**The method is therefore distillation from perturbed teacher data. On-policy DAgger collection is never significantly better.** Where it helps at all, it helps grasp execution (layout; P-PHASE). Claims below that say "perturbation DAgger" should be read this way. Object identity under swaps is bounded by the teacher (six methods; QUEUE 2026-11-29).
+
 ## What this project shows (2026-11-22; item 7 added 2026-11-24 after two independent pre-publication reviews; the claims table has the evidence)
 
 1. **A whole robot policy runs at ~45 ms per decision on a Pi 5 + Hailo-8L (≈ $130-150).**

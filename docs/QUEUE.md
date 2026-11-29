@@ -4532,3 +4532,4 @@ None gives a Pi-scale student significant swap success. The diagnosed cause is t
   - **(c)** no harm at 10 cm/s vs. d3, lower bound > −5;
   - first close at the old position (mix 37%) reported.
 - **If (a) holds,** Q-Pi28 puts BCmix on the board at both cells.
+[2026-11-29 17:55 UTC] **P-BCAPP rule (c), no harm at 10 cm/s (400 episodes): BCapp 65.0 vs. ctl 61.5, +3.5 [0.0, +7.3] → SUPPORTED** (app DAgger +2.0). P-BCAPP complete: (a) reversed (BC significantly better), (b) +46.7, (c) ✓.
