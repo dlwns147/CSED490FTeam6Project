@@ -2713,3 +2713,32 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 - **P-HYB** (factor-wise hybrid from existing data) is training.
 - **Board:** Q-Pi27 3 / 60, Q-Pi28 (language) queued.
 - **Housekeeping:** GPU 0 training only; no servers left; no old processes.
+
+## Progress review 51 (2026-11-29 22:28 UTC; previous 19:29)
+**Settled in the last 3 h:**
+- **Q-Pi26 board ✓:** fixed heads +15.9 on official LIBERO-Plus, mostly from the camera category.
+- **Q-Pi27 board ✓:** BC appearance head 90 on the Pi (DAgger 85, sim 91.7).
+- **P-BCSCALE:** BC saturates at 50% of the rollouts.
+- **P-BCMIX:** BC composes for viewpoint, not layout.
+- **P-HYB:** the factor-wise source choice matches the better parent on each cell; strict ✗.
+
+**The project's story after this block (board-first):**
+1. A 12M policy runs fully on the Pi: 74 ms round trip, ~31 ms head.
+2. Distillation from π0.5's *perturbed rollouts* (not DAgger) fixes camera rotation and appearance, on the board:
+   - LIBERO-10 30°: 66 vs. 6;
+   - LIBERO-Plus noise / background: 90 vs. 45 (Spatial), 86.7 vs. 71.7 (Object);
+   - official LIBERO-Plus: +16.
+3. Fixes compose for perceptual factors, not for layout (Q-Pi23, P-BCMIX, P-HYB). Layout is the one factor where student-driven labels help and dose matters.
+4. Object identity under swaps is bounded by the teacher (six methods).
+
+**Constructive criticism:**
+- **Layout is now the weakest link of a single deployable head.** Every mixed round stays at ~57 at 8 cm vs. 76 single-factor. P-HYB2 (50% layout dose) is the test.
+  - Interim: 8 cm 65.0 (n 80) vs. hyb 57.5, but **30° drops (59 vs. 63, −4 [−14, +6] → its rule (b) fails)**.
+  - The trade-off is real: viewpoint and layout compete for the round's share.
+- **The board story still lacks LIBERO-Plus language.** Q-Pi28 is running (interim 24 / 29).
+
+| Direction | Purpose | Decision | Criterion |
+|---|---|---|---|
+| Q-Pi28 | language on the board | GO (29 / 60) | board within 10 of sim 41 / 60 |
+| P-HYB2 | layout dose in a mixed round | GO (finishing) | (a) 8 cm gain CI > 0; (b) already ✗ |
+| A larger single round (more jobs, not reallocated shares) | composition without trade-off | PROPOSE after P-HYB2 | both cells vs. the single-factor heads |
