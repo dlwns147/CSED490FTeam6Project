@@ -4450,3 +4450,16 @@ None gives a Pi-scale student significant swap success. The diagnosed cause is t
   1. Q-Pi25 (running): appearance fix on Object.
   2. Q-Pi26: the official LIBERO-Plus benchmark on the board with the *fixed* heads instead of dagger2 (Q-Pi19 baseline 48.3 on the same 120 tasks).
   3. Harder board tasks beyond LIBERO-Plus / PRO categories: combined perturbations (camera + noise), LIBERO-10 long-horizon under the moving belt.
+[2026-11-29 16:41 UTC] **Q-Pi26 (pre-registered now, g284; starts after Q-Pi25): the official LIBERO-Plus benchmark on the real Pi with the fixed deployment heads.**
+- **Tasks:** the Q-Pi19 tasks (6 non-language categories × 5 × suite) for Spatial, Object and LIBERO-10, same seed / init state / extended text table.
+- **Heads, one per suite (the best board-confirmed fix):**
+  - Spatial: `t2_ours_dagger3app` (appearance);
+  - Object: `t2_obj_dagger3app` (appearance);
+  - LIBERO-10: `t2_l10_dagger3bcvp` (viewpoint, BC).
+  - Goal has no fix and is not re-run.
+- **Comparator:** the Q-Pi19 board dagger2 heads on the same tasks (paired by task).
+- **Contamination check, done before data:** 1 Spatial and 7 Object Q-Pi19 tasks are among the P-APP training tasks (same task id). **The primary analysis excludes these 8 (82 tasks)**; all 90 are reported too.
+- **Rules:**
+  - **(a)** board fixed − board dagger2 over the 82 tasks, paired CI > 0;
+  - **(b)** per category, reported. Prediction: gains on sensor noise and background (Spatial / Object), and camera (LIBERO-10); no change on light / robot initial state.
+  - **(c)** failure kinds and decision delays vs. Q-Pi19.
