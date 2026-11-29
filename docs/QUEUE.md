@@ -4098,3 +4098,7 @@ By the rule, latency up to 1.2 s does **not** matter at any tested speed (10 / 1
   - Object: 7 vs. 0 (the 02:30 nearest-object count was 3 vs. 0).
 - **Beyond success, LIBERO-10 in-harness swap:** sw cuts never-closing from 79 to 61 of 100. Most of that becomes failed lifts (3 → 12), not successes. The swap data makes the hand commit to *an* object more often, but not to the right one.
 - **P-SWAP overall:** ✗ on the primary rule on both suites; ✓ no harm on both (Object strict ✗ at −5.0 exactly). The teacher-ceiling reading stands, and P-GND tests a non-teacher signal.
+[2026-11-29 04:14 UTC] **Board server prepared for attention heads (for the planned Q-Pi23, only if P-GND passes).**
+- `pi_policy_server.py` now runs `tsa` heads (detected from the checkpoint); the attention query is computed from the instruction in the text table.
+- **Check** (`rt_gate/analysis/board_head_check.py`): the NumPy board head vs. the training model on random inputs with the same flow noise, max |Δaction| = 9.5e-7 for a TSA head and for an existing non-TSA board file (unchanged).
+- Not yet copied to the Pi, so Q-Pi21 / Q-Pi22 run the file they were registered with.

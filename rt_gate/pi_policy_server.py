@@ -7,19 +7,24 @@ import sys,os,time,socket,struct,numpy as np,torch,torch.nn as nn
 sys.path.insert(0,os.path.expanduser('~/llm_cost/vla_rt')); from common import Block; from npu_client import NPU
 torch.set_num_threads(1); H,A=16,7
 class SpPolicy(nn.Module):
-    def __init__(s,ch=64,kp=32,state=8,w=1024,blocks=4):
-        super().__init__(); s.H,s.A=H,A; s.c=nn.Sequential(nn.Linear(ch,128),nn.GELU(),nn.Linear(128,kp)); s.v=nn.Linear(ch,128)
+    def __init__(s,ch=64,kp=32,state=8,w=1024,blocks=4,tsa=0):
+        super().__init__(); s.H,s.A=H,A; s.tsa=tsa; s.c=nn.Sequential(nn.Linear(ch,128),nn.GELU(),nn.Linear(128,kp)); s.v=nn.Linear(ch,128)
         y,x=torch.meshgrid(torch.linspace(-1,1,7),torch.linspace(-1,1,7),indexing='ij'); s.register_buffer('xy',torch.stack([x.flatten(),y.flatten()],-1))
         s.txt=nn.Sequential(nn.Linear(1024,256),nn.GELU(),nn.Linear(256,256)); s.state=nn.Sequential(nn.Linear(state*2,128),nn.GELU())
-        s.inp=nn.Linear((kp*2+128)*2*2+128+H*A+64,w); s.b=nn.ModuleList(Block(w,256) for _ in range(blocks)); s.out=nn.Sequential(nn.LayerNorm(w),nn.Linear(w,H*A))
+        # tsa (P-TSA / P-GND heads, 2026-11-29): text-conditioned attention over the 7x7 cells of every view / frame, appended after the state
+        if tsa: s.tq=nn.Linear(256,64); s.tk=nn.Linear(ch,64); s.tv=nn.Linear(ch,128)
+        s.inp=nn.Linear((kp*2+128)*2*2+128+(128*2*2 if tsa else 0)+H*A+64,w); s.b=nn.ModuleList(Block(w,256) for _ in range(blocks)); s.out=nn.Sequential(nn.LayerNorm(w),nn.Linear(w,H*A))
     def cam(s,f):
         a=s.c(f).softmax(-2); kp=(a[...,None]*s.xy[:,None]).sum(-3).flatten(-2); return torch.cat([kp,s.v(f.mean(-2))],-1)
-    def pre(s,img,st): return torch.cat([s.cam(img).reshape(1,-1),s.state(st.reshape(1,-1))],-1)
-Z=torch.load(os.path.expanduser(f'~/llm_cost/vla_rt/{sys.argv[1]}'),map_location='cpu',weights_only=False); p=SpPolicy().eval(); p.load_state_dict(Z['sd'])
+    def pre(s,img,st,c=None):
+        x=[s.cam(img).reshape(1,-1),s.state(st.reshape(1,-1))]
+        if s.tsa: att=((s.tq(c)[:,None,None,None,:]*s.tk(img)).sum(-1)/8.0).softmax(-1); x.append((att[...,None]*s.tv(img)).sum(-2).reshape(1,-1))
+        return torch.cat(x,-1)
+Z=torch.load(os.path.expanduser(f'~/llm_cost/vla_rt/{sys.argv[1]}'),map_location='cpu',weights_only=False); TSA=int('tq.weight' in Z['sd']); p=SpPolicy(tsa=TSA).eval(); p.load_state_dict(Z['sd'])
 Is=float(Z['Is']); smean,sstd,amin,amax=[np.asarray(Z[k],np.float32) for k in ('smean','sstd','amin','amax')]; TXT=Z['T']
 N=lambda m:(m.weight.detach().numpy().T.copy(),m.bias.detach().numpy().copy())
 Wi,bi=N(p.inp); B=[(N(b.a),N(b.b),N(b.f),b.n.weight.detach().numpy().copy(),b.n.bias.detach().numpy().copy()) for b in p.b]; Wo,bo=N(p.out[1]); lo=(p.out[0].weight.detach().numpy().copy(),p.out[0].bias.detach().numpy().copy())
-k=np.arange(32,dtype=np.float32); fr=(2**(k/4)*3).astype(np.float32); nfix=(64+128)*4+128; Wv=Wi[nfix:]
+k=np.arange(32,dtype=np.float32); fr=(2**(k/4)*3).astype(np.float32); nfix=(64+128)*4+128+(128*4 if TSA else 0); Wv=Wi[nfix:]
 gelu=lambda x:torch.nn.functional.gelu(torch.from_numpy(x)).numpy(); FT={}
 def ln(x,w,b): return (x-x.mean())/np.sqrt(x.var()+1e-5)*w+b
 def film(tid):
@@ -28,7 +33,7 @@ def film(tid):
         FT[tid]=[c@b[2][0]+b[2][1] for b in B]
     return FT[tid]
 def head(img,st,tid,steps,rng):
-    with torch.inference_mode(): f0=p.pre(img,st).numpy()[0]
+    with torch.inference_mode(): f0=p.pre(img,st,p.txt(TXT[tid:tid+1]) if TSA else None).numpy()[0]
     fixed=f0@Wi[:nfix]+bi; a=rng.standard_normal(H*A).astype(np.float32); dt=1/steps; F=film(tid)
     for i in range(steps):
         t=np.float32(i*dt); e=np.concatenate([np.sin(t*fr),np.cos(t*fr)]); h=fixed+np.concatenate([a,e])@Wv
