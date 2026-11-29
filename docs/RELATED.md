@@ -101,3 +101,14 @@ The best success on their benchmarks with 3B-parameter VLAs on H100 servers and 
 - **At the board's delay (2): ours 92/81 vs. training-time RTC 84/64.** Training-time RTC equals the control there and helps only at delays of 6-8 (+11 to +16 at 5 cm/s).
 - **Stacking either execution fix on self-imitation adds nothing** at delays of 2-6.
 - **Seed check (g27):** self-imitation, 3 seeds, still / 5 cm/s: delay 2: 92 / 77, delay 4: 89 / 71. Training-time RTC, 2 seeds: 84 / 64 and 84 / 66. Self-imitation wins at the board's delays in every seed.
+
+## Grounding supervision for object identity (checked 2026-11-29, for P-GND)
+- **ReconVLA** ([arXiv 2508.10333](https://arxiv.org/abs/2508.10333), AAAI-26). Finds that VLA attention is dispersed rather than on the target. It adds an auxiliary reconstruction of the gaze region as implicit grounding. Our probe finds the same symptom in a 12M head, in a stronger form: the attention sits on the background and ignores the words.
+- **Gaze-Regularized VLA** ([arXiv 2603.23202](https://arxiv.org/pdf/2603.23202.pdf)). Human gaze supervises the vision-language attention during training only; no gaze is needed at inference. This is the closest in mechanism to P-GND.
+- **Object-location shortcuts in LIBERO** ([arXiv 2602.24143](https://arxiv.org/pdf/2602.24143)) and **separable target / identity failures in π0.5** ([arXiv 2603.00592](https://arxiv.org/pdf/2603.00592)). Both are consistent with our measurement that π0.5 grasps the right object first in only 49% of swaps.
+- **What P-GND adds:**
+  - the supervision is the simulator's target position, not human gaze;
+  - it is applied to a distilled student whose teacher itself fails identity, so the student can exceed the teacher on this axis;
+  - it comes with an oracle-attention arm that tells whether the action head uses the grounded feature at all;
+  - the target deployment is a 12M head on a Pi CPU.
+- No LIBERO-PRO swap fix was found in this search.
