@@ -4513,3 +4513,11 @@ None gives a Pi-scale student significant swap success. The diagnosed cause is t
   - **(a)** board BCapp − board app, paired CI reported (the board version of P-BCAPP (a));
   - **(b)** board BCapp within 10 of sim (91.7).
 - [17:29] Q-Pi27 runs the BCapp head only (60 board episodes, `g285.sh`, queued behind Q-Pi26). Its comparator for (a) is the Q-Pi22 board app arm on the same tasks (time-separated, as in Q-Pi24).
+[2026-11-29 17:51 UTC] **Q-Pi25 verdict (real Pi, 60 held-out LIBERO-Plus Object tasks, 30 noise + 30 background, paired by task):**
+- **(a) board app 86.7 vs. board ctl 71.7, +15.0 [+5.0, +26.7] → SUPPORTED.**
+- **(b) board app vs. sim app: 86.7 vs. 86.7, +0.0 [−8.3, +8.3] → SUPPORTED.** Board ctl vs. sim ctl −1.7.
+- **Per category** (board app / ctl, sim app / ctl): background 93 / 67, 97 / 77; sensor noise 80 / 77, 77 / 70. On Object the gain is mostly background.
+- **Beyond success:**
+  - failures (no-lift / after-lift): board app 2 / 6, board ctl 5 / 12; sim app 1 / 7, sim ctl 8 / 8;
+  - board compute: encode 15.8 ms, head 31.1 ms, round trip 74.5 ms; 25-27% two-step decisions (LIBERO-Plus scenes), equal across arms.
+- **The appearance fix is now board-confirmed on two suites** (Spatial +40, Object +15). Q-Pi26 (official LIBERO-Plus with the fixed heads) starts now.
