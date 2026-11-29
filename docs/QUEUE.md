@@ -4521,3 +4521,14 @@ None gives a Pi-scale student significant swap success. The diagnosed cause is t
   - failures (no-lift / after-lift): board app 2 / 6, board ctl 5 / 12; sim app 1 / 7, sim ctl 8 / 8;
   - board compute: encode 15.8 ms, head 31.1 ms, round trip 74.5 ms; 25-27% two-step decisions (LIBERO-Plus scenes), equal across arms.
 - **The appearance fix is now board-confirmed on two suites** (Spatial +40, Object +15). Q-Pi26 (official LIBERO-Plus with the fixed heads) starts now.
+[2026-11-29 17:53 UTC] **P-BCMIX (pre-registered now, g286; GPUs idle): does the better method (teacher-driven BC) fix the board-confirmed composition failure?**
+- **Background:** the mixed DAgger head lost its layout gain on the board (Q-Pi23: 50 vs. 48 at 8 cm). Teacher-driven BC matched or beat DAgger for each single fix (P-BCVP / P-BCLR / P-BCAPP).
+- **Collection:** the identical 40 P-MIX LIBERO-10 job lines (`g268c`: 10 viewpoint, 10 layout, 10 jump, 10 clean) with `--takeover 0,0` (π0.5 drives and labels) → `dagger_l10_bcmix3`.
+- **Head:** `t2_l10_dagger3bcmix` = r1 + r2 + bcmix3, `--tk_filter 0`.
+- **Eval:** the g268 cells (30°, 8 cm, unshifted, 10 cm/s).
+- **Rules:**
+  - **(a)** BCmix − mix (DAgger) at 8 cm, CI > 0 (layout is where the mixed DAgger head failed on the board);
+  - **(b)** BCmix − mix at 30°, CI reported;
+  - **(c)** no harm at 10 cm/s vs. d3, lower bound > −5;
+  - first close at the old position (mix 37%) reported.
+- **If (a) holds,** Q-Pi28 puts BCmix on the board at both cells.
