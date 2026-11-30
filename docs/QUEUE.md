@@ -4758,3 +4758,22 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
 - **Failure profile unchanged by timing:** hyb_T failed lifts 13 (board 21).
 - **So the board's shorter, variable delays do not cause the mixed heads' layout loss.** The remaining candidate is the encoder numerics (int8 HEF features), arm N.
 - Arm N starts after Q-Pi31, when the Pi's NPU is free; its jobs are pre-registered here (hyb and lr, 8 cm, `--npu 1`, fixed delay 2).
+[2026-11-30 05:18 UTC] **P-BCALL verdicts (105 LIBERO-Plus Spatial tasks, 15 per category, init 0, paired with the g256 sim results):**
+- **(a) BCall 82.9 vs. dagger2 52.4, +30.5 [+20.0, +41.0] → SUPPORTED.**
+- **(b) BCall vs. π0.5 90.5: −7.6 [−13.3, −1.9]** → "approaches the teacher" (lower bound > −10) **NOT SUPPORTED by the strict bound**; the point estimate is within 8. TurboVLA (216M) on the same tasks: 57.1.
+- **(c) per category** (BCall / dagger2 / π0.5, of 15):
+
+  | Background | Camera | Language | Light | Layout | Robot init | Sensor noise |
+  |---|---|---|---|---|---|---|
+  | 12 / 6 / 15 | 8 / 5 / 10 | 13 / 12 / 15 | 15 / 12 / 15 | **14 / 7 / 14** | 11 / 11 / 11 | **14 / 2 / 15** |
+
+  - The gains are where predicted (noise, background, camera, layout).
+  - Robot init is unchanged for all three policies.
+  - BCall equals π0.5 on layout and robot init, and is within one task on light and sensor noise.
+- **Failures:** no-lift BCall 4 / dagger2 22 / π0.5 4; after-lift 14 / 28 / 6. BCall matches the teacher on reaching / grasping; its remaining gap is after the lift.
+- **One 12M head, trained once on π0.5's perturbed rollouts with exact instructions (199k frames), goes from 52 to 83 on the hardest public benchmark sample, against 90.5 for the 3B teacher.**
+
+**Q-Pi32 (pre-registered now, g300; starts after P-BOARDGAP arm N): the BCall head on the real Pi**, the same 105 tasks, with an extended text table of the exact instructions.
+- **Rules:**
+  - **(a)** board within 10 of sim (82.9);
+  - **(b)** board BCall − board dagger2 on the overlapping Q-Pi19 Spatial tasks, reported.
