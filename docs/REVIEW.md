@@ -2829,3 +2829,8 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
   - P-BCALL-2 collection 28 / 560;
   - queued on the board: Q-Pi31 → arm N → Q-Pi32 (BCall on the Pi).
 - **Housekeeping:** GPUs on P-BCALL-2 servers; no old processes.
+
+### Tick 2026-11-30 06:28 UTC
+- **All chains alive after a session restart:** g294 (Q-Pi30) 17 / 20 board jobs; P-BCALL-2 collection 226 / 560; queued g295 (Q-Pi31), g299 (arm N), g300 (Q-Pi32).
+- No verdicts.
+- **Housekeeping:** GPUs on P-BCALL-2 servers; no old processes.
