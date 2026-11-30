@@ -4716,3 +4716,9 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
 [2026-11-30 02:06 UTC] **P-BCLANG rule (c), added now and pre-registered before data (g296): no harm on the standard instructions.** Paraphrase training could weaken the base-instruction behaviour.
 - **Cells:** standard LIBERO Goal and LIBERO-10 with the base instruction, 10 cm/s belt, seeds 5000-8000 × 10 tasks × 5 = 200 episodes per head and suite.
 - **Rule (c):** BClang − BCbase, lower bound > −5, per suite. The DAgger round-3 heads are a reference (Goal d3 / LIBERO-10 d3 = 62.5).
+[2026-11-30 03:03 UTC] **P-BCLANG rule (c), no harm on standard instructions (10 cm/s):**
+- **Goal: BClang 65.6 vs. BCbase 63.8, +1.9 [−2.5, +6.9] → SUPPORTED.** n = 160: Goal tasks 0 and 7 have no free object for the belt and fail at env setup for every head, as in all earlier Goal belt runs.
+- **LIBERO-10: BClang 68.0 vs. BCbase 70.0, −2.0 [−9.5, +5.0] → NOT SUPPORTED by the strict bound.**
+  - Failure kinds are equal: no-lift 11 / 11, after-lift 53 / 49.
+  - Both are above the DAgger round-3 head (BClang vs. d3: +5.5 [+0.5, +10.5]).
+- **Reading:** paraphrase training costs nothing detectable on Goal. On LIBERO-10 a small cost cannot be excluded (−2, CI to −9.5), while the paraphrase gain there was +15.6.
