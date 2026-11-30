@@ -4722,3 +4722,12 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
   - Failure kinds are equal: no-lift 11 / 11, after-lift 53 / 49.
   - Both are above the DAgger round-3 head (BClang vs. d3: +5.5 [+0.5, +10.5]).
 - **Reading:** paraphrase training costs nothing detectable on Goal. On LIBERO-10 a small cost cannot be excluded (−2, CI to −9.5), while the paraphrase gain there was +15.6.
+[2026-11-30 03:04 UTC] **P-BCALL (pre-registered now, g297; GPUs idle): one deployable Spatial head distilled from π0.5's rollouts under all seven LIBERO-Plus perturbation families**, with the exact benchmark instructions as text. This is the product version of the recipe.
+- **Collection:** 40 even-id tasks per category × 7 categories = 280 jobs × 2 episodes, none of the 105 g256 evaluation tasks; π0.5 drives (`--takeover 0,0`), LIBERO-Plus env.
+- **Head:** `t2_ours_dagger3bcall` = r1 + r2 + bcall, `--tk_filter 0 --task_text_raw 1` (exact instruction per task, recorded by each job).
+- **Eval:** the 105 g256 Spatial tasks (15 per category, init state 0), paired with the existing sim results of dagger2 (ours) and π0.5 on the same tasks.
+- **Rules:**
+  - **(a)** BCall − dagger2 over the 105 tasks, CI > 0;
+  - **(b)** BCall − π0.5, CI reported. "Approaches the teacher" if the lower bound is > −10;
+  - **(c)** per category, reported.
+  - Prediction: gains on camera, noise, background and language; little on light and robot init.
