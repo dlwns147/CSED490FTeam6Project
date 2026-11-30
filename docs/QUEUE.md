@@ -4884,3 +4884,11 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
   - failures no-lift 2, after-lift 12;
   - board compute: encode 15.8 ms, head 32.4 ms, round trip 78.9 ms; 35% two-step decisions (LIBERO-Plus scenes).
 - **Headline:** a 12M policy running entirely on a Raspberry Pi 5 + Hailo-8L scores 86.7 on a 105-task LIBERO-Plus Spatial sample. That is statistically indistinguishable from its 3B teacher π0.5 in simulation (90.5) and above TurboVLA (57.1). One distillation round from π0.5's perturbed rollouts with exact instructions did it.
+[2026-11-30 13:10 UTC] **P-CAP verdicts (105 LIBERO-10 LIBERO-Plus tasks, same data):**
+- BCall 12.1M 57.1; **width 2048 (40.6M) 63.8**, +6.7 [−1.9, +15.2]; **8 blocks (22.6M) 62.9**, +5.7 [−1.9, +13.3]. π0.5 81.0.
+- **(a) "capacity limits the long-horizon suite" (better arm − BCall, CI > 0) → NOT SUPPORTED.** Both bigger heads gain ~6 points (point estimates), and both CIs include 0.
+- **(b) failures:** no-lift 26 → 19 (width), 24 (depth); after-lift 19 → 19 / 15.
+- **Reading:**
+  - 2-3.4× the head parameters recovers at most a quarter of the 24-point teacher gap, not significantly. Head capacity is not the main limit.
+  - With the encoder unchanged, the information hypothesis (the stage / progress signal of the related work, or a longer history than 2 frames) is next. The student sees 2 frames; π0.5 sees 1 frame but has a 3B VLM.
+- **Next (proposal, to pre-register):** a stage-conditioned student. Subtask index from the BC rollouts (gripper open → close → open segments) as an extra input token, with π0.5's segmentation as the target. Training only; at test time the student predicts its own stage.
