@@ -2909,3 +2909,30 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
   - P-CAP (LIBERO-10 capacity probe) training;
   - queued on the board: P-QAT step 1 → Q-Pi33.
 - **Housekeeping:** 6 GB of raw frames deleted after the fine-tune; no old processes.
+
+## Progress review 56 (2026-11-30 13:28 UTC; previous 10:28)
+**Settled in the last 3 h:**
+- **Q-Pi32 board ✓, the project's headline:** one 12M head (BCall) scores **86.7 on 105 LIBERO-Plus Spatial tasks on the Pi**, statistically level with π0.5 (90.5, −3.8 [−9.5, +1.9]), at a 79 ms round trip.
+- **P-TURBO-BC:** the same data lifts TurboVLA (216M) to 85.7. The gain belongs to the recipe; our contribution is doing it at 12M on the Pi.
+- **P-BOARDGAP arm N ✓:** int8 numerics explain the mixed heads' board layout loss.
+- **P-CAP ✗:** head capacity does not close the LIBERO-10 gap.
+- **New diagnosis:** LIBERO-10 failures are grasp-retry loops off the teacher's distribution.
+
+**Constructive criticism:**
+1. **The headline needs its denominators stated:**
+   - one suite (Spatial) on the board;
+   - π0.5 measured in sim, not on any board (it cannot run on the Pi);
+   - 105 tasks, one episode each.
+   
+   Object / LIBERO-10 board runs of BCall would complete it. LIBERO-10's gap is real (57 vs. 81, sim).
+2. **The method's novelty is in the combination** (perturbed-teacher BC with exact instructions for a Pi-scale student, board-validated), not in BC itself. The related work (VLA-AD, MINERVA, TILDE) must be positioned against it in the write-up.
+3. **Two mechanistic stories are now well supported and worth a paragraph each in the report:**
+   - board-vs-sim discrepancies come from int8 numerics, not timing;
+   - DAgger helps only where the student's states leave the teacher's support (P-PHASE, P-BCVP / BCLR / BCAPP, and P-BCDAG next).
+
+| Direction | Purpose | Decision | Criterion |
+|---|---|---|---|
+| Q-Pi33 | TurboVLA-BC on the Pi CPU (efficiency on hardware) | GO (running) | registered |
+| P-QAT step 2 | fix the int8 sensitivity of mixed heads | GO (training) | HEF-in-the-loop 8 cm ≥ 56 |
+| P-BCDAG | DAgger for LIBERO-10 retry loops | GO (collecting) | BCDAG − BCMORE CI > 0 |
+| BCall Object / LIBERO-10 on the board | complete the headline across suites | PROPOSE (after Q-Pi33 / P-QAT on the board) | within 10 of sim |
