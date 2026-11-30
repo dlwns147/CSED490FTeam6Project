@@ -4838,3 +4838,21 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
   - **(a)** hyb_QAT with HEF features in the sim loop at 8 cm ≥ hyb_N + 8 (i.e. ≥ 56), CI on the difference > 0;
   - **(b)** float-sim no harm (lower bound > −5 vs. hyb);
   - **(c)** if (a) holds, the board run.
+[2026-11-30 12:19 UTC] **P-TURBO-BC verdicts (105 LIBERO-Plus Spatial tasks):** TurboVLA (216M) fine-tuned with its own recipe on π0.5's perturbed rollouts from the same 280 jobs (401 successful episodes, 43k frames; 50 / 50 with demos).
+
+| Policy | Score |
+|---|---|
+| TurboVLA original | 57.1 |
+| **TurboVLA-BC** | **85.7** |
+| BCall (ours, 12M) | 82.9 |
+| π0.5 | 90.5 |
+
+- **(a) BCall − TurboVLA-BC: −2.9 [−11.4, +5.7].** Neither registered outcome (≥ 0 or ≤ −10) is reached. Given the same perturbed-teacher data, the 12M student lands within 3 points of the 216M model, inconclusive between the two readings.
+- **(b) TurboVLA-BC − TurboVLA: +28.6 [+18.1, +39.0] → SUPPORTED.** The perturbed-teacher data lifts an external architecture by the same amount as ours (+30.5).
+- **Per category** (TurboVLA-BC / TurboVLA / BCall, of 15): background 10 / 9 / 12, camera 11 / 4 / 8, language 14 / 11 / 13, light 15 / 13 / 15, layout 13 / 8 / 14, robot 13 / 7 / 11, noise 14 / 8 / 14. The larger model is stronger on camera and robot-init, ours on background.
+- **Failures** (no-lift / after-lift): TurboVLA-BC 4 / 11, BCall 4 / 14, TurboVLA 22 / 23.
+- **Reading, a constructive revision of the claim:**
+  - The +30 points are a property of the **data recipe** (perturbed teacher rollouts with exact instructions), not of our architecture. Any student gains about the same.
+  - Our architecture's contribution is **efficiency**: 18× fewer parameters for −3 points, and it runs on the Pi at 30 ms per head call. TurboVLA on the Pi CPU was board-measured far slower and lost 30 points on Object for that reason (earlier board baseline).
+  - This is the honest framing for the report.
+- **Cleanup:** the 6 GB of raw frames were deleted after the fine-tune; they are regenerable from `g302c.jobs`. The checkpoint `turbo_bcall.pth` is kept.
