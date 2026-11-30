@@ -4916,3 +4916,11 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
 - 10 cm/s: 67.5 vs. 66.5, +1 [−6, +8.5].
 - **→ NOT SUPPORTED** (lower bounds below −5 on two cells; point estimates lower). The injected noise costs float performance on the perturbed cells.
 - Rule (a) (HEF features in the loop at 8 cm, ≥ 56) runs after Q-Pi33, as registered. If (a) fails too, Gaussian per-channel noise is the wrong error model: the int8 error is structured, correlation 0.998 but spatially patterned. The principled next step would then be training directly on HEF-encoded features rather than a noise surrogate.
+[2026-11-30 16:40 UTC] **P-BCDAG verdicts (105 LIBERO-10 LIBERO-Plus tasks):**
+- **(a) BCDAG 61.9 vs. BCMORE 61.9, +0.0 [−9.5, +8.6] → NOT SUPPORTED.** On-policy labels did no better than the same amount of extra teacher data.
+- **(b)** BCDAG − BCall +4.8 [−3.8, +13.3]; BCMORE − BCall +4.8 [−4.8, +14.3]. More data of either kind gives about +5, n.s.
+- **(c) retry loops:** both cut no-lift failures 26 → 21 and closes per no-lift failure 11.7 → 9.8, identically.
+- **Coincidence check:** the identical totals and failure counts were checked. Only 32 / 105 tasks have the same outcome and episode length in both arms; the checkpoints differ (md5); the data size differs (566,660 vs. 563,315 frames). Per category they differ: background 8 vs. 10, camera 7 vs. 5, layout 11 vs. 14.
+- **My prediction was wrong again:** the retry-loop states are not fixed by labelling them. One reading is that π0.5's labels in those states are not good recoveries. The other is that the loops come from ambiguity the 2-frame student cannot resolve (which object, which stage), not from missing data.
+- **Across six DAgger-vs-BC comparisons** (viewpoint, layout, appearance, two phase splits, LIBERO-10), on-policy collection was never significantly better than teacher rollouts.
+- **The LIBERO-10 gap is not data, not capacity and not on-policy coverage.** The remaining suspect is information: history / stage. Proposal: stage-conditioned student. Pre-register after checking that a stage signal is recoverable from 2 frames + proprioception.
