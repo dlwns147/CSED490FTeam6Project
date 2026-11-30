@@ -2787,3 +2787,12 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 | Q-Pi30 | combined perturbation on the board | GO (queued) | within 10 of sim 50 |
 | P-BCLANG | language via paraphrase BC | GO (collection ending) | BClang − BCbase CI > 0 |
 | Text-encoder cost on the Pi (CLIP RN50 text on the Pi CPU) | deployment completeness for new instructions | NEEDS USER OK (open_clip install on the Pi) | measure ms per instruction |
+
+### Tick 2026-11-30 02:28 UTC
+- **P-COMB ✓ (a):** failures compose independently.
+- **P-BCLANG ✓ (a):** paraphrase-conditioned BC +20 on unseen language tasks; on Goal it beats π0.5 at init 0 (14 vs. 12 / 15).
+- **Running:**
+  - P-BCLANG (c) no-harm 65 / 160;
+  - Q-Pi29 board 23 / 40;
+  - queued on the board: Q-Pi30 (combined), Q-Pi31 (language BC heads).
+- **Housekeeping:** no π0.5 servers running; GPUs only on sim evals; no old processes.
