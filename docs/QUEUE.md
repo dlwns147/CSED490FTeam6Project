@@ -4993,3 +4993,8 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
 - **Per category** (board / sim / π0.5, of 15): background 13 / 15 / 15, camera 12 / 11 / 13, language 12 / 12 / 13, light 14 / 15 / 15, **layout 9 / 8 / 13**, robot 10 / 8 / 11, noise 15 / 14 / 13. Most of the teacher gap is in layout (added distractors).
 - **Failures:** no-lift 12, after-lift 8. Compute: head 31.0 ms, round trip 75.7 ms; 25% two-step decisions.
 - **The recipe holds on the board on two suites:** Spatial 86.7 (teacher 90.5, n.s.) and Object 81.0 (teacher 88.6, −7.6).
+[2026-11-30 22:48 UTC] **Q-Pi35 (pre-registered now, g311; the Pi is free): the BCall LIBERO-10 head on the real Pi**, 105 LIBERO-Plus LIBERO-10 tasks. This completes the three suites on the board.
+- **Rules:**
+  - **(a)** board within 10 of sim (57.1);
+  - **(b)** board − sim π0.5 (81.0), CI reported;
+  - **(c)** grasp-retry loops (closes per no-lift failure) on the board vs. sim (11.7).
