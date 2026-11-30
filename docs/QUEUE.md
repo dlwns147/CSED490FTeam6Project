@@ -4801,3 +4801,18 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
 - **(b) init state 0, board BClang vs. board dagger2 (Q-Pi28): 25 vs. 15 of 30, +33.3 [+13.3, +53.3].**
 - **Beyond success:** failures no-lift 4, after-lift 16 (sim 5 / 12); compute head 30.2 ms, round trip 74.1 ms.
 - **The language fix is board-confirmed:** paraphrase-conditioned distillation from π0.5's rollouts lifts the Pi policy on reworded instructions by a third of the tasks.
+[2026-11-30 10:13 UTC] **P-BCALL-2 verdicts (105 LIBERO-Plus tasks per suite, init 0):**
+
+| Suite | BCall | dagger2 | π0.5 | TurboVLA | (a) BCall − dagger2 | (b) BCall − π0.5 |
+|---|---|---|---|---|---|---|
+| Object | **79.0** | 63.8 | 88.6 | 60.0 | **+15.2 [+6.7, +23.8] ✓** | −9.5 [−17.1, −2.9] (strict ✗) |
+| LIBERO-10 | **57.1** | 32.4 | 81.0 | 44.8 | **+24.8 [+14.3, +35.2] ✓** | −23.8 [−34.3, −13.3] ✗ |
+| Spatial (P-BCALL) | 82.9 | 52.4 | 90.5 | 57.1 | +30.5 [+20, +41] ✓ | −7.6 [−13, −2] (strict ✗) |
+
+- **(a) holds on all three suites.** One all-family BC head per suite beats the distilled baseline by +15 to +31 points and TurboVLA (216M) by +12 to +26 on the same tasks.
+- **(b) the gap to the 3B teacher:** ~8-10 points on Spatial / Object, 24 on LIBERO-10.
+- **(c) per category** (BCall / dagger2 / π0.5):
+  - **Object:** background 15 / 11 / 15, camera 11 / 7 / 13, language 12 / 13 / 13, light 15 / 12 / 15, layout 8 / 5 / 13, robot 8 / 10 / 11, noise 14 / 9 / 13.
+  - **LIBERO-10:** background 6 / 4 / 12, camera 5 / 2 / 8, language 8 / 8 / 14, light 12 / 7 / 14, layout 11 / 6 / 13, robot 7 / 7 / 11, noise 11 / 0 / 13.
+- **Beyond success:** LIBERO-10's remaining gap is mostly *no-lift* failures (BCall 26 vs. π0.5 6, dagger2 39). The long-horizon student does not reach or secure the first object as reliably. On Object the gap is after the lift (14 vs. 5).
+- **Reading:** the recipe generalises across suites (consistent large gains over the baseline). The limit is task horizon: LIBERO-10 multi-step tasks keep a 24-point gap. That is the next research target, and not a data-volume problem: the LIBERO-10 head already had the largest data, 465k frames.
