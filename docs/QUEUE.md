@@ -4951,3 +4951,10 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
 - **Most likely cause:** the student's perception of LIBERO-10's scenes (two-object, long-horizon kitchens / living rooms), i.e. the 9.5M x4dn3 encoder's 7×7 grid. Not the head, the data or the memory.
 - **Principled test, proposed:** the encoder-upgrade arm with the same BCall data and the 14×14 grid (`--feat rn50l3`). It requires re-encoding the BC frames, so the raw frames would have to be re-collected. Cost: ~3 h of π0.5. To pre-register when the board / GPU queue allows.
 [2026-11-30 18:37 UTC] **P-MEM rule (c), no harm at 10 cm/s on standard LIBERO-10 (200 episodes): MEM 62.5 vs. BCall 65.0, −2.5 [−11.5, +6.5] → NOT SUPPORTED by the strict bound.** BCall itself vs. the round-3 DAgger head: +2.5 [−4.5, +10.0]. P-MEM is closed: (a) ✗, (c) ✗ strict.
+[2026-11-30 18:38 UTC] **Q-Pi34 (pre-registered now, g309; starts after the P-QAT board check): the all-perturbation BC Object head on the real Pi**, 105 LIBERO-Plus Object tasks, extended text table. It extends the headline to a second suite.
+- **Rules:**
+  - **(a)** board within 10 of sim (79.0);
+  - **(b)** board − sim π0.5 (88.6), CI reported.
+
+**Proposal, not yet registered: a perception oracle for LIBERO-10.** Train the same small head on π0.5's own vision features (`--feat pi05`) with BCall's LIBERO-10 data. If it closes most of the 24-point gap, the bottleneck is the 9.5M encoder; if not, it is elsewhere.
+- **Blocker:** π0.5 features exist only for the Spatial demos. LIBERO-10 demos and the BC rollouts would need π0.5-feature extraction or re-collection, and `train_t2.py` currently blocks DAgger rounds with `--feat pi05`.
