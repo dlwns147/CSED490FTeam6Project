@@ -2834,3 +2834,25 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 - **All chains alive after a session restart:** g294 (Q-Pi30) 17 / 20 board jobs; P-BCALL-2 collection 226 / 560; queued g295 (Q-Pi31), g299 (arm N), g300 (Q-Pi32).
 - No verdicts.
 - **Housekeeping:** GPUs on P-BCALL-2 servers; no old processes.
+
+## Progress review 54 (2026-11-30 07:28 UTC; previous 04:29)
+**Settled in the last 3 h:**
+- **P-BOARDGAP arm T ✗:** board timing does not explain the mixed heads' board layout loss.
+- **P-BCALL ✓ (a):** one all-family BC head 82.9 vs. dagger2 52.4 vs. π0.5 90.5 vs. TurboVLA 57.1 on 105 LIBERO-Plus tasks.
+- **Q-Pi30 board ✓:** the combined task (rotation + belt) = sim, and the independence rule holds on hardware.
+
+**Where the project stands (board-first):**
+- Every LIBERO-Plus category, a combined perturbation and LIBERO-10 long-horizon tasks have run on the Pi.
+- **Board = sim within 10 points in every board test of this block, except mixed heads at layout shifts** (two heads, −8 / −11). That exception is the one open hardware question (arm N, encoder numerics).
+
+**Constructive criticism:**
+1. **The headline number (BCall 82.9) is sim-only and on one suite.** Q-Pi32 (board) and P-BCALL-2 (two more suites) are its replications. Until both are in, it is a candidate result, not a claim.
+2. **The language result (P-BCLANG) had n = 15 per suite at init 0** against π0.5. Q-Pi31 (board, 90 episodes) is the replication.
+3. **The method story is coherent but untested against a strong external baseline trained the same way** (e.g. TurboVLA fine-tuned on the same perturbed teacher rollouts). That baseline would tell whether the 12M student is efficient or the data is doing all the work. PROPOSE after P-BCALL-2: TurboVLA + BCall data, if its fine-tuning pipeline (`baselines/ft_turbovla.py`) accepts these rollouts.
+
+| Direction | Purpose | Decision | Criterion |
+|---|---|---|---|
+| Q-Pi31 | language BC heads on the board | GO (13 / 30) | within 10 of sim 81.1 |
+| arm N, then Q-Pi32 | encoder numerics; BCall on the board | GO (queued) | registered |
+| P-BCALL-2 | replication on Object / LIBERO-10 | GO (collection 364 / 560) | registered |
+| TurboVLA fine-tuned on the BCall rollouts | proper external baseline for the recipe | PROPOSE | BCall-12M vs. TurboVLA-216M, same data |
