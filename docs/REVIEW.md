@@ -2893,3 +2893,11 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 | P-TURBO-BC | external baseline on the same data | GO (collection 47 / 280) | registered |
 | HEF-feature (quantisation-aware) training for mixed heads | fix the board layout gap | PROPOSE (pre-register if arm N confirms) | board 8 cm within 10 of sim |
 | LIBERO-10 long-horizon gap | the remaining teacher gap | RESEARCH (literature check next) | — |
+
+### Tick 2026-11-30 11:28 UTC
+- **P-BOARDGAP arm N ✓:** int8 encoder numerics explain the mixed heads' board layout loss (hyb_N 48 ≈ board 46; lr_N 63 ≈ board 66). P-QAT is pre-registered, with step 1 queued after Q-Pi32.
+- **Running:**
+  - Q-Pi32 board (BCall Spatial, 105 LIBERO-Plus tasks) 29 / 105, interim 28 / 29, no verdict (categories run in order; the first are the easier ones);
+  - P-TURBO-BC raw collection 248 / 280 jobs, 363 successful episodes;
+  - SSD 179 GB free.
+- **Housekeeping:** no old processes.
