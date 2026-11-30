@@ -3020,3 +3020,28 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
   - Q-Pi34 (BCall Object on the board) 29 / 105, interim 25 / 29;
   - **P-DYN launched:** does the 16× latency gap decide a moving-belt task?
 - **Housekeeping:** the one GPU process not ours (pid not visible in our namespace) was left alone; no old processes of mine.
+
+## Progress review 59 (2026-11-30 22:28 UTC; previous 19:28)
+**Settled in the last 3 h:**
+- **Q-Pi33 board:** the 12M student 86.7 vs. the 216M TurboVLA-BC 81.0 on the same 105 tasks on the Pi, at 1 vs. 25 control steps per decision.
+- **P-QAT ✗:** an int8 noise surrogate does not fix mixed heads. Recommend per-perturbation heads on the board.
+- **P-MEM (c) ✗ strict.**
+
+**Interim (no verdicts):**
+- Q-Pi34 (BCall Object on the board) 68 / 83.
+- P-DYN: BCall 64.5% (complete, 200 episodes); TurboVLA-BC d 0 69% (120 episodes); d 25 64% (105 episodes). On a 10 cm/s belt with TurboVLA's sync protocol, 25-step waits may cost less than expected. To be analysed with the reaction-lag and offset measures when complete.
+
+**Constructive criticism:**
+1. **If P-DYN shows TurboVLA-BC at d 25 ≈ BCall, the "latency decides dynamic tasks" argument is weaker than I assumed.** The honest statement would then be: on LIBERO-scale dynamics, the 12M student matches a 216M model at 1 / 16 latency and 1 / 18 parameters. That makes it an efficiency result, not a capability result. Check the sync-mode semantics first: does the belt move while the arm waits? (`rt_eval_exp` sync: the robot holds, the world steps.)
+2. **The project's final picture has three board-confirmed contributions:**
+   - (i) a whole policy on a Pi + Hailo-8L at 79 ms;
+   - (ii) perturbed-teacher distillation with exact instructions that matches the teacher within CI on LIBERO-Plus Spatial on the board;
+   - (iii) mechanistic findings: int8 numerics explain board-sim gaps; DAgger is never better than teacher rollouts; failures under combined perturbations compose independently.
+   
+   The open items are honest negatives: identity under swaps (teacher-bounded) and LIBERO-10 long-horizon (perception, untested).
+
+| Direction | Purpose | Decision | Criterion |
+|---|---|---|---|
+| Q-Pi34 | headline on a 2nd suite | GO (83 / 105) | within 10 of sim 79 |
+| P-DYN | latency vs. dynamics | GO (85 / 120) | BCall − TurboVLA-BC d 25 CI > 0 |
+| Perception oracle (LIBERO-10) | the last untested cause | PROPOSE | oracle − BCall CI > 0 |
