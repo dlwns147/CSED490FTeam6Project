@@ -4752,3 +4752,9 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
   - **(a)** if hyb_T ≤ 49 (within 3 of board 46) while lr_T ≥ 59, timing explains the gap;
   - **(b)** the same reading for arm N, numerics.
   - Both are reported, with failure phases (board excess was failed lifts).
+[2026-11-30 04:53 UTC] **P-BOARDGAP arm T (board-like delays in sim, 8 cm, 100 episodes each):**
+- **hyb_T 61** (sim fixed-delay 57; board 46); **lr_T 60** (sim 59; board 66).
+- **(a) "timing explains the gap" required hyb_T ≤ 49 → NOT SUPPORTED.** With the board's delay distribution the hybrid scores 61, still +15 [+5, +26] above its board result.
+- **Failure profile unchanged by timing:** hyb_T failed lifts 13 (board 21).
+- **So the board's shorter, variable delays do not cause the mixed heads' layout loss.** The remaining candidate is the encoder numerics (int8 HEF features), arm N.
+- Arm N starts after Q-Pi31, when the Pi's NPU is free; its jobs are pre-registered here (hyb and lr, 8 cm, `--npu 1`, fixed delay 2).
