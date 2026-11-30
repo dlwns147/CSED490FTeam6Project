@@ -2972,3 +2972,10 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 | P-QAT (a) | int8 robustness | GO (queued) | ≥ 56 HEF-in-the-loop |
 | BCall Object on the board | complete the headline | PROPOSE after P-QAT (a) | within 10 of sim 79.0 |
 | Moving-belt board comparison, BCall vs. TurboVLA-BC | latency matters for dynamic tasks | PROPOSE | board success at 10 cm/s |
+
+### Tick 2026-11-30 17:30 UTC
+- **P-BCDAG ✗:** DAgger = more BC on LIBERO-10 (61.9 = 61.9).
+- **P-STAGE-PROBE:** stage is ambiguous from the student's inputs (0.64; stage-1 recall 0.32).
+- **P-MEM launched:** a proprioceptive stage counter as input.
+- **Running:** Q-Pi33 board 68 / 105.
+- **Housekeeping:** no servers left from finished chains; no old processes.
