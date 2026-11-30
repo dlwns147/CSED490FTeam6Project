@@ -2984,3 +2984,27 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 - **P-MEM (a) ✗** (+4.8). Four LIBERO-10 interventions each give ~+5 n.s.; perception is the remaining suspect.
 - **Running:** Q-Pi33 board 84 / 105; P-MEM (c) finishing.
 - **Housekeeping:** no old processes.
+
+## Progress review 58 (2026-11-30 19:28 UTC; previous 16:28)
+**Settled in the last 3 h:**
+- **P-BCDAG ✗** (DAgger = more BC on LIBERO-10).
+- **P-STAGE-PROBE:** stage is ambiguous from 2 frames, recall 0.32 after the first object.
+- **P-MEM ✗** ((a) +4.8 n.s.; (c) strict ✗).
+- **Four LIBERO-10 interventions** (capacity, DAgger, more BC, stage memory) each give ~+5 n.s.
+
+**Constructive criticism:**
+1. **I kept predicting a DAgger / memory effect and kept being wrong.** The data now say the LIBERO-10 student plateaus near 60 whatever head-side change is made. The remaining untested component is the encoder.
+   - A perception oracle (π0.5 vision features) is the clean test.
+   - It is blocked by feature extraction for LIBERO-10 and by a training-path assert.
+   - It is worth the engineering because it decides whether the 24-point gap is fixable on a Pi at all: the Hailo-8L limits encoder size.
+2. **Board pipeline is healthy:**
+   - Q-Pi33 (TurboVLA-BC on the Pi CPU) is nearly done;
+   - then P-QAT (a), with HEF features in the loop;
+   - then Q-Pi34 (BCall Object on the board).
+3. **One write-up error this block** (a broken QUEUE line from a relative path) was caught and fixed within minutes.
+
+| Direction | Purpose | Decision | Criterion |
+|---|---|---|---|
+| Q-Pi33 → P-QAT (a) → Q-Pi34 | board queue | GO | registered |
+| Perception oracle for LIBERO-10 (π0.5 features + small head) | is the gap fixable with a better encoder? | PROPOSE (needs π0.5 feature extraction for LIBERO-10 + a code change) | oracle − BCall CI > 0 |
+| More head-side LIBERO-10 variants | — | NO-GO | four tries, all ~+5 n.s. |
