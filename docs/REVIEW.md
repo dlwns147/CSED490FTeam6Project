@@ -2943,3 +2943,11 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
   - Q-Pi33 (TurboVLA-BC on the Pi CPU) 19 / 105, interim 18 / 19, ~1.2 s per decision, ~5 h left;
   - P-BCDAG collection 126 / 280.
 - **Housekeeping:** no old processes.
+
+### Tick 2026-11-30 15:28 UTC
+- **Running:**
+  - Q-Pi33 board 31 / 105 (interim 27 / 31; ~12 tasks per hour, ~6 h left);
+  - P-BCDAG collection: BCDAG round 140 / 140, BCMORE control 97 / 140;
+  - queued: P-QAT (a) after Q-Pi33.
+- No verdicts.
+- **Housekeeping:** no old processes.
