@@ -2804,3 +2804,19 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
   - Q-Pi29 board 32 / 40;
   - Q-Pi30 / Q-Pi31 queued.
 - **Housekeeping:** GPUs on P-BCALL servers; no old processes.
+
+## Progress review 53 (2026-11-30 04:29 UTC; previous 01:28)
+**Settled in the last 3 h:**
+- **P-BCLANG ✓ (a):** paraphrase-conditioned BC +20 on unseen language tasks (Goal 14 / 15 at init 0 vs. π0.5 12 / 15). No harm on Goal; LIBERO-10 strict ✗ (−2).
+- **Q-Pi29 board:** the hybrid holds rotation on the Pi (61 = sim) but loses 11 at 8 cm. The board loss at layout shifts now reproduces across two mixed heads, while the single-factor lr head gains on the board.
+
+**Constructive criticism:**
+1. **The board-vs-sim layout gap of mixed heads is the one hardware discrepancy we cannot explain.** P-BOARDGAP separates timing (arm T, running) from encoder numerics (arm N, after Q-Pi31). The decision matters: if timing, sim evaluations should switch to board-like delays by default.
+2. **The language result is strong but n = 15 per suite at init 0.** Q-Pi31 (board, 90 episodes) is its replication on hardware.
+3. **P-BCALL** (all-family BC, Spatial) is the product test. If it approaches π0.5 on the 105-task LIBERO-Plus sample, it should replace the per-factor heads in the deployment recipe.
+
+| Direction | Purpose | Decision | Criterion |
+|---|---|---|---|
+| Q-Pi30 / Q-Pi31 | combined task and language heads on the board | GO (queued / running) | registered |
+| P-BOARDGAP T / N | cause of the board layout gap | GO | (a) / (b) registered |
+| P-BCALL | single product head | GO (collection 242 / 280) | BCall − dagger2 CI > 0; vs. π0.5 lower bound > −10 |
