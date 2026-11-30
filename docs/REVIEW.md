@@ -2951,3 +2951,24 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
   - queued: P-QAT (a) after Q-Pi33.
 - No verdicts.
 - **Housekeeping:** no old processes.
+
+## Progress review 57 (2026-11-30 16:28 UTC; previous 13:28)
+**Settled in the last 3 h:**
+- **P-QAT (b) ✗:** a per-channel Gaussian surrogate of the int8 error hurts float performance.
+- **LIBERO-10 diagnosis:** retry loops, 11.7 closes per no-lift failure.
+- **P-BCDAG** collection is complete and its eval is running.
+
+**Constructive criticism:**
+1. **The int8 fix should not be a surrogate.** If P-QAT (a) also fails, the principled method is to train on the chip's own features. That needs HEF-encoded training frames, i.e. a re-collection that stores raw frames and encodes them through the NPU. The NPU throughput would be the bottleneck, so a training subset of the layout states is enough.
+2. **Q-Pi33 is the efficiency comparison on hardware** (12M at 30 ms vs. 216M at ~1.2 s per decision). Its result frames the paper: the same data, similar success, 40× less compute. It also shows whether TurboVLA's slow decisions cost success on the moving belt in the LIBERO-Plus scenes (all static here, so maybe not). A moving-belt board comparison would be the decisive deployment test; propose it after Q-Pi33.
+3. Board time is the scarce resource. Order: Q-Pi33 → P-QAT (a) → BCall Object on the board (completing the headline).
+
+**Interim (no verdicts):** P-BCDAG eval 137 / 210; Q-Pi33 48 / 105.
+
+| Direction | Purpose | Decision | Criterion |
+|---|---|---|---|
+| Q-Pi33 | 216M vs. 12M on the Pi | GO (48 / 105) | registered |
+| P-BCDAG | DAgger for LIBERO-10 retry loops | GO (eval) | BCDAG − BCMORE CI > 0 |
+| P-QAT (a) | int8 robustness | GO (queued) | ≥ 56 HEF-in-the-loop |
+| BCall Object on the board | complete the headline | PROPOSE after P-QAT (a) | within 10 of sim 79.0 |
+| Moving-belt board comparison, BCall vs. TurboVLA-BC | latency matters for dynamic tasks | PROPOSE | board success at 10 cm/s |
