@@ -4694,3 +4694,8 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
   - dagger2: 54 / 23 / 4 / 5.
   - The viewpoint fix removes the never-closing failures (54 → 11-16). The remaining failures are grasp execution on a moving object under rotation.
 - **Practical rule:** for a known deployment, predict combined-perturbation success as the product of single-perturbation success ratios, and pick the head with the best product.
+[2026-11-30 01:08 UTC] **Q-Pi30 (pre-registered now, g294; starts after Q-Pi29): a harder combined task on the real Pi.** The BC viewpoint head at C1 (30° camera + moving belt 10 cm/s), LIBERO-10, the P-COMB cells, 100 episodes, hardware-in-the-loop.
+- **Rules:**
+  - **(a)** board within 10 of sim (50);
+  - **(b)** board − the independence prediction from the *board* single-perturbation values (BCvp 30° = 66 on the board; 10 cm/s and unperturbed from sim), reported.
+- This tests whether the multiplicative rule transfers to hardware, where the moving belt also stresses the board's decision delay.
