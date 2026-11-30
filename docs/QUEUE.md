@@ -4743,3 +4743,12 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
   - Mixed heads lose ~10 points at 8 cm on the board, in grasping, while the single-factor lr head *gains* on the board (+7). With equal latency, the difference is in the heads, not the board path.
   - One hypothesis: the int8 encoder's small feature shifts matter more for a head whose layout behaviour rests on a quarter of the data. Not tested; it would need the board-vs-sim feature-shift probe of Q-Pi12/13.
 - **For deployment:** at layout shifts, use the single-factor lr head; at rotation, the hybrid and BC heads hold on the board.
+[2026-11-30 04:26 UTC] **P-BOARDGAP (pre-registered now, g298; GPUs partly free): why do mixed heads lose ~10 points at 8 cm on the board while the lr head gains?** Two candidate causes, separable in simulation.
+- **Timing:** the board's measured delays are 1 step (78-82%) or 2 steps, while the sim runs used a fixed 2.
+  - Arm T: hyb and lr at 8 cm in sim with `--dauto 1 --dd_mix 0.22` (board-like delays, float encoder), 100 episodes each, the Q-Pi29 / Q-Pi18 cells.
+- **Encoder numerics:** the real Hailo HEF features in the sim loop (`--npu 1`, fixed delay 2), as in Q-Pi12.
+  - Arm N: hyb and lr at 8 cm. It needs the Pi's NPU, so it runs after Q-Pi31 (pre-registered here, launched then).
+- **Rules:**
+  - **(a)** if hyb_T ≤ 49 (within 3 of board 46) while lr_T ≥ 59, timing explains the gap;
+  - **(b)** the same reading for arm N, numerics.
+  - Both are reported, with failure phases (board excess was failed lifts).
