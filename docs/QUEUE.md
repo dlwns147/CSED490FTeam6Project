@@ -4924,3 +4924,10 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
 - **My prediction was wrong again:** the retry-loop states are not fixed by labelling them. One reading is that π0.5's labels in those states are not good recoveries. The other is that the loops come from ambiguity the 2-frame student cannot resolve (which object, which stage), not from missing data.
 - **Across six DAgger-vs-BC comparisons** (viewpoint, layout, appearance, two phase splits, LIBERO-10), on-policy collection was never significantly better than teacher rollouts.
 - **The LIBERO-10 gap is not data, not capacity and not on-policy coverage.** The remaining suspect is information: history / stage. Proposal: stage-conditioned student. Pre-register after checking that a stage signal is recoverable from 2 frames + proprioception.
+[2026-11-30 17:28 UTC] **P-STAGE-PROBE (pre-registered now; analysis only, GPUs idle): is the LIBERO-10 subtask stage recoverable from what the student sees?**
+- **Data:** π0.5-driven LIBERO-10 rollouts (`dagger_bcall_L10`, 280 jobs). Stage label per frame = number of completed grasp-release cycles in the episode so far (from π0.5's executed gripper commands), clipped to 0 / 1 / 2+.
+- **Probe:** an MLP on exactly the student's inputs (2 frames × 2 views of 7×7×64 features + 2 × 8-dim state) → stage. Split by episode (80 / 20). Report held-out accuracy and the majority-class baseline.
+- **Rules:**
+  - **(a)** accuracy ≥ 0.90 → the stage is in the inputs. A stage-conditioned student would add nothing; the gap is elsewhere.
+  - **(b)** accuracy ≤ 0.75 → stage ambiguity is real. Pre-register a stage-memory student next.
+  - Between the two: report only.
