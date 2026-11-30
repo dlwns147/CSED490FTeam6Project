@@ -4824,3 +4824,17 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
   - **(a)** BCall (12M, 82.9) − TurboVLA-BC (216M), CI reported. ≥ 0: the small student uses the data at least as well; ≤ −10: the 216M model gains much more from the same data.
   - **(b)** TurboVLA-BC − TurboVLA (57.1), CI > 0: the perturbed-teacher data also helps an external model.
 - **Fairness note:** our student also trains on our DAgger rounds 1-2; TurboVLA on the LIBERO demos. Each keeps its own base data.
+[2026-11-30 10:44 UTC] **P-BOARDGAP arm N verdict (real Hailo HEF features in the sim loop, fixed delay 2, 8 cm, 100 episodes each):**
+- **hyb_N 48** (float sim 57, −9 [−18, −1]; board 46, +2 [−7, +11]); **lr_N 63** (float sim 59, +4 [−7, +14]; board 66, −3 [−14, +7]).
+- **(b) "numerics explain the gap" (hyb_N ≤ 49 and lr_N ≥ 59) → SUPPORTED.** With the chip's int8 features and no other board factor, the hybrid falls to its board level and the lr head does not.
+- **Failure profile:** hyb_N reproduces the board's: failed lifts 19 (board 21, float sim 13), place 9 (board 10).
+- **Mechanism, combining both arms:** the mixed heads' layout behaviour is sensitive to the int8 encoder's feature error; the single-factor lr head's is not. Timing plays no role (arm T).
+- **Board-vs-sim discrepancies are now explained:** sim with HEF features reproduces the board within 3 points for both heads.
+
+**P-QAT (pre-registered now; runs after Q-Pi32, when the NPU is free): train the mixed head on the board's own feature error.**
+- **Step 1, measurement (~30 min of NPU):** record paired float / HEF features for the same frames (sim LIBERO-10 frames, 30 episodes), with a new harness flag to save both. Fit the residual distribution r = HEF − float (per-channel mean and covariance per cell).
+- **Step 2:** retrain the hyb head on the same data with r-noise injected into the training features (`--aug_feat`-style; noise drawn from the fitted distribution).
+- **Rules:**
+  - **(a)** hyb_QAT with HEF features in the sim loop at 8 cm ≥ hyb_N + 8 (i.e. ≥ 56), CI on the difference > 0;
+  - **(b)** float-sim no harm (lower bound > −5 vs. hyb);
+  - **(c)** if (a) holds, the board run.
