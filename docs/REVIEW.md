@@ -2751,3 +2751,11 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
   - P-COMB (combined perturbations, 7 heads) 89 / 280;
   - P-BCLANG collection 18 / 300 (paraphrase recorded correctly).
 - **Housekeeping:** GPUs busy with π0.5 servers + sims; no old processes.
+
+### Tick 2026-11-30 00:28 UTC
+- **Running:**
+  - Q-Pi29 board 6 / 40 (hybrid head; ~6 h left);
+  - P-COMB 212 / 280;
+  - P-BCLANG collection Goal 150 / 150, LIBERO-10 6 / 150.
+- No verdicts (no complete arms).
+- **Housekeeping:** GPUs busy (8 π0.5 servers + sims); no old processes.
