@@ -2936,3 +2936,10 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 | P-QAT step 2 | fix the int8 sensitivity of mixed heads | GO (training) | HEF-in-the-loop 8 cm ≥ 56 |
 | P-BCDAG | DAgger for LIBERO-10 retry loops | GO (collecting) | BCDAG − BCMORE CI > 0 |
 | BCall Object / LIBERO-10 on the board | complete the headline across suites | PROPOSE (after Q-Pi33 / P-QAT on the board) | within 10 of sim |
+
+### Tick 2026-11-30 14:28 UTC
+- **P-QAT (b) ✗:** Gaussian int8-noise training costs float performance (−5 / −10 on the perturbed cells). (a), with HEF features in the loop, runs after Q-Pi33.
+- **Running:**
+  - Q-Pi33 (TurboVLA-BC on the Pi CPU) 19 / 105, interim 18 / 19, ~1.2 s per decision, ~5 h left;
+  - P-BCDAG collection 126 / 280.
+- **Housekeeping:** no old processes.
