@@ -4791,3 +4791,7 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
 - **Beyond success:**
   - failure phases no-close 15, no-lift 20, drop 6, place 11 (sim 16 / 17 / 5 / 12);
   - timing: head 30.0 ms, round trip 72.9 ms, 20% two-step decisions (as in the still-scene runs; the belt adds no compute).
+- [07:29] **Feasibility note for the proposed TurboVLA-on-BCall-data baseline** (progress review 54):
+  - `ft_turbovla.py` trains on raw images (`--rec_raw` episodes), while our BC rounds store only our encoder's features. So the baseline needs a re-collection with `--rec_raw` under `--takeover 0,0` (π0.5 drives; successful episodes are kept, as in TurboVLA's own self-imitation fine-tuning).
+  - That is the same 280 Spatial jobs, with raw frames at about 2.5 MB per episode (≈1.4 GB).
+  - To be pre-registered when the GPUs free up after P-BCALL-2.
