@@ -2979,3 +2979,8 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 - **P-MEM launched:** a proprioceptive stage counter as input.
 - **Running:** Q-Pi33 board 68 / 105.
 - **Housekeeping:** no servers left from finished chains; no old processes.
+
+### Tick 2026-11-30 18:28 UTC
+- **P-MEM (a) ✗** (+4.8). Four LIBERO-10 interventions each give ~+5 n.s.; perception is the remaining suspect.
+- **Running:** Q-Pi33 board 84 / 105; P-MEM (c) finishing.
+- **Housekeeping:** no old processes.
