@@ -4777,3 +4777,11 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
 - **Rules:**
   - **(a)** board within 10 of sim (82.9);
   - **(b)** board BCall − board dagger2 on the overlapping Q-Pi19 Spatial tasks, reported.
+[2026-11-30 05:18 UTC] **P-BCALL-2 (pre-registered now, g301; GPUs idle): the same all-family recipe on Object and LIBERO-10** (replication on two more suites before it becomes the deployment recipe).
+- **Collection:** 40 even-id tasks per category × 7 per suite, none in g256 (560 jobs × 2 episodes); π0.5 drives.
+- **Heads:** `t2_obj_dagger3bcall`, `t2_l10_dagger3bcall` (exact instructions).
+- **Eval:** the 105 g256 tasks per suite.
+- **Rules, per suite:**
+  - **(a)** BCall − dagger2, CI > 0;
+  - **(b)** BCall − π0.5, CI reported (lower bound > −10 = "approaches the teacher");
+  - **(c)** per category.
