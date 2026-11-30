@@ -2865,3 +2865,10 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
   - P-BCALL-2 collection 469 / 560;
   - Q-Pi32 (BCall on the board) queued.
 - **Housekeeping:** no old processes.
+
+### Tick 2026-11-30 09:28 UTC
+- **Running:**
+  - P-BOARDGAP arm N 17 / 40 jobs. Interim: hybN 39 / 85 = 46%, which is already at the board level (46) and far below sim (57). No verdict until both heads are complete.
+  - P-BCALL-2 collection 559 / 560 (last job running);
+  - Q-Pi32 queued.
+- **Housekeeping:** no old processes.
