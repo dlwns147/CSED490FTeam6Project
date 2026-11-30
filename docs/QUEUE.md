@@ -4816,3 +4816,11 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
   - **LIBERO-10:** background 6 / 4 / 12, camera 5 / 2 / 8, language 8 / 8 / 14, light 12 / 7 / 14, layout 11 / 6 / 13, robot 7 / 7 / 11, noise 11 / 0 / 13.
 - **Beyond success:** LIBERO-10's remaining gap is mostly *no-lift* failures (BCall 26 vs. π0.5 6, dagger2 39). The long-horizon student does not reach or secure the first object as reliably. On Object the gap is after the lift (14 vs. 5).
 - **Reading:** the recipe generalises across suites (consistent large gains over the baseline). The limit is task horizon: LIBERO-10 multi-step tasks keep a 24-point gap. That is the next research target, and not a data-volume problem: the LIBERO-10 head already had the largest data, 465k frames.
+[2026-11-30 10:13 UTC] **P-TURBO-BC (pre-registered now, g302; GPUs idle): the external baseline trained the same way.** Is the BCall gain the data, or does the 12M student use it well?
+- **Collection:** the identical 280 P-BCALL Spatial jobs (π0.5 drives, `--takeover 0,0`), recording raw frames (`--rec_raw`, successful episodes up to 10 cm/s; TurboVLA's own fine-tuning keeps successful episodes).
+- **Fine-tune:** the official TurboVLA LIBERO checkpoint with `ft_turbovla.py` (its own loss / normalisation / preprocessing, 50 / 50 with the Spatial demos, 3,000 steps, the C23 recipe) → `turbo_bcall.pth`.
+- **Eval:** the same 105 LIBERO-Plus Spatial tasks, TurboVLA's protocol (E 12, d 0, sync), as for g256.
+- **Rules:**
+  - **(a)** BCall (12M, 82.9) − TurboVLA-BC (216M), CI reported. ≥ 0: the small student uses the data at least as well; ≤ −10: the 216M model gains much more from the same data.
+  - **(b)** TurboVLA-BC − TurboVLA (57.1), CI > 0: the perturbed-teacher data also helps an external model.
+- **Fairness note:** our student also trains on our DAgger rounds 1-2; TurboVLA on the LIBERO demos. Each keeps its own base data.
