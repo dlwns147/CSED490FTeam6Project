@@ -4713,3 +4713,6 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
 - **Rules:**
   - **(a)** board within 10 of sim (81.1);
   - **(b)** board BClang − board dagger2 (Q-Pi28, init state 0), CI reported.
+[2026-11-30 02:06 UTC] **P-BCLANG rule (c), added now and pre-registered before data (g296): no harm on the standard instructions.** Paraphrase training could weaken the base-instruction behaviour.
+- **Cells:** standard LIBERO Goal and LIBERO-10 with the base instruction, 10 cm/s belt, seeds 5000-8000 × 10 tasks × 5 = 200 episodes per head and suite.
+- **Rule (c):** BClang − BCbase, lower bound > −5, per suite. The DAgger round-3 heads are a reference (Goal d3 / LIBERO-10 d3 = 62.5).
