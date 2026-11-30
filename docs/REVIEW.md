@@ -2796,3 +2796,11 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
   - Q-Pi29 board 23 / 40;
   - queued on the board: Q-Pi30 (combined), Q-Pi31 (language BC heads).
 - **Housekeeping:** no π0.5 servers running; GPUs only on sim evals; no old processes.
+
+### Tick 2026-11-30 03:28 UTC
+- **P-BCLANG (c):** Goal no harm ✓; LIBERO-10 strict ✗ (−2.0 [−9.5, +5.0]).
+- **Running:**
+  - P-BCALL (all-family BC Spatial head) collection 69 / 280;
+  - Q-Pi29 board 32 / 40;
+  - Q-Pi30 / Q-Pi31 queued.
+- **Housekeeping:** GPUs on P-BCALL servers; no old processes.
