@@ -2856,3 +2856,12 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 | arm N, then Q-Pi32 | encoder numerics; BCall on the board | GO (queued) | registered |
 | P-BCALL-2 | replication on Object / LIBERO-10 | GO (collection 364 / 560) | registered |
 | TurboVLA fine-tuned on the BCall rollouts | proper external baseline for the recipe | PROPOSE | BCall-12M vs. TurboVLA-216M, same data |
+
+### Tick 2026-11-30 08:28 UTC
+- **Q-Pi30 board ✓** (combined task = sim; independence holds on hardware).
+- **Q-Pi31 board ✓** (language BC heads 77.8 on the Pi, sim 81.1; +33 vs. board dagger2 at init 0).
+- **Running:**
+  - P-BOARDGAP arm N (HEF features in the sim loop) just started, npu_server ready;
+  - P-BCALL-2 collection 469 / 560;
+  - Q-Pi32 (BCall on the board) queued.
+- **Housekeeping:** no old processes.
