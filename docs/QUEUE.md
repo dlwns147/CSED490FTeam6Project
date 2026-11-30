@@ -4785,3 +4785,9 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
   - **(a)** BCall − dagger2, CI > 0;
   - **(b)** BCall − π0.5, CI reported (lower bound > −10 = "approaches the teacher");
   - **(c)** per category.
+[2026-11-30 06:51 UTC] **Q-Pi30 verdict (real Pi, LIBERO-10 C1 = 30° camera + 10 cm/s belt, BCvp head, 100 episodes):**
+- **(a) board 48 vs. sim 50, −2 [−13, +8] → SUPPORTED.**
+- **(b) independence on hardware:** predicted from board s(30°) 66 × sim s(10 cm/s) 64 / sim s(0) 95 = 44.5; observed 48, **+3.5 [−9.0, +16.1]**. The multiplicative rule holds on the board, so a combined failure can be predicted from single-perturbation results there too.
+- **Beyond success:**
+  - failure phases no-close 15, no-lift 20, drop 6, place 11 (sim 16 / 17 / 5 / 12);
+  - timing: head 30.0 ms, round trip 72.9 ms, 20% two-step decisions (as in the still-scene runs; the belt adds no compute).
