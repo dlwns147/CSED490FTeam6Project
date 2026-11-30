@@ -3008,3 +3008,8 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 | Q-Pi33 → P-QAT (a) → Q-Pi34 | board queue | GO | registered |
 | Perception oracle for LIBERO-10 (π0.5 features + small head) | is the gap fixable with a better encoder? | PROPOSE (needs π0.5 feature extraction for LIBERO-10 + a code change) | oracle − BCall CI > 0 |
 | More head-side LIBERO-10 variants | — | NO-GO | four tries, all ~+5 n.s. |
+
+### Tick 2026-11-30 20:28 UTC
+- **Q-Pi33 board:** TurboVLA-BC (216M) 81.0 on the Pi CPU vs. our 86.7 (same data), at 25 vs. 1 control steps per decision.
+- **Running:** P-QAT (a) (HEF features in the loop) 12 / 20 jobs; Q-Pi34 (BCall Object on the board) queued.
+- **Housekeeping:** GPUs idle (no registered GPU work pending); no old processes.
