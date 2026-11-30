@@ -4669,3 +4669,28 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
   - **(b)** BClang vs. the sim dagger2 heads on the same tasks (8 / 15, 8 / 15 at init 0) and π0.5 (12 / 15, 14 / 15), reported.
 - **Prediction:** a modest (a). The frozen CLIP sentence vector limits how much paraphrase training can teach. If (a) fails, the language gap is in the text encoder, not in the data.
 - **If (a) holds,** a board run with the extended text table follows (Q-Pi30).
+[2026-11-30 01:07 UTC] **P-COMB verdicts (LIBERO-10; C1 = 30° camera + 10 cm/s belt, C2 = C1 + pixel noise 0.03; 100 episodes per head and cell):**
+- **(a) BCvp − dagger2: C1 50 vs. 14, +36 [+19, +52]; C2 49 vs. 11, +38 [+25, +51] → SUPPORTED.** The board-confirmed viewpoint fix survives the harder combination.
+- **(b) independence test** (observed C1 − s(30°) × s(10 cm/s) / s(unperturbed), bootstrap over all four cells):
+
+  | Head | C1 | C2 | Predicted C1 | Observed − predicted |
+  |---|---|---|---|---|
+  | dagger2* | 14 | 11 | 4.0 | +10.0 [+2.9, +18.1] |
+  | d3 | 14 | 10 | 10.0 | +4.0 [−4.0, +12.8] |
+  | vp | 52 | 51 | 44.1 | +7.9 [−5.6, +21.0] |
+  | BCvp | 50 | 49 | 45.8 | +4.2 [−9.2, +16.5] |
+  | mix | 34 | 39 | 38.7 | −4.7 [−17.3, +7.8] |
+  | BCmix | 42 | 44 | 43.0 | −1.0 [−13.5, +11.0] |
+  | hyb | 37 | 40 | 44.1 | −7.1 [−19.5, +5.1] |
+
+  \*dagger2's s(30°) is its board value (Q-Pi21, 6), and its s(10 cm/s) and s(0) are d3's cells, so that row is approximate.
+  - **Rotation and belt motion compose as independent failure sources**, with no significant compounding for any properly measured head. Each head's combined success is predictable from its single-perturbation successes.
+  - **Pixel noise 0.03 adds nothing on top** (C2 ≈ C1 for every head).
+- **(c) ranking at C2:** vp 51, BCvp 49, BCmix 44, hyb 40, mix 39, dagger2 11, d3 10. The single-factor viewpoint heads beat every mixed head under the combination: the mixed heads' smaller viewpoint dose costs more than their jump / layout data buys here.
+- **Failure phases at C1:**
+  - BCvp: no-close 16, no-lift 17, drop 5, place 12;
+  - vp: 11 / 19 / 11 / 7;
+  - hyb: 27 / 25 / 8 / 3;
+  - dagger2: 54 / 23 / 4 / 5.
+  - The viewpoint fix removes the never-closing failures (54 → 11-16). The remaining failures are grasp execution on a moving object under rotation.
+- **Practical rule:** for a known deployment, predict combined-perturbation success as the product of single-perturbation success ratios, and pick the head with the best product.
