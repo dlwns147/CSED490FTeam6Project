@@ -4875,3 +4875,12 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
   - **(a)** the better of the two − BCall (12M), CI > 0 → capacity limits the long-horizon suite;
   - **(b)** reported: board-relevant cost (head parameters, GS11 head ms as a proxy for the Pi's ~30 ms), and failure phases (no-lift was the gap).
 - **If (a) fails,** the gap is not head capacity. Then the encoder or the information (stage / history) is the next suspect, and the stage-signal input from the related work is the next candidate.
+[2026-11-30 13:01 UTC] **Q-Pi32 verdict (real Pi 5 + Hailo-8L, the BCall Spatial head, 105 LIBERO-Plus tasks, hardware-in-the-loop):**
+- **(a) board 86.7 vs. sim 82.9, +3.8 [−2.9, +10.5] → SUPPORTED.**
+- **(b)** on the 30 tasks shared with Q-Pi19: board BCall 26 vs. board dagger2 16.
+- **Against the references on the same 105 tasks** (sim): π0.5 90.5 (**board BCall − π0.5 = −3.8 [−9.5, +1.9]**, CI includes 0); TurboVLA-BC 85.7; TurboVLA 57.1; dagger2 52.4.
+- **Per category** (board / sim / π0.5, of 15): background 14 / 12 / 15, camera 6 / 8 / 10, language 15 / 13 / 15, light 15 / 15 / 15, layout 14 / 14 / 14, robot 13 / 11 / 11, noise 14 / 14 / 15. Camera is the one category with a clear remaining gap.
+- **Beyond success:**
+  - failures no-lift 2, after-lift 12;
+  - board compute: encode 15.8 ms, head 32.4 ms, round trip 78.9 ms; 35% two-step decisions (LIBERO-Plus scenes).
+- **Headline:** a 12M policy running entirely on a Raspberry Pi 5 + Hailo-8L scores 86.7 on a 105-task LIBERO-Plus Spatial sample. That is statistically indistinguishable from its 3B teacher π0.5 in simulation (90.5) and above TurboVLA (57.1). One distillation round from π0.5's perturbed rollouts with exact instructions did it.

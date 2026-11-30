@@ -17,7 +17,7 @@ We distil π0.5 (3.6B) into a small policy that runs **entirely on a Raspberry P
 | The fixes are perturbation-specific: the camera fix transfers to LIBERO-Plus camera tasks, the position fix does not transfer to added-distractor layouts | sim |
 | Appearance-perturbation training fixes LIBERO-Plus sensor noise / background on held-out tasks: 85 vs. 45 on the board for Spatial (sim 82), 86.7 vs. 71.7 for Object (sim 86.7) | board |
 | Official LIBERO-Plus on the board with the fixed heads: 65.9 vs. 50.0 for the unfixed distilled heads on 82 held-out tasks (+15.9 [+6, +27]) | board |
-| One head per suite distilled from π0.5's perturbed rollouts across all LIBERO-Plus families: Spatial 82.9, Object 79.0, LIBERO-10 57.1 vs. TurboVLA 57.1 / 60.0 / 44.8 and π0.5 90.5 / 88.6 / 81.0 (105 tasks each; sim, Spatial board run queued) | sim |
+| **One 12M head on the Pi, distilled from π0.5's perturbed rollouts across all LIBERO-Plus families, scores 86.7 on 105 LIBERO-Plus Spatial tasks on the board** (π0.5 90.5 in sim, −3.8 [−9.5, +1.9]; TurboVLA 57.1). In sim the recipe also holds on Object (79.0) and LIBERO-10 (57.1; the long-horizon gap to π0.5 remains) | board + sim |
 | Weakest point vs. π0.5: object identity (before the appearance fix also sensor noise −68, background −53 on LIBERO-Plus) (LIBERO-PRO position swap: ours 0.8%, π0.5 22.5%) | sim |
 | Board and simulation agree within 10 points in the board tests (layout, jumps, 20 cm/s belt, LIBERO-Plus), with one exception: the fixed-camera head at 30° scores 19 points *higher* on the board than in simulation (cause not found) | board |
 
