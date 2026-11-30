@@ -4865,3 +4865,13 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
   - **(c)** board decision time of each policy (Pi ms per decision).
 - **The deployment question:** on the actual board, does the 18× smaller student keep pace with the 216M model trained on the same data?
 - The chain removes its ONNX copy from the Pi at the end.
+[2026-11-30 12:23 UTC] **P-CAP (pre-registered now, g305; GPUs idle; existing data): is the LIBERO-10 teacher gap (BCall 57.1 vs. π0.5 81.0) a capacity limit of the 12M head?**
+- **Arms**, same data as `t2_l10_dagger3bcall` (r1 + r2 + all-family BC, exact instructions):
+  - head width 2048 (`--w 2048`);
+  - 8 blocks (`--blocks 8`).
+  - Encoder unchanged.
+- **Eval:** the 105 LIBERO-10 g256 tasks (init 0).
+- **Rules:**
+  - **(a)** the better of the two − BCall (12M), CI > 0 → capacity limits the long-horizon suite;
+  - **(b)** reported: board-relevant cost (head parameters, GS11 head ms as a proxy for the Pi's ~30 ms), and failure phases (no-lift was the gap).
+- **If (a) fails,** the gap is not head capacity. Then the encoder or the information (stage / history) is the next suspect, and the stage-signal input from the related work is the next candidate.
