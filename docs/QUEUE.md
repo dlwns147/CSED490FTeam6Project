@@ -4931,3 +4931,16 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
   - **(a)** accuracy ≥ 0.90 → the stage is in the inputs. A stage-conditioned student would add nothing; the gap is elsewhere.
   - **(b)** accuracy ≤ 0.75 → stage ambiguity is real. Pre-register a stage-memory student next.
   - Between the two: report only.
+[2026-11-30 17:30 UTC] **P-STAGE-PROBE result:** held-out stage accuracy from the student's own inputs **0.643** (majority baseline 0.463; 195,613 frames, 560 episodes). Per-stage recall: 0 → 0.886, **1 → 0.318**, 2+ → 0.616.
+- **→ rule (b) (≤ 0.75): stage ambiguity is real.** After the first grasp-release cycle, the 2-frame inputs mostly cannot tell that the first object is done.
+- Caveat: the label counts gripper cycles, including teacher retries, so it is a noisy stage proxy.
+
+**P-MEM (pre-registered now, g308; GPUs idle): give the student the stage as memory.**
+- **Input:** the count of completed grasp-release cycles in the episode (one-hot 0 / 1 / 2+), appended to the state input. In training it comes from the executed gripper commands; at test time the harness counts the student's own executed releases. So it is proprioceptive memory, observable on the robot at no cost.
+- New `train_t2.py --stage 1` and the harness counter; smoke-tested.
+- **Head:** `t2_l10_dagger3mem` on BCall's data (r1 + r2 + bcall_L10, exact instructions).
+- **Eval:** the 105 LIBERO-10 tasks.
+- **Rules:**
+  - **(a)** MEM − BCall, CI > 0;
+  - **(b)** closes per no-lift failure (BCall 11.7) and no-lift count, reported;
+  - **(c)** no harm at 10 cm/s on standard LIBERO-10 vs. BCall, lower bound > −5.

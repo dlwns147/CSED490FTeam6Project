@@ -113,7 +113,7 @@ class SpP:
     H=16
     def __init__(s):
         os.environ['MODE']='flow'; from train_sp import SpPolicy
-        C=torch.load(f"{S}/ckpt/{A.ckpt or 'sp_RN50_flow_s0.pt'}",weights_only=False,map_location='cpu'); s.C=C; s.H=C.get('H',16); s.p=SpPolicy(H=s.H,w=C.get('w',1024),blocks=C.get('blocks',4),tsa=C.get('tsa',0)).eval(); fe=C.get('feat','rn50sp')
+        C=torch.load(f"{S}/ckpt/{A.ckpt or 'sp_RN50_flow_s0.pt'}",weights_only=False,map_location='cpu'); s.C=C; s.H=C.get('H',16); s.p=SpPolicy(H=s.H,w=C.get('w',1024),blocks=C.get('blocks',4),tsa=C.get('tsa',0),state=11 if C.get('stage') else 8).eval(); fe=C.get('feat','rn50sp')
         s.m,s.txt,s.prep=clip_setup(); v=s.m.visual; s.trunk=lambda x:v.layer4(v.layer3(v.layer2(v.layer1(v.stem(x)))))
         s.pi05=None
         if fe=='pi05':  # T2: features come from pi0.5's vision tower, served on --feat_rport (serve_pi05.py feature endpoint)
@@ -166,7 +166,10 @@ class SpP:
             for j in range(A.nfe): X.append(a[0].cpu().numpy().copy()); a=a+dt*s.p.vel(img,S_,s.txt,a,torch.full((1,),j*dt,device=dev))
         return np.stack(X),np.arange(A.nfe,dtype=np.float32)/A.nfe,a[0].cpu().numpy()
     def plan(s,o1,o0,f=None,pre_a=None,ref=None):
-        st=[((o['observation.state']-s.sm)/s.ss).to(dev) for o in (o1,o0)]; f=f or (s.feat(o1),s.feat(o0)); img,S_=torch.stack(list(f),1),torch.stack(st,1)
+        st=[((o['observation.state']-s.sm)/s.ss).to(dev) for o in (o1,o0)]; f=f or (s.feat(o1),s.feat(o0))
+        if s.C.get('stage'):  # P-MEM: completed grasp-release cycles of this episode (from the executed gripper commands), one-hot 0 / 1 / 2+
+            _oh=torch.zeros(1,3,device=dev); _oh[0,min(STG['n'],2)]=1; st=[torch.cat([x.to(dev).reshape(1,-1),_oh],1) for x in st]
+        img,S_=torch.stack(list(f),1),torch.stack(st,1)
         if ref is not None and len(ref)>0 and A.bid>1:  # bidirectional decoding, backward-coherence term (Liu et al. 2024): sample K, keep the one closest to the old plan
             K=A.bid; cands=s.p.act(img.repeat(K,1,1,1,1),S_.repeat(K,1,1),s.txt.repeat(K,1),steps=A.nfe).cpu(); cands=(cands+1)/2*(s.amax-s.amin)+s.amin
             m=len(ref); r=torch.tensor(np.stack(ref),dtype=torch.float32); sc_=(s.amax-s.amin)+1e-6; dist=(((cands[:,:m]-r[None])/sc_)**2).sum((1,2))
@@ -305,7 +308,7 @@ if A.probe: exec(open(os.environ.get('PROBE','/NAS/SJ/POSTECH/dl_imp/project/rt_
 noop_safe=np.zeros((1,7)); noop_safe[0,6]=-1.0; clear=[]; DD=[]
 FF_GAIN=0.0127  # measured: OSC moves the hand 0.0127 m per step per unit of action (steady state, linear 0.05-0.2)
 dt=R.control_timestep; rows=[]; t0=time.time(); w.init_state_id=A.init0
-FP=[]; RL=dict(img=[],st=[],a0=[],act=[],ep=[],t=[]); REC=dict(F=[],st=[],act=[],ep=[]); FR=[]; vset=[float(x) for x in A.vset.split(',')] if A.vset else None
+STG=dict(n=0,g=-1.0); FP=[]; RL=dict(img=[],st=[],a0=[],act=[],ep=[],t=[]); REC=dict(F=[],st=[],act=[],ep=[]); FR=[]; vset=[float(x) for x in A.vset.split(',')] if A.vset else None
 CAMTH=[]
 for ep in range(A.eps):
     # --noise_seed K (2026-11-27): shift only the torch stream (our head's flow noise); the scene, belt and numpy streams stay as for K = 0
@@ -383,6 +386,7 @@ for ep in range(A.eps):
         if cm<=0: return True
         _s=R_.robots[0].eef_site_id; _s=_s['right'] if isinstance(_s,dict) else _s
         return float(np.linalg.norm(R_.sim.data.site_xpos[_s][:2]-R_.sim.data.body_xpos[bid_][:2]))>cm/100
+    STG['n']=0; STG['g']=-1.0
     prev=obs; plan=None; t_plan=0; pend=None; nxt=0; t=0; acts=0; ok=False; t_ok=None; t_lift=None; grip=-1.0; ninf=0; holds=0; dmin=9.0; TK=None
     done=False; FC={}; OB={}; PL=[]; DD.clear()
     JP=dict(t=None,tinfo=None,closed=False,u=None); JRNG=np.random.default_rng(A.seed*1000+ep+13)
@@ -391,6 +395,8 @@ for ep in range(A.eps):
     VRNG=np.random.default_rng(A.seed*1000+ep+11); DRNG=np.random.default_rng(A.seed*1000+ep+7); SELK=[]; HY=dict(dec=0,calls=0,acc=1.0-A.hyb_q,pend=None,hold=False); HYR=np.random.default_rng(A.seed*100+ep)
     while acts<maxs and t<A.wallcap and not done:
         OB[t]=obs; OB.pop(t-A.hgap-A.d-3,None)
+        if STG['g']>0 and grip<=0: STG['n']+=1
+        STG['g']=grip
         if A.gnd_oracle:
             from train_sp import gnd_map
             from robosuite.utils.camera_utils import get_camera_transform_matrix as _gctm, project_points_from_world_to_camera as _pp

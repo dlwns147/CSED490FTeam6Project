@@ -7,7 +7,7 @@ import os,sys,glob,argparse,time,json,fnmatch,numpy as np,pandas as pd,torch,tor
 os.environ['MODE']='flow'; sys.path.insert(0,'/NAS/SJ/POSTECH/dl_imp/project/vla_gate'); sys.path.insert(0,'/NAS/SJ/POSTECH/dl_imp/project/enc_sweep')
 from train_sp import SpPolicy,gnd_map; import open_clip
 a=argparse.ArgumentParser(); a.add_argument('--feat',choices=['ours','pi05','rn50l3','rn50x4h'],required=True); a.add_argument('--dagger',default=''); a.add_argument('--dagger_lbl',choices=['teacher','self','self_ok'],default='teacher'); a.add_argument('--rmd_budget',type=int,default=0); a.add_argument('--rmd_lbl',choices=['teacher','analytic'],default='teacher'); a.add_argument('--out',required=True)
-a.add_argument('--dev',default='cuda:1'); a.add_argument('--txt_aug',default=''); a.add_argument('--task_text',default=''); a.add_argument('--tsa',type=int,default=0); a.add_argument('--gnd',type=float,default=0.0); a.add_argument('--tk_filter',type=int,default=1); a.add_argument('--phase_keep',default=''); a.add_argument('--task_text_raw',type=int,default=0); a.add_argument('--feat_noise',default=''); a.add_argument('--feat_noise_p',type=float,default=0.5); a.add_argument('--suite',choices=['spatial','object','goal','both','ten','all'],default='spatial'); a.add_argument('--mix',choices=['half','uniform'],default='half'); a.add_argument('--stitch',type=int,default=0); a.add_argument('--w',type=int,default=1024); a.add_argument('--succ_only',type=int,default=0); a.add_argument('--fail_balance',type=int,default=0); a.add_argument('--space',choices=['own','teacher'],default='own'); a.add_argument('--dlbl',choices=['token','vel','both'],default='token'); a.add_argument('--aug_feat',default=''); a.add_argument('--blocks',type=int,default=4); a.add_argument('--iters',type=int,default=60000); a.add_argument('--seed',type=int,default=0); A=a.parse_args()
+a.add_argument('--dev',default='cuda:1'); a.add_argument('--txt_aug',default=''); a.add_argument('--task_text',default=''); a.add_argument('--tsa',type=int,default=0); a.add_argument('--gnd',type=float,default=0.0); a.add_argument('--tk_filter',type=int,default=1); a.add_argument('--phase_keep',default=''); a.add_argument('--task_text_raw',type=int,default=0); a.add_argument('--feat_noise',default=''); a.add_argument('--stage',type=int,default=0); a.add_argument('--feat_noise_p',type=float,default=0.5); a.add_argument('--suite',choices=['spatial','object','goal','both','ten','all'],default='spatial'); a.add_argument('--mix',choices=['half','uniform'],default='half'); a.add_argument('--stitch',type=int,default=0); a.add_argument('--w',type=int,default=1024); a.add_argument('--succ_only',type=int,default=0); a.add_argument('--fail_balance',type=int,default=0); a.add_argument('--space',choices=['own','teacher'],default='own'); a.add_argument('--dlbl',choices=['token','vel','both'],default='token'); a.add_argument('--aug_feat',default=''); a.add_argument('--blocks',type=int,default=4); a.add_argument('--iters',type=int,default=60000); a.add_argument('--seed',type=int,default=0); A=a.parse_args()
 TT=json.load(open(A.task_text)) if A.task_text else {}  # --task_text: {round dir: {task id: base instruction}}
 torch.manual_seed(A.seed); np.random.seed(A.seed); dev=A.dev; S='/SSD/dl_imp_vla'; D=S+'/data/lerobot_libero'; K,H=2,16
 df=pd.concat([pd.read_parquet(f,columns=['observation.state','action','episode_index','index','task_index','frame_index']) for f in sorted(glob.glob(D+'/data/chunk-*/file-*.parquet'))]).sort_values('index').reset_index(drop=True)
@@ -65,6 +65,14 @@ def Tg(ix):
     u=torch.rand(ix.shape,device=T.device)<_P; k=torch.randint(0,TA.shape[1],ix.shape,device=T.device)
     return torch.where(u[...,None],TA[ix,k],T[ix])
 del m; Is=I[::97].float().std().item(); smean,sstd=st.mean(0),st.std(0)+1e-6; amin,amax=ac.min(0),ac.max(0)
+def stage_of(g,e):
+    # --stage 1 (P-MEM, 2026-11-30): completed grasp-release cycles so far in each episode (gripper command > 0 = closed), as one-hot 0 / 1 / 2+
+    c=(g>0).astype(int); rel=np.r_[0,((c[1:]==0)&(c[:-1]==1)).astype(int)]; rel[np.r_[True,e[1:]!=e[:-1]]]=0
+    out=np.zeros(len(g),int); cur=0
+    for i in range(len(g)):
+        if i>0 and e[i]!=e[i-1]: cur=0
+        cur+=rel[i]; out[i]=min(cur,2)
+    return np.eye(3,dtype=np.float32)[out]
 nst=lambda x:(x-smean)/sstd; nac=lambda x:np.clip(2*(x-amin)/(amax-amin+1e-6)-1,-1,1)
 # --space teacher (P-V2, 2026-11-26): actions in pi0.5's normalised space z = (a - mean) / std (its post-processor is MEAN_STD), unclipped,
 # so pi0.5's velocity targets apply directly; amin / amax = mean -/+ std keep the harness's de-normalisation unchanged
@@ -72,7 +80,7 @@ if A.space=='teacher':
     _MS=np.load(f'{S}/turbo_ft/pi05_action_meanstd.npz'); amin,amax=_MS['mean']-_MS['std'],_MS['mean']+_MS['std']; nac=lambda x:2*(x-amin)/(amax-amin)-1
 end={e:np.where(ep==e)[0].max() for e in np.unique(ep)}; endidx=np.array([end[e] for e in ep])
 rng=np.random.RandomState(0); val_eps=set(rng.choice(np.unique(ep),len(np.unique(ep))//20,replace=False)); tr=np.where(~np.isin(ep,list(val_eps)))[0]; va=np.where(np.isin(ep,list(val_eps)))[0]
-STt,ACt=torch.tensor(nst(st),device=dev),torch.tensor(nac(ac),device=dev); fi_t,ti_t,endt=[torch.tensor(x,device=dev) for x in (fi,ti,endidx)]
+STt,ACt=torch.tensor(np.concatenate([nst(st),stage_of(ac[:,6],ep)],1) if A.stage else nst(st),device=dev),torch.tensor(nac(ac),device=dev); fi_t,ti_t,endt=[torch.tensor(x,device=dev) for x in (fi,ti,endidx)]
 # --feat_noise NPZ (P-QAT, 2026-11-30): the Hailo int8 encoder's feature error, measured on paired frames (rt_eval_exp.py --feat_pair), as a
 # per-view, per-channel Gaussian (mu, sd in the model's normalised feature units); with probability --feat_noise_p a sample's features get it
 if A.feat_noise:
@@ -155,7 +163,7 @@ if A.dagger:
             assert 'vq' in z.files, f; Xq.append(z['xq'][keep]); Tq.append(z['tq'][keep]); Vq.append(z['vq'][keep])
         # --gnd L (P-GND, 2026-11-29): rounds recorded with --rec_tgt carry the target's image position 'tg'; other frames get NaN (no grounding loss)
         Gs.append(z['tg'][keep].astype(np.float32) if 'tg' in z.files else np.full((len(z['st'][keep]),2),np.nan,np.float32))
-        Os.append(z['ok'][z['ep']-z['ep'].min()][keep].astype(bool)); Fs.append(z['F'][keep]); Ss.append(z['st'][keep]); Ls.append(L[keep]); z={'st':z['st'][keep],'task':z['task']}
+        Os.append(z['ok'][z['ep']-z['ep'].min()][keep].astype(bool)); Fs.append(z['F'][keep]); Ss.append(np.concatenate([nst(z['st']),stage_of(z['act'][:,6],z['ep'])],1)[keep] if A.stage else z['st'][keep]); Ls.append(L[keep]); z={'st':z['st'][keep],'task':z['task']}
         _d=os.path.basename(os.path.dirname(f))
         if _d in TT:
             # --task_text (P-APP, 2026-11-28): rounds collected in LIBERO-Plus store the benchmark task id; map it to its base instruction
@@ -169,7 +177,7 @@ if A.dagger:
         for k,f in enumerate(sorted(glob.glob(A.dagger))[:len(RF)]):
             z=np.load(f); rS.append(z['st'][z['rix']])
         NB=sum(len(x) for x in Ss); Fs+=RF; Ss+=rS; Ls+=RL; Ts+=RT; print('rmd files',len(RF),'teacher queries',used,'base',NB,'displaced',sum(len(x) for x in RF),flush=True)
-    DG=dict(F=torch.tensor(np.concatenate(Fs),device=dev).half(),st=torch.tensor(nst(np.concatenate(Ss)),device=dev),
+    DG=dict(F=torch.tensor(np.concatenate(Fs),device=dev).half(),st=torch.tensor(np.concatenate(Ss) if A.stage else nst(np.concatenate(Ss)),device=dev),
             y=torch.tensor(nac(np.concatenate(Ls).reshape(-1,7)).reshape(-1,H,7),device=dev),t=torch.tensor(np.concatenate(Ts),device=dev))
     DG['nb']=NB if A.rmd_budget else len(DG['st'])
     if A.gnd: assert not A.rmd_budget; DG['tg']=torch.tensor(np.concatenate(Gs),device=dev); print('grounding frames',int((~torch.isnan(DG['tg'][:,0])).sum()),flush=True)
@@ -190,7 +198,7 @@ def vloss(n):
     # velocity regression at the recorded query points: student flow time s = 1 - t and student velocity = -(pi0.5 velocity)
     ix=torch.randint(0,len(DG['st']),(n,),device=dev); h=torch.stack([ix,torch.clamp(ix-1,min=0)],1); k=torch.randint(0,DG['xq'].shape[1],(n,),device=dev)
     x=DG['xq'][ix,k]; tt=1-DG['tq'][ix,k]; return ((p.vel(DG['F'][h].float()/Is,DG['st'][h],Tg(DG['t'][ix]),x,tt)+DG['vq'][ix,k])**2).mean()
-p=SpPolicy(H=H,w=A.w,blocks=A.blocks,tsa=A.tsa)
+p=SpPolicy(H=H,w=A.w,blocks=A.blocks,tsa=A.tsa,state=11 if A.stage else 8)
 GRID=14 if A.feat in ('rn50l3','rn50x4h') else 7
 if GRID!=7:
     yy,xx=torch.meshgrid(torch.linspace(-1,1,GRID),torch.linspace(-1,1,GRID),indexing='ij'); p.xy=torch.stack([xx.flatten(),yy.flatten()],-1)
@@ -216,5 +224,5 @@ for it in range(A.iters):
     op.zero_grad(); l.backward(); nn.utils.clip_grad_norm_(p.parameters(),5); op.step(); sc.step()
     if it%10000==0 or it==A.iters-1:
         with torch.no_grad(): im,s,t,y=batch(va[:4096]); print(it,round(l.item(),4),'val L1',round((p.act(im,s,t)-y).abs().mean().item(),4),round(time.time()-t0),flush=True)
-torch.save(dict(sd=p.state_dict(),Is=Is,smean=smean,sstd=sstd,amin=amin,amax=amax,feat={'ours':'x4dn3','pi05':'pi05','rn50l3':'rn50l3','rn50x4h':'rn50x4h'}[A.feat],suite=A.suite,grid=GRID,H=H,w=A.w,blocks=A.blocks,tsa=A.tsa,t2=vars(A)),f'{S}/ckpt/{A.out}')
+torch.save(dict(stage=A.stage,sd=p.state_dict(),Is=Is,smean=smean,sstd=sstd,amin=amin,amax=amax,feat={'ours':'x4dn3','pi05':'pi05','rn50l3':'rn50l3','rn50x4h':'rn50x4h'}[A.feat],suite=A.suite,grid=GRID,H=H,w=A.w,blocks=A.blocks,tsa=A.tsa,t2=vars(A)),f'{S}/ckpt/{A.out}')
 print('saved',A.out,flush=True)
