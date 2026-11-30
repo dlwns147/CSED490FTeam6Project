@@ -4969,3 +4969,11 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
 - **Failures:** no-lift 8 vs. 2, after-lift 12 / 12.
 - **Reading:** on the actual board, with the same perturbed-teacher data, the 12M student is at least as successful as the 216M model on static LIBERO-Plus scenes, at 1 / 16 of the decision latency and a third of the episode time. The large model's only category lead is camera, which is also the student's weakest.
 - Its slow decisions matter little here because LIBERO-Plus scenes are static. The moving-belt comparison (proposed) is where the latency would decide.
+[2026-11-30 20:55 UTC] **P-QAT rule (a), HEF features in the sim loop at 8 cm (100 episodes): hybqat 46 vs. hyb 48, −2 [−12, +7] → NOT SUPPORTED** (needed ≥ 56 with a CI > 0). It also loses −6 vs. its own float result (52).
+- **Failures:** no-lift 23 vs. 19.
+- **P-QAT is closed:** (a) ✗, (b) ✗. A per-channel Gaussian surrogate of the int8 error neither protects against the real error nor keeps float performance.
+- **Reading:** the int8 error that hurts the mixed head is structured (spatially patterned, input-dependent), not iid noise. Two principled options remain:
+  - train on HEF-encoded frames directly (needs raw frames + NPU encoding of a training subset);
+  - deploy single-factor heads, which are already int8-robust (lr: board 66 ≥ sim 59).
+- For the report: "mixed heads are int8-sensitive; use per-perturbation heads on the board."
+- Q-Pi34 (BCall Object on the board) starts now.
