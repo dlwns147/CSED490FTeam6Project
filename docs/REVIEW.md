@@ -3045,3 +3045,10 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 | Q-Pi34 | headline on a 2nd suite | GO (83 / 105) | within 10 of sim 79 |
 | P-DYN | latency vs. dynamics | GO (85 / 120) | BCall − TurboVLA-BC d 25 CI > 0 |
 | Perception oracle (LIBERO-10) | the last untested cause | PROPOSE | oracle − BCall CI > 0 |
+
+### Tick 2026-11-30 23:28 UTC
+- **Q-Pi34 board ✓:** BCall Object 81.0 on the Pi (sim 79.0; π0.5 88.6).
+- **Running:**
+  - Q-Pi35 (BCall LIBERO-10 on the board) 25 / 105;
+  - P-DYN 119 / 120 (the last d 25 sync job is running).
+- **Housekeeping:** the TurboVLA servers stop when P-DYN ends; no old processes.
