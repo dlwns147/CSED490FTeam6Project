@@ -4958,3 +4958,14 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
 
 **Proposal, not yet registered: a perception oracle for LIBERO-10.** Train the same small head on π0.5's own vision features (`--feat pi05`) with BCall's LIBERO-10 data. If it closes most of the 24-point gap, the bottleneck is the 9.5M encoder; if not, it is elsewhere.
 - **Blocker:** π0.5 features exist only for the Spatial demos. LIBERO-10 demos and the BC rollouts would need π0.5-feature extraction or re-collection, and `train_t2.py` currently blocks DAgger rounds with `--feat pi05`.
+[2026-11-30 19:44 UTC] **Q-Pi33 verdict (real Pi 5 CPU, TurboVLA-BC 216M via onnxruntime, 105 LIBERO-Plus Spatial tasks, board timing):**
+- **(a) board BCall (12M, NPU + CPU) 86.7 vs. board TurboVLA-BC 81.0, +5.7 [−2.9, +14.3]** (reported; the point estimate favours the small model).
+- **(b) board TurboVLA-BC vs. its sim (85.7): −4.8 [−12.4, +2.9].**
+- **(c) decision time:**
+  - TurboVLA-BC: median delay 25 control steps (~1.25 s per decision);
+  - BCall: median 1 step (79 ms round trip).
+  - Median episode length 336 vs. 106 steps: TurboVLA's synchronous waits triple the wall time of every task.
+- **Per category** (TurboVLA-BC / BCall): background 13 / 14, camera 9 / 6, language 14 / 15, light 13 / 15, layout 11 / 14, robot 13 / 13, noise 12 / 14.
+- **Failures:** no-lift 8 vs. 2, after-lift 12 / 12.
+- **Reading:** on the actual board, with the same perturbed-teacher data, the 12M student is at least as successful as the 216M model on static LIBERO-Plus scenes, at 1 / 16 of the decision latency and a third of the episode time. The large model's only category lead is camera, which is also the student's weakest.
+- Its slow decisions matter little here because LIBERO-Plus scenes are static. The moving-belt comparison (proposed) is where the latency would decide.
