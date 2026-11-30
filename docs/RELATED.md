@@ -126,3 +126,11 @@ The best success on their benchmarks with 3B-parameter VLAs on H100 servers and 
 - **LIBERO-PRO** (revised May 2026, [arXiv 2510.03827](https://arxiv.org/html/2510.03827v2)), **Robust Skills, Brittle Grounding** ([arXiv 2602.24143](https://arxiv.org/html/2602.24143)), **LIBERO-X** ([arXiv 2602.06556](https://arxiv.org/pdf/2602.06556)) and **LIBERO-Para** ([EMNLP 2026](https://aclanthology.org/2026.emnlp-main.101.pdf)) all report grounding as unsolved. None reports a position-swap fix. This is consistent with our teacher-bounded identity result.
 - **StarVLA-α** ([arXiv 2604.11757](https://arxiv.org/pdf/2604.11757)) reports LIBERO-Plus robustness without robustness-specific augmentation (strong initialisation). It is a candidate *stronger teacher* for the perturbed-teacher distillation recipe.
 - No paper found that distils camera / appearance robustness into a small on-device policy from perturbed teacher rollouts. That is our Q-Pi24 / Q-Pi25 / Q-Pi26 / P-BCAPP / P-BCSCALE line.
+
+## Long-horizon gap and small-student distillation (checked 2026-11-30)
+- **Stage-information interfaces** for VLA fine-tuning on LIBERO-10 ([arXiv 2607.13605](https://arxiv.org/pdf/2607.13605)). Segmentation does not uniformly help; ordinal stage-state vs. current-stage text are compared. This is relevant to our LIBERO-10 no-lift gap: a stage signal (subtask index from π0.5's own rollouts) is a principled input for the student.
+- **VLA-AD** ([arXiv 2605.16241](https://arxiv.org/html/2605.16241v1)): VLM-supervised distillation into lightweight students, which beat π0.5 on two suites. It is the closest prior work to our P-BCLANG Goal result and must be cited.
+- **MINERVA** ([arXiv 2609.03715](https://arxiv.org/pdf/2609.03715)): how small a LIBERO policy can be, with LIBERO-PRO memorisation caveats. It is a direct comparator for the 12M claim.
+- **LiLo-VLA** ([arXiv 2602.21531](https://arxiv.org/pdf/2602.21531)): LIBERO-Long chains only 3-4 skills, and it proposes harder Long++ / Ultra-Long suites. A candidate harder board benchmark.
+- **AtomVLA** ([arXiv 2603.08519](https://arxiv.org/pdf/2603.08519v1)): subtask instructions with action-chunk scoring.
+- **TILDE** ([arXiv 2610.25376](https://arxiv.org/pdf/2610.25376)): teacher-in-the-loop distillation, already our takeover baseline.
