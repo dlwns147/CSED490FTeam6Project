@@ -2872,3 +2872,24 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
   - P-BCALL-2 collection 559 / 560 (last job running);
   - Q-Pi32 queued.
 - **Housekeeping:** no old processes.
+
+## Progress review 55 (2026-11-30 10:28 UTC; previous 07:28)
+**Settled in the last 3 h:**
+- **Q-Pi31 board ✓:** the language BC heads hold on the Pi (77.8, sim 81.1; +33 vs. board dagger2).
+- **P-BCALL-2 ✓ (a) on Object (+15) and LIBERO-10 (+25):** the all-family recipe generalises. The teacher gap stays large only on long-horizon LIBERO-10 (no-lift failures).
+
+**Interim:** P-BOARDGAP arm N.
+- The hybrid with real HEF features in the sim loop scores 48 / 100 (board 46, float sim 57); the lr head 45 / 75 so far (float sim 59).
+- If lr stays near 59, the **int8 encoder numerics** explain the mixed heads' board layout loss. Verdict when complete.
+
+**Constructive criticism:**
+1. **Raw-frame BC collection for the TurboVLA baseline is ~17 MB per episode** (≈ 10 GB in total, not the 1.4 GB I estimated). Disk has 183 GB free, so it is fine; it will be deleted after fine-tuning if the checkpoint reproduces.
+2. **If arm N confirms numerics,** the fix is principled and cheap: train mixed heads on HEF-quantised features (the board's own encoder output), i.e. quantisation-aware distillation. That is the next pre-registration.
+3. **Long-horizon (LIBERO-10) is the main remaining gap to the teacher** (24 points). Nothing in the current recipe targets it. A candidate to look up in recent work: subtask-segmented distillation.
+
+| Direction | Purpose | Decision | Criterion |
+|---|---|---|---|
+| arm N → Q-Pi32 | numerics; BCall on the board | GO | registered |
+| P-TURBO-BC | external baseline on the same data | GO (collection 47 / 280) | registered |
+| HEF-feature (quantisation-aware) training for mixed heads | fix the board layout gap | PROPOSE (pre-register if arm N confirms) | board 8 cm within 10 of sim |
+| LIBERO-10 long-horizon gap | the remaining teacher gap | RESEARCH (literature check next) | — |
