@@ -4796,3 +4796,8 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
   - That is the same 280 Spatial jobs, with raw frames at about 2.5 MB per episode (≈1.4 GB).
   - To be pre-registered when the GPUs free up after P-BCALL-2.
 [2026-11-30 07:39 UTC] **User re-sent the 24-hour goal** (same text). The window is now to ~2026-12-01 07:39 UTC. The board queue and hourly checks continue unchanged (running: Q-Pi31, P-BCALL-2; queued: arm N, Q-Pi32; proposed: TurboVLA-on-BC-data baseline).
+[2026-11-30 08:23 UTC] **Q-Pi31 verdict (real Pi, paraphrase-conditioned BC heads, 30 LIBERO-Plus language tasks × 3 init states = 90 episodes):**
+- **(a) board 77.8 vs. sim 81.1, −3.3 [−11.1, +3.3] → SUPPORTED** (within 10). Goal 82.2 (sim 80.0); LIBERO-10 73.3 (sim 82.2).
+- **(b) init state 0, board BClang vs. board dagger2 (Q-Pi28): 25 vs. 15 of 30, +33.3 [+13.3, +53.3].**
+- **Beyond success:** failures no-lift 4, after-lift 16 (sim 5 / 12); compute head 30.2 ms, round trip 74.1 ms.
+- **The language fix is board-confirmed:** paraphrase-conditioned distillation from π0.5's rollouts lifts the Pi policy on reworded instructions by a third of the tasks.
