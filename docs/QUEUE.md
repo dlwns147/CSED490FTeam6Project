@@ -4856,3 +4856,12 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
   - Our architecture's contribution is **efficiency**: 18× fewer parameters for −3 points, and it runs on the Pi at 30 ms per head call. TurboVLA on the Pi CPU was board-measured far slower and lost 30 points on Object for that reason (earlier board baseline).
   - This is the honest framing for the report.
 - **Cleanup:** the 6 GB of raw frames were deleted after the fine-tune; they are regenerable from `g302c.jobs`. The checkpoint `turbo_bcall.pth` is kept.
+[2026-11-30 12:22 UTC] **Q-Pi33 (pre-registered now, g304; starts after P-QAT step 1): the external baseline on the real Pi.** TurboVLA-BC (216M, fine-tuned on the same rollouts) runs its decision graph on the Pi 5 CPU (onnxruntime, Q-Pi9 path), hardware-in-the-loop timing (`--dauto`), on the 105 LIBERO-Plus Spatial tasks.
+- **Export check:** ONNX vs. torch max |Δaction| ≤ 9.5e-7 on three LIBERO-Plus-style instructions. TurboVLA pads text to 21 tokens, so the length is fixed.
+- `export_turbovla_pi.py` / `serve_turbovla_pi.py` now take `TV_CK` / `TV_OUT` (defaults unchanged). onnxruntime was added to the project venv on GS11 for the check.
+- **Rules:**
+  - **(a)** board BCall (Q-Pi32) − board TurboVLA-BC, paired by task, CI reported (sim: −2.9);
+  - **(b)** board TurboVLA-BC vs. its sim (85.7), reported;
+  - **(c)** board decision time of each policy (Pi ms per decision).
+- **The deployment question:** on the actual board, does the 18× smaller student keep pace with the 216M model trained on the same data?
+- The chain removes its ONNX copy from the Pi at the end.

@@ -8,7 +8,7 @@ sys.path.insert(0,'/SSD/dl_imp_vla/baselines/turbovla')
 from turbovla.evaluation.suite_policy import TurboVLAPolicy
 from turbovla.evaluation import policy as PM
 PORT=int(sys.argv[1]); torch.backends.mha.set_fastpath_enabled(False)
-pol=TurboVLAPolicy(ckpt_path='/SSD/huggingface/H-EmbodVis/TurboVLA/checkpoints/libero/turbovla_libero.pth',dinov3_path='/SSD/huggingface/local/dinov3-vitb16-arch',bert_path='/SSD/huggingface/google-bert/bert-base-uncased',device='cpu',precision='fp32',verbose=False,stats_path='/SSD/dl_imp_vla/baselines/turbovla/experiments/libero/configs/libero_all4_stats.json')
+import os; pol=TurboVLAPolicy(ckpt_path=os.environ.get('TV_CK','/SSD/huggingface/H-EmbodVis/TurboVLA/checkpoints/libero/turbovla_libero.pth'),dinov3_path='/SSD/huggingface/local/dinov3-vitb16-arch',bert_path='/SSD/huggingface/google-bert/bert-base-uncased',device='cpu',precision='fp32',verbose=False,stats_path='/SSD/dl_imp_vla/baselines/turbovla/experiments/libero/configs/libero_all4_stats.json')
 pi=socket.create_connection(('127.0.0.1',9913)); pi.setsockopt(socket.IPPROTO_TCP,socket.TCP_NODELAY,1); TXT={}
 def rd(c,n):
     b=bytearray()

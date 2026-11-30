@@ -5,7 +5,8 @@
 import sys,os,numpy as np,torch,json
 sys.path.insert(0,'/SSD/dl_imp_vla/baselines/turbovla')
 from turbovla.evaluation.suite_policy import TurboVLAPolicy
-OUT='/SSD/dl_imp_vla/q_pi9'; CK='/SSD/huggingface/H-EmbodVis/TurboVLA/checkpoints/libero/turbovla_libero.pth'
+# TV_OUT / TV_CK (P-TURBO-BC board run, 2026-11-30): export another (fine-tuned) checkpoint to another directory; defaults unchanged
+OUT=os.environ.get('TV_OUT','/SSD/dl_imp_vla/q_pi9'); CK=os.environ.get('TV_CK','/SSD/huggingface/H-EmbodVis/TurboVLA/checkpoints/libero/turbovla_libero.pth')
 pol=TurboVLAPolicy(ckpt_path=CK,dinov3_path='/SSD/huggingface/local/dinov3-vitb16-arch',bert_path='/SSD/huggingface/google-bert/bert-base-uncased',device='cpu',precision='fp32',verbose=False,
                    stats_path='/SSD/dl_imp_vla/baselines/turbovla/experiments/libero/configs/libero_all4_stats.json')
 M=pol.model.eval()
@@ -36,5 +37,6 @@ with torch.no_grad():
 P,S,R,R2=map(np.concatenate,(P,S,R,R2)); print('Decision vs full model forward max abs',float(np.abs(R-R2).max()),'scale',float(np.abs(R2).mean()),'pix',P.shape,flush=True)
 np.savez(f'{OUT}/ref.npz',pix=P,state=S,tt=tt.numpy(),kpm=kpm.numpy(),sam=sam.numpy(),ref=R)
 np.savez(f'{OUT}/text.npz',**{f'tt{i}':v[0] for i,v in enumerate(TXT.values())},**{f'kpm{i}':v[1] for i,v in enumerate(TXT.values())},**{f'sam{i}':v[2] for i,v in enumerate(TXT.values())}); json.dump(list(TXT.keys()),open(f'{OUT}/text_index.json','w'))
-torch.onnx.export(D,(torch.as_tensor(P[:1]),torch.as_tensor(S[:1]),tt,kpm,sam),f'{OUT}/turbovla_decision_text.onnx',input_names=['pix','state','tt','kpm','sam'],output_names=['act'],opset_version=17)
+torch.onnx.export(D,(torch.as_tensor(P[:1]),torch.as_tensor(S[:1]),tt,kpm,sam),f'{OUT}/turbovla_decision_text.onnx',input_names=['pix','state','tt','kpm','sam'],output_names=['act'],opset_version=17,
+                  dynamic_axes=({'tt':{1:'L'},'kpm':{1:'L'},'sam':{1:'L',2:'L'}} if os.environ.get('TV_DYNTXT') else None))  # TV_DYNTXT=1: variable instruction length (LIBERO-Plus)
 print('onnx written',os.path.getsize(f'{OUT}/turbovla_decision_text.onnx')/1e6,'MB',flush=True)
