@@ -2901,3 +2901,11 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
   - P-TURBO-BC raw collection 248 / 280 jobs, 363 successful episodes;
   - SSD 179 GB free.
 - **Housekeeping:** no old processes.
+
+### Tick 2026-11-30 12:28 UTC
+- **P-TURBO-BC:** the same perturbed-teacher data lifts TurboVLA (216M) to 85.7; our 12M BCall is 82.9 (−2.9 [−11, +6]). The gain is the data recipe's, and our contribution is efficiency. Q-Pi33 (TurboVLA-BC on the Pi CPU) is queued.
+- **Running:**
+  - Q-Pi32 board 79 / 105 (interim 75 / 79, no verdict);
+  - P-CAP (LIBERO-10 capacity probe) training;
+  - queued on the board: P-QAT step 1 → Q-Pi33.
+- **Housekeeping:** 6 GB of raw frames deleted after the fine-tune; no old processes.
