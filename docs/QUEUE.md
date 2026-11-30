@@ -4909,3 +4909,4 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
   - **(b)** BCDAG − BCall, CI reported;
   - **(c)** grasp-retry loops: mean closes in no-lift failures, BCDAG vs. BCMORE.
 - **Prediction:** (a) holds. Unlike viewpoint / appearance, here the student's own failure states are off the teacher's distribution.
+- [13:23] **P-QAT step 1 complete:** 2,448 paired frames (10 LIBERO-10 tasks × 3 episodes, rand 8 cm shifts). int8 − float residual: per-channel sd mean 0.057 (feature sd 0.966, i.e. 5.9%), |bias| mean 0.005. Noise model saved (`turbo_ft/hef_noise.npz`); the hybqat head is training. Q-Pi33 (TurboVLA-BC on the Pi CPU) has started on the board.
