@@ -2820,3 +2820,12 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 | Q-Pi30 / Q-Pi31 | combined task and language heads on the board | GO (queued / running) | registered |
 | P-BOARDGAP T / N | cause of the board layout gap | GO | (a) / (b) registered |
 | P-BCALL | single product head | GO (collection 242 / 280) | BCall − dagger2 CI > 0; vs. π0.5 lower bound > −10 |
+
+### Tick 2026-11-30 05:28 UTC
+- **P-BOARDGAP arm T ✗:** board timing does not explain the board layout gap; arm N (encoder numerics) is queued.
+- **P-BCALL ✓ (a):** one all-family BC head 82.9 vs. dagger2 52.4 vs. π0.5 90.5 on 105 LIBERO-Plus tasks; (b) strict ✗ (−7.6 [−13, −2]).
+- **Running:**
+  - Q-Pi30 board 8 / 20;
+  - P-BCALL-2 collection 28 / 560;
+  - queued on the board: Q-Pi31 → arm N → Q-Pi32 (BCall on the Pi).
+- **Housekeeping:** GPUs on P-BCALL-2 servers; no old processes.
