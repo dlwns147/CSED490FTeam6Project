@@ -2759,3 +2759,31 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
   - P-BCLANG collection Goal 150 / 150, LIBERO-10 6 / 150.
 - No verdicts (no complete arms).
 - **Housekeeping:** GPUs busy (8 π0.5 servers + sims); no old processes.
+
+## Progress review 52 (2026-11-30 01:28 UTC; previous 22:28)
+**Settled in the last 3 h:**
+- **Q-Pi28 board ✓:** LIBERO-Plus language on the Pi = sim (65 vs. 68; π0.5 90). All seven LIBERO-Plus categories have now been run on the board.
+- **P-HYB2 ✗,** plus a correction: my layout comparator was wrong. In sim, mixed rounds do not lose layout on LIBERO-10.
+- **P-COMB ✓ (a):**
+  - the viewpoint fix survives rotation + belt (+ noise), +36 / +38;
+  - **failures compose independently** (no significant interaction for any properly measured head), so combined-condition success is predictable;
+  - single-factor viewpoint heads beat every mixed head under the combination.
+
+**Constructive criticism:**
+1. **Several of my predictions failed this block:**
+   - "DAgger edge for appearance" (BC won);
+   - "layout needs dose" (wrong comparator);
+   - "P-PHASE generalises" (it did not).
+   
+   The pre-registration caught each one. The lesson: derive comparators from the *same suite and cell* before writing a rule; I added this to my own checklist.
+2. **The independence finding is the most generalisable result of the block.** It is still sim-only. Q-Pi30 (queued) tests it on the board, where decision delay interacts with belt motion.
+3. **Language:** P-BCLANG tests whether paraphrase-conditioned BC narrows the 25-point gap to π0.5. My prior is a small effect (frozen CLIP). If (a) fails, the honest conclusion is that a Pi-scale student needs a better text encoder, not more data.
+
+**Interim (no verdicts):** Q-Pi29 board 16 / 40 jobs. P-BCLANG collection 291 / 300.
+
+| Direction | Purpose | Decision | Criterion |
+|---|---|---|---|
+| Q-Pi29 | hybrid head on the board | GO | (a) 8 cm within 10 of sim; (b) 30° > board mix |
+| Q-Pi30 | combined perturbation on the board | GO (queued) | within 10 of sim 50 |
+| P-BCLANG | language via paraphrase BC | GO (collection ending) | BClang − BCbase CI > 0 |
+| Text-encoder cost on the Pi (CLIP RN50 text on the Pi CPU) | deployment completeness for new instructions | NEEDS USER OK (open_clip install on the Pi) | measure ms per instruction |
