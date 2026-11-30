@@ -4910,3 +4910,9 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
   - **(c)** grasp-retry loops: mean closes in no-lift failures, BCDAG vs. BCMORE.
 - **Prediction:** (a) holds. Unlike viewpoint / appearance, here the student's own failure states are off the teacher's distribution.
 - [13:23] **P-QAT step 1 complete:** 2,448 paired frames (10 LIBERO-10 tasks × 3 episodes, rand 8 cm shifts). int8 − float residual: per-channel sd mean 0.057 (feature sd 0.966, i.e. 5.9%), |bias| mean 0.005. Noise model saved (`turbo_ft/hef_noise.npz`); the hybqat head is training. Q-Pi33 (TurboVLA-BC on the Pi CPU) has started on the board.
+[2026-11-30 14:21 UTC] **P-QAT rule (b), float-sim no harm** (hybqat vs. hyb, same data, measured int8 noise on half the samples):
+- 8 cm: 52 vs. 57, −5 [−17, +7];
+- 30°: 53 vs. 63, −10 [−23, +2];
+- 10 cm/s: 67.5 vs. 66.5, +1 [−6, +8.5].
+- **→ NOT SUPPORTED** (lower bounds below −5 on two cells; point estimates lower). The injected noise costs float performance on the perturbed cells.
+- Rule (a) (HEF features in the loop at 8 cm, ≥ 56) runs after Q-Pi33, as registered. If (a) fails too, Gaussian per-channel noise is the wrong error model: the int8 error is structured, correlation 0.998 but spatially patterned. The principled next step would then be training directly on HEF-encoded features rather than a noise surrogate.
