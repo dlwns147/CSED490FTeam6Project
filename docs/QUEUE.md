@@ -4731,3 +4731,15 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
   - **(b)** BCall − π0.5, CI reported. "Approaches the teacher" if the lower bound is > −10;
   - **(c)** per category, reported.
   - Prediction: gains on camera, noise, background and language; little on light and robot init.
+[2026-11-30 04:25 UTC] **Q-Pi29 verdicts (real Pi, LIBERO-10, the P-HYB head, 100 episodes per cell):**
+- **(a) 8 cm: board 46 vs. sim 57, −11 [−21, −2] → NOT SUPPORTED** (outside 10). The board deficit at 8 cm reproduces for the hybrid (board mix −8 in Q-Pi23). It is therefore not specific to the DAgger mix.
+- **(b) 30°: board hyb 61 vs. board mix 47, +14 [+3, +26] → SUPPORTED.** Board = sim at 30° (−2).
+- **(c) vs. board single-factor heads:** 8 cm −20 [−30, −10] vs. lr (66); 30° −5 [−21, +10] vs. BCvp (66).
+- **Beyond success, 8 cm, board vs. sim:**
+  - failed lifts 21 vs. 13, place 10 vs. 5; no-close 17 vs. 18; first close at the old position 36% vs. 38%;
+  - so the extra board failures happen *after* the hand reaches the right object, in grasp execution.
+  - Board timing does not differ between the heads: 2-step decisions 22% (hyb), 18% (mix), 21% (lr); round trip 73 ms for all three.
+- **Reading:**
+  - Mixed heads lose ~10 points at 8 cm on the board, in grasping, while the single-factor lr head *gains* on the board (+7). With equal latency, the difference is in the heads, not the board path.
+  - One hypothesis: the int8 encoder's small feature shifts matter more for a head whose layout behaviour rests on a quarter of the data. Not tested; it would need the board-vs-sim feature-shift probe of Q-Pi12/13.
+- **For deployment:** at layout shifts, use the single-factor lr head; at rotation, the hybrid and BC heads hold on the board.
