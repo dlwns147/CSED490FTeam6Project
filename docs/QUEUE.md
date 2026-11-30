@@ -4795,3 +4795,4 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
   - `ft_turbovla.py` trains on raw images (`--rec_raw` episodes), while our BC rounds store only our encoder's features. So the baseline needs a re-collection with `--rec_raw` under `--takeover 0,0` (π0.5 drives; successful episodes are kept, as in TurboVLA's own self-imitation fine-tuning).
   - That is the same 280 Spatial jobs, with raw frames at about 2.5 MB per episode (≈1.4 GB).
   - To be pre-registered when the GPUs free up after P-BCALL-2.
+[2026-11-30 07:39 UTC] **User re-sent the 24-hour goal** (same text). The window is now to ~2026-12-01 07:39 UTC. The board queue and hourly checks continue unchanged (running: Q-Pi31, P-BCALL-2; queued: arm N, Q-Pi32; proposed: TurboVLA-on-BC-data baseline).
