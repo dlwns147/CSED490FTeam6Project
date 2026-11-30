@@ -4998,3 +4998,19 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
   - **(a)** board within 10 of sim (57.1);
   - **(b)** board − sim π0.5 (81.0), CI reported;
   - **(c)** grasp-retry loops (closes per no-lift failure) on the board vs. sim (11.7).
+[2026-11-30 23:34 UTC] **P-DYN verdicts (LIBERO Spatial, moving belt 10 cm/s, 200 episodes per arm):**
+
+| Arm | Success | Median lift time | Median steps | Never-close failures |
+|---|---|---|---|---|
+| BCall 12M, async, delay 2 | 64.5 | step 49 | 119 | 24 |
+| TurboVLA-BC 216M, sync, delay 25 (its board latency) | 61.0 | step 144 | 396 (275 hold steps) | 33.5 |
+| TurboVLA-BC, sync, delay 0 (server GPU) | 69.5 | step 51 | 116 | 22 |
+
+- **(a) BCall − TurboVLA-BC d 25: +3.5 [−4.0, +11.5] → NOT SUPPORTED.**
+- **(b) TurboVLA-BC d 0 − d 25: +8.5 [+1.0, +17.0].** Its own latency costs it 8.5 points on the moving belt, all in never-closing failures (22 → 33.5) on a target that moved during the waits.
+- **Reading, honest:**
+  - At board latency the large model loses its server-side 5-point edge and lands level with the 12M student. Our student keeps its success at 1 / 16 the latency, and a 3× shorter wall time (lift at step 49 vs. 144).
+  - Latency does matter: it costs the large model significantly.
+  - But at 10 cm/s, with TurboVLA's sync protocol (the arm holds while computing), the cost is not big enough to make the small model better.
+- **For the report:** efficiency at equal success, not a capability win, on dynamic tasks at this speed.
+- The TurboVLA servers were stopped by the chain.
