@@ -4944,3 +4944,9 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
   - **(a)** MEM − BCall, CI > 0;
   - **(b)** closes per no-lift failure (BCall 11.7) and no-lift count, reported;
   - **(c)** no harm at 10 cm/s on standard LIBERO-10 vs. BCall, lower bound > −5.
+[2026-11-30 18:28 UTC] **P-MEM rule (a) (105 LIBERO-10 tasks): MEM 61.9 vs. BCall 57.1, +4.8 [−3.8, +13.3] → NOT SUPPORTED.**
+- **(b):** no-lift 24 vs. 26; closes per no-lift failure 9.1 vs. 11.7; after-lift failures 16 vs. 19.
+- (c) (10 cm/s) is finishing.
+- **Pattern across four LIBERO-10 interventions:** a 2-3× head (+6 / +7), DAgger (+5), more BC (+5) and a stage memory (+5) each give about +5, none significant, and none touches the 24-point gap to π0.5.
+- **Most likely cause:** the student's perception of LIBERO-10's scenes (two-object, long-horizon kitchens / living rooms), i.e. the 9.5M x4dn3 encoder's 7×7 grid. Not the head, the data or the memory.
+- **Principled test, proposed:** the encoder-upgrade arm with the same BCall data and the 14×14 grid (`--feat rn50l3`). It requires re-encoding the BC frames, so the raw frames would have to be re-collected. Cost: ~3 h of π0.5. To pre-register when the board / GPU queue allows.
