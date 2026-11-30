@@ -60,6 +60,7 @@ a.add_argument('--cf_teacher',type=int,default=0); a.add_argument('--cf_label',t
 # --cf_near CM (P-CFQ2): use the counterfactual only while the hand is more than CM cm (xy) from the target, and fall back to the real
 # observation when the IK residual exceeds 1 mm (unreachable shift); 0 = always (P-CFQ step H behaviour)
 a.add_argument('--cf_near',type=float,default=0.0)
+a.add_argument('--feat_pair',default='')
 a.add_argument('--frames_every',type=int,default=4); a.add_argument('--frames_wrist',type=int,default=0)
 a.add_argument('--belt',default='tri'); a.add_argument('--tau',type=float,default=1.0); a.add_argument('--vset',default=''); a.add_argument('--rec',default=''); a.add_argument('--frames',default=''); a.add_argument('--probe',type=int,default=0); a.add_argument('--hgap',type=int,default=1); a.add_argument('--inpaint',type=int,default=0); a.add_argument('--safe',type=int,default=0); a.add_argument('--ens',type=float,default=-1); a.add_argument('--bid',type=int,default=0); a.add_argument('--grel',type=float,default=0); a.add_argument('--dauto',type=int,default=0); a.add_argument('--pnoise',type=float,default=0); a.add_argument('--pblur',type=float,default=0); a.add_argument('--pbright',type=float,default=1.0); a.add_argument('--pi',default=''); a.add_argument('--ff',type=float,default=0); a.add_argument('--trace',type=int,default=0); a.add_argument('--resid',default=''); a.add_argument('--rclip',type=float,default=0.5); a.add_argument('--explore',type=float,default=0); a.add_argument('--rlrec',default=''); a.add_argument('--gspeed',type=float,default=1.0); a.add_argument('--rport',type=int,default=9920); a.add_argument('--from_start',type=int,default=0); a.add_argument('--paraphrase',default=''); a.add_argument('--rec_raw',default=''); a.add_argument('--oclose',type=int,default=0); a.add_argument('--retry',type=int,default=0); a.add_argument('--fresh',type=int,default=0); a.add_argument('--label_rport',type=int,default=0); a.add_argument('--move_obj',default=''); a.add_argument('--feat_rport',type=int,default=10310); a.add_argument('--rt_w',type=float,default=0.0045); a.add_argument('--oc_r',type=float,default=0.06); a.add_argument('--oc_z',type=float,default=0.055); a.add_argument('--rec_raw_vmax',type=float,default=7.5); a.add_argument('--rmd',default=''); a.add_argument('--mblur_ms',type=float,default=0.0); a.add_argument('--lab_camfx',type=int,default=0); a.add_argument('--takeover',default=''); a.add_argument('--head_ens',default=''); a.add_argument('--mblur_k',type=int,default=5); a.add_argument('--rmd_every',type=int,default=4); A=a.parse_args()
 _dev_req=A.dev
@@ -145,6 +146,13 @@ class SpP:
             for k in ['observation.images.image','observation.images.image2']:
                 x=torch.nn.functional.interpolate(o[k].float(),size=(224,224),mode='bicubic',align_corners=False,antialias=True).clamp(0,1)
                 u=(x*255).round().byte().permute(0,2,3,1).numpy()[0]; y=s.npu.embed(u).reshape(49,64); y=((y-s.Mp['mx'])@s.Mp['W']+s.Mp['my']) if s.Mp is not None else y; r.append(torch.tensor(y/s.C['Is'],dtype=torch.float32)[None])
+            if A.feat_pair:
+                # --feat_pair FILE (P-QAT, 2026-11-30): also compute the float trunk features of the same frames and keep (HEF, float) pairs
+                with torch.no_grad():
+                    fl=[]
+                    for k in ['observation.images.image','observation.images.image2']:
+                        im_=camfx(o[k].float()); h=s.trunk(s.prep(im_)).float(); h=h.permute(0,2,3,1).reshape(1,-1,h.shape[1]); fl.append(((h-s.mu)@s.P/s.C['Is']).cpu())
+                FP.append((torch.stack(r,1).numpy()[0].astype(np.float16),torch.stack(fl,1).numpy()[0].astype(np.float16)))
             return torch.stack(r,1).to(dev)
         with torch.no_grad():
             for k in ['observation.images.image','observation.images.image2']:
@@ -297,7 +305,7 @@ if A.probe: exec(open(os.environ.get('PROBE','/NAS/SJ/POSTECH/dl_imp/project/rt_
 noop_safe=np.zeros((1,7)); noop_safe[0,6]=-1.0; clear=[]; DD=[]
 FF_GAIN=0.0127  # measured: OSC moves the hand 0.0127 m per step per unit of action (steady state, linear 0.05-0.2)
 dt=R.control_timestep; rows=[]; t0=time.time(); w.init_state_id=A.init0
-RL=dict(img=[],st=[],a0=[],act=[],ep=[],t=[]); REC=dict(F=[],st=[],act=[],ep=[]); FR=[]; vset=[float(x) for x in A.vset.split(',')] if A.vset else None
+FP=[]; RL=dict(img=[],st=[],a0=[],act=[],ep=[],t=[]); REC=dict(F=[],st=[],act=[],ep=[]); FR=[]; vset=[float(x) for x in A.vset.split(',')] if A.vset else None
 CAMTH=[]
 for ep in range(A.eps):
     # --noise_seed K (2026-11-27): shift only the torch stream (our head's flow noise); the scene, belt and numpy streams stay as for K = 0
@@ -579,6 +587,7 @@ for ep in range(A.eps):
     # poi: LIBERO-Goal's objects of interest include fixture regions (no body), skipped (2026-11-28 fix)
     if A.trace: rows[-1].update(rise={k_:round(OZ[k_]-OZ0[k_],4) for k_ in OZ0},first_close=FCL,target=name,tr=TR,poi={k:[round(float(x),4) for x in R.sim.data.body_xpos[R.obj_body_id[k]]] for k in R.obj_of_interest if k in R.obj_body_id},z0=round(float(z0),4))
 if A.rlrec: np.savez(A.rlrec,img=np.stack(RL['img']),st=np.stack(RL['st']),a0=np.stack(RL['a0']),act=np.stack(RL['act']),ep=np.array(RL['ep']),t=np.array(RL['t']),ok=np.array([r['ok'] for r in rows]),excl=np.array([r['t_lift'] is not None and r['t_lift']<30 for r in rows]),task=A.task,desc=desc)
+if A.feat_pair and FP: np.savez(A.feat_pair,hef=np.stack([x[0] for x in FP]),flt=np.stack([x[1] for x in FP]))
 if A.rec: np.savez(A.rec,**({'lbl':np.stack(REC['lbl'])} if REC.get('lbl') else {}),**({k:np.stack(REC[k]) for k in ('rF','rlbl','rix','rd')} if REC.get('rF') else {}),**({'tk':np.array(REC['tk'])} if REC.get('tk') else {}),**({'tg':np.stack(REC['tg'])} if REC.get('tg') else {}),**({'lbl2':np.stack(REC['lbl2']),'l2t':np.array(REC['l2t'])} if REC.get('lbl2') else {}),**({k:np.stack(REC[k]) for k in ('xq','tq','vq','aq')} if REC.get('vq') else {}),F=np.stack(REC['F']),st=np.stack(REC['st']),act=np.stack(REC['act']),ep=np.array(REC['ep']),ok=np.array([r['ok'] for r in rows]),task=A.task)
 if A.frames: np.savez_compressed(A.frames,fr=np.stack(FR),ok=rows[0]['ok'],t_ok=rows[0]['t_ok'] or -1)
 A.dev=_dev_req; json.dump(dict(args=vars(A),desc=desc,pi_ms=getattr(P,'ms',None),rows=rows,rate=float(np.mean([r['ok'] for r in rows]))),open(A.out,'w')); print('RATE',np.mean([r['ok'] for r in rows]))
