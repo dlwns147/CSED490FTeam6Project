@@ -4893,3 +4893,19 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
   - With the encoder unchanged, the information hypothesis (the stage / progress signal of the related work, or a longer history than 2 frames) is next. The student sees 2 frames; π0.5 sees 1 frame but has a 3B VLM.
 - **Next (proposal, to pre-register):** a stage-conditioned student. Subtask index from the BC rollouts (gripper open → close → open segments) as an extra input token, with π0.5's segmentation as the target. Training only; at test time the student predicts its own stage.
 - [13:11] **P-QAT step 1 check:** paired HEF / float features (first file): the int8 feature error has sd 0.059 vs. feature sd 0.93 (6%), correlation 0.998, mean |bias| 0.016. It is small, yet enough to cost the mixed head 9 points at 8 cm. Step 2 is queued (`g306.sh`): fit a per-view, per-channel Gaussian; retrain the hybrid with `--feat_noise` (p 0.5); float no-harm cells now; HEF-in-the-loop 8 cm after Q-Pi33.
+[2026-11-30 13:12 UTC] **Diagnosis of the LIBERO-10 gap (BCall vs. π0.5, 105 tasks, traces):**
+- **BCall's 26 no-lift failures are grasp-retry loops:** 11.7 gripper closes per episode, against 2.7 in BCall's successes and 3.2 in π0.5's own (6) no-lift failures.
+- **The closes happen far from the tracked object:** median xy 21 cm, 92% beyond 4 cm. In multi-object LIBERO-10 tasks the tracked object is not always the one being grasped, so this is a coarse measure.
+- **Reading:** the student falls into closed-loop retry states that π0.5's own rollouts never visit. That is a coverage problem, which is the textbook case for on-policy data. It fits P-CAP: capacity did not help.
+
+**P-BCDAG (pre-registered now, g307; GPUs idle): one DAgger round on top of the BC head, for LIBERO-10.**
+- **Arms (equal data):**
+  - **BCDAG:** 140 jobs driven by the BCall L10 head (no takeover), all-family LIBERO-Plus tasks (even ids, new seeds), π0.5 labels;
+  - **BCMORE (control):** the same 140 jobs, π0.5-driven (more BC).
+  - Each is added to BCall's data (r1 + r2 + bcall_L10) and trained with exact instructions.
+- **Eval:** the 105 LIBERO-10 tasks.
+- **Rules:**
+  - **(a)** BCDAG − BCMORE, CI > 0 (on-policy labels beat the same amount of teacher data);
+  - **(b)** BCDAG − BCall, CI reported;
+  - **(c)** grasp-retry loops: mean closes in no-lift failures, BCDAG vs. BCMORE.
+- **Prediction:** (a) holds. Unlike viewpoint / appearance, here the student's own failure states are off the teacher's distribution.
