@@ -4977,3 +4977,13 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
   - deploy single-factor heads, which are already int8-robust (lr: board 66 ≥ sim 59).
 - For the report: "mixed heads are int8-sensitive; use per-perturbation heads on the board."
 - Q-Pi34 (BCall Object on the board) starts now.
+[2026-11-30 21:28 UTC] **P-DYN (pre-registered now, g310; GPUs idle): does the board latency gap decide a dynamic task?** Same training data, the two policies at their board-measured latencies (Q-Pi33).
+- **Task:** LIBERO Spatial, moving belt 10 cm/s (rel 0.03, grel 0.06), seeds 5000-8000 × 10 tasks × 5 = 200 episodes each.
+- **Arms:**
+  - BCall (12M), async, delay 2 steps, as on the board;
+  - TurboVLA-BC (216M), TurboVLA's sync protocol with delay 25 steps (its Q-Pi33 median), the world moving during the wait;
+  - TurboVLA-BC at delay 0 (a server-GPU reference).
+- **Rules:**
+  - **(a)** BCall − TurboVLA-BC (d 25), CI > 0: at board latency the large model loses on a moving target;
+  - **(b)** TurboVLA-BC d 0 − d 25, CI reported (the cost of latency itself).
+- **Beyond success:** final hand-target offset at close, reaction lag.
