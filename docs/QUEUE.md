@@ -4987,3 +4987,9 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
   - **(a)** BCall − TurboVLA-BC (d 25), CI > 0: at board latency the large model loses on a moving target;
   - **(b)** TurboVLA-BC d 0 − d 25, CI reported (the cost of latency itself).
 - **Beyond success:** final hand-target offset at close, reaction lag.
+[2026-11-30 22:47 UTC] **Q-Pi34 verdict (real Pi, BCall Object head, 105 LIBERO-Plus Object tasks):**
+- **(a) board 81.0 vs. sim 79.0, +1.9 [−4.8, +8.6] → SUPPORTED.**
+- **(b) board − sim π0.5 (88.6): −7.6 [−14.3, −1.0].** Below the teacher on Object, unlike Spatial; dagger2 63.8, TurboVLA 60.0 (sim) on the same tasks.
+- **Per category** (board / sim / π0.5, of 15): background 13 / 15 / 15, camera 12 / 11 / 13, language 12 / 12 / 13, light 14 / 15 / 15, **layout 9 / 8 / 13**, robot 10 / 8 / 11, noise 15 / 14 / 13. Most of the teacher gap is in layout (added distractors).
+- **Failures:** no-lift 12, after-lift 8. Compute: head 31.0 ms, round trip 75.7 ms; 25% two-step decisions.
+- **The recipe holds on the board on two suites:** Spatial 86.7 (teacher 90.5, n.s.) and Object 81.0 (teacher 88.6, −7.6).
