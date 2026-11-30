@@ -4699,3 +4699,17 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
   - **(a)** board within 10 of sim (50);
   - **(b)** board − the independence prediction from the *board* single-perturbation values (BCvp 30° = 66 on the board; 10 cm/s and unperturbed from sim), reported.
 - This tests whether the multiplicative rule transfers to hardware, where the moving belt also stresses the board's decision delay.
+[2026-11-30 02:05 UTC] **P-BCLANG verdict (30 held-out LIBERO-Plus language tasks, Goal + LIBERO-10, 3 init states each; task-cluster bootstrap):**
+- **(a) BClang 81.1 vs. BCbase 61.1, +20.0 [+5.6, +35.6] → SUPPORTED.**
+  - Goal: 80.0 vs. 55.6 (+24.4);
+  - LIBERO-10: 82.2 vs. 66.7 (+15.6).
+  - Same teacher rollouts in both heads; only the instruction text used in training differs.
+- **(b) init state 0 vs. the earlier references** (of 15): Goal BClang 14, BCbase 9, dagger2 8, **π0.5 12**; LIBERO-10 BClang 12, BCbase 9, dagger2 8, π0.5 14. **On Goal the 12M student now exceeds its 3B teacher on paraphrased instructions** (n 15, descriptive).
+- **Generalisation check:** none of the 30 evaluation instructions appears verbatim among the 294 training paraphrases, so the gain is on *unseen* phrasings.
+- **Failures:** BClang no-lift 5, after-lift 12; BCbase 16 / 19 (90 episodes each). Paraphrase conditioning removes failed lifts, i.e. the student now executes the intended task instead of a wrong one.
+- **My prediction (small effect, frozen CLIP limits it) was wrong.** The frozen sentence embedding carries enough of the paraphrase; what was missing was training on paraphrased *text* with teacher actions. This is perturbed-teacher distillation applied to the language channel.
+
+**Q-Pi31 (pre-registered now, g295; starts after Q-Pi30): the BClang heads on the real Pi**, the same 30 tasks × 3 init states (90 episodes), extended text table (40 + 30 evaluation instructions, `g295_names.json`).
+- **Rules:**
+  - **(a)** board within 10 of sim (81.1);
+  - **(b)** board BClang − board dagger2 (Q-Pi28, init state 0), CI reported.
