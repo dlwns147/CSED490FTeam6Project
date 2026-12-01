@@ -5146,3 +5146,18 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
 - **Cells per arm:** 40 Object position-swap cells (`--swappos 1`, tasks 0-9 × 4, seed 5000 as g265) + 10 nominal cells (seed 7500).
 - **Gate (task-cluster bootstrap, 20k draws, seed 20261201):** O − C′ ≥ +30 on the swap cells with CI lower bound > 0, and O loses at most one nominal success vs. C′. Fail → the primitive is not portable even with correct roles; the learned binder (arm I) is not built. Pass → arm I (instruction × object-slot binding, no oracle) is pre-registered next.
 - **Reported beyond success:** first-close object identity (target vs. swapped-in), hand-to-target distance at first close, destination error after the lift; d3 (g265) on the same swap cells for reference (0 / 100 there).
+[2026-12-01 07:52 UTC] **P-CAMF verdict (g317 complete; LIBERO-10, B = base-frame BCVP head, O = true-extrinsic camera-frame head, equal data; task-cluster bootstrap, 20k draws, seed 20261201):**
+
+| cells | B | O | O − B [95% CI] |
+|---|---|---|---|
+| 30° orbit + random belt (40) | 47.5 | 52.5 | +5.0 [−12.5, +25.0] |
+| random orbit ±30°, still (20) | 80.0 | 75.0 | −5.0 [−20, +10] |
+| **shifted, pooled (60)** | | | **+1.7 [−11.7, +16.7]** |
+| nominal (10) | 100 | 100 | 0 losses |
+
+- **Gate ✗** (needs ≥ +15 with CI > 0). The coordinate-gauge explanation of the camera residual is **rejected**: even with the true camera rotation, camera-frame actions and state do not help. Arm S (self-identification from arm motion) is not built; the merged camera card is closed.
+- **Beyond success:**
+  - The base-frame head already compensates most of the 30° rotation on approach: median direction error of the first 16 steps of hand motion vs. the hand→object vector 18.4° (O 14.8°), against 12° on nominal cells. A head that ignored the rotation would be ~30° off.
+  - Hand-object distance at the first close is the same (3.9 vs. 4.4 cm), and the first close comes at the same step (48-49).
+  - Failures are mostly after the lift (B 14, O 12 of 40 compound cells; 7 / 7 before the lift).
+- **Reading:** the remaining camera loss happens in grasp execution and transport, not in the approach geometry. Consistent with P-HEADSIM (camera 53 vs. 69 for π0.5) and the board headline, where the student's extra failures are also after the lift.
