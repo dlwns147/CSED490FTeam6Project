@@ -3233,3 +3233,18 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 
 ### Tick 2026-12-01 15:28 UTC
 - P-REF: first audit failed on grasp style (fidelity passed 200 / 200 lifts, 197 / 200 placements); Codex round 11 approved one amended audit; expert style-matched on the dev block and frozen (commit 52c278d); amended audit g337 running (init 15-19). Q-1STEP-PI stage 1 on the Pi 51 / 210. No errors.
+
+## Progress review 65 (2026-12-01 16:17 UTC; previous 13:17)
+**Verdicts since 13:17:**
+- **P-INFO stage A ✗** (a 4 cm task-object shift costs −5.0 [−11.7, +1.7]; the student's low local response is not an actionable bottleneck under this assay; stopped).
+- **P-XINST (board) ✗ for both heads:** BCall and dagger2 Object heads lift the named object 55% / 30% (original / swapped layout) and make the correctly directed switch in 1 / 20 pairs; ~70% of first lifts go to the trained target's slot. Language-robustness scores of these students are not grounding.
+- **P-REF closed at qualification:** the privileged scripted expert executes the factorial name × layout task near-perfectly (200 / 200 named first lifts, g334) but failed the grasp-style gate; the one amended, style-matched expert (Codex round 11) passed style and failed named-B fidelity (alphabet soup). No student was trained.
+- **Q-1STEP-PI stage 0 PASS** earlier; stage 1 running on the Pi (68 / 210), with head and HEF SHA-256 matched on both machines.
+
+**Codex rounds 8-12:** every proposal of mine was revised or narrowed before running (P-INFO behaviour gate, P-XINST wording, P-REF style gate and its single amendment). Round 12 recommended consolidation: **Q-Pi39**, a fresh-panel replication of the Spatial board headline on 210 never-used LIBERO-Plus variants (sim arm 183 / 210 running; board arm after stage 1).
+
+| Direction | Purpose | Status | Criterion |
+|---|---|---|---|
+| Q-1STEP-PI stage 1 | deployable faster setting on the Pi | GO (running) | NFE1 − NFE4 CI lower bound > −5 |
+| Q-Pi39 | does 84.8% survive unseen variants | GO (sim running, board next) | board CI lower bound > 79.76% |
+| P-REF / P-INFO / P-TANGENT / destination / int8 / camera / NFE scheduling | — | NO-GO | gates failed or teacher-bounded |
