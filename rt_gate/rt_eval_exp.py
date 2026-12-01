@@ -113,6 +113,8 @@ class GlobalP:
         f=[s.feat(o1),s.feat(o0)]; st=[(o['observation.state']-s.sm)/s.ss for o in (o1,o0)]
         pl=s.p.act(torch.stack(f,1),torch.stack(st,1),s.txt,steps=A.nfe)
         return ((pl[0]+1)/2*(s.amax-s.amin)+s.amin).numpy()
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import camframe as CF
+CAMF=dict(R=None,L=None)  # per-episode camera rotation for --camframe heads (set after each reset)
 class SpP:
     H=16
     def __init__(s):
@@ -170,7 +172,8 @@ class SpP:
             for j in range(A.nfe): X.append(a[0].cpu().numpy().copy()); a=a+dt*s.p.vel(img,S_,s.txt,a,torch.full((1,),j*dt,device=dev))
         return np.stack(X),np.arange(A.nfe,dtype=np.float32)/A.nfe,a[0].cpu().numpy()
     def plan(s,o1,o0,f=None,pre_a=None,ref=None):
-        st=[((o['observation.state']-s.sm)/s.ss).to(dev) for o in (o1,o0)]; f=f or (s.feat(o1),s.feat(o0))
+        _so=lambda o:(torch.tensor(CF.state_to_cam(o['observation.state'].numpy(),CAMF['R'],CAMF['L']),dtype=torch.float32) if CAMF['R'] is not None else o['observation.state'])  # --camframe heads: camera-relative state
+        st=[((_so(o)-s.sm)/s.ss).to(dev) for o in (o1,o0)]; f=f or (s.feat(o1),s.feat(o0))
         if s.C.get('stage'):  # P-MEM: completed grasp-release cycles of this episode (from the executed gripper commands), one-hot 0 / 1 / 2+
             _oh=torch.zeros(1,3,device=dev); _oh[0,min(STG['n'],2)]=1; st=[torch.cat([x.to(dev).reshape(1,-1),_oh],1) for x in st]
         img,S_=torch.stack(list(f),1),torch.stack(st,1)
@@ -224,7 +227,10 @@ class SpP:
                 kp=s.p.cam(img)[...,:64].cpu()  # (1, 2 times, 2 cams, 64)
                 phi=torch.cat([kp[0,0].flatten(),10*(kp[0,0]-kp[0,1]).flatten(),S_[0,0].cpu().float(),torch.ones(1)])
                 r=(s.th@phi).clamp(-A.rclip,A.rclip); pl=pl.clone(); pl[0,:,[0,1,2,6]]=pl[0,:,[0,1,2,6]]+r  # no clamp: the base plan is not clamped either
-        return ((pl[0]+1)/2*(s.amax-s.amin)+s.amin).numpy()
+        out_=((pl[0]+1)/2*(s.amax-s.amin)+s.amin).numpy()
+        if CAMF['R'] is not None:  # camera-frame head: rotate the chunk back to the world frame with this episode's camera rotation
+            assert pre_a is None or len(pre_a)==0, '--inpaint is not defined for camera-frame heads'; out_=CF.act_from_cam(out_,CAMF['R']).astype(np.float32)
+        return out_
 class SmolP:
     H=50
     def __init__(s):
@@ -337,10 +343,15 @@ for ep in range(A.eps):
         _M=np.array([[1-2*(_y*_y+_z*_z),2*(_x*_y-_z*_w),2*(_x*_z+_y*_w)],[2*(_x*_y+_z*_w),1-2*(_x*_x+_z*_z),2*(_y*_z-_x*_w)],[2*(_x*_z-_y*_w),2*(_y*_z+_x*_w),1-2*(_x*_x+_y*_y)]])
         _f=-_M[:,2]; _L=_p+((z0-_p[2])/_f[2])*_f; _Rz=np.array([[np.cos(_th),-np.sin(_th),0],[np.sin(_th),np.cos(_th),0],[0,0,1]])
         _p2=_L+_Rz@(_p-_L); _p2[2]+=_dz; _M2=_Rz@_M
+        if os.environ.get('DUMPCAM'): print('CAMDUMP',_M.tolist(),_L.tolist(),float(z0),flush=True)
         _qw=np.sqrt(max(1e-12,1+_M2[0,0]+_M2[1,1]+_M2[2,2]))/2; _q=np.array([_qw,(_M2[2,1]-_M2[1,2])/(4*_qw),(_M2[0,2]-_M2[2,0])/(4*_qw),(_M2[1,0]-_M2[0,1])/(4*_qw)])
         CAM0=(_cid,_p.copy(),R.sim.model.cam_quat[_cid].copy()); CAM1=(_cid,_p2.copy(),_q/np.linalg.norm(_q))
         R.sim.model.cam_pos[_cid]=_p2; R.sim.model.cam_quat[_cid]=_q/np.linalg.norm(_q); R.sim.forward()
         obs,*_=env.step(np.array([[0,0,0,0,0,0,-1.0]],dtype=np.float32))
+    if getattr(P,'C',None) is not None and isinstance(P.C,dict) and P.C.get('camframe'):
+        # oracle camera-frame head (merged camera card): the true camera rotation of this episode (identity without --campose)
+        assert A.suite=='libero_10', 'camera look-at table is for LIBERO-10'
+        CAMF['R']=CF.rz(CAMTH[-1] if A.campose else 0.0); CAMF['L']=P.C['lookat'][A.task]
     SW=None
     if A.swappos:
         # --swappos 1 (P-SWAP, 2026-11-28): right after reset, exchange the xy positions of the target and one other free object (seeded choice),
