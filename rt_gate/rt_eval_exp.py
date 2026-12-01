@@ -661,18 +661,24 @@ for ep in range(A.eps):
                 if not j_: return None
                 ad_=R.sim.model.get_joint_qpos_addr(j_[-1]); return ad_[0] if isinstance(ad_,tuple) and ad_[1]-ad_[0]==7 else None
             _hp=R.sim.data.site_xpos[R.robots[0].eef_site_id].copy(); _mv=[n_ for n_ in R.obj_body_id if _movT(n_) is not None]
+            if A.tangent==2:  # P-TANGENT-R: the active task object = a goal predicate's first argument (BDDL), nearest to the hand among those
+                _gs=R.parsed_problem.get('goal_state',[]); _act=[g_[1] for g_ in _gs if len(g_)>=2 and g_[1] in _mv]
+                _mv=_act or _mv
             _nr=min(_mv,key=lambda n_:np.linalg.norm(R.sim.data.body_xpos[R.obj_body_id[n_]]-_hp)); _ja=_movT(_nr)
             _s0=R.sim.get_state().flatten().copy(); _ev=dict(t=t,obj=_nr,dist=float(np.linalg.norm(R.sim.data.body_xpos[R.obj_body_id[_nr]]-_hp)),D={})
             _prevraw=OB.get(max(t-A.hgap,0),obs)
-            for _ax in (0,1):
-                for _sgn in (1,-1):
-                    R.sim.set_state_from_flattened(_s0); R.sim.forward(); R.sim.data.qpos[_ja+_ax]+=_sgn*0.01; R.sim.forward()
+            for _ax,_sgn,_h in ([(a_,g_,0.01) for a_ in (0,1) for g_ in (1,-1)] if A.tangent==1 else [(a_,g_,h_) for h_ in (0.005,0.01) for a_ in (0,1) for g_ in (1,-1)]):
+                if True:
+                    R.sim.set_state_from_flattened(_s0); R.sim.forward(); R.sim.data.qpos[_ja+_ax]+=_sgn*_h; R.sim.forward()
                     _o=w._format_raw_obs(R._get_observations(force_update=True)); _ob={'pixels':{k:v[None] for k,v in _o['pixels'].items()},'robot_state':{g:{k:np.asarray(v)[None] for k,v in d.items()} for g,d in _o['robot_state'].items()}}
                     _oc=pre(preprocess_observation({**obs,**_ob})); _op=pre(preprocess_observation(_prevraw)); _ss,_tt=[],[]
-                    for _k in range(4):
+                    _K=4 if A.tangent==1 else 8
+                    for _k in range(_K):  # tangent 2: samples 0-3 = split A, 4-7 = split B; student seeds shared within a +- pair only
                         torch.manual_seed(4000+_k); _ss.append(np.asarray(P.plan(_oc,_op),dtype=np.float32)[:8,:3])
                         _tt.append(np.asarray(LAB.plan(_oc,None),dtype=np.float32)[:8,:3])
-                    _ev['D'][f'{_ax}{"+" if _sgn>0 else "-"}']=dict(stu=np.mean(_ss,0).tolist(),tea=np.mean(_tt,0).tolist(),stu_sd=float(np.std(_ss,0).mean()),tea_sd=float(np.std(_tt,0).mean()))
+                    _key=f'{_ax}{"+" if _sgn>0 else "-"}'+('' if A.tangent==1 else f'@{_h}')
+                    if A.tangent==1: _ev['D'][_key]=dict(stu=np.mean(_ss,0).tolist(),tea=np.mean(_tt,0).tolist(),stu_sd=float(np.std(_ss,0).mean()),tea_sd=float(np.std(_tt,0).mean()))
+                    else: _ev['D'][_key]=dict(stuA=np.mean(_ss[:4],0).tolist(),stuB=np.mean(_ss[4:],0).tolist(),teaA=np.mean(_tt[:4],0).tolist(),teaB=np.mean(_tt[4:],0).tolist())
             R.sim.set_state_from_flattened(_s0); R.sim.forward(); TG.setdefault('ev',[]).append(_ev)
         if A.tangent:
             TG['pg']=float(act[6])

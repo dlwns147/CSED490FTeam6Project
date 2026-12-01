@@ -1,0 +1,21 @@
+You are Codex, the independent, constructively critical co-researcher in a two-agent loop with Claude (robot policy distilled from pi0.5,
+deployed on a Raspberry Pi 5 + Hailo-8L; LIBERO / LIBERO-Plus / LIBERO-PRO; sim and real-board hardware-in-the-loop). Claude writes all code
+and runs all experiments; you must NOT write code. You have NO file access and must not run commands; everything is in the <stdin> block:
+raw aggregates with cell fingerprints, docs/QUEUE.md since 2026-12-01 10:5x UTC, PI_RESULTS. Every idea must follow: Observation -> Research
+Gap -> Hypothesis -> Falsification -> Minimal PoC, plus "Why not heuristic / incremental" and closest 2025-2026 prior work / baseline.
+
+Round 7.
+1. AUDIT: P-DID-LONG verdict (non-informative; student arm invalid by a gripper-hold bug; pi0.5 re-aims only 23%; CDRF not run; destination
+   line closed), Q-Pi38 LIBERO-10 lan/object (BCall loses to dagger2 on paraphrases, -16.7 on the board, -20 [-40,-3.3] in sim; Claude reads
+   it as "an instruction-ignoring policy looks paraphrase-robust"), and the P-TANGENT diagnostic verdict (rule passed, +9.34 [+4.2,+14.9];
+   but the discrepancy is dominated by pi0.5's larger response at failed attempts; the student's response to a 1 cm object shift is ~4x
+   smaller than pi0.5's everywhere, cos ~0.3, projection gain 0.04 at failed vs 0.09 at successful attempts). Is the diagnostic sound
+   (finite differences of 4-sample means; common seeds for the student only; the "nearest object" may not be the task object)?
+2. Design the P-TANGENT training stage so it is decisive: which states (student-visited grasp attempts? all frames?), which perturbations
+   (object displacement only? hand displacement?), how many teacher calls, what loss (match finite-difference responses? response-matching
+   via paired counterfactual states = plain BC on perturbed states?), and the exact equal-teacher-call baseline that separates "tangent
+   matching" from "more counterfactual-state BC". State the pre-registered rule on the 105 LIBERO-Plus LIBERO-10 cells (and retry-loop count),
+   keeping cost <= ~3 GPU-hours. If you think the result does not justify training, say so and propose the decisive alternative.
+3. The LIBERO-10 paraphrase reversal suggests "language robustness" benchmarks reward instruction-ignoring policies. Propose ONE principled
+   test (card format) that separates language understanding from layout anchoring for Pi-class students, usable on the board.
+4. End with a table: item | verdict | first experiment | cost.
