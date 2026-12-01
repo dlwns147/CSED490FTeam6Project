@@ -3248,3 +3248,6 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 | Q-1STEP-PI stage 1 | deployable faster setting on the Pi | GO (running) | NFE1 − NFE4 CI lower bound > −5 |
 | Q-Pi39 | does 84.8% survive unseen variants | GO (sim running, board next) | board CI lower bound > 79.76% |
 | P-REF / P-INFO / P-TANGENT / destination / int8 / camera / NFE scheduling | — | NO-GO | gates failed or teacher-bounded |
+
+### Tick 2026-12-01 16:47 UTC
+- Q-1STEP-PI stage 1 on the Pi 72 / 210 (≈ 19 episodes / h → ~7 h left; Q-Pi39's 210 board episodes then need ~11 h, i.e. past the 24-h window end at ~08:00; the panel will be reported complete or as 'incomplete, no verdict'). P-SEED g340: both seed retrainings done, evaluation 105 / 420. No errors.
