@@ -5059,3 +5059,8 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
 - **(c)** per-task agreement between the init states 0.89.
 - Per category (init 1 / init 0): background 12 / 14, camera 7 / 6, language 13 / 15, light 15 / 15, layout 13 / 14, robot 12 / 13, noise 15 / 14.
 - P-HEADSIM (π0.5 at init 1-2) will make the teacher side paired too.
+[2026-12-01 04:29 UTC] **Q-Pi37 (pre-registered now, g315; the Pi is free): a harder benchmark on the board with the product head.** BCall Spatial on official LIBERO-PRO Spatial (object / lan / swap / task suites, 10 tasks × 3 init states = 120 episodes), on the real Pi.
+- **Sim references, same cells** (P-BENCH-PRO, g258): dagger2 ours, π0.5, TurboVLA.
+- **Rules:**
+  - **(a)** board BCall − sim dagger2 per suite, CI reported. Prediction: gains on object and lan (appearance / language in BCall's data), none on swap (identity is teacher-bounded) or task (unseen tasks).
+  - **(b)** board BCall vs. sim π0.5 per suite, reported.
