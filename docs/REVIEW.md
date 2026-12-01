@@ -3166,3 +3166,8 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 
 ### Tick 2026-12-01 08:28 UTC
 - Q-Pi37 complete (lan 80, object 90, swap 0, task 0 on the board; verdict in QUEUE, line in PI_RESULTS). Pi now runs P-JAC data (g320, 2 jobs started). P-ROLE data g318 20 / 40. P-DID smoke episode running (shares a teacher server with g318, slow). No lost jobs; GPU memory is held by running jobs and the g318 teacher servers only.
+
+### Tick 2026-12-01 09:28 UTC
+- **Verdicts since 08:28:** P-JAC ✗ (int8 feedback-Jacobian rejected; head-selective int8 premise was never significant, DiD −13 [−28, +1]); P-DID not supported (student's destination response at pickup is coupled to π0.5's, ρ 0.66, both ~2% of horizontal motion); P-ROLE-S teacher-bounded (π0.5 itself picks the named object only 30%; both pick from layout); Q-Pi37 complete; Q-Pi38 Object lan 96.7 on the board.
+- **Running:** Q-Pi38 on the Pi (Object appearance 21 / 30, then swap, then LIBERO-10). Codex round 5 (audit + 2 new directions).
+- **GPUs idle** pending round 5 (no pre-registered GPU step is open; P-ROLE-S-CODE is moot after P-ROLE-S). g318 / g321 / g322 servers stopped (verified). GPU 1 holds 424 MiB from a process not visible in this container (not mine).
