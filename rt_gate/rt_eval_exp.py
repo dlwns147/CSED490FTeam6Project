@@ -677,16 +677,25 @@ for ep in range(A.eps):
                         for _wn,_ja_ in (('d0',None),('d1',_jd),('pl',_jp)):
                             if _wn!='d0' and _ja_ is None: continue
                             R.sim.set_state_from_flattened(_s0); R.sim.forward()
+                            if hasattr(env,'_autoreset_envs'): env._autoreset_envs[:]=False  # a terminated continuation must not auto-reset the next clone
                             if _ja_ is not None: R.sim.data.qpos[_ja_:_ja_+2]+=0.08*_u; R.sim.forward()
                             _o=w._format_raw_obs(R._get_observations(force_update=True)); _ob={'pixels':{k:v[None] for k,v in _o['pixels'].items()},'robot_state':{g:{k:np.asarray(v)[None] for k,v in d.items()} for g,d in _o['robot_state'].items()}}
-                            _cur=pre(preprocess_observation({**obs,**_ob})); _prv=_cur
+                            _cur=pre(preprocess_observation({**obs,**_ob})); _prv=_cur; _sc=False
                             for _j in range(5):
                                 if _pol=='stu': torch.manual_seed(2000+_j); _ch=np.asarray(P.plan(_cur,_prv),dtype=np.float32)
                                 else: _ch=np.asarray(LAB.plan(_cur,None),dtype=np.float32)
                                 for _a in _ch[:8]:
-                                    _o2,*_=env.step(np.asarray(_a,dtype=np.float32)[None]); _prv=_cur; _cur=pre(preprocess_observation(_o2))
-                            _res['fin'][f'{_pol}_{_wn}']=R.sim.data.body_xpos[bid][:2].tolist()
-                    R.sim.set_state_from_flattened(_s0); R.sim.forward(); DID['res']=_res; acts=maxs
+                                    _last=R.sim.data.body_xpos[bid][:2].copy()  # the env resets inside the terminal step: keep the pre-step position
+                                    _o2,_r2,_te2,_tr2,_in2=env.step(np.asarray(_a,dtype=np.float32)[None])
+                                    _sc=bool(np.any(_te2)) or bool(np.any(_tr2)) or bool(np.any(_in2.get('is_success',False)))
+                                    if _sc:  # the vector env auto-resets on the next step: keep the bowl where the episode ended (success = placed)
+                                        break
+                                    _prv=_cur; _cur=pre(preprocess_observation(_o2))
+                                if _sc: break
+                            _res['fin'][f'{_pol}_{_wn}']=(_last if _sc else R.sim.data.body_xpos[bid][:2]).tolist(); _res.setdefault('done',{})[f'{_pol}_{_wn}']=bool(_sc)
+                    R.sim.set_state_from_flattened(_s0); R.sim.forward(); DID['res']=_res
+                    if hasattr(env,'_autoreset_envs'): env._autoreset_envs[:]=False
+                    if not os.environ.get('DIDC_CONTINUE'): acts=maxs  # DIDC_CONTINUE=1: diagnostic, the episode continues from the restored snapshot
         if A.mblur_ms>0: q0_=R.sim.data.qpos.copy()
         prev=obs; obs,r,term,trunc,info=env.step(act[None]); t+=1
         if A.mblur_ms>0:
