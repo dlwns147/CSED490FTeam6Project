@@ -5483,3 +5483,18 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
 - **Blocks:** train init 20-29 (200 frames, both layouts); g342's init 30-34 is **development only** (dev result already seen: student float 2AFC 0.62 / 0.68, 0.18 bits); **decision block init 35-44** (200 frames, locked now; g343 dumps RGB + masks for both).
 - **Rule (Codex's margins):** a representation is **usable** if the task-cluster 95% lower bound of its 2AFC accuracy exceeds 0.75 in both layouts; a **material drop** at a transformation is attributed only if the upstream representation is usable and the paired lower bound of the accuracy loss exceeds 10 points; otherwise that boundary is unresolved. Decision map as in Codex's table (teacher weak → consolidate; full passes & PCA-64 loses → supervised rank-64 control before any width change; PCA-64 passes & student fails → encoder / distillation).
 [2026-12-01 17:46 UTC] **User: "you don't need to consider 24 hour limits."** Board runs are no longer cut at the window end: Q-1STEP-PI stage 1 (106 / 210) and Q-Pi39 (210 board episodes) run to completion and get their full pre-registered verdicts; the earlier "incomplete, no verdict" contingency (tick 16:47) no longer applies.
+[2026-12-01 17:56 UTC] **P-ID verdict (decision block init 35-44, 200 frames; 54 / 53 frames per layout with both A and B visible in the masks; rt_gate/analysis/p_id.py): no representation is usable → no transformation can be blamed (all boundaries unresolved).**
+
+| representation (mask-pooled at 7×7) | 2AFC original | 2AFC swapped |
+|---|---|---|
+| teacher RN50x4 7×7×2560 | 0.63 [0.52, 0.74] | 0.62 [0.51, 0.72] |
+| teacher PCA-64 | 0.61 [0.47, 0.74] | 0.62 [0.49, 0.78] |
+| student x4dn3 float 64 | 0.65 [0.58, 0.72] | 0.53 [0.39, 0.71] |
+| RGB colour stats, cells with any object pixel | 0.67 [0.57, 0.76] | 0.51 [0.39, 0.66] |
+| RGB colour stats, cells ≥ 5% covered (n = 10 / 10) | 0.90 | 1.00 |
+| position only | 0.50 | 0.57 |
+| permuted labels | 0.44 | 0.49 |
+
+- Paired drops: teacher 2560 → PCA-64 +0.9 points [−10.9, +10.8]; PCA-64 → student +2.8 [−3.6, +8.7]. MLP readers and the training-size curve (50 → 200 frames: teacher 0.37 → 0.63, student 0.46 → 0.65) do not change the picture; held-out log loss exceeds 1 bit for every learned reader (over-confident), so the information lower bound is ≈ 0.
+- **Reading (beyond the gate):** even raw *pixel colour* loses identity once it is pooled over 7 × 7 cells: with all object-touching cells it falls to 0.67 / 0.51, while on the few objects that fill a cell it is 0.90 / 1.00. LIBERO-Object items cover ≈ 1-2 cells of 32 px and sit next to each other, so a 7 × 7 cell mixes neighbours. **The 7 × 7 spatial grid itself, not the 64-channel width and not the distillation, is where object identity becomes inseparable** in this assay; channel width (the Hailo output-size question) has no evidential basis. Codex's decision row: "teacher weak at this tap → consolidate before investing in width".
+- A direct test of the grid hypothesis would need a finer map (e.g. RN50x4 at 448 px → 14 × 14, available as rn50x4h) and costs NPU latency on the board; put to Codex, not run.
