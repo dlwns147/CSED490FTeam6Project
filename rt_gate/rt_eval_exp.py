@@ -34,7 +34,7 @@ a.add_argument('--nfe_set',default='')
 # + 1 cm, held 3 consecutive steps) the state is cloned and three worlds are rendered without stepping: d0 (as is), d1 (destination moved by
 # --did_cm in a seeded horizontal direction u), pl (placebo: an irrelevant movable object moved by the same vector). Student (4 seeded flow
 # samples) and the teacher (--label_rport, 4 samples) plan on each; the episode then ends. rows[]['did'] keeps the chunks' first 8 xy actions.
-a.add_argument('--did',type=int,default=0); a.add_argument('--did_cm',type=float,default=8.0)
+a.add_argument('--instr_alt',type=int,default=-1); a.add_argument('--did',type=int,default=0); a.add_argument('--did_cm',type=float,default=8.0)
 # --dart SIGMA.npy (DART noise injection, Laskey et al. 2017; QUEUE 2026-11-26): Gaussian noise with the per-dimension std in SIGMA.npy
 # (the student's own action error vs. the teacher) is added to arm dims 0-5 of every executed action; the gripper is left clean
 a.add_argument('--dart',default='')
@@ -88,6 +88,15 @@ if A.desc_base:
     import pandas as _pd
     _nm=sorted(_pd.read_parquet('/SSD/dl_imp_vla/data/lerobot_libero/meta/tasks.parquet').index,key=len,reverse=True); _m=[n for n in _nm if desc.startswith(n)]
     if _m: desc=_m[0]
+# --instr_alt K (P-ROLE-S causal source intervention, Codex round 4, 2026-12-01; LIBERO-Object only): the policy (student text and the
+# teacher's prompt alike) is told to pick up the K-th other object present in the scene (sorted by name, excluding the task's target and the
+# basket) with the suite's own template; the scene and the env's success check are unchanged. Readout: first-close object identity.
+a_alt=None
+if A.instr_alt>=0:
+    assert A.suite=='libero_object', '--instr_alt is defined for LIBERO-Object'
+    _tg=desc.split('pick up the ')[1].split(' and place')[0].replace(' ','_')
+    _oth=sorted(n_ for n_ in R.obj_body_id if not n_.startswith(_tg) and not n_.startswith('basket'))
+    a_alt=_oth[A.instr_alt%len(_oth)]; desc='pick up the '+a_alt.rsplit('_',1)[0].replace('_',' ')+' and place it in the basket'; print('INSTR_ALT',a_alt,'|',desc,flush=True)
 if A.desc_from_bddl: _li=R.parsed_problem['language_instruction']; desc=' '.join(_li) if isinstance(_li,(list,tuple)) else str(_li)
 
 def clip_setup(name='RN50',size=224):
@@ -667,6 +676,7 @@ for ep in range(A.eps):
     if A.jump: rows[-1]['jump']={k_:v_ for k_,v_ in JP.items() if k_!='closed'}
     # poi: LIBERO-Goal's objects of interest include fixture regions (no body), skipped (2026-11-28 fix)
     if A.did: rows[-1]['did']=DID.get('res')
+    if A.instr_alt>=0: rows[-1]['instr_obj']=a_alt
     if A.trace: rows[-1].update(rise={k_:round(OZ[k_]-OZ0[k_],4) for k_ in OZ0},first_close=FCL,target=name,tr=TR,poi={k:[round(float(x),4) for x in R.sim.data.body_xpos[R.obj_body_id[k]]] for k in R.obj_of_interest if k in R.obj_body_id},z0=round(float(z0),4))
 if A.rlrec: np.savez(A.rlrec,img=np.stack(RL['img']),st=np.stack(RL['st']),a0=np.stack(RL['a0']),act=np.stack(RL['act']),ep=np.array(RL['ep']),t=np.array(RL['t']),ok=np.array([r['ok'] for r in rows]),excl=np.array([r['t_lift'] is not None and r['t_lift']<30 for r in rows]),task=A.task,desc=desc)
 if A.feat_pair and FP: np.savez(A.feat_pair,hef=np.stack([x[0] for x in FP]),flt=np.stack([x[1] for x in FP]),state=np.stack([x[2] for x in FP]))
