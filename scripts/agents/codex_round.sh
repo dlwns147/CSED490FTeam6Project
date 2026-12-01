@@ -15,5 +15,5 @@ A=/SSD/dl_imp_vla/agents; P=/NAS/SJ/POSTECH/dl_imp/project; PACK=$1; PROMPT=$2; 
   if grep -qF -- "$v" $A/pack_$OUT.md $PROMPT; then echo "secret value found in the Codex input; aborting"; exit 2; fi
 done
 mkdir -p $A/empty
-timeout 3600 codex --search exec -s read-only -C $A/empty --skip-git-repo-check -o $P/docs/agents/$OUT.md "$(cat $PROMPT)" < $A/pack_$OUT.md > $A/last_codex_run_$OUT.log 2>&1
+timeout 3600 /root/.nvm/versions/node/v24.21.0/bin/codex --search exec -s read-only -C $A/empty --skip-git-repo-check -o $P/docs/agents/$OUT.md "$(cat $PROMPT)" < $A/pack_$OUT.md > $A/last_codex_run_$OUT.log 2>&1
 echo "codex wrote $P/docs/agents/$OUT.md ($(wc -c < $P/docs/agents/$OUT.md) bytes)"
