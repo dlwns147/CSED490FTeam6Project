@@ -3277,3 +3277,6 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 
 ### Tick 2026-12-01 20:17 UTC
 - Q-1STEP-PI stage 1 on the Pi: 175 / 210, no errors; Q-Pi39 and P-USE (HEF) queued. GPUs idle (no open GPU pre-registration).
+
+### Tick 2026-12-01 20:39 UTC (PoC process resumed after the user's question)
+- Two GPU cards accepted by both agents and running: **P-CONF** (position-identity causal confusion; expert bank g348 collecting → dose datasets ρ = 1 / 0.5 / 0 → three heads → sim P-XINST gate, chain g349) and **P-DCAD** (Codex's delay-compensated labels; data g350 with π0.5 labels → control vs. treatment heads → belt d0 / d2, chain g351). Whichever passes gets the next uncommitted board slot (P-CONF first if both). Pi: Q-1STEP-PI stage 1 (≈ 180 / 210) → Q-Pi39 → P-USE HEF. Hourly cron now requires a PoC step every hour.
