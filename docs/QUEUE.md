@@ -5030,3 +5030,10 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
   - **(a)** board init 1 within 10 of board init 0 (86.7);
   - **(b)** pooled board result (210 episodes) − sim π0.5 (90.5, init 0), CI reported;
   - **(c)** per-task agreement init 0 / init 1.
+[2026-12-01 02:06 UTC] **Q-Pi35 verdict (real Pi, BCall LIBERO-10 head, 105 LIBERO-Plus LIBERO-10 tasks):**
+- **(a) board 62.9 vs. sim 57.1, +5.7 [−1.9, +13.3] → SUPPORTED.**
+- **(b) board − sim π0.5 (81.0): −18.1 [−27.6, −8.6].** dagger2 (sim) 32.4.
+- **(c) grasp-retry loops reproduce on the board:** 13.3 closes per no-lift failure (sim 11.7); no-lift 24, after-lift 15.
+- **Per category** (board / sim / π0.5, of 15): background 7 / 6 / 12, camera 6 / 5 / 8, **language 8 / 8 / 14**, light 14 / 12 / 14, layout 13 / 11 / 13, robot 8 / 7 / 11, noise 10 / 11 / 13. The largest gaps are language and background on the long-horizon suite.
+- **Compute:** head 30.9 ms, round trip 76.2 ms; 23% two-step decisions.
+- **All three suites are now board-confirmed:** Spatial 86.7, Object 81.0, LIBERO-10 62.9 (π0.5 sim 90.5 / 88.6 / 81.0). The long-horizon gap is the open problem (P-PERC tests perception).
