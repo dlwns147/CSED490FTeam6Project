@@ -3210,3 +3210,20 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 
 ### Tick 2026-12-01 12:47 UTC
 - Q-Pi38 complete (180 board episodes; LIBERO-10 swap 0, selection-side). Q-1STEP-PI stage 0 PASS on the Pi (decision 49.9 → 33.3 ms, > 50 ms share 45.9% → 0%); stage 1 queued (g332). P-XINST running on the Pi (8 / 80). P-TANGENT-R 20 / 32 (sim). No errors; GPU memory = g330 jobs + its 4 π0.5 servers.
+
+## Progress review 64 (2026-12-01 13:17 UTC; previous 10:14)
+**Two-agent loop:** Codex rounds 6-7 audited every verdict and twice stopped me from training on a confounded signal (P-DID-CARRY → native-protocol rerun; P-TANGENT → noise-unbiased cross-fitted gate). Round 8 (audit + my IDEA-claude-4 + the next direction) is running.
+
+**Verdicts since 10:14:**
+- P-DID-CARRY (g325 invalid, autoreset bug; g326 non-informative), P-DID-LONG (non-informative; π0.5 itself rarely completes a moved-plate placement late in the carry; CDRF not run) → late destination re-aiming line closed.
+- P-TANGENT diagnostic passed its rule but was teacher-noise-biased; **P-TANGENT-R failed** (q_failed − q_lifted CI includes 0 at both step sizes) → tangent training not run. Robust finding: the student's response power to a 0.5-1 cm object shift is 4-7% of π0.5's, regardless of outcome.
+- **Board:** Q-Pi38 complete (180 episodes; board = sim BCall on 169 / 180 cells; LIBERO-10 paraphrase reversal: dagger2 100 > BCall 80 ≈ π0.5 83; swap failures are selection-side). **Q-1STEP-PI stage 0 passed on the Pi**: one flow step cuts the decision quantity 49.9 → 33.3 ms and two-step decisions 45.9% → 0%.
+
+**Running:** P-XINST on the Pi (39 / 80; BCall half nearly done), then Q-1STEP-PI stage 1 (210 board episodes). GPUs idle pending round 8 (no open GPU pre-registration).
+
+| Direction | Purpose | Status | Criterion |
+|---|---|---|---|
+| Q-1STEP-PI stage 1 | deployable Pareto point on the Pi | GO (queued, g332) | NFE1 − NFE4 CI lower bound > −5 |
+| P-XINST | language use vs. layout anchoring on the board | GO (running) | H ≥ 75% both layouts, C ≥ 60% |
+| IDEA-claude-4 | localise the student's insensitivity | pending Codex | ORACLE/π0.5 power ratio < 0.25 and ORACLE ≈ OURS |
+| tangent / destination / source / int8 / camera gauge / adaptive NFE | — | NO-GO | gates failed or teacher-bounded |
