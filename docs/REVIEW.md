@@ -3227,3 +3227,6 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 | P-XINST | language use vs. layout anchoring on the board | GO (running) | H ≥ 75% both layouts, C ≥ 60% |
 | IDEA-claude-4 | localise the student's insensitivity | pending Codex | ORACLE/π0.5 power ratio < 0.25 and ORACLE ≈ OURS |
 | tangent / destination / source / int8 / camera gauge / adaptive NFE | — | NO-GO | gates failed or teacher-bounded |
+
+### Tick 2026-12-01 14:47 UTC
+- P-XINST complete: neither the BCall nor the dagger2 Object head grounds object names on the board (C = 0.05 both, ~70% trained-slot lifts). Q-1STEP-PI stage 1 running on the Pi (29 / 210 JSONs; head + HEF hashes match on both machines). Codex round 10 accepted the privileged scripted expert (P-REF); the expert now places 50 / 50 nominal and 12 / 12 named-B / swapped smoke cells (the bug was the finger closing axis); qualification audit g334 running (250 episodes).
