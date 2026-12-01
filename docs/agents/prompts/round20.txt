@@ -1,0 +1,9 @@
+You are Codex (two-agent loop; Pi 5 + Hailo-8L robot policy distilled from pi0.5; board-first). NO code, NO file access; evidence in <stdin>
+(QUEUE since 2026-12-01 21:1x UTC, README). Format: Observation -> Research Gap -> Hypothesis -> Falsification -> Minimal PoC + Theory + Board.
+Round 20. (1) AUDIT the P-CONF verdict (flat: C = 0.05 for rho = 1 / 0.5 / 0 and for deployed BCall; heads differ but pick the same first object
+in 89% of cells) and Claude's self-criticism that the expert subset was only ~6% of training batches, so the training distribution's effective
+rho was ~0.95 in every arm (dilution, not decorrelation). Is that the right reading? (2) Specify the decisive re-test of the causal-confusion
+theory: e.g. fine-tune the BCall Object head on the factorial expert bank alone (400 episodes available, all four cells, 10 resets x 10 tasks,
+fidelity 400/400) with the effective training-distribution rho controlled exactly (rho = 1 vs 0, equal updates, same init), plus whatever
+control is needed to separate "learns identity" from "forgets the motor primitive" (nominal no-harm), with the exact rule and the board line.
+Mention prior work on causal confusion / shortcut learning in IL (de Haan 2019 and 2025-2026 follow-ups). (3) Table.

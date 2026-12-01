@@ -3283,3 +3283,6 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 
 ### Tick 2026-12-01 21:25 UTC
 - Pi: Q-Pi39 10 / 210 (hashes matched). GS11 all four GPUs busy: P-CONF heads training (ρ = 1 / 0.5 / 0, then 160-episode sim gate), P-DCAD data 12 / 40. PoC step this hour: P-DEADLINE stopped at stage A (crossings are unpredictable CPU jitter); P-CONF gate script written (rt_gate/analysis/p_conf.py). No idle resource, so no new card launched.
+
+### Tick 2026-12-01 22:34 UTC
+- P-CONF: flat (C = 0.05 in every arm) — the dose was diluted (effective ρ ≈ 0.95 in all arms); re-test design sent to Codex (round 20). Pi: Q-Pi39 59+ / 210. P-DCAD data 30 / 40 → fit + belt eval next.
