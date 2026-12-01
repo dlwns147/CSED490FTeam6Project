@@ -5448,3 +5448,13 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
 - **Magnitude model: invalid.** Proportional a_xy = K (p − b): K = 2.85, in-sample R² 0.45, **leave-task-out R² −0.34**; saturating clip(K (p − b)): best R² 0.49, leave-task-out −0.24; transport phase only (bowl > 8 cm up): leave-task-out −2.43. The learned carry is aimed at the (familiar) plate but its speed is not a function of the remaining distance, so the identity K(p − b) − K(p0 − b) = K(p − p0) has no valid K to transport between tasks.
 - **Decision:** the feedforward test is not run on the board (resource decision); scientifically, "the student's carry is a direction-only aim at the familiar destination" is the supported description. A direction-substitution intervention would be a different card (an oracle that replaces the policy's aim, close to a hand-written controller), to be judged by Codex before any use.
 - Config written for the record: rt_gate/destff_cfg.json (K, familiar plate xy per task); the --destff code stays unused.
+[2026-12-01 17:27 UTC] **P-SEED verdict (g340 vs. g338; 210 fresh Spatial variants × 3 heads, family-weighted, joint resampling):**
+
+| head | overall | Backg | Camera | Language | Light | Layout | Robot | Sensor |
+|---|---|---|---|---|---|---|---|---|
+| original (seed 0) | 82.9 | 80.0 | 83.3 | 70.0 | 100 | 90.0 | 63.3 | 93.3 |
+| seed 13001 | 81.0 | 73.3 | 73.3 | 70.0 | 100 | 93.3 | 70.0 | 86.7 |
+| seed 13002 | 82.4 | 90.0 | 80.0 | 76.7 | 100 | 93.3 | 70.0 | **66.7** |
+
+- Paired differences vs. the original: −1.9 (13001; discordant 10 seed wins / 14 original wins), −0.5 (13002; 12 / 13). **Worse-seed 95% interval [−6.7, +1.4]: includes −5 → unresolved** by the rule (resource decision: no further seeds now; checkpoint-specific wording kept).
+- **Beyond the gate:** the *overall* rate moves ≤ 2 points across training seeds, but **family scores move by up to 27 points** (Sensor noise 93.3 / 86.7 / 66.7; Background 80 / 73 / 90; Camera 83 / 73 / 80). Per-family claims from a single head (e.g. "the remaining gap is background and camera", P-HEADSIM) are within seed-to-seed variation at n = 15-30 per family and should not be read as recipe properties.
