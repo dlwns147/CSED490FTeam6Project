@@ -5053,3 +5053,9 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
   - **(a)** pooled BCall − π0.5 over init 0-2 (315 pairs, task-cluster bootstrap), CI reported. "Statistically level" stands if the CI includes 0; otherwise the claim is revised to the measured gap.
   - **(b)** per-category gaps reported.
 - Runs alongside Q-Pi36 (board init 1).
+[2026-12-01 04:28 UTC] **Q-Pi36 verdict (real Pi, BCall Spatial head, the same 105 LIBERO-Plus tasks at init state 1):**
+- **(a) board init 1 82.9 vs. board init 0 86.7, −3.8 [−10.5, +2.9] → SUPPORTED** (within 10).
+- **(b) pooled board (210 episodes) 84.8 vs. sim π0.5 (init 0) 90.5: −5.7 [−11.0, −0.5].** With the larger board sample the gap to the teacher is significant but small. The headline is restated as "84.8 on the Pi across two init states, 6 points below its 3B teacher" rather than "level with the teacher".
+- **(c)** per-task agreement between the init states 0.89.
+- Per category (init 1 / init 0): background 12 / 14, camera 7 / 6, language 13 / 15, light 15 / 15, layout 13 / 14, robot 12 / 13, noise 15 / 14.
+- P-HEADSIM (π0.5 at init 1-2) will make the teacher side paired too.
