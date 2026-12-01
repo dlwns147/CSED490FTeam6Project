@@ -3157,3 +3157,9 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 - **Q-Pi37 board:** 33 / 40 jobs; task suite running (lan 80.0, object 90.0, swap 0 recorded).
 - **P-NFE (g316):** 73 / 100 jobs. **P-CAMF (g317):** 9 / 60 jobs. No errors in logs; no verdicts until arms complete.
 - **Housekeeping:** GPU memory is held by the running sim jobs and the 4 π0.5 servers of g316 (stopped by its chain). No stale processes of mine; processes older than a day are the IDE / container only.
+
+### Tick 2026-12-01 08:21 UTC
+- **Verdicts since 07:28:** P-NFE ✗ (adaptive flow steps withdrawn); P-CAMF ✗ (known-yaw gauge rejected); P-PHASE-SEM ✗ (broad post-pickup pattern not confirmed: pre +0.5 [−3.3, +4.3], post +4.3 [−1.4, +10.0]). Q-Pi37 swap 0 [0, 0], destination-coupled failure.
+- **Codex rounds 3-4:** P-ROLE stopped before training and redesigned (M / C / O, two prefix strata, contact-certified pickup); P-DID pre-registered and implemented; reply files in docs/agents/.
+- **Running:** Q-Pi37 39 / 40 on the Pi (task suite); P-ROLE data g318 16 / 40; P-DID smoke episode; P-JAC queued on the Pi's NPU.
+- **Housekeeping:** g316 servers stopped by its chain; g319 chain stopped (by PID) before training; smoke checkpoints deleted.
