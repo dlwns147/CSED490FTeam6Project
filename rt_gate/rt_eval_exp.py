@@ -115,12 +115,13 @@ class GlobalP:
         return ((pl[0]+1)/2*(s.amax-s.amin)+s.amin).numpy()
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import camframe as CF
 ROLEZ0=[0.0]  # P-ROLE: the target body's z at the start of the episode
+ROLERUN=[0]  # P-ROLE: consecutive steps the carry condition has held
 CAMF=dict(R=None,L=None)  # per-episode camera rotation for --camframe heads (set after each reset)
 class SpP:
     H=16
     def __init__(s):
         os.environ['MODE']='flow'; from train_sp import SpPolicy
-        C=torch.load(f"{S}/ckpt/{A.ckpt or 'sp_RN50_flow_s0.pt'}",weights_only=False,map_location='cpu'); s.C=C; s.H=C.get('H',16); s.p=SpPolicy(H=s.H,w=C.get('w',1024),blocks=C.get('blocks',4),tsa=C.get('tsa',0),state=11 if C.get('stage') else 8).eval(); fe=C.get('feat','rn50sp')
+        C=torch.load(f"{S}/ckpt/{A.ckpt or 'sp_RN50_flow_s0.pt'}",weights_only=False,map_location='cpu'); s.C=C; s.H=C.get('H',16); s.p=SpPolicy(H=s.H,w=C.get('w',1024),blocks=C.get('blocks',4),tsa=C.get('tsa',0),state=C.get('state_dim',11 if C.get('stage') else 8)).eval(); fe=C.get('feat','rn50sp')
         s.m,s.txt,s.prep=clip_setup(); v=s.m.visual; s.trunk=lambda x:v.layer4(v.layer3(v.layer2(v.layer1(v.stem(x)))))
         s.pi05=None
         if fe=='pi05':  # T2: features come from pi0.5's vision tower, served on --feat_rport (serve_pi05.py feature endpoint)
@@ -174,7 +175,11 @@ class SpP:
         return np.stack(X),np.arange(A.nfe,dtype=np.float32)/A.nfe,a[0].cpu().numpy()
     def plan(s,o1,o0,f=None,pre_a=None,ref=None):
         _so=lambda o:(torch.tensor(CF.state_to_cam(o['observation.state'].numpy(),CAMF['R'],CAMF['L']),dtype=torch.float32) if CAMF['R'] is not None else o['observation.state'])  # --camframe heads: camera-relative state
-        if s.C.get('role_state'):
+        if s.C.get('role_state') in (2,3):
+            # P-ROLE-S/-D (information-matched): 15-dim [h, rot, fingers, s, d, p]; role_state 3 expresses h, s, d relative to the active role object
+            _sv=np.asarray(R.sim.data.body_xpos[bid],dtype=np.float64); _dk=[k for k in R.obj_of_interest if k!=name and k in R.obj_body_id]; _dv=np.asarray(R.sim.data.body_xpos[R.obj_body_id[_dk[0]]],dtype=np.float64)
+            _so=lambda o:torch.tensor(CF.role_state(o['observation.state'].reshape(-1).numpy(),_sv,_dv,ROLERUN[0]>=5,s.C['role_state']==3),dtype=torch.float32)[None]
+        elif s.C.get('role_state'):
             # P-ROLE oracle head: hand position relative to the target object until it is lifted (> start + 2 cm), then to the destination
             _ob=np.asarray(R.sim.data.body_xpos[bid],dtype=np.float64); _dk=[k for k in R.obj_of_interest if k!=name and k in R.obj_body_id]
             _role=_ob if (_ob[2]-ROLEZ0[0])<=0.02 else np.asarray(R.sim.data.body_xpos[R.obj_body_id[_dk[0]]],dtype=np.float64)
@@ -358,7 +363,7 @@ for ep in range(A.eps):
         # oracle camera-frame head (merged camera card): the true camera rotation of this episode (identity without --campose)
         assert A.suite=='libero_10', 'camera look-at table is for LIBERO-10'
         CAMF['R']=CF.rz(CAMTH[-1] if A.campose else 0.0); CAMF['L']=P.C['lookat'][A.task]
-    ROLEZ0[0]=float(R.sim.data.body_xpos[bid][2])  # P-ROLE lift reference
+    ROLEZ0[0]=float(R.sim.data.body_xpos[bid][2]); ROLERUN[0]=0  # P-ROLE lift reference
     SW=None
     if A.swappos:
         # --swappos 1 (P-SWAP, 2026-11-28): right after reset, exchange the xy positions of the target and one other free object (seeded choice),
@@ -595,6 +600,9 @@ for ep in range(A.eps):
             for k_,b_ in R.obj_body_id.items(): OZ[k_]=max(OZ.get(k_,-9.0),float(R.sim.data.body_xpos[b_][2]))
             if FCL is None and act[6]>0:
                 e_=R.sim.data.site_xpos[R.robots[0].eef_site_id]; FCL=dict(t=t,d={k_:round(float(np.linalg.norm((R.sim.data.body_xpos[b_]-e_)[:2])),4) for k_,b_ in R.obj_body_id.items()})
+        if getattr(P,'C',None) is not None and isinstance(P.C,dict) and P.C.get('role_state') in (2,3):  # P-ROLE: causal carry-marker run length
+            _fq=R.sim.data.qpos[R.robots[0]._ref_gripper_joint_pos_indexes]; _c=CF.carry_cond(float(act[6]),float(_fq[0]-_fq[1]),R.sim.data.site_xpos[R.robots[0].eef_site_id],R.sim.data.body_xpos[bid],ROLEZ0[0])
+            ROLERUN[0]=ROLERUN[0]+1 if _c else 0
         if A.trace: TR.append([t]+[round(float(x),4) for x in R.sim.data.body_xpos[bid]]+[round(float(x),4) for x in R.sim.data.site_xpos[R.robots[0].eef_site_id]]+[round(float(act[6]),2),round(vcur,3),int(held)]+[round(float(x),5) for x in R.sim.data.qpos[R.robots[0]._ref_gripper_joint_pos_indexes]])  # t, object xyz, hand xyz, gripper command, belt velocity, held, finger joint positions (2)
         if A.mblur_ms>0: q0_=R.sim.data.qpos.copy()
         prev=obs; obs,r,term,trunc,info=env.step(act[None]); t+=1

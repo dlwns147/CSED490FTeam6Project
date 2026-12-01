@@ -30,3 +30,13 @@ if __name__=='__main__':  # self-test: round trip and identity at R = I
     C=np.array([-0.2,0.0,0.0]); stw=st.copy(); stw[:,0:3]=(st[:,0:3]-C)@R.T+C; stw[:,3:6]=(Rot.from_matrix(R)*Rot.from_rotvec(st[:,3:6])).as_rotvec()
     back=state_to_cam(stw,R,(-0.2,0.0)); assert np.allclose(back[:,0:3],st[:,0:3]); assert np.allclose((Rot.from_rotvec(back[:,3:6]).inv()*Rot.from_rotvec(st[:,3:6])).magnitude(),0,atol=1e-9)
     print('camframe self-test ok')
+
+# P-ROLE-S / -D (Codex round 3, 2026-12-01): the locked semantic carry marker, computed causally from per-step quantities, shared by trainer and harness
+def carry_cond(grip_cmd,finger_gap,hand,obj,obj_z0):
+    """the per-step pickup condition of P-PHASE-SEM: gripper commanded closed, fingers closed on something, hand at the object, object raised >= 1 cm"""
+    return bool(grip_cmd>0 and 0.004<finger_gap<0.070 and np.linalg.norm(np.asarray(hand)-np.asarray(obj))<0.08 and obj[2]>=obj_z0+0.01)
+def role_state(st8,s,d,p,rel):
+    """15-dim state: [h(3), rot(3), fingers(2), s(3), d(3), p]; rel=True expresses h, s, d relative to the active role object r (s if p == 0 else d)"""
+    st8=np.asarray(st8,dtype=np.float64); s=np.asarray(s,dtype=np.float64); d=np.asarray(d,dtype=np.float64)
+    r=(d if p else s) if rel else np.zeros(3)
+    return np.concatenate([st8[0:3]-r,st8[3:8],s-r,d-r,[float(p)]])

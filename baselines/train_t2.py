@@ -137,8 +137,17 @@ if A.dagger:
             for r_ in rows_:
                 _m=np.where(_e==r_['ep'])[0]; tr_=np.asarray(r_['tr'],dtype=np.float64); assert len(tr_)==len(_m), (f,len(tr_),len(_m))
                 obj=tr_[:,1:4]; dst=[np.asarray(v) for k,v in r_['poi'].items() if k!=r_['target']]; assert len(dst)==1, r_['poi']
-                role=np.where(((obj[:,2]-obj[0,2])>0.02)[:,None],dst[0][None],obj)
-                z_['st'][_m,0:3]=z_['st'][_m,0:3]-role
+                if A.role_state==1:
+                    role=np.where(((obj[:,2]-obj[0,2])>0.02)[:,None],dst[0][None],obj)
+                    z_['st'][_m,0:3]=z_['st'][_m,0:3]-role; continue
+                # --role_state 2 (C: world frame) / 3 (O: role-relative): 15-dim [h, rot, fingers, s, d, p], p = the locked carry marker held for the last 5 steps
+                cond=np.array([CF.carry_cond(tr_[i,7],tr_[i,10]-tr_[i,11],tr_[i,4:7],obj[i],obj[0,2]) for i in range(len(tr_))])
+                run=np.zeros(len(cond),int)
+                for i in range(len(cond)): run[i]=(run[i-1]+1 if i else 1) if cond[i] else 0
+                ph=run>=5
+                if '_st15' not in z_: z_['_st15']=np.zeros((len(_e),15),np.float32)
+                z_['_st15'][_m]=np.stack([CF.role_state(z_['st'][j],obj[i],dst[0],ph[i],A.role_state==3) for i,j in enumerate(_m)])
+            if A.role_state in (2,3): z_['st']=z_.pop('_st15')
             z=z_
         if A.rmd_budget:
             q=len(z['st'])+len(z.get('rd',[]))
@@ -231,7 +240,8 @@ def vloss(n):
     # velocity regression at the recorded query points: student flow time s = 1 - t and student velocity = -(pi0.5 velocity)
     ix=torch.randint(0,len(DG['st']),(n,),device=dev); h=torch.stack([ix,torch.clamp(ix-1,min=0)],1); k=torch.randint(0,DG['xq'].shape[1],(n,),device=dev)
     x=DG['xq'][ix,k]; tt=1-DG['tq'][ix,k]; return ((p.vel(DG['F'][h].float()/Is,DG['st'][h],Tg(DG['t'][ix]),x,tt)+DG['vq'][ix,k])**2).mean()
-p=SpPolicy(H=H,w=A.w,blocks=A.blocks,tsa=A.tsa,state=11 if A.stage else 8)
+assert A.role_state<2 or A.no_demo, 'role_state 2/3: rollouts only (demos carry no poses)'
+p=SpPolicy(H=H,w=A.w,blocks=A.blocks,tsa=A.tsa,state=15 if A.role_state in (2,3) else 11 if A.stage else 8)
 GRID=14 if A.feat in ('rn50l3','rn50x4h') else 7
 if GRID!=7:
     yy,xx=torch.meshgrid(torch.linspace(-1,1,GRID),torch.linspace(-1,1,GRID),indexing='ij'); p.xy=torch.stack([xx.flatten(),yy.flatten()],-1)
@@ -259,5 +269,5 @@ for it in range(A.iters):
     op.zero_grad(); l.backward(); nn.utils.clip_grad_norm_(p.parameters(),5); op.step(); sc.step()
     if it%10000==0 or it==A.iters-1:
         with torch.no_grad(): im,s,t,y=(dbatch(2048) if A.no_demo else batch(va[:4096])); print(it,round(l.item(),4),'val L1',round((p.act(im,s,t)-y).abs().mean().item(),4),round(time.time()-t0),flush=True)
-torch.save(dict(role_state=A.role_state,camframe=A.camframe,lookat=(CF.L10_LOOKAT if A.camframe else None),stage=A.stage,sd=p.state_dict(),Is=Is,smean=smean,sstd=sstd,amin=amin,amax=amax,feat={'ours':'x4dn3','pi05':'pi05','rn50l3':'rn50l3','rn50x4h':'rn50x4h'}[A.feat],suite=A.suite,grid=GRID,H=H,w=A.w,blocks=A.blocks,tsa=A.tsa,t2=vars(A)),f'{S}/ckpt/{A.out}')
+torch.save(dict(state_dim=(15 if A.role_state in (2,3) else 11 if A.stage else 8),role_state=A.role_state,camframe=A.camframe,lookat=(CF.L10_LOOKAT if A.camframe else None),stage=A.stage,sd=p.state_dict(),Is=Is,smean=smean,sstd=sstd,amin=amin,amax=amax,feat={'ours':'x4dn3','pi05':'pi05','rn50l3':'rn50l3','rn50x4h':'rn50x4h'}[A.feat],suite=A.suite,grid=GRID,H=H,w=A.w,blocks=A.blocks,tsa=A.tsa,t2=vars(A)),f'{S}/ckpt/{A.out}')
 print('saved',A.out,flush=True)
