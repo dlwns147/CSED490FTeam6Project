@@ -5064,3 +5064,21 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
 - **Rules:**
   - **(a)** board BCall − sim dagger2 per suite, CI reported. Prediction: gains on object and lan (appearance / language in BCall's data), none on swap (identity is teacher-bounded) or task (unseen tasks).
   - **(b)** board BCall vs. sim π0.5 per suite, reported.
+[2026-12-01 04:30 UTC] **P-HEADSIM verdict (sim, 105 LIBERO-Plus Spatial tasks × init 0-2, paired, task-cluster bootstrap):**
+- BCall 82.9 / 85.7 / 86.7 vs. π0.5 90.5 / 88.6 / 90.5 per init state.
+- **(a) pooled BCall − π0.5 (315 pairs): −4.8 [−10.2, 0.0].** The CI upper bound touches 0: borderline. With teacher-side variance included, the gap is ~5 points and marginally significant. That is consistent with the board's −5.7 [−11, −0.5]. The headline stays as restated: "~5-6 points below the 3B teacher".
+- **(b) per category** (pooled over 3 init states, BCall / π0.5, %):
+
+  | Category | BCall | π0.5 |
+  |---|---|---|
+  | background | **80** | **100** |
+  | camera | **53** | **69** |
+  | language | 91 | 98 |
+  | light | 100 | 100 |
+  | layout | 93 | 93 |
+  | robot init | 80 | 76 |
+  | sensor noise | 98 | 93 |
+
+  The whole remaining gap is background and camera. The student is at or above the teacher on noise, robot init, layout and light.
+- These are the two targets for a next round: camera / background robustness of a 9.5M int8 encoder.
+- The servers were stopped by the chain.
