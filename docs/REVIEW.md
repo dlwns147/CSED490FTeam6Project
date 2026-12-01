@@ -3257,3 +3257,6 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 
 ### Tick 2026-12-01 18:17 UTC
 - P-ID: no representation usable at 7×7; P-GRID: no coarsening loss (teacher 14×14 = 7×7 on every pair); descriptive: the deployed student 7×7 map separates *visible* A/B at 0.94 (post hoc split) → slot anchoring points to downstream use; P-USE pre-registered (decision on HEF frames on the board), sim development replay running (g345). Pi: Q-1STEP-PI stage 1 running, Q-Pi39 next.
+
+### Tick 2026-12-01 18:47 UTC
+- Pi: Q-1STEP-PI stage 1 125 / 210 (≈ 19 / h); Q-Pi39 (g339) and the P-USE HEF stage (g347) queued behind it. GS11: P-USE decision frames dumped (g346, 700); GPUs idle (no open GPU pre-registration; next GPU work follows the board results). GPU 2 431 MiB from a process outside this container.
