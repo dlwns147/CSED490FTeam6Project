@@ -5,7 +5,7 @@ def rows(pat):
     out=[]
     for f in sorted(glob.glob(f'{G}/{pat}')):
         d=json.load(open(f)); t=d['args']['task']
-        for r in d['rows']: out.append(dict(t=t,**r))
+        for r in d['rows']: out.append(dict(r,task=t))
     return out
 ok=True
 for cell in ('s0A','s0B','s1A','s1B'):
@@ -22,7 +22,7 @@ def style(r):
     i=cl[0]; rel=tr[i,4:6]-tr[i,1:3]; j=max(i-10,0); v=tr[i,4:7]-tr[j,4:7]; ang=np.degrees(np.arctan2(np.linalg.norm(v[:2]),-v[2]+1e-9))
     opens=np.sum(np.diff((g>0).astype(int))==1)
     return dict(rel=rel,ang=ang,tc=i,tl=(r['t_lift']-i) if r['t_lift'] is not None else None,second=opens>=2)
-E={(r['t'],r['ep']):r for r in rows('exp_s0A_t*.json')}; F={(r['t'],r['ep']):r for r in rows('ref_s0A_t*.json')}
+E={(r['task'],r['ep']):r for r in rows('exp_s0A_t*.json')}; F={(r['task'],r['ep']):r for r in rows('ref_s0A_t*.json')}
 k=[c for c in E if c in F and E[c]['ok'] and F[c]['ok']]; print('shared nominal-A successes',len(k)); c1=len(k)>=40
 SE={c:style(E[c]) for c in k}; SF={c:style(F[c]) for c in k}; k=[c for c in k if SE[c] and SF[c]]
 dg=np.median([np.linalg.norm(SE[c]['rel']-SF[c]['rel']) for c in k]); da=np.median([abs(SE[c]['ang']-SF[c]['ang']) for c in k])
