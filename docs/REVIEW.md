@@ -3274,3 +3274,6 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 | Q-Pi39 | headline on 210 unseen variants | GO (queued) | board CI lower > 79.76% |
 | P-USE (HEF) | does the deployed head use object identity | GO (queued) | both names > 0, mean score CI > 0, both layouts |
 | P-SEL / P-ID / P-GRID / P-DEST-FF / P-REF | — | NO-GO | gates failed / non-informative |
+
+### Tick 2026-12-01 20:17 UTC
+- Q-1STEP-PI stage 1 on the Pi: 175 / 210, no errors; Q-Pi39 and P-USE (HEF) queued. GPUs idle (no open GPU pre-registration).
