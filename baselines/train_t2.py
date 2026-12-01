@@ -202,11 +202,12 @@ if A.dagger:
             assert 'vq' in z.files, f; Xq.append(z['xq'][keep]); Tq.append(z['tq'][keep]); Vq.append(z['vq'][keep])
         # --gnd L (P-GND, 2026-11-29): rounds recorded with --rec_tgt carry the target's image position 'tg'; other frames get NaN (no grounding loss)
         Gs.append(z['tg'][keep].astype(np.float32) if 'tg' in z.files else np.full((len(z['st'][keep]),2),np.nan,np.float32))
-        Os.append(z['ok'][z['ep']-z['ep'].min()][keep].astype(bool)); Fs.append(z['F'][keep]); Ss.append(np.concatenate([nst(z['st']),stage_of(z['act'][:,6],z['ep'])],1)[keep] if A.stage else z['st'][keep]); Ls.append(L[keep]); z={'st':z['st'][keep],'task':z['task']}
+        Os.append(z['ok'][z['ep']-z['ep'].min()][keep].astype(bool)); Fs.append(z['F'][keep]); Ss.append(np.concatenate([nst(z['st']),stage_of(z['act'][:,6],z['ep'])],1)[keep] if A.stage else z['st'][keep]); Ls.append(L[keep]); z={'st':z['st'][keep],'task':z['task'],**({'desc':z['desc']} if 'desc' in z.files else {})}
         _d=os.path.basename(os.path.dirname(f))
         if _d in TT:
             # --task_text (P-APP, 2026-11-28): rounds collected in LIBERO-Plus store the benchmark task id; map it to its base instruction
             Ts.append(np.full(len(z['st']),names.index(TT[_d][str(int(z['task']))])))
+        elif 'desc' in z and str(z['desc']) in names: Ts.append(np.full(len(z['st']),names.index(str(z['desc']))))  # P-CONF: the episode's actual instruction (e.g. the named-B prompt)
         else: Ts.append(np.full(len(z['st']),names.index(loc(f)[int(z['task'])])))  # --rec stores the Spatial-local task id; map it to the 40-task text index
     # --feat pi05 with rollouts recorded by a pi05-feature student (P-PERC, 2026-12-01: --no_demo 1, the rollouts' own pi0.5 features)
     assert A.feat in ('ours','rn50l3','rn50x4h') or A.no_demo, 'DAgger rollouts carry the driving encoder features only'
