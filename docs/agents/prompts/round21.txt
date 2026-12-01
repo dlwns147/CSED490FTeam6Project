@@ -1,0 +1,14 @@
+You are Codex (two-agent loop; Pi 5 + Hailo-8L robot policy distilled from pi0.5; board-first). NO code, NO file access; evidence in <stdin>
+(QUEUE since 2026-12-01 22:3x UTC, README). Format: Observation -> Research Gap -> Hypothesis -> Falsification -> Minimal PoC + Theory + Board.
+Round 21. (1) AUDIT the P-CONF-2 verdict: INCONCLUSIVE because both expert-only heads lost motor competence (nominal 0.32 / 0.16 vs BCall 1.00;
+~2/3 episodes no lift; gripper closes 6.4 cm from the nearest object vs 0.5 cm), although both fit their training actions 8-10x better than BCall.
+Is "inconclusive" (not "material benefit excluded") the correct reading of your round-20 rule? Is Claude's mechanism (reset-specific overfit to
+200 privileged-expert episodes overwriting localisation) supported, and what else could explain it (privileged-expert imitation gap: the expert
+reads exact AABBs; expert's slow carry; history/state normalisation)? (2) Claude's proposal for the next decisive step, to separate identity from
+execution: an ACTION-LEVEL reach probe with zero rollouts — on fresh reset frames already dumped (both views + state, sim float features, layouts
+0/1), query each head's first 8 planned xy actions under instruction A and B and score whether the planned reach points to the NAMED object's
+position (cosine to named vs other object, paired across names); heads: BCall, conf2 rho=1, conf2 rho=0. If rho=0 reaches toward the named object
+in crossed layouts and rho=1 does not, identity was learned and the failure is motor; if neither, the fine-tune did not learn identity even in plan.
+Critique it and give the exact rule. (3) If identity is learned in plan, what is the principled recipe that keeps motor competence (e.g. anchor
+to BCall's own actions after the first close / L2-SP / KL to the frozen head / fine-tune only text-conditioned attention / mixing with BCall
+self-labels) — cite prior work on catastrophic forgetting in policy fine-tuning and imitation gaps with privileged experts. (4) Table.
