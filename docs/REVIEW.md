@@ -3251,3 +3251,6 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 
 ### Tick 2026-12-01 16:47 UTC
 - Q-1STEP-PI stage 1 on the Pi 72 / 210 (≈ 19 episodes / h → ~7 h left; Q-Pi39's 210 board episodes then need ~11 h, i.e. past the 24-h window end at ~08:00; the panel will be reported complete or as 'incomplete, no verdict'). P-SEED g340: both seed retrainings done, evaluation 105 / 420. No errors.
+
+### Tick 2026-12-01 17:41 UTC
+- Since 16:47: P-SEED unresolved (seeds −1.9 / −0.5, worse-seed CI [−6.7, +1.4]; family scores swing up to 27 pt); P-DEST-FF prerequisite failed (no board run); P-SEL sim gate failed (identity weakly decodable from the 7×7×64 interface). Codex round 14 process rules adopted; round 15 running. Pi: Q-1STEP-PI stage 1 102 / 210. GPUs idle pending round 15.
