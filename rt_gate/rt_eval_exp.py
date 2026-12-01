@@ -496,7 +496,7 @@ for ep in range(A.eps):
         _Fall=P.feat(_o1); _F=_Fall[0,0].reshape(49,-1).cpu().numpy(); _Fboth=_Fall[0].reshape(2,49,-1).cpu().numpy(); _st=_o1['observation.state'].reshape(-1).cpu().numpy()  # P-USE: both views + state for head replays
         with torch.no_grad():  # P-ID: the full-channel trunk map before the PCA-64 projection (same frame), for the identity-loss study
             _h=P.trunk(P.prep(camfx(_o1['observation.images.image'].float()))).float(); _Ffull=_h.permute(0,2,3,1).reshape(49,-1).cpu().numpy().astype(np.float16)
-        _out=A.seldump.replace('.npz',f'_ep{ep}.npz'); np.savez(_out,F=_F,names=np.array(list(_M)),masks=np.stack([_M[k] for k in _M]),A=name,B=(XB or ''),swap=(XSW if A.xinst else '0'),tf=_tf,tf_enc=_tf2,pim_shape=np.array(_pim.shape),Ffull=_Ffull,rgb=_pim.astype(np.uint8),lbl=_LBL,Fboth=_Fboth,state=_st,desc=desc,pos=np.array([R.sim.data.body_xpos[R.obj_body_id[k]][:3] for k in _M]),err=float(np.abs(_cands[_tf].astype(np.float32)-_ob.astype(np.float32)).mean()))
+        _out=A.seldump.replace('.npz',f'_ep{ep}.npz'); np.savez(_out,F=_F,names=np.array(list(_M)),masks=np.stack([_M[k] for k in _M]),A=name,B=(XB or ''),swap=(XSW if A.xinst else '0'),tf=_tf,tf_enc=_tf2,pim_shape=np.array(_pim.shape),Ffull=_Ffull,rgb=_pim.astype(np.uint8),lbl=_LBL,Fboth=_Fboth,state=_st,desc=desc,rgb2=(_o1['observation.images.image2'][0].permute(1,2,0).cpu().numpy()*255).round().astype(np.uint8),pos=np.array([R.sim.data.body_xpos[R.obj_body_id[k]][:3] for k in _M]),err=float(np.abs(_cands[_tf].astype(np.float32)-_ob.astype(np.float32)).mean()))
         acts=maxs
     SW=None
     if A.swappos:
