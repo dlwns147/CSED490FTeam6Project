@@ -5327,3 +5327,18 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
 - **Reading, consistent with P-ROLE-S:** dagger2 scores 100 on paraphrases, above π0.5 (83.3), because it largely ignores the instruction and executes the layout's task; a policy that does not read the sentence cannot be confused by rewording it. BCall, trained with the varied exact LIBERO-Plus instructions, conditions more on text and so loses on rewordings of long multi-step instructions. **"Paraphrase robustness" on LIBERO-PRO lan is not evidence of language understanding**; for Spatial (+33.3) it may reflect the same anchoring in the other direction. To be put to Codex.
 - Beyond success: board lan failures 5 (3 without a lift, median 5 closes), π0.5's 5 failures have 11 closes (retry loops); object: board 13 failures (4 without a lift, median 8 closes), dagger2 19 (6, 6 closes).
 - LIBERO-10 swap running (last suite).
+[2026-12-01 12:11 UTC] **P-TANGENT diagnostic verdict (g329; 105 LIBERO-Plus LIBERO-10 episodes, BCall L10 head driving; 673 grasp attempts: 506 not followed by a lift, 167 lifted):**
+- **Primary (within-task, 47 tasks with both kinds): δ(failed) − δ(succeeded) = +9.34 [+4.2, +14.9] → SUPPORTED** by the rule (≥ 15 events per group).
+- **Beyond the gate, what drives δ** (medians, failed / lifted; |D| in action units per metre of object displacement, first 8 xyz actions):
+
+  | | failed attempts | successful attempts |
+  |---|---|---|
+  | π0.5 \|D\| | 17.8 | 13.6 |
+  | student \|D\| | 4.05 | 3.51 |
+  | student-on-π0.5 projection gain | **0.042** | **0.093** |
+  | cosine(student D, π0.5 D) | 0.30 | 0.37 |
+  | hand-object distance at the close | 7.7 cm | 7.4 cm |
+
+  - **The student barely responds to where the object is:** its local response to a 1 cm object shift is ~4× smaller than π0.5's at every attempt, and poorly aligned (cos ~0.3). Common flow-noise seeds are used across the ± worlds for the student, so this is not sampling noise.
+  - The failed-vs-succeeded difference in δ comes mostly from π0.5 responding *more* at the failed-attempt states (17.8 vs. 13.6) while the student's projection onto π0.5's response halves (0.093 → 0.042). π0.5's own 4-sample spread is also larger there (states where the teacher is less certain).
+- **Implication:** the training stage (endpoint + tangent matching vs. endpoint-only on identical states and teacher calls) is authorized by the rule. Because δ is teacher-dominated, I put the design to Codex (round 7) before collecting the derivative labels.
