@@ -3207,3 +3207,6 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 
 ### Tick 2026-12-01 12:17 UTC
 - P-TANGENT diagnostic complete (supported by rule; student responds ~4x less than π0.5 to a 1 cm object shift); its servers stopped. Q-Pi38 57 / 60 (LIBERO-10 swap). Codex round 7 running (training-stage design for P-TANGENT, language-vs-anchoring test). GPUs idle until the round-7 design (the training stage is authorized but its design is being agreed).
+
+### Tick 2026-12-01 12:47 UTC
+- Q-Pi38 complete (180 board episodes; LIBERO-10 swap 0, selection-side). Q-1STEP-PI stage 0 PASS on the Pi (decision 49.9 → 33.3 ms, > 50 ms share 45.9% → 0%); stage 1 queued (g332). P-XINST running on the Pi (8 / 80). P-TANGENT-R 20 / 32 (sim). No errors; GPU memory = g330 jobs + its 4 π0.5 servers.
