@@ -3052,3 +3052,24 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
   - Q-Pi35 (BCall LIBERO-10 on the board) 25 / 105;
   - P-DYN 119 / 120 (the last d 25 sync job is running).
 - **Housekeeping:** the TurboVLA servers stop when P-DYN ends; no old processes.
+
+## Progress review 60 (2026-12-01 01:28 UTC; previous 22:28)
+**Settled in the last 3 h:**
+- **Q-Pi34 board ✓:** BCall Object 81.0 on the Pi.
+- **P-DYN:** latency costs TurboVLA-BC 8.5 points on the moving belt (d 0 → d 25), and at board latency it ties our student (61 vs. 64.5). The deployment claim is efficiency at equal success.
+
+**Running:**
+- Q-Pi35 (BCall LIBERO-10 on the board) 78 / 105.
+- P-PERC (perception oracle) collection 80 / 140. Sanity check: the recorded features are π0.5's (std 5.16 vs. x4dn3 2.90; not equal).
+
+**Constructive criticism:**
+1. **The project's main claims are now board-backed on two suites with proper baselines.** What is missing for a strong report:
+   - (i) seeds / repeat runs for the headline board numbers (single episode per task);
+   - (ii) the LIBERO-10 explanation (P-PERC decides it).
+2. **(i) is the cheaper of the two:** a second board pass of BCall Spatial with init state 1 doubles n and tests task-level reproducibility. Proposed for after Q-Pi35.
+
+| Direction | Purpose | Decision | Criterion |
+|---|---|---|---|
+| Q-Pi35 | third suite on the board | GO | within 10 of sim 57.1 |
+| P-PERC | perception headroom for LIBERO-10 | GO | ORACLE − OURS CI > 0 |
+| BCall Spatial board, 2nd init state | reproducibility of the headline | PROPOSE (after Q-Pi35) | init-1 board within 10 of init-0 board 86.7 |
