@@ -3163,3 +3163,6 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 - **Codex rounds 3-4:** P-ROLE stopped before training and redesigned (M / C / O, two prefix strata, contact-certified pickup); P-DID pre-registered and implemented; reply files in docs/agents/.
 - **Running:** Q-Pi37 39 / 40 on the Pi (task suite); P-ROLE data g318 16 / 40; P-DID smoke episode; P-JAC queued on the Pi's NPU.
 - **Housekeeping:** g316 servers stopped by its chain; g319 chain stopped (by PID) before training; smoke checkpoints deleted.
+
+### Tick 2026-12-01 08:28 UTC
+- Q-Pi37 complete (lan 80, object 90, swap 0, task 0 on the board; verdict in QUEUE, line in PI_RESULTS). Pi now runs P-JAC data (g320, 2 jobs started). P-ROLE data g318 20 / 40. P-DID smoke episode running (shares a teacher server with g318, slow). No lost jobs; GPU memory is held by running jobs and the g318 teacher servers only.
