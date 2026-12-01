@@ -5048,3 +5048,8 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
   - The long-horizon gap of a small flow head with a frozen-CLIP sentence embedding is not explained by any one component. A side observation: the rollouts-only head (OURS 61.0) is as good as BCall with demos and DAgger rounds (57.1), so the earlier rounds add nothing on LIBERO-10.
   - **For the report:** the gap to a 3B VLA on long-horizon tasks persists across data, capacity, memory and perception. The one untried factor is the policy family itself (π0.5's flow expert jointly trained with a 3B VLM).
 - The servers were stopped by the chain.
+[2026-12-01 03:28 UTC] **P-HEADSIM (pre-registered now, g314; GPUs idle): firm up the "level with the teacher" comparison.** It rests on 105 tasks at init 0 for π0.5. Add init states 1 and 2 in sim for both BCall (Spatial) and π0.5 on the same 105 tasks (210 more paired episodes each).
+- **Rules:**
+  - **(a)** pooled BCall − π0.5 over init 0-2 (315 pairs, task-cluster bootstrap), CI reported. "Statistically level" stands if the CI includes 0; otherwise the claim is revised to the measured gap.
+  - **(b)** per-category gaps reported.
+- Runs alongside Q-Pi36 (board init 1).
