@@ -5278,3 +5278,21 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
 - **Falsification, stage 0 (timing only, rt_gate/pi_nfe_timing.py):** 2,048 decisions, each sent at NFE1 and NFE4 in random order with identical inputs (seeded random frames: encoder and head cost is fixed per call). Delay quantity = encode-now + head (what `--dauto` uses: delay = ceil(ms / 50)). **Proceed** only if the median falls by ≥ 15 ms and the share > 50 ms falls by ≥ 15 points; otherwise the direction is closed without rollouts.
 - **Stage 1 (only if stage 0 passes):** BCall LIBERO-10 head, 105 LIBERO-Plus LIBERO-10 tasks at a fresh init state (2), one episode per task per arm, NFE1 vs. NFE4 paired; **deployable Pareto point** if NFE1 − NFE4 CI lower bound > −5 and the stage-0 timing gains hold in the episodes' logged timings; **refuted** if the CI upper bound < −5; else inconclusive (keep NFE4).
 [2026-12-01 10:28 UTC] **Q-Pi38, Object swap suite complete:** board BCall **0** (sim BCall 0, sim dagger2 0, π0.5 13.3). Beyond success: board, sim BCall and sim dagger2 lift the target in **0 / 30** and first-close on a different object in 30 / 30; π0.5 lifts it in 17% and first-closes on it in 5 / 30. **The "source-side failure on Object" prediction holds** (target lifted in 0% < 50%): unlike Spatial swaps (right bowl lifted 83%, wrong destination), Object swaps fail at selection, for the student and mostly for π0.5 too. LIBERO-10 suites running on the Pi.
+[2026-12-01 10:29 UTC] **P-DID-CARRY verdict (g326, fixed harness; 36 / 40 snapshots, 4 episodes never met the snapshot condition; R in metres):**
+
+| prefix | n | π0.5 R | student R | student − π0.5 | placebo π0.5 / student |
+|---|---|---|---|---|---|
+| π0.5 drives | 19 | +0.006 [−0.004, +0.017] | −0.006 [−0.014, +0.002] | −0.012 [−0.028, −0.000] | +0.002 / −0.001 |
+| student drives | 17 | +0.013 [−0.003, +0.034] | −0.004 [−0.012, +0.004] | −0.017 [−0.042, +0.002] | −0.001 / +0.001 |
+
+- **By the rule: non-informative in both strata** (π0.5's R has CI lower bound ≤ 0). No response-matching training.
+- **Beyond the rule, what the continuations show:**
+
+  | continuation (40 steps) | student success | π0.5 success | median bowl distance to the plate's *original* spot (student / π0.5) |
+  |---|---|---|---|
+  | d0, plate unchanged | **0.95-1.00** | 0.24-0.32 | 1.3-1.4 cm / 7.0-7.1 cm |
+  | d1, plate moved 8 cm | **0.00** | 0.05-0.18 | 6.7-7.7 cm / 6.5-7.2 cm |
+
+  - In 40 synchronous steps the student finishes the placement almost always; π0.5 is slower (its native replanning is every 5 steps), so 40 steps are too short for π0.5 to show where it would put the bowl. That, not the effect, is why the teacher gate failed.
+  - Moving the plate 8 cm when the bowl is ≤ 12 cm from it takes the student from 95-100% to 0% placement within the window, and its bowl does not shift toward the new plate (R ≈ −0.5 cm). The student's late carry is committed to a target fixed earlier; it does not re-aim.
+- **Next, to be agreed with Codex:** the same snapshots with a horizon long enough for π0.5 to finish (e.g. until termination or 160 steps), keeping the rule. Logged as a design change motivated by this result, not a re-analysis.
