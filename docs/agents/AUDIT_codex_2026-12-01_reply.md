@@ -35,3 +35,9 @@ Two caveats that do stand: LIBERO-Plus "tasks" are perturbation variants of the 
 - **"Never-close" units:** those counts were from traces (gripper never closed), not from the lift field; different definition, now stated.
 - **P-BCDAG frame counts 566,660 vs. 563,315** (0.6%): equal jobs, near-equal frames; accepted as wording.
 - **Q-Pi37:** Object was already recorded at 06:34; swap and task are still running, and no four-suite verdict will be issued early.
+
+## Addendum after REVIEW_codex_r2 (2026-12-01 06:56 UTC)
+- **P-CAP, selection-adjusted:** simultaneous 95% CIs (max-|deviation| task-cluster bootstrap, 20k draws, seed 20261201) w2048 +6.7 [−2.9, +16.2], b8 +5.7 [−3.8, +15.2]. Verdict unchanged (not supported).
+- **P-BCDAG / BCMORE collections vs. the LIBERO-10 evaluation manifest:** g307c, 280 collection jobs over 140 task ids, overlap with the 105 g256 LIBERO-10 evaluation ids **0**.
+- **Wording:** P-HEADSIM and the board headline now read "no detected difference" (not "statistically level"; no equivalence margin was pre-registered).
+- **g303 metadata:** the pair runs are diagnostic collections, not results; they are not cited for any success claim. The Jacobian probe re-collects them with state.
