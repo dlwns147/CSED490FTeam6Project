@@ -34,7 +34,7 @@ a.add_argument('--nfe_set',default='')
 # + 1 cm, held 3 consecutive steps) the state is cloned and three worlds are rendered without stepping: d0 (as is), d1 (destination moved by
 # --did_cm in a seeded horizontal direction u), pl (placebo: an irrelevant movable object moved by the same vector). Student (4 seeded flow
 # samples) and the teacher (--label_rport, 4 samples) plan on each; the episode then ends. rows[]['did'] keeps the chunks' first 8 xy actions.
-a.add_argument('--instr_alt',type=int,default=-1); a.add_argument('--didc',type=int,default=0); a.add_argument('--didl',type=int,default=0); a.add_argument('--tangent',type=int,default=0); a.add_argument('--expert',type=int,default=0); a.add_argument('--xinst',default=''); a.add_argument('--did',type=int,default=0); a.add_argument('--did_cm',type=float,default=8.0)
+a.add_argument('--instr_alt',type=int,default=-1); a.add_argument('--didc',type=int,default=0); a.add_argument('--didl',type=int,default=0); a.add_argument('--tangent',type=int,default=0); a.add_argument('--expert',type=int,default=0); a.add_argument('--destff',default=''); a.add_argument('--destff_cfg',default=''); a.add_argument('--xinst',default=''); a.add_argument('--did',type=int,default=0); a.add_argument('--did_cm',type=float,default=8.0)
 # --dart SIGMA.npy (DART noise injection, Laskey et al. 2017; QUEUE 2026-11-26): Gaussian noise with the per-dimension std in SIGMA.npy
 # (the student's own action error vs. the teacher) is added to arm dims 0-5 of every executed action; the gripper is left clean
 a.add_argument('--dart',default='')
@@ -143,6 +143,7 @@ ROLEZ0=[0.0]  # P-ROLE: the target body's z at the start of the episode
 ROLERUN=[0]  # P-ROLE: consecutive steps the carry condition has held
 DID={}  # P-DID probe state (per episode)
 TG={}  # P-TANGENT probe state (per episode)
+DFF={}  # P-DEST-FF state (per episode)
 CAMF=dict(R=None,L=None)  # per-episode camera rotation for --camframe heads (set after each reset)
 class SpP:
     H=16
@@ -456,7 +457,7 @@ for ep in range(A.eps):
         # oracle camera-frame head (merged camera card): the true camera rotation of this episode (identity without --campose)
         assert A.suite=='libero_10', 'camera look-at table is for LIBERO-10'
         CAMF['R']=CF.rz(CAMTH[-1] if A.campose else 0.0); CAMF['L']=P.C['lookat'][A.task]
-    ROLEZ0[0]=float(R.sim.data.body_xpos[bid][2]); ROLERUN[0]=0; DID.clear(); TG.clear()  # P-ROLE lift reference
+    ROLEZ0[0]=float(R.sim.data.body_xpos[bid][2]); ROLERUN[0]=0; DID.clear(); TG.clear(); _cfg_=DFF.get('cfg'); DFF.clear(); DFF.update({'cfg':_cfg_} if _cfg_ else {})  # P-ROLE lift reference
     XL=dict(first=None,run={},z0={})
     if A.xinst and XSW=='1':  # P-XINST layout swap of the target and B
         _jb=R.sim.model.get_joint_qpos_addr(R.get_object(XB).joints[-1])[0]
@@ -701,10 +702,26 @@ for ep in range(A.eps):
             for k_,b_ in R.obj_body_id.items(): OZ[k_]=max(OZ.get(k_,-9.0),float(R.sim.data.body_xpos[b_][2]))
             if FCL is None and act[6]>0:
                 e_=R.sim.data.site_xpos[R.robots[0].eef_site_id]; FCL=dict(t=t,d={k_:round(float(np.linalg.norm((R.sim.data.body_xpos[b_]-e_)[:2])),4) for k_,b_ in R.obj_body_id.items()})
+        if A.destff:
+            # --destff true|placebo (P-DEST-FF, Codex round 14, 2026-12-01; ORACLE HIL input): during a certified carry (robosuite grasp on the
+            # target + 1 cm rise, 3 steps) add the feedforward K (p - p0) to the executed horizontal action, p = the destination's actual xy,
+            # p0 = its familiar xy in the nominal scene of this base task (--destff_cfg json: K, p0 per task). placebo: same magnitude, seeded
+            # direction rotated by U[60, 300] degrees. The correction is applied on the simulator side, so it also wraps --policy pi.
+            if 'cfg' not in DFF: DFF['cfg']=json.load(open(A.destff_cfg))
+            _gr=R.robots[0].gripper; _gr=_gr['right'] if isinstance(_gr,dict) else _gr
+            _okc=bool(R._check_grasp(gripper=_gr,object_geoms=R.get_object(name))) and R.sim.data.body_xpos[bid][2]>=ROLEZ0[0]+0.01
+            DFF['run']=DFF.get('run',0)+1 if _okc else 0
+            _dk=[k for k in R.obj_of_interest if k!=name and k in R.obj_body_id]
+            if DFF['run']>=3 and _dk:
+                _p=np.asarray(R.sim.data.body_xpos[R.obj_body_id[_dk[0]]][:2]); _p0=np.asarray(DFF['cfg']['p0'][str(A.task)]); _c=DFF['cfg']['K']*(_p-_p0)
+                if A.destff=='placebo':
+                    if 'rot' not in DFF: DFF['rot']=np.deg2rad(np.random.default_rng(A.seed*1000+ep+97).uniform(60,300))
+                    _r=DFF['rot']; _c=np.array([[np.cos(_r),-np.sin(_r)],[np.sin(_r),np.cos(_r)]])@_c
+                act=act.copy(); act[:2]=np.clip(act[:2]+_c,-1,1); DFF['n']=DFF.get('n',0)+1
         if getattr(P,'C',None) is not None and isinstance(P.C,dict) and P.C.get('role_state') in (2,3):  # P-ROLE: causal carry-marker run length
             _fq=R.sim.data.qpos[R.robots[0]._ref_gripper_joint_pos_indexes]; _c=CF.carry_cond(float(act[6]),float(_fq[0]-_fq[1]),R.sim.data.site_xpos[R.robots[0].eef_site_id],R.sim.data.body_xpos[bid],ROLEZ0[0])
             ROLERUN[0]=ROLERUN[0]+1 if _c else 0
-        if A.trace: TR.append([t]+[round(float(x),4) for x in R.sim.data.body_xpos[bid]]+[round(float(x),4) for x in R.sim.data.site_xpos[R.robots[0].eef_site_id]]+[round(float(act[6]),2),round(vcur,3),int(held)]+[round(float(x),5) for x in R.sim.data.qpos[R.robots[0]._ref_gripper_joint_pos_indexes]])  # t, object xyz, hand xyz, gripper command, belt velocity, held, finger joint positions (2)
+        if A.trace: TR.append([t]+[round(float(x),4) for x in R.sim.data.body_xpos[bid]]+[round(float(x),4) for x in R.sim.data.site_xpos[R.robots[0].eef_site_id]]+[round(float(act[6]),2),round(vcur,3),int(held)]+[round(float(x),5) for x in R.sim.data.qpos[R.robots[0]._ref_gripper_joint_pos_indexes]]+[round(float(x),4) for x in act[:3]])  # t, object xyz, hand xyz, gripper command, belt velocity, held, finger joint positions (2), executed xyz action (3; 2026-12-01)
         if A.did and LAB is not None and DID.get('res') is None:
             _gr=R.robots[0].gripper; _gr=_gr['right'] if isinstance(_gr,dict) else _gr
             _ok=bool(R._check_grasp(gripper=_gr,object_geoms=R.get_object(name))) and R.sim.data.body_xpos[bid][2]>=ROLEZ0[0]+0.01
@@ -925,6 +942,7 @@ for ep in range(A.eps):
     # poi: LIBERO-Goal's objects of interest include fixture regions (no body), skipped (2026-11-28 fix)
     if A.did or A.didc or A.didl: rows[-1]['did']=DID.get('res')
     if A.tangent: rows[-1]['tangent']=TG.get('ev',[])
+    if A.destff: rows[-1]['destff']=dict(mode=A.destff,steps=DFF.get('n',0))
     if A.xinst:
         _bk=[k for k in R.obj_body_id if k.startswith('basket')]
         rows[-1]['xinst']=dict(A=name,B=XB,swap=XSW,instr=XIN,first_lift=XL['first'],fin=XL.get('pos'))
