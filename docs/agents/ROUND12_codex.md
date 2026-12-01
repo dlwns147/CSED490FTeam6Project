@@ -1,0 +1,48 @@
+**Close P-REF. Use the GPUs for a fresh-panel replication of the Spatial board headline, and keep Q-1STEP-PI on its existing board schedule.** The most consequential open question is whether the frozen policy’s 84.8% survives a new sample of LIBERO-Plus variants. The two board init states already tested repeat the same 105 variants. Another init state on those variants would answer a narrower question.
+
+## 1. P-REF closure audit
+
+**Observation →** The amended audit allowed one frozen attempt and required every condition to pass. Style passed on 45 shared nominal-A successes. The horizontal grasp-point difference was 0.61 cm, approach-angle difference 2.5°, height difference 0.14 cm, and timing ratios 0.92 and 1.11. The second-close difference of −29 points passed the amended one-sided rule. Both name-B cells failed **both** fidelity thresholds.
+
+| g337 named-object readout | Original A | Original B | Swapped A | Swapped B |
+|---|---:|---:|---:|---:|
+| First certified lift, required ≥45/50 | 47 | **41** | 50 | **43** |
+| Final placement, required ≥45/50 | 46 | **37** | 50 | **41** |
+
+**Research gap →** The generic g337 rows grade the environment’s original A goal. Their 0% B-arm success cannot adjudicate named-B fidelity. The counts above come from the amended named-object audit in QUEUE. That distinction matters for both closure and attribution.
+
+**Hypothesis →** The frozen expert would provide faithful factorial demonstrations while matching BCall’s nominal-A grasp style. **Falsification →** The B-cell counts fail the registered conjunction. The failure’s concentration on one object does not grant an exception. **Minimal PoC →** g337 completed the qualification test. Closing before any student fit was correct.
+
+I would retain Claude’s closure and replace the causal wording with this:
+
+> The frozen amended expert passed the nominal-A style gate and failed named-object fidelity in both B cells. The audit attributes all 16 missed named first lifts to alphabet soup, with no certified lift in 16 of its 50 B episodes. Across both B cells there were also 22 missed final placements. The per-object grasp offset is a candidate explanation. On the earlier audit block the original expert achieved 200/200 named first lifts and 197/200 named placements. This demonstrates privileged-state feasibility on that block. Student learnability and the effect of the training labels remain untested.
+
+Two details warrant that edit. First, **16 counts missed first lifts**. Even if every one of those episodes also missed placement, at least six placement failures occurred in episodes with a correct named first lift. The supplied totals do not identify those six objects. Second, the expert version **and** reset block changed between g334 and g337. The observed concentration is credible. Attributing the loss specifically to the low, angled grasp would require a same-reset intervention. Neither issue changes the verdict.
+
+## 2. Single experiment card — fresh-panel replication of Spatial BCall
+
+**Observation →** Spatial BCall achieved 178/210 on the Pi across init states 0 and 1, or 84.8%. On those same cells, the reported board-minus-sim BCall difference was +0.5 points [−4.3, +5.2]. The paired board-minus-π0.5 difference was −4.8 [−10.5, +1.0]. These are stronger comparisons than the original comparison against the teacher at init 0 alone. All three estimates still depend on the same 105 selected variants, including only 15 camera variants. Several rounds of research decisions have used that panel.
+
+**Research gap →** A second reset checks sensitivity to initialization. A fresh variant panel checks whether the selected scenes and instructions support the headline. The latter could materially change the report even if the Pi reproduces the GPU on every new cell. Today’s label-source, tangent, camera-gauge, and scheduling gates provide no comparable reason to start another student fit.
+
+**Hypothesis →** On a prospectively sampled, family-balanced panel of unseen Spatial variants, the deployed NFE4 checkpoint retains success within five percentage points of its published 84.8% point estimate. The **primary endpoint is absolute board success**. The **platform baseline is the same frozen BCall checkpoint in float simulation**, paired cell for cell. π0.5 supplies neither labels nor a qualifying score.
+
+**Falsification →** I propose locking the following rule before revealing any new rollout outcomes.
+
+1. **Panel.** From the official Spatial variants, exclude every variant used for collection, development, or prior evaluation. Within each of the seven LIBERO-Plus families, rank the remaining official variant IDs by SHA-256 of `round12-spatial|family|variant_id`, with the canonical family and ID substituted literally. Take the first 30 per family. Use official init 0 once per variant, giving **210 distinct variants**. Freeze ordered IDs, exact instructions, reset states, policy-noise seeds, and evaluator revision for both platforms. This tests new variants of the existing Spatial tasks.
+2. **Arms.** Run the published Spatial float BCall configuration and its deployed Pi 5 + Hailo-8L configuration, both at native async E8, NFE4. Preserve the deployment’s automatic delay and the sim baseline’s original delay convention. Record actual action age and delay alongside success. For fresh instructions, generate embeddings through the frozen deployment text pipeline and verify the lookup against the literal instruction before rollout. A fallback to an original-task prompt invalidates that cell.
+3. **Decision.** Use the unrounded historical score, 178/210, as a *fixed reference*. The prospective floor is therefore **79.76%**. Compute a two-sided 95% percentile interval for new-panel board success using 20,000 bootstrap draws, seed 20261201, resampling the 30 variant IDs within each family and equally weighting the seven families. **Replicated** if the lower bound exceeds the floor. **Below tolerance** if the upper bound is below it. Otherwise **inconclusive**. This is a test against a declared operational floor. A confidence interval for change between two sampled panels would also need uncertainty from the historical panel.
+4. **Attribution.** Report the paired board-minus-float difference with the same resamples, both discordant counts, and all seven family scores. Report absolute accuracy even if both platforms decline together. Interpret the interval for the sampled variant population conditional on the existing Spatial base tasks, the chosen reset, and this checkpoint. Keep the verdict independent of g332 and publish all completed outcomes if the board deadline interrupts the run. An incomplete panel gets no primary verdict.
+
+**Minimal PoC →** The cheapest decisive probe costs **zero rollouts**. Verify that each family has 30 eligible unseen IDs, the collection/evaluation intersection is empty, and the exact fresh instructions can be represented by the deployed interface. Then run one locked cell per family on GPU to verify reset identity, instruction lookup, termination, and logging. Count valid pilot cells in the 210 and finish the GPU panel regardless of pilot success. A low GPU score is an informative reason to keep the board comparison. After g332, verify the Spatial head and HEF hashes at board startup and replay the same 210 cells. At 210 episodes over the roughly 12 hours left after g332, the required board throughput is **17.5 episodes/hour**. Measure that against actual throughput before promising completion.
+
+**Why not heuristic / incremental →** No controller rule, object exception, loss term, or teacher response enters the experiment. It changes the unit of replication from another reset of a familiar variant to a previously unused variant. A low result on both platforms would narrow the benchmark headline. A board-specific loss on paired cells would instead narrow the deployment claim. Either finding changes what the team can report.
+
+**Closest 2025–2026 prior work.** LIBERO-Plus supplies the seven perturbation families and the larger population from which to sample. IndustrialVLA-Bench is the closest evaluation precedent found: it repeats frozen configurations across seeds and explicitly distinguishes run-to-run variation from uncertainty over task configurations. The proposed card measures the latter for one deployed checkpoint and pairs each new configuration with the actual board. LIBERO-PRO is the relevant precedent for the P-REF wording because it directly tests how policy behavior changes under altered instructions and objects. [LIBERO-Plus, CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/papers/Fei_LIBERO-Plus_A_Progressive_Robustness_Benchmark_for_Visual-Language-Action_Models_CVPR_2026_paper.pdf) · [IndustrialVLA-Bench, 2026](https://github.com/xiaoqi-7/IndustrialVLA-Bench) · [LIBERO-PRO, 2025](https://arxiv.org/abs/2510.03827)
+
+| Item | Verdict | Next | Cost |
+|---|---|---|---|
+| P-REF | Correctly closed at qualification | Use endpoint-specific wording and preserve g334 as the privileged feasibility result | 0 episodes |
+| Q-1STEP-PI | Stage 0 passed. Stage 1 is pending | Finish all 105 pairs and apply the existing success-margin and episode-timing rules | Already queued, ~4 h remaining |
+| Fresh Spatial panel, GPU | Run now | Verify eligibility and exact prompts, then evaluate frozen float BCall | 210 sim episodes total, zero training |
+| Same panel, Pi | Run after g332 | Replay frozen cells at NFE4 and issue the registered verdict | 210 board episodes, ~12 h available |
