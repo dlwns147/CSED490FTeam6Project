@@ -3080,3 +3080,10 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
   - Q-Pi36 (headline at init state 1 on the board) 19 / 105, no failures at env setup so far;
   - P-PERC collection 139 / 140, then training and eval.
 - **Housekeeping:** no old processes.
+
+### Tick 2026-12-01 03:28 UTC
+- **P-PERC ✗:** π0.5 vision features close 24% of the LIBERO-10 gap (n.s.). Five LIBERO-10 interventions each ~+5.
+- **Running:**
+  - Q-Pi36 board 59 / 105 (interim 53 / 59);
+  - **P-HEADSIM launched:** init 1-2 sim pairs for BCall vs. π0.5 on the headline tasks.
+- **Housekeeping:** P-PERC servers stopped; no old processes.
