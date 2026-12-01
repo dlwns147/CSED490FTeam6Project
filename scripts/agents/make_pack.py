@@ -27,6 +27,7 @@ for gd in sorted(glob.glob(f'{RT}/g2[5-9][0-9]'))+sorted(glob.glob(f'{RT}/g3[0-9
     for f in glob.glob(f'{gd}/*.json'):
         try: d=json.load(open(f))
         except Exception: continue
+        if not isinstance(d,dict): continue
         a=d.get('args',{}); arms[arm_of(f)]+=[dict(r,_cell=(a.get('suite'),a.get('task'),a.get('init0'),r.get('ep'))) for r in d.get('rows',[])]
     if not arms: continue
     lines.append(f'## {g}')
@@ -38,7 +39,9 @@ for gd in sorted(glob.glob(f'{RT}/g2[5-9][0-9]'))+sorted(glob.glob(f'{RT}/g3[0-9
     lines.append('')
 if mode=='review':
     for f in since.split(','):
-        lines+=['',f'# {f}','',open(f'{P}/{f}').read()]
+        if f.startswith('QUEUE@'):  # QUEUE@<date prefix>: the QUEUE.md entries from that date on
+            q=open(f'{P}/docs/QUEUE.md').read(); i=q.find('['+f[6:]); lines+=['',f'# docs/QUEUE.md since {f[6:]}','',q[i:] if i>=0 else '']
+        else: lines+=['',f'# {f}','',open(f'{P}/{f}').read()]
 if mode=='audit':
     q=open(f'{P}/docs/QUEUE.md').read(); i=q.find(f'[{since}'); lines+=['','# docs/QUEUE.md entries since '+since,'',q[i:] if i>=0 else '']
     r=open(f'{P}/docs/PI_RESULTS.md').read(); lines+=['','# docs/PI_RESULTS.md (current)','',r]
