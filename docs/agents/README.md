@@ -50,3 +50,12 @@ Theory: the mathematical / theoretical basis (a model, bound, identity or estima
 Board: how the result is (or will be) measured on the real Pi 5 + Hailo-8L (user, 2026-12-01 ~16:50: primarily focus on Pi board results)
 Why not heuristic / incremental: ...
 ```
+
+## Process rules added after Codex's round-14 review (2026-12-01 17:14 UTC)
+- Every round opens with: the latest completed **board** decision, the largest unresolved **board** failure, and the next free board hours.
+- Every board run on a hard panel names one **task-semantic outcome** next to success (e.g. swaps: certified first-lift identity, destination identity, terminal object-to-destination distance); the official success predicate stays the primary product outcome.
+- **Theory** lines must state the estimand, the main source of bias, and a result that would change a board decision. Noisy squared discrepancies use independent replicate products; hardware selectivity claims test the same-cell head × hardware interaction first.
+- Clone / intervention PoCs first pass a **native-continuation check** (terminal state, held object, queued action, gripper command, action age) and an eligible-snapshot yield estimate on development cells, and state when the benchmark perturbation happens versus the intervention.
+- Each gate names the comparison that requires it; nuisances are controlled by sharing components across arms where possible; label fidelity is mandatory, motor-style matching only for claims that compare two demonstrators.
+- Every sim run carries a **Board** line (deployed comparator, hard panel, next slot, cost cap); one active sim probe per board decision; a failed assay may be repaired only for a demonstrated validity bug; changing its question needs a new card.
+- Record the **resource decision** and the **scientific verdict** separately; verdicts list discordant cell counts and the resampling unit; an interval crossing zero is never an equivalence claim.
