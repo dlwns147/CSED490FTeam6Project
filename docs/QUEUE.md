@@ -5037,3 +5037,14 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
 - **Per category** (board / sim / π0.5, of 15): background 7 / 6 / 12, camera 6 / 5 / 8, **language 8 / 8 / 14**, light 14 / 12 / 14, layout 13 / 11 / 13, robot 8 / 7 / 11, noise 10 / 11 / 13. The largest gaps are language and background on the long-horizon suite.
 - **Compute:** head 30.9 ms, round trip 76.2 ms; 23% two-step decisions.
 - **All three suites are now board-confirmed:** Spatial 86.7, Object 81.0, LIBERO-10 62.9 (π0.5 sim 90.5 / 88.6 / 81.0). The long-horizon gap is the open problem (P-PERC tests perception).
+[2026-12-01 03:19 UTC] **P-PERC verdicts (105 LIBERO-10 LIBERO-Plus tasks; rollouts-only heads on the same 140 π0.5-driven jobs, 96.5k vs. 97.0k frames):**
+- **(a) ORACLE (π0.5 vision features) 65.7 vs. OURS (x4dn3) 61.0, +4.8 [−4.8, +15.2] → NOT SUPPORTED.**
+- **(b)** the oracle closes 24% of OURS → π0.5 (81.0).
+- **(c)** retry loops in both: closes per no-lift failure 9.2 vs. 8.2; no-lift 17 vs. 19.
+- **Per category** (ORACLE / OURS / π0.5, of 15): background 8 / 10 / 12, camera 7 / 7 / 8, **language 13 / 9 / 14**, light 11 / 14 / 14, layout 13 / 10 / 13, robot 7 / 4 / 11, noise 10 / 10 / 13. π0.5's features help most on language, i.e. their alignment with the instruction.
+- **Reading, after five LIBERO-10 interventions:**
+  - capacity +6 / +7, DAgger +5, more BC +5, stage memory +5, teacher-grade vision features +5;
+  - none significant, each closing ≤ a quarter of the gap.
+  - The long-horizon gap of a small flow head with a frozen-CLIP sentence embedding is not explained by any one component. A side observation: the rollouts-only head (OURS 61.0) is as good as BCall with demos and DAgger rounds (57.1), so the earlier rounds add nothing on LIBERO-10.
+  - **For the report:** the gap to a 3B VLA on long-horizon tasks persists across data, capacity, memory and perception. The one untried factor is the policy family itself (π0.5's flow expert jointly trained with a 3B VLM).
+- The servers were stopped by the chain.
