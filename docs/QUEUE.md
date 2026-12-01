@@ -5354,3 +5354,13 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
 - **Hypothesis:** a language-grounded policy lifts the named object in both layouts; a layout-anchored one lifts the same slot regardless of the instruction.
 - **Falsification:** LIBERO-Object tasks 0-9 (scene of each task; A = its target, B = the first other free object by name), layouts {original, A↔B positions swapped} × instructions {"pick up the A …", "pick up the B …"} (both are LIBERO-Object training instructions, in the heads' text tables), 1 episode each, seed 7900, on the board for the **BCall Object** and **dagger2 Object** heads (80 episodes). Readout: the first object lifted ≥ 2 cm with a robosuite grasp for 3 steps (`--xinst`). Per head: named-object hit rate H per layout; switch rate C = share of (task, layout) pairs where it lifts A under the A instruction and B under the B instruction. **Grounding shown** if H ≥ 75% with task-bootstrap CI lower bound > 50% in both layouts and C ≥ 60% with CI lower bound > 25%. "dagger2 ignores language" is **supported** only if dagger2 fails this while BCall passes; **refuted** if dagger2 passes.
 - **Smoke (sim, BCall, task 0):** (no swap, A) lifted A, success; (swap, B) lifted butter = B (also the object at A's original place: why both layouts are needed).
+[2026-12-01 12:31 UTC] **Q-Pi38 complete (g323, real Pi, 180 episodes; heads recorded in the JSONs).** LIBERO-10 swap: board BCall **0** (sim BCall 0, dagger2 0, π0.5 6.7). Beyond success: the tracked target is lifted in 10% of episodes by every student head vs. 23% by π0.5; first close on the target 5 / 30 (board), 6 (sim BCall), 4 (dagger2) vs. 11 / 30 (π0.5). The predicted destination-side pattern for LIBERO-10 is **not** seen: as on Object, the swap failure is at selection, and π0.5 is only modestly better.
+
+| board, LIBERO-PRO | lan | object | swap |
+|---|---|---|---|
+| Spatial (Q-Pi37) | 80.0 | 90.0 | 0 |
+| Object | 96.7 | 90.0 | 0 |
+| LIBERO-10 | 83.3 | 56.7 | 0 |
+
+- Board vs. sim BCall per-cell agreement across the 180 cells: Object 88 / 90, LIBERO-10 lan 27 / 30, object 24 / 30, swap 30 / 30.
+- Pi cleanup by the chain: servers stopped, head files and logs removed. The Pi now runs Q-1STEP-PI stage 0 (g327), then P-XINST (g331).
