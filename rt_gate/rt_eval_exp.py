@@ -358,7 +358,7 @@ class ExpertP:
     def __init__(s): s.ep=None
     def plan(s,o1,o0,f=None,pre_a=None,ref=None):
         if s.ep!=ep:
-            s.ep=ep; s.ph=0; s.k=0; s.z0=None; s.dz=0.0; s.zh=[]; s.tries=0
+            s.ep=ep; s.ph=0; s.k=0; s.z0=None; s.dz=0.0; s.zh=[]; s.tries=0; s.gh=[]
             if hasattr(s,'ob0'): del s.ob0
         nm=XB if (A.xinst and XIN=='B') else name
         ob=np.asarray(R.sim.data.body_xpos[R.obj_body_id[nm]],dtype=np.float64); bk=[k for k in R.obj_body_id if k.startswith('basket')]
@@ -378,9 +378,9 @@ class ExpertP:
             xy=P_[:,:2]-P_[:,:2].mean(0); w_,V_=np.linalg.eigh(xy.T@xy); s.short=V_[:,0]  # horizontal short axis
             s.cxy=P_[:,:2].mean(0); s.z0=float(ob[2]); _hh=s.zt-s.zb; s.gz=(s.zt-0.03) if _hh>0.10 else max(s.zb+0.5*_hh-0.004,0.003)  # tall: near the top (neck); else mid-height
         # gripper yaw: align the finger closing axis (eef y) with the object's short horizontal axis (mod pi)
-        Xe=np.asarray(R.sim.data.site_xmat[R.robots[0].eef_site_id]).reshape(3,3); cl=Xe[:2,1]/max(np.linalg.norm(Xe[:2,1]),1e-6)
+        Xe=np.asarray(R.sim.data.site_xmat[R.robots[0].eef_site_id]).reshape(3,3); cl=Xe[:2,int(os.environ.get("EXP_AX","0"))]/max(np.linalg.norm(Xe[:2,int(os.environ.get("EXP_AX","0"))]),1e-6)
         yaw_err=np.arctan2(cl[0]*s.short[1]-cl[1]*s.short[0],cl@s.short); yaw_err=(yaw_err+np.pi/2)%np.pi-np.pi/2
-        g=-1.0
+        g=-1.0; tg=h.copy()
         cxy=ob[:2]+(s.cxy-s.ob0) if hasattr(s,'ob0') else s.cxy
         if not hasattr(s,'ob0'): s.ob0=ob[:2].copy()
         if s.ph==0: tg=np.r_[cxy,s.zt+0.08]; s.ph+= np.linalg.norm(h[:2]-cxy)<0.01 and abs(h[2]-tg[2])<0.02 and abs(yaw_err)<0.08
@@ -389,14 +389,19 @@ class ExpertP:
             if abs(h[2]-tg[2])<0.003 or (len(s.zh)>15 and s.zh[-15]-s.zh[-1]<0.0005): s.ph=2; s.k=0; s.zh=[]
         if s.ph==2:
             tg=h.copy(); g=1.0; s.k+=1
-            if s.k>=15:
-                _fq=R.sim.data.qpos[R.robots[0]._ref_gripper_joint_pos_indexes]
-                if (_fq[0]-_fq[1])<0.004 and s.tries<2: s.ph=0; s.dz-=0.012; s.tries+=1; g=-1.0  # closed on nothing: reopen, retry lower
+            _fq=R.sim.data.qpos[R.robots[0]._ref_gripper_joint_pos_indexes]; s.gh=getattr(s,'gh',[])+[float(_fq[0]-_fq[1])]
+            if s.k>=8 and (len(s.gh)>=4 and s.gh[-4]-s.gh[-1]<0.0005 or s.k>=40):  # wait until the fingers have stopped closing
+                if s.gh[-1]<0.004 and s.tries<2: s.ph=0; s.dz-=0.008; s.tries+=1; g=-1.0  # closed on nothing: reopen, retry lower
                 else: s.ph=3
+                s.gh=[]
+        if s.ph in (3,4):  # lost the object while lifting / carrying (fingers fully closed): go back and regrasp
+            _fq=R.sim.data.qpos[R.robots[0]._ref_gripper_joint_pos_indexes]
+            if (_fq[0]-_fq[1])<0.002 and s.tries<3: s.ph=0; s.tries+=1; s.ob0=ob[:2].copy(); s.cxy=ob[:2].copy()
         if s.ph==3: tg=np.r_[h[:2],s.zt+0.15]; g=1.0; s.ph+= abs(h[2]-tg[2])<0.02
         if s.ph==4: tg=np.r_[bs[:2],s.zt+0.15]; g=1.0; s.ph+= np.linalg.norm(h[:2]-bs[:2])<0.015
         if s.ph>=5: tg=np.r_[bs[:2],s.zt+0.10]; g=-1.0 if abs(h[2]-tg[2])<0.02 or s.ph>5 else 1.0; s.ph=6 if g<0 else 5
-        a=np.zeros(7,np.float32); a[:3]=np.clip((tg-h)/0.02,-1,1); a[6]=g  # gain: full speed beyond 2 cm
+        _vm=1.0 if s.ph==0 else (0.35 if (s.zt-s.zb)<0.03 and s.ph>=3 else 0.6)  # speed cap per phase: slow lift / carry so held objects do not slip
+        a=np.zeros(7,np.float32); a[:3]=np.clip((tg-h)/0.02,-_vm,_vm); a[6]=g
         if s.ph<=1: a[5]=np.clip(yaw_err/0.3,-1,1)  # rotate about world z while approaching / descending
         if os.environ.get('EXPDBG') and t%10==0: print('EXP',t,s.ph,'yaw_err %.3f'%yaw_err,'h',np.round(h,3),'tg',np.round(tg,3),'zb/zt %.3f/%.3f gz %.3f'%(s.zb,s.zt,s.gz),flush=True)
         return np.tile(a,(s.H,1))
@@ -750,6 +755,7 @@ for ep in range(A.eps):
                     if A.tangent==1: _ev['D'][_key]=dict(stu=np.mean(_ss,0).tolist(),tea=np.mean(_tt,0).tolist(),stu_sd=float(np.std(_ss,0).mean()),tea_sd=float(np.std(_tt,0).mean()))
                     else: _ev['D'][_key]=dict(stuA=np.mean(_ss[:4],0).tolist(),stuB=np.mean(_ss[4:],0).tolist(),teaA=np.mean(_tt[:4],0).tolist(),teaB=np.mean(_tt[4:],0).tolist())
             R.sim.set_state_from_flattened(_s0); R.sim.forward(); TG.setdefault('ev',[]).append(_ev)
+        if A.xinst: XL['pos']={k:[round(float(x),4) for x in R.sim.data.body_xpos[R.obj_body_id[k]]] for k in [name,XB]+[k for k in R.obj_body_id if k.startswith('basket')][:1]}  # pre-step (the env resets inside a terminal step)
         if A.xinst and XL['first'] is None:
             _gr=R.robots[0].gripper; _gr=_gr['right'] if isinstance(_gr,dict) else _gr
             for _n,_z in XL['z0'].items():
@@ -909,7 +915,9 @@ for ep in range(A.eps):
     # poi: LIBERO-Goal's objects of interest include fixture regions (no body), skipped (2026-11-28 fix)
     if A.did or A.didc or A.didl: rows[-1]['did']=DID.get('res')
     if A.tangent: rows[-1]['tangent']=TG.get('ev',[])
-    if A.xinst: rows[-1]['xinst']=dict(A=name,B=XB,swap=XSW,instr=XIN,first_lift=XL['first'])
+    if A.xinst:
+        _bk=[k for k in R.obj_body_id if k.startswith('basket')]
+        rows[-1]['xinst']=dict(A=name,B=XB,swap=XSW,instr=XIN,first_lift=XL['first'],fin=XL.get('pos'))
     if A.instr_alt>=0: rows[-1]['instr_obj']=a_alt
     if A.trace: rows[-1].update(rise={k_:round(OZ[k_]-OZ0[k_],4) for k_ in OZ0},first_close=FCL,target=name,tr=TR,poi={k:[round(float(x),4) for x in R.sim.data.body_xpos[R.obj_body_id[k]]] for k in R.obj_of_interest if k in R.obj_body_id},z0=round(float(z0),4))
 if A.rlrec: np.savez(A.rlrec,img=np.stack(RL['img']),st=np.stack(RL['st']),a0=np.stack(RL['a0']),act=np.stack(RL['act']),ep=np.array(RL['ep']),t=np.array(RL['t']),ok=np.array([r['ok'] for r in rows]),excl=np.array([r['t_lift'] is not None and r['t_lift']<30 for r in rows]),task=A.task,desc=desc)
