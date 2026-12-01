@@ -3230,3 +3230,6 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 
 ### Tick 2026-12-01 14:47 UTC
 - P-XINST complete: neither the BCall nor the dagger2 Object head grounds object names on the board (C = 0.05 both, ~70% trained-slot lifts). Q-1STEP-PI stage 1 running on the Pi (29 / 210 JSONs; head + HEF hashes match on both machines). Codex round 10 accepted the privileged scripted expert (P-REF); the expert now places 50 / 50 nominal and 12 / 12 named-B / swapped smoke cells (the bug was the finger closing axis); qualification audit g334 running (250 episodes).
+
+### Tick 2026-12-01 15:28 UTC
+- P-REF: first audit failed on grasp style (fidelity passed 200 / 200 lifts, 197 / 200 placements); Codex round 11 approved one amended audit; expert style-matched on the dev block and frozen (commit 52c278d); amended audit g337 running (init 15-19). Q-1STEP-PI stage 1 on the Pi 51 / 210. No errors.
