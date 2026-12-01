@@ -493,7 +493,9 @@ for ep in range(A.eps):
             _hit&=np.isin(_gid,np.where(_m_.geom_bodyid==_b)[0])
             _M[_n]=np.bincount(_cell[_hit],minlength=49).astype(np.float32)/max(1,(256//7)**2)
         _F=P.feat(_o1)[0,0].reshape(49,-1).cpu().numpy()
-        _out=A.seldump.replace('.npz',f'_ep{ep}.npz'); np.savez(_out,F=_F,names=np.array(list(_M)),masks=np.stack([_M[k] for k in _M]),A=name,B=(XB or ''),swap=(XSW if A.xinst else '0'),tf=_tf,tf_enc=_tf2,pim_shape=np.array(_pim.shape),err=float(np.abs(_cands[_tf].astype(np.float32)-_ob.astype(np.float32)).mean()))
+        with torch.no_grad():  # P-ID: the full-channel trunk map before the PCA-64 projection (same frame), for the identity-loss study
+            _h=P.trunk(P.prep(camfx(_o1['observation.images.image'].float()))).float(); _Ffull=_h.permute(0,2,3,1).reshape(49,-1).cpu().numpy().astype(np.float16)
+        _out=A.seldump.replace('.npz',f'_ep{ep}.npz'); np.savez(_out,F=_F,names=np.array(list(_M)),masks=np.stack([_M[k] for k in _M]),A=name,B=(XB or ''),swap=(XSW if A.xinst else '0'),tf=_tf,tf_enc=_tf2,pim_shape=np.array(_pim.shape),Ffull=_Ffull,rgb=_pim.astype(np.uint8),err=float(np.abs(_cands[_tf].astype(np.float32)-_ob.astype(np.float32)).mean()))
         acts=maxs
     SW=None
     if A.swappos:

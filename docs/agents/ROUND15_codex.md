@@ -1,0 +1,47 @@
+## Observation
+
+**P-XINST is the latest completed board decision.** On LIBERO-Object, BCall and dagger2 each made the correctly directed A→B switch on **1/20** matched task–layout pairs. Both hit the named object on 55% of original-layout trials and 30% of swapped-layout trials. Neither passed the grounding gate. The proposed explanation that dagger2’s paraphrase score comes from ignoring language more than BCall remains inconclusive. The switch statistic counts *correctly directed* switches. It leaves room for other instruction effects.
+
+**Position swaps are the largest unresolved board failure.** BCall scored **0/30 on each of Spatial, Object and LIBERO-10**. Spatial has the largest measured teacher gap, 0% versus 46.7% for π0.5. There the board lifted the target bowl in 83% of episodes and finished a median 23.7 cm from the moved plate, versus 4.5 cm for π0.5. Object gives the cleanest source-identity test: the board lifted the swapped target in 0/30 episodes. A source-identity result on Object would explain only part of the swap failure.
+
+**The next free board slot is after roughly 318 committed episodes.** Q-1STEP-PI stage 1 is about 102/210 complete, leaving about 108, followed by all 210 Q-Pi39 episodes. The supplied snapshot gives no reliable wall-clock finish time. Stage 0 established a timing gain, 49.9→33.3 ms median encode-plus-head. Stage 1 decides success non-inferiority and verifies timing in rollouts. Q-Pi39’s 82.9% is its float-sim result. Both board verdicts are pending.
+
+| Item | Verdict | Next | Cost |
+|---|---|---|---|
+| P-SEED | **Unresolved; stop is sound.** Original and retrained heads scored 82.9%, 81.0% and 82.4%. The jointly resampled worse-seed interval [−6.7, +1.4] crosses the −5-point floor. Sensor noise moved from 28/30 to 20/30 on the same variants. That observed 26.7-point swing qualifies single-head family claims. Three heads cannot establish a future-seed failure rate. | Keep the headline specific to the frozen checkpoint. Q-Pi39 tests that checkpoint on fresh variants. | 420 new sim episodes spent. Zero further board hours. |
+| P-DEST-FF | **Prerequisite failed; stop is sound.** Median direction cosine 0.98 supports nominal alignment toward the familiar plate. Leave-task-out \(R^2\) was −0.34 for proportional gain and −0.24 with saturation. “Direction-only” overstates this result. Phase, state or task could still govern speed, and nominal alignment does not identify the response to moving the plate. | Retire the \(K(p-p_0)\) correction. A direction-replacement controller would answer a different question. | 50 nominal sim episodes, 1,773 carry frames. Zero board hours. |
+| P-SEL | **Sim gate failed; stop is sound.** COND hit 22%/15% across layouts and switched correctly on 10%. Its switch advantage over BLIND was +9 points [+4, +15], below the required +15 point estimate. Text contributed a measurable signal. Objectness AUC 0.94 validates occupancy discrimination; the identity result concerns one cellwise decoder trained on 791 named examples from 200 frames. | Close the selector and motor test. Scope the result to the **float counterpart** of the deployed interface. HEF identity was never measured. | 100 held-out sim frames. Zero board encodes. |
+| **Proposed card — locate the identity loss** | **Run one offline diagnostic before changing the interface.** | Compare identity estimates on the same objects and frames across teacher, projection, student and policy output. | Frozen forward passes and small probes. Zero board episodes requested now. |
+
+## Research Gap
+
+P-XINST measures what the board **does**. P-ROLE-S found a weak teacher target under changed names, with first-close named-object hits of 30% for π0.5 and 20% for BCall. The teacher missed its 60% prerequisite, and nearest object at first close is a provisional choice measure. P-SEL measures whether a particular readout can **find** a named object. That requires identifying it, locating its core cell and matching its name to text. Failure at any of those steps lowers the same score.
+
+The decisive missing comparison is **identity given location**. Give every feature representation the same two candidate locations, then ask which candidate is A. That removes search and grasp execution from the measurement. P-PERC cannot supply this comparison because its teacher arm already used 7×7 pooling and PCA-64 and was scored on long-horizon task success.
+
+## Hypothesis
+
+The teacher’s visual features distinguish A from B after their positions are exchanged. Some of that distinction is lost before the CPU flow head receives the map. **The first prediction to challenge is that width matters:** identity should be more recoverable from the full-channel teacher tensor than from its exact PCA-64 projection at the *same* 7×7 spatial resolution. If a supervised 64-channel projection retains the signal, the project has a same-bandwidth remedy.
+
+## Falsification
+
+Use a balanced two-alternative identity test. Score original and swapped layouts separately. As proposed prospective decision margins, call a representation *usable* if the task-cluster 95% lower bound on accuracy exceeds 75% in both layouts. Attribute a material drop at a transformation only if the upstream representation is usable and the paired lower bound on the accuracy loss exceeds 10 points. Lock the contrasts before fitting. An interval crossing a margin leaves that boundary unresolved.
+
+| Same-frame result | Decision it supports |
+|---|---|
+| Identity is weak even in native teacher features, while an RGB crop control passes | The chosen teacher tap supplies a weak identity target under this assay. Consolidate before investing in width. |
+| Native teacher passes, then full-channel 7×7 pooling loses identity | Spatial pooling is implicated. Doubling channels after pooling has little evidential basis. |
+| Full-channel 7×7 passes, exact PCA-64 loses identity | Test a supervised rank-64 projection on training frames. Consider width only if a wider projection recovers held-out identity that the supervised 64-channel control misses. |
+| Teacher PCA-64 passes, float student fails | Investigate the student encoder or distillation target. This comparison spans two learned encoders, so it cannot isolate one training mechanism. |
+| Float student passes, matched HEF fails | Investigate compilation or quantisation at the existing width. |
+| HEF passes and native BCall still selects the trained slot on those cells | Identity is available to a diagnostic reader. Test downstream use, including instruction conditioning and supervision. An architectural limit of the head would require an equal-data head comparison. |
+
+## Minimal PoC
+
+**Cheapest probe first.** Reuse g342’s saved float maps and masks. Pool the features over each candidate’s mask and fit a shared regularised linear identity classifier. Given A and B in random candidate order, score the two possible label assignments. Use symbolic class labels for this diagnostic. That removes CLIP name matching from the estimate. Keep mask shape, absolute coordinates and task ID out of classifier inputs. Evaluate a position-only control, permuted labels and an RGB crop control. Require identity to follow the object across the swap. A strong result at this first step would immediately weaken the case for wider Hailo output.
+
+Use the same splits, masks and frames for native teacher features, teacher full-channel 7×7, exact teacher PCA-64 and float student 7×7×64. Keep both layouts and both names from a reset together. Fit alternative projections and tune regularisation only on training resets. Since g342’s evaluation block has already informed this proposal, use it for development and lock a fresh reset block for the decision. Pair contrasts by scene, bootstrap whole tasks, and report performance by object and layout. Before declaring a weak tap, check a small nonlinear reader with local context and a training-size curve. Flat or imprecise results across readers warrant consolidation.
+
+**Theory.** With candidate order randomised and the two assignments balanced, the prior uncertainty is one bit even given the task, layout and candidate names. If held-out binary log loss is \(L\) bits, \(1-L\) estimates a decoder-achieved lower bound on conditional identity information. A positive bound demonstrates recoverable signal. A bound near zero can also arise from limited data or an inadequate reader. The data-processing inequality applies directly to the teacher’s deterministic pooling and PCA transforms. Comparing the distilled student with the teacher estimates a difference in recoverability across encoders. This distinction is what makes the exact teacher PCA comparison worth running.
+
+**Board.** Preserve Q-1STEP-PI → Q-Pi39. After those runs, a usable float-student result merits a short matched-frame HEF replay on the existing interface. A width change merits a board timing trial only after it beats the supervised 64-channel control offline and the gain survives student distillation. At int8, 7×7×64→7×7×128 raises the raw payload from **3,136 to 6,272 bytes per map**. Measure paired Hailo output transfer, CPU head time, end-to-end action age and the fraction crossing the 50 ms delay boundary. Payload alone cannot predict those costs. The eventual behavioral criterion is a gain in **certified named lifts and correctly directed switches on the board**, with nominal performance preserved. A probe gain alone buys no rollout slot.
