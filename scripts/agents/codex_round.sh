@@ -12,7 +12,10 @@ git -C $A/repo pull -q; cd /SSD/dl_imp_vla/rt
 for d in $(ls -d g2[5-9][0-9] g3[0-9][0-9] 2>/dev/null); do mkdir -p $A/results/$d; cp -u $d/*.json $A/results/$d/ 2>/dev/null || true; done
 rm -rf $A/blind; mkdir -p $A/blind; (cd $A/repo && tar --exclude=./docs --exclude=./README.md --exclude=./results.html --exclude=./presentation --exclude=./.git -cf - .) | (cd $A/blind && tar xf -)
 ln -sfn $A/results $A/blind/results; ln -sfn $A/results $A/repo/results_data
-if grep -rIlqE "141\.223\.|sj_key|team6@" $A/repo $A/blind $A/results 2>/dev/null; then echo "secret pattern found in the Codex views; aborting"; exit 2; fi
+# secret guard: the actual Pi host / user / key path from the untracked pi.env (never hard-coded here), searched as fixed strings
+. $P/pi.env; for v in "$PI_HOST" "$PI_USER@" "$(basename "$PI_KEY")"; do
+  if grep -rIlqF -- "$v" $A/repo $A/blind $A/results 2>/dev/null; then echo "secret value found in the Codex views; aborting"; exit 2; fi
+done
 DIR=$A/$VIEW; [ "$VIEW" = repo ] || [ "$VIEW" = blind ] || { echo "view must be repo or blind"; exit 1; }
 timeout 3600 codex exec -s read-only -C $DIR --skip-git-repo-check -o $P/docs/agents/$OUT.md "$(cat $PROMPT)" > $A/last_codex_run.log 2>&1
 echo "codex wrote $P/docs/agents/$OUT.md ($(wc -c < $P/docs/agents/$OUT.md) bytes)"
