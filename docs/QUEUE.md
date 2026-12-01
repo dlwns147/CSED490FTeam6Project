@@ -5465,3 +5465,13 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
 - **Selectors (same capacity, optimiser, steps, seed):** COND = an MLP over each cell's features and the CLIP RN50 instruction embedding (the deployment text pipeline) → softmax over 49 cells; BLIND = the same with the text embedding zeroed. Loss: cross-entropy to the named object's normalised mask.
 - **Hit:** the argmax cell lies in the named object's core region (cells with ≥ 25% of that object's maximum cell fraction).
 - **Gate (held-out sim, task-cluster bootstrap 20k, seed 20261201):** COND H ≥ 75% in **each** layout with CI lower bound > 50%; C ≥ 60% with CI lower bound > 25%; C_COND − C_BLIND ≥ 15 points with CI lower bound > 0; per-object hit rates reported (alphabet soup visible). Pass → the board screen (the same held-out frames' HEF tensors on the real Hailo, 60 encodes, same gate) is pre-registered for the next free board slot; then the motor test (selected point → shared controller vs. blind vs. oracle point, with native BCall). Fail → P-SEL stops.
+[2026-12-01 17:40 UTC] **P-SEL verdict (sim gate, held-out init 30-34, 100 frames, names A and B; g342; rt_gate/analysis/p_sel.py): FAIL → P-SEL stops; no board screen.**
+
+| selector | H original layout | H swapped | C (correct switch) |
+|---|---|---|---|
+| COND (instruction-conditioned) | 0.22 [0.14, 0.30] | 0.15 [0.09, 0.21] | 0.10 [0.04, 0.16] |
+| BLIND (same net, text zeroed) | 0.13 [0.09, 0.18] | 0.07 [0.03, 0.11] | 0.01 [0, 0.03] |
+
+- C_COND − C_BLIND +0.09 [+0.04, +0.15] (needed ≥ 0.15 with CI > 0); H needed ≥ 0.75 per layout.
+- **Measurement checks (beyond the gate):** the masks are aligned with the encoder's input (verified orientation; an objectness probe on the same 64-d cell features reaches AUC 0.94 for "an object is in this cell", the best of the four flips being the one used). So the feature map localises *objects* well but carries little decodable *identity*: with 791 named training examples, the conditioned readout finds the named object's core cell in only 15-22% of held-out frames (per-object 10-30%; chance ≈ 1-2 / 49 cells for a random cell, ≈ 1 / 6 among the scene's objects).
+- **Reading (scoped):** at this data size, object identity is weakly decodable from the deployed 7 × 7 × 64 interface, which is consistent with the heads' slot anchoring on the board being partly representational. Not shown: whether the dense pre-PCA encoder map or more data would carry it (a different card; the P-INFO stage-B design applies).
