@@ -5025,3 +5025,8 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
   - **(b)** the share of the gap to π0.5 (81.0) closed, reported;
   - **(c)** grasp-retry loops in both arms.
 - **Caveat:** the ORACLE features come from the teacher and cannot run on the Pi. This is a headroom diagnosis, not a deployable arm.
+[2026-12-01 01:28 UTC] **Q-Pi36 (pre-registered now, g313; starts after Q-Pi35): reproducibility of the board headline.** The BCall Spatial head on the real Pi, the same 105 LIBERO-Plus tasks at **init state 1** (Q-Pi32 used init state 0).
+- **Rules:**
+  - **(a)** board init 1 within 10 of board init 0 (86.7);
+  - **(b)** pooled board result (210 episodes) − sim π0.5 (90.5, init 0), CI reported;
+  - **(c)** per-task agreement init 0 / init 1.
