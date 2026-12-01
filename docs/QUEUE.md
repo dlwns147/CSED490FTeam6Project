@@ -5189,3 +5189,15 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
 - **Falsification:** at the first contact-certified pickup (robosuite grasp check on the target + 1 cm rise, 3 steps), clone the state; worlds d0 (as is), d1 (plate moved 8 cm in a seeded horizontal direction u), pl (placebo: the movable object farthest from the hand moved by the same vector); 4 flow samples per policy and world (student: seeded noise; teacher: 4 server samples). Directed response r = (mean first-8 xy action in d1 − in d0) · u, placebo r_pl likewise. Cells: LIBERO Spatial tasks 0-9 × 2 snapshots per prefix stratum (π0.5 drives = `--takeover 0,0`; BCall drives), seed 7600, 40 snapshots. Task-cluster bootstrap (20k, seed 20261201). **Supported** only if (i) π0.5's r > 0 with CI lower bound > 0, (ii) student − π0.5 difference in r < 0 with CI upper bound < 0, in both strata, and (iii) π0.5's |r_pl| < one third of its r. **Refuted** if (ii) fails (the student already responds like the teacher: the swap failure is then not a destination-coupling defect). Non-informative if (i) or (iii) fails.
 - **Minimal PoC:** 40 snapshots × 3 worlds × 8 chunk queries, no training (`--did 1` in rt_eval_exp.py).
 - **If supported:** the response-matching loss L = L_action + λ‖Δ_student − Δ_π0.5‖² is the next card (against action-only distillation on the same states and teacher calls).
+[2026-12-01 08:27 UTC] **Q-Pi37 complete (g315; BCall Spatial head on the real Pi, official LIBERO-PRO Spatial, 30 episodes per suite):**
+
+| suite | board BCall | sim dagger2 | sim π0.5 | sim TurboVLA | (a) board − dagger2 |
+|---|---|---|---|---|---|
+| lan (paraphrase) | **80.0** | 46.7 | 100 | 70.0 | +33.3 [+6.7, +60] |
+| object (appearance) | **90.0** | 86.7 | 96.7 | 76.7 | +3.3 [−6.7, +13.3] |
+| swap (positions) | 0 | 0 | 46.7 | 16.7 | 0 [0, 0] |
+| task (new tasks) | 0 | 0 | 0 | 0 | 0 [0, 0] |
+
+- **Prediction check:** gains on lan ✓, on object ✗ (near ceiling), none on swap ✓ (reason corrected: destination-coupled failure, see P-DID), none on task ✓.
+- **Beyond success, task suite:** the new task names *akita_black_bowl_2*, but the board head's first close is on akita_black_bowl_1 in 23 / 30 episodes (cookies 3, cabinet 3, ramekin 1); it never first-closes on the named object. It runs a trained task on the familiar object. π0.5 and TurboVLA also score 0: LIBERO-PRO's task suite is outside every LIBERO-trained policy, as the LIBERO-PRO paper reports.
+- **Pi cleanup:** the chain stopped the npu / policy servers and removed their logs ("pi servers stopped"). The Pi now runs P-JAC (g320).

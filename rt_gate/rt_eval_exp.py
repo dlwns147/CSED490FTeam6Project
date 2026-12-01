@@ -616,7 +616,12 @@ for ep in range(A.eps):
             DID['run']=DID.get('run',0)+1 if _ok else 0
             if DID['run']>=3:
                 _s0=R.sim.get_state().flatten().copy(); _dk=[k for k in R.obj_of_interest if k!=name and k in R.obj_body_id]
-                _mov=lambda nm_:(R.sim.model.get_joint_qpos_addr(R.get_object(nm_).joints[-1])[0] if R.get_object(nm_).joints else None)
+                def _mov(nm_):  # qpos address of a free-joint (movable) object, else None (fixtures, hinged objects)
+                    try: j_=R.get_object(nm_).joints
+                    except Exception: return None
+                    if not j_: return None
+                    ad_=R.sim.model.get_joint_qpos_addr(j_[-1])
+                    return ad_[0] if isinstance(ad_,tuple) and ad_[1]-ad_[0]==7 else None
                 _jd=_mov(_dk[0]) if _dk else None
                 _hp=R.sim.data.site_xpos[R.robots[0].eef_site_id].copy()
                 _cand=[n_ for n_ in R.obj_body_id if n_ not in (name,*_dk) and _mov(n_) is not None]
