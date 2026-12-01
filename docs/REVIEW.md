@@ -3073,3 +3073,10 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 | Q-Pi35 | third suite on the board | GO | within 10 of sim 57.1 |
 | P-PERC | perception headroom for LIBERO-10 | GO | ORACLE − OURS CI > 0 |
 | BCall Spatial board, 2nd init state | reproducibility of the headline | PROPOSE (after Q-Pi35) | init-1 board within 10 of init-0 board 86.7 |
+
+### Tick 2026-12-01 02:28 UTC
+- **Q-Pi35 board ✓:** LIBERO-10 62.9 on the Pi (sim 57.1). All three suites are now board-confirmed.
+- **Running:**
+  - Q-Pi36 (headline at init state 1 on the board) 19 / 105, no failures at env setup so far;
+  - P-PERC collection 139 / 140, then training and eval.
+- **Housekeeping:** no old processes.
