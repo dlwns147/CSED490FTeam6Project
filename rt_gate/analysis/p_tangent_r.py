@@ -6,7 +6,7 @@
 import json,glob,sys,numpy as np
 G=sys.argv[1] if len(sys.argv)>1 else '/SSD/dl_imp_vla/rt/g330'
 E=[]
-for f in glob.glob(f'{G}/*.json'):
+for f in glob.glob(f'{G}/tanR_*.json'):
     d=json.load(open(f)); t=d['args']['task']
     for r in d['rows']:
         for e in r.get('tangent') or []:

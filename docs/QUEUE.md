@@ -5369,3 +5369,13 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
 - So at NFE4 almost half of the board's decisions straddle the 50 ms step and become 2-step delays; at NFE1 none do.
 - **Provenance manifest (first use):** SHA-256 of the head on GS11 and on the Pi match (eb367c87…, the Q-Pi35 LIBERO-10 head); HEF local e68560fc… (the Pi-side HEF path did not match the glob; to fix in the next manifest).
 - **Stage 1 authorized and queued (g332, after P-XINST):** BCall LIBERO-10 head, 105 LIBERO-Plus LIBERO-10 tasks at init state 2, NFE1 vs. NFE4 paired, 210 board episodes; rule as pre-registered (NFE1 − NFE4 CI lower bound > −5 → deployable Pareto point; CI upper < −5 → refuted). Beyond success: per-episode delay distribution, retries, steps.
+[2026-12-01 13:12 UTC] **P-TANGENT-R verdict (g330; 32 locked tasks × 2 episodes, 418 grasp attempts; 27 tasks with both outcomes, one matched failed / lifted pair each; rt_gate/analysis/p_tangent_r.py):**
+
+| step | teacher split-half ⟨D_T^A, D_T^B⟩, failed / lifted | q_failed − q_lifted |
+|---|---|---|
+| 0.5 cm | 9177 [1782, 21459] / 1857 [519, 4098] ✓ | 5783 [−358, 14432] ✗ |
+| 1 cm | 1872 [709, 3752] / 1081 [422, 2091] ✓ | 616 [−811, 2031] ✗ |
+
+- Teacher cosine across step sizes 0.648 ✓. **Gate (3) fails at both sizes → P-TANGENT closes without training**, as pre-registered. The g329 "failed > lifted" result was the teacher-noise bias Codex predicted.
+- **What survives the noise-unbiased estimator:** the student's reliable response power (split-half inner product) is **4-7% of π0.5's** (mean |D|² 132 vs. 3324 at 0.5 cm, 128 vs. 1713 at 1 cm; i.e. ~4-5× smaller response), at failed and successful attempts alike. The student is globally insensitive to centimetre-scale object displacement, but that insensitivity does not distinguish its failed grasps from its successful ones, so matching it is not expected to fix retries.
+- π0.5's response power is ~2× larger per metre at 0.5 cm than at 1 cm (non-linear / saturating local response), one reason finite-difference matching would be fragile.
