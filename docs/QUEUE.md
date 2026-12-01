@@ -5082,3 +5082,8 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
   The whole remaining gap is background and camera. The student is at or above the teacher on noise, robot init, layout and light.
 - These are the two targets for a next round: camera / background robustness of a 9.5M int8 encoder.
 - The servers were stopped by the chain.
+[2026-12-01 05:28 UTC] **Q-Pi37, the language-paraphrase suite complete** (LIBERO-PRO `libero_spatial_lan`, 10 tasks × 3 init states, board):
+- **(a) board BCall 80.0 vs. sim dagger2 46.7, +33.3 [+6.7, +60.0].** Supports the predicted gain on language.
+- **(b) vs. sim π0.5 100.0: −20.0 [−40, −3].**
+- **Note:** the BCall Spatial head was trained with LIBERO-Plus's exact instructions, which include paraphrases. The gain transfers to LIBERO-PRO's independently written paraphrases.
+- The object, swap and task suites are still running; the per-suite verdict comes when each completes.
