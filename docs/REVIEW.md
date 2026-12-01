@@ -3087,3 +3087,30 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
   - Q-Pi36 board 59 / 105 (interim 53 / 59);
   - **P-HEADSIM launched:** init 1-2 sim pairs for BCall vs. π0.5 on the headline tasks.
 - **Housekeeping:** P-PERC servers stopped; no old processes.
+
+## Progress review 61 (2026-12-01 04:29 UTC; previous 01:28)
+**Settled in the last 3 h:**
+- **Q-Pi35 ✓:** LIBERO-10 on the board 62.9 (sim 57.1). All three suites are board-confirmed: Spatial 84.8 (2 init states), Object 81.0, LIBERO-10 62.9.
+- **P-PERC ✗:** π0.5 vision features close only 24% of the LIBERO-10 gap.
+- **Q-Pi36:** the headline replicates at init 1 (82.9). The pooled 84.8 is significantly but modestly below π0.5 (−5.7 [−11, −0.5]), and the headline was restated accordingly.
+
+**What this goal window established (board-first):**
+1. **One 12M policy per suite, distilled once from π0.5's perturbed rollouts with exact instructions, runs fully on a Pi 5 + Hailo-8L at ~76-79 ms per decision.** On LIBERO-Plus (105 tasks per suite) it scores 84.8 / 81.0 / 62.9 on the board, against π0.5 90.5 / 88.6 / 81.0 in sim and TurboVLA 57.1 / 60.0 / 44.8.
+2. **Proper baselines:**
+   - teacher-driven BC ≥ DAgger for every fix (6 comparisons);
+   - TurboVLA (216M) on the same data: sim 85.7, board 81.0 vs. our 86.7, at 16× the latency;
+   - at board latency on a moving belt it ties our student (61 vs. 64.5).
+3. **Mechanisms:**
+   - board-vs-sim gaps come from int8 encoder numerics (HEF-in-the-loop reproduces the board), not timing;
+   - combined perturbations compose independently, on the board too;
+   - π0.5's swap labels are location-anchored, which bounds identity.
+4. **Honest negatives:** identity under swaps (six methods), and the LIBERO-10 long-horizon gap (five interventions, ≤ 24% of the gap each). Gaussian int8-noise training does not help.
+
+**Constructive criticism of the block:**
+- Several of my predictions were wrong (DAgger edges, layout dose, phase generalisation, memory). Pre-registration caught each one, and the claims were corrected in the report (method name, headline, comparators).
+- **Remaining gaps for a paper:**
+  - repeat seeds on Object / LIBERO-10 on the board;
+  - a stronger external small-policy baseline (MINERVA-scale) trained on the same data;
+  - the long-horizon question, which needs a different policy family (VLM-coupled), out of Pi scope.
+
+**Running:** P-HEADSIM (π0.5 vs. BCall at init 1-2, sim); Q-Pi37 (LIBERO-PRO on the board).
