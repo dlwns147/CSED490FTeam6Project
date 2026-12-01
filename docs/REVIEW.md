@@ -3152,3 +3152,8 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 | codex-4 probe | does int8 change the feedback response, not the mean action | GO after Q-Pi37 | e_J ranks 5 heads by board loss, e_A does not |
 | codex-1 role head | swap = role binding | GO, data first | oracle-binding head ≥ +30 on hswap |
 | claude-2 sub-goals | LIBERO-10 | NO-GO for now | needs label audit + oracle arm |
+
+### Tick 2026-12-01 07:28 UTC
+- **Q-Pi37 board:** 33 / 40 jobs; task suite running (lan 80.0, object 90.0, swap 0 recorded).
+- **P-NFE (g316):** 73 / 100 jobs. **P-CAMF (g317):** 9 / 60 jobs. No errors in logs; no verdicts until arms complete.
+- **Housekeeping:** GPU memory is held by the running sim jobs and the 4 π0.5 servers of g316 (stopped by its chain). No stale processes of mine; processes older than a day are the IDE / container only.
