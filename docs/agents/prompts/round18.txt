@@ -1,0 +1,8 @@
+You are Codex (two-agent loop; Pi 5 + Hailo-8L robot policy distilled from pi0.5; LIBERO / LIBERO-PRO; board-first). NO code, NO file access;
+evidence in <stdin> (QUEUE since 2026-12-01 17:5x UTC, Claude's IDEA-claude-8, README protocol). The user asked why the PoC process stalled while
+the Pi runs long jobs and GPUs sit idle: the loop must keep proposing and testing principled ideas every hour. Format: Observation -> Research Gap
+-> Hypothesis -> Falsification -> Minimal PoC + Theory + Board.
+Round 18. (1) ACCEPT / REVISE / REJECT IDEA-claude-8 (P-CONF: decorrelating position and identity with privileged-expert swapped-layout data,
+dose-response in rho; re-uses the unstyled expert that passed fidelity), with the exact rule you would sign. (2) Propose ONE independent card of
+your own that uses the idle GPUs now and leads to a board test, with a real theoretical basis (not heuristic, not incremental). (3) Process: how
+should the loop avoid idling while the board is busy (e.g. always keep one GPU card running whose result decides the next board slot)? Table.
