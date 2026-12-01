@@ -5514,3 +5514,14 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
 - **Queries (same pre-grasp state, flow noise, proprioception, other view and history fixed):** names A and B × {intact, A↔B content exchange, matched non-candidate exchange (same cell separation, closest feature-change magnitude)}. Score per name: change of the first 8 planned xy actions vs. intact, projected on the unit vector from the named object's original slot to its exchanged slot (robot frame), minus the control's projection on the same axis; average the two names per frame.
 - **Decision:** in each layout, both names' point estimates > 0 and the mean control-adjusted score's task-cluster 95% lower bound > 0 (20k, seed 20261201); both layouts must pass. Pass = instruction-dependent use of the exchanged candidate features for the initial reach (narrower than semantic identity or lifting). Miss after qualification = downstream use unresolved.
 - Development data: g345 (sim, init 35-49, both views, state, object positions) running now.
+[2026-12-01 18:22 UTC] **P-USE development replay (sim float features, g345, init 35-49; not the decision):** only **22 / 300** reset frames qualify (271 excluded because B has < 20 visible pixels at reset, 7 without a matched control pair); no-op replay exact (max diff 0).
+
+| head | layout | score name A | score name B | mean (control-adjusted) [95%] | mean action shift: A↔B exchange vs. control exchange |
+|---|---|---|---|---|---|
+| BCall Object | original | +0.0042 | −0.0049 | −0.0003 [−0.0033, +0.0021] | 0.0077 vs. 0.0049 |
+| BCall Object | swapped | −0.0035 | −0.0002 | −0.0019 [−0.0057, +0.0005] | 0.0097 vs. 0.0058 |
+| dagger2 Object | original | −0.0019 | −0.0039 | −0.0029 [−0.0063, −0.0001] | 0.0113 vs. 0.0050 |
+| dagger2 Object | swapped | −0.0033 | +0.0024 | −0.0004 [−0.0022, +0.0008] | 0.0139 vs. 0.0051 |
+
+- **Development reading:** exchanging the two objects' cell contents moves the first planned reach by ≈ 0.01 action units (≈ 2× a background exchange, but tiny against action magnitudes of ~0.3-0.6) and **not toward the named object's new slot** for either name or head. In sim, the initial reach is set by position, not by the candidate cells' content. This is the predicted signature of downstream non-use; the registered decision is on matched HEF frames on the board.
+- **Design consequence for the board run:** at reset, B is visible enough in only ~7% of frames, so the board replay needs ≈ 600 dumped frames to reach ~40 eligible pairs, or the pre-grasp frame should be taken later in the approach (a protocol change that needs Codex's agreement before the board slot).
