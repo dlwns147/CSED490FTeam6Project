@@ -5209,3 +5209,16 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
 - **Falsification:** `--instr_alt K` replaces the instruction, for the student's text and π0.5's prompt alike, by the suite's own template naming the K-th other object in the scene (K = 0, 1; the scene and the env's success check unchanged). Cells: Object tasks 0-9 × K ∈ {0, 1} × 2 episodes (seed 7700), plus the original instruction (K = −1, 20 cells), for the BCall Object head and π0.5 (sync E5, its own protocol). **Readout: first-close object** (nearest object at the first gripper close). Named-object hit rate h, task-cluster bootstrap (20k, seed 20261201). **Supported** if π0.5's h ≥ 0.6 and the student − π0.5 difference in h has CI upper bound < 0. **Refuted** (source binding is not the student's defect) if the difference's CI lower bound > −0.10. **Teacher-bounded / non-informative** if π0.5's h < 0.6.
 - **Also reported:** the rate of first closes on the task's original target under the changed instruction (anchoring), and success on the original instruction as a sanity check.
 - **Smoke (2 episodes, student):** told "butter", it closed first on alphabet soup (the original target, success by the env's check); told "cream cheese", on salad dressing.
+[2026-12-01 08:48 UTC] **P-JAC verdict (g320: 1,224 decisions, 10 LIBERO-10 tasks, HEF and float features of the same frames with state; rt_gate/analysis/p_jac.py, result json in g320/):**
+
+| head | hardware loss (fixed) | e_A (p90, median over tasks) | e_J |
+|---|---|---|---|
+| hyb | 9 | 0.142 | 0.0151 |
+| mix | 8 | 0.123 | 0.0139 |
+| hybqat | 6 | 0.119 | 0.0144 |
+| bcvp | 2 | 0.124 | 0.0161 |
+| lr | 0 | 0.153 | 0.0179 |
+
+- **Gate ✗:** Spearman(e_J, loss) = −0.70 (needs ≥ 0.8), no separation (the stable lr head has the *largest* e_J); e_A −0.30. The feedback-Jacobian explanation is rejected; no feedback-calibrated compile, and P-TANGENT has no int8 branch.
+- **Beyond the gate:** the int8 change of a decision's action is small against the flow's own sampling spread: p90 0.125 vs. 0.810 for hyb (ratio 0.15), 0.111 vs. 0.855 for lr (0.13). Per decision, the chip moves the action by about a seventh of what a different flow noise draw does, equally for affected and stable heads.
+- **Constructive correction of the premise:** the "mixed heads are int8-sensitive, lr is not" claim (P-BOARDGAP arm N) rested on two separate level tests. The interaction itself, on the same 100 cells, is **(hyb_N − hyb) − (lr_N − lr) = −13 [−28, +1]**: not significant. So head-selective int8 sensitivity was never established; with P-JAC, the int8 story for the board gap of mixed heads is withdrawn to "not shown". The board-vs-sim results of the deployed BCall heads (+3.8, +1.9, +5.7 on three suites) are unaffected.
