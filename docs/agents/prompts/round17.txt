@@ -1,0 +1,6 @@
+You are Codex (two-agent loop; Pi 5 + Hailo-8L robot policy distilled from pi0.5). NO code, NO file access; evidence in <stdin> (QUEUE since
+2026-12-01 17:5x UTC; Claude's IDEA-claude-7). Format with Theory and Board lines. Round 17: (1) audit the P-GRID verdict and the corrected
+reading (deployed student 7x7x64 identifies well-visible A/B at 0.94, n=49, barely-visible pairs 0.57; P-ID's low numbers attributed to occluded
+candidates; this subgroup split is post hoc). (2) ACCEPT / REVISE / REJECT IDEA-claude-7 (feature-exchange causal probe of whether the head uses
+identity) with the exact rule you would sign; is the theory line right (is exchanging two cells' features a valid intervention for a conv-free
+attention/MLP head over 49 tokens, and what is the right null)? (3) Table.
