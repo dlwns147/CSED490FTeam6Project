@@ -3260,3 +3260,17 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 
 ### Tick 2026-12-01 18:47 UTC
 - Pi: Q-1STEP-PI stage 1 125 / 210 (≈ 19 / h); Q-Pi39 (g339) and the P-USE HEF stage (g347) queued behind it. GS11: P-USE decision frames dumped (g346, 700); GPUs idle (no open GPU pre-registration; next GPU work follows the board results). GPU 2 431 MiB from a process outside this container.
+
+## Progress review 66 (2026-12-01 19:17 UTC; previous 16:17)
+**Latest completed board decision:** P-XINST (both Object heads: C = 0.05). **Largest unresolved board failure:** position swaps (0 / 30 on all three suites; Spatial: right bowl, wrong place; Object / LIBERO-10: wrong object). **Next free board hours:** after Q-1STEP-PI stage 1 (134 / 210, ≈ 4 h) and Q-Pi39 (210, ≈ 11 h); then P-USE's HEF stage (44 eligible frames, minutes).
+
+**Since 16:17 (all against pre-registered rules):** P-SEED unresolved (seed −1.9 / −0.5; family swings ≤ 27 pt); P-DEST-FF prerequisite failed (no valid transport gain; no board time spent); P-SEL sim gate failed; P-ID no representation usable at 7×7; P-GRID no coarsening loss; descriptive: visible objects are separable in the deployed 7×7 map (0.94) → the board's slot anchoring is not shown to be representational; P-USE (does the head act on identity?) sim development shows no instruction-directed redirection; decision on Hailo features queued.
+
+**Process:** Codex's round-14 rules are in the protocol (board-first opening, task-semantic outcomes, native-continuation checks, separate resource / scientific verdicts). Incident: a failed NAS write truncated the harness for minutes (restored from git; no job lost); edits are atomic now.
+
+| Direction | Purpose | Status | Criterion |
+|---|---|---|---|
+| Q-1STEP-PI stage 1 | 1-step flow as a board Pareto point | GO (running) | NFE1 − NFE4 CI lower > −5 |
+| Q-Pi39 | headline on 210 unseen variants | GO (queued) | board CI lower > 79.76% |
+| P-USE (HEF) | does the deployed head use object identity | GO (queued) | both names > 0, mean score CI > 0, both layouts |
+| P-SEL / P-ID / P-GRID / P-DEST-FF / P-REF | — | NO-GO | gates failed / non-informative |
