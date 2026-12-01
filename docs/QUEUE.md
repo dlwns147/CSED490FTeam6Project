@@ -5124,3 +5124,25 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
 
   Our heads pick the right bowl as often as π0.5 and carry it as far, but put it down ~23 cm from the (moved) plate; π0.5 follows the plate. So on LIBERO-PRO Spatial swaps the binding that fails is the destination role. That is direct evidence for the destination half of Codex's role-equivariant card (codex-1), whose source-binding evidence came from Object swaps.
 - Task suite running (3 / 30).
+[2026-12-01 07:43 UTC] **P-NFE verdict (g316 complete; BCall Spatial, random belt 10 cm/s, 50 paired cells per arm, task-cluster bootstrap, 20k draws, seed 20261201):**
+
+| d \ NFE | 1 | 2 | 4 |
+|---|---|---|---|
+| 0 | 72 | 72 | 74 |
+| 2 | 64 | 64 | **66 (ref)** |
+| 4 | 64 | 64 | 60 |
+
+- **Privileged scheduler (d2): 68.0, +2.0 [−10, +14] vs. NFE4 d2.** Gate (i) needs ≥ +5 with CI > 0: ✗. Gate (ii) needs CI lower bound ≥ −5 and mean selected NFE ≤ 2.0: ✗ (−10; 2.49). **Adaptive flow-step scheduling is withdrawn for this platform**, as Codex's signed card specifies.
+- **Beyond success:**
+  - The oracle's choices are close to uniform: NFE 1 / 2 / 4 chosen 32 / 28 / 40% of 1,076 decisions; 25 / 32 / 43% before the first close, 34 / 27 / 39% after. No phase where more integration brings the action closer to π0.5.
+  - **NFE barely matters on this head:** NFE1 is within 2 points of NFE4 at every delay (d2: 64 vs. 66; n2d2 − n4d2 −2 [−6, 0]). First close at the same step (44-45) and the same hand-object distance (4.2-4.4 cm). The older head lost 6.5 points at 2 steps (g93); the BCall head's flow is near-straight.
+  - **Delay matters more than solver depth:** NFE4 d0 vs. d2 +8 [0, +16]; failures are almost all after the lift (12-20 per arm vs. 0-3 before).
+- **Consequence (deployment, not a new method):** 1 flow step cuts the head's CPU matmuls 4× at no detected cost here. Whether that shortens the board's decision delay enough to move d2 → d1 is a board timing question, logged as a candidate for Q-Pi38, not run.
+[2026-12-01 07:44 UTC] **P-ROLE (pre-registered now, g318 data → g319 eval; codex-1 as signed in round 2, gate arm only): is the manipulation primitive portable across object positions once the role is bound?**
+- **Data (g318):** nominal LIBERO-Object (no swap, still objects), π0.5 drives every step (`--takeover 0,0`), 10 tasks × 4 seeds × 10 episodes from init state 20 on, with object-pose traces (`dagger_obj_nomtr`). No swap rollout and no π0.5 swap label is used.
+- **Heads (equal data, rollouts only, `--no_demo 1`, same seed / iterations):**
+  - C′ = monolithic head, state = world-frame hand pose (the card's C, made equal-data);
+  - O = role-local head: the hand position in the state is replaced by the hand position relative to the active role object, the target object until it is lifted (z > its start + 2 cm), the basket afterwards; poses from the simulator (oracle poses and oracle binding). Action deltas are translation-invariant, so no action transform is needed. State normalisation is refitted on the rollouts for both heads.
+- **Cells per arm:** 40 Object position-swap cells (`--swappos 1`, tasks 0-9 × 4, seed 5000 as g265) + 10 nominal cells (seed 7500).
+- **Gate (task-cluster bootstrap, 20k draws, seed 20261201):** O − C′ ≥ +30 on the swap cells with CI lower bound > 0, and O loses at most one nominal success vs. C′. Fail → the primitive is not portable even with correct roles; the learned binder (arm I) is not built. Pass → arm I (instruction × object-slot binding, no oracle) is pre-registered next.
+- **Reported beyond success:** first-close object identity (target vs. swapped-in), hand-to-target distance at first close, destination error after the lift; d3 (g265) on the same swap cells for reference (0 / 100 there).
