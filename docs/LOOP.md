@@ -344,3 +344,7 @@ Health (2026-11-18 11:42 UTC): improvement hit rate 1 / 9 (adopted ÷ improvemen
 - 2026-11-17 20:36 UTC: checklist line for parallel smoke of new model types (g65 OOM).
 
 - 2026-11-17 18:34 UTC: file created at the user's request ("change the loop, keep improving it, write it in loop"). Rules moved here from QUEUE.md; added the scoreboard, ceiling-first selection, checklist, confound check, reporting limits and retrospectives.
+
+## Two-agent gate (added 2026-12-01)
+New experiments are proposed as idea cards in `docs/agents/` and run only when Claude and Codex both ACCEPT. Codex audits each verdict.
+Claude remains the only agent that writes code, runs jobs and commits. See [agents/README.md](agents/README.md).
