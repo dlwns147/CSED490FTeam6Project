@@ -5093,3 +5093,9 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
 - **Beyond accuracy:** board failures 3 / 30 (2 without a lift = wrong or missed grasp), sim dagger2 4 / 30 (1 without a lift). Median steps of successes 99 (board) vs. 107 (sim).
 - **Swap suite running: 0 / 21 so far** (sim dagger2 0 / 30, π0.5 46.7, TurboVLA 16.7). The verdict comes when it completes.
 - **Note on the sim reference split:** the g258 "remote" rows are π0.5 (ports 10620-27) and TurboVLA (10610-17); per-suite Spatial: π0.5 lan 100 / object 96.7 / swap 46.7 / task 0; TurboVLA 70 / 76.7 / 16.7 / 0.
+[2026-12-01 06:45 UTC] **Corrections after Codex's audit (docs/agents/AUDIT_codex_2026-12-01.md, reply in AUDIT_codex_2026-12-01_reply.md):**
+- **P-HEADSIM, rule-literal:** −4.8 [−10.2, +0.3] (20k draws); the CI includes 0, so "statistically level" **stands** by the pre-registered rule. My "marginally significant" is withdrawn.
+- **Board headline, now fully paired:** board BCall 84.8 vs. π0.5 89.5 on the same 210 cells (105 tasks × init 0-1), **−4.8 [−10.5, +1.0]**, n.s. (Q-Pi36 (b) compared with π0.5 at init 0 only). Board failures after the lift 25 vs. π0.5 12; before the lift 7 vs. 10. Board vs. sim BCall on the same cells +0.5 [−4.3, +5.2].
+- **Scope of LIBERO-10 nulls** (P-CAP, P-BCDAG, P-MEM, P-PERC): "criterion not met", not "component ruled out". Readings such as "head capacity is not the main limit" are withdrawn.
+- **Comparator check (Codex's main objection, rejected with evidence):** all cross-policy arms share the same 105 task ids per suite and init state (pack artifact); collection vs. evaluation (suite, task) overlap is 0 / 420.
+- **Fix to implement:** board JSONs do not record the checkpoint (`ckpt: ''` for `--policy pi`); the next board runs record the Pi server's model name.

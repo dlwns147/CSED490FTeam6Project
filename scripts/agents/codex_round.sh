@@ -5,9 +5,10 @@
 #   scripts/agents/codex_round.sh <pack: blind|audit> <prompt-file> <output-name> [audit-since-date]
 # blind = per-arm raw-result aggregates + job lines, no write-ups (independent gap finding)
 # audit = the same + QUEUE.md entries since a date + PI_RESULTS.md (verdict audits)
+# review = the same + the comma-separated project files given as the 4th argument (cross-reviews)
 set -e
 A=/SSD/dl_imp_vla/agents; P=/NAS/SJ/POSTECH/dl_imp/project; PACK=$1; PROMPT=$2; OUT=$3; SINCE=${4:-2026-11-30}
-[ "$PACK" = blind ] || [ "$PACK" = audit ] || { echo "pack must be blind or audit"; exit 1; }
+[ "$PACK" = blind ] || [ "$PACK" = audit ] || [ "$PACK" = review ] || { echo "pack must be blind, audit or review"; exit 1; }
 /SSD/dl_imp_vla/env/bin/python $P/scripts/agents/make_pack.py $PACK $A/pack_$OUT.md $SINCE
 # secret guard: the actual Pi host / user / key name from the untracked pi.env (never hard-coded here), searched as fixed strings
 . $P/pi.env; for v in "$PI_HOST" "$PI_USER@" "$(basename "$PI_KEY")"; do

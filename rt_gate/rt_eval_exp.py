@@ -152,7 +152,7 @@ class SpP:
                     fl=[]
                     for k in ['observation.images.image','observation.images.image2']:
                         im_=camfx(o[k].float()); h=s.trunk(s.prep(im_)).float(); h=h.permute(0,2,3,1).reshape(1,-1,h.shape[1]); fl.append(((h-s.mu)@s.P/s.C['Is']).cpu())
-                FP.append((torch.stack(r,1).numpy()[0].astype(np.float16),torch.stack(fl,1).numpy()[0].astype(np.float16)))
+                FP.append((torch.stack(r,1).numpy()[0].astype(np.float16),torch.stack(fl,1).numpy()[0].astype(np.float16),o['observation.state'].reshape(-1).float().numpy()))  # + robot state (2026-12-01, feedback-Jacobian probe)
             return torch.stack(r,1).to(dev)
         with torch.no_grad():
             for k in ['observation.images.image','observation.images.image2']:
@@ -593,7 +593,9 @@ for ep in range(A.eps):
     # poi: LIBERO-Goal's objects of interest include fixture regions (no body), skipped (2026-11-28 fix)
     if A.trace: rows[-1].update(rise={k_:round(OZ[k_]-OZ0[k_],4) for k_ in OZ0},first_close=FCL,target=name,tr=TR,poi={k:[round(float(x),4) for x in R.sim.data.body_xpos[R.obj_body_id[k]]] for k in R.obj_of_interest if k in R.obj_body_id},z0=round(float(z0),4))
 if A.rlrec: np.savez(A.rlrec,img=np.stack(RL['img']),st=np.stack(RL['st']),a0=np.stack(RL['a0']),act=np.stack(RL['act']),ep=np.array(RL['ep']),t=np.array(RL['t']),ok=np.array([r['ok'] for r in rows]),excl=np.array([r['t_lift'] is not None and r['t_lift']<30 for r in rows]),task=A.task,desc=desc)
-if A.feat_pair and FP: np.savez(A.feat_pair,hef=np.stack([x[0] for x in FP]),flt=np.stack([x[1] for x in FP]))
+if A.feat_pair and FP: np.savez(A.feat_pair,hef=np.stack([x[0] for x in FP]),flt=np.stack([x[1] for x in FP]),state=np.stack([x[2] for x in FP]))
 if A.rec: np.savez(A.rec,**({'lbl':np.stack(REC['lbl'])} if REC.get('lbl') else {}),**({k:np.stack(REC[k]) for k in ('rF','rlbl','rix','rd')} if REC.get('rF') else {}),**({'tk':np.array(REC['tk'])} if REC.get('tk') else {}),**({'tg':np.stack(REC['tg'])} if REC.get('tg') else {}),**({'lbl2':np.stack(REC['lbl2']),'l2t':np.array(REC['l2t'])} if REC.get('lbl2') else {}),**({k:np.stack(REC[k]) for k in ('xq','tq','vq','aq')} if REC.get('vq') else {}),F=np.stack(REC['F']),st=np.stack(REC['st']),act=np.stack(REC['act']),ep=np.array(REC['ep']),ok=np.array([r['ok'] for r in rows]),task=A.task)
 if A.frames: np.savez_compressed(A.frames,fr=np.stack(FR),ok=rows[0]['ok'],t_ok=rows[0]['t_ok'] or -1)
-A.dev=_dev_req; json.dump(dict(args=vars(A),desc=desc,pi_ms=getattr(P,'ms',None),rows=rows,rate=float(np.mean([r['ok'] for r in rows]))),open(A.out,'w')); print('RATE',np.mean([r['ok'] for r in rows]))
+A.dev=_dev_req
+if A.policy=='pi': A.ckpt=A.ckpt or os.environ.get('PI_HEAD','')  # board runs: record the head file the Pi server loaded (chain exports PI_HEAD; Codex audit 2026-12-01)
+json.dump(dict(args=vars(A),desc=desc,pi_ms=getattr(P,'ms',None),rows=rows,rate=float(np.mean([r['ok'] for r in rows]))),open(A.out,'w')); print('RATE',np.mean([r['ok'] for r in rows]))

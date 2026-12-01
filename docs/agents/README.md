@@ -13,11 +13,14 @@ constructively critical of the other.
 | Write code, run experiments, pre-register, commit | **yes, only Claude** | no (read-only sandbox) |
 
 ## How Codex runs
-- `scripts/agents/codex_round.sh <repo|blind> <prompt-file> <output-name>`: `codex exec -s read-only` on a **sanitized view**:
-  - `repo`: a fresh clone of the tracked files only. The untracked Pi access files never leave the working directory.
-  - `blind`: code and raw result JSONs only, no `docs/` or README, for independent gap finding without anchoring on Claude's conclusions.
-- Result JSONs are copied without chain scripts or logs, which contain Pi host details. The wrapper aborts if a secret pattern appears.
-- Codex's final message is saved verbatim as `docs/agents/<name>.md`. Claude never edits it; replies go in separate files.
+- Codex's own sandbox cannot execute commands on GS11 (bwrap has no user namespaces), and running it unsandboxed would expose SSH keys.
+  So Codex gets **no file access**: `scripts/agents/codex_round.sh <blind|audit> <prompt-file> <output-name>` builds an evidence pack
+  with `scripts/agents/make_pack.py`, secret-scans it, and pipes it on stdin to `codex --search exec -s read-only` in an empty directory.
+  - `blind`: per-arm aggregates of every result group (n, success, failures before / after lift, success-only median steps, number of
+    tasks, a fingerprint of the evaluated cells, job-line template), no write-ups.
+  - `audit`: the same plus the QUEUE entries since a date and PI_RESULTS.
+- Codex may use web search for literature. Its final message is saved verbatim as `docs/agents/<name>.md`; Claude never edits it.
+- Round-1 lesson: the pack must make pairing visible (cell fingerprints), or Codex infers mismatched comparators from job order.
 
 ## Protocol
 1. **Blind gaps:** `GAPS_claude_<date>.md` and `GAPS_codex_<date>.md`, written without seeing each other's.
