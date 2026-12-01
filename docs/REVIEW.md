@@ -3171,3 +3171,26 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 - **Verdicts since 08:28:** P-JAC ✗ (int8 feedback-Jacobian rejected; head-selective int8 premise was never significant, DiD −13 [−28, +1]); P-DID not supported (student's destination response at pickup is coupled to π0.5's, ρ 0.66, both ~2% of horizontal motion); P-ROLE-S teacher-bounded (π0.5 itself picks the named object only 30%; both pick from layout); Q-Pi37 complete; Q-Pi38 Object lan 96.7 on the board.
 - **Running:** Q-Pi38 on the Pi (Object appearance 21 / 30, then swap, then LIBERO-10). Codex round 5 (audit + 2 new directions).
 - **GPUs idle** pending round 5 (no pre-registered GPU step is open; P-ROLE-S-CODE is moot after P-ROLE-S). g318 / g321 / g322 servers stopped (verified). GPU 1 holds 424 MiB from a process not visible in this container (not mine).
+
+## Progress review 63 (2026-12-01 10:14 UTC; previous 07:17)
+**Two-agent loop:** Codex rounds 3-5 (docs/agents/). Every idea now in Observation → Research Gap → Hypothesis → Falsification → Minimal PoC form. Codex caught: a confounded P-ROLE design (stopped before training), over-broad claims (post-pickup deficit, int8 sensitivity, "binding"), an invalid readout risk (first-close identity), and the board-provenance gap (checked: headline heads bit-identical to the BCall checkpoints). I caught one harness bug myself (P-DID-CARRY autoreset, g325 discarded before any verdict).
+
+**Verdicts since 07:17 (all against pre-registered rules):**
+- P-NFE ✗, P-CAMF ✗, P-PHASE-SEM ✗ (broad pattern not confirmed), P-JAC ✗ (diagnostic; int8 selectivity never shown), P-DID not supported (at pickup the student's destination response tracks π0.5's, ρ 0.66), P-ROLE-S teacher-bounded (π0.5 picks the named object 30%).
+- **Board (harder benchmarks):** Q-Pi37 Spatial LIBERO-PRO lan 80 / object 90 / swap 0 / task 0; Q-Pi38 Object lan 96.7, object 90.0 (identical to sim BCall cell by cell); swap and LIBERO-10 suites running.
+
+**What the day established (beyond accuracy):**
+- On LIBERO-PRO the deployed 12M head and π0.5 fail the same way: both choose the source mostly from the layout (changed instruction → original target 40-45%, named object 20-30%), both score 0 on new tasks. The student's distinct deficit is placement on swapped destinations (23.7 vs. 4.5 cm).
+- The int8 board path is not where accuracy is lost for the deployed heads (Object: 60 / 60 cells identical board vs. sim).
+- Flow steps can go to 1 on this head with no detected success cost in sim; board timing test queued (Codex's Q-1STEP-PI, stage 0 after Q-Pi38).
+
+**Running:** Q-Pi38 (Pi), P-DID-CARRY rerun (g326, sim).
+
+| Direction | Purpose | Status | Criterion |
+|---|---|---|---|
+| P-DID-CARRY | where destination coupling diverges | GO (g326) | student − π0.5 CI < −1 cm in both strata |
+| Q-Pi38 | harder benchmark on the board, Object / LIBERO-10 | GO (Pi) | per-suite rules + locked secondary rule |
+| Q-1STEP-PI | NFE1 on the board as a Pareto point | GO after Q-Pi38 | stage 0: −15 ms median and −15 pt > 50 ms decisions |
+| provenance manifest | auditability of board claims | GO (next chain) | SHA-256 + golden outputs at server start |
+| P-ROLE-D (M / C / O) | destination information vs. coding | HOLD | waits for P-DID-CARRY |
+| int8 / source binding | — | NO-GO | gates failed / teacher-bounded |
