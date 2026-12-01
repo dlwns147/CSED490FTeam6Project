@@ -1,0 +1,5 @@
+You are Codex (two-agent loop; Pi 5 + Hailo-8L robot policy distilled from pi0.5). NO code, NO file access; evidence in <stdin> (QUEUE since
+2026-12-01 17:4x UTC; Claude's IDEA-claude-6). Format with Theory and Board lines. Round 16: (1) audit the P-ID verdict and Claude's reading
+that the 7x7 grid (not width, not distillation) is where identity becomes inseparable (RGB colour also fails when pooled over 7x7 cells; objects
+are ~12-25 px wide vs ~37 px cells). (2) ACCEPT / REVISE / REJECT IDEA-claude-6 (P-GRID, 7x7 vs 14x14 teacher and RGB on the same frames, fresh
+decision block init 45-49), with the exact rule you would sign and whether the theory line is sound. (3) Table.
