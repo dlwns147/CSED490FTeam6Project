@@ -5242,3 +5242,17 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
   - Flow-sample spread of the mean xy action: π0.5 0.009, student 0.022.
 - **Reading:** π0.5's 4.5 cm placement on swapped plates is not visible as a stronger response at pickup. Its destination tracking must come later in the carry (closed-loop visual feedback near the plate) or from something the 8-step pickup window does not show. The probe time, not the probe, is the limitation: an intervention mid-carry is the decisive follow-up, to be agreed with Codex before running.
 - The smoke snapshot (0.37 vs. 0.19) was not representative; one snapshot is not evidence.
+[2026-12-01 09:06 UTC] **P-ROLE-S verdict (g322; LIBERO-Object tasks 0-9 × 2 episodes; first-close object = nearest object at the first gripper close):**
+
+| policy | instruction | names the... | first close on the named object | on the task's original target | env success (original task) |
+|---|---|---|---|---|---|
+| student (BCall Object) | original | target | 1.00 | 1.00 | 1.00 |
+| student | changed, K = 0 | another object | 0.10 | 0.60 | 0.45 |
+| student | changed, K = 1 | another object | 0.30 | 0.30 | 0.30 |
+| π0.5 | original | target | 1.00 | 1.00 | 1.00 |
+| π0.5 | changed, K = 0 | another object | 0.20 | 0.45 | 0.40 |
+| π0.5 | changed, K = 1 | another object | 0.40 | 0.35 | 0.35 |
+
+- **π0.5's named-object hit rate h = 0.30 < 0.6 → teacher-bounded / non-informative by the rule.** Student − π0.5: −0.10 [−0.25, 0.00].
+- **Beyond the rule:** told to pick up a different object in an unchanged scene, π0.5 still goes to the layout's trained target 40% of the time and to the named object only 30%; the student behaves the same way (45% / 20%). **In LIBERO-Object, both the 3B teacher and the 12M student select the source mostly from the scene layout, not from the object name.** This is the same anchoring as P-SWAP (first closes at the target's old place) and Q-Pi37's task suite (first close on the trained bowl in 23 / 30), now shown causally with only the instruction changed.
+- **Consequence:** source binding cannot be distilled from π0.5 (it does not have it on this suite); a non-teacher grounding source would be needed. That makes P-ROLE-S-CODE (coordinate coding with given roles) moot as a binding test, and the Object position-swap direction stays teacher-bounded.
