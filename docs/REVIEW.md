@@ -3204,3 +3204,6 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 
 ### Tick 2026-12-01 11:47 UTC
 - Q-Pi38: LIBERO-10 lan 83.3 (refuted: dagger2 100, BCall −20 in sim: anchoring makes ignoring language look robust), object 56.7; swap running (50 / 60). P-TANGENT g329 57 / 105. No errors.
+
+### Tick 2026-12-01 12:17 UTC
+- P-TANGENT diagnostic complete (supported by rule; student responds ~4x less than π0.5 to a 1 cm object shift); its servers stopped. Q-Pi38 57 / 60 (LIBERO-10 swap). Codex round 7 running (training-stage design for P-TANGENT, language-vs-anchoring test). GPUs idle until the round-7 design (the training stage is authorized but its design is being agreed).
