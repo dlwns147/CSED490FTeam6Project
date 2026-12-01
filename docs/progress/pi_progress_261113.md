@@ -1,104 +1,132 @@
 # Progress: a robot policy that is fast enough on a $130 Pi
 
-**Problem.** Robot VLAs are too slow on a Raspberry Pi 5 + Hailo-8L: π0.5 (3.6B) does not fit, SmolVLA takes 30 s per decision, TurboVLA 1.2 s (0.34 s with its vision on the NPU). **Our answer:** a ~12M policy split across NPU and CPU, distilled from π0.5, deciding in 32 ms.
+**Problem.** Robot "vision-language-action" models (VLAs) are too slow for a Raspberry Pi 5 + Hailo-8L accelerator: π0.5 (3.6B parameters) does not fit, SmolVLA takes 30 s per decision, TurboVLA 1.2 s. **Our answer:** a ~12M policy, split across the Pi's NPU (vision) and CPU (action head), trained to imitate π0.5. It decides in ~75 ms.
 
-*Updated 2026-11-29 06:40 UTC.*
-- *Board results come first.*
-- *"On the board" = hardware-in-the-loop: the Pi runs the policy on frames streamed from the simulator.*
-- *Numbers: success %, no exclusion, [95% paired bootstrap CI], checked with `cmp.py` or a bootstrap over tasks.*
-- *"Trend" = partial data, shown with n / N.*
-- *Notebook: `docs/QUEUE.md`. Full record: [pi_progress_261113_full.md](pi_progress_261113_full.md) and the [appendix](pi_progress_261113_appendix.md).*
+*Updated 2026-12-01 13:30 UTC, for readers outside the day-to-day work.*
+- *"On the Pi" / "board" = hardware-in-the-loop: the Pi runs the policy on frames streamed from the LIBERO simulator, and its actions drive the simulated robot.*
+- *Numbers are task success in %, nothing excluded, with [95% bootstrap CI over tasks]. Every rule was fixed before the data came in. "n.s." = the CI includes 0.*
+- *Benchmarks: LIBERO (4 suites: Spatial, Object, Goal, LIBERO-10 = long multi-step tasks). LIBERO-Plus and LIBERO-PRO are harder public variants: 7 perturbation families (camera, lighting, background, sensor noise, distractor objects, robot start pose, reworded instructions), swapped object positions and new tasks.*
+- *Lab notebook: `docs/QUEUE.md`. Older detail: [full record](pi_progress_261113_full.md), [appendix](pi_progress_261113_appendix.md).*
 
 ## In five lines
 
-1. **Q-Pi21 passed on the Pi:** LIBERO-10 camera 30°, fixed head **61 vs. old head 6, +55 [+39, +71]**. Board = simulation (61 vs. 61), and the failure phases match too.
-2. **The appearance fix on the Pi (Q-Pi22) is also clearly ahead (trend):** board **79.4 vs. 38.2, +41.2 [+26, +59]** on 34 / 60 tasks. The fixed head matches simulation (84.4 vs. 82.2).
-3. **Object identity: we found the cause, and it is the teacher.** On our student's states, **69% of π0.5's labels point to the place where the target *used to be***; only 14% point to the target. Two independent label samples agree (ICC 0.84), so this is a bias, not noise.
-4. **That explains every failed fix.** A grounding loss made the attention find the target (mass 0.85 vs. 0.08), but the head ignores it (moving the map changes the action by 1.4× noise). It still reaches the target first in only 4%.
-5. **New label-side fix (P-CFQ, trend):** π0.5 is queried on a counterfactual of the scene with the swap undone. It reaches the target first in **15 / 30 vs. 6 / 30** episodes; success 20 vs. 10, +10 [−3, +20], 6 / 20 jobs.
+1. **On the Pi, on the hardest public benchmark, one small head per suite now scores 86.7 / 81.0 / 62.9** (Spatial / Object / LIBERO-10, 105 LIBERO-Plus tasks each). Our previous head scored 52.4 / 63.8 / 32.4, TurboVLA 57.1 / 60.0 / 44.8.
+2. **Spatial is ~5 points below the 3B teacher, n.s.:** 84.8 vs. 89.5 over 210 paired episodes, −4.8 [−10.5, +1.0].
+3. **The method got simpler.** Copying π0.5's own runs under perturbations matched or beat our on-policy (DAgger) collection in all four tests, and needs ~3× fewer teacher calls.
+4. **The gain comes from the data; our model's contribution is speed.** TurboVLA (216M) trained on the same data gains as much (+28.6 vs. our +30.5). On the Pi it is no better (81.0 vs. our 86.7) and is 16× slower per decision (1.25 s vs. 79 ms).
+5. **Open problems:**
+   - **Long tasks:** a 24-point gap to π0.5 on LIBERO-10. Five different fixes each gave ~+5, n.s.
+   - **Swapped objects:** 0% for every student; π0.5 itself is weak here.
 
 ---
 
-## 1. Board
+## 1. The headline, on the Pi
 
-![board](../../figures/board_fix.png)
+![headline](../../figures/headline.png)
 
-*(b) 17 complete checks (filled) plus 2 trend points (hollow, Q-Pi22). None is more than 10 points below simulation.*
-
-| On the real Pi | Board | Simulation, same episodes |
-|---|---|---|
-| **Q-Pi21: L10 camera 30°, fixed vs. old head (100 each)** | **61 vs. 6, +55 [+39, +71]** ✓ | 61 vs. 15 ✓ |
-| **Q-Pi22: Spatial noise + background, appearance head vs. control** | **79.4 vs. 38.2, +41.2 [+26, +59]** (trend, 34 / 60 tasks) | 76.5 vs. 29.4 on the same tasks |
-| *Earlier:* LIBERO-PRO / sensor noise / LIBERO-Plus | 73.8 / 21.7 / 48.3 | 73.8 / 21.7 / 44.2 |
-| *Earlier:* ours vs. TurboVLA, both on the Pi (Object, moving) | 83 vs. 53 | – |
-
-- **Example (Q-Pi21):** with the camera turned, the old head never closes on an object in 58 of 100 board episodes; the fixed head in 13.
-- **Measured board timing:**
-  - encoder 15.8 ms + head 30.3 ms per decision;
-  - round trip 73.5 ms;
-  - the action lands **1 step late in 81%** of decisions and 2 steps late otherwise. Simulation always uses 2 steps.
-
-## 2. Object identity: the cause is the teacher's labels
-
-![identity](../../figures/identity.png)
-
-- **Example:**
-  - "Pick up the alphabet soup." The soup has been swapped with the tomato sauce.
-  - On 10,686 pre-grasp frames our student visited, π0.5's next 8 actions head for the **tomato sauce, at the soup's old place**, in 69% of frames. In the first 40 steps, 77%.
-  - Even when the soup is closer to the hand, the labels go to the old place in 96.7% of frames.
-- **So the student learned exactly what it was taught:**
-
-| Attempt (Object, in-harness swap, 100 episodes) | Target first | Success | What it shows |
+| On the real Pi (105 LIBERO-Plus tasks per suite) | Spatial | Object | LIBERO-10 |
 |---|---|---|---|
-| Swap data (P-SWAP, FiLM) | 3 | 0 | More data from a biased teacher = more bias |
-| Text attention (P-TSA) | 0 | 1 | Attention never ties the words to the target |
-| + grounding loss (P-GND) | 4 | 0 | Attention ✓ (0.85), but the head ignores it |
-| + true map at test (ORACLE) | 4 | 0 | Even a perfect map is not used |
+| **New head, board** | **86.7** | **81.0** | **62.9** |
+| New head, simulation (same tasks) | 82.9 | 79.0 | 57.1 |
+| π0.5 teacher, simulation | 90.5 | 88.6 | 81.0 |
+| Board − teacher | −3.8 [−9.5, +1.9] | −7.6 [−14.3, −1.0] | −18.1 [−27.6, −8.6] |
 
-- **P-CFQ (live):**
-  - Before the grasp, π0.5 is asked about a copy of the scene with the swap undone and the hand at the same offset from the target. The simulator state is restored exactly afterwards.
-  - **Step H (headroom, teacher level):** CF-π0.5 vs. plain π0.5, both driving. Trend on the same 30 episodes: target first 15 vs. 6, success 20 vs. 10.
-- **Two more results:** P-SWAP on LIBERO-10 is ✗ (official 0 vs. 0; no harm +3.0 ✓). P-MIX is complete: (a) ✓ on both 30° (+34) and 8 cm (+13), (b) ✗, (c) ✓.
+- **What the new head is:**
+  - π0.5 runs the tasks under all seven LIBERO-Plus perturbation families, with the benchmark's exact (often reworded) instructions.
+  - Our 12M student is trained once to copy those runs, one head per suite.
+  - The evaluation tasks were never used in training (collection vs. evaluation overlap 0 / 420).
+- **Board = simulation, every time:**
+  - The Pi is within 6 points of simulation in all three suites, and was again on a second start state (82.9 vs. 86.7).
+  - Re-checked: the exported heads on the Pi are bit-identical to the trained checkpoints (SHA-256 recorded).
+- **Board timing:**
+  - encoder 15.8 ms + head 32 ms;
+  - round trip 75-79 ms;
+  - 65-80% of actions land 1 control step (50 ms) late, the rest 2.
+- **Example of what changed:** the 15 Spatial tasks with camera sensor noise. The old head scored 2 / 15; the new head 14 / 15 (14 on the board too); the teacher 15 / 15.
+- **Where Spatial still loses to the teacher** (3 start states pooled, simulation):
 
-## 3. Claims
+  | Background | Camera | Language | Light | Layout | Robot start | Noise |
+  |---|---|---|---|---|---|---|
+  | **80 vs. 100** | **53 vs. 69** | 91 vs. 98 | 100 vs. 100 | 93 vs. 93 | 80 vs. 76 | 98 vs. 93 |
 
-| Claim | Verdict | Change since 03:40 |
-|---|---|---|
-| Fixes reproduce on the board | **Yes: 17 / 17 within 10**; camera L10 +55 on the Pi | ▲ Q-Pi21 |
-| Appearance fix works on the board | **Trend yes**, +41.2 (34 / 60) | ▲ new |
-| One mixed round fixes several perturbations | **Yes vs. clean**; not at single-fix strength on camera | complete |
-| Student fixes teach object identity | **No**, ≤ 4% target-first in every variant | ▼ P-GND |
-| …because the teacher's labels are location-anchored | **Yes**, 69% to the old place, deterministic | ▲ new |
+  All of the remaining gap is in **background and camera**.
 
-## 4. Constructive criticism (06:40 UTC)
+## 2. What we learned about the method
 
-1. **Step H measures where π0.5 reaches, but success is what matters.**
-   - The trend has target-first at 50% but success at only 20%. So in about half the right-object approaches π0.5 still fails afterwards, maybe because the counterfactual hand pose is wrong for the grasp, or because P-CFQ uses the counterfactual only before the grasp.
-   - Report the failure phases *conditional on a correct first close* before deciding on the student round. A student trained on these labels can at most reach the 20%, so if grasps after a correct approach fail, fix that first.
-2. **The board runs at 1 step of delay; simulation assumes 2.**
-   - Q-Pi21 measured 1 step in 81% of decisions.
-   - That probably explains why weak heads score *above* simulation on the board: the Q-Pi22 control is +8.8 [−3, +21] (trend), and the old Spatial camera head was 79 vs. 60.
-   - Every "board = sim" check is then slightly favourable to the board. Re-run one sim cell at d = 1, or with the measured delay mix, to settle it. That is one cell and no new data.
-3. **The behaviour-cloning baseline (P-BCVP) is the right control, but it is on the wrong fix.** It tests viewpoint on LIBERO-10. The headline result is appearance (+36.7, and +41 on the board). Without a BC arm there, we cannot say on-policy labelling is what fixes noise / background. If GPU time allows only one, run BC-appearance on Spatial.
-4. **Write the identity finding up now; it is a result, not a dead end.**
-   - "Distilling from a VLA inherits its location bias, measured at 69% wrong labels with ICC 0.84, and no student-side change undoes it" is a clean negative result with a mechanism.
-   - It belongs in PI_RESULTS and the final report whatever P-CFQ does.
-5. **The demo model still does not exist.**
-   - P-MIX was LIBERO-10 only, and the appearance fix is Spatial / Object only.
-   - One mixed round per suite, with camera, layout and appearance, is still the missing step from results to a demo. It needs no new method, only the existing recipes.
+![bc_vs_dagger](../../figures/bc_vs_dagger.png)
 
-## 5. Next
+- **(a) Copying the perturbed teacher is enough.**
+  - We used to let the student drive and ask π0.5 to label its states (DAgger). On every fix it was compared with simply copying π0.5's own runs under the same perturbation, with equal jobs. Copying was never significantly worse, and on noise + background it was better (−10 [−20, −2]). Only object-moved leaned towards DAgger (+11, n.s.).
+  - Why: π0.5 is robust enough (69-85% success under the perturbations) that its own runs already cover the states the student reaches.
+  - Cost: half the teacher runs reached the full result (91.7 at 50% and at 100%). That is ~32k teacher-labelled frames vs. ~100k for DAgger.
+- **Same data, other model:** TurboVLA fine-tuned on our π0.5 runs went from 57.1 to 85.7 (+28.6 [+18, +39]). So the recipe is general, and our claim is **efficiency**: 18× fewer parameters, and it fits the Pi.
+- **Latency on a moving target:** on a moving belt (10 cm/s), TurboVLA at its Pi latency vs. at zero latency loses 8.5 points (61.0 vs. 69.5). Ours scores 64.5, a +3.5 edge, n.s. It is **efficiency at equal success**, not a capability win, at this speed.
+- **Combined perturbations are predictable:** for camera turned 30° plus a moving belt, success ≈ s(camera) × s(belt) / s(none). On the Pi: 48 observed vs. 44.5 predicted.
+- **(b) Long tasks (LIBERO-10) resist every fix.** These all gave ~+5, n.s.:
+  - a 3.4× wider or 2× deeper head;
+  - another round of DAgger data, or the same amount of teacher data;
+  - a memory of which subtask is done;
+  - even π0.5's own vision features.
+
+  The student's typical failure is a grasp-retry loop: 11.7 gripper closes per failed episode, vs. 3.2 in π0.5's own failures.
+
+## 3. Swapped objects and instructions: mostly a teacher limit
+
+| Board, official LIBERO-PRO (30 episodes each) | Reworded instruction | New object look | Positions swapped | New task |
+|---|---|---|---|---|
+| Spatial | 80.0 (old head 46.7) | 90.0 | 0 | 0 |
+| Object | 96.7 (old 96.7) | 90.0 | 0 | 0 |
+| LIBERO-10 | 83.3 (**old 100**) | 56.7 (old 36.7) | 0 | 0 |
+| π0.5 (sim), for reference | 83-100 | 63-97 | 7-47 | 0 |
+
+- **Examples:**
+  - **Spatial swap:** the student lifts the right bowl (83% of episodes, π0.5 87%) but sets it down 23.7 cm from the moved plate; π0.5 gets within 4.5 cm.
+  - **Object swap:** no student ever lifts the target (0 / 30); π0.5 lifts it in 17%.
+  - **Same scene, new object named:** told to pick a different object in an unchanged scene, π0.5 still goes to the scene's usual target 40% of the time and to the named object only 30%; the student 45% / 20%.
+- **Reading:** the teacher itself is largely anchored to the scene layout, so imitating it cannot teach a student which object a sentence means.
+  - Three probes of the "destination" failure (moving the plate at pickup, mid-carry, and late) found no deficit specific to the student that π0.5 could teach.
+  - The old head's 100% on reworded LIBERO-10 instructions likely means it *ignores* the sentence. A board test of whether the instruction changes which object is lifted is running.
+
+## 4. Claims as of now
+
+| Claim | Verdict |
+|---|---|
+| A 12M policy on a Pi 5 + Hailo-8L runs LIBERO-Plus at 86.7 / 81.0 / 62.9 | **Yes, board-measured**, = simulation within 6 |
+| …close to its 3B teacher on Spatial | **No detected difference**, −4.8 [−10.5, +1.0]; not shown equal |
+| Method = copying the perturbed teacher; DAgger adds nothing | **Yes** in 4 / 4 tests (once significantly better) |
+| The +30 comes from our architecture | **No**: it comes from the data; ours is 16× faster at equal success |
+| Long-horizon gap explained | **No**: 5 single fixes, each ~+5 n.s. |
+| Swap / identity fixable by imitation | **No**: teacher-limited |
+| Withdrawn after audit (Codex review) | "level with the teacher", "mixed heads are int8-sensitive", "capacity is not the limit" |
+
+## 5. Constructive criticism
+
+1. **"No detected difference" is not "as good as".** The CI reaches −10.5, and the teacher number is from simulation (π0.5 cannot run on the Pi). If the report wants a parity claim, fix an equivalence margin (e.g. ±5) now and add start states until the CI fits. Otherwise say "within ~5 points, n.s." and nothing stronger.
+2. **The LIBERO-10 tests are underpowered, not negative.**
+   - Five independent fixes all landed at +5 to +7, each with a CI ±9 wide.
+   - That pattern is more likely a small real effect than five nulls.
+   - Either pool them in one combined arm (wider head + teacher round + memory), which also tests whether they add up, or double the episodes per task. Reporting "nothing helps" would be wrong.
+3. **The remaining Spatial gap points at the encoder, which is the one part never retrained.** Background and camera are exactly where a frozen 9.5M int8 encoder, distilled on clean frames, should fail. The recipe that worked for the head (perturbed teacher data) has not been applied to the encoder's distillation. That is the principled next arm.
+4. **Do not report reworded-instruction scores as language understanding.** The old head scores 100 on LIBERO-10 rewordings, likely by ignoring the text. Until the running test (does the instruction change which object is lifted?) is in, the Spatial +33.3 is equally ambiguous.
+5. **Identity needs a different teacher, not more probes of π0.5.**
+   - Five methods and three destination probes all ended at "the teacher can't do it".
+   - The simulator knows every object's pose, so a scripted, privileged teacher could label swaps correctly. That is a direct test of whether a 12M student *can* learn identity at all.
+6. **The write-up lags the results.**
+   - The proposal still says "trained on demos + π0.5 corrections" (DAgger).
+   - PI_RESULTS predates the copying result and the TurboVLA-BC control.
+   - Restate the method and the efficiency framing before more experiments pile up.
+
+## 6. Running and next
 
 | Direction | Purpose | Criterion | State |
 |---|---|---|---|
-| **Q-Pi22** | Appearance fix on the Pi | CI > 0; within 10 of sim | trend ✓, 79 / 120 jobs |
-| **P-CFQ step H** | Can a counterfactual query fix the teacher? | CF − plain success, CI > 0 | 6 / 20 jobs, +10 trend |
-| **P-GND** (c), (d) | Official swap, no harm | – | running |
-| **P-BCVP** (g272) | On-policy vs. domain-randomised BC | vp − BC CI > 0 | queued |
-| Delay-matched sim (#2) | Is the board-above-sim effect delay? | sim d = 1 vs. board | proposal, one cell |
-| BC-appearance (#3) | Same control for the headline fix | app − BC CI > 0 | proposal |
-| Mixed round per suite (#5) | The demo model | keeps each fix; no harm | proposal |
+| **Instruction switch on the Pi** (P-XINST) | Does the text decide which object is lifted? | named object ≥ 75% in both layouts | running on the Pi, 64 files |
+| **1-step action head** (Q-1STEP-PI) | Cut board latency | timing ✓ (50 → 33 ms; 2-step delays 46% → 0%); success: NFE1 − NFE4 > −5 | success test queued (210 board episodes) |
+| **Grasp-response matching** (P-TANGENT-R) | Is the retry loop a local-response defect? | corrected gate | result file: gate **failed** (13 matched pairs); not yet written up |
+| Combined LIBERO-10 arm (#2) | Do the +5s add up? | combined − base CI > 0 | proposal |
+| Perturbed-teacher encoder distillation (#3) | Close background / camera | camera + background gain, CI > 0 | proposal |
+| Privileged scripted teacher for swaps (#5) | Can a small student learn identity? | swap success CI > 0 | proposal |
 
-**Closed since 03:40:** Q-Pi21 ✓✓; P-MIX complete; P-SWAP ✗ (both suites); P-GND M ✓, (a) ✗, (b) ✗, ORACLE = no use.
-
-Earlier: [full record](pi_progress_261113_full.md#9-next).
+**Closed since Nov 29:**
+- Board-confirmed: appearance fix on two suites, language fix, a combined perturbation, all three LIBERO-Plus suites, LIBERO-PRO on all suites.
+- Closed with no effect: DAgger vs. copying (4 tests), counterfactual teacher labels and rollouts for identity, int8-aware training, adaptive flow steps, camera-frame actions, three destination probes.
