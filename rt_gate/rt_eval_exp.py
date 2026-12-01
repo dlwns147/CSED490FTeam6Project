@@ -11,6 +11,7 @@
 #  --trace 1 : add per-step object / hand position, gripper command and belt velocity to each row, plus the final positions of the task objects
 #  --frames f.npz : save camera frames of the first episode, for figures
 import sys,os,json,argparse,numpy as np,torch,time
+import mujoco
 G='/NAS/SJ/POSTECH/dl_imp/project/vla_gate'; sys.path.insert(0,G); S='/SSD/dl_imp_vla'
 a=argparse.ArgumentParser(); a.add_argument('--policy',default='global'); a.add_argument('--suite',default='libero_spatial'); a.add_argument('--task',type=int); a.add_argument('--eps',type=int,default=10)
 a.add_argument('--E',type=int,default=8); a.add_argument('--d',type=int,default=0); a.add_argument('--mode',default='async'); a.add_argument('--v',type=float,default=0.0); a.add_argument('--amp',type=float,default=5.0); a.add_argument('--axis',type=int,default=1)
@@ -34,7 +35,7 @@ a.add_argument('--nfe_set',default='')
 # + 1 cm, held 3 consecutive steps) the state is cloned and three worlds are rendered without stepping: d0 (as is), d1 (destination moved by
 # --did_cm in a seeded horizontal direction u), pl (placebo: an irrelevant movable object moved by the same vector). Student (4 seeded flow
 # samples) and the teacher (--label_rport, 4 samples) plan on each; the episode then ends. rows[]['did'] keeps the chunks' first 8 xy actions.
-a.add_argument('--instr_alt',type=int,default=-1); a.add_argument('--didc',type=int,default=0); a.add_argument('--didl',type=int,default=0); a.add_argument('--tangent',type=int,default=0); a.add_argument('--expert',type=int,default=0); a.add_argument('--destff',default=''); a.add_argument('--destff_cfg',default=''); a.add_argument('--xinst',default=''); a.add_argument('--did',type=int,default=0); a.add_argument('--did_cm',type=float,default=8.0)
+a.add_argument('--instr_alt',type=int,default=-1); a.add_argument('--didc',type=int,default=0); a.add_argument('--didl',type=int,default=0); a.add_argument('--tangent',type=int,default=0); a.add_argument('--expert',type=int,default=0); a.add_argument('--destff',default=''); a.add_argument('--seldump',default=''); a.add_argument('--destff_cfg',default=''); a.add_argument('--xinst',default=''); a.add_argument('--did',type=int,default=0); a.add_argument('--did_cm',type=float,default=8.0)
 # --dart SIGMA.npy (DART noise injection, Laskey et al. 2017; QUEUE 2026-11-26): Gaussian noise with the per-dimension std in SIGMA.npy
 # (the student's own action error vs. the teacher) is added to arm dims 0-5 of every executed action; the gripper is left clean
 a.add_argument('--dart',default='')
@@ -466,6 +467,34 @@ for ep in range(A.eps):
         _ro=w._format_raw_obs(R._get_observations(force_update=True))
         obs['pixels']={k:v[None] for k,v in _ro['pixels'].items()}; obs['robot_state']={g:{k:np.asarray(v)[None] for k,v in d.items()} for g,d in _ro['robot_state'].items()}
     if A.xinst: XL['z0']={n_:float(R.sim.data.body_xpos[R.obj_body_id[n_]][2]) for n_ in R.obj_body_id if not n_.startswith('basket')}
+    if A.seldump:
+        # --seldump OUT (P-SEL, Codex round 14, 2026-12-01): at reset (after any --xinst layout swap) save the deployed agentview feature map
+        # (49 x 64, the head's input) and, per free object, its 7 x 7 instance-mask fraction from a MuJoCo segmentation render; the episode ends.
+        _rgb=R.sim.render(width=256,height=256,camera_name='agentview')
+        _ctx=R.sim._render_context_offscreen; _cid=R.sim.model.camera_name2id('agentview'); _ctx.render(256,256,camera_id=_cid,segmentation=True)
+        _px=np.empty((256,256,3),dtype=np.uint8); mujoco.mjr_readPixels(rgb=_px,depth=None,viewport=mujoco.MjrRect(0,0,256,256),con=_ctx.con)
+        _si=_px[...,0].astype(np.int64)+_px[...,1].astype(np.int64)*256+_px[...,2].astype(np.int64)*65536; _si[_si>=_ctx.scn.ngeom+1]=0
+        _lut=np.full((_ctx.scn.ngeom+1,2),-1,dtype=np.int64)
+        for _i in range(_ctx.scn.ngeom):
+            _g=_ctx.scn.geoms[_i]
+            if _g.segid!=-1: _lut[_g.segid+1,0]=_g.objtype; _lut[_g.segid+1,1]=_g.objid
+        _seg=_lut[_si]  # same orientation as R.sim.render's rgb (both raw mjr_readPixels)
+        _o1=pre(preprocess_observation(obs)); _pim=(_o1['observation.images.image'][0].permute(1,2,0).cpu().numpy()*255).round()
+        _cands2={'id':_rgb,'ud':_rgb[::-1],'lr':_rgb[:,::-1],'both':_rgb[::-1,::-1]}  # orientation of the image the encoder actually sees
+        _tf2=min(_cands2,key=lambda k_:float(np.abs(_cands2[k_].astype(np.float32)-_pim[:256,:256]).mean()) if _pim.shape[:2]==(256,256) else 0.0)
+        _ob=np.asarray(obs['pixels']['image'][0]); _cands={'id':_rgb,'ud':_rgb[::-1],'lr':_rgb[:,::-1],'both':_rgb[::-1,::-1]}
+        _tf=min(_cands,key=lambda k_:float(np.abs(_cands[k_].astype(np.float32)-_ob.astype(np.float32)).mean()))
+        _tfn={'id':lambda x:x,'ud':lambda x:x[::-1],'lr':lambda x:x[:,::-1],'both':lambda x:x[::-1,::-1]}[_tf]
+        _sg={'id':lambda x:x,'ud':lambda x:x[::-1],'lr':lambda x:x[:,::-1],'both':lambda x:x[::-1,::-1]}[_tf2](_seg); _gid=_sg[...,1]; _gt=_sg[...,0]; _m_=R.sim.model._model if hasattr(R.sim.model,'_model') else R.sim.model
+        _yy,_xx=np.mgrid[0:256,0:256]; _cell=(_yy*7//256)*7+(_xx*7//256); _M={}
+        for _n in R.obj_body_id:
+            if _n.startswith('basket') or not _free(_n): continue
+            _b=R.obj_body_id[_n]; _hit=(_gt==int(mujoco.mjtObj.mjOBJ_GEOM))&(_gid>=0)
+            _hit&=np.isin(_gid,np.where(_m_.geom_bodyid==_b)[0])
+            _M[_n]=np.bincount(_cell[_hit],minlength=49).astype(np.float32)/max(1,(256//7)**2)
+        _F=P.feat(_o1)[0,0].reshape(49,-1).cpu().numpy()
+        _out=A.seldump.replace('.npz',f'_ep{ep}.npz'); np.savez(_out,F=_F,names=np.array(list(_M)),masks=np.stack([_M[k] for k in _M]),A=name,B=(XB or ''),swap=(XSW if A.xinst else '0'),tf=_tf,tf_enc=_tf2,pim_shape=np.array(_pim.shape),err=float(np.abs(_cands[_tf].astype(np.float32)-_ob.astype(np.float32)).mean()))
+        acts=maxs
     SW=None
     if A.swappos:
         # --swappos 1 (P-SWAP, 2026-11-28): right after reset, exchange the xy positions of the target and one other free object (seeded choice),
