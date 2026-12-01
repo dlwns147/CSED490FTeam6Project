@@ -697,7 +697,7 @@ for ep in range(A.eps):
                                 if hasattr(env,'_autoreset_envs'): env._autoreset_envs[:]=False
                                 if _bn is not None: _ja=_mov(_bn); R.sim.data.qpos[_ja:_ja+2]+=0.08*_u; R.sim.forward()
                                 _o=w._format_raw_obs(R._get_observations(force_update=True)); _ob={'pixels':{k:v[None] for k,v in _o['pixels'].items()},'robot_state':{g:{k:np.asarray(v)[None] for k,v in d.items()} for g,d in _o['robot_state'].items()}}
-                                _raw={**obs,**_ob}; _hist={0:_raw,-1:_prevraw}; _sc=False; _tc=False; _last=R.sim.data.body_xpos[bid][:2].copy(); _gp=-1.0
+                                _raw={**obs,**_ob}; _hist={0:_raw,-1:_prevraw}; _sc=False; _tc=False; _last=R.sim.data.body_xpos[bid][:2].copy(); _gp=float(grip)  # hold keeps the current gripper command (a -1 hold opened the gripper: g328 student-arm bug)
                                 _E,_D=(8,2) if _pol=='stu' else (5,0); _plan=None; _tp=0; _req=[]; _nq=0; _j=0; _k=0
                                 for _k in range(160):
                                     if _k==_nq:  # request a plan from the observation at step _k; it becomes executable at _k + _D
