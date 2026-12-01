@@ -34,7 +34,7 @@ a.add_argument('--nfe_set',default='')
 # + 1 cm, held 3 consecutive steps) the state is cloned and three worlds are rendered without stepping: d0 (as is), d1 (destination moved by
 # --did_cm in a seeded horizontal direction u), pl (placebo: an irrelevant movable object moved by the same vector). Student (4 seeded flow
 # samples) and the teacher (--label_rport, 4 samples) plan on each; the episode then ends. rows[]['did'] keeps the chunks' first 8 xy actions.
-a.add_argument('--instr_alt',type=int,default=-1); a.add_argument('--didc',type=int,default=0); a.add_argument('--didl',type=int,default=0); a.add_argument('--did',type=int,default=0); a.add_argument('--did_cm',type=float,default=8.0)
+a.add_argument('--instr_alt',type=int,default=-1); a.add_argument('--didc',type=int,default=0); a.add_argument('--didl',type=int,default=0); a.add_argument('--tangent',type=int,default=0); a.add_argument('--did',type=int,default=0); a.add_argument('--did_cm',type=float,default=8.0)
 # --dart SIGMA.npy (DART noise injection, Laskey et al. 2017; QUEUE 2026-11-26): Gaussian noise with the per-dimension std in SIGMA.npy
 # (the student's own action error vs. the teacher) is added to arm dims 0-5 of every executed action; the gripper is left clean
 a.add_argument('--dart',default='')
@@ -131,6 +131,7 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import camframe a
 ROLEZ0=[0.0]  # P-ROLE: the target body's z at the start of the episode
 ROLERUN=[0]  # P-ROLE: consecutive steps the carry condition has held
 DID={}  # P-DID probe state (per episode)
+TG={}  # P-TANGENT probe state (per episode)
 CAMF=dict(R=None,L=None)  # per-episode camera rotation for --camframe heads (set after each reset)
 class SpP:
     H=16
@@ -378,7 +379,7 @@ for ep in range(A.eps):
         # oracle camera-frame head (merged camera card): the true camera rotation of this episode (identity without --campose)
         assert A.suite=='libero_10', 'camera look-at table is for LIBERO-10'
         CAMF['R']=CF.rz(CAMTH[-1] if A.campose else 0.0); CAMF['L']=P.C['lookat'][A.task]
-    ROLEZ0[0]=float(R.sim.data.body_xpos[bid][2]); ROLERUN[0]=0; DID.clear()  # P-ROLE lift reference
+    ROLEZ0[0]=float(R.sim.data.body_xpos[bid][2]); ROLERUN[0]=0; DID.clear(); TG.clear()  # P-ROLE lift reference
     SW=None
     if A.swappos:
         # --swappos 1 (P-SWAP, 2026-11-28): right after reset, exchange the xy positions of the target and one other free object (seeded choice),
@@ -649,6 +650,37 @@ for ep in range(A.eps):
                         _tt.append(np.asarray(LAB.plan(_oc,None),dtype=np.float32)[:8,:2].tolist())
                     _res['stu'][_wn]=_ss; _res['tea'][_wn]=_tt
                 R.sim.set_state_from_flattened(_s0); R.sim.forward(); DID['res']=_res; acts=maxs  # probe done: end the episode
+        if A.tangent and LAB is not None and float(act[6])>0 and TG.get('pg',-1.0)<=0:
+            # --tangent 1 (P-TANGENT diagnostic, Codex round 4 card, 2026-12-01): at every gripper close command (open -> close) of the driving
+            # policy, clone the state; displace the object nearest the hand by +-1 cm in x and in y (no stepping), and query student (4 seeded
+            # flow samples) and pi0.5 (4 samples) on each; finite-difference derivative of the mean first-8 xyz actions per direction. The
+            # episode continues unchanged; whether the close is followed by a lift is labelled afterwards from the trace.
+            def _movT(nm_):
+                try: j_=R.get_object(nm_).joints
+                except Exception: return None
+                if not j_: return None
+                ad_=R.sim.model.get_joint_qpos_addr(j_[-1]); return ad_[0] if isinstance(ad_,tuple) and ad_[1]-ad_[0]==7 else None
+            _hp=R.sim.data.site_xpos[R.robots[0].eef_site_id].copy(); _mv=[n_ for n_ in R.obj_body_id if _movT(n_) is not None]
+            _nr=min(_mv,key=lambda n_:np.linalg.norm(R.sim.data.body_xpos[R.obj_body_id[n_]]-_hp)); _ja=_movT(_nr)
+            _s0=R.sim.get_state().flatten().copy(); _ev=dict(t=t,obj=_nr,dist=float(np.linalg.norm(R.sim.data.body_xpos[R.obj_body_id[_nr]]-_hp)),D={})
+            _prevraw=OB.get(max(t-A.hgap,0),obs)
+            for _ax in (0,1):
+                for _sgn in (1,-1):
+                    R.sim.set_state_from_flattened(_s0); R.sim.forward(); R.sim.data.qpos[_ja+_ax]+=_sgn*0.01; R.sim.forward()
+                    _o=w._format_raw_obs(R._get_observations(force_update=True)); _ob={'pixels':{k:v[None] for k,v in _o['pixels'].items()},'robot_state':{g:{k:np.asarray(v)[None] for k,v in d.items()} for g,d in _o['robot_state'].items()}}
+                    _oc=pre(preprocess_observation({**obs,**_ob})); _op=pre(preprocess_observation(_prevraw)); _ss,_tt=[],[]
+                    for _k in range(4):
+                        torch.manual_seed(4000+_k); _ss.append(np.asarray(P.plan(_oc,_op),dtype=np.float32)[:8,:3])
+                        _tt.append(np.asarray(LAB.plan(_oc,None),dtype=np.float32)[:8,:3])
+                    _ev['D'][f'{_ax}{"+" if _sgn>0 else "-"}']=dict(stu=np.mean(_ss,0).tolist(),tea=np.mean(_tt,0).tolist(),stu_sd=float(np.std(_ss,0).mean()),tea_sd=float(np.std(_tt,0).mean()))
+            R.sim.set_state_from_flattened(_s0); R.sim.forward(); TG.setdefault('ev',[]).append(_ev)
+        if A.tangent:
+            TG['pg']=float(act[6])
+            for _e in TG.get('ev',[]):  # label each close: did the probed object rise > 2 cm within 30 steps?
+                if 'lift' in _e: continue
+                if 'z0' not in _e: _e['z0']=float(R.sim.data.body_xpos[R.obj_body_id[_e['obj']]][2])
+                if R.sim.data.body_xpos[R.obj_body_id[_e['obj']]][2]>_e['z0']+0.02: _e['lift']=True
+                elif t-_e['t']>=30: _e['lift']=False
         if A.didl and LAB is not None and DID.get('res') is None:
             # --didl 1 (P-DID-LONG, Codex round 6, 2026-12-01): same snapshot condition as --didc; both policies cold-start from the clone (no queued
             # actions for either; the student gets the true previous frame as its history), each at its NATIVE protocol (student async E8 d2 NFE4;
@@ -794,6 +826,7 @@ for ep in range(A.eps):
     if A.jump: rows[-1]['jump']={k_:v_ for k_,v_ in JP.items() if k_!='closed'}
     # poi: LIBERO-Goal's objects of interest include fixture regions (no body), skipped (2026-11-28 fix)
     if A.did or A.didc or A.didl: rows[-1]['did']=DID.get('res')
+    if A.tangent: rows[-1]['tangent']=TG.get('ev',[])
     if A.instr_alt>=0: rows[-1]['instr_obj']=a_alt
     if A.trace: rows[-1].update(rise={k_:round(OZ[k_]-OZ0[k_],4) for k_ in OZ0},first_close=FCL,target=name,tr=TR,poi={k:[round(float(x),4) for x in R.sim.data.body_xpos[R.obj_body_id[k]]] for k in R.obj_of_interest if k in R.obj_body_id},z0=round(float(z0),4))
 if A.rlrec: np.savez(A.rlrec,img=np.stack(RL['img']),st=np.stack(RL['st']),a0=np.stack(RL['a0']),act=np.stack(RL['act']),ep=np.array(RL['ep']),t=np.array(RL['t']),ok=np.array([r['ok'] for r in rows]),excl=np.array([r['t_lift'] is not None and r['t_lift']<30 for r in rows]),task=A.task,desc=desc)
