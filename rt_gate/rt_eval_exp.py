@@ -34,7 +34,7 @@ a.add_argument('--nfe_set',default='')
 # + 1 cm, held 3 consecutive steps) the state is cloned and three worlds are rendered without stepping: d0 (as is), d1 (destination moved by
 # --did_cm in a seeded horizontal direction u), pl (placebo: an irrelevant movable object moved by the same vector). Student (4 seeded flow
 # samples) and the teacher (--label_rport, 4 samples) plan on each; the episode then ends. rows[]['did'] keeps the chunks' first 8 xy actions.
-a.add_argument('--instr_alt',type=int,default=-1); a.add_argument('--didc',type=int,default=0); a.add_argument('--didl',type=int,default=0); a.add_argument('--tangent',type=int,default=0); a.add_argument('--xinst',default=''); a.add_argument('--did',type=int,default=0); a.add_argument('--did_cm',type=float,default=8.0)
+a.add_argument('--instr_alt',type=int,default=-1); a.add_argument('--didc',type=int,default=0); a.add_argument('--didl',type=int,default=0); a.add_argument('--tangent',type=int,default=0); a.add_argument('--expert',type=int,default=0); a.add_argument('--xinst',default=''); a.add_argument('--did',type=int,default=0); a.add_argument('--did_cm',type=float,default=8.0)
 # --dart SIGMA.npy (DART noise injection, Laskey et al. 2017; QUEUE 2026-11-26): Gaussian noise with the per-dimension std in SIGMA.npy
 # (the student's own action error vs. the teacher) is added to arm dims 0-5 of every executed action; the gripper is left clean
 a.add_argument('--dart',default='')
@@ -350,6 +350,57 @@ if A.policy=='remote' and (A.pblur>0 or A.pnoise>0 or A.pbright!=1.0): P.fx=True
 # --label_rport PORT (D1, DAgger): with --rec, a teacher served on PORT (e.g. pi0.5) labels every recorded step with its action chunk.
 # The labels are saved as 'lbl' in the --rec file; they never act, so the rollout is the student's own.
 LAB=None
+class ExpertP:
+    # --expert 1 (P-REF, Codex round 9-10, 2026-12-01; LIBERO-Object; TRAINING-TIME ONLY): a privileged-state controller standing in for the
+    # labelling teacher (use with --takeover 0,0). It reads simulator poses of the NAMED object (XB under --xinst *,B, else the task target) and
+    # of the basket, and runs approach -> descend -> close -> lift -> carry -> release with proportional OSC deltas (1 unit = 5 cm per step).
+    H=16
+    def __init__(s): s.ep=None
+    def plan(s,o1,o0,f=None,pre_a=None,ref=None):
+        if s.ep!=ep:
+            s.ep=ep; s.ph=0; s.k=0; s.z0=None; s.dz=0.0; s.zh=[]; s.tries=0
+            if hasattr(s,'ob0'): del s.ob0
+        nm=XB if (A.xinst and XIN=='B') else name
+        ob=np.asarray(R.sim.data.body_xpos[R.obj_body_id[nm]],dtype=np.float64); bk=[k for k in R.obj_body_id if k.startswith('basket')]
+        bs=np.asarray(R.sim.data.body_xpos[R.obj_body_id[bk[0]]],dtype=np.float64) if bk else ob
+        h=np.asarray(R.sim.data.site_xpos[R.robots[0].eef_site_id],dtype=np.float64)
+        if s.z0 is None:
+            # object geometry (world frame) from the MuJoCo geom AABBs of the named body: bottom / top height and the horizontal short axis
+            m_=R.sim.model._model if hasattr(R.sim.model,'_model') else R.sim.model; d_=R.sim.data
+            b_=R.obj_body_id[nm]; P_=[]
+            for gi in range(m_.ngeom):
+                if m_.geom_bodyid[gi]!=b_ or m_.geom_contype[gi]==0 and m_.geom_conaffinity[gi]==0: continue
+                c_,hs_=m_.geom_aabb[gi][:3],m_.geom_aabb[gi][3:]; Xm=np.asarray(d_.geom_xmat[gi]).reshape(3,3); xp=np.asarray(d_.geom_xpos[gi])
+                for sx in (-1,1):
+                    for sy in (-1,1):
+                        for sz in (-1,1): P_.append(xp+Xm@(c_+hs_*np.array([sx,sy,sz])))
+            P_=np.array(P_) if P_ else np.array([ob,ob]); s.zb,s.zt=float(P_[:,2].min()),float(P_[:,2].max())
+            xy=P_[:,:2]-P_[:,:2].mean(0); w_,V_=np.linalg.eigh(xy.T@xy); s.short=V_[:,0]  # horizontal short axis
+            s.cxy=P_[:,:2].mean(0); s.z0=float(ob[2]); _hh=s.zt-s.zb; s.gz=(s.zt-0.03) if _hh>0.10 else max(s.zb+0.5*_hh-0.004,0.003)  # tall: near the top (neck); else mid-height
+        # gripper yaw: align the finger closing axis (eef y) with the object's short horizontal axis (mod pi)
+        Xe=np.asarray(R.sim.data.site_xmat[R.robots[0].eef_site_id]).reshape(3,3); cl=Xe[:2,1]/max(np.linalg.norm(Xe[:2,1]),1e-6)
+        yaw_err=np.arctan2(cl[0]*s.short[1]-cl[1]*s.short[0],cl@s.short); yaw_err=(yaw_err+np.pi/2)%np.pi-np.pi/2
+        g=-1.0
+        cxy=ob[:2]+(s.cxy-s.ob0) if hasattr(s,'ob0') else s.cxy
+        if not hasattr(s,'ob0'): s.ob0=ob[:2].copy()
+        if s.ph==0: tg=np.r_[cxy,s.zt+0.08]; s.ph+= np.linalg.norm(h[:2]-cxy)<0.01 and abs(h[2]-tg[2])<0.02 and abs(yaw_err)<0.08
+        if s.ph==1:  # descend until the target height or until the hand stops going down (contact / joint limit)
+            tg=np.r_[cxy,s.gz+s.dz]; s.zh.append(float(h[2]))
+            if abs(h[2]-tg[2])<0.003 or (len(s.zh)>15 and s.zh[-15]-s.zh[-1]<0.0005): s.ph=2; s.k=0; s.zh=[]
+        if s.ph==2:
+            tg=h.copy(); g=1.0; s.k+=1
+            if s.k>=15:
+                _fq=R.sim.data.qpos[R.robots[0]._ref_gripper_joint_pos_indexes]
+                if (_fq[0]-_fq[1])<0.004 and s.tries<2: s.ph=0; s.dz-=0.012; s.tries+=1; g=-1.0  # closed on nothing: reopen, retry lower
+                else: s.ph=3
+        if s.ph==3: tg=np.r_[h[:2],s.zt+0.15]; g=1.0; s.ph+= abs(h[2]-tg[2])<0.02
+        if s.ph==4: tg=np.r_[bs[:2],s.zt+0.15]; g=1.0; s.ph+= np.linalg.norm(h[:2]-bs[:2])<0.015
+        if s.ph>=5: tg=np.r_[bs[:2],s.zt+0.10]; g=-1.0 if abs(h[2]-tg[2])<0.02 or s.ph>5 else 1.0; s.ph=6 if g<0 else 5
+        a=np.zeros(7,np.float32); a[:3]=np.clip((tg-h)/0.02,-1,1); a[6]=g  # gain: full speed beyond 2 cm
+        if s.ph<=1: a[5]=np.clip(yaw_err/0.3,-1,1)  # rotate about world z while approaching / descending
+        if os.environ.get('EXPDBG') and t%10==0: print('EXP',t,s.ph,'yaw_err %.3f'%yaw_err,'h',np.round(h,3),'tg',np.round(tg,3),'zb/zt %.3f/%.3f gz %.3f'%(s.zb,s.zt,s.gz),flush=True)
+        return np.tile(a,(s.H,1))
+if A.expert: LAB=ExpertP()
 if A.label_rport:
     _rp=A.rport; A.rport=A.label_rport; LAB=RemoteP(); A.rport=_rp; LAB.fx=bool(A.lab_camfx)
     if A.vrec: _nm=LAB._io(dict(norm=True)); VMU,VSD=np.asarray(_nm['mean'],np.float32),np.asarray(_nm['std'],np.float32)

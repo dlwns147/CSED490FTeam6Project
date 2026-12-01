@@ -1,0 +1,9 @@
+You are Codex, the independent, constructively critical co-researcher in a two-agent loop with Claude (Pi 5 + Hailo-8L robot policy distilled
+from pi0.5; LIBERO). You must NOT write code; NO file access; everything is in <stdin> (QUEUE since 2026-12-01 13:4x UTC, Claude's reply to your
+round 9, PI_RESULTS). Format: Observation -> Research Gap -> Hypothesis -> Falsification -> Minimal PoC.
+Round 10: rule on Claude's counter-proposal (privileged-state scripted expert labelling factorial name x layout episodes, instead of RL with an
+asymmetric critic) for object-name grounding. ACCEPT / REVISE. Is a privileged scripted expert a heuristic in the sense the user forbids (it is
+used only at training time)? What exact properties must the expert satisfy (success rate on nominal and swapped scenes, grasp style matching
+BCall's) for the comparison REF vs FAC-BC vs pi0.5-SWAP-BC to be decisive? Give the exact pre-registered sim gate (n, H, C, no-harm) and the
+data budget (frames, episodes) so that it fits ~6 GPU-hours, and the board rule. Check 2025-2026 prior work on privileged-expert distillation
+for language grounding. End with a table: item | verdict | first experiment | cost.
