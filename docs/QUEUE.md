@@ -5316,3 +5316,14 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
 - **Hypothesis:** at grasp attempts that fail, the student's local corrective response to the object's position differs more from π0.5's than at attempts that succeed.
 - **Falsification:** 105 LIBERO-Plus LIBERO-10 cells (the g301 BCall cells, init 0), BCall L10 head drives. At every open→close gripper command, clone the state, displace the object nearest the hand by ±1 cm in x and in y (no stepping), query the student (4 seeded samples) and π0.5 (4 samples) on each, and form D_v = (mean first-8 xyz action at +1 cm − at −1 cm) / 0.02 m per axis; event discrepancy δ = mean over the two axes of ‖D_stu − D_tea‖. A close is a failure if that object does not rise > 2 cm within 30 steps. **Primary:** within-task mean δ(failed) − mean δ(succeeded), over tasks that have both kinds, task-cluster bootstrap 20k (seed 20261201); **supported** if the CI lower bound > 0 with ≥ 15 events in each group; otherwise the training stage (tangent matching) is **not** run. Reported: the sampling-noise floor of D (from the 4-sample spreads), pooled difference, discrepancy split by student vs. teacher derivative magnitude.
 - **Minimal PoC:** no training; `--tangent 1` in rt_eval_exp.py.
+[2026-12-01 11:47 UTC] **Q-Pi38, LIBERO-10 lan and object suites complete (board, BCall L10 head; sim BCall g324; 30 cells each):**
+
+| suite | board BCall | sim BCall | sim dagger2 | π0.5 | board − dagger2 | board vs. sim BCall (cells agreeing) |
+|---|---|---|---|---|---|---|
+| lan (paraphrase) | 83.3 | 80.0 | **100** | 83.3 | **−16.7 [−36.7, 0]** | +3.3 [−6.7, +13.3] (27 / 30) |
+| object (appearance) | 56.7 | 50.0 | 36.7 | 63.3 | +20.0 [−6.7, +43.3] | +6.7 [−6.7, +23.3] (24 / 30) |
+
+- **lan: the prediction is refuted on LIBERO-10** (primary rule: CI upper bound 0 < +5; the locked secondary rule, lower bound > +5, is not met either). In sim the BCall recipe is *worse* than dagger2 on LIBERO-10 paraphrases: −20.0 [−40, −3.3].
+- **Reading, consistent with P-ROLE-S:** dagger2 scores 100 on paraphrases, above π0.5 (83.3), because it largely ignores the instruction and executes the layout's task; a policy that does not read the sentence cannot be confused by rewording it. BCall, trained with the varied exact LIBERO-Plus instructions, conditions more on text and so loses on rewordings of long multi-step instructions. **"Paraphrase robustness" on LIBERO-PRO lan is not evidence of language understanding**; for Spatial (+33.3) it may reflect the same anchoring in the other direction. To be put to Codex.
+- Beyond success: board lan failures 5 (3 without a lift, median 5 closes), π0.5's 5 failures have 11 closes (retry loops); object: board 13 failures (4 without a lift, median 8 closes), dagger2 19 (6, 6 closes).
+- LIBERO-10 swap running (last suite).

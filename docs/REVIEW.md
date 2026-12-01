@@ -3201,3 +3201,6 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 ### Tick 2026-12-01 11:27 UTC
 - **User:** progress checks every 30 minutes from now on (cron at :13 / :43 replaces the hourly one).
 - Running: Q-Pi38 LIBERO-10 suites on the Pi; P-TANGENT diagnostic g329 (sim). P-DID-LONG closed (π0.5 re-aims only 23%; CDRF not run). Q-1STEP-PI stage 0 queued behind Q-Pi38.
+
+### Tick 2026-12-01 11:47 UTC
+- Q-Pi38: LIBERO-10 lan 83.3 (refuted: dagger2 100, BCall −20 in sim: anchoring makes ignoring language look robust), object 56.7; swap running (50 / 60). P-TANGENT g329 57 / 105. No errors.
