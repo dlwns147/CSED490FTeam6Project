@@ -3197,3 +3197,7 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 
 ### Tick 2026-12-01 10:28 UTC
 - Q-Pi38 on the Pi: Object part complete (lan 96.7, object 90.0, swap 0 with 0% target lifts; board vs. sim BCall per-cell agreement 88 / 90 on Object: lan 28 / 30 (same rate), object 30 / 30, swap 30 / 30); LIBERO-10 part running (30 / 60 jobs total). P-DID-CARRY rerun g326 18 / 20. Q-1STEP-PI stage 0 (g327) queued behind Q-Pi38. No errors; GPU memory = g326 jobs + its 4 π0.5 servers (stopped by its chain).
+
+### Tick 2026-12-01 11:27 UTC
+- **User:** progress checks every 30 minutes from now on (cron at :13 / :43 replaces the hourly one).
+- Running: Q-Pi38 LIBERO-10 suites on the Pi; P-TANGENT diagnostic g329 (sim). P-DID-LONG closed (π0.5 re-aims only 23%; CDRF not run). Q-1STEP-PI stage 0 queued behind Q-Pi38.
