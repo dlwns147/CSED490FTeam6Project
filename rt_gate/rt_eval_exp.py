@@ -34,7 +34,7 @@ a.add_argument('--nfe_set',default='')
 # + 1 cm, held 3 consecutive steps) the state is cloned and three worlds are rendered without stepping: d0 (as is), d1 (destination moved by
 # --did_cm in a seeded horizontal direction u), pl (placebo: an irrelevant movable object moved by the same vector). Student (4 seeded flow
 # samples) and the teacher (--label_rport, 4 samples) plan on each; the episode then ends. rows[]['did'] keeps the chunks' first 8 xy actions.
-a.add_argument('--instr_alt',type=int,default=-1); a.add_argument('--didc',type=int,default=0); a.add_argument('--didl',type=int,default=0); a.add_argument('--tangent',type=int,default=0); a.add_argument('--did',type=int,default=0); a.add_argument('--did_cm',type=float,default=8.0)
+a.add_argument('--instr_alt',type=int,default=-1); a.add_argument('--didc',type=int,default=0); a.add_argument('--didl',type=int,default=0); a.add_argument('--tangent',type=int,default=0); a.add_argument('--xinst',default=''); a.add_argument('--did',type=int,default=0); a.add_argument('--did_cm',type=float,default=8.0)
 # --dart SIGMA.npy (DART noise injection, Laskey et al. 2017; QUEUE 2026-11-26): Gaussian noise with the per-dimension std in SIGMA.npy
 # (the student's own action error vs. the teacher) is added to arm dims 0-5 of every executed action; the gripper is left clean
 a.add_argument('--dart',default='')
@@ -97,6 +97,17 @@ if A.instr_alt>=0:
     _tg=desc.split('pick up the ')[1].split(' and place')[0].replace(' ','_')
     _oth=sorted(n_ for n_ in R.obj_body_id if not n_.startswith(_tg) and not n_.startswith('basket'))
     a_alt=_oth[A.instr_alt%len(_oth)]; desc='pick up the '+a_alt.rsplit('_',1)[0].replace('_',' ')+' and place it in the basket'; print('INSTR_ALT',a_alt,'|',desc,flush=True)
+# --xinst SWAP,INSTR (P-XINST, Codex round 7, 2026-12-01; LIBERO-Object): B = the first (by name) free object other than the task's target
+# and the basket. SWAP 1 exchanges the target's and B's positions after each reset; INSTR A keeps the instruction, INSTR B names B with the
+# suite's template (student text and teacher prompt alike). Readout: the first object lifted >= 2 cm with a robosuite grasp for 3 steps.
+XB=None
+if A.xinst:
+    assert A.suite=='libero_object'
+    _tgx=desc.split('pick up the ')[1].split(' and place')[0].replace(' ','_')
+    _othx=sorted(n_ for n_ in R.obj_body_id if not n_.startswith(_tgx) and not n_.startswith('basket'))
+    XB=_othx[0]; XSW,XIN=A.xinst.split(',')
+    if XIN=='B': desc='pick up the '+XB.rsplit('_',1)[0].replace('_',' ')+' and place it in the basket'
+    print('XINST B',XB,'swap',XSW,'instr',XIN,'|',desc,flush=True)
 if A.desc_from_bddl: _li=R.parsed_problem['language_instruction']; desc=' '.join(_li) if isinstance(_li,(list,tuple)) else str(_li)
 
 def clip_setup(name='RN50',size=224):
@@ -380,6 +391,14 @@ for ep in range(A.eps):
         assert A.suite=='libero_10', 'camera look-at table is for LIBERO-10'
         CAMF['R']=CF.rz(CAMTH[-1] if A.campose else 0.0); CAMF['L']=P.C['lookat'][A.task]
     ROLEZ0[0]=float(R.sim.data.body_xpos[bid][2]); ROLERUN[0]=0; DID.clear(); TG.clear()  # P-ROLE lift reference
+    XL=dict(first=None,run={},z0={})
+    if A.xinst and XSW=='1':  # P-XINST layout swap of the target and B
+        _jb=R.sim.model.get_joint_qpos_addr(R.get_object(XB).joints[-1])[0]
+        _a=R.sim.data.qpos[qa:qa+2].copy(); _b=R.sim.data.qpos[_jb:_jb+2].copy(); R.sim.data.qpos[qa:qa+2]=_b; R.sim.data.qpos[_jb:_jb+2]=_a
+        R.sim.data.qvel[va:va+6]=0; R.sim.forward()
+        _ro=w._format_raw_obs(R._get_observations(force_update=True))
+        obs['pixels']={k:v[None] for k,v in _ro['pixels'].items()}; obs['robot_state']={g:{k:np.asarray(v)[None] for k,v in d.items()} for g,d in _ro['robot_state'].items()}
+    if A.xinst: XL['z0']={n_:float(R.sim.data.body_xpos[R.obj_body_id[n_]][2]) for n_ in R.obj_body_id if not n_.startswith('basket')}
     SW=None
     if A.swappos:
         # --swappos 1 (P-SWAP, 2026-11-28): right after reset, exchange the xy positions of the target and one other free object (seeded choice),
@@ -680,6 +699,12 @@ for ep in range(A.eps):
                     if A.tangent==1: _ev['D'][_key]=dict(stu=np.mean(_ss,0).tolist(),tea=np.mean(_tt,0).tolist(),stu_sd=float(np.std(_ss,0).mean()),tea_sd=float(np.std(_tt,0).mean()))
                     else: _ev['D'][_key]=dict(stuA=np.mean(_ss[:4],0).tolist(),stuB=np.mean(_ss[4:],0).tolist(),teaA=np.mean(_tt[:4],0).tolist(),teaB=np.mean(_tt[4:],0).tolist())
             R.sim.set_state_from_flattened(_s0); R.sim.forward(); TG.setdefault('ev',[]).append(_ev)
+        if A.xinst and XL['first'] is None:
+            _gr=R.robots[0].gripper; _gr=_gr['right'] if isinstance(_gr,dict) else _gr
+            for _n,_z in XL['z0'].items():
+                if R.sim.data.body_xpos[R.obj_body_id[_n]][2]>=_z+0.02 and bool(R._check_grasp(gripper=_gr,object_geoms=R.get_object(_n))): XL['run'][_n]=XL['run'].get(_n,0)+1
+                else: XL['run'][_n]=0
+                if XL['run'][_n]>=3 and XL['first'] is None: XL['first']=_n
         if A.tangent:
             TG['pg']=float(act[6])
             for _e in TG.get('ev',[]):  # label each close: did the probed object rise > 2 cm within 30 steps?
@@ -833,6 +858,7 @@ for ep in range(A.eps):
     # poi: LIBERO-Goal's objects of interest include fixture regions (no body), skipped (2026-11-28 fix)
     if A.did or A.didc or A.didl: rows[-1]['did']=DID.get('res')
     if A.tangent: rows[-1]['tangent']=TG.get('ev',[])
+    if A.xinst: rows[-1]['xinst']=dict(A=name,B=XB,swap=XSW,instr=XIN,first_lift=XL['first'])
     if A.instr_alt>=0: rows[-1]['instr_obj']=a_alt
     if A.trace: rows[-1].update(rise={k_:round(OZ[k_]-OZ0[k_],4) for k_ in OZ0},first_close=FCL,target=name,tr=TR,poi={k:[round(float(x),4) for x in R.sim.data.body_xpos[R.obj_body_id[k]]] for k in R.obj_of_interest if k in R.obj_body_id},z0=round(float(z0),4))
 if A.rlrec: np.savez(A.rlrec,img=np.stack(RL['img']),st=np.stack(RL['st']),a0=np.stack(RL['a0']),act=np.stack(RL['act']),ep=np.array(RL['ep']),t=np.array(RL['t']),ok=np.array([r['ok'] for r in rows]),excl=np.array([r['t_lift'] is not None and r['t_lift']<30 for r in rows]),task=A.task,desc=desc)
