@@ -3119,3 +3119,7 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 - **P-HEADSIM:** pooled sim gap to π0.5 −4.8 [−10.2, 0.0] over 315 pairs, entirely in background and camera.
 - **Running:** Q-Pi37 (BCall on official LIBERO-PRO on the board), first episode OK (the first language-paraphrase task succeeded, 1-2 step delays).
 - **Housekeeping:** P-HEADSIM servers stopped; GPUs idle; no old processes.
+
+### Tick 2026-12-01 05:28 UTC
+- **Q-Pi37 board:** 16 / 40 jobs. The language-paraphrase suite is complete (24 / 30); the object suite is running; swap and task are next.
+- **Housekeeping:** GPUs idle; no old processes.
