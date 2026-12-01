@@ -3114,3 +3114,8 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
   - the long-horizon question, which needs a different policy family (VLM-coupled), out of Pi scope.
 
 **Running:** P-HEADSIM (π0.5 vs. BCall at init 1-2, sim); Q-Pi37 (LIBERO-PRO on the board).
+
+### Tick 2026-12-01 04:30 UTC
+- **P-HEADSIM:** pooled sim gap to π0.5 −4.8 [−10.2, 0.0] over 315 pairs, entirely in background and camera.
+- **Running:** Q-Pi37 (BCall on official LIBERO-PRO on the board), first episode OK (the first language-paraphrase task succeeded, 1-2 step delays).
+- **Housekeeping:** P-HEADSIM servers stopped; GPUs idle; no old processes.
