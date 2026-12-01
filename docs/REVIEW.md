@@ -3286,3 +3286,16 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 
 ### Tick 2026-12-01 22:34 UTC
 - P-CONF: flat (C = 0.05 in every arm) — the dose was diluted (effective ρ ≈ 0.95 in all arms); re-test design sent to Codex (round 20). Pi: Q-Pi39 59+ / 210. P-DCAD data 30 / 40 → fit + belt eval next.
+
+## Progress review 67 (2026-12-01 23:28 UTC; previous 19:17)
+**Board (primary):** Q-Pi39 (LIBERO-Plus Spatial, 7 families, 210 episodes) at 105 / 210, live (last result 23:26); expected ≈ 01:40 UTC. Then P-USE HEF frames (g347). Since 19:17 the board answered Q-1STEP-PI stage 1 (NFE1 − NFE4 −8.6 [−18.1, +1.0], keep NFE4; timing gain reproduced).
+**GS11 since 19:17:** P-CONF (factorial expert supplement) flat — design flaw: the dose was diluted to ≈ 6% of batches. P-CONF-2 (expert-only fine-tune, exact ρ) **inconclusive**: both heads fit the expert 8-10× better than BCall but lost grasping on fresh resets (nominal 0.32 / 0.16 vs. 1.00; gripper closes ≈ 6 cm from any object). P-DCAD fit done, belt eval 12 / 40. P-REACH (zero-rollout early-plan identity probe) registered with Codex's rule; expert positive control (g353) running.
+**Process critique (self):** the instruction-grounding line spent two closed-loop gates (g349, g352) before measuring whether any head's *plan* even changes with the name. Both failures were design-level (dilution; motor forgetting), each discoverable by a cheaper probe first (sampler arithmetic; held-out action error / plan probe). Rule adopted for this line: mechanism probe with a positive control before any closed-loop gate. P-USE: the dev qualification already predicts a non-informative board stage (lower bounds 0.65 / 0.59 vs. 0.75 needed with ~20 frames per layout) — recorded before the data.
+
+| direction | purpose | decision | criterion |
+|---|---|---|---|
+| Q-Pi39 (board) | LIBERO-Plus Spatial perturbation robustness on the Pi vs. sim | GO (running) | family-stratified lower bound > 79.76% |
+| P-REACH | does decorrelated fine-tuning change the early plan by name? decides whether a motor-retaining recipe is worth building | GO (control running) | Codex round-21 rule (expert qualifies horizon; ρ = 0 ≥ 0.75 / 0.60 and +15 vs. each comparator) |
+| P-CONF-2 recipe | expert-only fine-tune as a deployable head | NO-GO | motor competence lost (nominal −84 points) |
+| P-DCAD | delay-compensated labels on the moving belt | GO (eval running) | Δ₂ ≥ 8 with lower bound > 0, interaction lower bound > 0, Δ₀ lower bound > −5 |
+| P-USE board | instruction-directed use of candidate features on HEF | GO (queued after Q-Pi39), predicted non-informative | decoder qualification lower bound > 0.75 per layout |
