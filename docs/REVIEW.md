@@ -3194,3 +3194,6 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 | provenance manifest | auditability of board claims | GO (next chain) | SHA-256 + golden outputs at server start |
 | P-ROLE-D (M / C / O) | destination information vs. coding | HOLD | waits for P-DID-CARRY |
 | int8 / source binding | — | NO-GO | gates failed / teacher-bounded |
+
+### Tick 2026-12-01 10:28 UTC
+- Q-Pi38 on the Pi: Object part complete (lan 96.7, object 90.0, swap 0 with 0% target lifts; board = sim BCall cell by cell on all 90 Object cells); LIBERO-10 part running (30 / 60 jobs total). P-DID-CARRY rerun g326 18 / 20. Q-1STEP-PI stage 0 (g327) queued behind Q-Pi38. No errors; GPU memory = g326 jobs + its 4 π0.5 servers (stopped by its chain).
