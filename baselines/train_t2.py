@@ -8,7 +8,7 @@ os.environ['MODE']='flow'; sys.path.insert(0,'/NAS/SJ/POSTECH/dl_imp/project/vla
 from train_sp import SpPolicy,gnd_map; import open_clip
 sys.path.insert(0,'/NAS/SJ/POSTECH/dl_imp/project/rt_gate'); import camframe as CF
 a=argparse.ArgumentParser(); a.add_argument('--feat',choices=['ours','pi05','rn50l3','rn50x4h'],required=True); a.add_argument('--dagger',default=''); a.add_argument('--dagger_lbl',choices=['teacher','self','self_ok'],default='teacher'); a.add_argument('--rmd_budget',type=int,default=0); a.add_argument('--rmd_lbl',choices=['teacher','analytic'],default='teacher'); a.add_argument('--out',required=True)
-a.add_argument('--dev',default='cuda:1'); a.add_argument('--txt_aug',default=''); a.add_argument('--task_text',default=''); a.add_argument('--tsa',type=int,default=0); a.add_argument('--gnd',type=float,default=0.0); a.add_argument('--tk_filter',type=int,default=1); a.add_argument('--phase_keep',default=''); a.add_argument('--task_text_raw',type=int,default=0); a.add_argument('--feat_noise',default=''); a.add_argument('--stage',type=int,default=0); a.add_argument('--no_demo',type=int,default=0); a.add_argument('--feat_noise_p',type=float,default=0.5); a.add_argument('--suite',choices=['spatial','object','goal','both','ten','all'],default='spatial'); a.add_argument('--mix',choices=['half','uniform'],default='half'); a.add_argument('--stitch',type=int,default=0); a.add_argument('--w',type=int,default=1024); a.add_argument('--succ_only',type=int,default=0); a.add_argument('--fail_balance',type=int,default=0); a.add_argument('--space',choices=['own','teacher'],default='own'); a.add_argument('--dlbl',choices=['token','vel','both'],default='token'); a.add_argument('--aug_feat',default=''); a.add_argument('--blocks',type=int,default=4); a.add_argument('--camframe',type=int,default=0); a.add_argument('--iters',type=int,default=60000); a.add_argument('--seed',type=int,default=0); A=a.parse_args()
+a.add_argument('--dev',default='cuda:1'); a.add_argument('--txt_aug',default=''); a.add_argument('--task_text',default=''); a.add_argument('--tsa',type=int,default=0); a.add_argument('--gnd',type=float,default=0.0); a.add_argument('--tk_filter',type=int,default=1); a.add_argument('--phase_keep',default=''); a.add_argument('--task_text_raw',type=int,default=0); a.add_argument('--feat_noise',default=''); a.add_argument('--stage',type=int,default=0); a.add_argument('--no_demo',type=int,default=0); a.add_argument('--feat_noise_p',type=float,default=0.5); a.add_argument('--suite',choices=['spatial','object','goal','both','ten','all'],default='spatial'); a.add_argument('--mix',choices=['half','uniform'],default='half'); a.add_argument('--stitch',type=int,default=0); a.add_argument('--w',type=int,default=1024); a.add_argument('--succ_only',type=int,default=0); a.add_argument('--fail_balance',type=int,default=0); a.add_argument('--space',choices=['own','teacher'],default='own'); a.add_argument('--dlbl',choices=['token','vel','both'],default='token'); a.add_argument('--aug_feat',default=''); a.add_argument('--blocks',type=int,default=4); a.add_argument('--camframe',type=int,default=0); a.add_argument('--role_state',type=int,default=0); a.add_argument('--refit_state',type=int,default=0); a.add_argument('--iters',type=int,default=60000); a.add_argument('--seed',type=int,default=0); A=a.parse_args()
 TT=json.load(open(A.task_text)) if A.task_text else {}  # --task_text: {round dir: {task id: base instruction}}
 torch.manual_seed(A.seed); np.random.seed(A.seed); dev=A.dev; S='/SSD/dl_imp_vla'; D=S+'/data/lerobot_libero'; K,H=2,16
 df=pd.concat([pd.read_parquet(f,columns=['observation.state','action','episode_index','index','task_index','frame_index']) for f in sorted(glob.glob(D+'/data/chunk-*/file-*.parquet'))]).sort_values('index').reset_index(drop=True)
@@ -129,6 +129,17 @@ if A.dagger:
                 if 'lbl' in z_: z_['lbl'][_m]=CF.act_to_cam(z_['lbl'][_m],_R)
                 z_['act'][_m]=CF.act_to_cam(z_['act'][_m],_R)
             z=z_
+        if A.role_state:
+            # --role_state 1 (P-ROLE, codex-1 oracle arm, 2026-12-01): hand position relative to the active role object, the target until it is
+            # lifted (z > start + 2 cm), the destination (the other object of interest, e.g. the basket) afterwards; poses from the round's traces
+            class _Z(dict): pass
+            z_=_Z({k:z[k] for k in z.files}); z_.files=list(z.files); rows_=json.load(open(f[:-4]+'.json'))['rows']; _e=z_['ep']
+            for r_ in rows_:
+                _m=np.where(_e==r_['ep'])[0]; tr_=np.asarray(r_['tr'],dtype=np.float64); assert len(tr_)==len(_m), (f,len(tr_),len(_m))
+                obj=tr_[:,1:4]; dst=[np.asarray(v) for k,v in r_['poi'].items() if k!=r_['target']]; assert len(dst)==1, r_['poi']
+                role=np.where(((obj[:,2]-obj[0,2])>0.02)[:,None],dst[0][None],obj)
+                z_['st'][_m,0:3]=z_['st'][_m,0:3]-role
+            z=z_
         if A.rmd_budget:
             q=len(z['st'])+len(z.get('rd',[]))
             if used+q>A.rmd_budget: break
@@ -197,6 +208,8 @@ if A.dagger:
         for k,f in enumerate(sorted(glob.glob(A.dagger))[:len(RF)]):
             z=np.load(f); rS.append(z['st'][z['rix']])
         NB=sum(len(x) for x in Ss); Fs+=RF; Ss+=rS; Ls+=RL; Ts+=RT; print('rmd files',len(RF),'teacher queries',used,'base',NB,'displaced',sum(len(x) for x in RF),flush=True)
+    if A.role_state or A.refit_state:  # P-ROLE: state normalisation refitted on the rollouts (role-relative positions have their own scale)
+        _sa=np.concatenate(Ss); smean,sstd=_sa.mean(0),_sa.std(0)+1e-6
     DG=dict(F=torch.tensor(np.concatenate(Fs),device=dev).half(),st=torch.tensor(np.concatenate(Ss) if A.stage else nst(np.concatenate(Ss)),device=dev),
             y=torch.tensor(nac(np.concatenate(Ls).reshape(-1,7)).reshape(-1,H,7),device=dev),t=torch.tensor(np.concatenate(Ts),device=dev))
     DG['nb']=NB if A.rmd_budget else len(DG['st'])
@@ -246,5 +259,5 @@ for it in range(A.iters):
     op.zero_grad(); l.backward(); nn.utils.clip_grad_norm_(p.parameters(),5); op.step(); sc.step()
     if it%10000==0 or it==A.iters-1:
         with torch.no_grad(): im,s,t,y=(dbatch(2048) if A.no_demo else batch(va[:4096])); print(it,round(l.item(),4),'val L1',round((p.act(im,s,t)-y).abs().mean().item(),4),round(time.time()-t0),flush=True)
-torch.save(dict(camframe=A.camframe,lookat=(CF.L10_LOOKAT if A.camframe else None),stage=A.stage,sd=p.state_dict(),Is=Is,smean=smean,sstd=sstd,amin=amin,amax=amax,feat={'ours':'x4dn3','pi05':'pi05','rn50l3':'rn50l3','rn50x4h':'rn50x4h'}[A.feat],suite=A.suite,grid=GRID,H=H,w=A.w,blocks=A.blocks,tsa=A.tsa,t2=vars(A)),f'{S}/ckpt/{A.out}')
+torch.save(dict(role_state=A.role_state,camframe=A.camframe,lookat=(CF.L10_LOOKAT if A.camframe else None),stage=A.stage,sd=p.state_dict(),Is=Is,smean=smean,sstd=sstd,amin=amin,amax=amax,feat={'ours':'x4dn3','pi05':'pi05','rn50l3':'rn50l3','rn50x4h':'rn50x4h'}[A.feat],suite=A.suite,grid=GRID,H=H,w=A.w,blocks=A.blocks,tsa=A.tsa,t2=vars(A)),f'{S}/ckpt/{A.out}')
 print('saved',A.out,flush=True)

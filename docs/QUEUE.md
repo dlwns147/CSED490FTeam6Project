@@ -5161,3 +5161,12 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
   - Hand-object distance at the first close is the same (3.9 vs. 4.4 cm), and the first close comes at the same step (48-49).
   - Failures are mostly after the lift (B 14, O 12 of 40 compound cells; 7 / 7 before the lift).
 - **Reading:** the remaining camera loss happens in grasp execution and transport, not in the approach geometry. Consistent with P-HEADSIM (camera 53 vs. 69 for π0.5) and the board headline, where the student's extra failures are also after the lift.
+[2026-12-01 07:54 UTC] **P-JAC (pre-registered now; data g320 on the Pi's NPU after Q-Pi37; codex-4 diagnostic as signed in round 2): does int8 change the heads' feedback response rather than their mean action?**
+- **Data (g320):** the g303 cells again (LIBERO-10 tasks 0-9 × 3 episodes, 8 cm random shifts, hyb drives with real HEF features in the loop), now saving robot state with each (HEF, float) feature pair. ~2,400 frames.
+- **Offline, five heads** (hyb, mix, hybqat, lr, BCvp), the same flow start noise per frame (seeded), actions normalised by each head's range:
+  - e_A = ‖π(z_q,t) − π(z_f,t)‖ (mean-action error);
+  - e_J = ‖[π(z_q,t+1) − π(z_q,t)] − [π(z_f,t+1) − π(z_f,t)]‖ / (‖z_f,t+1 − z_f,t‖ + ε) on adjacent frames (feedback-response error);
+  - head score = median over tasks of each task's 90th percentile.
+- **Hardware loss (fixed now, from QUEUE):** hyb 9 (float sim 57 → HEF-in-loop 48), mix 8 (sim 58 → board 50, Q-Pi23), hybqat 6 (float 52 → HEF 46), BCvp 2 (sim 68 → board 66 at 30°), lr 0 (59 → 63, clipped).
+- **Gate:** Spearman(e_J, loss) ≥ 0.8 across the five heads, every affected head {hyb, mix, hybqat} has larger e_J than both stable heads {lr, BCvp}, and e_A fails at least one of these two conditions. If it fails, no feedback-calibrated compile is attempted.
+- **Code:** `--feat_pair` now saves state (rt_eval_exp.py).

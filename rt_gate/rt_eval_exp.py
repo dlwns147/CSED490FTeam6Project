@@ -114,6 +114,7 @@ class GlobalP:
         pl=s.p.act(torch.stack(f,1),torch.stack(st,1),s.txt,steps=A.nfe)
         return ((pl[0]+1)/2*(s.amax-s.amin)+s.amin).numpy()
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import camframe as CF
+ROLEZ0=[0.0]  # P-ROLE: the target body's z at the start of the episode
 CAMF=dict(R=None,L=None)  # per-episode camera rotation for --camframe heads (set after each reset)
 class SpP:
     H=16
@@ -173,6 +174,11 @@ class SpP:
         return np.stack(X),np.arange(A.nfe,dtype=np.float32)/A.nfe,a[0].cpu().numpy()
     def plan(s,o1,o0,f=None,pre_a=None,ref=None):
         _so=lambda o:(torch.tensor(CF.state_to_cam(o['observation.state'].numpy(),CAMF['R'],CAMF['L']),dtype=torch.float32) if CAMF['R'] is not None else o['observation.state'])  # --camframe heads: camera-relative state
+        if s.C.get('role_state'):
+            # P-ROLE oracle head: hand position relative to the target object until it is lifted (> start + 2 cm), then to the destination
+            _ob=np.asarray(R.sim.data.body_xpos[bid],dtype=np.float64); _dk=[k for k in R.obj_of_interest if k!=name and k in R.obj_body_id]
+            _role=_ob if (_ob[2]-ROLEZ0[0])<=0.02 else np.asarray(R.sim.data.body_xpos[R.obj_body_id[_dk[0]]],dtype=np.float64)
+            _so0=_so; _so=lambda o:(lambda x:torch.cat([x[...,0:3]-torch.tensor(_role,dtype=x.dtype),x[...,3:]],-1))(_so0(o))
         st=[((_so(o)-s.sm)/s.ss).to(dev) for o in (o1,o0)]; f=f or (s.feat(o1),s.feat(o0))
         if s.C.get('stage'):  # P-MEM: completed grasp-release cycles of this episode (from the executed gripper commands), one-hot 0 / 1 / 2+
             _oh=torch.zeros(1,3,device=dev); _oh[0,min(STG['n'],2)]=1; st=[torch.cat([x.to(dev).reshape(1,-1),_oh],1) for x in st]
@@ -352,6 +358,7 @@ for ep in range(A.eps):
         # oracle camera-frame head (merged camera card): the true camera rotation of this episode (identity without --campose)
         assert A.suite=='libero_10', 'camera look-at table is for LIBERO-10'
         CAMF['R']=CF.rz(CAMTH[-1] if A.campose else 0.0); CAMF['L']=P.C['lookat'][A.task]
+    ROLEZ0[0]=float(R.sim.data.body_xpos[bid][2])  # P-ROLE lift reference
     SW=None
     if A.swappos:
         # --swappos 1 (P-SWAP, 2026-11-28): right after reset, exchange the xy positions of the target and one other free object (seeded choice),
