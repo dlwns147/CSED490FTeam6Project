@@ -3254,3 +3254,6 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 
 ### Tick 2026-12-01 17:41 UTC
 - Since 16:47: P-SEED unresolved (seeds −1.9 / −0.5, worse-seed CI [−6.7, +1.4]; family scores swing up to 27 pt); P-DEST-FF prerequisite failed (no board run); P-SEL sim gate failed (identity weakly decodable from the 7×7×64 interface). Codex round 14 process rules adopted; round 15 running. Pi: Q-1STEP-PI stage 1 102 / 210. GPUs idle pending round 15.
+
+### Tick 2026-12-01 18:17 UTC
+- P-ID: no representation usable at 7×7; P-GRID: no coarsening loss (teacher 14×14 = 7×7 on every pair); descriptive: the deployed student 7×7 map separates *visible* A/B at 0.94 (post hoc split) → slot anchoring points to downstream use; P-USE pre-registered (decision on HEF frames on the board), sim development replay running (g345). Pi: Q-1STEP-PI stage 1 running, Q-Pi39 next.
