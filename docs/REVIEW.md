@@ -3123,3 +3123,8 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 ### Tick 2026-12-01 05:28 UTC
 - **Q-Pi37 board:** 16 / 40 jobs. The language-paraphrase suite is complete (24 / 30); the object suite is running; swap and task are next.
 - **Housekeeping:** GPUs idle; no old processes.
+
+### Tick 2026-12-01 06:35 UTC
+- **Q-Pi37 board:** 27 / 40 jobs. Object suite complete: 90.0 vs. sim dagger2 86.7 (+3.3, n.s.; the object-gain prediction is not supported). Swap 0 / 21 so far.
+- **Two-agent loop (user request "set and do now"):** Codex's own sandbox cannot run commands on GS11 (bwrap has no user namespaces), and running it unsandboxed would expose SSH keys. So Codex now gets no file access: a mechanical evidence pack (scripts/agents/make_pack.py, per-arm aggregates + job lines; the audit pack adds QUEUE since Nov 30 + PI_RESULTS) is piped on stdin, secret-scanned first. Round 1 (blind gaps + verdict audit) is running.
+- **Housekeeping:** GPUs idle (new experiments wait for the round-1 cross-review gate).

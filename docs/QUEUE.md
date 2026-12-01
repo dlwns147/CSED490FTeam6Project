@@ -5087,3 +5087,9 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
 - **(b) vs. sim π0.5 100.0: −20.0 [−40, −3].**
 - **Note:** the BCall Spatial head was trained with LIBERO-Plus's exact instructions, which include paraphrases. The gain transfers to LIBERO-PRO's independently written paraphrases.
 - The object, swap and task suites are still running; the per-suite verdict comes when each completes.
+[2026-12-01 06:35 UTC] **Q-Pi37, the object-appearance suite complete** (LIBERO-PRO `libero_spatial_object`, 10 tasks × 3 init states, board, paired with g258 cells, task-cluster bootstrap):
+- **(a) board BCall 90.0 vs. sim dagger2 86.7, +3.3 [−6.7, +13.3].** The predicted gain on object is **not supported** (n.s.): unlike language, the dagger2 head was already near the ceiling here.
+- **(b) vs. sim π0.5 96.7: −6.7.** Sim TurboVLA 76.7 on the same cells (for reference).
+- **Beyond accuracy:** board failures 3 / 30 (2 without a lift = wrong or missed grasp), sim dagger2 4 / 30 (1 without a lift). Median steps of successes 99 (board) vs. 107 (sim).
+- **Swap suite running: 0 / 21 so far** (sim dagger2 0 / 30, π0.5 46.7, TurboVLA 16.7). The verdict comes when it completes.
+- **Note on the sim reference split:** the g258 "remote" rows are π0.5 (ports 10620-27) and TurboVLA (10610-17); per-suite Spatial: π0.5 lan 100 / object 96.7 / swap 46.7 / task 0; TurboVLA 70 / 76.7 / 16.7 / 0.
