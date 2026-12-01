@@ -1,0 +1,10 @@
+You are Codex (two-agent loop; Pi 5 + Hailo-8L robot policy distilled from pi0.5; board-first). NO code, NO file access; evidence in <stdin>
+(QUEUE since 2026-12-01 20:3x UTC, README protocol). Format: Observation -> Research Gap -> Hypothesis -> Falsification -> Minimal PoC + Theory + Board.
+Open with the latest completed board decision, the largest unresolved board failure, and the next free board hours (Q-Pi39 started 21:13 UTC,
+210 episodes, then P-USE HEF; P-CONF and P-DCAD sim gates running on GS11).
+Round 19. (1) AUDIT the Q-1STEP-PI stage 1 verdict (inconclusive, -8.6 [-18.1, +1.0]; timing reproduced; Claude's delay-mixture prediction
+contradicted). What exactly does the data say about the solver-depth cost vs. the delay benefit on the board, and is anything in the reading
+over-claimed? (2) The delay-mixture model failed: propose ONE principled, board-testable card that uses the measured per-decision timing
+distribution (encode 15.8 ms, head 11.9 vs 31.2 ms, round trip 57 vs 76 ms, 24.5% two-step decisions) and a real theory (e.g. a closed-loop
+error model or a decision-theoretic latency/precision trade-off) to decide what the deployed controller should do; cheapest probe first; not
+heuristic, not incremental. (3) Table.
