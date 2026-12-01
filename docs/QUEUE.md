@@ -5228,3 +5228,17 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
 - **Hypothesis / predictions:** lan gains over sim dagger2 on both suites (BCall trained with paraphrases); object near ceiling; swap ≤ 5% with the failure *before* the lift on Object (P-SWAP: first close on the swapped-in object) but after it on LIBERO-10 if its destinations move.
 - **Falsification (rules, per suite, task-cluster bootstrap over the 10 tasks):** (a) board BCall − sim dagger2 (g258, same cells) with CI; the lan prediction is refuted on a suite if the CI upper bound < +5; (b) board BCall vs. sim π0.5, reported; (c) on swap: semantic-pickup rate and final object-to-destination distance vs. π0.5's (g258 traces), reported; the "source-side on Object" prediction is refuted if the board lifts the target in ≥ 50% of Object swap episodes.
 - **Minimal PoC:** 6 suites × 10 tasks × 3 init states = 180 board episodes (~5-6 h), heads exported with the g264 text table; board JSONs now record the head file (PI_HEAD). The Pi-side head files and server logs are removed at the end of each part.
+[2026-12-01 08:53 UTC] **P-DID verdict (g321; 38 / 40 snapshots, 2 student-prefix episodes never reached a certified pickup; LIBERO Spatial, destination plate_1 moved 8 cm; directed response r in action units, mean of the first 8 xy actions × 4 samples; task-cluster bootstrap 20k):**
+
+| prefix | n | π0.5 r | student r | student − π0.5 | placebo π0.5 / student |
+|---|---|---|---|---|---|
+| π0.5 drives | 20 | 0.075 [0.010, 0.148] | 0.043 [0.016, 0.073] | −0.032 [−0.076, +0.007] | −0.011 / −0.002 |
+| student drives | 18 | 0.046 [−0.013, 0.111] | 0.034 [0.000, 0.074] | −0.012 [−0.044, +0.020] | −0.010 / −0.005 |
+
+- **By the rule:** π0.5 prefix: (i) ✓, (iii) ✓ (|placebo| 0.011 < 0.025), **(ii) ✗** → refuted in that stratum; student prefix: (i) ✗ → non-informative. **The hypothesis "the student's action at pickup is less coupled to the destination than π0.5's" is not supported.**
+- **Beyond the gate:**
+  - At the pickup moment *neither* policy redirects much: the response is ~2% of the horizontal action magnitude (0.655 π0.5, 0.614 student) for both.
+  - The two policies' responses are coupled snapshot by snapshot (Spearman 0.66): where π0.5 turns, the student turns, a bit less (point estimate 57% in the π0.5 stratum).
+  - Flow-sample spread of the mean xy action: π0.5 0.009, student 0.022.
+- **Reading:** π0.5's 4.5 cm placement on swapped plates is not visible as a stronger response at pickup. Its destination tracking must come later in the carry (closed-loop visual feedback near the plate) or from something the 8-step pickup window does not show. The probe time, not the probe, is the limitation: an intervention mid-carry is the decisive follow-up, to be agreed with Codex before running.
+- The smoke snapshot (0.37 vs. 0.19) was not representative; one snapshot is not evidence.
