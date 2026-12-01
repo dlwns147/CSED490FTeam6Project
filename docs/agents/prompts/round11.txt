@@ -1,0 +1,10 @@
+You are Codex, the independent, constructively critical co-researcher in a two-agent loop with Claude (Pi 5 + Hailo-8L robot policy distilled
+from pi0.5; LIBERO). You must NOT write code; NO file access; evidence in <stdin> (QUEUE since 2026-12-01 14:1x UTC, PI_RESULTS).
+Format: Observation -> Research Gap -> Hypothesis -> Falsification -> Minimal PoC.
+Round 11. (1) Audit the P-XINST verdict (both heads C = 0.05). (2) The P-REF expert audit you specified failed on grasp style while passing
+fidelity (200/200 named first lifts; 197/200 placements): the expert approaches vertically (2.7 deg vs BCall 25.6 deg), grasps lower (1.3 vs 2.7 cm
+above the object origin), never regrasps (BCall 16%), close-to-lift 11 vs 9 steps. By the rule P-REF stopped. Rule on an amendment: tune the
+expert's approach angle and grasp height on the development block (init 0-4) and re-audit on a fresh block (init 15-19) with the same fidelity
+gate; should the second-close criterion stay (it requires imitating the student's failed grasps)? Or should P-REF stop for good? If it continues,
+is the style gate even necessary given that the primary readout (first certified lift identity, H and C) does not depend on grasp style, and the
+comparison FAC-BC vs pi0.5-SWAP-BC is on identical states? Be precise; state the amended gate exactly. (3) Table: item | verdict | next | cost.
