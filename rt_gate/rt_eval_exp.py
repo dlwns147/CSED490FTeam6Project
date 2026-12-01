@@ -26,6 +26,10 @@ a.add_argument('--hyb_exec',default='aligned')
 # --sel_k K / --sel oracle (best-of-K headroom test, QUEUE 2026-11-26): the head samples K chunks from different flow noise; 'oracle' executes
 # the candidate closest to pi0.5's chunk (--label_rport) on the same frame over the first 5 actions, at no simulated time cost (an upper bound for a learned verifier)
 a.add_argument('--sel_k',type=int,default=1); a.add_argument('--sel',default='')
+# --nfe_set 1,2,4 (P-NFE, Codex card 3 headroom gate, 2026-12-01): the head integrates the SAME start noise with each listed number of Euler
+# steps; the candidates go to the selector (--sel oracle picks the one nearest pi0.5's first 5 actions, ties to the fewer steps). Without
+# --sel the plan is the candidate at --nfe. rows[]['sel'] then holds the chosen index into the list per decision.
+a.add_argument('--nfe_set',default='')
 # --dart SIGMA.npy (DART noise injection, Laskey et al. 2017; QUEUE 2026-11-26): Gaussian noise with the per-dimension std in SIGMA.npy
 # (the student's own action error vs. the teacher) is added to arm dims 0-5 of every executed action; the gripper is left clean
 a.add_argument('--dart',default='')
@@ -186,6 +190,15 @@ class SpP:
                 for h_ in [s.p]+s.extra:
                     torch.manual_seed(sd_); outs_.append(h_.act(img,S_,s.txt,steps=A.nfe))
                 pl=torch.stack(outs_).mean(0).cpu()
+            elif A.nfe_set:
+                with torch.no_grad():
+                    a0=torch.randn(1,s.H,7,device=dev); C_=[]
+                    for n_ in [int(x) for x in A.nfe_set.split(',')]:
+                        a=a0.clone(); dt=1/n_
+                        for j in range(n_): a=a+dt*s.p.vel(img,S_,s.txt,a,torch.full((1,),j*dt,device=dev))
+                        C_.append(a[0])
+                    A_=torch.stack(C_).cpu()  # no clamp, as in act()
+                s.cands=((A_+1)/2*(s.amax-s.amin)+s.amin).numpy(); pl=A_[[ [int(x) for x in A.nfe_set.split(',')].index(A.nfe) ]]
             elif A.sel_k>1:
                 # --sel_k K: K candidate chunks; the first is the default plan, all are kept (env units) for the selector
                 A_=s.p.act(img.repeat(A.sel_k,1,1,1,1),S_.repeat(A.sel_k,1,1),s.txt.repeat(A.sel_k,1),steps=A.nfe).cpu(); s.cands=((A_+1)/2*(s.amax-s.amin)+s.amin).numpy(); pl=A_[:1]
