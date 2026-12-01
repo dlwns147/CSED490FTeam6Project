@@ -46,5 +46,7 @@ Research Gap: what neither our work nor the closest 2025-2026 prior work explain
 Hypothesis: the mechanism, stated so that it predicts something measurable
 Falsification: the pre-registered rule (arms, cells, n, statistic, threshold) and the outcome that would refute the hypothesis
 Minimal PoC: the cheapest decisive experiment (existing data, <= 1 GPU-h or one board run), and what changes if it passes / fails
+Theory: the mathematical / theoretical basis (a model, bound, identity or estimator) that makes the hypothesis predictive and the test decisive
+Board: how the result is (or will be) measured on the real Pi 5 + Hailo-8L (user, 2026-12-01 ~16:50: primarily focus on Pi board results)
 Why not heuristic / incremental: ...
 ```
