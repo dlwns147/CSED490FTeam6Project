@@ -360,6 +360,7 @@ class ExpertP:
         if s.ep!=ep:
             s.ep=ep; s.ph=0; s.k=0; s.z0=None; s.dz=0.0; s.zh=[]; s.tries=0; s.gh=[]
             if hasattr(s,'ob0'): del s.ob0
+            if hasattr(s,'pre'): del s.pre
         nm=XB if (A.xinst and XIN=='B') else name
         ob=np.asarray(R.sim.data.body_xpos[R.obj_body_id[nm]],dtype=np.float64); bk=[k for k in R.obj_body_id if k.startswith('basket')]
         bs=np.asarray(R.sim.data.body_xpos[R.obj_body_id[bk[0]]],dtype=np.float64) if bk else ob
@@ -383,14 +384,22 @@ class ExpertP:
         g=-1.0; tg=h.copy()
         cxy=ob[:2]+(s.cxy-s.ob0) if hasattr(s,'ob0') else s.cxy
         if not hasattr(s,'ob0'): s.ob0=ob[:2].copy()
-        if s.ph==0: tg=np.r_[cxy,s.zt+0.08]; s.ph+= np.linalg.norm(h[:2]-cxy)<0.01 and abs(h[2]-tg[2])<0.02 and abs(yaw_err)<0.08
+        ST=getattr(s,'ST',None)
+        if ST is None and os.environ.get('EXP_STYLE'): s.ST=ST=json.load(open(os.environ['EXP_STYLE']))
+        sty=(ST or {}).get(nm)
+        if sty:  # P-REF amendment (Codex round 11): grasp point / height / approach angle matched to BCall on the development block
+            cxy=ob[:2]+np.array([sty['dx'],sty['dy']]); gz_s=max(float(ob[2])+sty['dz'],0.003)
+            if not hasattr(s,'pre'):
+                _dv=h[:2]-cxy; _dv=_dv/max(np.linalg.norm(_dv),1e-6); s.pre=_dv*np.tan(np.radians(sty['ang']))*0.08
+        if s.ph==0 and sty: tg=np.r_[cxy+s.pre,gz_s+0.08]; s.ph+= np.linalg.norm(h[:2]-tg[:2])<0.01 and abs(h[2]-tg[2])<0.02 and abs(yaw_err)<0.08
+        elif s.ph==0: tg=np.r_[cxy,s.zt+0.08]; s.ph+= np.linalg.norm(h[:2]-cxy)<0.01 and abs(h[2]-tg[2])<0.02 and abs(yaw_err)<0.08
         if s.ph==1:  # descend until the target height or until the hand stops going down (contact / joint limit)
-            tg=np.r_[cxy,s.gz+s.dz]; s.zh.append(float(h[2]))
+            tg=np.r_[cxy,(gz_s if sty else s.gz)+s.dz]; s.zh.append(float(h[2]))
             if abs(h[2]-tg[2])<0.003 or (len(s.zh)>15 and s.zh[-15]-s.zh[-1]<0.0005): s.ph=2; s.k=0; s.zh=[]
         if s.ph==2:
             tg=h.copy(); g=1.0; s.k+=1
             _fq=R.sim.data.qpos[R.robots[0]._ref_gripper_joint_pos_indexes]; s.gh=getattr(s,'gh',[])+[float(_fq[0]-_fq[1])]
-            if s.k>=8 and (len(s.gh)>=4 and s.gh[-4]-s.gh[-1]<0.0005 or s.k>=40):  # wait until the fingers have stopped closing
+            if s.k>=(5 if sty else 8) and (len(s.gh)>=3 and s.gh[-3]-s.gh[-1]<0.0005 or s.k>=40):  # wait until the fingers have stopped closing
                 if s.gh[-1]<0.004 and s.tries<2: s.ph=0; s.dz-=0.008; s.tries+=1; g=-1.0  # closed on nothing: reopen, retry lower
                 else: s.ph=3
                 s.gh=[]
@@ -400,8 +409,9 @@ class ExpertP:
         if s.ph==3: tg=np.r_[h[:2],s.zt+0.15]; g=1.0; s.ph+= abs(h[2]-tg[2])<0.02
         if s.ph==4: tg=np.r_[bs[:2],s.zt+0.15]; g=1.0; s.ph+= np.linalg.norm(h[:2]-bs[:2])<0.015
         if s.ph>=5: tg=np.r_[bs[:2],s.zt+0.10]; g=-1.0 if abs(h[2]-tg[2])<0.02 or s.ph>5 else 1.0; s.ph=6 if g<0 else 5
-        _vm=1.0 if s.ph==0 else (0.35 if (s.zt-s.zb)<0.03 and s.ph>=3 else 0.6)  # speed cap per phase: slow lift / carry so held objects do not slip
+        _vm=(float(os.environ.get("EXP_V0","1.0")) if sty else 1.0) if s.ph==0 else (0.35 if (s.zt-s.zb)<0.03 and s.ph>=3 else 0.6)  # speed cap per phase: slow lift / carry so held objects do not slip
         a=np.zeros(7,np.float32); a[:3]=np.clip((tg-h)/0.02,-_vm,_vm); a[6]=g
+        if sty and s.ph==1: _d=(tg-h)/0.02; a[:3]=_d/max(np.abs(_d).max()/_vm,1.0)  # straight-line descent from the pre-grasp point (keeps the approach angle)
         if s.ph<=1: a[5]=np.clip(yaw_err/0.3,-1,1)  # rotate about world z while approaching / descending
         if os.environ.get('EXPDBG') and t%10==0: print('EXP',t,s.ph,'yaw_err %.3f'%yaw_err,'h',np.round(h,3),'tg',np.round(tg,3),'zb/zt %.3f/%.3f gz %.3f'%(s.zb,s.zt,s.gz),flush=True)
         return np.tile(a,(s.H,1))
