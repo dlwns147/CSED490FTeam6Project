@@ -5364,3 +5364,8 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
 
 - Board vs. sim BCall per-cell agreement across the 180 cells: Object 88 / 90, LIBERO-10 lan 27 / 30, object 24 / 30, swap 30 / 30.
 - Pi cleanup by the chain: servers stopped, head files and logs removed. The Pi now runs Q-1STEP-PI stage 0 (g327), then P-XINST (g331).
+[2026-12-01 12:38 UTC] **Q-1STEP-PI stage 0 verdict (g327, real Pi, 2,048 decisions × NFE {1, 4}, identical inputs): PASS.**
+- encode-now + head (the `--dauto` delay quantity): median **49.9 → 33.3 ms (−16.6 ms, gate ≥ 15)**; share > 50 ms **45.9% → 0.0% (−45.9 points, gate ≥ 15)**. Head alone 34.1 → 17.6 ms; median round trip 77.9 → 61.7 ms.
+- So at NFE4 almost half of the board's decisions straddle the 50 ms step and become 2-step delays; at NFE1 none do.
+- **Provenance manifest (first use):** SHA-256 of the head on GS11 and on the Pi match (eb367c87…, the Q-Pi35 LIBERO-10 head); HEF local e68560fc… (the Pi-side HEF path did not match the glob; to fix in the next manifest).
+- **Stage 1 authorized and queued (g332, after P-XINST):** BCall LIBERO-10 head, 105 LIBERO-Plus LIBERO-10 tasks at init state 2, NFE1 vs. NFE4 paired, 210 board episodes; rule as pre-registered (NFE1 − NFE4 CI lower bound > −5 → deployable Pareto point; CI upper < −5 → refuted). Beyond success: per-episode delay distribution, retries, steps.
