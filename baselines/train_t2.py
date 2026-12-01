@@ -7,7 +7,7 @@ import os,sys,glob,argparse,time,json,fnmatch,numpy as np,pandas as pd,torch,tor
 os.environ['MODE']='flow'; sys.path.insert(0,'/NAS/SJ/POSTECH/dl_imp/project/vla_gate'); sys.path.insert(0,'/NAS/SJ/POSTECH/dl_imp/project/enc_sweep')
 from train_sp import SpPolicy,gnd_map; import open_clip
 a=argparse.ArgumentParser(); a.add_argument('--feat',choices=['ours','pi05','rn50l3','rn50x4h'],required=True); a.add_argument('--dagger',default=''); a.add_argument('--dagger_lbl',choices=['teacher','self','self_ok'],default='teacher'); a.add_argument('--rmd_budget',type=int,default=0); a.add_argument('--rmd_lbl',choices=['teacher','analytic'],default='teacher'); a.add_argument('--out',required=True)
-a.add_argument('--dev',default='cuda:1'); a.add_argument('--txt_aug',default=''); a.add_argument('--task_text',default=''); a.add_argument('--tsa',type=int,default=0); a.add_argument('--gnd',type=float,default=0.0); a.add_argument('--tk_filter',type=int,default=1); a.add_argument('--phase_keep',default=''); a.add_argument('--task_text_raw',type=int,default=0); a.add_argument('--feat_noise',default=''); a.add_argument('--stage',type=int,default=0); a.add_argument('--feat_noise_p',type=float,default=0.5); a.add_argument('--suite',choices=['spatial','object','goal','both','ten','all'],default='spatial'); a.add_argument('--mix',choices=['half','uniform'],default='half'); a.add_argument('--stitch',type=int,default=0); a.add_argument('--w',type=int,default=1024); a.add_argument('--succ_only',type=int,default=0); a.add_argument('--fail_balance',type=int,default=0); a.add_argument('--space',choices=['own','teacher'],default='own'); a.add_argument('--dlbl',choices=['token','vel','both'],default='token'); a.add_argument('--aug_feat',default=''); a.add_argument('--blocks',type=int,default=4); a.add_argument('--iters',type=int,default=60000); a.add_argument('--seed',type=int,default=0); A=a.parse_args()
+a.add_argument('--dev',default='cuda:1'); a.add_argument('--txt_aug',default=''); a.add_argument('--task_text',default=''); a.add_argument('--tsa',type=int,default=0); a.add_argument('--gnd',type=float,default=0.0); a.add_argument('--tk_filter',type=int,default=1); a.add_argument('--phase_keep',default=''); a.add_argument('--task_text_raw',type=int,default=0); a.add_argument('--feat_noise',default=''); a.add_argument('--stage',type=int,default=0); a.add_argument('--no_demo',type=int,default=0); a.add_argument('--feat_noise_p',type=float,default=0.5); a.add_argument('--suite',choices=['spatial','object','goal','both','ten','all'],default='spatial'); a.add_argument('--mix',choices=['half','uniform'],default='half'); a.add_argument('--stitch',type=int,default=0); a.add_argument('--w',type=int,default=1024); a.add_argument('--succ_only',type=int,default=0); a.add_argument('--fail_balance',type=int,default=0); a.add_argument('--space',choices=['own','teacher'],default='own'); a.add_argument('--dlbl',choices=['token','vel','both'],default='token'); a.add_argument('--aug_feat',default=''); a.add_argument('--blocks',type=int,default=4); a.add_argument('--iters',type=int,default=60000); a.add_argument('--seed',type=int,default=0); A=a.parse_args()
 TT=json.load(open(A.task_text)) if A.task_text else {}  # --task_text: {round dir: {task id: base instruction}}
 torch.manual_seed(A.seed); np.random.seed(A.seed); dev=A.dev; S='/SSD/dl_imp_vla'; D=S+'/data/lerobot_libero'; K,H=2,16
 df=pd.concat([pd.read_parquet(f,columns=['observation.state','action','episode_index','index','task_index','frame_index']) for f in sorted(glob.glob(D+'/data/chunk-*/file-*.parquet'))]).sort_values('index').reset_index(drop=True)
@@ -169,7 +169,8 @@ if A.dagger:
             # --task_text (P-APP, 2026-11-28): rounds collected in LIBERO-Plus store the benchmark task id; map it to its base instruction
             Ts.append(np.full(len(z['st']),names.index(TT[_d][str(int(z['task']))])))
         else: Ts.append(np.full(len(z['st']),names.index(loc(f)[int(z['task'])])))  # --rec stores the Spatial-local task id; map it to the 40-task text index
-    assert A.feat in ('ours','rn50l3','rn50x4h'), 'DAgger rollouts carry the driving encoder features only'
+    # --feat pi05 with rollouts recorded by a pi05-feature student (P-PERC, 2026-12-01: --no_demo 1, the rollouts' own pi0.5 features)
+    assert A.feat in ('ours','rn50l3','rn50x4h') or A.no_demo, 'DAgger rollouts carry the driving encoder features only'
     if A.rmd_budget:
         # displaced records: state = the undisplaced record's state; appended after the base records, then the history index of a
         # displaced record points at itself (a still object at the displaced position)
@@ -211,6 +212,8 @@ for it in range(A.iters):
         nd=int(np.random.binomial(512,len(DG['st'])/(len(DG['st'])+len(tr)))); nd=min(max(nd,1),511)
         l=(fm(*batch(tr[np.random.randint(0,len(tr),512-nd)]))*(512-nd)+fm(*dbatch(nd))*nd)/512
     else:
+        # --no_demo 1 (P-PERC): train on the recorded rollouts only (both arms of the perception oracle use the same recipe)
+        if A.no_demo: l=fm(*dbatch(512)); op.zero_grad(); l.backward(); nn.utils.clip_grad_norm_(p.parameters(),5); op.step(); sc.step(); continue
         l=fm(*batch(tr[np.random.randint(0,len(tr),512 if DG is None else 256)]))
         if DG is not None and A.dlbl=='vel': l=(l+vloss(256))/2
         elif DG is not None and A.dlbl=='both': l=(l+(fm(*dbatch(256))+vloss(256))/2)/2
@@ -223,6 +226,6 @@ for it in range(A.iters):
                 if it%10000==0: print('gnd ce',round(ce_.item(),3),'(target-map entropy',round(-(T_*torch.log(T_+1e-9)).sum(-1).mean().item(),3),') attention mass on target cells',round((p.last_att[:,:,0,:][ok_]*(T_>0.05)).sum(-1).mean().item(),3),flush=True)
     op.zero_grad(); l.backward(); nn.utils.clip_grad_norm_(p.parameters(),5); op.step(); sc.step()
     if it%10000==0 or it==A.iters-1:
-        with torch.no_grad(): im,s,t,y=batch(va[:4096]); print(it,round(l.item(),4),'val L1',round((p.act(im,s,t)-y).abs().mean().item(),4),round(time.time()-t0),flush=True)
+        with torch.no_grad(): im,s,t,y=(dbatch(2048) if A.no_demo else batch(va[:4096])); print(it,round(l.item(),4),'val L1',round((p.act(im,s,t)-y).abs().mean().item(),4),round(time.time()-t0),flush=True)
 torch.save(dict(stage=A.stage,sd=p.state_dict(),Is=Is,smean=smean,sstd=sstd,amin=amin,amax=amax,feat={'ours':'x4dn3','pi05':'pi05','rn50l3':'rn50l3','rn50x4h':'rn50x4h'}[A.feat],suite=A.suite,grid=GRID,H=H,w=A.w,blocks=A.blocks,tsa=A.tsa,t2=vars(A)),f'{S}/ckpt/{A.out}')
 print('saved',A.out,flush=True)

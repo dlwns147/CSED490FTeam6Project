@@ -5014,3 +5014,14 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
   - But at 10 cm/s, with TurboVLA's sync protocol (the arm holds while computing), the cost is not big enough to make the small model better.
 - **For the report:** efficiency at equal success, not a capability win, on dynamic tasks at this speed.
 - The TurboVLA servers were stopped by the chain.
+[2026-12-01 00:29 UTC] **P-PERC (pre-registered now, g312; GPUs idle): a perception oracle for the LIBERO-10 gap.** Four head-side interventions each gave ~+5 n.s.; the encoder is the last untested part.
+- **Data:** 140 LIBERO-10 all-family jobs (seeded subset of the BCall collection, same seeds), π0.5 drives (`--takeover 0,0`). The recorded student features are **π0.5's own vision features** (SigLIP + projector, 7×7-pooled, PCA-64; via a π0.5-feature student checkpoint and `--feat_rport`).
+- **Arms, same recipe, rollouts only** (new `train_t2.py --no_demo 1`), exact instructions:
+  - **ORACLE:** π0.5 features (`--feat pi05`), the new rollouts;
+  - **OURS:** x4dn3 features, the BCall rollouts of the same 140 jobs.
+- **Eval:** the 105 LIBERO-10 tasks (ORACLE with π0.5 features served at test time).
+- **Rules:**
+  - **(a)** ORACLE − OURS, CI > 0 → perception limits the long-horizon suite;
+  - **(b)** the share of the gap to π0.5 (81.0) closed, reported;
+  - **(c)** grasp-retry loops in both arms.
+- **Caveat:** the ORACLE features come from the teacher and cannot run on the Pi. This is a headroom diagnosis, not a deployable arm.
