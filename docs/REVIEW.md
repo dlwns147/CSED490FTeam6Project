@@ -3128,3 +3128,27 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 - **Q-Pi37 board:** 27 / 40 jobs. Object suite complete: 90.0 vs. sim dagger2 86.7 (+3.3, n.s.; the object-gain prediction is not supported). Swap 0 / 21 so far.
 - **Two-agent loop (user request "set and do now"):** Codex's own sandbox cannot run commands on GS11 (bwrap has no user namespaces), and running it unsandboxed would expose SSH keys. So Codex now gets no file access: a mechanical evidence pack (scripts/agents/make_pack.py, per-arm aggregates + job lines; the audit pack adds QUEUE since Nov 30 + PI_RESULTS) is piped on stdin, secret-scanned first. Round 1 (blind gaps + verdict audit) is running.
 - **Housekeeping:** GPUs idle (new experiments wait for the round-1 cross-review gate).
+
+## Progress review 62 (2026-12-01 07:22 UTC; previous 04:29)
+**Two-agent loop is running** (user request). Codex works from secret-scanned evidence packs on stdin (its sandbox cannot run commands here).
+- **Round 1:** Codex's blind gaps (4 cards, all 15 citations verified real) and an audit of 13 verdicts. Its main objection (mismatched task cells) was an artefact of my pack and was withdrawn after cell fingerprints; its other points were right and are corrected:
+  - board headline now fully paired: **84.8 vs. π0.5 89.5 on the same 210 cells, −4.8 [−10.5, +1.0], no detected difference**; the board's extra failures are after the lift (25 vs. 12);
+  - P-HEADSIM read by its rule (CI includes 0); null LIBERO-10 interventions no longer called eliminations; "same data" / "distilled once" wording fixed; stale PI_RESULTS rows fixed; board JSONs will record the head file.
+- **Round 2 gate:** both accept codex-4 (int8 feedback-Jacobian probe), codex-3 (headroom gate only), the merged camera card, codex-1 (revised, two arms). My sub-goal relabelling card is parked (close prior work; it does not reach the student's retry states).
+
+**Running:**
+- **P-NFE (g316, sim):** NFE {1,2,4} × delay {0,2,4} + privileged NFE selector, 500 episodes.
+- **P-CAMF (g317, sim):** base-frame vs. true-extrinsic camera-frame head (new `--camframe` in trainer and harness, round trip self-tested), 140 episodes.
+- **Q-Pi37 (board):** lan 80.0, object 90.0, **swap 0** (= sim dagger2; π0.5 46.7); task suite running.
+
+**New analysis beyond accuracy:** on LIBERO-PRO Spatial swaps our heads lift the right bowl as often as π0.5 (83% vs. 87%) and carry it as far, but set it down ~23 cm from the moved plate (π0.5: 4.5 cm). The failing binding is the destination role.
+
+**Next:** feedback-Jacobian data collection with state on the Pi after Q-Pi37 (30 LIBERO-10 episodes); codex-1 needs nominal teacher rollouts with object-pose traces (π0.5 drives, Object suite) before the role-head gate; round 3 with Codex on the P-CAMF deviation (random-orbit cells instead of LIBERO-Plus camera cells) and on the first verdicts.
+
+| Direction | Purpose | Status | Criterion |
+|---|---|---|---|
+| P-NFE | is adaptive flow-step scheduling worth building here | GO (running) | privileged ≥ +5 (CI > 0) or ≥ −5 at ≤ half the flow evaluations |
+| P-CAMF | is the camera residual a coordinate gauge | GO (running) | O − B ≥ +15 on 60 shifted cells, CI > 0, ≤ 1 nominal loss |
+| codex-4 probe | does int8 change the feedback response, not the mean action | GO after Q-Pi37 | e_J ranks 5 heads by board loss, e_A does not |
+| codex-1 role head | swap = role binding | GO, data first | oracle-binding head ≥ +30 on hswap |
+| claude-2 sub-goals | LIBERO-10 | NO-GO for now | needs label audit + oracle arm |

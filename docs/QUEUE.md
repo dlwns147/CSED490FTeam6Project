@@ -5112,3 +5112,15 @@ So there is **no layout composition loss in simulation on LIBERO-10**, and "layo
 - **Deviation from the signed card:** the 15 LIBERO-Plus camera cells are replaced by the 20 random-orbit cells, because the oracle needs each LIBERO-Plus scene's default camera pose, which the harness does not have. Codex to confirm in round 3.
 - **Gate (task-cluster bootstrap, 20k draws, seed 20261201):** over the 60 shifted cells, O − B ≥ +15 with CI lower bound > 0; on the 10 nominal cells O loses at most one success vs. B. If it fails: the coordinate-gauge explanation is rejected and self-identification (arm S) is not built.
 - **Reported beyond success:** per cell type; failures before / after the lift; first-close position error; for the compound cells, the direction error of the first 16 executed xy actions w.r.t. the hand→target vector (does O move toward the right place earlier?).
+[2026-12-01 07:14 UTC] **Q-Pi37, the position-swap suite complete** (LIBERO-PRO `libero_spatial_swap`, 10 tasks × 3 init states, board):
+- **(a) board BCall 0 / 30 vs. sim dagger2 0 / 30: 0.** The prediction "no gain on swap" holds. **(b) vs. sim π0.5 46.7: −46.7.** TurboVLA (sim) 16.7.
+- **Beyond success: the failure is the destination, not the object.** From the object traces:
+
+  | | lifted the target bowl | median final distance of the bowl to the plate | median distance carried |
+  |---|---|---|---|
+  | board BCall | 83% | 23.7 cm | 25.9 cm |
+  | sim dagger2 | 80% | 22.5 cm | 27.5 cm |
+  | sim π0.5 | 87% | **4.5 cm** | 28.2 cm |
+
+  Our heads pick the right bowl as often as π0.5 and carry it as far, but put it down ~23 cm from the (moved) plate; π0.5 follows the plate. So on LIBERO-PRO Spatial swaps the binding that fails is the destination role. That is direct evidence for the destination half of Codex's role-equivariant card (codex-1), whose source-binding evidence came from Object swaps.
+- Task suite running (3 / 30).
