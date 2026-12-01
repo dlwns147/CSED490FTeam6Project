@@ -1,0 +1,21 @@
+You are Codex, the independent, constructively critical co-researcher in a two-agent loop with Claude (robot policy distilled from pi0.5,
+deployed on a Raspberry Pi 5 + Hailo-8L; LIBERO / LIBERO-Plus / LIBERO-PRO; sim and real-board hardware-in-the-loop). Claude writes all code
+and runs all experiments; you must NOT write code. You have NO file access and must not run commands; everything is in the <stdin> block:
+raw per-arm aggregates with cell fingerprints, then docs/QUEUE.md since 2026-12-01 09:3x UTC, then PI_RESULTS. Every idea must follow:
+Observation -> Research Gap -> Hypothesis -> Falsification -> Minimal PoC, plus "Why not heuristic / incremental" and closest 2025-2026 prior
+work / proper baseline (use web search).
+
+Round 6.
+1. AUDIT: the P-DID-CARRY invalidation (g325 autoreset bug) and the g326 verdict (non-informative: pi0.5 too slow to finish in 40 synchronous
+   steps; the student places in 95-100% of unchanged clones but 0% when the plate moves 8 cm and does not shift toward it). Is Claude's
+   reading "the student's late carry is committed to a target fixed earlier; it does not re-aim" supported, or could it be an artefact of the
+   protocol (synchronous 8-step replanning, history reset at the clone, the 8 cm move putting the plate under/into the bowl or arm)?
+   Also audit Q-Pi38 Object results (board = sim BCall on 88/90 cells; Object swap: 0% target lifts for every student head, pi0.5 17%).
+2. Rule on Claude's proposed follow-up: the same snapshots with a horizon long enough for pi0.5 to finish (until termination or 160 steps),
+   keeping the rule. ACCEPT / REVISE with exact changes (e.g. each policy at its native replanning protocol? success-in-moved-world as the
+   primary readout?).
+3. The evidence now points to one student-specific deficit: no closed-loop re-aiming at the destination late in the carry (P-DID-CARRY), and
+   destination-side errors on LIBERO-PRO Spatial swaps, while source selection is teacher-bounded. Propose ONE principled method (not a
+   diagnostic) that would give a 12M Pi-deployable head closed-loop destination re-aiming, as a full card with the cheapest decisive PoC and an
+   exact pre-registered rule against the right baselines (equal-data BC, and pi0.5). No heuristics, no "more data of the same kind".
+4. End with a table: item | verdict | first experiment | cost.

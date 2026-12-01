@@ -34,7 +34,7 @@ a.add_argument('--nfe_set',default='')
 # + 1 cm, held 3 consecutive steps) the state is cloned and three worlds are rendered without stepping: d0 (as is), d1 (destination moved by
 # --did_cm in a seeded horizontal direction u), pl (placebo: an irrelevant movable object moved by the same vector). Student (4 seeded flow
 # samples) and the teacher (--label_rport, 4 samples) plan on each; the episode then ends. rows[]['did'] keeps the chunks' first 8 xy actions.
-a.add_argument('--instr_alt',type=int,default=-1); a.add_argument('--didc',type=int,default=0); a.add_argument('--did',type=int,default=0); a.add_argument('--did_cm',type=float,default=8.0)
+a.add_argument('--instr_alt',type=int,default=-1); a.add_argument('--didc',type=int,default=0); a.add_argument('--didl',type=int,default=0); a.add_argument('--did',type=int,default=0); a.add_argument('--did_cm',type=float,default=8.0)
 # --dart SIGMA.npy (DART noise injection, Laskey et al. 2017; QUEUE 2026-11-26): Gaussian noise with the per-dimension std in SIGMA.npy
 # (the student's own action error vs. the teacher) is added to arm dims 0-5 of every executed action; the gripper is left clean
 a.add_argument('--dart',default='')
@@ -649,6 +649,77 @@ for ep in range(A.eps):
                         _tt.append(np.asarray(LAB.plan(_oc,None),dtype=np.float32)[:8,:2].tolist())
                     _res['stu'][_wn]=_ss; _res['tea'][_wn]=_tt
                 R.sim.set_state_from_flattened(_s0); R.sim.forward(); DID['res']=_res; acts=maxs  # probe done: end the episode
+        if A.didl and LAB is not None and DID.get('res') is None:
+            # --didl 1 (P-DID-LONG, Codex round 6, 2026-12-01): same snapshot condition as --didc; both policies cold-start from the clone (no queued
+            # actions for either; the student gets the true previous frame as its history), each at its NATIVE protocol (student async E8 d2 NFE4;
+            # pi0.5 sync E5 d0), until termination or 160 steps. Geometry validity: the moved plate (and placebo) may make no new contact and must
+            # stay inside the box spanned by the scene's movable objects' xy +- 5 cm; the seeded sign is tried first, then the opposite.
+            _gr=R.robots[0].gripper; _gr=_gr['right'] if isinstance(_gr,dict) else _gr
+            _ok=bool(R._check_grasp(gripper=_gr,object_geoms=R.get_object(name))) and R.sim.data.body_xpos[bid][2]>=ROLEZ0[0]+0.01
+            DID['run']=DID.get('run',0)+1 if _ok else 0
+            if DID['run']>=3 and 'p0' not in DID: DID['p0']=R.sim.data.body_xpos[bid][:2].copy()
+            _dk=[k for k in R.obj_of_interest if k!=name and k in R.obj_body_id]
+            if DID['run']>=3 and _dk:
+                _bw=R.sim.data.body_xpos[bid][:2].copy(); _pp=R.sim.data.body_xpos[R.obj_body_id[_dk[0]]][:2].copy()
+                if np.linalg.norm(_bw-DID['p0'])>=0.08 and np.linalg.norm(_bw-_pp)<=0.12:
+                    def _mov(nm_):
+                        try: j_=R.get_object(nm_).joints
+                        except Exception: return None
+                        if not j_: return None
+                        ad_=R.sim.model.get_joint_qpos_addr(j_[-1]); return ad_[0] if isinstance(ad_,tuple) and ad_[1]-ad_[0]==7 else None
+                    def _pairs(bn_):  # contact pairs (geom ids) that involve body bn_
+                        b_=R.obj_body_id[bn_]; out_=set()
+                        for ci_ in range(R.sim.data.ncon):
+                            c_=R.sim.data.contact[ci_]; g1,g2=int(c_.geom1),int(c_.geom2)
+                            if R.sim.model.geom_bodyid[g1]==b_ or R.sim.model.geom_bodyid[g2]==b_: out_.add((min(g1,g2),max(g1,g2)))
+                        return out_
+                    _s0=R.sim.get_state().flatten().copy(); _hp=R.sim.data.site_xpos[R.robots[0].eef_site_id].copy()
+                    _movable=[n_ for n_ in R.obj_body_id if _mov(n_) is not None]; _xy=np.array([R.sim.data.body_xpos[R.obj_body_id[n_]][:2] for n_ in _movable])
+                    _lo,_hi=_xy.min(0)-0.05,_xy.max(0)+0.05
+                    def _valid_move(bn_,vec_):
+                        R.sim.set_state_from_flattened(_s0); R.sim.forward(); before_=_pairs(bn_); ja_=_mov(bn_)
+                        R.sim.data.qpos[ja_:ja_+2]+=vec_; R.sim.forward(); after_=_pairs(bn_); p_=R.sim.data.body_xpos[R.obj_body_id[bn_]][:2]
+                        ok_=after_<=before_ and bool(np.all(p_>=_lo)) and bool(np.all(p_<=_hi))
+                        R.sim.set_state_from_flattened(_s0); R.sim.forward(); return ok_
+                    _dir=(_pp-_bw)/max(np.linalg.norm(_pp-_bw),1e-6); _sg=1.0 if np.random.default_rng(A.seed*1000+ep+91).random()<0.5 else -1.0
+                    _u=None
+                    for _s_ in (_sg,-_sg):
+                        if _mov(_dk[0]) is not None and _valid_move(_dk[0],0.08*_s_*np.array([-_dir[1],_dir[0]])): _u=_s_*np.array([-_dir[1],_dir[0]]); break
+                    _cand=sorted([n_ for n_ in _movable if n_ not in (name,*_dk)],key=lambda n_:-np.linalg.norm(R.sim.data.body_xpos[R.obj_body_id[n_]][:2]-_hp[:2]))
+                    _plc=next((n_ for n_ in _cand if _u is not None and _valid_move(n_,0.08*_u)),None)
+                    _res=dict(t=t,bowl=_bw.tolist(),plate=_pp.tolist(),dest=_dk[0],valid=_u is not None,u=(_u.tolist() if _u is not None else None),placebo=_plc,out={})
+                    if _u is not None:
+                        _prevraw=OB.get(max(t-A.hgap,0),obs)
+                        for _pol in ('stu','tea'):
+                            for _wn,_bn in (('d0',None),('d1',_dk[0]),('pl',_plc)):
+                                if _wn=='pl' and _bn is None: continue
+                                R.sim.set_state_from_flattened(_s0); R.sim.forward()
+                                if hasattr(env,'_autoreset_envs'): env._autoreset_envs[:]=False
+                                if _bn is not None: _ja=_mov(_bn); R.sim.data.qpos[_ja:_ja+2]+=0.08*_u; R.sim.forward()
+                                _o=w._format_raw_obs(R._get_observations(force_update=True)); _ob={'pixels':{k:v[None] for k,v in _o['pixels'].items()},'robot_state':{g:{k:np.asarray(v)[None] for k,v in d.items()} for g,d in _o['robot_state'].items()}}
+                                _raw={**obs,**_ob}; _hist={0:_raw,-1:_prevraw}; _sc=False; _tc=False; _last=R.sim.data.body_xpos[bid][:2].copy(); _gp=-1.0
+                                _E,_D=(8,2) if _pol=='stu' else (5,0); _plan=None; _tp=0; _req=[]; _nq=0; _j=0; _k=0
+                                for _k in range(160):
+                                    if _k==_nq:  # request a plan from the observation at step _k; it becomes executable at _k + _D
+                                        _oc=pre(preprocess_observation(_hist[_k])); _op=pre(preprocess_observation(_hist.get(_k-1,_hist[_k])))
+                                        if _pol=='stu': torch.manual_seed(3000+_j); _pl=np.asarray(P.plan(_oc,_op),dtype=np.float32)
+                                        else: _pl=np.asarray(LAB.plan(_oc,None),dtype=np.float32)
+                                        _req.append((_k+_D,_k,_pl)); _j+=1; _nq=_k+(_E-_D if _pol=='stu' else _E)
+                                    while _req and _req[0][0]<=_k: _,_tp,_plan=_req.pop(0)
+                                    _i=_k-_tp
+                                    if _plan is not None and _i<len(_plan) and (_pol=='stu' or _i<_E): _a=_plan[_i].astype(np.float32); _gp=float(_a[6])
+                                    else: _a=np.array([0,0,0,0,0,0,_gp],dtype=np.float32)
+                                    _last=R.sim.data.body_xpos[bid][:2].copy()
+                                    _o2,_r2,_te2,_tr2,_in2=env.step(_a[None])
+                                    _sc=bool(np.any(_te2)) or bool(np.any(_in2.get('is_success',False))); _tc=bool(np.any(_tr2))
+                                    if _sc or _tc: break
+                                    _hist[_k+1]=_o2; _hist.pop(_k-3,None)
+                                _fin=(_last if (_sc or _tc) else R.sim.data.body_xpos[bid][:2].copy())
+                                _cur=np.asarray(_pp)+(0.08*_u if _wn=='d1' else 0)
+                                _res['out'][f'{_pol}_{_wn}']=dict(done=_sc,trunc=_tc,steps=_k+1,fin=_fin.tolist(),d_cur=float(np.linalg.norm(_fin-_cur)),d_orig=float(np.linalg.norm(_fin-_pp)))
+                    R.sim.set_state_from_flattened(_s0); R.sim.forward(); DID['res']=_res
+                    if hasattr(env,'_autoreset_envs'): env._autoreset_envs[:]=False
+                    acts=maxs
         if A.didc and LAB is not None and DID.get('res') is None:
             # --didc 1 (P-DID-CARRY, Codex round 5, 2026-12-01): certified carry (grasp check + 1 cm rise, 3 steps); the snapshot is the first
             # step of that carry at which the bowl has moved >= 8 cm from its pickup xy and the bowl-plate horizontal distance is <= 12 cm.
@@ -722,7 +793,7 @@ for ep in range(A.eps):
     if A.cf_teacher or A.cf_label: rows[-1]['cf']=dict(n=len([x for x in CFN if x>=0]),ik_max_mm=round(1000*max(CFN),2) if CFN else None,fallback=sum(1 for x in CFN if x<0))
     if A.jump: rows[-1]['jump']={k_:v_ for k_,v_ in JP.items() if k_!='closed'}
     # poi: LIBERO-Goal's objects of interest include fixture regions (no body), skipped (2026-11-28 fix)
-    if A.did or A.didc: rows[-1]['did']=DID.get('res')
+    if A.did or A.didc or A.didl: rows[-1]['did']=DID.get('res')
     if A.instr_alt>=0: rows[-1]['instr_obj']=a_alt
     if A.trace: rows[-1].update(rise={k_:round(OZ[k_]-OZ0[k_],4) for k_ in OZ0},first_close=FCL,target=name,tr=TR,poi={k:[round(float(x),4) for x in R.sim.data.body_xpos[R.obj_body_id[k]]] for k in R.obj_of_interest if k in R.obj_body_id},z0=round(float(z0),4))
 if A.rlrec: np.savez(A.rlrec,img=np.stack(RL['img']),st=np.stack(RL['st']),a0=np.stack(RL['a0']),act=np.stack(RL['act']),ep=np.array(RL['ep']),t=np.array(RL['t']),ok=np.array([r['ok'] for r in rows]),excl=np.array([r['t_lift'] is not None and r['t_lift']<30 for r in rows]),task=A.task,desc=desc)
