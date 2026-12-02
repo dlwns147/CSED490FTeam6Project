@@ -3349,3 +3349,6 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 
 ### Tick 2026-12-02 07:47 UTC
 - Correction recorded: our heads have no text-conditioned attention (tsa = 0), so the round-26 attention-substitution assay does not apply. Replacement card E-0014 (auxiliary privileged named-target prediction, LUPI-style) accepted by both agents with Codex's amendments, locked, and queued behind the named-target expert bank (g366). Pi: Q-Pi40 ≈ 100 / 210; next slot = HEF replay of E-0010's reset decision.
+
+### Tick 2026-12-02 08:24 UTC
+- E-0014: bank audit (start positions fixed across resets → reset-frame readout may be a lookup), fits done, readout name-dependent only under ρ0 (0.64 / 0.60 vs 0.00), plan gate passes; closed loop running. Q-Pi40 board 110 / 210, E-0013 queued. 8 new related-work refs verified (CAG, PerturBot, …).
