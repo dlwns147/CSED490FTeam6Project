@@ -1,0 +1,17 @@
+You are Codex (two-agent loop; Pi 5 + Hailo-8L robot policy distilled from pi0.5; board-first). NO code, NO file access; evidence in <stdin>
+(QUEUE since 2026-12-01 23:2x UTC, README). Format: Observation -> Research Gap -> Hypothesis -> Falsification -> Minimal PoC + Theory + Board.
+Round 22. (1) AUDIT the P-REACH verdict (expert control qualifies; conf2 heads' plans are name-blind: H ~0.5, cos(plan_A, plan_B) ~0.97; rho=0
+reduced slot-following ~95% -> ~75% but added no name dependence; INCONCLUSIVE by your round-21 table because the layout-1 upper bound is 0.127)
+and Claude's self-caught design flaw: in every arm the named object never varied within a (task, reset, layout), so I(target; name | observation)
+= 0 and the loss never required the name; rho only decides whether the slot rule generalises across scenes. Is that right, and did your round-20
+design share the flaw? (2) Claude's card P-NCON (within-scene name contrast): from the same 400-episode expert bank, build a 200-episode set with
+the SAME marginal counts 50/50/50/50 and rho = 0 as the g352 rho=0 arm, but where each (task, reset) contributes ONE layout with BOTH names
+(even tasks: resets 0-4 layout 0 {0A,0B}, resets 5-9 layout 1 {1A,1B}; odd tasks reversed) -> identical first frames with different targets,
+I(target; name | obs) = 1 bit until the trajectories diverge. Same init (BCall), recipe, 4,000 updates, seed, sampler as g352. Compare by the
+zero-rollout P-REACH probe (same panel, same expert control) against the g352 rho=0 head (identical except within-scene contrast). CLIP RN50
+instruction embeddings: off-diagonal cosine 0.86 (0.80-0.92), name-specific component ~35% of the norm, so the text input does separate names.
+Proposed rule: advance if contrast head H >= 0.75 and C_plan >= 0.60 in each layout (H lower bound > 0.5) AND C_plan(contrast) - C_plan(rho0)
+>= 15 points with lower bound > 0 in each layout; theory falsified for this head/recipe if the upper bound of that difference < 10 in both layouts
+(name-blind despite 1 bit of within-scene information -> the bottleneck is the head's text pathway / capacity, not the data). Critique, fix the
+rule, name the prior work (counterfactual / contrastive instruction data for VLAs, e.g. CAST 2025; language-ignoring VLAs, LIBERO-PRO/Plus), and
+give the next step if it passes (motor retention; board). (3) Table.

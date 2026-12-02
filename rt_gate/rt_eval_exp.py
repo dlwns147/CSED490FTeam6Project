@@ -440,6 +440,10 @@ for ep in range(A.eps):
     torch.manual_seed(A.seed+ep+1000003*A.noise_seed); np.random.seed(A.seed+ep)
     br=np.random.RandomState(A.seed+ep+7777); v=float(br.choice(vset)) if vset else A.v
     RAW=[]; OCL=False; RT=dict(n=0,closed=0,empty=0,open_left=0)  # --retry state  # --oclose latch: set once a close is accepted inside the grasp window
+    # reset-index fix (2026-12-02): the vector env auto-resets inside a terminal step (SAME_STEP), which advanced LiberoEnv.init_state_id an
+    # extra time after every terminated / truncated episode, so episode k used init state init0 + k + (#earlier env-terminated episodes) and
+    # arms with different success histories drifted apart. Pin episode k to init state init0 + k (RESET_DRIFT=1 restores the old behaviour).
+    if not os.environ.get('RESET_DRIFT'): w.init_state_id=A.init0+ep
     obs,_=env.reset(seed=[A.seed+ep]); z0=R.sim.data.qpos[qa+2]; start=R.sim.data.qpos[qa+A.axis]; sign=(1 if ep%2==0 else -1) if A.belt=='tri' else int(br.choice([-1,1])); off=0.0; held=False; TR=[]
     if A.campose:
         # viewpoint perturbation: mujoco quats are (w, x, y, z); a camera looks along -z of its frame
