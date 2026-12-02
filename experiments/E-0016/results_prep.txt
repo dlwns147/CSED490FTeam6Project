@@ -1,0 +1,7 @@
+task 1 desc orig: pick up the black bowl next to the ramekin and place it on t | cf: pick up the black bowl next to the cookie box and place it o
+task 3 desc orig: pick up the black bowl on the cookie box and place it on the | cf: pick up the black bowl on the wooden cabinet and place it on
+task 5 desc orig: pick up the black bowl on the ramekin and place it on the pl | cf: pick up the black bowl on the cookie box and place it on the
+task 6 desc orig: pick up the black bowl next to the cookie box and place it o | cf: pick up the black bowl on the stove and place it on the plat
+task 7 desc orig: pick up the black bowl on the stove and place it on the plat | cf: pick up the black bowl on the wooden cabinet and place it on
+task 9 desc orig: pick up the black bowl on the wooden cabinet and place it on | cf: pick up the black bowl on the stove and place it on the plat
+{'r0': 120, 'r1': 120} {'r0': {'orig_t1': 10, 'cf_t1': 10, 'orig_t3': 10, 'cf_t3': 10, 'orig_t5': 10, 'cf_t5': 10, 'orig_t6': 10, 'cf_t6': 10, 'orig_t7': 10, 'cf_t7': 10, 'orig_t9': 10, 'cf_t9': 10}, 'r1': {'orig_t1': 20, 'orig_t3': 20, 'orig_t5': 20, 'orig_t6': 20, 'orig_t7': 20, 'orig_t9': 20}}

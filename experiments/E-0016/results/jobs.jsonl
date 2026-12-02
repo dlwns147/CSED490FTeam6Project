@@ -1,0 +1,1 @@
+{"t": "2026-12-02T12:24:40", "name": "20261202-122440_1deac2_g371", "cmd": ["bash", "/SSD/dl_imp_vla/rt/g371.sh"], "executor": "local", "gpus": 1, "rc": 0, "secs": 5527.72, "gpu_h": 1.535478, "log": "20261202-122440_1deac2_g371.log"}

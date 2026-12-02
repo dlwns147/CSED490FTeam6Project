@@ -1,0 +1,10 @@
+== accepted
+x0 C (0.933, [0.8, 1.0]) H orig 1.0 H cf 0.933 placed cf 0.933 nominal 0.933 cf first lifts {'akita_black_bowl_2': 28, 'akita_black_bowl_1': 2}
+x1 C (0.833, [0.5, 1.0]) H orig 1.0 H cf 0.833 placed cf 0.8 nominal 0.967 cf first lifts {'akita_black_bowl_2': 25, 'akita_black_bowl_1': 5}
+bc C (0.833, [0.5, 1.0]) H orig 1.0 H cf 0.833 placed cf 0.833 nominal 0.967 cf first lifts {'akita_black_bowl_2': 25, 'akita_black_bowl_1': 4, 'None': 1}
+== transfer
+x0 C (0.45, [0.1, 0.85]) H orig 1.0 H cf 0.45 placed cf 0.35 nominal 1.0 cf first lifts {'akita_black_bowl_2': 9, 'glazed_rim_porcelain_ramekin_1': 1, 'None': 6, 'akita_black_bowl_1': 4}
+x1 C (0.45, [0.1, 0.8]) H orig 1.0 H cf 0.45 placed cf 0.35 nominal 1.0 cf first lifts {'akita_black_bowl_1': 6, 'None': 5, 'akita_black_bowl_2': 9}
+bc C (0.45, [0.1, 0.8]) H orig 1.0 H cf 0.45 placed cf 0.4 nominal 1.0 cf first lifts {'akita_black_bowl_2': 9, 'None': 6, 'akita_black_bowl_1': 5}
+C0 (0.933, [0.8, 1.0]) C0-C1 (0.1, [0.0, 0.3]) H orig (1.0, [1.0, 1.0]) H cf (0.933, [0.8, 1.0]) nominal x0-BCall (-0.033, [-0.2, 0.1])
+QUALIFIES False
