@@ -1,6 +1,6 @@
 # project — research status
 
-iteration 20 · GPU 0/500 h · API $138.66 · updated 2026-12-02 21:49
+iteration 20 · GPU 0/500 h · API $138.66 · updated 2026-12-02 22:10
 
 | Model usage | Claude | Codex |
 |---|---|---|

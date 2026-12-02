@@ -9,7 +9,7 @@ flags:
 budget:
   gpu_h_cap: 500
   gpu_h_used: 0.0
-  usd_cap: 150.0
+  usd_cap: 200.0
   usd_used: 138.6589
   tokens_cap: null
   tokens_in: 70028961

@@ -34,6 +34,7 @@ The raw lists behind the other pages. [← research status](../HISTORY.md)
 | [E-0026](../experiments/E-0026/) | Image-assisted reader panel on ambiguous subset (E-0026) | – | – | 8 | – | not run yet | – | – |
 | [E-0027](../experiments/E-0027/) | Teacher behavioral overlap and nominal-start paired rollouts on Robot-init cells | discriminative | C-0043, C-0040 | 14 | – | not run yet | – | – |
 | [E-0028](../experiments/E-0028/) | Open-loop first-chunk command comparison on matched Robot-init states | discriminative | C-0043, C-0037 | 14 | – | not run yet | – | – |
+| [E-0029](../experiments/E-0029/) | does the paraphrase-trained head (E-0019) keep its gains without losses across all seven fresh families on the board? | poc (board, deployment retention). Head: t2_ours_para_t (E-0019 treatment, unchanged). Comparator: deployed BCall on the same 210 Q-Pi39 cells (g339; plus the contemporaneous 30 Language cells of g378). | – | – | – | not run yet | – | – |
 
 ## Claims
 
