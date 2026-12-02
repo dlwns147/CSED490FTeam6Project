@@ -1,0 +1,13 @@
+You are Codex (two-agent loop; Pi 5 + Hailo-8L robot policy distilled from pi0.5; board-first). NO code, NO file access; evidence in <stdin>
+(QUEUE since 2026-12-02 12:2x UTC, README). Format: Observation -> Research Gap -> Hypothesis -> Falsification -> Minimal PoC + Theory + Board.
+Round 29. (1) AUDIT: E-0015 (pi0.5 follows counterfactual relations in 6/10 layouts), E-0016 (crossed-bowl Spatial not qualified; frozen BCall
+already follows in-vocabulary relations, C 0.83), Q-Pi40 (board: our 12M BCall vs BC-adapted TurboVLA 216M on 210 fresh Spatial cells +2.9
+[-2.9, +8.6], competitive; Turbo wins Language 29 vs 22, we win Camera 25 vs 17), E-0013 (name response transfers to Hailo features, diff <=0.008).
+(2) The Pi is idle. Board-first next card: the LANGUAGE family gap (board BCall 22/30 vs Turbo 29 vs pi0.5 29). Sim replay: 5/8 board Language
+failures reproduce in sim and are descriptive paraphrases ("darkhued rounded container", "timber storage unit"); our text path is a frozen
+CLIP-RN50 sentence embedding into FiLM. Propose the principled, non-incremental fix within the 12M / ~50 ms Pi budget (e.g. text-side distillation
+from a stronger frozen encoder into the CLIP-RN50 embedding space computed OFFLINE per instruction — the Pi only looks up a cached 1024-d vector, so
+any text encoder cost is off-board; or training the head on pi0.5 rollouts under paraphrases, the earlier Q-Pi31 fix) with theory (text-embedding
+manifold / nearest-neighbour coverage), the exact rule, and the board line on the Q-Pi39 Language cells + a held-out paraphrase set. Note the
+honest constraint: on a real robot the instruction is known before the episode, so offline text encoding is a legitimate deployment design.
+(3) Table.
