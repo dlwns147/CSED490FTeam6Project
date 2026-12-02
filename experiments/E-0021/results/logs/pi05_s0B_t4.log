@@ -14,3 +14,5 @@ Built vec env | suite=libero_object | task_id=4 | n_envs=1
 XINST B alphabet_soup_1 swap 0 instr B | pick up the alphabet soup and place it in the basket
 remote 4 0 {'takeover': None, 'retries': 0, 'ep': 0, 'v': 0.0, 'dd': None, 'clear': None, 'ok': True, 't_ok': 135, 't_lift': 54, 't': 135, 'acts': 133, 'holds': 2, 'ninf': 17, 'dmin': 0.003595725289993739, 'hyb': None, 'sel': None, 'camth': None} 33
 remote 4 1 {'takeover': None, 'retries': 0, 'ep': 1, 'v': 0.0, 'dd': None, 'clear': None, 'ok': True, 't_ok': 130, 't_lift': 51, 't': 130, 'acts': 128, 'holds': 2, 'ninf': 16, 'dmin': 0.0026422489917306245, 'hyb': None, 'sel': None, 'camth': None} 65
+remote 4 2 {'takeover': None, 'retries': 0, 'ep': 2, 'v': 0.0, 'dd': None, 'clear': None, 'ok': False, 't_ok': None, 't_lift': None, 't': 282, 'acts': 280, 'holds': 2, 'ninf': 35, 'dmin': 0.06458101148138981, 'hyb': None, 'sel': None, 'camth': None} 121
+remote 4 3 {'takeover': None, 'retries': 0, 'ep': 3, 'v': 0.0, 'dd': None, 'clear': None, 'ok': True, 't_ok': 138, 't_lift': 56, 't': 138, 'acts': 136, 'holds': 2, 'ninf': 17, 'dmin': 0.0031739954086502705, 'hyb': None, 'sel': None, 'camth': None} 155

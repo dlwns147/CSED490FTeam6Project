@@ -125,3 +125,5 @@
 {"t": "2026-12-02T20:33:56", "metric": "call", "agent": "claude", "phase": "check", "secs": 172.88, "in_tok": 501509, "out_tok": 8285, "cache_tok": 446169, "usd": 0.9651074999999999, "model_used": "claude-haiku-4-5-20251001,claude-opus-4-8", "iter": 9, "thread": "T03", "stage": "S1", "experiment": null, "bundle_kb": 205.3, "model": "opus", "effort": "medium"}
 {"t": "2026-12-02T20:33:57", "metric": "ticket", "iter": 9, "experiment": "E-0023", "thread": "T03", "deps": []}
 {"t": "2026-12-02T20:33:57", "metric": "decision", "iter": 9, "to": "S2", "agreed": true, "rounds": 1, "rule": "agreement", "from": "S1"}
+{"t": "2026-12-02T20:34:50", "metric": "call", "agent": "claude", "phase": "vote", "secs": 178.0, "in_tok": 236970, "out_tok": 2643, "cache_tok": 191752, "usd": 0.3690626, "model_used": "claude-haiku-4-5-20251001,claude-sonnet-4-6", "iter": 5, "thread": "main", "stage": "S1", "experiment": null, "bundle_kb": 255.4, "model": "sonnet", "effort": "low"}
+{"t": "2026-12-02T20:34:50", "metric": "decision", "iter": 5, "to": "S3", "agreed": false, "rounds": 2, "rule": "cheapest_uncertainty_reduction", "from": "S1"}

@@ -1,0 +1,141 @@
+iteration: 5
+from_stage: S1
+next: S3
+rule_applied: cheapest_uncertainty_reduction
+agreed: false
+rounds: 2
+votes:
+  round1:
+    claude:
+      next: S1
+      focus:
+      - C-0013
+      - C-0015
+      - C-0016
+      - C-0017
+      reason: Experiments E-0020/E-0021/E-0022 are running and cover name-steering-after-motion
+        (C-0025), teacher/216M baseline (C-0026), grasp failure (C-0012), overcounting
+        (C-0011), and coverage-gap solution (C-0014/C-0023). The inbox is empty so
+        S8 is not yet warranted. The remaining mechanism hypotheses — motion substitution
+        for the name (C-0013), slot-proximity geometry strengthening slot steering
+        (C-0015), name represented but weakly commanding (C-0016), and seed variance
+        inflating the P-MIX result (C-0017) — are not yet covered by any queued experiment.
+        Designing discriminating diagnostics for these now keeps the queue from running
+        dry and reduces the most important mechanistic uncertainty at near-zero additional
+        GPU cost (factual-history swaps and regressions on existing trajectories for
+        C-0013/C-0015/C-0016; independent P-MIX re-fits for C-0017).
+      est_cost_gpu_h: 0
+      unresolved_fatal: []
+      kill: []
+      park: []
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split: []
+      priority: normal
+      escalate: false
+      escalate_reason: ''
+    codex:
+      next: S3
+      focus:
+      - C-0028
+      reason: For C-0028 (whether Raspberry Pi and simulation disagreements recur
+        on the same benchmark trials), formulate distinct predictions for repeatable
+        deployment differences, execution timing, and run-to-run variation so a small
+        repeat study can distinguish them while the instruction-grounding diagnostics
+        run.
+      est_cost_gpu_h: 0
+      unresolved_fatal: []
+      kill: []
+      park: []
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split: []
+      priority: normal
+      escalate: false
+      escalate_reason: ''
+  round2:
+    claude:
+      next: S1
+      focus:
+      - C-0013
+      - C-0015
+      - C-0016
+      - C-0017
+      reason: 'E-0020/E-0021/E-0022 are running and cover their targets; the inbox
+        is empty so S8 is not yet warranted. Four mechanism hypotheses — motion substitution
+        for the name (C-0013), slot-proximity geometry strengthening slot steering
+        (C-0015), name represented but weakly commanding actions (C-0016), and seed
+        variance inflating the P-MIX reset result (C-0017) — have no queued experiments.
+        Designing factual-history swaps and regressions for C-0013/C-0015/C-0016 and
+        independent P-MIX refits for C-0017 uses existing trajectories at near-zero
+        GPU cost and keeps the queue from running dry. Voter 2''s S3 for C-0028 (board/sim
+        disagreement stability) is premature: C-0028 already has clear falsification
+        predictions and needs a diagnostic experiment design, not a hypothesis-formulation
+        stage.'
+      est_cost_gpu_h: 0
+      unresolved_fatal: []
+      kill: []
+      park: []
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split: []
+      priority: normal
+      escalate: false
+      escalate_reason: ''
+    codex:
+      next: S3
+      focus:
+      - C-0028
+      reason: For C-0028 (whether Raspberry Pi and floating-point simulation disagree
+        reproducibly on the same benchmark trials), formulate distinct predictions
+        for run-to-run variation, execution timing, and persistent deployment differences
+        while the instruction-grounding experiments run.
+      est_cost_gpu_h: 0
+      unresolved_fatal: []
+      kill: []
+      park: []
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split: []
+      priority: normal
+      escalate: false
+      escalate_reason: ''
+guard_notes: []
+focus:
+- C-0013
+- C-0015
+- C-0016
+- C-0017
+- C-0028
+killed: []
+kill_one_sided_ignored: []
+parked: []
+claims_changed: 0
+thread: main
+split: []
+spawned: []
+priority: normal
+flags:
+  calibration_passed: true
+  review_passed: false
+budget:
+  gpu_h_cap: 500
+  gpu_h_used: 0
+  usd_cap: 150.0
+  usd_used: 81.556
+  tokens_cap: null
+  tokens_in: 27869838
+  tokens_out: 1172204
+  agent_secs: 22225.5
+synthesis:
+  iter: 5
+  by: codex
+  checked_by: claude
+  approved: true
+engine_version: 0.13.0
+prompts_sha: fe902cfe9f4d
+t: '2026-12-02T20:34:50'

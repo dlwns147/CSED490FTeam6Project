@@ -1,7 +1,7 @@
-stage: S1
-phase: ready_to_decide
+stage: S3
+phase: idle
 iteration: 5
-current_iter_dir: iterations/0005-S1
+current_iter_dir: null
 active_experiment: E-0022
 flags:
   calibration_passed: true
@@ -10,16 +10,17 @@ budget:
   gpu_h_cap: 500
   gpu_h_used: 0
   usd_cap: 150.0
-  usd_used: 81.1869
+  usd_used: 81.556
   tokens_cap: null
-  tokens_in: 27632868
-  tokens_out: 1169561
-  agent_secs: 22047.5
-disagree_streak: 0
+  tokens_in: 27869838
+  tokens_out: 1172204
+  agent_secs: 22225.5
+disagree_streak: 1
 progress_history:
 - 7
 - 5
 - 7
+- 3
 pending_human: []
 history:
 - iter: 1
@@ -76,9 +77,20 @@ history:
   agreed: true
   claims_changed: 0
   thread: T03
+- iter: 5
+  dir: iterations/0005-S1
+  from: S1
+  to: S3
+  rule: cheapest_uncertainty_reduction
+  agreed: false
+  claims_changed: 0
+  thread: main
 focus:
-- C-0025
-- C-0026
+- C-0013
+- C-0015
+- C-0016
+- C-0017
+- C-0028
 resolved_human:
 - t: '2026-12-02T05:39:07'
   iter: 2
@@ -220,7 +232,7 @@ status: active
 title: main
 scope: []
 priority: normal
-iteration_counter: 15
+iteration_counter: 16
 queue:
 - eid: E-0020
   thread: main
@@ -270,10 +282,3 @@ queue:
   target_status:
     C-0036: hypothesized
   analyzed: false
-synthesis:
-  iter: 5
-  by: codex
-  checked_by: claude
-  approved: true
-_progress_this_iter: 3
-_changed_this_iter: 0

@@ -15,7 +15,7 @@ _iterations 1–14_
 | [0008](../iterations/0008-T02-S1/) | S1 diagnose · T02 | – | – | – |
 | [0007](../iterations/0007-T02-S3/) | S3 hypotheses · T02 | We can now distinguish a paraphrase that needs a scene image from one that remains ambiguous even when the objects are visible. | S1 | +C-0031,C-0032,C-0033,C-0034,C-0035,C-0036 |
 | [0006](../iterations/0006-T01-S3/) ⚠ | S3 hypotheses · T01 | We now have a structured set of competing explanations for why the robot's weakest robustness family is "Robot-init" (scenes where only the arm's starting pose is perturbed), instead of one unexplained weakness; nothing new was measured this round. | S1 | +C-0037,C-0038,C-0039,C-0040,C-0041,C-0042,C-0043,C-0044; 1 synthesis rejected |
-| [0005](../iterations/0005-S1/) | S1 diagnose | We now have a test for when the object name stops steering the robot and a separate comparison for which policies share the failure. | – | prereg E-0020; prereg E-0021; prereg E-0022; graveyard G-0014 |
+| [0005](../iterations/0005-S1/) ⚠ | S1 diagnose | We now have a test for when the object name stops steering the robot and a separate comparison for which policies share the failure. | S3 | prereg E-0020; prereg E-0021; prereg E-0022; graveyard G-0014 |
 | [0004](../iterations/0004-S2/) ⚠ | S2 find problems | Problem-discovery turned the two models' independent scans into a shortlist of seven low-cost diagnostic questions and removed several overclaims from the earlier draft; nothing new was measured, but our best single next check is now stated testably. | S1 | +C-0018,C-0024,C-0025,C-0026,C-0027,C-0028,C-0029,C-0030; 1 synthesis rejected |
 | [0003](../iterations/0003-S5/) ⚠ | S5 adversarial review | – | S2 | – |
 | [0002](../iterations/0002-S4/) ⚠ | S4 solution | – | S5 | +C-0019,C-0020,C-0021,C-0022,C-0023; 1 synthesis rejected |
@@ -81,7 +81,7 @@ _Synthesis by claude, checked by codex — not approved by the faithfulness chec
 
 </details>
 
-<details><summary><b>0005</b> · S1 diagnose → … · brief</summary>
+<details><summary><b>0005</b> · S1 diagnose → S3 · brief</summary>
 
 **What changed.** We now have a test for when the object name stops steering the robot and a separate comparison for which policies share the failure.
 

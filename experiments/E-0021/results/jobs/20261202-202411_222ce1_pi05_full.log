@@ -24,3 +24,4 @@
 [20:32:04]   pi05 s0A t8 port10301 cuda2: ok 188s
 [20:32:05]   pi05 s0A t6 port10302 cuda3: ok 200s
 [20:32:13]   pi05 s0B t0 port10300 cuda0: ok 187s
+[20:34:38]   pi05 s0B t1 port10303 cuda0: ok 319s
