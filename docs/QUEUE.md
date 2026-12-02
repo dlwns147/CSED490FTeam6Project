@@ -5678,3 +5678,13 @@ C_plan ρ = 0 − ρ = 1: −0.02 [−0.19, +0.10] (layout 0), +0.07 [+0.02, +0.
 
 - UNP − ρ1: **+0.26 [+0.10, +0.43]** (L0), **+0.10 [+0.005, +0.21]** (L1) — decorrelation still helps with a positive lower bound in both layouts, but the 0.15 margin fails in L1 and the absolute gate (H ≥ 0.75, C_plan ≥ 0.60) fails in both.
 - **Graded with dose, as the theory predicts:** expert-only early-weighted UNP (50% of draws = early expert frames) reached C_plan 0.49-0.54 / 0.41-0.44; P-MIX (12.5%) reaches 0.34 / 0.10; plain expert-only (≈ 0.5% frame-0 share) 0.04 / 0.11. **Motor style stays BCall's** (commanded displacement 186-226 mm vs. BCall 181 and expert-only 415-440), so mixing retained the approach dynamics. The swapped layout (L1), where BCall's slot prior is strongest (BCall C_plan 0.00), moves least: the decorrelated stream must overcome a larger initial bias there.
+[2026-12-02 02:27 UTC] **P-MIX gate 2 (closed-loop sim P-XINST, g356, pinned fresh resets init 50-54, 200 episodes per arm; rt_gate/analysis/p_mix.py): no advance; MATERIAL CLOSED-LOOP BENEFIT EXCLUDED for this recipe; MOTOR RETENTION PASSES.**
+
+| arm | H orig | H swap | C | named placement | nominal-A | crossed first lifts (0B: B / A / other / none; 1A: A / B / other / none) |
+|---|---|---|---|---|---|---|
+| P-MIX ρ = 1 | 0.53 | 0.37 | 0.05 | 0.47 | 50 / 50 | 5 / 22 / 14 / 9; 0 / 35 / 0 / 15 |
+| P-MIX UNP ρ = 0 | 0.53 | 0.42 | 0.07 | 0.49 | 50 / 50 | 7 / 28 / 10 / 5; 0 / 36 / 3 / 11 |
+| frozen BCall | 0.53 | 0.30 | 0.05 | 0.43 | 50 / 50 | 5 / 26 / 15 / 4; 0 / 38 / 0 / 12 |
+
+C_UNP − C_ρ1 = +0.02 [0, +0.05] (upper < 0.10, fits and nominal competence verified) → material benefit excluded; nominal UNP − BCall = 0 [0, 0] (retention clause passes). Descriptive placement score agrees with the env flag on 300 / 300 A rows.
+- **Mechanism (g357 reset dumps of the same pinned resets + traces; rt_gate/analysis/p_mix_traj.py):** share of 8-step pre-close windows in which the executed gripper motion heads toward the **named** object on crossed cells, windows 0-8 / 8-16 / 16-24 / 24-32: **UNP 0.32 / 0.22 / 0.19 / 0.24**, ρ = 1 0.10 / 0.09 / 0.07 / 0.14, BCall 0.14 / 0.14 / 0.12 / 0.16. The decorrelated head **starts** toward the named object ≈ 3× as often (matching the plan probe's crossed-cell H 0.39) but **later replans revert to the slot**: the name-directed choice is made at the reset frame only and is not sustained. Codex's round-23 concern (later replanning) is the operative failure; the plan probe measured a real but transient effect.
