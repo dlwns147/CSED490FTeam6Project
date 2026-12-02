@@ -20,7 +20,7 @@
 import sys, json, os
 sys.path.insert(0, __file__.rsplit('/', 1)[0])
 from recon_lib import (ROOT, load_catalog, load_variants, build_reference_by_id,
-                       panel_ids, g339_desc, score_item, reconstruct_item, norm, benchmark_pin)
+                       panel_ids, g339_desc, score_item, reconstruct_item, norm, input_manifest)
 
 OUT = f'{ROOT}/experiments/E-0023/results'
 SELECTORS = ['bge-base', 'qwen2.5-7b-choice', 'minilm', 'gte-qwen2-7b']
@@ -32,7 +32,31 @@ ref0, _ = build_reference_by_id(offset=0)
 panel = panel_ids(); panelset = set(panel)
 desc = g339_desc()
 
-report = {'benchmark_pin': benchmark_pin()}
+# Content pin of every input + the contemporaneous E-0018 run evidence (audit round 1, blocking 2).
+# The full per-file lists go to results/input_manifest.json; reconstruction.json keeps a compact
+# summary (counts + combined digests + the evidence links), so the join is reproducible byte-for-
+# byte without the historical claims being overstated.
+manifest = input_manifest()
+os.makedirs(OUT, exist_ok=True)
+json.dump(manifest, open(f'{OUT}/input_manifest.json', 'w'), indent=2)
+ri = manifest['reconstruction_inputs']
+report = {'input_manifest_summary': {
+    'reconstruction_inputs': {
+        'task_classification_json': ri['task_classification_json'],
+        'variants_json': ri['variants_json'],
+        'catalog_json': ri['catalog_json'],
+        'bddl_language_files': {k: ri['bddl_language_files'][k] for k in ('count', 'combined_sha256')},
+        'g339_panel_files': {k: ri['g339_panel_files'][k] for k in ('count', 'combined_sha256')},
+        'selector_prediction_files': ri['selector_prediction_files'],  # the 4 files E-0018 scored
+    },
+    'historical_evidence': manifest['historical_evidence'],
+    'not_archived': manifest['not_archived'],
+    'full_manifest_file': 'results/input_manifest.json',
+    'provenance_note': 'The reconstruction reproduces E-0018\'s reported panel counts from the '
+        'current panel_*.json snapshot, and those files are linked to E-0018\'s own job logs '
+        '(which print the same counts). The snapshot\'s byte-identity to what E-0018 scored at the '
+        'time is NOT separately verifiable (no per-item file hashes were recorded then); historical '
+        'claims below are qualified accordingly.'}}
 
 # -- Identity / uniqueness guards (blocking 3) --------------------------------------------------
 ids = [v['id'] for v in V]
@@ -89,15 +113,23 @@ report['id_offset'] = {
             'is score-preserving: E-0018 pairs text and base within one variant row (both verified '
             'here) and joins the panel by the project g339 ids; it never indexes task_classification.'}
 
-# -- Panel reconstruction per selector (blocking 1: provenance of each original choice) ----------
+# -- Panel reconstruction per selector (blocking 1: evidence for BOTH grades, else unresolved) ---
+# For every panel decision E-0018 archived only the final choice STRING -- no raw ranking, chooser
+# response, candidate index, or item verdict. So the INDEPENDENT original choice is absent
+# (original_choice=None) and the VERIFIED verdict is 'unresolved' for all 120 decisions; no
+# verified false error can be counted. We still report (a) the HISTORICAL grade (saved string vs
+# the E-0018 key), which reproduces E-0018's panel counts, and (b) a SEPARATE saved-string-flip
+# count (same saved string graded under the key vs the independently rebuilt true source) -- a
+# key-level quantity that CANNOT see a decode/saving defect, so it is not a false-error count.
 per_item = []
 by_selector = {}
 for sel in SELECTORS:
     choices = json.load(open(f'{ROOT}/experiments/E-0018/panel_{sel}.json'))
     got = {int(k) for k in choices}
-    agg = {'agree_correct': 0, 'agree_wrong': 0, 'false_error': 0, 'false_credit': 0,
-           'unresolved': 0, 'invalid_choice': 0, 'scored_correct': 0,
-           'original_choice_provenance_unresolved': 0,
+    agg = {'verified_agree_correct': 0, 'verified_agree_wrong': 0, 'verified_false_error': 0,
+           'verified_false_credit': 0, 'verified_unresolved': 0, 'invalid_choice': 0,
+           'historical_correct': 0, 'saved_string_correct_vs_true_source': 0,
+           'saved_string_flips': 0, 'original_choice_provenance_unresolved': 0,
            'covers_panel_exactly': (got == panelset),
            'missing_panel_ids': sorted(panelset - got),
            'extra_ids': sorted(got - panelset)}
@@ -107,25 +139,29 @@ for sel in SELECTORS:
         key = v['base']
         if saved not in catset:
             agg['invalid_choice'] += 1
-        # No candidate index / raw ranking / historical item verdict was archived by E-0018; the
-        # only artifact is the final choice string. expected_choice=None -> the decode link (did
-        # this string faithfully reproduce the original decoded choice for THIS item?) is unverified.
-        res = reconstruct_item(catalog, saved, key, true_source, expected_choice=None,
+        res = reconstruct_item(catalog, saved, key, true_source, original_choice=None,
                                recorded_output_present=(saved is not None))
+        agg['verified_' + res['verdict']] += 1          # every panel decision -> verified_unresolved
         agg['original_choice_provenance_unresolved'] += 1
-        agg[res['verdict']] += 1
-        if res['scored_correct']:
-            agg['scored_correct'] += 1
+        if res['historical_correct']:
+            agg['historical_correct'] += 1              # reproduces E-0018's scoring of the string
+        if res['decoded'] == true_source:
+            agg['saved_string_correct_vs_true_source'] += 1
+        if res['saved_string_flip']:
+            agg['saved_string_flips'] += 1              # retained separate count (blocking 1)
         per_item.append({'selector': sel, 'id': pid, 'stratum': 'board_panel',
                          'saved_choice': saved, 'scoring_key': key, 'true_source': true_source,
-                         'historical_correct': res['scored_correct'],
-                         'corrected_correct': res['true_correct'],
+                         'historical_correct': res['historical_correct'],
+                         'saved_string_correct_vs_true_source': (res['decoded'] == true_source),
+                         'saved_string_flip': res['saved_string_flip'],
+                         'corrected_correct': res['corrected_correct'],  # None: no independent choice
                          'verdict': res['verdict'], 'key_correct': res['key_correct'],
                          'original_choice_provenance': 'unresolved:no_raw_ranking_or_verdict_archived'})
     n = len(choices)
     agg['n'] = n
-    agg['panel_accuracy_historical'] = f"{agg['scored_correct']}/{n}"
-    agg['panel_accuracy_corrected'] = f"{agg['scored_correct'] + agg['false_error'] - agg['false_credit']}/{n}"
+    agg['panel_accuracy_historical'] = f"{agg['historical_correct']}/{n}"
+    agg['panel_saved_string_accuracy_vs_true_source'] = f"{agg['saved_string_correct_vs_true_source']}/{n}"
+    agg['verified_false_error'] = agg['verified_false_error']  # 0 by construction (all unresolved)
     by_selector[sel] = agg
 
 # -- Held-out stratum (blocking 2: no decision-level bound; undetermined corrected metrics) ------
@@ -156,26 +192,35 @@ report['heldout'] = {
             'error_count is the number FOUND under incomplete coverage, not a proof that none exist.'}
 
 # -- Primary metric and coverage ----------------------------------------------------------------
-total_false_error = sum(by_selector[s]['false_error'] for s in SELECTORS)
-total_false_credit = sum(by_selector[s]['false_credit'] for s in SELECTORS)
+# verified_false_error_count counts only VERIFIED false errors (both grades present). On the panel
+# the independent original choice is absent, so this is 0 by construction, not by demonstration.
+total_false_error = sum(by_selector[s]['verified_false_error'] for s in SELECTORS)
+total_false_credit = sum(by_selector[s]['verified_false_credit'] for s in SELECTORS)
+total_unresolved = sum(by_selector[s]['verified_unresolved'] for s in SELECTORS)
+total_saved_string_flips = sum(by_selector[s]['saved_string_flips'] for s in SELECTORS)
 report['by_selector'] = by_selector
 report['verified_false_error_count'] = total_false_error
 report['verified_false_credit_count'] = total_false_credit
-items_changed = sum(1 for r in per_item
-                    if r['historical_correct'] is not None and r['corrected_correct'] is not None
-                    and r['historical_correct'] != r['corrected_correct'])
+report['panel_verified_unresolved_count'] = total_unresolved
+# Separate, key-level quantity (NOT a verified-false-error count): same saved string re-graded
+# under the E-0018 key vs the independently rebuilt true source. Zero here because every key is
+# verified correct; it cannot catch a decode/saving defect (see fixture 2 in sanity.py).
+report['panel_saved_string_flip_count'] = total_saved_string_flips
 report['coverage'] = {
     'total_decisions': len(V) * len(SELECTORS),
     'panel_decisions_saved_string_present': len(panel) * len(SELECTORS),
     'panel_decisions_independently_decoded': 0,
+    'original_choices_independently_verified': 0,           # of all 1560, incl. the 120 with strings
     'heldout_decisions_with_any_archived_output': 0,
     'heldout_decisions_unresolved': len(heldout_ids) * len(SELECTORS),
-    'panel_items_flipped_verdict_paired': items_changed,
+    'panel_verified_unresolved': total_unresolved,          # all 120 (no independent original choice)
+    'panel_saved_string_flips': total_saved_string_flips,   # separate key-level count, = 0
     'completeness': 'incomplete',
     'prereg_outcome_row': 'Incomplete reconstruction with zero verified false errors',
     'claim_status': 'C-0036 remains hypothesized (prereg decision rule, incomplete-coverage row): '
-                    'zero verified false errors were found, but coverage is incomplete, so error '
-                    'inflation is neither demonstrated nor excluded.'}
+                    'zero verified false errors were found, but no original choice could be '
+                    'independently verified (E-0018 archived no raw ranking / chooser response / '
+                    'item verdict), so error inflation is neither demonstrated nor excluded.'}
 
 # -- Write raw outputs --------------------------------------------------------------------------
 os.makedirs(OUT, exist_ok=True)
@@ -187,7 +232,7 @@ json.dump(key_checks, open(f'{OUT}/key_verification.json', 'w'), indent=2)
 json.dump(per_item, open(f'{OUT}/panel_per_item.json', 'w'), indent=2)
 
 with open(f'{OUT}/summary.txt', 'w') as f:
-    f.write('E-0023 reconstruction of historical E-0018 selector scores (corrected after audit 0)\n')
+    f.write('E-0023 reconstruction of historical E-0018 selector scores (corrected after audit 1)\n')
     f.write('=' * 78 + '\n')
     f.write(f"variants={len(V)}  panel={len(panel)}  heldout={len(heldout_ids)}  "
             f"selectors={len(SELECTORS)}  total_decisions={len(V) * len(SELECTORS)}\n\n")
@@ -198,16 +243,24 @@ with open(f'{OUT}/summary.txt', 'w') as f:
     f.write(f"  panel text == g339 benchmark desc: {panel_text_match}/{len(panel)}\n")
     f.write(f"  id offset: base matches at id+1 {report['id_offset']['base_from_name_matches_at_id_plus_1']}, "
             f"at id {report['id_offset']['base_from_name_matches_at_id']}\n\n")
-    f.write("Panel stratum (120 decisions WITH a saved choice string; original-choice provenance "
-            "UNRESOLVED for all):\n")
+    f.write("Panel stratum (120 decisions; VERIFIED verdict = unresolved for ALL -- E-0018 saved no\n"
+            "independent original choice, so a verified false error cannot be confirmed OR excluded):\n")
     for sel in SELECTORS:
         a = by_selector[sel]
-        f.write(f"  {sel:20s} hist {a['panel_accuracy_historical']:>6s}  corr {a['panel_accuracy_corrected']:>6s}  "
-                f"false_error={a['false_error']} false_credit={a['false_credit']} "
+        f.write(f"  {sel:20s} hist-key {a['panel_accuracy_historical']:>6s}  "
+                f"true-src {a['panel_saved_string_accuracy_vs_true_source']:>6s}  "
+                f"saved_string_flips={a['saved_string_flips']}  "
+                f"verified_false_error={a['verified_false_error']} "
+                f"verified_unresolved={a['verified_unresolved']} "
                 f"invalid={a['invalid_choice']} covers_exactly={a['covers_panel_exactly']}\n")
-    f.write(f"\n  TOTAL verified_false_error_count = {total_false_error} (found under incomplete coverage)\n")
+    f.write(f"\n  TOTAL verified_false_error_count = {total_false_error} "
+            f"(0 by construction: no independent original choice to verify against)\n")
     f.write(f"  TOTAL verified_false_credit_count = {total_false_credit}\n")
-    f.write(f"  panel items that flipped verdict (paired records) = {items_changed}/120\n\n")
+    f.write(f"  TOTAL panel verified_unresolved = {total_unresolved}/120\n")
+    f.write(f"  panel saved-string flips under key vs true source (SEPARATE key-level count) = "
+            f"{total_saved_string_flips}/120\n")
+    f.write("  NOTE: all 1560 original choices (incl. the 120 with saved strings) are "
+            "independently UNVERIFIED.\n\n")
     f.write("Held-out stratum (1440 decisions): per-item outputs never archived by E-0018 -> ALL "
             "unresolved.\n")
     f.write(f"  held-out keys identity-confirmed: {heldout_keys_ok}/{len(heldout_ids)}  "

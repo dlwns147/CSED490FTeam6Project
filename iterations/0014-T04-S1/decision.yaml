@@ -1,0 +1,138 @@
+iteration: 14
+from_stage: S1
+next: S1
+rule_applied: unresolved_fatal->earlier
+agreed: false
+rounds: 2
+votes:
+  round1:
+    claude:
+      next: S3
+      focus:
+      - C-0043
+      reason: 'While the two diagnostic experiments run, sharpen the mechanistic distinction
+        between teacher-inherited policy brittleness (C-0043 proper: the teacher''s
+        policy is itself brittle and the student copies it) and training-coverage
+        gap at perturbed starts (C-0039: teacher never labelled those states), by
+        generating distinct sub-claims with separate predictions and falsification
+        conditions.'
+      est_cost_gpu_h: 0
+      unresolved_fatal: []
+      kill: []
+      park: []
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split: []
+      priority: normal
+      escalate: false
+      escalate_reason: ''
+    codex:
+      next: S1
+      focus:
+      - C-0043
+      reason: For C-0043, the hypothesis that the student inherited the teacher’s
+        starting-pose errors, first repair the paired failure comparison and validate
+        its scorer on known outcomes before spending compute on new rollouts.
+      est_cost_gpu_h: 0
+      unresolved_fatal:
+      - The rollout decision can report selective failure without comparing teacher
+        outcomes on board successes.
+      - The pose-effect decision lacks verified matched repeats and a runnable dependency
+        for its primary student comparison.
+      - The opening-command decision can confirm student under-correction without
+        a meaningful student error, and its sanity checks can reject valid policy
+        behavior.
+      kill: []
+      park: []
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split: []
+      priority: normal
+      escalate: false
+      escalate_reason: ''
+  round2:
+    claude:
+      next: S3
+      focus:
+      - C-0043
+      reason: While experiments E-0027 (teacher behavioral overlap and nominal-start
+        rollouts) and E-0028 (open-loop first-chunk command comparison) run in the
+        queue, sharpen the mechanistic split inside C-0043 — (a) teacher policy is
+        itself brittle to init shift and the student copies this behavior at test
+        time, versus (b) the teacher never generated training labels at perturbed
+        starts so the student is OOD there (C-0039) — into two distinct sub-claims
+        each with their own predictions and falsification conditions, so T04 has a
+        prepared interpretation for either experimental outcome.
+      est_cost_gpu_h: 0
+      unresolved_fatal: []
+      kill: []
+      park: []
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split: []
+      priority: normal
+      escalate: false
+      escalate_reason: ''
+    codex:
+      next: S1
+      focus:
+      - C-0043
+      reason: For C-0043, the hypothesis that BCall inherited starting-pose sensitivity
+        from its teacher, repair and validate the rollout and opening-command decision
+        rules on known-answer cases before spending compute on new rollouts.
+      est_cost_gpu_h: 0
+      unresolved_fatal:
+      - E-0027, the matched rollout comparison, can declare selective teacher failure
+        without measuring teacher failure on cells where the deployed student succeeded.
+      - E-0027, the matched rollout comparison, lacks verified repeats at both starting
+        poses and a confirmed dependency for the matched student pose comparison.
+      - E-0028, the opening-command comparison, can declare shared under-correction
+        without a meaningful student error, and its scorer checks assume the teacher
+        behaves as predicted.
+      kill: []
+      park: []
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split: []
+      priority: normal
+      escalate: true
+      escalate_reason: The two locked diagnostics are already queued. Please review
+        their readiness for execution because the current rules can report selective
+        teacher failure or shared opening-command error without the comparisons those
+        conclusions require.
+guard_notes: []
+focus:
+- C-0043
+killed: []
+kill_one_sided_ignored: []
+parked: []
+claims_changed: 0
+thread: T04
+split: []
+spawned: []
+priority: normal
+flags:
+  calibration_passed: true
+  review_passed: false
+budget:
+  gpu_h_cap: 500
+  gpu_h_used: 0
+  usd_cap: 150.0
+  usd_used: 123.3939
+  tokens_cap: null
+  tokens_in: 61204890
+  tokens_out: 1832835
+  agent_secs: 42218.2
+synthesis:
+  iter: 14
+  by: claude
+  checked_by: codex
+  approved: false
+  check_file: synthesis_check1.md
+engine_version: 0.13.0
+prompts_sha: fe902cfe9f4d
+t: '2026-12-02T21:23:55'

@@ -1,0 +1,2769 @@
+{
+  "reconstruction_inputs": {
+    "task_classification_json": {
+      "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/benchmark/task_classification.json",
+      "sha256": "faa87cce3e3ba434da01df7c77523a391b5f2912e4774330b0aa1be5f6a999e6",
+      "bytes": 1994795
+    },
+    "variants_json": {
+      "path": "rt_gate/spatial_language_variants.json",
+      "sha256": "1a8cca090f1a8c3c53d5755ecc8cfd2459e632f0141f69722dc90815d8fd29cd",
+      "bytes": 82172
+    },
+    "catalog_json": {
+      "path": "baselines/data/spatial_instructions.json",
+      "sha256": "65389085bb219f8f30a7f258dba829cdb0f7b6fb1336ac6c485a0d15dbb9c1c2",
+      "bytes": 791
+    },
+    "bddl_language_files": {
+      "count": 500,
+      "combined_sha256": "7c6fe8bfabcc5682b1bb62362e434c465c5493458344df88f632fda97eb4f9d1",
+      "files": [
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_language_1.bddl",
+          "sha256": "1f4764c4f4c4b5885137f096e0cdfa9a8e00a2ae9dfce00a2b1ae23cc25f60be",
+          "bytes": 3130
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_language_10.bddl",
+          "sha256": "12fce07eac0b599fc6fd890e4a246569f0b7c5a8b117ef8eae88bcdf2aced2fd",
+          "bytes": 3038
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_language_11.bddl",
+          "sha256": "e79bb205d08910f8e7f43ae4d6d45f5c457dcc7c7750fe337cd82df32dc49000",
+          "bytes": 3034
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_language_12.bddl",
+          "sha256": "448e5becd5ba38aacd9ddcf810f66020ecf58a27e6403ef3279841f768d26b3a",
+          "bytes": 3061
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_language_13.bddl",
+          "sha256": "f346ef1fef02e14f62ec46bcb13e6d9db16e4da99439f199a7ca376f74cb1e0f",
+          "bytes": 3137
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_language_14.bddl",
+          "sha256": "86ffd4ddd96cc81e4109360d07b2a58ca90ae7adb9ebfa5bdf362418dffb02a3",
+          "bytes": 3041
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_language_15.bddl",
+          "sha256": "1444a726c2e7bea6ab31a7652e283a3af5631a5233a0fc82f0a8b0e4c4bb47bb",
+          "bytes": 3064
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_language_16.bddl",
+          "sha256": "26b968fcdd4efb19f005e65723c1983e856c4dad6fcf06185c6d1a5a051dfb73",
+          "bytes": 3145
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_language_17.bddl",
+          "sha256": "bcf3968ad4fd723f7607ec640e322bf0efe7c3a971257134f1387b20c37c8aa2",
+          "bytes": 3052
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_language_18.bddl",
+          "sha256": "bbdcf8545a4e002b8757e2cc9d5572be7a59c8b65fa5a31ab07b991f8ec4271f",
+          "bytes": 3037
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_language_19.bddl",
+          "sha256": "34040aff3ece22570c695c18c29afb86773d39958018322a2aff225d70de8c88",
+          "bytes": 3074
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_language_2.bddl",
+          "sha256": "55a97c1c17a875504ec280a850cda0f58f878f51e7561bb848b873ccd0fdf2df",
+          "bytes": 3052
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_language_20.bddl",
+          "sha256": "62439c2f6af89536d73e6c6f45bf99c8daba15e997dedc721a8561b24a86326b",
+          "bytes": 3042
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_language_21.bddl",
+          "sha256": "f9b9ed4a2e8a24d910fe3fc9f0a948be6d2fe22b2b2ce227b1f0f9d8c9c2b7c7",
+          "bytes": 3039
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_language_22.bddl",
+          "sha256": "1d216ced144c73072cd18d02a6d1516260b6fab5cc723485f091295bb4ba21a9",
+          "bytes": 3059
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_language_23.bddl",
+          "sha256": "eb385f2d0356026bd7ded2e98ed8f5624d15da391f4e47d16a54914131451fa4",
+          "bytes": 3060
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_language_24.bddl",
+          "sha256": "a45a46194a51bf42f1a422dd0d17a4bdc397cff18a4d9e32cf8f46b45de5219f",
+          "bytes": 3067
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_language_25.bddl",
+          "sha256": "1241a3d64a38d0adc560463627452aeb6611279a2ee90600d9e851664f2aac3f",
+          "bytes": 3112
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_language_26.bddl",
+          "sha256": "6f2b1dc7905bc9d6b1a4bd4daa601a75919ada7260e3b0c73e9c6061239bbc41",
+          "bytes": 3033
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_language_27.bddl",
+          "sha256": "d9c2395ceff03fae462385ab0387b782ab35e85eb036fd696d55abaab56b757b",
+          "bytes": 3060
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_language_28.bddl",
+          "sha256": "0f2a8443b1b7673869fc4ca68639d86f30019538f0f057a4ee7def1d6ee070ff",
+          "bytes": 3034
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_language_29.bddl",
+          "sha256": "d2402e59466db541d0b79024f5e948f2914592ce004e3c8d8417d9d5fa90a08b",
+          "bytes": 3048
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_language_3.bddl",
+          "sha256": "a83c014c1567633da806918a4b00889bca1386b926a25344295201888dbf75e4",
+          "bytes": 3142
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_language_30.bddl",
+          "sha256": "abc781dd161b4011c11046d38c6d5a6e93e4250c63930eab7dad54c3420c99d9",
+          "bytes": 3075
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_language_31.bddl",
+          "sha256": "2aba272629ce18d1b2a79d98f9ad772519bfba92e875e89adb3536697825e90e",
+          "bytes": 3038
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_language_32.bddl",
+          "sha256": "9ba12034f99ccb1882e4bbe7b0d1525b86a28fdfbf44c3d4ade74fbccac973a3",
+          "bytes": 3041
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_language_33.bddl",
+          "sha256": "fe6ced74fcb47e92f5970dbaa8555a8bd8c8e2870bb5ccc6d64e4083ed87293e",
+          "bytes": 3153
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_language_34.bddl",
+          "sha256": "81500082b9ed20def97e317f6e27fbaa3b7960528c5ec83f6023a8a69836dc61",
+          "bytes": 3066
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_language_35.bddl",
+          "sha256": "6d046cb5081f1b3b9be9b5c1271411ada56c5245dea4783026074241a7025b1f",
+          "bytes": 3083
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_language_36.bddl",
+          "sha256": "acf58e72ba7fe345ef13c32aa4c5e6280c08a5a8f5ec7e253aab2272cf88bc99",
+          "bytes": 3046
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_language_37.bddl",
+          "sha256": "1a976553c918769107f6b2ae040ea09dd37ed0fc76213926ec33403800a62db2",
+          "bytes": 3132
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_language_38.bddl",
+          "sha256": "f37fd9f4cdc1de681936db48b36bab88765c4954e9f0c7c0f85385e3a650d543",
+          "bytes": 3068
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_language_39.bddl",
+          "sha256": "3be4d5c89892258165388c80329f17bc637b903947016bf95068994b475e8a3e",
+          "bytes": 3085
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_language_4.bddl",
+          "sha256": "f402d81f3aeeba8111b1bd6d17943ad5d9094d7fb3a52e74b7f1468b680e15de",
+          "bytes": 3054
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_language_40.bddl",
+          "sha256": "f589fd02341f0f47f8a228e0fda699b7ff8b8c4f14b33b2cf300c33491f29011",
+          "bytes": 3108
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_language_41.bddl",
+          "sha256": "9d97cd52e92c8970ea667c62f4b0078bffe2302a3363dbc5025f5ccf2489fd9a",
+          "bytes": 3094
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_language_42.bddl",
+          "sha256": "f082e71a36352c416411bb3882cacb7ef1777098f809174933edfbbc35446a8b",
+          "bytes": 3143
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_language_43.bddl",
+          "sha256": "8dc990eb0168152979bae6b4a30f2016fd4d881edfac65988d98e1afb605dc3e",
+          "bytes": 3065
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_language_44.bddl",
+          "sha256": "e7dfd1c5a4ef50f22b3472836fc11506744c08913fbeb511db494e0b82552e10",
+          "bytes": 3058
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_language_45.bddl",
+          "sha256": "cbd33b1777a0187b391535bd2f433157fdef36d7d180b6abe79ad18e4df49990",
+          "bytes": 3036
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_language_46.bddl",
+          "sha256": "0eaf851f14f6bf7b63eadcdc41a25cb39c9f16793c7b8513a3577a9180ee8c03",
+          "bytes": 3038
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_language_47.bddl",
+          "sha256": "dfacd7d6e6842598f8d0d6f50e392e21aad4518fa51d05ff7db9ad25ad0cd05d",
+          "bytes": 3132
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_language_48.bddl",
+          "sha256": "933d94dc62290eeb3ee0553fa9811fca2150a2d74c2658c2235b048a6e59dd51",
+          "bytes": 3063
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_language_49.bddl",
+          "sha256": "7f48847e7455e6ea0320c6fd8645617f2c0c2cbea41996465e988c665eaf6365",
+          "bytes": 3066
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_language_5.bddl",
+          "sha256": "1c8f0efd4596657d6567b15bb716b7719939b473c72622b866b809579ab52c2e",
+          "bytes": 3062
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_language_50.bddl",
+          "sha256": "7d2bacd7e1a7b2392ca2d2920ffea99a3fc5600948055f9cfc94401ca63dd94d",
+          "bytes": 3065
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_language_6.bddl",
+          "sha256": "50771a57fea23441c783385187a86137a9d37fbc8e353bfb294246c85e05e832",
+          "bytes": 3101
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_language_7.bddl",
+          "sha256": "c1ed460a7ff7f5fbadd0d9e9c4d6055d0c8620d29eb94818a90328b5febc02eb",
+          "bytes": 3037
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_language_8.bddl",
+          "sha256": "84b4f0d740516ff0bd5823d98b28e003a637d9fd6930aca6646d57b471b8ecb7",
+          "bytes": 3071
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_language_9.bddl",
+          "sha256": "74db6eb518c46d112bbe98179f3c0a39d4dfcd6cc4a1bce10db5a9a0d6d67567",
+          "bytes": 3053
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_language_1.bddl",
+          "sha256": "66fbe954761590937a8fec0f0b097836fa26488e14cc1ccfc4ddc9229f8eaa11",
+          "bytes": 3047
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_language_10.bddl",
+          "sha256": "f8698446c4ac153945197486b48fcc2a1f81f1be18a44276a5cfe6849541ca88",
+          "bytes": 3045
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_language_11.bddl",
+          "sha256": "23bf32174b979b66bc08ee482011b530d0698af61f49de81175ac7954383229b",
+          "bytes": 3035
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_language_12.bddl",
+          "sha256": "c37e81b5fffda93f40fbe54635ef7d5e6fcd65a83a44c73f8a068b9a8c261f9b",
+          "bytes": 3003
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_language_13.bddl",
+          "sha256": "3e42881b1c1c9a8cb746f4742de88e085f94987c6cedffdbc31df4807bf365ad",
+          "bytes": 3035
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_language_14.bddl",
+          "sha256": "e22c9e37a4dde744fc3a164e99c1abc66c6981eea7f3f0c46aef85018cc70564",
+          "bytes": 3041
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_language_15.bddl",
+          "sha256": "db6a4361ab1ddabcabca5fb0d1424a501e49d08cdeff6219daed3d6e5e6938f2",
+          "bytes": 3037
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_language_16.bddl",
+          "sha256": "a8fd5e57231b4e566634a5e5dfcd537e76645286cfaae446dfa203f06066c329",
+          "bytes": 3052
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_language_17.bddl",
+          "sha256": "c4474e052b416ec75b17a02da637ea9a68784cc29938f2b5f9cc01d7cd0945df",
+          "bytes": 3027
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_language_18.bddl",
+          "sha256": "1905985a11c8066b1382533e7388c54e9272d7725c32dfb8cac70376f6f03930",
+          "bytes": 3001
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_language_19.bddl",
+          "sha256": "b23a4007e12549898ab9166f8be8402a2ab391248c7366352c0d462d18885a29",
+          "bytes": 3039
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_language_2.bddl",
+          "sha256": "01554fa8185cf7fbdb5113e124cd79add93f7b536f1d4084a63c2768bb8d72e1",
+          "bytes": 3002
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_language_20.bddl",
+          "sha256": "73c2f70bfd38ffe34f6ed975ae147512f2af7a62b5202f756a62029bbac59c60",
+          "bytes": 3009
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_language_21.bddl",
+          "sha256": "b2e282779667f79e49d3760d6606e8565917c079749b39387b7a0d282af68018",
+          "bytes": 3040
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_language_22.bddl",
+          "sha256": "8a3f31ec5d05ac0feba6ed3c6034613eadb7f9906ebf4898f150ef215484088c",
+          "bytes": 3048
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_language_23.bddl",
+          "sha256": "c78bd6d4882d37319855016440616389539d70c5af2d3795d6e773ccedd2b9e2",
+          "bytes": 3005
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_language_24.bddl",
+          "sha256": "853a2d15e983f8d9907bfd59b45564964d3f5d8228222313a17e414594755781",
+          "bytes": 3002
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_language_25.bddl",
+          "sha256": "569168a9e6e2c960c6f8a42f5a52190dd261e1421f49cd661793bfce8b4ae16c",
+          "bytes": 3035
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_language_26.bddl",
+          "sha256": "d669f1b1d658aa9334d221838c68b3fceb5fb049cb49c9588ae4031aa7557d45",
+          "bytes": 3034
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_language_27.bddl",
+          "sha256": "473e4f7f080f04332c3f20d92a0cd559c3c52efb98ef697700d7878da9f307d8",
+          "bytes": 3035
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_language_28.bddl",
+          "sha256": "066f8926ef401d11a62dbc419f2e776fe9d92449c124391d025eeed7679e718c",
+          "bytes": 3039
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_language_29.bddl",
+          "sha256": "eacc969c68dfc94fb5bde67c6317793df7025385db8fe897ea506cd518583f2f",
+          "bytes": 3040
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_language_3.bddl",
+          "sha256": "78219517efc0f8daa2e509ee0a485f8c68a3057ed6e5977d9d1e9a322d6d33fc",
+          "bytes": 3003
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_language_30.bddl",
+          "sha256": "67c67bf2f5c6a6a5495d590d47f563e4c53b9e31940d6c7d0ed45b499865b85d",
+          "bytes": 3039
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_language_31.bddl",
+          "sha256": "e34f2f0cd780416ae9c4a25ad65ee8cfd795faeb8e8c0d98b7aa40a4c8795f6c",
+          "bytes": 3047
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_language_32.bddl",
+          "sha256": "3c32896c444e0508ba392f5b18249d1f719d484d6254e94093c97c56faf8c3d3",
+          "bytes": 3027
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_language_33.bddl",
+          "sha256": "f5cad10283715ca8540eb900b4dfd12ffcb91956b29fe07069a4f73c88d30259",
+          "bytes": 3024
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_language_34.bddl",
+          "sha256": "f6456d8f94abefeef07abc39ffced64c04cc8f100fc791010ef5f7b151657fca",
+          "bytes": 3032
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_language_35.bddl",
+          "sha256": "98c63a71a09e2b91a0c074649167f59e4460b21ee596bcf54ba11781664e5626",
+          "bytes": 3015
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_language_36.bddl",
+          "sha256": "b0621187b3aa7e58fbc1c654659800d3974b080bca351501bcc173c9fcf3a2d0",
+          "bytes": 3062
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_language_37.bddl",
+          "sha256": "72768db7247a1cc0f3adc62298cd8c09a2a2ff9c31a012128f2da7818051a466",
+          "bytes": 3002
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_language_38.bddl",
+          "sha256": "2980b77cafde82a2207a2c9ecb44db71bbcf1b45495426cba01924739edd9e37",
+          "bytes": 3039
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_language_39.bddl",
+          "sha256": "e0f071afe54132b9fa22a2f955a176b02ac1fe787a4f3b40a5db1a1756a7df20",
+          "bytes": 3006
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_language_4.bddl",
+          "sha256": "6f445535763dcebd734026a7120e686dc25fcd9bb6f5e881382cff7be63a2443",
+          "bytes": 3049
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_language_40.bddl",
+          "sha256": "0852e5ee8e805e1f07e2f3c180342ec6eec7750179e43aeb17f8303eaf925c2c",
+          "bytes": 3047
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_language_41.bddl",
+          "sha256": "5475e2ee2ef3688b93ddcccdc4da4e965b3f32ebe4d02b3f8a9ce4d12d7adaec",
+          "bytes": 3038
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_language_42.bddl",
+          "sha256": "f5b04ac7a0ef7b4c0365cca9406fdb2e07498a27f72d70fc582344d90e2dfb86",
+          "bytes": 3004
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_language_43.bddl",
+          "sha256": "4466c5b67c95b42a095f80ea77e8bfa1506e7d65466471f39b9cac28c55d9018",
+          "bytes": 3003
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_language_44.bddl",
+          "sha256": "2bcea0194f5257e60ae069684823784e43dcb33bd17fa9470a665b34b72dc3ec",
+          "bytes": 3041
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_language_45.bddl",
+          "sha256": "94c45ca192eb725936e050a90df6834485e451c9c14af63e80e6aa3ad24f0190",
+          "bytes": 3004
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_language_46.bddl",
+          "sha256": "c5797094c6f27be50a864e85b281d80dbead5039d1c6b79f5cf1b11d72b32df4",
+          "bytes": 3052
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_language_47.bddl",
+          "sha256": "8d7768cd0887912d2f35d92b6c556087ca8017a4733e0a1f4aad928a79aa5591",
+          "bytes": 3007
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_language_48.bddl",
+          "sha256": "e9afa0a9c05e9db54d4f90c991c21d2ff31fa71721ba13bf6d023c00ed544192",
+          "bytes": 3053
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_language_49.bddl",
+          "sha256": "b0ede80e8646c6bb664ef8648ab9a71c5529ef46f8aa3f90884f71705ad89d4e",
+          "bytes": 3053
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_language_5.bddl",
+          "sha256": "fb183ec627b8a2bd0d69b5ed3923f274d2b192da9b33db3b67d887c7661b6d36",
+          "bytes": 3003
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_language_50.bddl",
+          "sha256": "7615413ee1c23d89c5106ec4c7ab14289e16aae59334ebd14c4528f8a4436e34",
+          "bytes": 3017
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_language_6.bddl",
+          "sha256": "ecebb2ea64990b7be1445fac8b2c5a81e0e469a150063d9bd74b4dd0636bab6a",
+          "bytes": 3042
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_language_7.bddl",
+          "sha256": "8033e44efe4dc2da65aeea96578185cf49fdfd616ca4c3b3f7766c146b5fdc7f",
+          "bytes": 3046
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_language_8.bddl",
+          "sha256": "190409507185a6b227cc3a3efd532aacda4115719c3952f6558e5cc4ad21f257",
+          "bytes": 3004
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_language_9.bddl",
+          "sha256": "5dc820c444be6cb7da197e0aaaf891ee3998eabdf08618a0de4f2588e757b2e3",
+          "bytes": 3048
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_language_1.bddl",
+          "sha256": "bcb6fe2b079c3c55286d0722297a45da5ed8ce8c2a25f2de3d0662d94a69fbc5",
+          "bytes": 3082
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_language_10.bddl",
+          "sha256": "3af44f787238bac0ad9bb60b8485c9982ffe570afb370dbf85524dc9f04ce8dd",
+          "bytes": 3058
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_language_11.bddl",
+          "sha256": "e3ecb265f20fda9ffc85dd1d07a116d9413fbe88893062c7bdb9d2ca629f2343",
+          "bytes": 3100
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_language_12.bddl",
+          "sha256": "cc536897fbaf321dc8df371abe112630762db574b765c4cfa9e7b99c99ae5030",
+          "bytes": 3061
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_language_13.bddl",
+          "sha256": "d0b0de8087291728bd55e44fbddd6d2519f8757314524b44e7dfab62c9f5dbb3",
+          "bytes": 3086
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_language_14.bddl",
+          "sha256": "cd2dd3c8f2fcde65646d9ef0644d15cb50a6fd9d7b9c19f59f54af642c1aabd7",
+          "bytes": 3116
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_language_15.bddl",
+          "sha256": "1fbeb87879cfeb20976fc1be8dfda095507c479c0752034ce010433eb4ef2419",
+          "bytes": 3048
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_language_16.bddl",
+          "sha256": "4dace8dbe40322feaf5ec8debe66e3bd17efe64f5aa02a610751dc0447a2b4a0",
+          "bytes": 3092
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_language_17.bddl",
+          "sha256": "070ea37ed77a15fb7034d37bc66bd34d9bb5fb03dac9fc63ce76a29cd12d1fb9",
+          "bytes": 3094
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_language_18.bddl",
+          "sha256": "1f39032d8869b0f26095defa572468b0a1e4e0bc4877ca5506bc305441617b43",
+          "bytes": 3098
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_language_19.bddl",
+          "sha256": "ff675b607f7dad6e3636c7502b15ff493b733349be69d322520238c06d448b98",
+          "bytes": 3128
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_language_2.bddl",
+          "sha256": "5561302c6ca0ec83578be37b7ba278a0e88479948470f86bf7ee18d00c644fa2",
+          "bytes": 3103
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_language_20.bddl",
+          "sha256": "c824e814aa0ad9adfea3184771ffa634afef22e679a11a6fc77be0791fe5e9e7",
+          "bytes": 3107
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_language_21.bddl",
+          "sha256": "3a4c45bf9bda62f6d67b024612d467ba543e314032d6c157bc99fe9b1b61044c",
+          "bytes": 3107
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_language_22.bddl",
+          "sha256": "28102845f677a5b513e544fe0c2b5f947aea7dfba4ffc585dc093faf8718aa61",
+          "bytes": 3104
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_language_23.bddl",
+          "sha256": "a3e699c0c05d218e244eb138693801d15d2e89023e1bc1e76971c8bd095cf75d",
+          "bytes": 3061
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_language_24.bddl",
+          "sha256": "995c89e1f3b8edf2fa3380d578d4e37364c64ef990ca927a98107bc2870f1833",
+          "bytes": 3097
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_language_25.bddl",
+          "sha256": "9f1949f78ed6fc5facaf3a96ae79273902c6c9bcd35a991f6976823a6a772250",
+          "bytes": 3087
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_language_26.bddl",
+          "sha256": "c0a266361021c51a5f6e71bf123612659e9b2e717785cb9145cf0214c4dbbc49",
+          "bytes": 3063
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_language_27.bddl",
+          "sha256": "f50be362305f586c5189f8939c5741c8eff8589efb28a18601a45a6bc063031f",
+          "bytes": 3056
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_language_28.bddl",
+          "sha256": "2683703a74ab479496e5e0d51d2691cf30611483f476e6276cce0d0ac9ea8825",
+          "bytes": 3121
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_language_29.bddl",
+          "sha256": "01d5b338cd868d2286dfcac6662821921fac589224784647d556b952f7737c91",
+          "bytes": 3110
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_language_3.bddl",
+          "sha256": "6c1ff1eb244fbe5e3c00f19eff9ccabbfc29804159fa426a6254208024166133",
+          "bytes": 3060
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_language_30.bddl",
+          "sha256": "fa8d951f1924cb83e0dc4fabbd485d4a7f5b01c5aa06225b2ef99802fccf189f",
+          "bytes": 3095
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_language_31.bddl",
+          "sha256": "c01291871129cc098f8fd63ce53816c6cb67009a4df167141edd65a61de9a4ad",
+          "bytes": 3050
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_language_32.bddl",
+          "sha256": "ca451ec144e485e07947b5a1c56ab66db7e90730a19346c2a7902d00cc08c56c",
+          "bytes": 3091
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_language_33.bddl",
+          "sha256": "4123d188febdb225328e6b38764bb314d82b104ffbcbb3d2441a83fe4d932dc1",
+          "bytes": 3060
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_language_34.bddl",
+          "sha256": "a1932b010058ad6901235d5ecd7d6b76522f605c8b95e68deb88c4a5b7119920",
+          "bytes": 3096
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_language_35.bddl",
+          "sha256": "f3c42fecf34669c1899bddff6c877ccf756ffb9ec21b938b21975d041ae53091",
+          "bytes": 3084
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_language_36.bddl",
+          "sha256": "3429b72743ddd2cd38cab04117b5e3cdbb2da18184e29fd414ce7c3544d2b7eb",
+          "bytes": 3057
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_language_37.bddl",
+          "sha256": "47d2e2995152a753dd9a79d377d6184e03bbd31f4687864e8e7989af7720f5f9",
+          "bytes": 3061
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_language_38.bddl",
+          "sha256": "6d3d8e22e30d5555bcc0ae887f0f07b48135ac838e1dc4812534ded5f68faabf",
+          "bytes": 3107
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_language_39.bddl",
+          "sha256": "bdb47b52ba05cb668145dd4c81e21eed53b6c97f1e47dcc78a4afd83e0998cf7",
+          "bytes": 3100
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_language_4.bddl",
+          "sha256": "5234eaea4e4e134653ad5342b138f9d667293e25a5f01b98cf8ead558b2b805b",
+          "bytes": 3090
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_language_40.bddl",
+          "sha256": "7bd7a413ac7903c473e98d65d2fb7d884a0096e6bd9e878b548e2c9c52a0af30",
+          "bytes": 3055
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_language_41.bddl",
+          "sha256": "2a73f9666770d53595dd231c974fb6a41b827bf6457352c8347fa1364a4c7426",
+          "bytes": 3055
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_language_42.bddl",
+          "sha256": "144dd7e575b3292f62b7b371b74e88424f085cf493329b5ae47f421de68fae8f",
+          "bytes": 3060
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_language_43.bddl",
+          "sha256": "4bc20a771399ead5160fbada4977d77a766ef6aa975eb10d3afbffd10dad6a91",
+          "bytes": 3106
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_language_44.bddl",
+          "sha256": "10fa1ac247fe5f09867a8065fbd0a9f8aa7cab615324a252fd2f92342de3e8c2",
+          "bytes": 3105
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_language_45.bddl",
+          "sha256": "d076aa51cba509ebb82a9edb807e98b5c52fa5b477094c2114925b118640e486",
+          "bytes": 3111
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_language_46.bddl",
+          "sha256": "5fb45a853179db9070b0ee7ba4df3318322643dc5e1b96d9d42dd8e1af674404",
+          "bytes": 3111
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_language_47.bddl",
+          "sha256": "7823419a6b9da25d251ba33951f082bb8704bcc0b43e28462e8aafe17398e1ce",
+          "bytes": 3114
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_language_48.bddl",
+          "sha256": "9f8a287d039ca57ba0b6741c269979bcb89be1df2830887285bf635e7f332ea9",
+          "bytes": 3060
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_language_49.bddl",
+          "sha256": "6ce51ad3b443d51d370d2a1e77cecf6e48a9b213f0bc95227c7bc0a7fadf1bbc",
+          "bytes": 3092
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_language_5.bddl",
+          "sha256": "34fefc36be0cb882f0e1ec7fb6e6d5ae9e5de8bc9b9bf71f8c46bf9def58ac47",
+          "bytes": 3099
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_language_50.bddl",
+          "sha256": "063bcb8ef22f9b5a4b099acee9d1e0240f4f4df9023d34b28c5b75cabfd739f9",
+          "bytes": 3061
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_language_6.bddl",
+          "sha256": "cdfc408ff3fab88c863bf36d7bf24c3688c265df120a43a40237c9f0024690aa",
+          "bytes": 3112
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_language_7.bddl",
+          "sha256": "a4bad6b3f47e8675b4953e43db11643584c64967ef14cf4750f2ff1d80adcd0e",
+          "bytes": 3097
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_language_8.bddl",
+          "sha256": "d9068001ab267c4f7ffdaede3f6510a024109a69587809f019464a63e8bb0472",
+          "bytes": 3055
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_language_9.bddl",
+          "sha256": "b1ec8b50666cd4fd135c07c35ebd727ffe84db8d9828a4d5a7ae0e28e192f064",
+          "bytes": 3088
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_language_1.bddl",
+          "sha256": "c3d48ffad218c2d554a17b661669b81552bae8cb82b3381d004f311d19aa4f51",
+          "bytes": 3033
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_language_10.bddl",
+          "sha256": "575af10ef625faa4ae6e376b52ebba7432c4c4d6eb53cf39d6c8f31ea05e44a6",
+          "bytes": 3002
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_language_11.bddl",
+          "sha256": "fd2531424ccf15475869e42e42efe7db0a02c785f74c81f5eb5da6c809d4fbd2",
+          "bytes": 3039
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_language_12.bddl",
+          "sha256": "532200c065d4f6cbb33670dca6c37395f108c38120a71f643e1b03c68c76649b",
+          "bytes": 3048
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_language_13.bddl",
+          "sha256": "61a40c74d4d8a5b0d6b177d5b4c8e673d7bf85e264a096db8fedfd6faaf83374",
+          "bytes": 3030
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_language_14.bddl",
+          "sha256": "156828c8166de8fdc213fba9e198b2b253091c4f8ec508b1c6f7d9d2b279cb0b",
+          "bytes": 3052
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_language_15.bddl",
+          "sha256": "0f1aba1119ed07f04a702ee4fd532adf52aedef7473dbd16f1ac7dd0c6720f77",
+          "bytes": 3055
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_language_16.bddl",
+          "sha256": "c2461a57765deefd5289315bdff8c1f1f1ddf372d3aeb91bbfc3974e49276da9",
+          "bytes": 3024
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_language_17.bddl",
+          "sha256": "d705c330e5809e632a708c907ac1d34a9bb29693f983dd94c4294e08d7491f01",
+          "bytes": 3017
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_language_18.bddl",
+          "sha256": "467e79b80bb3c8234f0c68854c0f69e990c98dfee096c84ebfa6f81267527b0a",
+          "bytes": 3034
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_language_19.bddl",
+          "sha256": "be73699738477093d95405c8f1ad3361174214b304bc599474dd7f79c65f19a7",
+          "bytes": 3070
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_language_2.bddl",
+          "sha256": "b94e8f5786c6ec95d50cef6e3fc5f4f660082d78803c1c0f49c1325b36817eec",
+          "bytes": 3020
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_language_20.bddl",
+          "sha256": "8a9ffb3f2539fe83a822733f54e2a1020a193c3e05fffe7d35dcae8b2adf4645",
+          "bytes": 3036
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_language_21.bddl",
+          "sha256": "74c0eb1c085f493a729983d638d5e5b090fa52cfcf386d9d31310bb3a029d827",
+          "bytes": 3007
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_language_22.bddl",
+          "sha256": "0f9cad69768ac4282646d5aac5c0c3025e4db447a2135f7d207cebd4e901ea26",
+          "bytes": 3036
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_language_23.bddl",
+          "sha256": "4123f6c9e75bca5db186f20c8485981c438138a41f20638aa271bd19285e47e2",
+          "bytes": 3059
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_language_24.bddl",
+          "sha256": "c37fc759a1fc89c078fd5d636ca1932d09d4e2ef1eac1fb668889ca167d728b3",
+          "bytes": 3012
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_language_25.bddl",
+          "sha256": "30ab6fb0facfcf71fa774a70f4a64dd394699d861b9c7ca15488663c620f0cb0",
+          "bytes": 3026
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_language_26.bddl",
+          "sha256": "0d67f15df04587d0d03ff2d80ac092ddae42fc079e37f563108d35f475829abb",
+          "bytes": 3010
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_language_27.bddl",
+          "sha256": "6f7333df29e7ef5a53a2eb528c685145e9b464842213f472c7eb37b8760b7fde",
+          "bytes": 3030
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_language_28.bddl",
+          "sha256": "3bb5786dfc421380c12573faac58ee0bd0c7935b7e1c891aff3d7f67308f0852",
+          "bytes": 3004
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_language_29.bddl",
+          "sha256": "32a4194393e846c989bbf0ac5d8a1c0de44c08479875ba50b9f761e0f4a8eda5",
+          "bytes": 3002
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_language_3.bddl",
+          "sha256": "7c7467ca77d4bb566cf74f0b9083e76f267f8ef54b0795031fd26a5f6ea41d64",
+          "bytes": 2996
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_language_30.bddl",
+          "sha256": "afefe1adaec002c4ffc55c68eabf165ca58f8132f7d82adf81714bb075441ecb",
+          "bytes": 3001
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_language_31.bddl",
+          "sha256": "a47e0c67dceba97063ebe89b62b810cb81a31498be5e7030206cf21db5759181",
+          "bytes": 3046
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_language_32.bddl",
+          "sha256": "59f73134bbf49991918aaf1d0e3ec6a26d6c96f740496d2ab62b52df68eece72",
+          "bytes": 3038
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_language_33.bddl",
+          "sha256": "54a3199bcf70964bf748d14973b54e8fc8ad48a14a86ff8997348a3fd52e7f22",
+          "bytes": 3054
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_language_34.bddl",
+          "sha256": "54c5bd1d5ce341dae3c0bfdef8663b1d7bc37711f33306a4eb676cf931647297",
+          "bytes": 3031
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_language_35.bddl",
+          "sha256": "de167edc565cacd4c26f3fdacc8d77fcc0b5b06ef3f9231afc8ffb12a9bd0372",
+          "bytes": 3001
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_language_36.bddl",
+          "sha256": "c1257167559094d697566aa5a89e9a4a2a60094fbd4f754fe20cd5cd700f1460",
+          "bytes": 3004
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_language_37.bddl",
+          "sha256": "68688521466371961a12895f4d3ea14f244768ab394745174e7b8354929a701b",
+          "bytes": 3066
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_language_38.bddl",
+          "sha256": "c8ca823b44487ece9baca98c5ae6dd9108f4284f85e9ebffe3941c0276d158dd",
+          "bytes": 3004
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_language_39.bddl",
+          "sha256": "54e2f967a4df56d1a6cf025cf9fd65361400b7be86d2cfa2f629a0061864b32e",
+          "bytes": 2998
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_language_4.bddl",
+          "sha256": "e491cb0fe26044a11b8a752e13e935f9b904604d10dfd4d374a9397b847539ce",
+          "bytes": 3004
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_language_40.bddl",
+          "sha256": "263da956c8d85fdfc66bef307496b718b04d682b87429301baccfd1ffbe4db88",
+          "bytes": 3006
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_language_41.bddl",
+          "sha256": "845758a347b3d458eff0b922ab084824ca57801fc5e891c81e34b99a844fac73",
+          "bytes": 2995
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_language_42.bddl",
+          "sha256": "6c4cb8ae6207fedd72ce22634676a0326fb873989c1f4519fb73f65489804290",
+          "bytes": 3014
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_language_43.bddl",
+          "sha256": "c6afdf6d4a387c143b52abcbadc4b5167df56eafd98f4e7ec97ce75e97761d18",
+          "bytes": 3041
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_language_44.bddl",
+          "sha256": "87cbbb5f23765d31ee62ea1dd38dcc6e22cead57dc2c31c667013b9b3e548277",
+          "bytes": 3057
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_language_45.bddl",
+          "sha256": "308f56b8dc8f68a7245c22b2d912aa90848cfe30eb62ddaa40c1b44bafe5a66b",
+          "bytes": 3070
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_language_46.bddl",
+          "sha256": "b6b2bf173f210114a844c298f7335dadaf352a9ae27bb6b3031fbf680adf6dd2",
+          "bytes": 3046
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_language_47.bddl",
+          "sha256": "7ae6f7292c338d4a139f0860faf0ec8e8e18d3bd911404c15b444c81d7cca396",
+          "bytes": 3006
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_language_48.bddl",
+          "sha256": "d8cf5a8b353fb64051c4d80bd556afcdfcef946f026e8b7d67348028e43954ba",
+          "bytes": 3071
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_language_49.bddl",
+          "sha256": "f7ec2f9ba9bc6fc22af5ca357d0d2c865b8c9d2b024bfae3d3012ecc3bd34f6b",
+          "bytes": 3080
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_language_5.bddl",
+          "sha256": "df22a1e792cbdccdb33cba41c35a37656b01a1e2feb88562163221e8ef703535",
+          "bytes": 3094
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_language_50.bddl",
+          "sha256": "f40fa1e1e56a5a92ec686fe69680b0db7856b47a60f36f19e95bbd812c5b272e",
+          "bytes": 3028
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_language_6.bddl",
+          "sha256": "373dd5cb92f490628b1e8126dd09ec11257883b57315481f7f7d161d56432b3a",
+          "bytes": 3064
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_language_7.bddl",
+          "sha256": "b766612de71c183d400351a40a7d8f2d924b4af04aeab0628475711946d56012",
+          "bytes": 3076
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_language_8.bddl",
+          "sha256": "2765fd34deb97cadd5af8c5be9af01f23b1d62518dae891dfff442d42c1e8db0",
+          "bytes": 3056
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_language_9.bddl",
+          "sha256": "9eeeadf8269451d5148adc03dc70b9139d0619e06afeb3770617d5bb42bd0e3e",
+          "bytes": 3068
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_language_1.bddl",
+          "sha256": "0bf4651be7d22c6043ccd00227a25423f8b5802ca7764c7f12749ee72ec491fa",
+          "bytes": 3060
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_language_10.bddl",
+          "sha256": "2bd24dc9f223aed2b98e9ba2959572450f0b921f539abc48e9303d7a26476f62",
+          "bytes": 3023
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_language_11.bddl",
+          "sha256": "0d5d61a643eb93c38f59a180bd565f40586d167b6986a35a94555be4bf1a0071",
+          "bytes": 2997
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_language_12.bddl",
+          "sha256": "4d949fcbea37d49e9fa633e5d9f8f25e2c7499e7a39a0858faf4be1f8a5a5625",
+          "bytes": 3029
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_language_13.bddl",
+          "sha256": "3ba51a64e82e786ac9acc7ac0be2919b9b5f6c0b3633fab6f09b58912979b09b",
+          "bytes": 3002
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_language_14.bddl",
+          "sha256": "71354f4badc3e178cfc124b397359b5ab6631b02254667d60e9d5cf22b15a62b",
+          "bytes": 3030
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_language_15.bddl",
+          "sha256": "66854eac511874b593d675dfd9f152106e962347b0e39886baf29ad2afe99b06",
+          "bytes": 3042
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_language_16.bddl",
+          "sha256": "c00d3eaeac04bd36541193d1d960e8dd8d427a9c022a0afd444030dd3b569a6b",
+          "bytes": 3049
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_language_17.bddl",
+          "sha256": "d4fb8868bed736188dd9dbfe4821a3414912fd071c8f50296174730542a5e0e8",
+          "bytes": 2994
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_language_18.bddl",
+          "sha256": "d8ac9d55c6e6be1abeab1c49db6fedb6aae1510ab180addd45e22a3d3e4e2294",
+          "bytes": 3015
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_language_19.bddl",
+          "sha256": "a6ec9987740e62843c66a757d6d1da4c431826c3cf438fd8a31ef14ae4c4af1a",
+          "bytes": 3047
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_language_2.bddl",
+          "sha256": "8c1f8378d53e2e5acb351e1617d5f8868df5e4d0055077801c83ab5064ca8937",
+          "bytes": 3046
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_language_20.bddl",
+          "sha256": "5878478d9e034e438bc4417f03c0adfd25434696f911c3548f89e729279a9406",
+          "bytes": 3040
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_language_21.bddl",
+          "sha256": "4d5bf32c2a3ad524355b6641ffcb825eea3cfaf892935e87ff8399136d4782f8",
+          "bytes": 3085
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_language_22.bddl",
+          "sha256": "2fc2dc1e3b41c4bbc2043bea1799616fbc94c11f06022a5db884a07ea92bd397",
+          "bytes": 3033
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_language_23.bddl",
+          "sha256": "15a9db2532353c95ab40e713c10caefec723bdb7005c0dca304a9f65b706cf75",
+          "bytes": 3044
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_language_24.bddl",
+          "sha256": "3c51c1ed9186fa2c0544cf9ca534e764a3ad9cc4f1ec8af50bebcd24bc09f31f",
+          "bytes": 3039
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_language_25.bddl",
+          "sha256": "5f9d49cbba71680bfcb78c780616cf20f3a8c67b70609b9abcf158980f724d10",
+          "bytes": 3064
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_language_26.bddl",
+          "sha256": "fe142961ab96346f9281ebbc7fdb2ff7a58475928b5bc79fdc1b670c83b7608e",
+          "bytes": 3086
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_language_27.bddl",
+          "sha256": "e179abd6310486c6c22499d2e3465976c211ed70e021744539fdbacd9296bfc2",
+          "bytes": 2990
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_language_28.bddl",
+          "sha256": "e1deb1e2b4a4929f7495cfb9ca48bd29d644111bab5635a4051b9181fdefa296",
+          "bytes": 3051
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_language_29.bddl",
+          "sha256": "2a3e945c61e5b12ea35e751f59a9fa6b14d58f3f2e6c74d4de1dde0b88c07ead",
+          "bytes": 3016
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_language_3.bddl",
+          "sha256": "10ede73ed99d5040bde801ab2c4f93dffb1eaadf449c5b9e23be53b6b7b356ee",
+          "bytes": 3000
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_language_30.bddl",
+          "sha256": "e6a3bb08214fd3f7eca8649772be8e9fa76df662ba8b14d575e4ab9f807d242e",
+          "bytes": 2991
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_language_31.bddl",
+          "sha256": "2a86989c0749ff4a7301ec363c3ad488b9fa2bf2ce3dc7150ba05bf21459cde9",
+          "bytes": 3070
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_language_32.bddl",
+          "sha256": "e13c5284328a041d7c36cedf5ed5c0e206bac53def576da20705c005f5b53a9b",
+          "bytes": 3048
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_language_33.bddl",
+          "sha256": "a383f6be6a0c4f7d4cef5bba2942ba63fa08c40135c3e7e03d697aec9febeda3",
+          "bytes": 3048
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_language_34.bddl",
+          "sha256": "ec67e0bf4f08f7e7e7ee18bb8e6ae37c318e601bc53e7401393c9dd031d777cc",
+          "bytes": 3009
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_language_35.bddl",
+          "sha256": "ceadd8130e54aeb6ec36f0b25b9b1f461fa1483367cf7acf1e13f561572fbc1e",
+          "bytes": 3049
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_language_36.bddl",
+          "sha256": "9562c40f67f2c6bc295eec5b41fce11d4801032657d706e01328e3fc3f181d16",
+          "bytes": 3047
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_language_37.bddl",
+          "sha256": "e36eb6ddfc686e3d82a241a7e3dc4ecb5616caace630b10bd5996ddc2493a482",
+          "bytes": 3046
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_language_38.bddl",
+          "sha256": "55f404855fec2a0736da745fac850b0715f4dbd2644bbb421b2e3ed6a9845b37",
+          "bytes": 2983
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_language_39.bddl",
+          "sha256": "4625df5ec268ee320b395f2f4a7912da4fa016220858f640d9d1475e3262b259",
+          "bytes": 3008
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_language_4.bddl",
+          "sha256": "c0768fe688dbbe06d260821b4928a2a9506e882c4744860d6a708a18d3966b56",
+          "bytes": 2988
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_language_40.bddl",
+          "sha256": "b8dd250464f78c326cef591d2fd5187fcf7267e2f1df63e27873818057162edb",
+          "bytes": 3064
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_language_41.bddl",
+          "sha256": "478cbb41681cca6689bbe85fc18abc3ef954f280c081a2bf3fe24be9b3b14bca",
+          "bytes": 3031
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_language_42.bddl",
+          "sha256": "d50ab6bcc821c7d0843949c877778f805e207a4a6bd4e78851132e492e545ad7",
+          "bytes": 3066
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_language_43.bddl",
+          "sha256": "1a5c1c97222c39215ccc4e1799c582fb6d6fc80f8ea5bc74cf3e76db30bfd5bd",
+          "bytes": 3027
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_language_44.bddl",
+          "sha256": "83d400263e9810218977b9591e6b9b58edae8c2a73c9e2565f1e29287f3eed4d",
+          "bytes": 3009
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_language_45.bddl",
+          "sha256": "1738a7ecb8cd0af17839875fb7c4521dce35507242fa509b21fcd1410988de29",
+          "bytes": 2990
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_language_46.bddl",
+          "sha256": "d316f4adcefb192afd6ffc931d0906827a427792dd0f7fa6a0c09b5d5a52eb07",
+          "bytes": 3025
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_language_47.bddl",
+          "sha256": "4c18b17f62952ed3a8ff9905471e2a4efc224992ae1fd15de34bfc8d5d0dc535",
+          "bytes": 3046
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_language_48.bddl",
+          "sha256": "0be84f0b24ac90481e3326518e703387ab3a450ef5d0f0d3d9aa388c250305df",
+          "bytes": 3058
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_language_49.bddl",
+          "sha256": "256924f5864d6668a2cb32da82314b9fdac9f0127ad2657ed4aa5038a67b4109",
+          "bytes": 3030
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_language_5.bddl",
+          "sha256": "422adf6117968ccc32e47ccd436a7f9fbb0dd44f1b64e8d2bdfdc1d27dabf657",
+          "bytes": 3050
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_language_50.bddl",
+          "sha256": "6fea04420d94a26416dfaa0383f841f959973dbecba6e6a88c577c3f8dd0e3f0",
+          "bytes": 2998
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_language_6.bddl",
+          "sha256": "ac5774a048bd2e35bd735acc7d62ed68b6231a47773f7354a9e10fec21542165",
+          "bytes": 3036
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_language_7.bddl",
+          "sha256": "7413aa00602a1a848de5afba3ab70ef6309473892649214b485f022a98e2ecd0",
+          "bytes": 3052
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_language_8.bddl",
+          "sha256": "9523802984d7afee6b7b16f7a15dfca6d375f233204966287d5c87c3d949aca4",
+          "bytes": 3026
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_language_9.bddl",
+          "sha256": "1f8ea1f49ca65a0171604bc06a532ecfd316232b8815c3bb1d5691afc4a769ef",
+          "bytes": 3008
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_language_1.bddl",
+          "sha256": "db8ecadc89964d7ba0304b474470844cc22c5e22913198edd5a6ae54ccdd23bb",
+          "bytes": 3067
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_language_10.bddl",
+          "sha256": "4abc329fe53ac303c40e7fb333e1e95c7ca59159031ebc49890b9e8e49ff2a24",
+          "bytes": 3038
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_language_11.bddl",
+          "sha256": "8b8603d0e99b1c341354eb074197a5c4adee81bfbedb554246088635fe06da21",
+          "bytes": 3006
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_language_12.bddl",
+          "sha256": "13499aa63cf10f30fcfe91ffbd483e6fcc3348bfb30f885bfa804977645e052e",
+          "bytes": 3009
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_language_13.bddl",
+          "sha256": "03826c9b4c28f821bbce123baaa515f362e807e0adb0e32537e40586017f9c9a",
+          "bytes": 3005
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_language_14.bddl",
+          "sha256": "7b8cabf1d8848584c4350f49e411e228ec2e62e01093f43e7cf520bb63e13ff9",
+          "bytes": 3040
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_language_15.bddl",
+          "sha256": "812cb98f4d67ce52c5c3299378632f8c444c857030170b66ea5c5811506fd8ba",
+          "bytes": 3008
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_language_16.bddl",
+          "sha256": "582e64e866c3891bef2d591212ecec0c3883233263cac77cc887e6851dbe6f63",
+          "bytes": 3069
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_language_17.bddl",
+          "sha256": "ee13353d7a5a7067c33f8ca06aafb37b8107afcfe2cda44f5450596e84343b0a",
+          "bytes": 3042
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_language_18.bddl",
+          "sha256": "6a2f56fe3a90182b0e2965ffa0c5c0c271888e50eb57ab6828541427a5240592",
+          "bytes": 3007
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_language_19.bddl",
+          "sha256": "3022e696b3021bf1047112326b1f60e58f57d16d7982bc0b93daf3f644cad8aa",
+          "bytes": 2998
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_language_2.bddl",
+          "sha256": "beaeea6a5e0b58b7e1904e75e76ac04942f4b2a709fca076dad05415c85b66f8",
+          "bytes": 3014
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_language_20.bddl",
+          "sha256": "b468b9344f6ba6465ba9f7c1ac81c6ffc195335cfbf8ee06c43f643c1936a1ae",
+          "bytes": 3000
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_language_21.bddl",
+          "sha256": "fafd451447c5142ce709b58feae3f191a664559d15e7b829f1331ffd5066455f",
+          "bytes": 3072
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_language_22.bddl",
+          "sha256": "128f5f148d6a6575bc4bddbc33f6d54ebac48d71610f5ca5e5faf99bf3c900eb",
+          "bytes": 3053
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_language_23.bddl",
+          "sha256": "6720ba9f21d1ebe9e23141499b7bf98712bfacacdf03ea26f7f8838ce62136fd",
+          "bytes": 3032
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_language_24.bddl",
+          "sha256": "0321d35331d500df5ee833f0dd9f96de895cf1d97876b2e360f1b3312fef2940",
+          "bytes": 3049
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_language_25.bddl",
+          "sha256": "009b1f1f518f38add6166d0d28ef9a510dd34ee7a162d93b59b0294923df2e62",
+          "bytes": 3051
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_language_26.bddl",
+          "sha256": "f91585c4c410ccfaa605e9f15b81fe3cc6905902544d3ff4fffe970b8b31c703",
+          "bytes": 3042
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_language_27.bddl",
+          "sha256": "443cc54128c2468d5a3497ec6deaf1c4bd6a763425fd421442d73510b7c4864b",
+          "bytes": 3061
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_language_28.bddl",
+          "sha256": "e5114e920ff04d0c5fd057b5354f8b5a7ade5d8dde025632668260b80f9221e9",
+          "bytes": 3057
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_language_29.bddl",
+          "sha256": "9200d9eeea3807b57f28fef08d7bfb81ecfa601ac8df8525be21866b85b93c18",
+          "bytes": 3020
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_language_3.bddl",
+          "sha256": "6a2f56fe3a90182b0e2965ffa0c5c0c271888e50eb57ab6828541427a5240592",
+          "bytes": 3007
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_language_30.bddl",
+          "sha256": "4388166ebb9dd9e427ccfd2e308891029c2837995f97bc248ff00557a681bf75",
+          "bytes": 3041
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_language_31.bddl",
+          "sha256": "bc725f74377171c690495054ad3bb95db8f74edaf86fe08d881014dafcf1df3a",
+          "bytes": 3072
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_language_32.bddl",
+          "sha256": "61e771478603c1b3909a95113651376496a41e272ab8cdc31f89302d655f1ae7",
+          "bytes": 3031
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_language_33.bddl",
+          "sha256": "f33899b1a78948ddb1bfff2a3acb56ae37a688c5eae4b0e34959324f285174f5",
+          "bytes": 3036
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_language_34.bddl",
+          "sha256": "da9a100994e2a6be1805d86fe713166e9898562f6b37f3dc83cf5dae02108c76",
+          "bytes": 3002
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_language_35.bddl",
+          "sha256": "a2b8b120a7b5c4f54197f472e6ceb7b3d2644bde7b277700dad5ebec1e14045a",
+          "bytes": 3040
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_language_36.bddl",
+          "sha256": "c39892dc4e159c53d4c9f39e66de82a00d3ef1ed62a5c83910a2af67731286df",
+          "bytes": 3040
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_language_37.bddl",
+          "sha256": "08c585abca0333678cc755c741d97739733e30e7760dd404f555cb2d462fc084",
+          "bytes": 3063
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_language_38.bddl",
+          "sha256": "49d284eba37d43eb1ee512fd003204d11d79325551592820413cd21ac13781b2",
+          "bytes": 3046
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_language_39.bddl",
+          "sha256": "f5281d0f622813a4190dc1e39f520f3abcb55edb20db24b47d72959f81fc3230",
+          "bytes": 3040
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_language_4.bddl",
+          "sha256": "4a366abcb4a0c36f9aa0121e102282fb1e46c4b2f8698990a412483d729fb734",
+          "bytes": 3000
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_language_40.bddl",
+          "sha256": "34e868a0246c4cf73894104fa44fd4fb98d9afb5cf8554f0742d0baaa6f9a701",
+          "bytes": 3011
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_language_41.bddl",
+          "sha256": "3bc35f2aeb0315e61bf8c86bebb94cac332a9d605e852148312b3029b9cbf8de",
+          "bytes": 3052
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_language_42.bddl",
+          "sha256": "67ec1c36c48f61ec441272694100c86b860332395c2d956e3a92a0acbe5049b0",
+          "bytes": 3068
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_language_43.bddl",
+          "sha256": "8d1741b6e9230a27eecb8c59763bb0ce90578142d19ab0e31f8efa3842c9c36d",
+          "bytes": 3016
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_language_44.bddl",
+          "sha256": "8b6b1c7676ae69005d81496abbbc82f09751466182a8683f97261170c3af73ef",
+          "bytes": 3055
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_language_45.bddl",
+          "sha256": "3fcca8c14e06d014497e19002b8d2921c79cb8b16a0147ac9ccbcf1fd47155b3",
+          "bytes": 3009
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_language_46.bddl",
+          "sha256": "a98a2c49636bd4836163c2c4060bd686059b8c6d3e2d6079ecbb25ec3912a288",
+          "bytes": 3044
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_language_47.bddl",
+          "sha256": "d7212d842852c85dd0027af224fccf5b4d0c4e4b1aa33ed01b143da80786e4b9",
+          "bytes": 3056
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_language_48.bddl",
+          "sha256": "0983521f5b34e76894b173622d5335a6669ad2702e6df7e40f25ae51c5f29b7e",
+          "bytes": 3084
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_language_49.bddl",
+          "sha256": "6b57099a49e145dec425f7ffadf44d5fc2d7d851cc0de2bf76f87472c5260a8b",
+          "bytes": 3016
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_language_5.bddl",
+          "sha256": "e8e6913e021ec948a51f49b77c4165456df4baed74d9a749945cb035801906cc",
+          "bytes": 3036
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_language_50.bddl",
+          "sha256": "a763a709a9069bd870f1e0bb6afc216e0d80ab2cce78b0de57cfd07b20b66934",
+          "bytes": 3056
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_language_6.bddl",
+          "sha256": "d297010994f0b92a58571c75ecbebc4f023e4f4b5ffed492a04a855bd6f49091",
+          "bytes": 3045
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_language_7.bddl",
+          "sha256": "0c948e6931b31cdb351226d4d35023e2dcc24d8da42e7b1473f7097ad86e112c",
+          "bytes": 3075
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_language_8.bddl",
+          "sha256": "544586d585445ddff7788e99e4ef3b82dbc405a1fbe9121da4be2d4bccfd14d7",
+          "bytes": 3015
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_language_9.bddl",
+          "sha256": "7843fb3f96ec06dba169009c03ac38a3646938a63ab7d2e5044f7522406f9a4c",
+          "bytes": 3041
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_language_1.bddl",
+          "sha256": "ee6c6346239746793a75e6ee88b814011a3cea90c34bb074ceb4e750ae346678",
+          "bytes": 3010
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_language_10.bddl",
+          "sha256": "b41dd4809da8794818002a0b34271db99b57f3c4c6930a2e61f8eb8893b04898",
+          "bytes": 2980
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_language_11.bddl",
+          "sha256": "3ce5f6a53e90b103a6a738ea22999abc915e0fc7ae232866b72257465f030978",
+          "bytes": 2989
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_language_12.bddl",
+          "sha256": "70a38a351af56431b084aca08cb06a5a46f4a750928a026d7e93af3ee7e6bf22",
+          "bytes": 3009
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_language_13.bddl",
+          "sha256": "c7c693f7363108a5236be8167904a5b8eccf5df4f51aa4e5b22ca77def8102dc",
+          "bytes": 2987
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_language_14.bddl",
+          "sha256": "3534f1bea6c06b325c11793560bfe2a4a8b45a8cac8a623f466191b0583c3ab5",
+          "bytes": 3009
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_language_15.bddl",
+          "sha256": "03156ed78f52906a34aaa1c3a720e33582da55461f54e5c33bbd2ddd6909e924",
+          "bytes": 3010
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_language_16.bddl",
+          "sha256": "53721e45e146e68c860d990707dd71006487f25e19f24226e8991ec032e87df1",
+          "bytes": 2985
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_language_17.bddl",
+          "sha256": "798c22d993f4071be1922e50e33b66f1f849a7cc8ba90c72747ef2348c3f9f39",
+          "bytes": 3035
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_language_18.bddl",
+          "sha256": "f11447c9f31fdd312c9348be9560e4b4221d1f5c7d88b3b40e08db152ad9bedf",
+          "bytes": 3037
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_language_19.bddl",
+          "sha256": "a9a167e2cfa41f77b5111d419ca393d5ffb42bf2ce293e764544ccf3ed7e966d",
+          "bytes": 3021
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_language_2.bddl",
+          "sha256": "8b5f00cfb8fb0cd263585ff3cdddfffa4462f738c0d849b4e18045822ede5001",
+          "bytes": 3042
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_language_20.bddl",
+          "sha256": "e43dd352791fdb6996305a03ac11bbe55ea7408bacd3f4d16e9fee24b0b376fd",
+          "bytes": 3001
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_language_21.bddl",
+          "sha256": "6c7946b75b6d90e9ef263acbe8bcf22e9674e8fbe15596cb47fdb163cbe54b60",
+          "bytes": 2994
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_language_22.bddl",
+          "sha256": "adc1bf052cac981fdd45304626af7486daec49e2566577b05c2975b59da1a66c",
+          "bytes": 2979
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_language_23.bddl",
+          "sha256": "c24c6d3f35d315100728a2bc959bda4dd49e25b02b7f8c4876ab5814ea213a44",
+          "bytes": 3015
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_language_24.bddl",
+          "sha256": "aaca0198e1d529f29a807752083ef2b422e834fc7c4e589395c5941fb2a8aa3a",
+          "bytes": 3014
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_language_25.bddl",
+          "sha256": "b793e32235e84c75f6def428e0224972fc955be053c5ea7e7dae960aa1567535",
+          "bytes": 2979
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_language_26.bddl",
+          "sha256": "b13abc2649c2e5e4ffe31dee2dcc7e440c988aade536dbe0cc3214d59f71b103",
+          "bytes": 3003
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_language_27.bddl",
+          "sha256": "de41b1b995d42ada11f94098c4634529e24451f5f947548e42982d8909b571ab",
+          "bytes": 3048
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_language_28.bddl",
+          "sha256": "9a157d0e8940fd41fb1e3506f717ec16ffc41226fc939b0160525768611c4408",
+          "bytes": 3013
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_language_29.bddl",
+          "sha256": "c601a66fb2098c8e9cf743794ed109e60972e6853c753514fc194a692ed7e970",
+          "bytes": 2974
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_language_3.bddl",
+          "sha256": "b553f9159cb8b726696cb31e2c1748e5c479781b719c05293ed8a0e587751180",
+          "bytes": 2975
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_language_30.bddl",
+          "sha256": "d84adf275d8e429ae4492f851205ee7e87df69e96e7d3a7c62cf781e44697af6",
+          "bytes": 3004
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_language_31.bddl",
+          "sha256": "50c7ba05cd2d7f857f1ea97dbcaa127da3ba4a2fb2c122c97d4006291ea34b11",
+          "bytes": 3047
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_language_32.bddl",
+          "sha256": "c2bba8e5f064cf5b3b6cc228b3aab025760ef8395218e3b10899c250bafb14d3",
+          "bytes": 3008
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_language_33.bddl",
+          "sha256": "971275c38bfd4228d6f4c89550a197034e17a8d732289237895123186797ce3e",
+          "bytes": 2983
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_language_34.bddl",
+          "sha256": "4de46d428856ba37ab367c156964cdc80e88f3141feb514f9fe6f2fe3a34ae29",
+          "bytes": 3012
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_language_35.bddl",
+          "sha256": "e1076edb5c3c78b393386de11538d7f62c847ceb73b33250c7c4c57ae8fe4803",
+          "bytes": 3024
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_language_36.bddl",
+          "sha256": "8abbb49fec1e58fd316e37d409dde0e79aadb5fec72202657f35331610e5be39",
+          "bytes": 3004
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_language_37.bddl",
+          "sha256": "97cb73cb2e1085719d2829b488369455193765d8793a9b85ae1630bdd08cbf9b",
+          "bytes": 3016
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_language_38.bddl",
+          "sha256": "26ee3dead8225c4fbd7c2763df12df3520e7233888f0beae7ecadb3ba5458074",
+          "bytes": 2978
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_language_39.bddl",
+          "sha256": "5abe44ada8fa89eb3454f0a2a5ac74d415dbcaba4b98c780037a80a452d8ce4e",
+          "bytes": 2987
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_language_4.bddl",
+          "sha256": "b24de974bc664eeb84ded0dfa3e5c7a39439c6a58ad52f57aad03f50f06f0753",
+          "bytes": 3008
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_language_40.bddl",
+          "sha256": "31d33e433a634cb91277ad3db19f5b1cccd864b1b87f46c105c2b42cb67fac4b",
+          "bytes": 3038
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_language_41.bddl",
+          "sha256": "8f8f68c4415e9e989db0a8fff9d4b0593412a620454651d051a50134ddf4ee10",
+          "bytes": 3009
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_language_42.bddl",
+          "sha256": "f555cff8aecaa3d9742e22e17b6205fc77a25efd497685a223a78492b463b448",
+          "bytes": 2974
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_language_43.bddl",
+          "sha256": "67fb84811cf87df805f81e165255570210d594cdc00cb4c182d6dc1ebf14b55d",
+          "bytes": 3020
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_language_44.bddl",
+          "sha256": "5148017e4c789d342a9b5b94ce103b22fb30127120df162bb720a04865d6b3e6",
+          "bytes": 2972
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_language_45.bddl",
+          "sha256": "741e58b20d251594604dde62a9a8a58f30d8fec2a82344a93d2acc701ce9d765",
+          "bytes": 2975
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_language_46.bddl",
+          "sha256": "056554a55efec9ba2ce3f24434eaabb84460ff62d5d3dbcb02b97840a10796cc",
+          "bytes": 3033
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_language_47.bddl",
+          "sha256": "1ed8c03308be79053fd28dc181ba27516b2c0b46bfb26cb1bcbf1789f1e2876a",
+          "bytes": 2985
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_language_48.bddl",
+          "sha256": "3d7bb9bb68ff76c042d6210c58344a8bc5fbde3ba947a61679057a65bfae0f38",
+          "bytes": 3012
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_language_49.bddl",
+          "sha256": "de770856dd1bd23c6a5468a3c40b594dcd73d9656419ca9cd20ebbeeecdc9ec3",
+          "bytes": 3010
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_language_5.bddl",
+          "sha256": "1c5f635d139d6b0337f8d7a8c1ebab1cd0c811ec771d434be89a45083cfb1366",
+          "bytes": 2972
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_language_50.bddl",
+          "sha256": "852d0b1deb806afba899e0f4596c40647ab5070ef52e12db9fd98a6c05d822c6",
+          "bytes": 3006
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_language_6.bddl",
+          "sha256": "0e8ba901b6efe1a4a795829de7cc3d53bef0064f6b37cedb4285f69acbd76c54",
+          "bytes": 3053
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_language_7.bddl",
+          "sha256": "562ca1bc6e06fa945184917647f478dce877656928c92ce981437793e233894b",
+          "bytes": 3050
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_language_8.bddl",
+          "sha256": "218d2345f47a085678eee413e1e1facb6a688d79756d497e52359e2e9e62a7a6",
+          "bytes": 3004
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_language_9.bddl",
+          "sha256": "e5952e1daa038fd8fdf9688d10ed9ad7d7f0bff627f4746aa1ef657e4083a36f",
+          "bytes": 3017
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_language_1.bddl",
+          "sha256": "6699abe02780057aecc190b3ca8c76b7d6ffd18081f6d82c931afae77ddf8c54",
+          "bytes": 2980
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_language_10.bddl",
+          "sha256": "0f81808cc58dc3c5dccd30a3cf22c1901bdc81041817f5d33aa26dce88c88e8d",
+          "bytes": 3043
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_language_11.bddl",
+          "sha256": "a7096fbbaf824a057e61c36b3c61390dec568fd31c38c5f2f55287303c8b5c98",
+          "bytes": 3049
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_language_12.bddl",
+          "sha256": "5864638556ebcb85dac600ee1ccf6d01ef272e156c12b51462192d5ad598789c",
+          "bytes": 3022
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_language_13.bddl",
+          "sha256": "991e4e27b3d47a9440179193a8636607a0b9d80984f8ad44205b52c7fadfa1ac",
+          "bytes": 3040
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_language_14.bddl",
+          "sha256": "b27d49af0756fd4531f0cf8f9d94d486d8b858b4a9202a80b1406be612adf1a5",
+          "bytes": 3040
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_language_15.bddl",
+          "sha256": "dad6d8ccb952ebd486dede44a232cce4b89b7bd8bc77d9ada12800e8906701d4",
+          "bytes": 2990
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_language_16.bddl",
+          "sha256": "6568cc3128c6f2d4235e0b49c152ea2b29ddb0b2c0228ff7f0aa9bc37e0393c1",
+          "bytes": 3018
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_language_17.bddl",
+          "sha256": "0353f056db87019e0d54795977d36154540489200b5800e00c74cd94b5023ae6",
+          "bytes": 3020
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_language_18.bddl",
+          "sha256": "817974d82b14da99eba085e196174134d10446d6315d01724544a46851ecb280",
+          "bytes": 2987
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_language_19.bddl",
+          "sha256": "aa3ea1d209a5bdd5c5547ae2b475c4ad10b0ee625fe2c702bcd0ee8eb9f6fa4f",
+          "bytes": 3014
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_language_2.bddl",
+          "sha256": "1d38866c32b5e33c4133b3310ceb1f20ca7ce7f359116233e730d3ad7a74b972",
+          "bytes": 2986
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_language_20.bddl",
+          "sha256": "d8c7abb29f6082a1d88875488babd31ae52b230e51a83009faff02fa08c07c59",
+          "bytes": 2981
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_language_21.bddl",
+          "sha256": "9d7acce69eb01bb1d18d10565e5c57fd29ecd4d488690036cd87aff7af5aed9f",
+          "bytes": 2997
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_language_22.bddl",
+          "sha256": "354d446916a4f8a8b045d49df70b751adfb91660901ace81495f909ab8f81a6a",
+          "bytes": 3018
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_language_23.bddl",
+          "sha256": "4809fe983c4217dbc6b5999d66619aa802c4a461819456a8b20ec5142f4b1b49",
+          "bytes": 2982
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_language_24.bddl",
+          "sha256": "411ab5f4b7ae85bbb6739c2aa4c6a1e150a0d091cc307d1865619b608d0c7795",
+          "bytes": 2977
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_language_25.bddl",
+          "sha256": "411ab5f4b7ae85bbb6739c2aa4c6a1e150a0d091cc307d1865619b608d0c7795",
+          "bytes": 2977
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_language_26.bddl",
+          "sha256": "c60806178f0b40d0e46efadea20d7b44131132d23637e77078f97cf046ca9615",
+          "bytes": 3039
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_language_27.bddl",
+          "sha256": "ea33a1130a3a0143aaff95afd3d1b45e0dfa8e9a9690c97384f69252ce8ea6fe",
+          "bytes": 3043
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_language_28.bddl",
+          "sha256": "000dadbcd765a61541cf6424c13bb672f2d095cd8774556072eb2a22f0373d75",
+          "bytes": 3049
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_language_29.bddl",
+          "sha256": "17604a02cdd07abdd463927c80d91809d8156ed6fca2f4f0474a606ee1452b5e",
+          "bytes": 3016
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_language_3.bddl",
+          "sha256": "f658c17923bbb62060db8be48e063a662b514ce8a9ea152599cb7e2cd1c5c832",
+          "bytes": 2975
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_language_30.bddl",
+          "sha256": "39131d24d497011fc52bcb7d5a62effdb1da7f2fe92eea008bbad8ba216a67e4",
+          "bytes": 3008
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_language_31.bddl",
+          "sha256": "17238364f4ac5dd12cf51b332c7787856cfeb56f2a2b9b784e9be483641a9ec3",
+          "bytes": 3048
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_language_32.bddl",
+          "sha256": "12d98b3e23c08f2c4fe020d94f82d48fb8c3f322169e41185a0f849acc051610",
+          "bytes": 2977
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_language_33.bddl",
+          "sha256": "89872d856703a5f8d6f599f9a23232111a8bfa94e3f59894d094122223eb78a0",
+          "bytes": 3022
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_language_34.bddl",
+          "sha256": "7d276e3bcaa524233104a8260324868acae0427ff23e9a27cad64b29ac159777",
+          "bytes": 3020
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_language_35.bddl",
+          "sha256": "dffcc78413e9ac8fe10a38b4434abe5e9cfdefb9e0d7d7fb5c878e77e195670a",
+          "bytes": 3013
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_language_36.bddl",
+          "sha256": "a7054cc4818cf8efff2fa2c5c6c2e1fb41debd1d8c8824adba512f05543b6307",
+          "bytes": 3016
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_language_37.bddl",
+          "sha256": "e41c27f88cd08288fbc4aedc7fd7cc461ac0934dc0c123f2be77e60777cac6de",
+          "bytes": 2989
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_language_38.bddl",
+          "sha256": "7a1f320c5e540f4dccaf862eb17badc7ee450a1e2b248510165d7f7a42cb8206",
+          "bytes": 3027
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_language_39.bddl",
+          "sha256": "b8b4dbf98bd4212735d1c9824da7b0dd171f0bc4540739e3a439ece41309528f",
+          "bytes": 3038
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_language_4.bddl",
+          "sha256": "979fb254ed39bf2913753621fb45cb86255415a5a68cf057caa893bc5a5f51a6",
+          "bytes": 2975
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_language_40.bddl",
+          "sha256": "4b265b516be2e1826aa3573cf5eaf3b5cb7ef3c17f005ec1bf4a2c33d487e6ad",
+          "bytes": 2974
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_language_41.bddl",
+          "sha256": "2803ec72586ddec5d4c8fbe2614ec5351a426e84826b542c1a84d5950927be34",
+          "bytes": 3053
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_language_42.bddl",
+          "sha256": "882dee76c8a1999399ad06ed776d7808674be02c6e1ba9833b8a3b57c67add1a",
+          "bytes": 3017
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_language_43.bddl",
+          "sha256": "f4268bf7ca2872fdc5cad4cc2091c982fa833626fb5114aa5f74d5ebf2b56c8c",
+          "bytes": 3028
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_language_44.bddl",
+          "sha256": "3932310613f1524729e22fdcb91f2ae2cd7407f0ea2dbbbd98620ceb03ea2751",
+          "bytes": 3035
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_language_45.bddl",
+          "sha256": "96ab12883bc3fcce38b7603c9776da537c2b768aaf7c35c61e6b29fc33571a9a",
+          "bytes": 3035
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_language_46.bddl",
+          "sha256": "65728bf27a9e0980104889c296eec508a1b638558fd7057ab8e61baf1ba3d1b2",
+          "bytes": 3023
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_language_47.bddl",
+          "sha256": "3808fa52e64936d1b51881b19940fdc971377acc59037f4c1c4fe8bfcc74144c",
+          "bytes": 2974
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_language_48.bddl",
+          "sha256": "63a37f3e10710b1f60d6d23cf1e74619651770393c844e04ebed19cc00fe23db",
+          "bytes": 2979
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_language_49.bddl",
+          "sha256": "f8140d49ee79725f4b7cff556309b2ad71b60cb01cc06a3b6e41de3791f2f32b",
+          "bytes": 3057
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_language_5.bddl",
+          "sha256": "7fda67b1ac96c643424c0e65f45995ea7b402c2d2e2b9a0468654bbb6797399b",
+          "bytes": 2983
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_language_50.bddl",
+          "sha256": "df3c5420c8216147d91dedf2233353b1dcd20ca17ea54f626aef1bc6ff4fe10c",
+          "bytes": 3012
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_language_6.bddl",
+          "sha256": "648d15d5eff6133d58c28a72d2c4b2b29e11a238d83c664522cb31b20e5555ca",
+          "bytes": 3032
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_language_7.bddl",
+          "sha256": "8929767172e550d197c6a3853a8237fd7711d3af410ce96ace85477b67ad65a9",
+          "bytes": 3021
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_language_8.bddl",
+          "sha256": "f7120484782d9b659d428f998455b5e066419785e65bf1ba39d0ef77ab78ccdb",
+          "bytes": 3018
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_language_9.bddl",
+          "sha256": "3e7cf374559900fe519148f8dc648d38aa7d28d044bd5c214583ad602c87ed2d",
+          "bytes": 3044
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_language_1.bddl",
+          "sha256": "542272516e5d827230d2fb5540fcfa70bacb126b39127d8d12aa44aff5565701",
+          "bytes": 3032
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_language_10.bddl",
+          "sha256": "6ff84a5d8a1fef05897dfb21c7e40588ac463a801d5b096b7320e0897a57b0a0",
+          "bytes": 3016
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_language_11.bddl",
+          "sha256": "a01adba8742205790cf8f34c3099e677ae1f03cf93938342a2c1d4fc53f1610a",
+          "bytes": 3020
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_language_12.bddl",
+          "sha256": "dc9916d387ee87eb9ced445fa02f78d9679344e3c6026e26ec7b4b26bfe08b2b",
+          "bytes": 2982
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_language_13.bddl",
+          "sha256": "88509227fee83e245b54eaf4bddcd6e55c38864d7ed95a17769006c3b9772cd0",
+          "bytes": 3018
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_language_14.bddl",
+          "sha256": "5f591117c391a300726cbdc5e9d3bc8ec438a1936a017c18c213b95aaf789460",
+          "bytes": 3013
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_language_15.bddl",
+          "sha256": "eb464b4a1bfc285c9e5b4a71734847b136f4a2ffced14dab3b5347625b6dfbe9",
+          "bytes": 3034
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_language_16.bddl",
+          "sha256": "e0233aa581e43bd219ec839f824e8598f231786786ef1deb7e770f839bd20134",
+          "bytes": 3029
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_language_17.bddl",
+          "sha256": "83b19d33abc02d2110ff8d8ede13495aaca892237246c64c791a551f367435f3",
+          "bytes": 3059
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_language_18.bddl",
+          "sha256": "29b223d4d544486de5bb2f9c28023bb33c002aae4bffd1c2bac1c3ab6e549ec5",
+          "bytes": 3017
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_language_19.bddl",
+          "sha256": "dda3bad468b249214e1e26a25b9619ab1bbafc2ee83237dc32ffb8c31547b4b9",
+          "bytes": 3019
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_language_2.bddl",
+          "sha256": "649ee57300e3d211cf3dca42e2ff1ce566d5ed7356012f3427d1cf9fc45d4d1c",
+          "bytes": 3022
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_language_20.bddl",
+          "sha256": "0d27b4572decd01151193bfd0c40693d9b40695c07e01bacc6ecda27158fb4a6",
+          "bytes": 2988
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_language_21.bddl",
+          "sha256": "c79ad35f90989be3f1fa4cc841e66a40fc6ca8be0d8a7c677138dcbf86dc3f61",
+          "bytes": 2987
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_language_22.bddl",
+          "sha256": "03d44cad1d9e97c481502df37b367b45ea0c928daeb721c1d785a41d504ef520",
+          "bytes": 3063
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_language_23.bddl",
+          "sha256": "d71d6b68465cacf318358e7416566ca55038e2e74eaca4c911428e40cc055f05",
+          "bytes": 2987
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_language_24.bddl",
+          "sha256": "d5f25503fd43f405921444688e5b48b83da5f440faf2968d318a92894c36f3b2",
+          "bytes": 3024
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_language_25.bddl",
+          "sha256": "68ea9f9ded040eb8e5802b6ce155d1ba685d1d059884549dc5533fb30ab5da7a",
+          "bytes": 3018
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_language_26.bddl",
+          "sha256": "16df03c2b3c410d18e95d448ae1713b243ceaa0cd20645b7ff19a042e7ec7ae7",
+          "bytes": 3020
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_language_27.bddl",
+          "sha256": "d11d90fa2df4d06b490366950523dc7cc34f335189b8aad9ae5729ba5d9a03a0",
+          "bytes": 3029
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_language_28.bddl",
+          "sha256": "7758401cc09ea8228603de373b7860e51623911da286b0e02e526498ba3e0a61",
+          "bytes": 3014
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_language_29.bddl",
+          "sha256": "4ed990effa9e1893a83fff82fe709a7d96e70acbb473238e108ced1a708d4f3c",
+          "bytes": 3023
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_language_3.bddl",
+          "sha256": "8ae1fdc5f265f83537d63904231aa76049dbdbed99fbc3047ab8d11355e7b9f6",
+          "bytes": 3018
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_language_30.bddl",
+          "sha256": "e3d47f248a61379b6ef83795018277081012dac093f944502b0ed37e55a28b6a",
+          "bytes": 3049
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_language_31.bddl",
+          "sha256": "a084cba106a26b97f212736f94cf1a6c222d2ce0b5ecfdd10c41ea1e431b46b5",
+          "bytes": 3019
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_language_32.bddl",
+          "sha256": "d45676d53c9aad53dfa5fdbcdb8406078ebac518c32674340a23a634c0d84787",
+          "bytes": 3076
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_language_33.bddl",
+          "sha256": "692ab67e7e45f318870e9753f44a374268dd605faeb8343d8a13a5933ca15ea9",
+          "bytes": 2986
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_language_34.bddl",
+          "sha256": "22b3b6d10f716a8116f8db59866d7b4356744d80f330451b05c57f4cd1a5c792",
+          "bytes": 3020
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_language_35.bddl",
+          "sha256": "7fb176c0f82e375a189462ce9631346c2746b242ea45802233d3c40b461fdb0e",
+          "bytes": 3020
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_language_36.bddl",
+          "sha256": "f8db4ea96bf7e4821a2f91d43eb9f2592c9f1390b4f868f0d7631c871db055c3",
+          "bytes": 3029
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_language_37.bddl",
+          "sha256": "5c29d5b54f0782fd09a60025a27b0c24fcbe6bb61335e66c25ba8f7c5354095e",
+          "bytes": 3037
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_language_38.bddl",
+          "sha256": "3a7fca0bff1931d86b6374dc4346ff5ba652e058a6411ca66daed7ec6d3be42c",
+          "bytes": 3017
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_language_39.bddl",
+          "sha256": "04afca69e82fb1a76a69a9cc7a4cfbf7fdab11dd8e7402a444bc3f666223424a",
+          "bytes": 2985
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_language_4.bddl",
+          "sha256": "cffdcc37476c9070f941298939a7abd9f5ab6d57d92317bd4f0e4b3fa37e3035",
+          "bytes": 3009
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_language_40.bddl",
+          "sha256": "999a3f69c2e4167c8a94a2b4c880c35148a8517131ddb90dac4f1ff95671280a",
+          "bytes": 2985
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_language_41.bddl",
+          "sha256": "a496f2753407d784a99fc40e5e200bee66eb3714ab33710f8782616e6b144562",
+          "bytes": 3019
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_language_42.bddl",
+          "sha256": "81b660762accab92b6121e92116c866e2914988020f8137a8370ab011a71f4b7",
+          "bytes": 2984
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_language_43.bddl",
+          "sha256": "910c74ab8b5e6984f05df25d24c188767e7e5f14ad71c4a5c5ce4f63791a92a3",
+          "bytes": 2983
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_language_44.bddl",
+          "sha256": "7fc20da61a32c45351616929c36a7f62db0fc2e89809ff6e84a9157943bf50d4",
+          "bytes": 2991
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_language_45.bddl",
+          "sha256": "fbde49c1e2427f929e41a40e68483f659e085d5371c614be7b72ebc302f45d15",
+          "bytes": 3033
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_language_46.bddl",
+          "sha256": "37faa2a8bae73dbcc9a4be9ce0265f0e574b540e52b95d6ab8c0c44077ed91a5",
+          "bytes": 2984
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_language_47.bddl",
+          "sha256": "f371f4ea870b252e58fa7ee0a440db9cf6656a4a0c5edddd7e88c1dda35ca8da",
+          "bytes": 2990
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_language_48.bddl",
+          "sha256": "21325efd464dc2b2abd403108a3b4c441b2e0fd99d9605b7515fb83af5f299ef",
+          "bytes": 2983
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_language_49.bddl",
+          "sha256": "d0bfb80080239b2cc8132227f06cd5067a894b719bec61a1bffd1eac1a0bedcc",
+          "bytes": 2982
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_language_5.bddl",
+          "sha256": "b5dbc4c8ad98accc34007ec86f256d1013615346bc83110cfa3f35f6526af0e7",
+          "bytes": 3013
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_language_50.bddl",
+          "sha256": "cb2916882a111f0a13ddc252ae22311cf8fc1b63bda3a355b5732490688bef50",
+          "bytes": 2984
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_language_6.bddl",
+          "sha256": "eb9ffef4717e2cef250f5c38b2e09d7f1a5969616cbce6ed45fbf0008b411a01",
+          "bytes": 2984
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_language_7.bddl",
+          "sha256": "c8751c2b39d0abc7b8b67feb950fa96dc7478cd5c95abe2b228f3b5fea051806",
+          "bytes": 3023
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_language_8.bddl",
+          "sha256": "4af91c080595f1600865927d838ce0aebf8a36f698c71485472aea62bfd6aaae",
+          "bytes": 3010
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_language_9.bddl",
+          "sha256": "51a3347855acc0f82edbb1a4d7fed67e6c3f9812b4e5aaaa85e162c52297688e",
+          "bytes": 3018
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_language_1.bddl",
+          "sha256": "14a3142cd92b0f4319ce680d270f6b7306cfa06fa987e5f09b2a561591f49ece",
+          "bytes": 3010
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_language_10.bddl",
+          "sha256": "9a1a40ad36dfb40b854f09976f8d93df64e872fc2cb20a437b53c1f1d43139e6",
+          "bytes": 3047
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_language_11.bddl",
+          "sha256": "5f17bdc9fa229d592f291f5b58a88ee5eacf5c74f1800c7ebcfcc39c0b9ff2e9",
+          "bytes": 2992
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_language_12.bddl",
+          "sha256": "e4651baeaf3a0f1bb86a3287af9fa596ae01a55c0c399e246f500fac283c28a8",
+          "bytes": 3029
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_language_13.bddl",
+          "sha256": "bf2f93b35195c0ec9d0bbb80c3974879fb5717e6ab0c816d685bcd7632427b28",
+          "bytes": 3039
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_language_14.bddl",
+          "sha256": "7c5abe48836a3150df1cff41d087209e0bcfcf94ef8eb39d21555ed1a963cb31",
+          "bytes": 3032
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_language_15.bddl",
+          "sha256": "5f2e1d395f61ccd076f13ef71c9d40c97994151c9e3aa4e8ddf54ffe94f388e4",
+          "bytes": 3036
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_language_16.bddl",
+          "sha256": "848b22804c5a9ba1b6622c5506f8b38de60ba199f4478cef2166a89e08ce7416",
+          "bytes": 3032
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_language_17.bddl",
+          "sha256": "5ec403883b6fd28f4eaf46bef42cd30c54ea22605910fa9c378d78ea474e9512",
+          "bytes": 3028
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_language_18.bddl",
+          "sha256": "607b3cab913117440a3433ead4cc0e7ee76377af2b0c88a761943ea84373b651",
+          "bytes": 3028
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_language_19.bddl",
+          "sha256": "03270a87d4d9846e8e49729fa058aee596bfe5b1142365db3c2a946d2cde464e",
+          "bytes": 3035
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_language_2.bddl",
+          "sha256": "bb9bead8916257a24ebe5dd7656af4433e753395666b212590203a9aa5eae6ec",
+          "bytes": 3038
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_language_20.bddl",
+          "sha256": "047f9a073d5132b939f4d09e7ca24a75312381c6bde494dd3fff7d9dfaa10741",
+          "bytes": 3041
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_language_21.bddl",
+          "sha256": "3fe49a43695b5e77bc623428bb7e3b54ae5958ad19d63ac77e0f94fd942580f7",
+          "bytes": 2991
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_language_22.bddl",
+          "sha256": "bf42fb0e0295c73e0e8e5ff816a3739d7f68a8f08777de84d61275c97357f939",
+          "bytes": 2988
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_language_23.bddl",
+          "sha256": "4347dafcd14d5fdb9279067989709ca404fb28d87965b7ed1a04d5787a52e1d4",
+          "bytes": 3068
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_language_24.bddl",
+          "sha256": "a05917c33a8050a2fdb39b2ccd05ec24d826e6bb7e29449a8ff5a0c984ec1bf3",
+          "bytes": 3033
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_language_25.bddl",
+          "sha256": "74971a6479f727ac48826c40d270493191452dbca78c9376c143b98b3ae72ed4",
+          "bytes": 3088
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_language_26.bddl",
+          "sha256": "ae9deebf7b58fb20b1f1b562dafcf35451119255597764a4bac5f780da314908",
+          "bytes": 2993
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_language_27.bddl",
+          "sha256": "d6a9abe241392bce2576623ab51a9fe26f6fca7d4b32b58f2a71bff2e153d6b4",
+          "bytes": 2991
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_language_28.bddl",
+          "sha256": "9178addb5906e0f8a1e24e2c91b151af8aba7d544b6726dcc29f69876a72e42a",
+          "bytes": 3037
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_language_29.bddl",
+          "sha256": "236ef15e2b7edd215afcd1949bb56f60f5663d610b4651155a580c25d1aadc39",
+          "bytes": 2984
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_language_3.bddl",
+          "sha256": "b540541bafa1069a5585b4f8798bc8b0b5beca4a0dfeb1630a3a10793f06934e",
+          "bytes": 2984
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_language_30.bddl",
+          "sha256": "11aa7a3b3653bf79be18b61e67e270f6f1253a61103d06615e2646e4467d0ed5",
+          "bytes": 2992
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_language_31.bddl",
+          "sha256": "e6185368818d31f9d621e7d3d5b290b10d6d5dfe1b7f9ad98500a3c1d2cf6255",
+          "bytes": 2993
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_language_32.bddl",
+          "sha256": "44f5951d3c6905ead50149c1b73f4c36674b22fee53e86a92bff826ae50fd53f",
+          "bytes": 3070
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_language_33.bddl",
+          "sha256": "50594c64bd49625109fa3c1682f15a282b43047f060f810f074b31ea818c160a",
+          "bytes": 3026
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_language_34.bddl",
+          "sha256": "96eae121a28bf4bb6ab7edfc3a4da32da592adea3dcc8350ba3272ad2de2753a",
+          "bytes": 3003
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_language_35.bddl",
+          "sha256": "7dfe7f6351fb4ad14aa21f0a8b0f1d8f1cbd95b52f665923f3b585279a05c365",
+          "bytes": 3039
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_language_36.bddl",
+          "sha256": "b4bef9397ccf171b733243fa39f312be994eeaac3317fdd3c9b48f2e2279f542",
+          "bytes": 3032
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_language_37.bddl",
+          "sha256": "5554a75d927fc7010d7d9ae1dd3f7577eb58e89b16b47057693ff9c55775a2da",
+          "bytes": 2994
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_language_38.bddl",
+          "sha256": "3f7dfcbd13376da7f3c620a531391ac83799fcb450b1175336cede2959df585f",
+          "bytes": 2994
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_language_39.bddl",
+          "sha256": "25c94c9b4e3302e41790eab38e864650b849b3fe59f2be9389471eb8b9026008",
+          "bytes": 3099
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_language_4.bddl",
+          "sha256": "f4104a637a72f0d26396f57cffe601c26bfd2e2f92a08dafa8ba67a8a728b48b",
+          "bytes": 3044
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_language_40.bddl",
+          "sha256": "c8532a16cc999a305f9b6f55b4817efd76c6b34ee5989ed8c517acaee19bf749",
+          "bytes": 3025
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_language_41.bddl",
+          "sha256": "58e3efd34fcfed6efac650e80e18e03119a249ac1ac576ac8e5cc7e5d3704fae",
+          "bytes": 2995
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_language_42.bddl",
+          "sha256": "c6c1423b7abe2e49113646b48feca219b48b88b767db462d68367d523c9f0d02",
+          "bytes": 3006
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_language_43.bddl",
+          "sha256": "43104b080b6fff7d9e6f2f9db0faf0b00f25222568ed068b7a5333294d485bda",
+          "bytes": 3003
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_language_44.bddl",
+          "sha256": "3e995c6a3bfd4fafeebdb77d16da5ba8168c2a62faedd57db508bbdca200c416",
+          "bytes": 3075
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_language_45.bddl",
+          "sha256": "61c008541b7ed2c16c1a4e2f2241080326bc463493603213805d50bed77562ab",
+          "bytes": 3052
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_language_46.bddl",
+          "sha256": "b2fa98750c642b617530d6c509cdba7fb44ffe4eaf2f5d0ee402cdce41c740b7",
+          "bytes": 3033
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_language_47.bddl",
+          "sha256": "9b931570d879dddfcb3e4cfd1a8574e53b3622fdd0005cf26eadc1f03a3e1a73",
+          "bytes": 3034
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_language_48.bddl",
+          "sha256": "56c1aa0f1df7ffbd95f5ef52d24e2852c7017dbd827c8d39b5bd7a6f8c5ca7c2",
+          "bytes": 3022
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_language_49.bddl",
+          "sha256": "3e59784af6ee5f60ed6de454e1d2daeee266b40168c1dec62114dc6ecfb3d345",
+          "bytes": 3023
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_language_5.bddl",
+          "sha256": "c3d22c19eb03b074f335020b073f7a0f764d6f8ba2fcc71073606a7cb8639997",
+          "bytes": 3034
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_language_50.bddl",
+          "sha256": "8e4857bb7c0b596509fa35f7990e9c8a10da3bdf9b1ba2db3fa3a41659348118",
+          "bytes": 3045
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_language_6.bddl",
+          "sha256": "4af08b9801b554cb4a693c638e123f12151274f27c14becebd7e5de4566d10f6",
+          "bytes": 3002
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_language_7.bddl",
+          "sha256": "8bad6d97f3fb84eff167bf33594a5dd49dddd41731037d54cbcc9e3ba33693a5",
+          "bytes": 3031
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_language_8.bddl",
+          "sha256": "1df0edcab6264a7916fd65108bbcf2558617a42b325cd45331c35d819ff568e5",
+          "bytes": 3037
+        },
+        {
+          "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_language_9.bddl",
+          "sha256": "93471f1af7af4e62971be85cd4a6aa9e916a2741a174b6d01f6242d884860610",
+          "bytes": 3000
+        }
+      ]
+    },
+    "g339_panel_files": {
+      "count": 30,
+      "combined_sha256": "1a98cc4a053ad1c8d86056529442c6b75ec1ffe1dfdc79e3254f3553b272a077",
+      "files": [
+        {
+          "path": "/SSD/dl_imp_vla/rt/g339/pibcallSp_Langu_sc5000_t1002.json",
+          "sha256": "e95cd638b6d5f9ef7db46faa05b2dda1bc0ff9f14091d237288e8935ed6d9caf",
+          "bytes": 12644
+        },
+        {
+          "path": "/SSD/dl_imp_vla/rt/g339/pibcallSp_Langu_sc5000_t1009.json",
+          "sha256": "f033d55118feaa78be8040c3998579488ef312be14098f4071f084705bc38120",
+          "bytes": 12362
+        },
+        {
+          "path": "/SSD/dl_imp_vla/rt/g339/pibcallSp_Langu_sc5000_t1017.json",
+          "sha256": "807b1e103bf4bdcd4124e84b0435d3ec5054b1aad95e4c793d2dd44a68a493ba",
+          "bytes": 12262
+        },
+        {
+          "path": "/SSD/dl_imp_vla/rt/g339/pibcallSp_Langu_sc5000_t1033.json",
+          "sha256": "88bcb0ffe60f6c712cbd5773825fbdfb031ebed3324d96f575184e08a1995c61",
+          "bytes": 37693
+        },
+        {
+          "path": "/SSD/dl_imp_vla/rt/g339/pibcallSp_Langu_sc5000_t1037.json",
+          "sha256": "133fecd345e2a09ca4e6a5325f531e7c51b31a644349a50fd56c79d19d9aa8c4",
+          "bytes": 16240
+        },
+        {
+          "path": "/SSD/dl_imp_vla/rt/g339/pibcallSp_Langu_sc5000_t1041.json",
+          "sha256": "371409746e147c62f866e73e9fdedcb054cf8405db999cd69074dce13d93cb05",
+          "bytes": 16225
+        },
+        {
+          "path": "/SSD/dl_imp_vla/rt/g339/pibcallSp_Langu_sc5000_t1052.json",
+          "sha256": "6da81a51b089dd9cb161b1fab8dadc43e3b5865c533dbb4f5aefdeee5d2675a6",
+          "bytes": 15332
+        },
+        {
+          "path": "/SSD/dl_imp_vla/rt/g339/pibcallSp_Langu_sc5000_t1053.json",
+          "sha256": "2135dc790de30f1f304a657a63419d8876cef382af2109d3c27b403e066f4102",
+          "bytes": 37670
+        },
+        {
+          "path": "/SSD/dl_imp_vla/rt/g339/pibcallSp_Langu_sc5000_t1072.json",
+          "sha256": "6fffb7956639f9284f0c9f7b37717b9a52b9a529311d06932356e97784ec459d",
+          "bytes": 14529
+        },
+        {
+          "path": "/SSD/dl_imp_vla/rt/g339/pibcallSp_Langu_sc5000_t1079.json",
+          "sha256": "94b943728c12fd9d4b6279d954259aaac6b1fa80462574b3eba69650fddd6c94",
+          "bytes": 14236
+        },
+        {
+          "path": "/SSD/dl_imp_vla/rt/g339/pibcallSp_Langu_sc5000_t1099.json",
+          "sha256": "2379f759c32d5d0dc0bbc925e9dcd4ebbb1d51b34fe1becefad9e98d07e3eb0e",
+          "bytes": 13177
+        },
+        {
+          "path": "/SSD/dl_imp_vla/rt/g339/pibcallSp_Langu_sc5000_t1119.json",
+          "sha256": "740135f1429e75c9c7caf86fc8615e7051347d831dfe627b3fc9a3e0932b1d7a",
+          "bytes": 12937
+        },
+        {
+          "path": "/SSD/dl_imp_vla/rt/g339/pibcallSp_Langu_sc5000_t1151.json",
+          "sha256": "28f6b1ef651ba86f40990843ff0d66ca84f24fdece0f0003d407c72eb3c462c8",
+          "bytes": 16360
+        },
+        {
+          "path": "/SSD/dl_imp_vla/rt/g339/pibcallSp_Langu_sc5000_t1165.json",
+          "sha256": "1a40f57f0b3d233886194164f24fe69de8d34c71c9a9f5ef2ec844e956abe6f8",
+          "bytes": 17085
+        },
+        {
+          "path": "/SSD/dl_imp_vla/rt/g339/pibcallSp_Langu_sc5000_t1172.json",
+          "sha256": "5d48353dad98e9e865ae0283e64a5112be030d69f7838cfa9a3b6d69d85a20a5",
+          "bytes": 37595
+        },
+        {
+          "path": "/SSD/dl_imp_vla/rt/g339/pibcallSp_Langu_sc5000_t1182.json",
+          "sha256": "2005b171df5edf074926d412dc9f32b89e44166c6e8b9bb882afd7f42d9e9925",
+          "bytes": 37272
+        },
+        {
+          "path": "/SSD/dl_imp_vla/rt/g339/pibcallSp_Langu_sc5000_t1189.json",
+          "sha256": "0670a732eae02fb0cec9fbcddd58eec976bf1826798f0ce72a25c2065b8cf648",
+          "bytes": 37769
+        },
+        {
+          "path": "/SSD/dl_imp_vla/rt/g339/pibcallSp_Langu_sc5000_t1208.json",
+          "sha256": "acc50eedc058b83895d2348f5724d2414923f9115b9a06d1089e4ba9775395c0",
+          "bytes": 16147
+        },
+        {
+          "path": "/SSD/dl_imp_vla/rt/g339/pibcallSp_Langu_sc5000_t1214.json",
+          "sha256": "cff6235c32faca6269adfc58f32bd4b695ae75ce791a1715719316d2435c27d7",
+          "bytes": 23874
+        },
+        {
+          "path": "/SSD/dl_imp_vla/rt/g339/pibcallSp_Langu_sc5000_t1229.json",
+          "sha256": "c470ac3474e8ccfe8c9bc46aeb0e1bce4d096cf0bb8b23e2187c59021fe8748c",
+          "bytes": 15817
+        },
+        {
+          "path": "/SSD/dl_imp_vla/rt/g339/pibcallSp_Langu_sc5000_t1248.json",
+          "sha256": "15469bb08f3af8534ef4d019aa7a5b0ff03e879cea7cfa88151e98c9b8e5f8d7",
+          "bytes": 18126
+        },
+        {
+          "path": "/SSD/dl_imp_vla/rt/g339/pibcallSp_Langu_sc5000_t1259.json",
+          "sha256": "b48c2c3c5579aa2ec5e3d540ebf5ed041aee721d4b3e63ad15ee83df185eb4c7",
+          "bytes": 17237
+        },
+        {
+          "path": "/SSD/dl_imp_vla/rt/g339/pibcallSp_Langu_sc5000_t1270.json",
+          "sha256": "a793bf9946157c0cbba3208fb6edff2bb4a99d3d5d6da4d14bf216b7987286d0",
+          "bytes": 16277
+        },
+        {
+          "path": "/SSD/dl_imp_vla/rt/g339/pibcallSp_Langu_sc5000_t1284.json",
+          "sha256": "6123dab739deb5c9c45d55b3df7a2b73201ff5b57d7bc827927d9fe53871ecfc",
+          "bytes": 13925
+        },
+        {
+          "path": "/SSD/dl_imp_vla/rt/g339/pibcallSp_Langu_sc5000_t1295.json",
+          "sha256": "ede637c6902843a4ea0e44b4d00efda0b27f125101cd288db7496a138ae92fb5",
+          "bytes": 14049
+        },
+        {
+          "path": "/SSD/dl_imp_vla/rt/g339/pibcallSp_Langu_sc5000_t1297.json",
+          "sha256": "4249218c3e42c5ef0a73ccedceb5cdc0797c5972df4f793ee50ceb6482faaf06",
+          "bytes": 36815
+        },
+        {
+          "path": "/SSD/dl_imp_vla/rt/g339/pibcallSp_Langu_sc5000_t1303.json",
+          "sha256": "f8e615bf8cf47b37426382784381a92afa772b2b445f5d39f7ed3b896c179d6b",
+          "bytes": 15034
+        },
+        {
+          "path": "/SSD/dl_imp_vla/rt/g339/pibcallSp_Langu_sc5000_t1333.json",
+          "sha256": "aa05208b18993a424a9c1b2b3fc9bb0f6d657ce43abee4db7f1ebd69c4b506d0",
+          "bytes": 18181
+        },
+        {
+          "path": "/SSD/dl_imp_vla/rt/g339/pibcallSp_Langu_sc5000_t1349.json",
+          "sha256": "d128d85bbac9aa2a5cec32b0fe049786cf7095751c68cba0a0a87b3c79ac4948",
+          "bytes": 37939
+        },
+        {
+          "path": "/SSD/dl_imp_vla/rt/g339/pibcallSp_Langu_sc5000_t1372.json",
+          "sha256": "76f222266f5fd8e9cdf8218969d681700e87d4e937161e91587166dd94432b6b",
+          "bytes": 38323
+        }
+      ]
+    },
+    "selector_prediction_files": [
+      {
+        "path": "experiments/E-0018/panel_bge-base.json",
+        "sha256": "9836393e20ab52868c6e2114285b8f6ed0f40dc2c73b1090b10853251c8f8598",
+        "bytes": 2502
+      },
+      {
+        "path": "experiments/E-0018/panel_gte-qwen2-7b.json",
+        "sha256": "dc2f5ec45968ed6827abb7533aaa2708092f047fd149be3ece5c51bcc2902347",
+        "bytes": 2488
+      },
+      {
+        "path": "experiments/E-0018/panel_minilm.json",
+        "sha256": "269a7afad6b6be1197776a477f3c3876da9510cd03d1e3d717654bbd5781c0a4",
+        "bytes": 2509
+      },
+      {
+        "path": "experiments/E-0018/panel_qwen2.5-7b-choice.json",
+        "sha256": "9156b0e40d30ee9bb444781ec801f0de031f897f7c8267b8c1bb75720b4cfd55",
+        "bytes": 2469
+      }
+    ]
+  },
+  "historical_evidence": {
+    "original_evaluator": {
+      "path": "rt_gate/analysis/p_canon.py",
+      "sha256": "0f777f0bd395f54208ddf11267e619b5451f6b29c22e8e29fcbcbf5ab7b3a3c3",
+      "bytes": 4291
+    },
+    "e0018_jobs_jsonl": {
+      "path": "experiments/E-0018/results/jobs.jsonl",
+      "sha256": "0b50baac8709d1e98f4514b9e8b0fa57eab2aa1c6c57117034a3510915a7b987",
+      "bytes": 794
+    },
+    "e0018_job_logs": [
+      {
+        "path": "experiments/E-0018/results/jobs/20261202-162540_4a9bc8_p_canon.log",
+        "sha256": "fcd0ce022e32f943bd8701ae7021f53187cf300d4d19e28a789169b09ecf564d",
+        "bytes": 2509
+      },
+      {
+        "path": "experiments/E-0018/results/jobs/20261202-162731_619817_p_canon.log",
+        "sha256": "44892092da948592f629c75f027882dd5c7977a18464b6e210e8916ff9f949e3",
+        "bytes": 1573
+      },
+      {
+        "path": "experiments/E-0018/results/jobs/20261202-162825_6f6f95_p_canon.log",
+        "sha256": "73e92bfbb258d3f856f03b08ff93a675c9dd086266c91f311d975c9f707e2197",
+        "bytes": 2183
+      }
+    ],
+    "note": "The four panel_*.json files were written by rt_gate/analysis/p_canon.py (line 50) during the E-0018 jobs logged above; those logs print the panel counts (bge-base 24/30, Qwen2.5-7B 22/30, all-MiniLM-L6-v2 22/30, gte-Qwen2-7B 14/30) and held-out accuracies this reconstruction reproduces. This links the current panel_*.json snapshot to E-0018's run, but does not prove byte-identity: the logs record counts, not per-item file hashes."
+  },
+  "not_archived": {
+    "heldout_per_item_choices": "p_canon.py computed the held-out predictions (ph, line 44) but never wrote them (360 variants x 4 selectors = 1440 decisions).",
+    "raw_rankings_chooser_responses_item_verdicts": "never written for ANY cell (panel or held-out); only the final chosen-command STRING was dumped for the 30 panel cells, so no saved string can be independently confirmed to reproduce the original decoded choice."
+  },
+  "panel_identifiers": [
+    1002,
+    1009,
+    1017,
+    1033,
+    1037,
+    1041,
+    1052,
+    1053,
+    1072,
+    1079,
+    1099,
+    1119,
+    1151,
+    1165,
+    1172,
+    1182,
+    1189,
+    1208,
+    1214,
+    1229,
+    1248,
+    1259,
+    1270,
+    1284,
+    1295,
+    1297,
+    1303,
+    1333,
+    1349,
+    1372
+  ]
+}

@@ -9,17 +9,17 @@ _iterations 6–18_
 
 | # | Stage | What changed | → Next | Outcome |
 |---|---|---|---|---|
-| [0018](../iterations/0018-T01-S3/) | S3 hypotheses · T01 | – | – | – |
+| [0018](../iterations/0018-T01-S3/) ⚠ | S3 hypotheses · T01 | – | – | 1 synthesis rejected |
 | [0017](../iterations/0017-S3/) | S3 hypotheses | – | – | – |
 | [0016](../iterations/0016-T03-S2/) ⚠ | S2 find problems · T03 | – | – | 1 synthesis rejected |
-| [0014](../iterations/0014-T04-S1/) ⚠ | S1 diagnose · T04 | Thread T04 moves from an open question ("does the teacher also fail under init shift?") to two preregistered diagnostic experiments and a free prerequisite records check, with explicit guard rails on what behavioral co-failure can and cannot establish. | – | prereg E-0027; prereg E-0028; 1 synthesis rejected |
+| [0014](../iterations/0014-T04-S1/) ⚠ | S1 diagnose · T04 | Thread T04 moves from an open question ("does the teacher also fail under init shift?") to two preregistered diagnostic experiments and a free prerequisite records check, with explicit guard rails on what behavioral co-failure can and cannot establish. | S1 | prereg E-0027; prereg E-0028; 1 synthesis rejected |
 | [0013](../iterations/0013-T01-S1/) | S1 diagnose · T01 | We turned the low score for perturbed arm starts into two tests, one for the cause and one for whether the board ranking repeats. | S3 | prereg E-0024; prereg E-0025 |
 | [0009](../iterations/0009-T03-S1/) | S1 diagnose · T03 | We narrowed the diagnosis to one audit that can show whether the original evaluation counted correct choices as errors. | S2 | prereg E-0023 |
 | [0008](../iterations/0008-T02-S1/) ⚠ | S1 diagnose · T02 | We identified that E-0026 (image-assisted reader panel) should focus on C-0031 and C-0035 — the two mechanistic hypotheses about scene-dependent reference and persistent omission — rather than the broader embedding-scoring angle, to yield sharper falsification conditions before reader results arrive. | S1 | prereg E-0026; 1 synthesis rejected |
 | [0007](../iterations/0007-T02-S3/) | S3 hypotheses · T02 | We can now distinguish a paraphrase that needs a scene image from one that remains ambiguous even when the objects are visible. | S1 | +C-0031,C-0032,C-0033,C-0034,C-0035,C-0036 |
 | [0006](../iterations/0006-T01-S3/) ⚠ | S3 hypotheses · T01 | We now have a structured set of competing explanations for why the robot's weakest robustness family is "Robot-init" (scenes where only the arm's starting pose is perturbed), instead of one unexplained weakness; nothing new was measured this round. | S1 | +C-0037,C-0038,C-0039,C-0040,C-0041,C-0042,C-0043,C-0044; 1 synthesis rejected |
 
-<details><summary><b>0014</b> · S1 diagnose → … · T04 · brief</summary>
+<details><summary><b>0014</b> · S1 diagnose → S1 · T04 · brief</summary>
 
 **What changed.** Thread T04 moves from an open question ("does the teacher also fail under init shift?") to two preregistered diagnostic experiments and a free prerequisite records check, with explicit guard rails on what behavioral co-failure can and cannot establish.
 

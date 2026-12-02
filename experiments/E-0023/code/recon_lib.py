@@ -11,17 +11,27 @@
 #   scoring_key   : the command string E-0018 compared the choice against (variant 'base')
 #   true_source   : the canonical command independently reconstructed from the benchmark
 #                   task definition, located by STABLE IDENTIFIER (not by fuzzy text match)
-# Historical rule : scored_correct = (decoded_choice == scoring_key)    [exact string match]
-# Corrected rule  : true_correct   = (decoded_choice == true_source)
-# A VERIFIED FALSE ERROR is a decision recorded wrong (scored_correct False) whose output
-# independently decodes to the true source (true_correct True): a correct pick scored wrong
-# because the scoring key (or another record) was defective.
+# A verified discrepancy needs TWO INDEPENDENT pieces of evidence (audit round 1, blocking 1):
+#   HISTORICAL GRADE : from the DOCUMENTED HISTORICAL RECORD -- the archived output decoded and
+#                      compared to the key E-0018 actually used:
+#                          historical_correct = (decoded_stored == scoring_key)   [exact match]
+#   CORRECTED GRADE  : from the INDEPENDENTLY DECODED ORIGINAL CHOICE -- a SEPARATE record of what
+#                      the selector actually picked (a raw ranking, chooser response, or saved
+#                      item verdict), compared to the independently reconstructed source command:
+#                          corrected_correct  = (original_choice == true_source)
+# A VERIFIED FALSE ERROR is a decision graded wrong historically (historical_correct False) whose
+# INDEPENDENT original choice decodes to the true source (corrected_correct True): a correct pick
+# scored wrong because a record (key, candidate index, or saved prediction) was defective.
+# Counting a verified false error REQUIRES BOTH grades; a corrupt candidate index that is scored
+# wrong is a false error only once an independent original choice shows the pick was right.
 #
-# IMPORTANT (coverage honesty): confirming a false error requires an INDEPENDENT record of the
-# original decoded choice (a raw ranking, chooser response, or saved verdict). E-0018 archived
-# none of these -- only the final choice string for the 30 panel cells -- so for every real
-# decision the decode link is unverifiable and must be marked unresolved. The scorer's decode
-# path is therefore validated only on synthetic fixtures (sanity.py), per the prereg.
+# IMPORTANT (coverage honesty): the corrected grade needs that independent original-choice record.
+# E-0018 archived none -- only the final choice STRING for the 30 panel cells -- so for every real
+# decision the original choice is UNVERIFIED and the verified verdict is 'unresolved'. Grading the
+# same saved string under the two keys is a SEPARATE, key-level quantity (saved_string_flip): it
+# catches KEY defects but, by construction, cannot catch a decode/saving defect that changes the
+# original choice without changing the saved string, so it must not be read as a false-error count.
+# The scorer's decode + false-error path is validated only on synthetic fixtures (sanity.py).
 import json, glob, re, os, hashlib
 
 ROOT = '/NAS/SJ/POSTECH/dl_imp/project'
@@ -59,17 +69,64 @@ def load_classification():
     return json.load(open(CLASSIFICATION))['libero_spatial']
 
 
-def benchmark_pin():
-    """Pin the exact inputs this reconstruction read, so the join can be reproduced byte-for-byte
-    (the benchmark revision / split are not git-tracked here; content hashes are the best pin)."""
-    def entry(p):
-        return {'path': p, 'sha256': sha256(p), 'bytes': os.path.getsize(p)}
+def _entry(p):
+    """Content pin for one file: repo-relative path (where possible), sha256, size."""
+    return {'path': os.path.relpath(p, ROOT) if p.startswith(ROOT) else p,
+            'sha256': sha256(p), 'bytes': os.path.getsize(p)}
+
+
+def _dir_manifest(paths):
+    """Pin a directory of many files by CONTENT, not just by count: sorted per-file entries and a
+    combined sha256 over their 'basename:sha256' lines. Returns {count, combined_sha256, files}."""
+    entries = [_entry(p) for p in sorted(paths)]
+    combined = hashlib.sha256()
+    for e in entries:
+        combined.update((os.path.basename(e['path']) + ':' + e['sha256'] + '\n').encode())
+    return {'count': len(entries), 'combined_sha256': combined.hexdigest(), 'files': entries}
+
+
+def input_manifest():
+    """Full content pin of EVERY input this reconstruction reads (audit round 1, blocking 2),
+    the contemporaneous E-0018 run evidence the historical totals come from, and an explicit list
+    of the historical inputs that were NEVER archived (so the historical link is unverifiable
+    there). Returns a dict; large per-file lists are included so the join is reproducible
+    byte-for-byte. The previous version hashed only 3 JSON files and merely COUNTED the task
+    definitions / rollout dumps, and OMITTED the 4 selector prediction files -- all fixed here."""
+    sel_files = glob.glob(f'{ROOT}/experiments/E-0018/panel_*.json')
+    e18_logs = glob.glob(f'{ROOT}/experiments/E-0018/results/jobs/*_p_canon.log')
+    evaluator = f'{ROOT}/rt_gate/analysis/p_canon.py'
+    e18_jobs = f'{ROOT}/experiments/E-0018/results/jobs.jsonl'
     return {
-        'task_classification_json': entry(CLASSIFICATION),
-        'variants_json': entry(f'{ROOT}/rt_gate/spatial_language_variants.json'),
-        'catalog_json': entry(f'{ROOT}/baselines/data/spatial_instructions.json'),
-        'bddl_language_files': len(glob.glob(BDDL + '/*_language_*.bddl')),
-        'g339_panel_files': len(glob.glob(f'{G339}/pibcallSp_Langu_*.json')),
+        'reconstruction_inputs': {
+            'task_classification_json': _entry(CLASSIFICATION),
+            'variants_json': _entry(f'{ROOT}/rt_gate/spatial_language_variants.json'),
+            'catalog_json': _entry(f'{ROOT}/baselines/data/spatial_instructions.json'),
+            'bddl_language_files': _dir_manifest(glob.glob(BDDL + '/*_language_*.bddl')),
+            'g339_panel_files': _dir_manifest(glob.glob(f'{G339}/pibcallSp_Langu_*.json')),
+            # The four selector prediction files E-0018 scored -- the reconstruction's core input,
+            # omitted from the round-0 pin:
+            'selector_prediction_files': [_entry(p) for p in sorted(sel_files)],
+        },
+        'historical_evidence': {   # ties the reconstruction to E-0018's own run where it can
+            'original_evaluator': _entry(evaluator),
+            'e0018_jobs_jsonl': _entry(e18_jobs),
+            'e0018_job_logs': [_entry(p) for p in sorted(e18_logs)],
+            'note': 'The four panel_*.json files were written by rt_gate/analysis/p_canon.py '
+                    '(line 50) during the E-0018 jobs logged above; those logs print the panel '
+                    'counts (bge-base 24/30, Qwen2.5-7B 22/30, all-MiniLM-L6-v2 22/30, '
+                    'gte-Qwen2-7B 14/30) and held-out accuracies this reconstruction reproduces. '
+                    'This links the current panel_*.json snapshot to E-0018\'s run, but does not '
+                    'prove byte-identity: the logs record counts, not per-item file hashes.',
+        },
+        'not_archived': {   # historical inputs never saved -> the original choice is unverifiable
+            'heldout_per_item_choices': 'p_canon.py computed the held-out predictions (ph, line '
+                '44) but never wrote them (360 variants x 4 selectors = 1440 decisions).',
+            'raw_rankings_chooser_responses_item_verdicts': 'never written for ANY cell (panel or '
+                'held-out); only the final chosen-command STRING was dumped for the 30 panel '
+                'cells, so no saved string can be independently confirmed to reproduce the '
+                'original decoded choice.',
+        },
+        'panel_identifiers': panel_ids(),
     }
 
 
@@ -148,52 +205,66 @@ def decode_choice(candidate_table, out_id):
     return out_id
 
 
-def score_item(choice, scoring_key, true_source, recorded_output_present=True):
-    """Score one DECODED choice string.
-    Returns (scored_correct, true_correct, verdict);
-    verdict in {agree_correct, agree_wrong, false_error, false_credit, unresolved}."""
-    if not recorded_output_present or choice is None:
+def score_item(decoded_stored, original_choice, scoring_key, true_source):
+    """Grade one decision from its two independent pieces of evidence.
+    `decoded_stored`   : the documented historical record (archived output, already decoded).
+    `original_choice`  : the INDEPENDENTLY decoded original choice, or None when no such record
+                         exists (every real E-0018 decision) -> the corrected grade is unknown.
+    Returns (historical_correct, corrected_correct, verdict). A VERIFIED verdict
+    {agree_correct, agree_wrong, false_error, false_credit} needs BOTH grades; otherwise the
+    verified verdict is 'unresolved' (historical_correct is still reported when available)."""
+    if decoded_stored is None:
         return (None, None, 'unresolved')
-    scored_correct = (choice == scoring_key)
-    true_correct = (choice == true_source)
-    if scored_correct and true_correct:
+    historical_correct = (decoded_stored == scoring_key)
+    if original_choice is None:                      # no independent evidence -> cannot verify
+        return (historical_correct, None, 'unresolved')
+    corrected_correct = (original_choice == true_source)
+    if historical_correct and corrected_correct:
         v = 'agree_correct'
-    elif (not scored_correct) and (not true_correct):
+    elif (not historical_correct) and (not corrected_correct):
         v = 'agree_wrong'
-    elif (not scored_correct) and true_correct:
+    elif (not historical_correct) and corrected_correct:
         v = 'false_error'
     else:
         v = 'false_credit'
-    return (scored_correct, true_correct, v)
+    return (historical_correct, corrected_correct, v)
 
 
 def reconstruct_item(candidate_table, out_id, scoring_key, true_source,
-                     expected_choice=None, recorded_output_present=True):
-    """Full per-decision reconstruction: DECODE the output id against the candidate table,
-    then SCORE it, then localise the first broken link. Links, in order:
-      'decode'  decoded command != the independently-expected archived command
+                     original_choice=None, recorded_output_present=True):
+    """Full per-decision reconstruction. DECODE the archived output id (the documented historical
+    record) against the candidate table, grade it with score_item(), then localise the first
+    broken link. `original_choice` is the INDEPENDENT record of what the selector actually picked;
+    pass None when no such record exists (every real E-0018 decision) -> the corrected grade is
+    unknown and the verified verdict is 'unresolved'. Links, in order:
+      'decode'  the documented record decodes to a command != the independent original choice
                 (parser / candidate-index / item-association defect);
       'source'  scoring key != independent true source (key / source-record defect);
-      'score'   decoded choice != scoring key under the exact historical rule.
-    expected_choice is the independent record of the original decoded choice; pass None when
-    no such record exists (as for every real E-0018 decision) -> the decode link is unverified.
+      'score'   decoded stored choice != scoring key under the exact historical rule.
+    Also returns `saved_string_flip`: whether re-grading the SAME saved string under the scoring
+    key vs the true source changes its correctness. That is a key-level, provenance-free quantity,
+    counted SEPARATELY from verified false errors (it cannot see a decode/saving defect).
     """
     if not recorded_output_present or out_id is None:
-        return {'decoded': None, 'verdict': 'unresolved', 'scored_correct': None,
-                'true_correct': None, 'key_correct': (scoring_key == true_source),
-                'decode_verified': False, 'first_broken_link': 'missing_output'}
+        return {'decoded': None, 'verdict': 'unresolved', 'historical_correct': None,
+                'corrected_correct': None, 'key_correct': (scoring_key == true_source),
+                'saved_string_flip': None, 'original_choice_present': original_choice is not None,
+                'first_broken_link': 'missing_output'}
     decoded = decode_choice(candidate_table, out_id)
-    sc, tc, verdict = score_item(decoded, scoring_key, true_source, True)
+    hist, corr, verdict = score_item(decoded, original_choice, scoring_key, true_source)
     key_correct = (scoring_key == true_source)
-    decode_ok = (expected_choice is None) or (decoded == expected_choice)
+    saved_string_flip = ((decoded == scoring_key) != (decoded == true_source))
+    decode_ok = (original_choice is None) or (decoded == original_choice)
     if not decode_ok:
         link = 'decode'
     elif not key_correct:
         link = 'source'
-    elif sc is False:
+    elif hist is False:
         link = 'score'
     else:
         link = None
-    return {'decoded': decoded, 'verdict': verdict, 'scored_correct': sc, 'true_correct': tc,
-            'key_correct': key_correct, 'decode_verified': (expected_choice is not None),
+    return {'decoded': decoded, 'verdict': verdict, 'historical_correct': hist,
+            'corrected_correct': corr, 'key_correct': key_correct,
+            'saved_string_flip': saved_string_flip,
+            'original_choice_present': original_choice is not None,
             'first_broken_link': link}

@@ -1,4 +1,4 @@
-E-0023 reconstruction of historical E-0018 selector scores (corrected after audit 0)
+E-0023 reconstruction of historical E-0018 selector scores (corrected after audit 1)
 ==============================================================================
 variants=390  panel=30  heldout=360  selectors=4  total_decisions=1560
 
@@ -11,18 +11,21 @@ Scoring-key / identity verification per stable id (variant id -> classification 
   panel text == g339 benchmark desc: 30/30
   id offset: base matches at id+1 390/390, at id 380/390
 
-Panel stratum (120 decisions WITH a saved choice string; original-choice provenance UNRESOLVED for all):
-  bge-base             hist  24/30  corr  24/30  false_error=0 false_credit=0 invalid=0 covers_exactly=True
-  qwen2.5-7b-choice    hist  22/30  corr  22/30  false_error=0 false_credit=0 invalid=0 covers_exactly=True
-  minilm               hist  22/30  corr  22/30  false_error=0 false_credit=0 invalid=0 covers_exactly=True
-  gte-qwen2-7b         hist  14/30  corr  14/30  false_error=0 false_credit=0 invalid=0 covers_exactly=True
+Panel stratum (120 decisions; VERIFIED verdict = unresolved for ALL -- E-0018 saved no
+independent original choice, so a verified false error cannot be confirmed OR excluded):
+  bge-base             hist-key  24/30  true-src  24/30  saved_string_flips=0  verified_false_error=0 verified_unresolved=30 invalid=0 covers_exactly=True
+  qwen2.5-7b-choice    hist-key  22/30  true-src  22/30  saved_string_flips=0  verified_false_error=0 verified_unresolved=30 invalid=0 covers_exactly=True
+  minilm               hist-key  22/30  true-src  22/30  saved_string_flips=0  verified_false_error=0 verified_unresolved=30 invalid=0 covers_exactly=True
+  gte-qwen2-7b         hist-key  14/30  true-src  14/30  saved_string_flips=0  verified_false_error=0 verified_unresolved=30 invalid=0 covers_exactly=True
 
-  TOTAL verified_false_error_count = 0 (found under incomplete coverage)
+  TOTAL verified_false_error_count = 0 (0 by construction: no independent original choice to verify against)
   TOTAL verified_false_credit_count = 0
-  panel items that flipped verdict (paired records) = 0/120
+  TOTAL panel verified_unresolved = 120/120
+  panel saved-string flips under key vs true source (SEPARATE key-level count) = 0/120
+  NOTE: all 1560 original choices (incl. the 120 with saved strings) are independently UNVERIFIED.
 
 Held-out stratum (1440 decisions): per-item outputs never archived by E-0018 -> ALL unresolved.
   held-out keys identity-confirmed: 360/360  (bounds key-induced errors only, NOT decode/saving/association errors)
   corrected held-out accuracy / pp change / 95% eligibility decision: UNDETERMINED
 
-OUTCOME: Incomplete reconstruction with zero verified false errors -> C-0036 remains hypothesized (prereg decision rule, incomplete-coverage row): zero verified false errors were found, but coverage is incomplete, so error inflation is neither demonstrated nor excluded.
+OUTCOME: Incomplete reconstruction with zero verified false errors -> C-0036 remains hypothesized (prereg decision rule, incomplete-coverage row): zero verified false errors were found, but no original choice could be independently verified (E-0018 archived no raw ranking / chooser response / item verdict), so error inflation is neither demonstrated nor excluded.

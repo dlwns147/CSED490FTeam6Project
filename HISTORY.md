@@ -1,18 +1,19 @@
 # project — research status
 
-iteration 18 · GPU 0/500 h · API $119.64 · updated 2026-12-02 21:17
+iteration 19 · GPU 0/500 h · API $123.39 · updated 2026-12-02 21:24
 
 | Model usage | Claude | Codex |
 |---|---|---|
-| last 5 h | 46.41M tok · 49 calls · ≈$92.83 | 4.99M tok · 51 calls |
-| last 7 days | 54.70M tok · 61 calls · ≈$119.64 | 7.03M tok · 72 calls |
-| total | 54.70M tok · 61 calls · ≈$119.64 | 7.03M tok · 72 calls |
+| last 5 h | 48.23M tok · 52 calls · ≈$96.58 | 5.13M tok · 53 calls |
+| last 7 days | 56.51M tok · 64 calls · ≈$123.39 | 7.17M tok · 74 calls |
+| total | 56.51M tok · 64 calls · ≈$123.39 | 7.17M tok · 74 calls |
 
 > ⚠ **Your decision is needed**
 >
 > - **non-blocking** — [thread T02: Is the paraphrase command identifiable from text alone] iter 8: synthesis rejected twice by codex; applied anyway
 > - **non-blocking** — [thread T04: Teacher-inherited behaviour under init shift] iter 14: synthesis rejected twice by codex; applied anyway
 > - **non-blocking** — [thread T02: Is the paraphrase command identifiable from text alone] codex requests attention: Please flag E-0026 (the locked image-assisted model-reader panel) for queue review before execution because its required text-ambiguity labels point to an unrelated starting-pose experiment.
+> - **non-blocking** — [thread T04: Teacher-inherited behaviour under init shift] codex requests attention: The two locked diagnostics are already queued. Please review their readiness for execution because the current rules can report selective teacher failure or shared opening-command error without the comparisons those conclusions require.
 >
 > Answer with: `python -m rloop resolve "..." [--next Sx] [--thread T01]`
 
@@ -28,7 +29,7 @@ iteration 18 · GPU 0/500 h · API $119.64 · updated 2026-12-02 21:17
 | **Key hypothesis** | **C-0037 Opening-command error from unfamiliar start** — not tested yet<br>On the LIBERO-Plus Spatial Robot-init cells the deployed BCall policy issues a faulty first open-loop action chunk from a perturbed start - under-correcting so the signed first-approach error tracks the start-offset direction, and/or emitting a clipped/saturated command - rather than failing because the scene is hard or time runs out.<br><sub>other hypotheses: not tested yet 7 · why this one: Among the eight explanations, an opening-command error from an unfamiliar start is the leading mechanistic pose account and is exactly what the recommended within-scene paired test plus command-vs-realized readout would confirm or refute; no solution is appropriate until a mechanism is supported.</sub> |
 | **Test** | **E-0028** Open-loop first-chunk command comparison on matched Robot-init states — not run yet · [PoC page](experiments/E-0028/poc.md) |
 | **Running** | **T01** Robot-init is the weakest observed board family — S3 hypotheses · E-0025<br>**T04** Teacher-inherited behaviour under init shift — S1 diagnose · E-0028 |
-| **Model usage** | Claude 10.15M tok · 19 calls · ≈$37.41 | Codex 1.85M tok · 20 calls |
+| **Model usage** | Claude 10.82M tok · 21 calls · ≈$39.24 | Codex 1.92M tok · 21 calls |
 | **Latest change** | Thread T04 moves from an open question ("does the teacher also fail under init shift?") to two preregistered diagnostic experiments and a free prerequisite records check, with explicit guard rails on what behavioral co-failure can and cannot establish.<br><sub>iter 14 · S1 diagnose</sub> |
 
 ### ▶ Is the paraphrase command identifiable from text alone
@@ -78,7 +79,7 @@ First in, first out. Ideas keep developing while these run.
 - **T01 Robot-init is the weakest observed board family** → S3 hypotheses · C-0027 (Robot-init is the weakest observed board family), C-0041 (Episode-horizon exhaustion (eval artifact))<br><sub>codex: While the paired-start and board repeat experiments enter the queue, use the saved Robot-init trajectories to sharpen the episode-horizon hypothesis by separating episodes that still hold the intended object at cutoff from those that have already failed during carry or release. / claude: While the paired-start simulation and the Robot-init-vs-Language board repeat run in the queue, use the saved Robot-init trajectories (perturbed-start cells, C-0027) to sharpen the episode-horizon hypothesis C-0041 at zero GPU cost by separating episodes still holding the intended object at the cutoff from those already lost during carry or release.</sub>
 - **T02 Is the paraphrase command identifiable from text alone** → S1 diagnose · C-0029 (Is the paraphrase command identifiable from text alone), C-0031 (Scene facts resolve ambiguous references), C-0035 (Paraphrases omit a distinguishing scene detail)<br><sub>claude: Design and preregister the missing blinded text-reader panel (testing whether readers can uniquely identify the intended robot command from paraphrase text alone) that is a prerequisite for E-0026: E-0026 currently has no claim targets in the queue schema and depends on E-0024 (a T01 starting-pose experiment) that will never produce the Item-MK eligibility labels E-0026 requires. The text panel must be registered as a T02 experiment with correct targets (C-0029, C-0031, C-0035) before E-0026 can be admitted as runnable. / codex: Preregister a blinded human text-only panel for C-0029 (whether wording uniquely identifies the intended command), then use its compatibility judgments to design a matched-image follow-up for C-0031 (scene-dependent reference) and C-0035 (ambiguity that persists with a clear scene).</sub>
 - **T03 Record mismatches inflate command-selection errors** → S2 find problems · C-0036 (Record mismatches inflate command-selection errors)<br><sub>codex: For C-0036, the hypothesis that record mismatches inflate command-selection errors, trace which downstream language comparisons reuse the same keys or saved predictions so any audited correction can be applied to the affected comparisons. / claude: For C-0036 (whether record mismatches, not model mistakes, inflate the off-board command-selection error rate), while the zero-cost reconstruction audit runs in the queue, trace which downstream paraphrase comparisons reuse the same intended-command keys or saved predictions, so any audited correction is propagated to the affected conclusions.</sub>
-- **T04 Teacher-inherited behaviour under init shift** → S1 diagnose · C-0043 (Teacher-inherited behaviour under init shift)
+- **T04 Teacher-inherited behaviour under init shift** → S1 diagnose · C-0043 (Teacher-inherited behaviour under init shift)<br><sub>claude: While experiments E-0027 (teacher behavioral overlap and nominal-start rollouts) and E-0028 (open-loop first-chunk command comparison) run in the queue, sharpen the mechanistic split inside C-0043 — (a) teacher policy is itself brittle to init shift and the student copies this behavior at test time, versus (b) the teacher never generated training labels at perturbed starts so the student is OOD there (C-0039) — into two distinct sub-claims each with their own predictions and falsification conditions, so T04 has a prepared interpretation for either experimental outcome. / codex: For C-0043, the hypothesis that BCall inherited starting-pose sensitivity from its teacher, repair and validate the rollout and opening-command decision rules on known-answer cases before spending compute on new rollouts.</sub>
 
 ## How we got here
 

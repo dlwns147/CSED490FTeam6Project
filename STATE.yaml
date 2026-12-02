@@ -10,11 +10,11 @@ budget:
   gpu_h_cap: 500
   gpu_h_used: 0
   usd_cap: 150.0
-  usd_used: 119.6438
+  usd_used: 123.3939
   tokens_cap: null
-  tokens_in: 59295396
-  tokens_out: 1790627
-  agent_secs: 40558.8
+  tokens_in: 61204890
+  tokens_out: 1832835
+  agent_secs: 42218.2
 disagree_streak: 1
 progress_history:
 - 7
@@ -48,6 +48,17 @@ pending_human:
   default_next: S1
   thread: T02
   deadline: '2026-12-02T21:17:44'
+- t: '2026-12-02T21:23:55'
+  iter: 14
+  reason: '[thread T04: Teacher-inherited behaviour under init shift] codex requests
+    attention: The two locked diagnostics are already queued. Please review their
+    readiness for execution because the current rules can report selective teacher
+    failure or shared opening-command error without the comparisons those conclusions
+    require.'
+  blocking: false
+  default_next: S1
+  thread: T04
+  deadline: '2026-12-02T21:23:55'
 history:
 - iter: 1
   dir: iterations/0001-S3
@@ -127,6 +138,14 @@ history:
   agreed: true
   claims_changed: 0
   thread: T02
+- iter: 14
+  dir: iterations/0014-T04-S1
+  from: S1
+  to: S1
+  rule: unresolved_fatal->earlier
+  agreed: false
+  claims_changed: 0
+  thread: T04
 focus:
 - C-0013
 - C-0015
@@ -251,15 +270,16 @@ threads:
     created_iter: 7
   T04:
     stage: S1
-    phase: ready_to_decide
+    phase: idle
     iteration: 14
-    current_iter_dir: iterations/0014-T04-S1
+    current_iter_dir: null
     active_experiment: E-0028
     flags:
       calibration_passed: true
       review_passed: false
-    disagree_streak: 0
-    progress_history: []
+    disagree_streak: 1
+    progress_history:
+    - 2
     focus:
     - C-0043
     status: active
@@ -269,19 +289,11 @@ threads:
     - C-0043
     parent: T01
     created_iter: 6
-    synthesis:
-      iter: 14
-      by: claude
-      checked_by: codex
-      approved: false
-      check_file: synthesis_check1.md
-    _progress_this_iter: 2
-    _changed_this_iter: 0
 status: active
 title: main
 scope: []
 priority: normal
-iteration_counter: 18
+iteration_counter: 19
 queue:
 - eid: E-0020
   thread: main

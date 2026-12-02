@@ -1,22 +1,88 @@
 {
-  "benchmark_pin": {
-    "task_classification_json": {
-      "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/benchmark/task_classification.json",
-      "sha256": "faa87cce3e3ba434da01df7c77523a391b5f2912e4774330b0aa1be5f6a999e6",
-      "bytes": 1994795
+  "input_manifest_summary": {
+    "reconstruction_inputs": {
+      "task_classification_json": {
+        "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/benchmark/task_classification.json",
+        "sha256": "faa87cce3e3ba434da01df7c77523a391b5f2912e4774330b0aa1be5f6a999e6",
+        "bytes": 1994795
+      },
+      "variants_json": {
+        "path": "rt_gate/spatial_language_variants.json",
+        "sha256": "1a8cca090f1a8c3c53d5755ecc8cfd2459e632f0141f69722dc90815d8fd29cd",
+        "bytes": 82172
+      },
+      "catalog_json": {
+        "path": "baselines/data/spatial_instructions.json",
+        "sha256": "65389085bb219f8f30a7f258dba829cdb0f7b6fb1336ac6c485a0d15dbb9c1c2",
+        "bytes": 791
+      },
+      "bddl_language_files": {
+        "count": 500,
+        "combined_sha256": "7c6fe8bfabcc5682b1bb62362e434c465c5493458344df88f632fda97eb4f9d1"
+      },
+      "g339_panel_files": {
+        "count": 30,
+        "combined_sha256": "1a98cc4a053ad1c8d86056529442c6b75ec1ffe1dfdc79e3254f3553b272a077"
+      },
+      "selector_prediction_files": [
+        {
+          "path": "experiments/E-0018/panel_bge-base.json",
+          "sha256": "9836393e20ab52868c6e2114285b8f6ed0f40dc2c73b1090b10853251c8f8598",
+          "bytes": 2502
+        },
+        {
+          "path": "experiments/E-0018/panel_gte-qwen2-7b.json",
+          "sha256": "dc2f5ec45968ed6827abb7533aaa2708092f047fd149be3ece5c51bcc2902347",
+          "bytes": 2488
+        },
+        {
+          "path": "experiments/E-0018/panel_minilm.json",
+          "sha256": "269a7afad6b6be1197776a477f3c3876da9510cd03d1e3d717654bbd5781c0a4",
+          "bytes": 2509
+        },
+        {
+          "path": "experiments/E-0018/panel_qwen2.5-7b-choice.json",
+          "sha256": "9156b0e40d30ee9bb444781ec801f0de031f897f7c8267b8c1bb75720b4cfd55",
+          "bytes": 2469
+        }
+      ]
     },
-    "variants_json": {
-      "path": "/NAS/SJ/POSTECH/dl_imp/project/rt_gate/spatial_language_variants.json",
-      "sha256": "1a8cca090f1a8c3c53d5755ecc8cfd2459e632f0141f69722dc90815d8fd29cd",
-      "bytes": 82172
+    "historical_evidence": {
+      "original_evaluator": {
+        "path": "rt_gate/analysis/p_canon.py",
+        "sha256": "0f777f0bd395f54208ddf11267e619b5451f6b29c22e8e29fcbcbf5ab7b3a3c3",
+        "bytes": 4291
+      },
+      "e0018_jobs_jsonl": {
+        "path": "experiments/E-0018/results/jobs.jsonl",
+        "sha256": "0b50baac8709d1e98f4514b9e8b0fa57eab2aa1c6c57117034a3510915a7b987",
+        "bytes": 794
+      },
+      "e0018_job_logs": [
+        {
+          "path": "experiments/E-0018/results/jobs/20261202-162540_4a9bc8_p_canon.log",
+          "sha256": "fcd0ce022e32f943bd8701ae7021f53187cf300d4d19e28a789169b09ecf564d",
+          "bytes": 2509
+        },
+        {
+          "path": "experiments/E-0018/results/jobs/20261202-162731_619817_p_canon.log",
+          "sha256": "44892092da948592f629c75f027882dd5c7977a18464b6e210e8916ff9f949e3",
+          "bytes": 1573
+        },
+        {
+          "path": "experiments/E-0018/results/jobs/20261202-162825_6f6f95_p_canon.log",
+          "sha256": "73e92bfbb258d3f856f03b08ff93a675c9dd086266c91f311d975c9f707e2197",
+          "bytes": 2183
+        }
+      ],
+      "note": "The four panel_*.json files were written by rt_gate/analysis/p_canon.py (line 50) during the E-0018 jobs logged above; those logs print the panel counts (bge-base 24/30, Qwen2.5-7B 22/30, all-MiniLM-L6-v2 22/30, gte-Qwen2-7B 14/30) and held-out accuracies this reconstruction reproduces. This links the current panel_*.json snapshot to E-0018's run, but does not prove byte-identity: the logs record counts, not per-item file hashes."
     },
-    "catalog_json": {
-      "path": "/NAS/SJ/POSTECH/dl_imp/project/baselines/data/spatial_instructions.json",
-      "sha256": "65389085bb219f8f30a7f258dba829cdb0f7b6fb1336ac6c485a0d15dbb9c1c2",
-      "bytes": 791
+    "not_archived": {
+      "heldout_per_item_choices": "p_canon.py computed the held-out predictions (ph, line 44) but never wrote them (360 variants x 4 selectors = 1440 decisions).",
+      "raw_rankings_chooser_responses_item_verdicts": "never written for ANY cell (panel or held-out); only the final chosen-command STRING was dumped for the 30 panel cells, so no saved string can be independently confirmed to reproduce the original decoded choice."
     },
-    "bddl_language_files": 500,
-    "g339_panel_files": 30
+    "full_manifest_file": "results/input_manifest.json",
+    "provenance_note": "The reconstruction reproduces E-0018's reported panel counts from the current panel_*.json snapshot, and those files are linked to E-0018's own job logs (which print the same counts). The snapshot's byte-identity to what E-0018 scored at the time is NOT separately verifiable (no per-item file hashes were recorded then); historical claims below are qualified accordingly."
   },
   "identity": {
     "n_variants": 390,
@@ -63,81 +129,93 @@
   },
   "by_selector": {
     "bge-base": {
-      "agree_correct": 24,
-      "agree_wrong": 6,
-      "false_error": 0,
-      "false_credit": 0,
-      "unresolved": 0,
+      "verified_agree_correct": 0,
+      "verified_agree_wrong": 0,
+      "verified_false_error": 0,
+      "verified_false_credit": 0,
+      "verified_unresolved": 30,
       "invalid_choice": 0,
-      "scored_correct": 24,
+      "historical_correct": 24,
+      "saved_string_correct_vs_true_source": 24,
+      "saved_string_flips": 0,
       "original_choice_provenance_unresolved": 30,
       "covers_panel_exactly": true,
       "missing_panel_ids": [],
       "extra_ids": [],
       "n": 30,
       "panel_accuracy_historical": "24/30",
-      "panel_accuracy_corrected": "24/30"
+      "panel_saved_string_accuracy_vs_true_source": "24/30"
     },
     "qwen2.5-7b-choice": {
-      "agree_correct": 22,
-      "agree_wrong": 8,
-      "false_error": 0,
-      "false_credit": 0,
-      "unresolved": 0,
+      "verified_agree_correct": 0,
+      "verified_agree_wrong": 0,
+      "verified_false_error": 0,
+      "verified_false_credit": 0,
+      "verified_unresolved": 30,
       "invalid_choice": 0,
-      "scored_correct": 22,
+      "historical_correct": 22,
+      "saved_string_correct_vs_true_source": 22,
+      "saved_string_flips": 0,
       "original_choice_provenance_unresolved": 30,
       "covers_panel_exactly": true,
       "missing_panel_ids": [],
       "extra_ids": [],
       "n": 30,
       "panel_accuracy_historical": "22/30",
-      "panel_accuracy_corrected": "22/30"
+      "panel_saved_string_accuracy_vs_true_source": "22/30"
     },
     "minilm": {
-      "agree_correct": 22,
-      "agree_wrong": 8,
-      "false_error": 0,
-      "false_credit": 0,
-      "unresolved": 0,
+      "verified_agree_correct": 0,
+      "verified_agree_wrong": 0,
+      "verified_false_error": 0,
+      "verified_false_credit": 0,
+      "verified_unresolved": 30,
       "invalid_choice": 0,
-      "scored_correct": 22,
+      "historical_correct": 22,
+      "saved_string_correct_vs_true_source": 22,
+      "saved_string_flips": 0,
       "original_choice_provenance_unresolved": 30,
       "covers_panel_exactly": true,
       "missing_panel_ids": [],
       "extra_ids": [],
       "n": 30,
       "panel_accuracy_historical": "22/30",
-      "panel_accuracy_corrected": "22/30"
+      "panel_saved_string_accuracy_vs_true_source": "22/30"
     },
     "gte-qwen2-7b": {
-      "agree_correct": 14,
-      "agree_wrong": 16,
-      "false_error": 0,
-      "false_credit": 0,
-      "unresolved": 0,
+      "verified_agree_correct": 0,
+      "verified_agree_wrong": 0,
+      "verified_false_error": 0,
+      "verified_false_credit": 0,
+      "verified_unresolved": 30,
       "invalid_choice": 0,
-      "scored_correct": 14,
+      "historical_correct": 14,
+      "saved_string_correct_vs_true_source": 14,
+      "saved_string_flips": 0,
       "original_choice_provenance_unresolved": 30,
       "covers_panel_exactly": true,
       "missing_panel_ids": [],
       "extra_ids": [],
       "n": 30,
       "panel_accuracy_historical": "14/30",
-      "panel_accuracy_corrected": "14/30"
+      "panel_saved_string_accuracy_vs_true_source": "14/30"
     }
   },
   "verified_false_error_count": 0,
   "verified_false_credit_count": 0,
+  "panel_verified_unresolved_count": 120,
+  "panel_saved_string_flip_count": 0,
   "coverage": {
     "total_decisions": 1560,
     "panel_decisions_saved_string_present": 120,
     "panel_decisions_independently_decoded": 0,
+    "original_choices_independently_verified": 0,
     "heldout_decisions_with_any_archived_output": 0,
     "heldout_decisions_unresolved": 1440,
-    "panel_items_flipped_verdict_paired": 0,
+    "panel_verified_unresolved": 120,
+    "panel_saved_string_flips": 0,
     "completeness": "incomplete",
     "prereg_outcome_row": "Incomplete reconstruction with zero verified false errors",
-    "claim_status": "C-0036 remains hypothesized (prereg decision rule, incomplete-coverage row): zero verified false errors were found, but coverage is incomplete, so error inflation is neither demonstrated nor excluded."
+    "claim_status": "C-0036 remains hypothesized (prereg decision rule, incomplete-coverage row): zero verified false errors were found, but no original choice could be independently verified (E-0018 archived no raw ranking / chooser response / item verdict), so error inflation is neither demonstrated nor excluded."
   }
 }
