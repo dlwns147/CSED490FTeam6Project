@@ -21,78 +21,7 @@ progress_history:
 - 5
 - 7
 - 3
-pending_human:
-- t: '2026-12-02T21:14:27'
-  iter: 8
-  reason: '[thread T02: Is the paraphrase command identifiable from text alone] iter
-    8: synthesis rejected twice by codex; applied anyway'
-  blocking: false
-  default_next: null
-  thread: T02
-  deadline: '2026-12-02T21:14:27'
-- t: '2026-12-02T21:15:54'
-  iter: 14
-  reason: '[thread T04: Teacher-inherited behaviour under init shift] iter 14: synthesis
-    rejected twice by codex; applied anyway'
-  blocking: false
-  default_next: null
-  thread: T04
-  deadline: '2026-12-02T21:15:54'
-- t: '2026-12-02T21:17:44'
-  iter: 8
-  reason: '[thread T02: Is the paraphrase command identifiable from text alone] codex
-    requests attention: Please flag E-0026 (the locked image-assisted model-reader
-    panel) for queue review before execution because its required text-ambiguity labels
-    point to an unrelated starting-pose experiment.'
-  blocking: false
-  default_next: S1
-  thread: T02
-  deadline: '2026-12-02T21:17:44'
-- t: '2026-12-02T21:23:55'
-  iter: 14
-  reason: '[thread T04: Teacher-inherited behaviour under init shift] codex requests
-    attention: The two locked diagnostics are already queued. Please review their
-    readiness for execution because the current rules can report selective teacher
-    failure or shared opening-command error without the comparisons those conclusions
-    require.'
-  blocking: false
-  default_next: S1
-  thread: T04
-  deadline: '2026-12-02T21:23:55'
-- t: '2026-12-02T21:27:51'
-  iter: 15
-  reason: '[thread queue: experiment queue (E-0023)] E-0023: audit still failing after
-    2 fix rounds'
-  blocking: true
-  default_next: null
-  thread: queue
-  deadline: null
-  reported: '2026-12-02T21:36:15'
-- t: '2026-12-02T21:28:48'
-  iter: 16
-  reason: '[thread T03: Record mismatches inflate command-selection errors] iter 16:
-    synthesis rejected twice by codex; applied anyway'
-  blocking: false
-  default_next: null
-  thread: T03
-  deadline: '2026-12-02T21:28:48'
-- t: '2026-12-02T21:32:50'
-  iter: 12
-  reason: '[thread queue: experiment queue (E-0022)] E-0022: audit still failing after
-    2 fix rounds'
-  blocking: true
-  default_next: null
-  thread: queue
-  deadline: null
-  reported: '2026-12-02T21:36:15'
-- t: '2026-12-02T21:33:40'
-  iter: 18
-  reason: '[thread T01: Robot-init is the weakest observed board family] iter 18:
-    synthesis rejected twice by codex; applied anyway'
-  blocking: false
-  default_next: null
-  thread: T01
-  deadline: '2026-12-02T21:33:40'
+pending_human: []
 history:
 - iter: 1
   dir: iterations/0001-S3
@@ -251,6 +180,109 @@ resolved_human:
   thread: T01
   deadline: '2026-12-02T20:14:46'
   auto_resolved: '2026-12-02T20:26:45'
+- t: '2026-12-02T21:14:27'
+  iter: 8
+  reason: '[thread T02: Is the paraphrase command identifiable from text alone] iter
+    8: synthesis rejected twice by codex; applied anyway'
+  blocking: false
+  default_next: null
+  thread: T02
+  deadline: '2026-12-02T21:14:27'
+  resolved: '2026-12-02T22:10:17'
+  resolution: 'PI: resume (2026-12-02). E-0022 cancelled after its failed audit. Budget
+    cap 200 USD. Board steps stay sequential; the Pi is in use by E-0029 (paraphrase
+    head on 210 fresh cells) — do not schedule Pi experiments until it finishes.'
+- t: '2026-12-02T21:15:54'
+  iter: 14
+  reason: '[thread T04: Teacher-inherited behaviour under init shift] iter 14: synthesis
+    rejected twice by codex; applied anyway'
+  blocking: false
+  default_next: null
+  thread: T04
+  deadline: '2026-12-02T21:15:54'
+  resolved: '2026-12-02T22:10:17'
+  resolution: 'PI: resume (2026-12-02). E-0022 cancelled after its failed audit. Budget
+    cap 200 USD. Board steps stay sequential; the Pi is in use by E-0029 (paraphrase
+    head on 210 fresh cells) — do not schedule Pi experiments until it finishes.'
+- t: '2026-12-02T21:17:44'
+  iter: 8
+  reason: '[thread T02: Is the paraphrase command identifiable from text alone] codex
+    requests attention: Please flag E-0026 (the locked image-assisted model-reader
+    panel) for queue review before execution because its required text-ambiguity labels
+    point to an unrelated starting-pose experiment.'
+  blocking: false
+  default_next: S1
+  thread: T02
+  deadline: '2026-12-02T21:17:44'
+  resolved: '2026-12-02T22:10:17'
+  resolution: 'PI: resume (2026-12-02). E-0022 cancelled after its failed audit. Budget
+    cap 200 USD. Board steps stay sequential; the Pi is in use by E-0029 (paraphrase
+    head on 210 fresh cells) — do not schedule Pi experiments until it finishes.'
+- t: '2026-12-02T21:23:55'
+  iter: 14
+  reason: '[thread T04: Teacher-inherited behaviour under init shift] codex requests
+    attention: The two locked diagnostics are already queued. Please review their
+    readiness for execution because the current rules can report selective teacher
+    failure or shared opening-command error without the comparisons those conclusions
+    require.'
+  blocking: false
+  default_next: S1
+  thread: T04
+  deadline: '2026-12-02T21:23:55'
+  resolved: '2026-12-02T22:10:17'
+  resolution: 'PI: resume (2026-12-02). E-0022 cancelled after its failed audit. Budget
+    cap 200 USD. Board steps stay sequential; the Pi is in use by E-0029 (paraphrase
+    head on 210 fresh cells) — do not schedule Pi experiments until it finishes.'
+- t: '2026-12-02T21:27:51'
+  iter: 15
+  reason: '[thread queue: experiment queue (E-0023)] E-0023: audit still failing after
+    2 fix rounds'
+  blocking: true
+  default_next: null
+  thread: queue
+  deadline: null
+  reported: '2026-12-02T21:36:15'
+  resolved: '2026-12-02T22:10:17'
+  resolution: 'PI: resume (2026-12-02). E-0022 cancelled after its failed audit. Budget
+    cap 200 USD. Board steps stay sequential; the Pi is in use by E-0029 (paraphrase
+    head on 210 fresh cells) — do not schedule Pi experiments until it finishes.'
+- t: '2026-12-02T21:28:48'
+  iter: 16
+  reason: '[thread T03: Record mismatches inflate command-selection errors] iter 16:
+    synthesis rejected twice by codex; applied anyway'
+  blocking: false
+  default_next: null
+  thread: T03
+  deadline: '2026-12-02T21:28:48'
+  resolved: '2026-12-02T22:10:17'
+  resolution: 'PI: resume (2026-12-02). E-0022 cancelled after its failed audit. Budget
+    cap 200 USD. Board steps stay sequential; the Pi is in use by E-0029 (paraphrase
+    head on 210 fresh cells) — do not schedule Pi experiments until it finishes.'
+- t: '2026-12-02T21:32:50'
+  iter: 12
+  reason: '[thread queue: experiment queue (E-0022)] E-0022: audit still failing after
+    2 fix rounds'
+  blocking: true
+  default_next: null
+  thread: queue
+  deadline: null
+  reported: '2026-12-02T21:36:15'
+  resolved: '2026-12-02T22:10:17'
+  resolution: 'PI: resume (2026-12-02). E-0022 cancelled after its failed audit. Budget
+    cap 200 USD. Board steps stay sequential; the Pi is in use by E-0029 (paraphrase
+    head on 210 fresh cells) — do not schedule Pi experiments until it finishes.'
+- t: '2026-12-02T21:33:40'
+  iter: 18
+  reason: '[thread T01: Robot-init is the weakest observed board family] iter 18:
+    synthesis rejected twice by codex; applied anyway'
+  blocking: false
+  default_next: null
+  thread: T01
+  deadline: '2026-12-02T21:33:40'
+  resolved: '2026-12-02T22:10:17'
+  resolution: 'PI: resume (2026-12-02). E-0022 cancelled after its failed audit. Budget
+    cap 200 USD. Board steps stay sequential; the Pi is in use by E-0029 (paraphrase
+    head on 210 fresh cells) — do not schedule Pi experiments until it finishes.'
 threads:
   T01:
     stage: S3

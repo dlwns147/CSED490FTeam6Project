@@ -8,19 +8,6 @@ iteration 20 · GPU 0/500 h · API $138.66 · updated 2026-12-02 22:10
 | last 7 days | 64.48M tok · 78 calls · ≈$138.66 | 8.27M tok · 82 calls |
 | total | 64.48M tok · 78 calls · ≈$138.66 | 8.27M tok · 82 calls |
 
-> ⚠ **Your decision is needed**
->
-> - **non-blocking** — [thread T02: Is the paraphrase command identifiable from text alone] iter 8: synthesis rejected twice by codex; applied anyway
-> - **non-blocking** — [thread T04: Teacher-inherited behaviour under init shift] iter 14: synthesis rejected twice by codex; applied anyway
-> - **non-blocking** — [thread T02: Is the paraphrase command identifiable from text alone] codex requests attention: Please flag E-0026 (the locked image-assisted model-reader panel) for queue review before execution because its required text-ambiguity labels point to an unrelated starting-pose experiment.
-> - **non-blocking** — [thread T04: Teacher-inherited behaviour under init shift] codex requests attention: The two locked diagnostics are already queued. Please review their readiness for execution because the current rules can report selective teacher failure or shared opening-command error without the comparisons those conclusions require.
-> - **blocking** — [thread queue: experiment queue (E-0023)] E-0023: audit still failing after 2 fix rounds
-> - **non-blocking** — [thread T03: Record mismatches inflate command-selection errors] iter 16: synthesis rejected twice by codex; applied anyway
-> - **blocking** — [thread queue: experiment queue (E-0022)] E-0022: audit still failing after 2 fix rounds
-> - **non-blocking** — [thread T01: Robot-init is the weakest observed board family] iter 18: synthesis rejected twice by codex; applied anyway
->
-> Answer with: `python -m rloop resolve "..." [--next Sx] [--thread T01]`
-
 ## In progress
 
 ### ▶ Robot-init is the weakest observed board family
