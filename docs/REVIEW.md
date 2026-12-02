@@ -3302,3 +3302,6 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 
 ### Tick 2026-12-02 00:3x UTC
 - P-DCAD: **no advance** (Δ₂ = −4 [−14, +5]); dose diluted to ≈ 13% of draws (self-caught, recorded); delay costs 9-11 points in both arms, failures are post-pickup, and 2 steps of belt motion is only 1 cm, so the delay cost is not target displacement — open question. Pi: Q-Pi39 147 / 210. P-REACH expert control (g353) 33 / 40.
+
+### Tick 2026-12-02 01:26 UTC
+- P-REACH inconclusive (plans name-blind); harness reset-index drift found + fixed (single-episode board jobs unaffected); P-NCON: primary excluded a within-scene-pair gain, declared secondary showed early-frame weighting raises directed plan switches 0.05-0.13 → 0.44-0.56 in both arms; P-DOSE (ρ = 1 vs. ρ = 0 under early weighting, 3 seeds) running (g355). Pi: Q-Pi39 194 / 210, then P-USE HEF frames.
