@@ -3364,3 +3364,6 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 | E-0014 | GO (closed loop running) | D_0 ≥ 0.10 LB > 0 & interaction LB > 0 + round-20 gates |
 | E-0013 | GO (queued) | HEF plan gate per layout |
 | Spatial fresh-panel teacher gap (Language / Robot-init) | PROPOSE after E-0014 | Codex review first |
+
+### Tick 2026-12-02 10:24 UTC
+- Template updates merged (PI briefs, RESEARCH.md, outsider-readable writing). E-0014 closed loop 336 / 360; Q-Pi40 board 147 / 210; E-0013 queued. No verdicts due.
