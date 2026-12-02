@@ -1,0 +1,8 @@
+rows Counter({'fact': 200, 'spd': 200, 'bc': 200})
+fact {'s0A': 1.0, 's0B': 0.64, 's1A': 0.84, 's1B': 1.0} named first lift | placement {'s0A': 0.02, 's0B': 0.0, 's1A': 0.0, 's1B': 0.02} | no lift 26 | nominal-A env success (0.02, [0.0, 0.06])
+spd {'s0A': 0.0, 's0B': 0.02, 's1A': 0.0, 's1B': 0.0} named first lift | placement {'s0A': 0.0, 's0B': 0.02, 's1A': 0.0, 's1B': 0.0} | no lift 199 | nominal-A env success (0.0, [0.0, 0.0])
+bc {'s0A': 0.98, 's0B': 0.1, 's1A': 0.0, 's1B': 0.6} named first lift | placement {'s0A': 1.0, 's0B': 0.1, 's1A': 0.0, 's1B': 0.6} | no lift 22 | nominal-A env success (1.0, [1.0, 1.0])
+FACT 1A named first lift (0.84, [0.62, 1.0]) | Delta_1A FACT-SPEEDCTL (0.84, [0.62, 1.0]) | nominal-A FACT-BCall (-0.98, [-1.0, -0.94])
+PASS False | INVALIDATED False
+fact first-close distance to (lifted or named) object median 0.011 m | success-ep median length 149.0
+spd first-close distance to (lifted or named) object median 0.058 m | success-ep median length nan

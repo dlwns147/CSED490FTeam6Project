@@ -349,7 +349,7 @@ P={'remote':RemoteP,'replay':ReplayP,'global':GlobalP,'sp':SpP,'smolvla':SmolP,'
 # the OTHER object of the A/B pair (A <-> B); the scene, history, noise and controller are untouched. Tests whether later replans read the name.
 XSWAP=int(os.environ.get('XSWAP_STEP','0')); XSW_TXT=None
 FACT=os.environ.get('FACT_MODE',''); FACTN=[0,0]
-if FACT: assert FACT in ('bcall','speedctl') and A.expert and not A.takeover, 'FACT_MODE needs --expert 1 (heading source) without --takeover'
+if FACT: assert FACT in ('bcall','speedctl','bcall_pre') and A.expert and not A.takeover, 'FACT_MODE needs --expert 1 (heading source) without --takeover'
 if XSWAP:
     assert A.xinst and A.policy=='sp'; import open_clip as _oc
     _tgt=env.call('task_description')[0].split('pick up the ')[1].split(' and place')[0]
@@ -665,13 +665,15 @@ for ep in range(A.eps):
                     L_,O_=[int(x) for x in A.takeover.split(',')]
                     if TK is None and ((t_lift is None and t>=L_) or (t>=O_ and not ok)): TK=t
                     if TK is not None: plan=np.asarray(LAB.plan(o1,None),dtype=np.float32)
-                if FACT and LAB is not None and plan is not None:
+                if FACT and LAB is not None and plan is not None and (FACT!='bcall_pre' or XL['first'] is None):  # bcall_pre (E-0013): compose only until the first certified lift, then pure BCall
                     # FACT_MODE (E-0012, C-0019's zero-fit invalidator, rloop S5): privileged composition. Planar command of every step =
                     # BCall's own planar speed |xy_B| x the privileged expert's unit heading u_E at this state (target = the NAMED object);
                     # 'bcall': z / rotation / gripper from BCall's chunk; 'speedctl': z / rotation / gripper from ExpertP (same planar).
                     _e=np.asarray(LAB.plan(o1,None),dtype=np.float32)[0]; _n=float(np.linalg.norm(_e[:2])); plan=np.array(plan,dtype=np.float32,copy=True)
                     if _n>1e-6:
-                        _r=np.linalg.norm(plan[:,:2],axis=1); plan[:,:2]=_r[:,None]*(_e[:2]/_n)[None]
+                        _r=np.linalg.norm(plan[:,:2],axis=1)
+                        if FACT=='bcall_pre': _r=np.minimum(_r,_n)  # E-0013: BCall's speed capped by the expert's distance-proportional planar command (no overshoot / dithering at the target)
+                        plan[:,:2]=_r[:,None]*(_e[:2]/_n)[None]
                     if FACT=='speedctl': plan[:,2:]=_e[2:][None]
                     FACTN[0]+=1; FACTN[1]+=int(_n>1e-6)
                 if A.sel=='oracle' and LAB is not None and getattr(P,'cands',None) is not None:

@@ -1,0 +1,1 @@
+{"t": "2026-12-02T06:34:23", "name": "20261202-063423_f86fb7_g365", "cmd": ["bash", "/SSD/dl_imp_vla/rt/g365.sh"], "executor": "local", "gpus": 1, "rc": 0, "secs": 3013.48, "gpu_h": 0.837077, "log": "20261202-063423_f86fb7_g365.log"}
