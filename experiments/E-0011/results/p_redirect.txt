@@ -1,0 +1,9 @@
+rows Counter({('ns', 'bcall'): 120, ('sw', 'hmu'): 120, ('sw', 'hmr1'): 120, ('sw', 'bcall'): 120, ('ns', 'hmu'): 120, ('ns', 'hmr1'): 120})
+hmu: R = (0.142, [0.067, 0.217]) | swap first lifts {'pre': 45, 'none': 41, 'post': 34} | no-swap {'pre': 68, 'post': 17, 'none': 35} | by cell: {'s0A': 0.067, 's0B': 0.333, 's1A': 0.167, 's1B': 0.0}
+hmr1: R = (0.117, [0.033, 0.183]) | swap first lifts {'pre': 46, 'none': 28, 'post': 46} | no-swap {'none': 35, 'pre': 53, 'post': 32} | by cell: {'s0A': 0.0, 's0B': 0.333, 's1A': 0.133, 's1B': 0.0}
+bcall: R = (0.108, [0.033, 0.2]) | swap first lifts {'pre': 56, 'none': 14, 'post': 50} | no-swap {'pre': 68, 'none': 15, 'post': 37} | by cell: {'s0A': 0.1, 's0B': 0.5, 's1A': -0.067, 's1B': -0.1}
+R_UNP - R_rho1 (0.025, [-0.058, 0.108]) | R_UNP - R_BCall (0.033, [-0.025, 0.092])
+H-use (R_UNP >= 0.20 LB>0 and R_UNP-R_rho1 >= 0.15 LB>0): False | H-copy (all R upper < 0.10): False
+hmu share of post-swap windows heading to the post-swap object (16-24, 24-32, 32-40): swap [0.34 0.54 0.54] | no swap [0.31 0.48 0.44]
+hmr1 share of post-swap windows heading to the post-swap object (16-24, 24-32, 32-40): swap [0.48 0.58 0.6 ] | no swap [0.48 0.59 0.41]
+bcall share of post-swap windows heading to the post-swap object (16-24, 24-32, 32-40): swap [0.53 0.51 0.5 ] | no swap [0.49 0.48 0.51]
