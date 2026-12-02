@@ -1,0 +1,2 @@
+keys 200 arms per key Counter({3: 200}) max |first-step target+EE xyz difference across arms| 0.00e+00 m
+dump vs episode target position at the first step: max 4.98e-05 m over 200 resets

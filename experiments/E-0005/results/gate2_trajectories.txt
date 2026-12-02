@@ -1,0 +1,12 @@
+bcall  consistent n 100  window margins (steps 0-8, 8-16, ...): [0.44 0.53 0.81 0.66 0.3  0.65]  | share toward named per window: [0.8  0.8  0.88 0.82 0.68 0.63]
+bcall  crossed    n 100  window margins (steps 0-8, 8-16, ...): [-0.43 -0.53 -0.82 -0.65 -0.25 -0.64]  | share toward named per window: [0.18 0.2  0.15 0.23 0.4  0.2 ]
+phr1   consistent n 100  window margins (steps 0-8, 8-16, ...): [ 0.49  0.83  1.13 -0.45  0.48  0.29]  | share toward named per window: [0.9  0.96 0.94 0.25 0.71 0.42]
+phr1   crossed    n 100  window margins (steps 0-8, 8-16, ...): [-0.46 -0.75 -0.96 -0.02 -0.11 -0.07]  | share toward named per window: [0.14 0.09 0.12 0.48 0.35 0.28]
+phu    consistent n 100  window margins (steps 0-8, 8-16, ...): [ 0.41  0.71  0.93 -0.06  0.57  0.76]  | share toward named per window: [0.86 0.89 0.85 0.42 0.65 0.66]
+phu    crossed    n 100  window margins (steps 0-8, 8-16, ...): [-0.12 -0.3  -0.2  -0.26 -0.45 -0.23]  | share toward named per window: [0.5  0.46 0.55 0.37 0.31 0.24]
+('bcall', '0B') | first-window heading -> first lift: named->named 5 named->slot 4 named->other 4 slotward->slot 22 slotward->other 11 slotward->none 4
+('bcall', '1A') | first-window heading -> first lift: named->slot 4 named->none 1 slotward->slot 36 slotward->none 9
+('phr1', '0B') | first-window heading -> first lift: named->named 3 named->slot 2 named->none 5 slotward->slot 16 slotward->other 10 slotward->none 14
+('phr1', '1A') | first-window heading -> first lift: named->slot 1 named->none 3 slotward->slot 28 slotward->none 18
+('phu', '0B') | first-window heading -> first lift: named->named 8 named->none 14 slotward->slot 14 slotward->other 6 slotward->none 8
+('phu', '1A') | first-window heading -> first lift: named->named 3 named->slot 4 named->other 7 named->none 14 slotward->slot 16 slotward->none 6

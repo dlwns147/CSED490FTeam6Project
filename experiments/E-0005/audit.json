@@ -1,0 +1,28 @@
+{
+ "pass": false,
+ "rounds": 2,
+ "gpu_h": 2.8,
+ "gpu_h_source": "self_reported",
+ "jobs": 120,
+ "auditor": "codex",
+ "blocking": [
+  "DAgger history uses the preceding filtered row and can cross episode, file, or phase boundaries on heavily weighted training frames.",
+  "The 120 retrospective rollout records lack supplied matching logs and measured compute. Fits, probe, and reset collection lack matching records.",
+  "The active mask-to-loss call, resolved labels, and realized expert and valid-action counts cannot be verified from the trainer diff and excerpts.",
+  "The reset summary establishes selected coordinates across arms within cells. Full A/B start pairing, actual reset IDs, and rollout evaluator provenance remain unverified."
+ ],
+ "nonblocking": [
+  "The corrected certified-miss totals and retention-aware exclusion agree with the supplied episode results. Both registered advance gates fail.",
+  "The expert passes the horizon thresholds with 370 near-paired start discrepancies. The smoke test lacks a supplied log.",
+  "Gate 1 adds advancement conditions, uses separate bootstrap draws across contrasts, and frame-weights descriptive crossed-cell hits.",
+  "Later trajectory heading shares include unavailable windows in their denominators.",
+  "Gate 2 lacks duplicate and missing-key assertions. Four descriptive-placement disagreements cannot be located in the CSV.",
+  "The probe writes an undisclosed shared-panel output. Historical lock and regression provenance, full external changes, and executor stdout remain unverified."
+ ],
+ "prereg_deviations": [
+  "The pre-adoption chain bypassed measured execution. GPU-hours are self-reported.",
+  "The inherited expert control used near-paired starts.",
+  "The probe retained additional legacy gate conditions and did not reuse one joint set of bootstrap draws across layouts and contrasts.",
+  "The executor generalized the gate-2 analysis after outcomes existed and corrected its exclusion predicate after the first audit."
+ ]
+}

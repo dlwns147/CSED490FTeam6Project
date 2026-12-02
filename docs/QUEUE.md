@@ -5709,11 +5709,13 @@ C_UNP − C_ρ1 = +0.02 [0, +0.05] (upper < 0.10, fits and nominal competence ve
 
 | arm | H orig | H swap | C | nominal-A | no first lift (of 200) | crossed first-window → later windows toward named |
 |---|---|---|---|---|---|---|
-| P-PHASE ρ = 1 | 0.29 | 0.25 | 0.02 | **23 / 50 (0.46)** | 64 | 0.14 → 0.09 / 0.12 / 0.48 |
-| P-PHASE UNP | 0.38 | 0.26 | 0.04 | **19 / 50 (0.38)** | 61 | **0.50 → 0.46 / 0.55** / 0.37 |
+| P-PHASE ρ = 1 | 0.29 | 0.25 | 0.02 | **23 / 50 (0.46)** | 88 | 0.14 → 0.09 / 0.12 / 0.48 |
+| P-PHASE UNP | 0.38 | 0.26 | 0.04 | **19 / 50 (0.38)** | 83 | **0.50 → 0.46 / 0.55** / 0.37 |
 | frozen BCall | 0.52 | 0.30 | 0.05 | 50 / 50 | 18 | 0.18 → 0.20 / 0.15 / 0.23 |
 
 - Rule: C_UNP − C_ρ1 = +0.02 [−0.02, +0.07]; nominal UNP − BCall = −0.62 [−0.84, −0.38] → the retention clause fails, so the exclusion clause does not apply → **inconclusive**; the recipe is rejected for deployment.
 - **Mechanism (beyond success):** removing BCall's pre-close supervision **does** make the name-directed heading persist (crossed episodes heading toward the named object 50 / 46 / 55% over steps 0-24 vs. P-MIX 32 / 22 / 19%), and slotward starts now rarely dominate (UNP crossed: named-start 50 of 100 vs. P-MIX 32). But the named starts **fail to capture**: 0B named-start 22 → named lift 8, **no lift 14**; 1A 28 → named 3, slot 4, other 7, **no lift 14**. The pre-close behaviour is now the expert's (commanded 382-430 mm per 8 steps vs. BCall 181), and BCall's post-close skills receive the hand in states they never saw — a **phase hand-off mismatch** (skill-chaining terminal / initial state mismatch). The ρ = 1 arm fails identically on nominal cells (0.46), so the loss is from the source partition, not from decorrelation.
 - Supports the first half of Codex's round-24 competing explanation (BCall's pre-close slot-consistent supervision suppresses later name use) and refutes this recipe as a fix. Next design question: decouple **target choice** (direction, from the factorial expert) from **motor profile** (magnitude / height / gripper / yaw, from frozen BCall on the same states) — to go through the template's S8 → S3/S4 path with Codex.
 - [process] First real rloop iteration (iterations/0001-S3, .43): both agents independently produced competing hypotheses for the mid-approach loss; blind reviews each preferred their own candidate (self-preference recorded); Codex synthesised, Claude checked faithfulness; both voted S7 (read the locked E-0005 gate first). Highest-value new measurement named by the synthesis: same-state A/B prompt-swap command replay at the first executable pre-close replan after frame 7, P-MIX vs. P-PHASE on common states.
+
+[CORRECTION, Codex audit of E-0005] The P-PHASE no-first-lift counts in the 03:4x entry were wrong (64 / 61); correct: ρ = 1 **88**, UNP **83**, BCall 18 of 200. p_mix.py's 'material-benefit excluded' flag now enforces the competence prerequisite (it printed True for P-PHASE; the QUEUE verdict already said inconclusive).

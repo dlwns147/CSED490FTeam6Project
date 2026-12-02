@@ -1,0 +1,8 @@
+phase_src: demo frames kept (post-close) 41732 of 63662
+phase_src: DAgger frames 145452 pre-close expert frames 8034 masked label steps 24000
+group_w *dagger_obj_unp2/* 0.5 group files 40 other frames 137418 early_w in group 8 0.5
+saved t2_obj_phase_unp.pt
+phase_src: demo frames kept (post-close) 41732 of 63662
+phase_src: DAgger frames 145597 pre-close expert frames 8179 masked label steps 24000
+group_w *dagger_obj_r1x2/* 0.5 group files 20 other frames 137418 early_w in group 8 0.5
+saved t2_obj_phase_r1.pt

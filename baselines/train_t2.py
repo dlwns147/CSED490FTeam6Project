@@ -8,7 +8,7 @@ os.environ['MODE']='flow'; sys.path.insert(0,'/NAS/SJ/POSTECH/dl_imp/project/vla
 from train_sp import SpPolicy,gnd_map; import open_clip
 sys.path.insert(0,'/NAS/SJ/POSTECH/dl_imp/project/rt_gate'); import camframe as CF
 a=argparse.ArgumentParser(); a.add_argument('--feat',choices=['ours','pi05','rn50l3','rn50x4h'],required=True); a.add_argument('--dagger',default=''); a.add_argument('--dagger_lbl',choices=['teacher','self','self_ok'],default='teacher'); a.add_argument('--rmd_budget',type=int,default=0); a.add_argument('--rmd_lbl',choices=['teacher','analytic'],default='teacher'); a.add_argument('--out',required=True)
-a.add_argument('--dev',default='cuda:1'); a.add_argument('--txt_aug',default=''); a.add_argument('--task_text',default=''); a.add_argument('--tsa',type=int,default=0); a.add_argument('--gnd',type=float,default=0.0); a.add_argument('--tk_filter',type=int,default=1); a.add_argument('--phase_keep',default=''); a.add_argument('--task_text_raw',type=int,default=0); a.add_argument('--feat_noise',default=''); a.add_argument('--stage',type=int,default=0); a.add_argument('--no_demo',type=int,default=0); a.add_argument('--feat_noise_p',type=float,default=0.5); a.add_argument('--suite',choices=['spatial','object','goal','both','ten','all'],default='spatial'); a.add_argument('--mix',choices=['half','uniform'],default='half'); a.add_argument('--stitch',type=int,default=0); a.add_argument('--w',type=int,default=1024); a.add_argument('--succ_only',type=int,default=0); a.add_argument('--fail_balance',type=int,default=0); a.add_argument('--space',choices=['own','teacher'],default='own'); a.add_argument('--dlbl',choices=['token','vel','both'],default='token'); a.add_argument('--aug_feat',default=''); a.add_argument('--blocks',type=int,default=4); a.add_argument('--camframe',type=int,default=0); a.add_argument('--role_state',type=int,default=0); a.add_argument('--refit_state',type=int,default=0); a.add_argument('--lbl_shift',type=int,default=0); a.add_argument('--init_ckpt',default=''); a.add_argument('--file_balance',type=int,default=0); a.add_argument('--fit_report',type=int,default=0); a.add_argument('--early_w',default=''); a.add_argument('--group_w',default=''); a.add_argument('--phase_src',default=''); a.add_argument('--lbl_shift_glob',default=''); a.add_argument('--iters',type=int,default=60000); a.add_argument('--seed',type=int,default=0); A=a.parse_args()
+a.add_argument('--dev',default='cuda:1'); a.add_argument('--txt_aug',default=''); a.add_argument('--task_text',default=''); a.add_argument('--tsa',type=int,default=0); a.add_argument('--gnd',type=float,default=0.0); a.add_argument('--tk_filter',type=int,default=1); a.add_argument('--phase_keep',default=''); a.add_argument('--task_text_raw',type=int,default=0); a.add_argument('--feat_noise',default=''); a.add_argument('--stage',type=int,default=0); a.add_argument('--no_demo',type=int,default=0); a.add_argument('--feat_noise_p',type=float,default=0.5); a.add_argument('--suite',choices=['spatial','object','goal','both','ten','all'],default='spatial'); a.add_argument('--mix',choices=['half','uniform'],default='half'); a.add_argument('--stitch',type=int,default=0); a.add_argument('--w',type=int,default=1024); a.add_argument('--succ_only',type=int,default=0); a.add_argument('--fail_balance',type=int,default=0); a.add_argument('--space',choices=['own','teacher'],default='own'); a.add_argument('--dlbl',choices=['token','vel','both'],default='token'); a.add_argument('--aug_feat',default=''); a.add_argument('--blocks',type=int,default=4); a.add_argument('--camframe',type=int,default=0); a.add_argument('--role_state',type=int,default=0); a.add_argument('--refit_state',type=int,default=0); a.add_argument('--lbl_shift',type=int,default=0); a.add_argument('--init_ckpt',default=''); a.add_argument('--file_balance',type=int,default=0); a.add_argument('--fit_report',type=int,default=0); a.add_argument('--early_w',default=''); a.add_argument('--group_w',default=''); a.add_argument('--phase_src',default=''); a.add_argument('--hist_fix',type=int,default=0); a.add_argument('--lbl_shift_glob',default=''); a.add_argument('--iters',type=int,default=60000); a.add_argument('--seed',type=int,default=0); A=a.parse_args()
 TT=json.load(open(A.task_text)) if A.task_text else {}  # --task_text: {round dir: {task id: base instruction}}
 torch.manual_seed(A.seed); np.random.seed(A.seed); dev=A.dev; S='/SSD/dl_imp_vla'; D=S+'/data/lerobot_libero'; K,H=2,16
 df=pd.concat([pd.read_parquet(f,columns=['observation.state','action','episode_index','index','task_index','frame_index']) for f in sorted(glob.glob(D+'/data/chunk-*/file-*.parquet'))]).sort_values('index').reset_index(drop=True)
@@ -113,7 +113,7 @@ LOCAL_G={int(k):v for k,v in json.load(open('/NAS/SJ/POSTECH/dl_imp/project/base
 LOCAL_T={int(k):v for k,v in json.load(open('/NAS/SJ/POSTECH/dl_imp/project/baselines/data/libero10_instructions.json')).items()}
 loc=lambda f:((LOCAL_O if 'dagger_obj' in f else LOCAL_G if 'dagger_goal' in f else LOCAL_T if 'dagger_l10' in f else LOCAL_S) if A.suite in ('both','all') else LOCAL)   # --rec task ids are suite-local
 if A.dagger:
-    Fs,Ss,Ls,Ts,Os,Gs=[],[],[],[],[],[]; Xq,Tq,Vq=[],[],[]; PC,FN,EF,MK=[],[],[],[]
+    Fs,Ss,Ls,Ts,Os,Gs=[],[],[],[],[],[]; Xq,Tq,Vq=[],[],[]; PC,FN,EF,MK,PV=[],[],[],[],[]
     # --rmd_budget Q (RMD, QUEUE 2026-11-23 09:07): files carry displaced-bowl counterfactuals (rF, rlbl); whole files are taken in sorted
     # order until base + displaced teacher queries reach Q, and the displaced records join the DAgger pool (each used for both history slots).
     used=0; RF,RL,RT=[],[],[]
@@ -217,6 +217,11 @@ if A.dagger:
             if fnmatch.fnmatch(f,A.phase_src): keep=keep&(_ix<_fcv); MK.append((_ix[:,None]+np.arange(16)[None]<_fcv[:,None])[keep])
             else: keep=keep&(_ix>=_fcv); MK.append(np.ones((int(keep.sum()),16),bool))
         _e=z['ep']; _c=z['act'][:,6]>0; _fc={x:(np.where(_c&(_e==x))[0].min() if (_c&(_e==x)).any() else 10**9) for x in np.unique(_e)}; PC.append((np.arange(len(_e))<np.array([_fc[x] for x in _e]))[keep]); FN.append(f); _f0={x:np.where(_e==x)[0].min() for x in np.unique(_e)}; EF.append((np.arange(len(_e))-np.array([_f0[x] for x in _e]))[keep])
+        if A.hist_fix:  # --hist_fix 1 (Codex audit of E-0005, 2026-12-02): the history frame of a DAgger row is its own episode's previous frame
+            # if that frame was kept, else the row itself (as at an episode start / live reset padding); the legacy path used the previous
+            # FILTERED row, which crosses episode, file and phase boundaries (e.g. frame 0 got the previous episode's last frame)
+            _e=z['ep']; _n=len(_e); _same=np.r_[False,_e[1:]==_e[:-1]]; _po=np.where(_same,np.arange(_n)-1,np.arange(_n)); _kp=np.full(_n,-1); _kp[keep]=np.arange(int(keep.sum()))
+            _pv=np.where(_kp[_po]>=0,_kp[_po],_kp); PV.append((_pv[keep]+sum(len(x) for x in Ss)).astype(np.int64))
         Os.append(z['ok'][z['ep']-z['ep'].min()][keep].astype(bool)); Fs.append(z['F'][keep]); Ss.append(np.concatenate([nst(z['st']),stage_of(z['act'][:,6],z['ep'])],1)[keep] if A.stage else z['st'][keep]); Ls.append(L[keep]); z={'st':z['st'][keep],'task':z['task'],**({'desc':z['desc']} if 'desc' in z.files else {})}
         _d=os.path.basename(os.path.dirname(f))
         if _d in TT:
@@ -238,6 +243,7 @@ if A.dagger:
     DG=dict(F=torch.tensor(np.concatenate(Fs),device=dev).half(),st=torch.tensor(np.concatenate(Ss) if A.stage else nst(np.concatenate(Ss)),device=dev),
             y=torch.tensor(nac(np.concatenate(Ls).reshape(-1,7)).reshape(-1,H,7),device=dev),t=torch.tensor(np.concatenate(Ts),device=dev))
     DG['nb']=NB if A.rmd_budget else len(DG['st'])
+    if A.hist_fix: assert not A.rmd_budget; DG['prev']=torch.tensor(np.concatenate(PV),device=dev); print('hist_fix: rows whose history is itself',int((DG['prev']==torch.arange(len(DG['prev']),device=dev)).sum()),'of',len(DG['prev']),flush=True)
     if A.phase_src: DG['mk']=torch.tensor(np.concatenate(MK),device=dev); print('phase_src: DAgger frames',len(DG['st']),'pre-close expert frames',int(sum(len(m_) for m_,f_ in zip(MK,FN) if fnmatch.fnmatch(f_,A.phase_src))),'masked label steps',int((~DG['mk']).sum()),flush=True)
     if A.gnd: assert not A.rmd_budget; DG['tg']=torch.tensor(np.concatenate(Gs),device=dev); print('grounding frames',int((~torch.isnan(DG['tg'][:,0])).sum()),flush=True)
     if A.dlbl!='token':
@@ -270,7 +276,7 @@ if A.dagger:
         print('group_w',_g,_p,'group files',ng,'other frames',no,'early_w in group',_K,_P,flush=True)
     print('dagger frames',len(DG['st']),flush=True)
 def dbatch(n):
-    ix=torch.multinomial(DG['w'],n,replacement=True) if 'w' in DG else torch.randint(0,len(DG['st']),(n,),device=dev); h=torch.stack([ix,torch.where(ix>=DG['nb'],ix,torch.clamp(ix-1,min=0))],1)
+    ix=torch.multinomial(DG['w'],n,replacement=True) if 'w' in DG else torch.randint(0,len(DG['st']),(n,),device=dev); h=torch.stack([ix,DG['prev'][ix] if A.hist_fix else torch.where(ix>=DG['nb'],ix,torch.clamp(ix-1,min=0))],1)
     global LASTH; LASTH=h
     return (qn(DG['F'][h].float()/Is),DG['st'][h],Tg(DG['t'][ix]),DG['y'][ix])+((DG['mk'][ix],) if A.phase_src else ())
 def vloss(n):
@@ -292,7 +298,7 @@ if A.fit_report:
         for i,f in enumerate(FN):
             ix=np.where(fid==i)[0]
             if not len(ix): continue
-            ix=np.sort(ix[np.random.RandomState(0).choice(len(ix),min(1024,len(ix)),replace=False)]); ixt=torch.tensor(ix,device=dev); h=torch.stack([ixt,torch.clamp(ixt-1,min=0)],1)
+            ix=np.sort(ix[np.random.RandomState(0).choice(len(ix),min(1024,len(ix)),replace=False)]); ixt=torch.tensor(ix,device=dev); h=torch.stack([ixt,DG['prev'][ixt] if A.hist_fix else torch.clamp(ixt-1,min=0)],1)
             e=(p.act(DG['F'][h].float()/Is,DG['st'][h],Tg(DG['t'][ixt]))-DG['y'][ixt]).abs().mean((1,2)).cpu().numpy()
             R[os.path.basename(f)]=dict(all=float(e.mean()),pre=(float(e[pc[ix]].mean()) if pc[ix].any() else None),n=int(len(ix)))
     print('FIT '+json.dumps(R),flush=True); sys.exit(0)

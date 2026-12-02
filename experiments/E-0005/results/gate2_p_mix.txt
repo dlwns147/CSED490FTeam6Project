@@ -1,0 +1,24 @@
+rows Counter({'phr1': 200, 'phu': 200, 'bcall': 200})
+phr1 H orig (0.29, [0.16, 0.43]) H swap (0.25, [0.15, 0.34]) C (0.02, [0.0, 0.06]) named placement (0.205, [0.14, 0.275])
+phr1 nominal-A success (0.46, [0.26, 0.66])
+   s0A n 50 first lift {'A': 26, 'none': 24} | trained-slot occupant 0.52 | named placement 0.48
+   s0B n 50 first lift {'A': 18, 'other': 10, 'none': 19, 'B': 3} | trained-slot occupant 0.36 | named placement 0.04
+   s1A n 50 first lift {'none': 21, 'B': 29} | trained-slot occupant 0.58 | named placement 0.00
+   s1B n 50 first lift {'B': 25, 'none': 24, 'other': 1} | trained-slot occupant 0.50 | named placement 0.30
+phu H orig (0.38, [0.27, 0.49]) H swap (0.26, [0.16, 0.36]) C (0.04, [0.0, 0.09]) named placement (0.21, [0.135, 0.285])
+phu nominal-A success (0.38, [0.16, 0.62])
+   s0A n 50 first lift {'none': 16, 'A': 30, 'B': 4} | trained-slot occupant 0.60 | named placement 0.44
+   s0B n 50 first lift {'none': 22, 'A': 14, 'B': 8, 'other': 6} | trained-slot occupant 0.28 | named placement 0.04
+   s1A n 50 first lift {'B': 20, 'other': 7, 'A': 3, 'none': 20} | trained-slot occupant 0.40 | named placement 0.00
+   s1B n 50 first lift {'B': 23, 'none': 25, 'other': 1, 'A': 1} | trained-slot occupant 0.46 | named placement 0.36
+bcall H orig (0.52, [0.41, 0.65]) H swap (0.3, [0.15, 0.45]) C (0.05, [0.0, 0.15]) named placement (0.425, [0.35, 0.5])
+bcall nominal-A success (1.0, [1.0, 1.0])
+   s0A n 50 first lift {'A': 47, 'none': 3} | trained-slot occupant 0.94 | named placement 1.00
+   s0B n 50 first lift {'other': 15, 'A': 26, 'none': 4, 'B': 5} | trained-slot occupant 0.52 | named placement 0.10
+   s1A n 50 first lift {'B': 40, 'none': 10} | trained-slot occupant 0.80 | named placement 0.00
+   s1B n 50 first lift {'B': 30, 'none': 1, 'other': 14, 'A': 5} | trained-slot occupant 0.60 | named placement 0.60
+placement score vs env flag on A rows: agree 296/300
+C1 0.020 C0 0.040 | C0-C1 (0.02, [-0.02, 0.07]) | nominal-A candidate-bcall (-0.62, [-0.84, -0.38]), control-bcall (-0.54, [-0.74, -0.34]) | ADVANCE False | nominal competence retained in both arms False | material-benefit excluded False
+   no certified first lift phr1 88 of 200
+   no certified first lift phu 83 of 200
+   no certified first lift bcall 18 of 200

@@ -36,4 +36,6 @@ if all(any(k[0]==a for k in R) for a in (R1,R0,'bcall')):
     c1,c0=stat(C,R1)[0],stat(C,R0)[0]; dC=stat(C,R0,R1); dN=stat(NOM,R0,'bcall')
     H00,H01=stat(lambda x,t:H(x,t,'0'),R0),stat(lambda x,t:H(x,t,'1'),R0)
     adv=dC[0]>=0.15 and dC[1][0]>0 and c0>=0.60 and H00[0]>=0.75 and H00[1][0]>0.5 and H01[0]>=0.75 and H01[1][0]>0.5 and dN[1][0]>-0.05
-    print('C1 %.3f C0 %.3f | C0-C1 %s | nominal-A c2r0-bcall %s | ADVANCE %s | material-benefit excluded (upper < 0.10, if fit and competence verified) %s'%(c1,c0,dC,dN,adv,dC[1][1]<0.10))
+    dN1=stat(NOM,R1,'bcall'); comp=dN[1][0]>-0.05 and dN1[1][0]>-0.05  # registered prerequisite: nominal competence retained in BOTH trained arms
+    print('C1 %.3f C0 %.3f | C0-C1 %s | nominal-A candidate-bcall %s, control-bcall %s | ADVANCE %s | nominal competence retained in both arms %s | material-benefit excluded %s'%(c1,c0,dC,dN,dN1,adv,comp,comp and dC[1][1]<0.10))
+    for a in ARMS: print('   no certified first lift',a,sum(R[k]['xinst']['first_lift'] is None for k in R if k[0]==a),'of',sum(k[0]==a for k in R))
