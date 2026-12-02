@@ -3403,3 +3403,6 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 
 ### Tick 2026-12-02 17:24 UTC
 - E-0017 board: canonical 30/30 vs raw 24/30 (vocabulary gap confirmed on the Pi); E-0018: no off-board canonicalizer >= 0.95 (best bge 0.79). E-0019 (paraphrase training, Codex-30 gates) collecting: 240 / 240 paraphrase episodes, control queued. Pi idle until E-0019 qualifies in sim.
+
+### Tick 2026-12-02 18:24 UTC
+- E-0019 control collection 240 / 240; fits + 720 sim episodes follow automatically. Pi idle (no registered board step until E-0019 qualifies).
