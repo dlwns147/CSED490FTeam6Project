@@ -3389,3 +3389,14 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 
 ### Tick 2026-12-02 15:24 UTC
 - Board: Q-Pi40 verdict competitive (+2.9 [-2.9, 8.6]); E-0013 transfers (HEF diff <= 0.008); E-0017 (Raw / Canonical / Retrieved instruction on the 30 Language cells) running 28 / 90. GS11: E-0016 not qualified (BCall already follows in-vocabulary relations). GPUs idle → the held-out paraphrase set for E-0017 gate 2 is the next GPU step.
+
+## Progress review 72 (2026-12-02 16:26 UTC; previous 12:38)
+**Board:** Q-Pi40 — our 12M head competitive with BC-adapted TurboVLA 216M on the hard fresh panel (+2.9 [−2.9, +8.6]); TurboVLA wins Language 29 / 22, we win Camera 25 / 17. E-0013 — the learned name response survives the Hailo int8 features (Δ ≤ 0.008). E-0017 (instruction rescue on the 30 Language cells) 88 / 90.
+**GS11:** E-0016 crossed-bowl Spatial not qualified (BCall already follows in-vocabulary relations); Language failures are paraphrase / vocabulary failures. E-0017 sim twin (descriptive): Canonical 30 / 30 vs. Raw 21 / 30 — the head can do every Language cell when given its training command; MiniLM retrieval only 23 / 30 (8 wrong commands). E-0018 (canonicalizer accuracy on 390 language variants with free ground truth; held-out = 360 off-panel) running.
+**Process:** template updates merged (threads, one-screen HISTORY). Self-critique: the language gap could have been diagnosed this morning from the Q-Pi39 family table; I followed the identity line longer than the board evidence warranted. The canonical-instruction test is the cleanest board-relevant result of the day and cost zero training.
+
+| direction | decision | criterion |
+|---|---|---|
+| E-0017 board | GO (finishing) | Canonical − Raw net > 0; Retrieved ≥ 26 / 30 & ≥ 4 net |
+| E-0018 canonicalizer | GO (running) | held-out accuracy ≥ 0.95 → board re-run of Retrieved |
+| crossed-bowl Spatial / aux target | NO-GO | E-0016 / E-0014 verdicts |
