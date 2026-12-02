@@ -2,3 +2,20 @@
   warnings.warn(
 frames eligible 272 | geometry exclusions (< 15 deg) by (task, layout): {(9, '0'): 14, (9, '1'): 14}
 t2_obj_dagger3bcall.pt no-op replay max diff 0.0
+t2_obj_aux_r1off.pt no-op replay max diff 0.0
+t2_obj_aux_r0off.pt no-op replay max diff 0.0
+expert frames matched 272 start-state mismatches (> 1 mm) 370
+/NAS/SJ/POSTECH/dl_imp/project/rt_gate/analysis/p_reach.py:80: RuntimeWarning: Mean of empty slice
+  print('%-28s layout %s  H %s  C_plan %s  crossed-cell H %.3f  |d| %.1f mm  cos(plan_A, plan_B) %.3f'%(k,sw,H,Cp,np.mean([r[cross] for r in rows if r['swap']==sw]),np.mean([r['mm'] for r in rows if r['swap']==sw]),np.nanmean([r['same'] for r in rows if r['swap']==sw])))
+t2_obj_dagger3bcall.pt       layout 0  H (0.597, [0.481, 0.738], 10)  C_plan (0.225, [0.0, 0.5], 10)  crossed-cell H 0.256  |d| 180.8 mm  cos(plan_A, plan_B) 0.887
+t2_obj_dagger3bcall.pt       layout 1  H (0.391, [0.25, 0.5], 10)  C_plan (0.0, [0.0, 0.0], 10)  crossed-cell H 0.007  |d| 181.6 mm  cos(plan_A, plan_B) 0.896
+t2_obj_aux_r1off.pt          layout 0  H (0.534, [0.5, 0.581], 10)  C_plan (0.068, [0.0, 0.173], 10)  crossed-cell H 0.055  |d| 399.9 mm  cos(plan_A, plan_B) 0.966
+t2_obj_aux_r1off.pt          layout 1  H (0.5, [0.5, 0.5], 10)  C_plan (0.0, [0.0, 0.0], 10)  crossed-cell H 0.007  |d| 409.0 mm  cos(plan_A, plan_B) 0.991
+t2_obj_aux_r0off.pt          layout 0  H (0.923, [0.823, 0.983], 10)  C_plan (0.847, [0.648, 0.967], 10)  crossed-cell H 0.949  |d| 361.5 mm  cos(plan_A, plan_B) 0.533
+t2_obj_aux_r0off.pt          layout 1  H (0.907, [0.807, 0.972], 10)  C_plan (0.813, [0.615, 0.945], 10)  crossed-cell H 0.930  |d| 402.8 mm  cos(plan_A, plan_B) 0.561
+expert                       layout 0  H (1.0, [1.0, 1.0], 10)  C_plan (1.0, [1.0, 1.0], 10)  crossed-cell H 1.000  |d| 456.2 mm  cos(plan_A, plan_B) nan
+expert                       layout 1  H (0.98, [0.94, 1.0], 10)  C_plan (0.96, [0.88, 1.0], 10)  crossed-cell H 0.956  |d| 444.3 mm  cos(plan_A, plan_B) nan
+expert horizon qualifies True
+layout 0 C_plan rho0 - rho1 (0.778, [0.51, 0.96], 10) | rho0 - BCall (0.622, [0.335, 0.87], 10)
+layout 1 C_plan rho0 - rho1 (0.813, [0.615, 0.943], 10) | rho0 - BCall (0.813, [0.615, 0.943], 10)
+crossed-cell H rho0 - rho1 (0B, 1A) [0.893 0.923] | ACQUIRED EARLY-PLAN BENEFIT True | material benefit excluded (if controls qualify and neither passes) False

@@ -1,0 +1,13 @@
+rows Counter({('ns', 'bcall'): 200, ('ns', 'r1on'): 200, ('sw', 'r1on'): 200, ('ns', 'r0on'): 200, ('ns', 'r1off'): 200, ('sw', 'r0on'): 200, ('ns', 'r0off'): 200, ('sw', 'r0off'): 200, ('sw', 'r1off'): 200})
+r0on C (0.27, [0.12, 0.45]) H L0 0.65 H L1 0.42 nominal-A 0.8 no-lift 54
+r0off C (0.25, [0.13, 0.39]) H L0 0.67 H L1 0.42 nominal-A 0.82 no-lift 53
+r1on C (0.04, [0.0, 0.12]) H L0 0.46 H L1 0.28 nominal-A 0.8 no-lift 57
+r1off C (0.04, [0.0, 0.12]) H L0 0.48 H L1 0.29 nominal-A 0.82 no-lift 63
+bcall C (0.05, [0.0, 0.15]) H L0 0.53 H L1 0.3 nominal-A 1.0 no-lift 21
+C r0on - r1on (0.23, [0.12, 0.34]) | nominal r0on - BCall (-0.2, [-0.36, -0.06]) | D0 (0.02, [-0.03, 0.08]) | D1 (0.0, [0.0, 0.0]) | D0-D1 (0.02, [-0.03, 0.08])
+closed-loop qualification False | aux increment (D0>=0.10 LB>0 and D0-D1 LB>0) False
+r0on R_away (0.02, [0.0, 0.06]) R_toward (0.1, [-0.05, 0.28])
+r0off R_away (0.02, [0.0, 0.06]) R_toward (0.09, [-0.08, 0.3])
+r1on R_away (0.0, [0.0, 0.0]) R_toward (0.12, [-0.02, 0.25])
+r1off R_away (0.0, [0.0, 0.0]) R_toward (0.19, [0.02, 0.35])
+step-16 gate rho0: aux on-off R_away (0.0, [0.0, 0.0]) | aux on-off (R_away - R_toward) (-0.01, [-0.09, 0.07]) | PASS False

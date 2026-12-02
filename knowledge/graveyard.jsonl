@@ -11,3 +11,4 @@
 {"id": "G-0011", "claim_ids": [], "summary": "P-DEST-FF: destination feed-forward", "reason": "prerequisite failed (leave-task-out R^2 < 0)", "revive_if": "\u2014", "iter": 0}
 {"id": "G-0012", "claim_ids": [], "summary": "P-SEL / P-ID: identity selection / identity given location at 7x7", "reason": "sim gate failed / nothing usable at 7x7", "revive_if": "\u2014", "iter": 0}
 {"id": "G-0013", "claim_ids": [], "summary": "Pi <-> server hybrid execution", "reason": "closed by the PI", "revive_if": "PI reopens it", "iter": 0}
+{"id": "G-0014", "claim_ids": [], "summary": "E-0014 auxiliary privileged named-target position loss on the shared hidden state (LUPI-style)", "reason": "D_0 = +0.02 [-0.03, +0.08] closed-loop switch increment; readout name-dependent but behaviour unchanged; same motor loss on/off", "revive_if": "a target-conditioned architecture whose action path demonstrably reads the supervised variable (intervention test passes)", "iter": 5}
