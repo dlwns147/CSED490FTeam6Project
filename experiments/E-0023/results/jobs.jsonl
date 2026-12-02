@@ -1,0 +1,2 @@
+{"t": "2026-12-02T20:53:55", "name": "20261202-205355_f22e31_sanity", "cmd": ["/SSD/dl_imp_vla/env/bin/python", "experiments/E-0023/code/sanity.py"], "executor": "local", "gpus": 0, "rc": 0, "secs": 0.73, "gpu_h": 0.0, "log": "20261202-205355_f22e31_sanity.log"}
+{"t": "2026-12-02T20:54:02", "name": "20261202-205402_f48c67_reconstruct", "cmd": ["/SSD/dl_imp_vla/env/bin/python", "experiments/E-0023/code/reconstruct.py"], "executor": "local", "gpus": 0, "rc": 0, "secs": 0.43, "gpu_h": 0.0, "log": "20261202-205402_f48c67_reconstruct.log"}

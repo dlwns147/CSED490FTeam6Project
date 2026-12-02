@@ -12,3 +12,9 @@ Local assets not found. Downloading from HuggingFace Hub...
 Assets already downloaded at /root/.cache/libero/assets
 Built vec env | suite=libero_object | task_id=7 | n_envs=1
 XINST B butter_1 swap 0 instr B | pick up the butter and place it in the basket
+remote 7 0 {'takeover': None, 'retries': 0, 'ep': 0, 'v': 0.0, 'dd': None, 'clear': None, 'ok': False, 't_ok': None, 't_lift': None, 't': 282, 'acts': 280, 'holds': 2, 'ninf': 35, 'dmin': 0.12458298364071814, 'hyb': None, 'sel': None, 'camth': None} 58
+remote 7 1 {'takeover': None, 'retries': 0, 'ep': 1, 'v': 0.0, 'dd': None, 'clear': None, 'ok': True, 't_ok': 174, 't_lift': 92, 't': 174, 'acts': 172, 'holds': 2, 'ninf': 22, 'dmin': 0.014122577654051496, 'hyb': None, 'sel': None, 'camth': None} 100
+remote 7 2 {'takeover': None, 'retries': 0, 'ep': 2, 'v': 0.0, 'dd': None, 'clear': None, 'ok': True, 't_ok': 128, 't_lift': 49, 't': 128, 'acts': 126, 'holds': 2, 'ninf': 16, 'dmin': 0.018725681906094162, 'hyb': None, 'sel': None, 'camth': None} 133
+remote 7 3 {'takeover': None, 'retries': 0, 'ep': 3, 'v': 0.0, 'dd': None, 'clear': None, 'ok': False, 't_ok': None, 't_lift': 64, 't': 282, 'acts': 280, 'holds': 2, 'ninf': 35, 'dmin': 0.012481560261044019, 'hyb': None, 'sel': None, 'camth': None} 191
+remote 7 4 {'takeover': None, 'retries': 0, 'ep': 4, 'v': 0.0, 'dd': None, 'clear': None, 'ok': True, 't_ok': 138, 't_lift': 54, 't': 138, 'acts': 136, 'holds': 2, 'ninf': 17, 'dmin': 0.01633670479770508, 'hyb': None, 'sel': None, 'camth': None} 227
+RATE 0.6

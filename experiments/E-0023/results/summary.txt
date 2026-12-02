@@ -1,0 +1,19 @@
+E-0023 reconstruction of historical E-0018 selector scores
+============================================================
+variants=390  panel=30  heldout=360
+
+Scoring-key check vs independent bddl reference:
+  key_correct=390  key_mismatch=0  no_ref=0
+  panel text == g339 benchmark desc: 30/30
+
+Panel reconstruction (archived per-item outputs):
+  bge-base             acc  24/30  false_error=0 false_credit=0 unresolved=0 invalid=0
+  qwen2.5-7b-choice    acc  22/30  false_error=0 false_credit=0 unresolved=0 invalid=0
+  minilm               acc  22/30  false_error=0 false_credit=0 unresolved=0 invalid=0
+  gte-qwen2-7b         acc  14/30  false_error=0 false_credit=0 unresolved=0 invalid=0
+
+  TOTAL verified_false_error_count = 0
+  TOTAL verified_false_credit_count = 0
+
+Held-out (360): per-item selector outputs never archived by E-0018 -> unresolved.
+  key verified correct for 360/360 held-out rows; key mismatches: []

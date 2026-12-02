@@ -13,15 +13,11 @@ One graph per problem: live ideas by title; dropped or refuted ones folded into 
 | **C-0021** A specified slot-position penalty may improve behavioral prompt-directed switching over matched decorrelated decision-frame weighting while retaining nominal placement. | **C-0017** Variation across training seeds inflates the apparent P-MIX reset redirection and its association with named lifts. (in E-0011) |  |  |  |
 | **C-0031** Scene facts resolve ambiguous references | **C-0023** Collect one DAgger round of student trajectories and relabel the first eligible pre-close replan with the decorrelated expert's named heading (motor profile from frozen BCall) to test whether decorrelated supervision fails because the student visits approach states poorly covered by the expert bank (C-0014). (in E-0022) |  |  |  |
 | **C-0032** Similarity scoring misses encoded command distinctions | **C-0036** Record mismatches inflate command-selection errors (in E-0023) |  |  |  |
-| **C-0033** Equivalent object descriptions disrupt command selection |  |  |  |  |
-| **C-0034** Selectors confuse spatial relational roles |  |  |  |  |
-| **C-0035** Paraphrases omit a distinguishing scene detail |  |  |  |  |
-| **C-0037** Opening-command error from unfamiliar start |  |  |  |  |
-| **C-0038** Arm-posture kinematic execution limit |  |  |  |  |
-| **C-0039** Training-init coverage gap (OOD start) |  |  |  |  |
-| **C-0040** Shared base-task difficulty confound |  |  |  |  |
+| **C-0033** Equivalent object descriptions disrupt command selection | **C-0037** Opening-command error from unfamiliar start (in E-0024) |  |  |  |
+| **C-0034** Selectors confuse spatial relational roles | **C-0038** Arm-posture kinematic execution limit (in E-0024) |  |  |  |
+| **C-0035** Paraphrases omit a distinguishing scene detail | **C-0040** Shared base-task difficulty confound (in E-0024) |  |  |  |
+| **C-0039** Training-init coverage gap (OOD start) | **C-0042** Single-run family-ranking variance (in E-0025) |  |  |  |
 | **C-0041** Episode-horizon exhaustion (eval artifact) |  |  |  |  |
-| **C-0042** Single-run family-ranking variance |  |  |  |  |
 | **C-0043** Teacher-inherited behaviour under init shift |  |  |  |  |
 | **C-0044** 12M capacity or int8 precision limit |  |  |  |  |
 
@@ -32,33 +28,53 @@ From: C-0001 (On 210 fresh LIBERO-Plus Spatial variants the deployed BCall head 
 ```mermaid
 flowchart LR
   C0027["C-0027<br/>Robot-init is the weakest observed board family"]
+  E0024C0027[/"E-0024 not run"/]
+  E0025C0027[/"E-0025 not run"/]
   C0037["C-0037<br/>Opening-command error from unfamiliar start"]
+  E0024C0037[/"E-0024 not run"/]
   C0038["C-0038<br/>Arm-posture kinematic execution limit"]
+  E0024C0038[/"E-0024 not run"/]
   C0039["C-0039<br/>Training-init coverage gap  OOD start"]
   C0040["C-0040<br/>Shared base-task difficulty confound"]
+  E0024C0040[/"E-0024 not run"/]
   C0041["C-0041<br/>Episode-horizon exhaustion  eval artifact"]
   C0042["C-0042<br/>Single-run family-ranking variance"]
+  E0025C0042[/"E-0025 not run"/]
   C0043["C-0043<br/>Teacher-inherited behaviour under init shift"]
   C0044["C-0044<br/>12M capacity or int8 precision limit"]
+  C0027 -.- E0024C0027
+  C0027 -.- E0025C0027
   C0027 --> C0037
+  C0037 -.- E0024C0037
   C0027 --> C0038
+  C0038 -.- E0024C0038
   C0027 --> C0039
   C0027 --> C0040
+  C0040 -.- E0024C0040
   C0027 --> C0041
   C0027 --> C0042
+  C0042 -.- E0025C0042
   C0027 --> C0043
   C0027 --> C0044
+  classDef experiment fill:#e3eefc,stroke:#2a78d6
+  class E0024C0027,E0025C0027,E0024C0037,E0024C0038,E0024C0040,E0025C0042 experiment
 ```
 
 <details><summary>Full statements, experiments and graveyard</summary>
 
 - **C-0027 — Robot-init is the weakest observed board family** · observed: On 210 fresh LIBERO-Plus Spatial cells (30 per perturbation family, one run per cell), the perturbed-initial-robot-pose (Robot-init) family is the weakest observed for the deployed 12M BCall head (board 20/30, float sim 19/30), and the 216M BC-adapted TurboVLA scores 18/30 on it on the board; with single runs and different per-system deployment timing, whether this reflects sensitivity to initial-pose shift versus shared task difficulty, capacity, distillation or quantization is unresolved. _(iter 4)_
+  - experiment **E-0024** discriminative — Paired nominal and perturbed starts · not run yet
+  - experiment **E-0025** discriminative — Repeat Robot-init and Language on the Pi · not run yet
   - **C-0037 — Opening-command error from unfamiliar start** · hypothesized: On the LIBERO-Plus Spatial Robot-init cells the deployed BCall policy issues a faulty first open-loop action chunk from a perturbed start - under-correcting so the signed first-approach error tracks the start-offset direction, and/or emitting a clipped/saturated command - rather than failing because the scene is hard or time runs out. _(iter 6)_
+    - experiment **E-0024** discriminative — Paired nominal and perturbed starts · not run yet
   - **C-0038 — Arm-posture kinematic execution limit** · hypothesized: On some Robot-init cells the perturbed joint configuration reduces clearance or brings a joint near its limit, so a target-directed command produces too little realized gripper motion, independent of command correctness. _(iter 6)_
+    - experiment **E-0024** discriminative — Paired nominal and perturbed starts · not run yet
   - **C-0039 — Training-init coverage gap (OOD start)** · hypothesized: The perturbed Robot-init starting poses fall outside BCall's realized distillation/BC training-init distribution, so the first action chunk is computed from an out-of-distribution input and early motion is miscalibrated. _(iter 6)_
   - **C-0040 — Shared base-task difficulty confound** · hypothesized: The 30 Robot-init cells over-sample intrinsically hard base tasks, so the low family score reflects task difficulty with the initial-pose perturbation incidental and no distinct init boundary. _(iter 6)_
+    - experiment **E-0024** discriminative — Paired nominal and perturbed starts · not run yet
   - **C-0041 — Episode-horizon exhaustion (eval artifact)** · hypothesized: On Robot-init cells the shifted start lengthens the approach so an otherwise-competent placement runs out of control steps and times out; the failure is a fixed-horizon evaluation artifact rather than a grounding or control deficit. _(iter 6)_
   - **C-0042 — Single-run family-ranking variance** · hypothesized: With one episode per cell, Robot-init at 20/30 versus 22-25/30 for neighbouring families is within binomial noise, so 'weakest family' may be a ranking artifact of a noisy single-run 30-cell estimate rather than a stable deficit. _(iter 6)_
+    - experiment **E-0025** discriminative — Repeat Robot-init and Language on the Pi · not run yet
   - **C-0043 — Teacher-inherited behaviour under init shift** · hypothesized: The pi0.5 teacher that produced BCall's distillation targets itself fails under initial-pose perturbation on these cells, so the student's Robot-init failures reflect behaviour shared with the supervision source rather than a student-specific gap. _(iter 6)_
   - **C-0044 — 12M capacity or int8 precision limit** · hypothesized: BCall fails more on the broadened initial-pose distribution because its 12M action head lacks capacity and/or the 9.5M 8-bit vision encoder loses precision on these inputs. _(iter 6)_
 

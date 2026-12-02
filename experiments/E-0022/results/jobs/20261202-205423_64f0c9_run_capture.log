@@ -1,0 +1,77 @@
+launching 40 capture jobs on cuda:1 (-P 2)
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+WARNING:robosuite_logs:No private macro file found!
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+WARNING:robosuite_logs:It is recommended to use a private macro file
+[robosuite WARNING] To setup, run: python /SSD/dl_imp_vla/env/lib/python3.11/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)
+WARNING:robosuite_logs:To setup, run: python /SSD/dl_imp_vla/env/lib/python3.11/site-packages/robosuite/scripts/setup_macros.py
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+WARNING:robosuite_logs:No private macro file found!
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+WARNING:robosuite_logs:It is recommended to use a private macro file
+[robosuite WARNING] To setup, run: python /SSD/dl_imp_vla/env/lib/python3.11/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)
+WARNING:robosuite_logs:To setup, run: python /SSD/dl_imp_vla/env/lib/python3.11/site-packages/robosuite/scripts/setup_macros.py
+MESA-EGL: warning: Not allowed to force software rendering when API explicitly selects a hardware device.
+MESA-EGL: warning: Not allowed to force software rendering when API explicitly selects a hardware device.
+Creating LIBERO envs | suites=['libero_object'] | n_envs(per task)=1 | init_states=True
+Restricting to task_ids=[0]
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+Local assets not found. Downloading from HuggingFace Hub...
+Assets already downloaded at /root/.cache/libero/assets
+Built vec env | suite=libero_object | task_id=0 | n_envs=1
+XINST B butter_1 swap 0 instr B | pick up the butter and place it in the basket
+Creating LIBERO envs | suites=['libero_object'] | n_envs(per task)=1 | init_states=True
+Restricting to task_ids=[0]
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+Local assets not found. Downloading from HuggingFace Hub...
+Assets already downloaded at /root/.cache/libero/assets
+Built vec env | suite=libero_object | task_id=0 | n_envs=1
+XINST B butter_1 swap 0 instr B | pick up the butter and place it in the basket
+sp 0 0 {'takeover': None, 'retries': 0, 'ep': 0, 'v': 0.0, 'dd': None, 'clear': None, 'ok': False, 't_ok': None, 't_lift': None, 't': 11, 'acts': 9, 'holds': 2, 'ninf': 2, 'dmin': 0.19691234617313816, 'hyb': None, 'sel': None, 'camth': None} 6
+sp 0 0 {'takeover': None, 'retries': 0, 'ep': 0, 'v': 0.0, 'dd': None, 'clear': None, 'ok': False, 't_ok': None, 't_lift': None, 't': 11, 'acts': 9, 'holds': 2, 'ninf': 2, 'dmin': 0.18872009411828344, 'hyb': None, 'sel': None, 'camth': None} 6
+sp 0 1 {'takeover': None, 'retries': 0, 'ep': 1, 'v': 0.0, 'dd': None, 'clear': None, 'ok': False, 't_ok': None, 't_lift': None, 't': 11, 'acts': 9, 'holds': 2, 'ninf': 2, 'dmin': 0.1770828330782329, 'hyb': None, 'sel': None, 'camth': None} 13
+sp 0 1 {'takeover': None, 'retries': 0, 'ep': 1, 'v': 0.0, 'dd': None, 'clear': None, 'ok': False, 't_ok': None, 't_lift': None, 't': 11, 'acts': 9, 'holds': 2, 'ninf': 2, 'dmin': 0.16095863167941968, 'hyb': None, 'sel': None, 'camth': None} 13
+sp 0 2 {'takeover': None, 'retries': 0, 'ep': 2, 'v': 0.0, 'dd': None, 'clear': None, 'ok': False, 't_ok': None, 't_lift': None, 't': 11, 'acts': 9, 'holds': 2, 'ninf': 2, 'dmin': 0.17619873829277272, 'hyb': None, 'sel': None, 'camth': None} 18
+sp 0 2 {'takeover': None, 'retries': 0, 'ep': 2, 'v': 0.0, 'dd': None, 'clear': None, 'ok': False, 't_ok': None, 't_lift': None, 't': 11, 'acts': 9, 'holds': 2, 'ninf': 2, 'dmin': 0.19061460502889518, 'hyb': None, 'sel': None, 'camth': None} 18
+sp 0 3 {'takeover': None, 'retries': 0, 'ep': 3, 'v': 0.0, 'dd': None, 'clear': None, 'ok': False, 't_ok': None, 't_lift': None, 't': 11, 'acts': 9, 'holds': 2, 'ninf': 2, 'dmin': 0.18383567725682742, 'hyb': None, 'sel': None, 'camth': None} 25
+sp 0 3 {'takeover': None, 'retries': 0, 'ep': 3, 'v': 0.0, 'dd': None, 'clear': None, 'ok': False, 't_ok': None, 't_lift': None, 't': 11, 'acts': 9, 'holds': 2, 'ninf': 2, 'dmin': 0.1929672253024295, 'hyb': None, 'sel': None, 'camth': None} 24
+sp 0 4 {'takeover': None, 'retries': 0, 'ep': 4, 'v': 0.0, 'dd': None, 'clear': None, 'ok': False, 't_ok': None, 't_lift': None, 't': 11, 'acts': 9, 'holds': 2, 'ninf': 2, 'dmin': 0.17997285562983048, 'hyb': None, 'sel': None, 'camth': None} 31
+sp 0 4 {'takeover': None, 'retries': 0, 'ep': 4, 'v': 0.0, 'dd': None, 'clear': None, 'ok': False, 't_ok': None, 't_lift': None, 't': 11, 'acts': 9, 'holds': 2, 'ninf': 2, 'dmin': 0.17235148297873473, 'hyb': None, 'sel': None, 'camth': None} 31
+RATE 0.0
+sp 0 5 {'takeover': None, 'retries': 0, 'ep': 5, 'v': 0.0, 'dd': None, 'clear': None, 'ok': False, 't_ok': None, 't_lift': None, 't': 11, 'acts': 9, 'holds': 2, 'ninf': 2, 'dmin': 0.19029293877206965, 'hyb': None, 'sel': None, 'camth': None} 39
+sp 0 6 {'takeover': None, 'retries': 0, 'ep': 6, 'v': 0.0, 'dd': None, 'clear': None, 'ok': False, 't_ok': None, 't_lift': None, 't': 11, 'acts': 9, 'holds': 2, 'ninf': 2, 'dmin': 0.19066877918451083, 'hyb': None, 'sel': None, 'camth': None} 45
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+WARNING:robosuite_logs:No private macro file found!
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+WARNING:robosuite_logs:It is recommended to use a private macro file
+[robosuite WARNING] To setup, run: python /SSD/dl_imp_vla/env/lib/python3.11/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)
+WARNING:robosuite_logs:To setup, run: python /SSD/dl_imp_vla/env/lib/python3.11/site-packages/robosuite/scripts/setup_macros.py
+MESA-EGL: warning: Not allowed to force software rendering when API explicitly selects a hardware device.
+Creating LIBERO envs | suites=['libero_object'] | n_envs(per task)=1 | init_states=True
+Restricting to task_ids=[0]
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+Local assets not found. Downloading from HuggingFace Hub...
+Assets already downloaded at /root/.cache/libero/assets
+Built vec env | suite=libero_object | task_id=0 | n_envs=1
+XINST B butter_1 swap 1 instr A | pick up the alphabet soup and place it in the basket
+sp 0 7 {'takeover': None, 'retries': 0, 'ep': 7, 'v': 0.0, 'dd': None, 'clear': None, 'ok': False, 't_ok': None, 't_lift': None, 't': 11, 'acts': 9, 'holds': 2, 'ninf': 2, 'dmin': 0.19272799947989883, 'hyb': None, 'sel': None, 'camth': None} 53
+sp 0 8 {'takeover': None, 'retries': 0, 'ep': 8, 'v': 0.0, 'dd': None, 'clear': None, 'ok': False, 't_ok': None, 't_lift': None, 't': 11, 'acts': 9, 'holds': 2, 'ninf': 2, 'dmin': 0.1753382795628094, 'hyb': None, 'sel': None, 'camth': None} 59
+sp 0 9 {'takeover': None, 'retries': 0, 'ep': 9, 'v': 0.0, 'dd': None, 'clear': None, 'ok': False, 't_ok': None, 't_lift': None, 't': 11, 'acts': 9, 'holds': 2, 'ninf': 2, 'dmin': 0.20201145855099334, 'hyb': None, 'sel': None, 'camth': None} 66
+RATE 0.0
+sp 0 0 {'takeover': None, 'retries': 0, 'ep': 0, 'v': 0.0, 'dd': None, 'clear': None, 'ok': False, 't_ok': None, 't_lift': None, 't': 11, 'acts': 9, 'holds': 2, 'ninf': 2, 'dmin': 0.05802578219903323, 'hyb': None, 'sel': None, 'camth': None} 7
+sp 0 1 {'takeover': None, 'retries': 0, 'ep': 1, 'v': 0.0, 'dd': None, 'clear': None, 'ok': False, 't_ok': None, 't_lift': None, 't': 11, 'acts': 9, 'holds': 2, 'ninf': 2, 'dmin': 0.03973679148332082, 'hyb': None, 'sel': None, 'camth': None} 14
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+WARNING:robosuite_logs:No private macro file found!
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+WARNING:robosuite_logs:It is recommended to use a private macro file
+[robosuite WARNING] To setup, run: python /SSD/dl_imp_vla/env/lib/python3.11/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)
+WARNING:robosuite_logs:To setup, run: python /SSD/dl_imp_vla/env/lib/python3.11/site-packages/robosuite/scripts/setup_macros.py
+MESA-EGL: warning: Not allowed to force software rendering when API explicitly selects a hardware device.
+sp 0 2 {'takeover': None, 'retries': 0, 'ep': 2, 'v': 0.0, 'dd': None, 'clear': None, 'ok': False, 't_ok': None, 't_lift': None, 't': 11, 'acts': 9, 'holds': 2, 'ninf': 2, 'dmin': 0.027642742567296673, 'hyb': None, 'sel': None, 'camth': None} 20
+Creating LIBERO envs | suites=['libero_object'] | n_envs(per task)=1 | init_states=True
+Restricting to task_ids=[0]
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+Local assets not found. Downloading from HuggingFace Hub...
+Assets already downloaded at /root/.cache/libero/assets
+Built vec env | suite=libero_object | task_id=0 | n_envs=1
+XINST B butter_1 swap 1 instr A | pick up the alphabet soup and place it in the basket

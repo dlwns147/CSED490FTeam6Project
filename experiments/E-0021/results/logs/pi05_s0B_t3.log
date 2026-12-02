@@ -15,3 +15,6 @@ XINST B alphabet_soup_1 swap 0 instr B | pick up the alphabet soup and place it 
 remote 3 0 {'takeover': None, 'retries': 0, 'ep': 0, 'v': 0.0, 'dd': None, 'clear': None, 'ok': False, 't_ok': None, 't_lift': None, 't': 282, 'acts': 280, 'holds': 2, 'ninf': 35, 'dmin': 0.1011630461953251, 'hyb': None, 'sel': None, 'camth': None} 57
 remote 3 1 {'takeover': None, 'retries': 0, 'ep': 1, 'v': 0.0, 'dd': None, 'clear': None, 'ok': False, 't_ok': None, 't_lift': None, 't': 282, 'acts': 280, 'holds': 2, 'ninf': 35, 'dmin': 0.08124963588643944, 'hyb': None, 'sel': None, 'camth': None} 114
 remote 3 2 {'takeover': None, 'retries': 0, 'ep': 2, 'v': 0.0, 'dd': None, 'clear': None, 'ok': False, 't_ok': None, 't_lift': None, 't': 282, 'acts': 280, 'holds': 2, 'ninf': 35, 'dmin': 0.10090228952334093, 'hyb': None, 'sel': None, 'camth': None} 171
+remote 3 3 {'takeover': None, 'retries': 0, 'ep': 3, 'v': 0.0, 'dd': None, 'clear': None, 'ok': False, 't_ok': None, 't_lift': None, 't': 282, 'acts': 280, 'holds': 2, 'ninf': 35, 'dmin': 0.001325610647564083, 'hyb': None, 'sel': None, 'camth': None} 225
+remote 3 4 {'takeover': None, 'retries': 0, 'ep': 4, 'v': 0.0, 'dd': None, 'clear': None, 'ok': False, 't_ok': None, 't_lift': None, 't': 282, 'acts': 280, 'holds': 2, 'ninf': 35, 'dmin': 0.05021711949625277, 'hyb': None, 'sel': None, 'camth': None} 284
+RATE 0.0

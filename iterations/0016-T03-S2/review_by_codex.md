@@ -1,0 +1,36 @@
+I reviewed the candidate’s analysis of whether errors in the LIBERO-Plus Spatial text-selector records could affect later conclusions. Its strongest contribution is identifying the 30 variants reserved for Raspberry Pi testing as a priority for tracing shared records. Its board-gate calculation is wrong, and the reported selector scores establish a ranking among four tested configurations while leaving the effect of model size unresolved. The reconstruction audit has yet to report an item-level result. [OBS:candidate.md] [OBS:context/latest_results.md] [OBS:experiment/poc.md] [INFER]
+
+## Fatal flaws
+
+- **The board-gate conclusion conflates command accuracy with robot success.** E-0018, the off-board selector evaluation, reports 22 correct MiniLM commands out of 30 board-panel variants. E-0017, the Raspberry Pi instruction comparison, reports 23 successful robot episodes out of 30 with retrieved commands, versus 24 out of 30 with raw paraphrases. The board gate requires both at least 26 successes and a net gain of at least four over Raw. With Raw fixed at 24, Retrieved needs 28 successes, five more than observed. The candidate claims in one place that one correction can flip the gate and elsewhere that three suffice. A correction to an off-board command label leaves the logged robot outcome as measured. If a shared mapping fault changed the command sent to the board, the outcome under the corrected command would still need to be measured. [OBS:context/latest_results.md] [OBS:candidate.md] [INFER]
+- **The headline scaling claim lacks a controlled size comparison.** In one reported evaluation per selector on the same 360 held-out variants, bge-base achieved 79% exact-command accuracy, the Qwen constrained chooser 72%, MiniLM 63%, and the prompted Qwen embedder 38%. The configurations differ in training, architecture, and how they produce a choice. This comparison cannot identify an inverse scaling effect or establish that sensitivity to object descriptions caused the ranking. Counting error types only among failures also cannot establish which type has a higher error rate without the corresponding denominators. [OBS:context/latest_results.md] [INFER]
+- **The expert-supervision results cannot establish a capacity limit.** The dose comparison combines runs that change the source or phase of training supervision as well as its weight. The reported corrected-history mixture already reached reset-plan switch scores of about 0.85 and 0.81 across two layouts, above the proposed 0.60 threshold, while nominal placement fell to 74% versus 100% for the frozen policy in a single-seed simulation. That example establishes a trade-off for one recipe. Even a four-dose sweep would leave open whether other recipes can satisfy both criteria with the same action head. [OBS:RESEARCH.md] [OBS:context/selection_line_queue.md] [INFER]
+- **The proposed reader pilot cannot establish a text-only ceiling below 95%.** Even one unavoidable error would permit 29 correct answers out of 30, or 96.7%, on the board panel. Reader disagreement can flag items for review, but a forced choice alone cannot separate genuine ambiguity from reader error or estimate the ceiling on the separate 360-item held-out set. The claim that this pilot would settle the direction is unsupported. [OBS:candidate.md] [OBS:knowledge/claims.jsonl] [INFER]
+
+## Evidence problems
+
+- E-0023, the historical score reconstruction, is queued as running. Its preregistration calls for an inventory because the original rankings or responses, candidate mappings, and verdicts may be missing. The candidate presents those records as already archived and assumes the same scoring path applies to the board run. Shared variants and matching retrieval totals do not establish item-level record reuse. [OBS:STATE.yaml] [OBS:experiment/prereg.md] [OBS:prev/synthesis.md] [INFER]
+- The queue contradicts the claim that the phase-partitioned training experiment’s closed-loop test is E-0020 or E-0021. Those tickets cover instruction influence after motion begins and matched teacher and baseline performance on object-position swaps, respectively. The supplied log reports a failed reset-plan gate for phase partitioning and no closed-loop motor-retention verdict. It also reports that Robot-init was weakest for the deployed BCall policy, while TurboVLA scored 17/30 on Camera and 18/30 on Robot-init. [OBS:STATE.yaml] [OBS:RESEARCH.md] [OBS:context/selection_line_queue.md] [OBS:context/latest_results.md]
+- All three cited titles and identifiers match the supplied literature ledger. The candidate explicitly says it relied on earlier verification, which does not satisfy the session-level citation rule. The supplied excerpts also do not establish the claimed absence of closer work. [OBS:candidate.md] [OBS:knowledge/literature/refs.jsonl] [INFER]
+
+## Fixable weaknesses
+
+- The ranked shortlist puts the record-mismatch question last and mostly duplicates work owned by the main grounding, initial-pose robustness, and paraphrase-identifiability threads. Keep those threads’ findings where they affect the audit or consume its outputs. The 240-train, 120-test, and 30-board split is a possible dependency to trace by variant identifier and field. The log confirms teacher action labels, while reuse of selector records remains unverified. [OBS:prev/decision.yaml] [OBS:STATE.yaml] [OBS:context/latest_results.md] [INFER]
+- The trajectory and pose plots would be descriptive. Heading toward the named object under the original prompt cannot isolate the effect of changing only the name on the same state. Likewise, a single outcome per initial pose and distance from one nominal pose cannot establish a deployment threshold or measure distance from the training distribution. [OBS:RESEARCH.md] [OBS:knowledge/claims.jsonl] [INFER]
+
+## Unique value and clarity
+
+Keep the comparison between the 30-item board panel and the 360-item held-out set. A changed item moves exact-command accuracy by about 3.33 percentage points on the panel and 0.28 points on the held-out set. Report false errors, false credits, and unresolved records by selector and split so the paraphrase-identifiability thread can use a traceable set of verified errors. In the synthesis, label each reported count as **correct selector commands** or **successful robot episodes**, and define the reset-plan switch score as the fraction of matched trials in which both names direct the opening plan toward their respective objects. [OBS:experiment/prereg.md] [OBS:context/latest_results.md] [OBS:context/selection_line_queue.md] [INFER]
+
+```verdict
+fatal:
+  - "Off-board scoring corrections are conflated with board outcomes, and the joint board gate requires 28 successes with Raw fixed at 24."
+  - "The four selector configurations do not isolate a model-size effect."
+  - "The supervision comparisons do not establish an architectural capacity limit."
+  - "The 30-item reader pilot cannot establish a text-only ceiling below 95%."
+fabrication_suspected: []
+unique_value:
+  - "Prioritize the board panel when tracing verified record reuse."
+  - "Quantify per-item sensitivity separately for the board panel and held-out set."
+  - "Trace whether downstream split and error analyses consume the affected records."
+```

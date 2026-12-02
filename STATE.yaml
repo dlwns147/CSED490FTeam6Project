@@ -1,7 +1,7 @@
 stage: S3
 phase: idle
-iteration: 5
-current_iter_dir: null
+iteration: 17
+current_iter_dir: iterations/0017-S3
 active_experiment: E-0022
 flags:
   calibration_passed: true
@@ -10,11 +10,11 @@ budget:
   gpu_h_cap: 500
   gpu_h_used: 0
   usd_cap: 150.0
-  usd_used: 81.556
+  usd_used: 86.9511
   tokens_cap: null
-  tokens_in: 27869838
-  tokens_out: 1172204
-  agent_secs: 22225.5
+  tokens_in: 30534423
+  tokens_out: 1313422
+  agent_secs: 26972.9
 disagree_streak: 1
 progress_history:
 - 7
@@ -85,6 +85,14 @@ history:
   agreed: false
   claims_changed: 0
   thread: main
+- iter: 13
+  dir: iterations/0013-T01-S1
+  from: S1
+  to: S3
+  rule: agreement
+  agreed: true
+  claims_changed: 0
+  thread: T01
 focus:
 - C-0013
 - C-0015
@@ -140,23 +148,21 @@ resolved_human:
   auto_resolved: '2026-12-02T20:26:45'
 threads:
   T01:
-    stage: S1
-    phase: independent_done
+    stage: S3
+    phase: idle
     iteration: 13
-    current_iter_dir: iterations/0013-T01-S1
-    active_experiment: null
+    current_iter_dir: null
+    active_experiment: E-0025
     flags:
       calibration_passed: true
       review_passed: false
     disagree_streak: 0
     progress_history:
     - 8
+    - 2
     focus:
     - C-0027
-    - C-0037
-    - C-0038
-    - C-0040
-    - C-0042
+    - C-0041
     status: active
     priority: normal
     title: Robot-init is the weakest observed board family
@@ -189,9 +195,9 @@ threads:
     created_iter: 4
   T03:
     stage: S2
-    phase: idle
-    iteration: 9
-    current_iter_dir: null
+    phase: independent_done
+    iteration: 16
+    current_iter_dir: iterations/0016-T03-S2
     active_experiment: E-0023
     flags:
       calibration_passed: true
@@ -232,7 +238,7 @@ status: active
 title: main
 scope: []
 priority: normal
-iteration_counter: 16
+iteration_counter: 17
 queue:
 - eid: E-0020
   thread: main
@@ -281,4 +287,32 @@ queue:
   - C-0036
   target_status:
     C-0036: hypothesized
+  analyzed: false
+- eid: E-0024
+  thread: T01
+  created_iter: 13
+  status: queued
+  deps: []
+  targets:
+  - C-0027
+  - C-0037
+  - C-0038
+  - C-0040
+  target_status:
+    C-0027: observed
+    C-0037: hypothesized
+    C-0038: hypothesized
+    C-0040: hypothesized
+  analyzed: false
+- eid: E-0025
+  thread: T01
+  created_iter: 13
+  status: queued
+  deps: []
+  targets:
+  - C-0042
+  - C-0027
+  target_status:
+    C-0042: hypothesized
+    C-0027: observed
   analyzed: false

@@ -1,0 +1,9 @@
+flowchart LR
+  R[Existing panel records] --> V[Verify scene and start]
+  V --> P["Simulation start pose (changed)"]
+  P --> C[Opening controller targets]
+  C --> M[Realized gripper motion]
+  M --> L[Lift identity and placement]
+  V --> B["Pi evaluation seed (changed)"]
+  B --> F[Robot-init and Language]
+  F --> S[Outcome reversals and rank]

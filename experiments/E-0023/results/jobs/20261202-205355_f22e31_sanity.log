@@ -1,0 +1,14 @@
+PASS F1 round-trips: item1 agree_correct, item2 agree_wrong
+PASS F1 no false errors/credits
+PASS F1 shuffle seed0 preserves verdict multiset
+PASS F1 shuffle seed1 preserves verdict multiset
+PASS F1 shuffle seed2 preserves verdict multiset
+PASS F2 swapped keys -> exactly one false_error
+PASS F2 swapped keys -> exactly one false_credit
+PASS F2 aggregate scored-accuracy unchanged by key swap
+PASS F3 missing output -> unresolved for that row only
+PASS F4 whitespace/case: flagged under exact rule
+PASS F4 whitespace/case: round-trips under normalization
+PASS F5 consistent relabel preserves decoded command
+
+SANITY PASSED - 0 failures

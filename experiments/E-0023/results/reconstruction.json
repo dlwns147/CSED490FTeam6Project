@@ -1,0 +1,73 @@
+{
+  "n_variants": 390,
+  "n_panel": 30,
+  "n_heldout": 360,
+  "key_verification": {
+    "key_correct": 390,
+    "key_mismatch": 0,
+    "no_independent_reference": 0,
+    "bddl_base_conflicts": 0
+  },
+  "panel_text_matches_g339_desc": "30/30",
+  "id_numbering": {
+    "variant_base==classification_base[id]": "380/390",
+    "variant_base==classification_base[id+1]": "390/390",
+    "note": "variant/g339 task id = task_classification.json id - 1 (numbering offset, score-preserving: bddl confirms the stored base is correct for every row)"
+  },
+  "heldout": {
+    "n": 360,
+    "archived_per_item_outputs": 0,
+    "reason_unresolved": "E-0018 (rt_gate/analysis/p_canon.py) dumped only the 30 board-panel choices (panel_*.json); the 360 held-out per-item selector choices were never saved, so individual held-out verdicts cannot be reconstructed.",
+    "key_verified_correct": 360,
+    "key_mismatch_ids": [],
+    "max_possible_false_errors_given_keys": 0
+  },
+  "by_selector": {
+    "bge-base": {
+      "agree_correct": 24,
+      "agree_wrong": 6,
+      "false_error": 0,
+      "false_credit": 0,
+      "unresolved": 0,
+      "invalid_choice": 0,
+      "scored_correct": 24,
+      "n": 30,
+      "panel_accuracy": "24/30"
+    },
+    "qwen2.5-7b-choice": {
+      "agree_correct": 22,
+      "agree_wrong": 8,
+      "false_error": 0,
+      "false_credit": 0,
+      "unresolved": 0,
+      "invalid_choice": 0,
+      "scored_correct": 22,
+      "n": 30,
+      "panel_accuracy": "22/30"
+    },
+    "minilm": {
+      "agree_correct": 22,
+      "agree_wrong": 8,
+      "false_error": 0,
+      "false_credit": 0,
+      "unresolved": 0,
+      "invalid_choice": 0,
+      "scored_correct": 22,
+      "n": 30,
+      "panel_accuracy": "22/30"
+    },
+    "gte-qwen2-7b": {
+      "agree_correct": 14,
+      "agree_wrong": 16,
+      "false_error": 0,
+      "false_credit": 0,
+      "unresolved": 0,
+      "invalid_choice": 0,
+      "scored_correct": 14,
+      "n": 30,
+      "panel_accuracy": "14/30"
+    }
+  },
+  "verified_false_error_count": 0,
+  "verified_false_credit_count": 0
+}

@@ -5,16 +5,38 @@ Newest first. A chapter is the iterations one digest summarizes. [← research s
 <a id="chapter-2"></a>
 ## Chapter 2: Current chapter (no digest yet)
 
-_iterations 6–14_
+_iterations 6–17_
 
 | # | Stage | What changed | → Next | Outcome |
 |---|---|---|---|---|
-| [0014](../iterations/0014-T04-S1/) | S1 diagnose · T04 | – | – | – |
-| [0013](../iterations/0013-T01-S1/) | S1 diagnose · T01 | – | – | – |
+| [0017](../iterations/0017-S3/) | S3 hypotheses | – | – | – |
+| [0016](../iterations/0016-T03-S2/) | S2 find problems · T03 | – | – | – |
+| [0014](../iterations/0014-T04-S1/) ⚠ | S1 diagnose · T04 | – | – | 1 synthesis rejected |
+| [0013](../iterations/0013-T01-S1/) | S1 diagnose · T01 | We turned the low score for perturbed arm starts into two tests, one for the cause and one for whether the board ranking repeats. | S3 | prereg E-0024; prereg E-0025 |
 | [0009](../iterations/0009-T03-S1/) | S1 diagnose · T03 | We narrowed the diagnosis to one audit that can show whether the original evaluation counted correct choices as errors. | S2 | prereg E-0023 |
-| [0008](../iterations/0008-T02-S1/) | S1 diagnose · T02 | – | – | – |
+| [0008](../iterations/0008-T02-S1/) ⚠ | S1 diagnose · T02 | – | – | 1 synthesis rejected |
 | [0007](../iterations/0007-T02-S3/) | S3 hypotheses · T02 | We can now distinguish a paraphrase that needs a scene image from one that remains ambiguous even when the objects are visible. | S1 | +C-0031,C-0032,C-0033,C-0034,C-0035,C-0036 |
 | [0006](../iterations/0006-T01-S3/) ⚠ | S3 hypotheses · T01 | We now have a structured set of competing explanations for why the robot's weakest robustness family is "Robot-init" (scenes where only the arm's starting pose is perturbed), instead of one unexplained weakness; nothing new was measured this round. | S1 | +C-0037,C-0038,C-0039,C-0040,C-0041,C-0042,C-0043,C-0044; 1 synthesis rejected |
+
+<details><summary><b>0013</b> · S1 diagnose → S3 · T01 · brief</summary>
+
+**What changed.** We turned the low score for perturbed arm starts into two tests, one for the cause and one for whether the board ranking repeats.
+
+**Question.** Does changing the arm’s starting pose cause the placement losses, and does the deployed policy consistently perform worse on these scenes than on the Language family?
+
+**Result.** The deployed policy completed 20 of 30 placements with perturbed starts, compared with 22 of 30 Language placements in the same board evaluation, with one run per cell. Compare nominal and perturbed starts in identical simulated scenes and record the opening commands, actual gripper motion, and which object lifts.
+
+**Why we think so.** This design is based on reasoning and existing logs. At least five of the ten perturbed-start board failures followed some lift. We don’t know yet which objects lifted or where those failures began. The cheapest check is to inspect the saved traces.
+
+**What would prove it wrong.** A precise, small pose difference with the same scenes repeatedly failing at the same stage would undermine a material pose penalty. Comparable opening motion followed by later losses would undermine an opening-reach explanation.
+
+**Disagreements.** One model prioritized screening the existing records. The other prioritized the paired simulation. They also differed on measuring ranking repeatability in simulation or on the board.
+
+**Next.** Check the saved starts and traces without accelerator compute, then run the paired simulation for an estimated four to six graphics processing unit hours. Repeat both board families within twelve board-hours.
+
+_Synthesis by codex, checked by claude._
+
+</details>
 
 <details><summary><b>0009</b> · S1 diagnose → S2 · T03 · brief</summary>
 

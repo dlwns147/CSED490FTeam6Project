@@ -1,6 +1,6 @@
 # E-0023 — Reconstruct historical selector scores
 
-**prediction not checked** · not run yet
+**prediction not met** · not run yet
 
 - Tests **C-0036** (hypothesis, now hypothesized): Some apparent LIBERO-Plus Spatial selector errors arise from a mismatch between the source command, scored candidate identifier, or saved prediction.
 
@@ -19,7 +19,10 @@ flowchart LR
 
 ## 2. Prediction vs result
 
-- **no data** — verified_false_error_count (reconstruction) = –, predicted < 0 · A positive count means an original choice matched the source command but a documented record mismatch caused the evaluation to mark it wrong.
+- **not met** — verified_false_error_count (reconstruction) = 0, predicted > 0.0 · A positive count means an original choice matched the source command but a documented record mismatch caused the evaluation to mark it wrong.
+
+![verified_false_error_count](figures/prediction-1.svg)
+
 ## 3. Figures from the run
 
 _None listed in `results/figures.yaml`._

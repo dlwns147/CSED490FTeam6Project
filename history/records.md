@@ -29,6 +29,8 @@ The raw lists behind the other pages. [← research status](../HISTORY.md)
 | [E-0021](../experiments/E-0021/) | Which policies lift and place the named object? | diagnostic | C-0026 (teacher and TurboVLA on crossed Object scenes), C-0002 (usual-slot first lifts by deployed Object heads). | 5 | – | not run yet | – | – |
 | [E-0022](../experiments/E-0022/) | Does student steering weaken away from expert examples? | discriminative | C-0014 (student steering weakens outside expert coverage), C-0023 (learner-state relabeling requires usable expert headings). | 5 | – | not run yet | – | – |
 | [E-0023](../experiments/E-0023/) | Reconstruct historical selector scores | discriminative | C-0036 (whether record mismatches inflate command-selection errors) | 9 | – | not run yet | – | – |
+| [E-0024](../experiments/E-0024/) | Paired nominal and perturbed starts | discriminative | C-0027 (observed Robot-init weakness), C-0037 (faulty opening command), C-0038 (posture-dependent execution limit), C-0040 (shared base-task difficulty). | 13 | – | not run yet | – | – |
+| [E-0025](../experiments/E-0025/) | Repeat Robot-init and Language on the Pi | discriminative | C-0042 (single-run family-ranking variance), C-0027 (observed Robot-init weakness). | 13 | – | not run yet | – | – |
 
 ## Claims
 
