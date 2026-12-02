@@ -8,7 +8,7 @@ os.environ['MODE']='flow'; sys.path.insert(0,'/NAS/SJ/POSTECH/dl_imp/project/vla
 from train_sp import SpPolicy,gnd_map; import open_clip
 sys.path.insert(0,'/NAS/SJ/POSTECH/dl_imp/project/rt_gate'); import camframe as CF
 a=argparse.ArgumentParser(); a.add_argument('--feat',choices=['ours','pi05','rn50l3','rn50x4h'],required=True); a.add_argument('--dagger',default=''); a.add_argument('--dagger_lbl',choices=['teacher','self','self_ok'],default='teacher'); a.add_argument('--rmd_budget',type=int,default=0); a.add_argument('--rmd_lbl',choices=['teacher','analytic'],default='teacher'); a.add_argument('--out',required=True)
-a.add_argument('--dev',default='cuda:1'); a.add_argument('--txt_aug',default=''); a.add_argument('--task_text',default=''); a.add_argument('--tsa',type=int,default=0); a.add_argument('--gnd',type=float,default=0.0); a.add_argument('--tk_filter',type=int,default=1); a.add_argument('--phase_keep',default=''); a.add_argument('--task_text_raw',type=int,default=0); a.add_argument('--feat_noise',default=''); a.add_argument('--stage',type=int,default=0); a.add_argument('--no_demo',type=int,default=0); a.add_argument('--feat_noise_p',type=float,default=0.5); a.add_argument('--suite',choices=['spatial','object','goal','both','ten','all'],default='spatial'); a.add_argument('--mix',choices=['half','uniform'],default='half'); a.add_argument('--stitch',type=int,default=0); a.add_argument('--w',type=int,default=1024); a.add_argument('--succ_only',type=int,default=0); a.add_argument('--fail_balance',type=int,default=0); a.add_argument('--space',choices=['own','teacher'],default='own'); a.add_argument('--dlbl',choices=['token','vel','both'],default='token'); a.add_argument('--aug_feat',default=''); a.add_argument('--blocks',type=int,default=4); a.add_argument('--camframe',type=int,default=0); a.add_argument('--role_state',type=int,default=0); a.add_argument('--refit_state',type=int,default=0); a.add_argument('--lbl_shift',type=int,default=0); a.add_argument('--init_ckpt',default=''); a.add_argument('--file_balance',type=int,default=0); a.add_argument('--fit_report',type=int,default=0); a.add_argument('--early_w',default=''); a.add_argument('--group_w',default=''); a.add_argument('--lbl_shift_glob',default=''); a.add_argument('--iters',type=int,default=60000); a.add_argument('--seed',type=int,default=0); A=a.parse_args()
+a.add_argument('--dev',default='cuda:1'); a.add_argument('--txt_aug',default=''); a.add_argument('--task_text',default=''); a.add_argument('--tsa',type=int,default=0); a.add_argument('--gnd',type=float,default=0.0); a.add_argument('--tk_filter',type=int,default=1); a.add_argument('--phase_keep',default=''); a.add_argument('--task_text_raw',type=int,default=0); a.add_argument('--feat_noise',default=''); a.add_argument('--stage',type=int,default=0); a.add_argument('--no_demo',type=int,default=0); a.add_argument('--feat_noise_p',type=float,default=0.5); a.add_argument('--suite',choices=['spatial','object','goal','both','ten','all'],default='spatial'); a.add_argument('--mix',choices=['half','uniform'],default='half'); a.add_argument('--stitch',type=int,default=0); a.add_argument('--w',type=int,default=1024); a.add_argument('--succ_only',type=int,default=0); a.add_argument('--fail_balance',type=int,default=0); a.add_argument('--space',choices=['own','teacher'],default='own'); a.add_argument('--dlbl',choices=['token','vel','both'],default='token'); a.add_argument('--aug_feat',default=''); a.add_argument('--blocks',type=int,default=4); a.add_argument('--camframe',type=int,default=0); a.add_argument('--role_state',type=int,default=0); a.add_argument('--refit_state',type=int,default=0); a.add_argument('--lbl_shift',type=int,default=0); a.add_argument('--init_ckpt',default=''); a.add_argument('--file_balance',type=int,default=0); a.add_argument('--fit_report',type=int,default=0); a.add_argument('--early_w',default=''); a.add_argument('--group_w',default=''); a.add_argument('--phase_src',default=''); a.add_argument('--lbl_shift_glob',default=''); a.add_argument('--iters',type=int,default=60000); a.add_argument('--seed',type=int,default=0); A=a.parse_args()
 TT=json.load(open(A.task_text)) if A.task_text else {}  # --task_text: {round dir: {task id: base instruction}}
 torch.manual_seed(A.seed); np.random.seed(A.seed); dev=A.dev; S='/SSD/dl_imp_vla'; D=S+'/data/lerobot_libero'; K,H=2,16
 df=pd.concat([pd.read_parquet(f,columns=['observation.state','action','episode_index','index','task_index','frame_index']) for f in sorted(glob.glob(D+'/data/chunk-*/file-*.parquet'))]).sort_values('index').reset_index(drop=True)
@@ -86,6 +86,9 @@ if A.space=='teacher':
     _MS=np.load(f'{S}/turbo_ft/pi05_action_meanstd.npz'); amin,amax=_MS['mean']-_MS['std'],_MS['mean']+_MS['std']; nac=lambda x:2*(x-amin)/(amax-amin)-1
 end={e:np.where(ep==e)[0].max() for e in np.unique(ep)}; endidx=np.array([end[e] for e in ep])
 rng=np.random.RandomState(0); val_eps=set(rng.choice(np.unique(ep),len(np.unique(ep))//20,replace=False)); tr=np.where(~np.isin(ep,list(val_eps)))[0]; va=np.where(np.isin(ep,list(val_eps)))[0]
+if A.phase_src:  # --phase_src GLOB (P-PHASE, Codex round 24): demos contribute only frames at / after their episode's first gripper close
+    _dc={e_:(np.where((ep==e_)&(ac[:,6]>0))[0].min() if ((ep==e_)&(ac[:,6]>0)).any() else 10**12) for e_ in np.unique(ep)}; _post=np.arange(len(ep))>=np.array([_dc[e_] for e_ in ep])
+    print('phase_src: demo frames kept (post-close)',int(_post[tr].sum()),'of',len(tr),flush=True); tr=tr[_post[tr]]
 STt,ACt=torch.tensor(np.concatenate([nst(st),stage_of(ac[:,6],ep)],1) if A.stage else nst(st),device=dev),torch.tensor(nac(ac),device=dev); fi_t,ti_t,endt=[torch.tensor(x,device=dev) for x in (fi,ti,endidx)]
 # --feat_noise NPZ (P-QAT, 2026-11-30): the Hailo int8 encoder's feature error, measured on paired frames (rt_eval_exp.py --feat_pair), as a
 # per-view, per-channel Gaussian (mu, sd in the model's normalised feature units); with probability --feat_noise_p a sample's features get it
@@ -110,7 +113,7 @@ LOCAL_G={int(k):v for k,v in json.load(open('/NAS/SJ/POSTECH/dl_imp/project/base
 LOCAL_T={int(k):v for k,v in json.load(open('/NAS/SJ/POSTECH/dl_imp/project/baselines/data/libero10_instructions.json')).items()}
 loc=lambda f:((LOCAL_O if 'dagger_obj' in f else LOCAL_G if 'dagger_goal' in f else LOCAL_T if 'dagger_l10' in f else LOCAL_S) if A.suite in ('both','all') else LOCAL)   # --rec task ids are suite-local
 if A.dagger:
-    Fs,Ss,Ls,Ts,Os,Gs=[],[],[],[],[],[]; Xq,Tq,Vq=[],[],[]; PC,FN,EF=[],[],[]
+    Fs,Ss,Ls,Ts,Os,Gs=[],[],[],[],[],[]; Xq,Tq,Vq=[],[],[]; PC,FN,EF,MK=[],[],[],[]
     # --rmd_budget Q (RMD, QUEUE 2026-11-23 09:07): files carry displaced-bowl counterfactuals (rF, rlbl); whole files are taken in sorted
     # order until base + displaced teacher queries reach Q, and the displaced records join the DAgger pool (each used for both history slots).
     used=0; RF,RL,RT=[],[],[]
@@ -209,6 +212,10 @@ if A.dagger:
         # --gnd L (P-GND, 2026-11-29): rounds recorded with --rec_tgt carry the target's image position 'tg'; other frames get NaN (no grounding loss)
         Gs.append(z['tg'][keep].astype(np.float32) if 'tg' in z.files else np.full((len(z['st'][keep]),2),np.nan,np.float32))
         # --fit_report (P-CONF-2): per-file frame flags, before the episode's first gripper-close command (pre-grasp chunks)
+        if A.phase_src:  # P-PHASE: files matching GLOB keep pre-close frames (chunk timesteps at / after the close masked); all others post-close
+            _e=z['ep']; _c=z['act'][:,6]>0; _fc={x:(np.where(_c&(_e==x))[0].min() if (_c&(_e==x)).any() else 10**9) for x in np.unique(_e)}; _fcv=np.array([_fc[x] for x in _e]); _ix=np.arange(len(_e))
+            if fnmatch.fnmatch(f,A.phase_src): keep=keep&(_ix<_fcv); MK.append((_ix[:,None]+np.arange(16)[None]<_fcv[:,None])[keep])
+            else: keep=keep&(_ix>=_fcv); MK.append(np.ones((int(keep.sum()),16),bool))
         _e=z['ep']; _c=z['act'][:,6]>0; _fc={x:(np.where(_c&(_e==x))[0].min() if (_c&(_e==x)).any() else 10**9) for x in np.unique(_e)}; PC.append((np.arange(len(_e))<np.array([_fc[x] for x in _e]))[keep]); FN.append(f); _f0={x:np.where(_e==x)[0].min() for x in np.unique(_e)}; EF.append((np.arange(len(_e))-np.array([_f0[x] for x in _e]))[keep])
         Os.append(z['ok'][z['ep']-z['ep'].min()][keep].astype(bool)); Fs.append(z['F'][keep]); Ss.append(np.concatenate([nst(z['st']),stage_of(z['act'][:,6],z['ep'])],1)[keep] if A.stage else z['st'][keep]); Ls.append(L[keep]); z={'st':z['st'][keep],'task':z['task'],**({'desc':z['desc']} if 'desc' in z.files else {})}
         _d=os.path.basename(os.path.dirname(f))
@@ -231,6 +238,7 @@ if A.dagger:
     DG=dict(F=torch.tensor(np.concatenate(Fs),device=dev).half(),st=torch.tensor(np.concatenate(Ss) if A.stage else nst(np.concatenate(Ss)),device=dev),
             y=torch.tensor(nac(np.concatenate(Ls).reshape(-1,7)).reshape(-1,H,7),device=dev),t=torch.tensor(np.concatenate(Ts),device=dev))
     DG['nb']=NB if A.rmd_budget else len(DG['st'])
+    if A.phase_src: DG['mk']=torch.tensor(np.concatenate(MK),device=dev); print('phase_src: DAgger frames',len(DG['st']),'pre-close expert frames',int(sum(len(m_) for m_,f_ in zip(MK,FN) if fnmatch.fnmatch(f_,A.phase_src))),'masked label steps',int((~DG['mk']).sum()),flush=True)
     if A.gnd: assert not A.rmd_budget; DG['tg']=torch.tensor(np.concatenate(Gs),device=dev); print('grounding frames',int((~torch.isnan(DG['tg'][:,0])).sum()),flush=True)
     if A.dlbl!='token':
         assert A.space=='teacher', 'velocity labels live in pi0.5 space: use --space teacher'
@@ -264,7 +272,7 @@ if A.dagger:
 def dbatch(n):
     ix=torch.multinomial(DG['w'],n,replacement=True) if 'w' in DG else torch.randint(0,len(DG['st']),(n,),device=dev); h=torch.stack([ix,torch.where(ix>=DG['nb'],ix,torch.clamp(ix-1,min=0))],1)
     global LASTH; LASTH=h
-    return qn(DG['F'][h].float()/Is),DG['st'][h],Tg(DG['t'][ix]),DG['y'][ix]
+    return (qn(DG['F'][h].float()/Is),DG['st'][h],Tg(DG['t'][ix]),DG['y'][ix])+((DG['mk'][ix],) if A.phase_src else ())
 def vloss(n):
     # velocity regression at the recorded query points: student flow time s = 1 - t and student velocity = -(pi0.5 velocity)
     ix=torch.randint(0,len(DG['st']),(n,),device=dev); h=torch.stack([ix,torch.clamp(ix-1,min=0)],1); k=torch.randint(0,DG['xq'].shape[1],(n,),device=dev)
@@ -288,8 +296,10 @@ if A.fit_report:
             e=(p.act(DG['F'][h].float()/Is,DG['st'][h],Tg(DG['t'][ixt]))-DG['y'][ixt]).abs().mean((1,2)).cpu().numpy()
             R[os.path.basename(f)]=dict(all=float(e.mean()),pre=(float(e[pc[ix]].mean()) if pc[ix].any() else None),n=int(len(ix)))
     print('FIT '+json.dumps(R),flush=True); sys.exit(0)
-def fm(im,s,t,y):
-    tt=torch.rand(len(y),device=dev); n=torch.randn_like(y); x=n+(y-n)*tt[:,None,None]; return ((p.vel(im,s,t,x,tt)-(y-n))**2).mean()
+def fm(im,s,t,y,mk=None):
+    tt=torch.rand(len(y),device=dev); n=torch.randn_like(y); x=n+(y-n)*tt[:,None,None]; e=(p.vel(im,s,t,x,tt)-(y-n))**2
+    if mk is None: return e.mean()
+    return (e*mk[:,:,None]).sum()/(mk.sum()*e.shape[-1]).clamp(min=1)  # P-PHASE: masked chunk timesteps carry no loss
 for it in range(A.iters):
     if DG is not None and A.mix=='uniform':
         # --mix uniform (plateau test, QUEUE 2026-11-23 13:0x): each frame of demos + all DAgger rounds equally likely, instead of a fixed 50/50
