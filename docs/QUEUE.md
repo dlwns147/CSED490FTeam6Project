@@ -5668,3 +5668,13 @@ C_plan ρ = 0 − ρ = 1: −0.02 [−0.19, +0.10] (layout 0), +0.07 [+0.02, +0.
 - **Gate 2, closed-loop sim P-XINST** (fresh **pinned** resets init 50-54, seed 9300, 10 tasks × 4 cells × 5 = 200 episodes per arm, BCall also on all 4 cells): round-20 rule — **advance** only if C_UNP − C_ρ1 ≥ 15 points with lower bound > 0, C_UNP ≥ 60%, H_UNP ≥ 75% in each layout with lower bounds > 50%, and nominal-A placement UNP − frozen BCall lower bound > −5 points. Switching up but placement down → execution cost, no promotion; widespread missed lifts → inconclusive.
 - **Board:** only after both gates pass: matched-frame HEF replay of the plan probe on the Pi (both views, deployment text table, common noise, NFE4; same per-layout gate), then the 270-episode board test (2 heads × 10 tasks × 3 fresh resets × 4 cells + 30 frozen-BCall nominal references).
 - **Fallback if selection passes and retention fails:** matched ρ = 0 / ρ = 1 direction-only selection loss (1 − cos of net first-8 xy reach on expert pre-close chunks) + same-noise full-chunk anchor to frozen BCall on its successful nominal trajectories.
+[2026-12-02 01:36 UTC] **P-MIX gate 1 (float P-REACH, g356): FAIL → no advance (gate 2 closed-loop still runs for the retention / mechanism readout; it cannot promote).**
+
+| head | H L0 / L1 | C_plan L0 / L1 | crossed-cell H 0B / 1A | cos(plan_A, plan_B) | commanded first-8 |d| |
+|---|---|---|---|---|---|
+| frozen BCall | 0.60 / 0.39 | 0.23 / 0.00 | 0.26 / 0.01 | 0.89 / 0.90 | 181 mm |
+| P-MIX ρ = 1 | 0.54 / 0.50 | 0.09 / 0.00 | 0.11 / 0.01 | 0.90 / 0.95 | 189-208 mm |
+| P-MIX UNP ρ = 0 | 0.67 [0.57, 0.78] / 0.54 [0.49, 0.60] | **0.34** [0.14, 0.56] / **0.10** [0.01, 0.21] | 0.39 / 0.14 | 0.87 / 0.95 | 186-226 mm |
+
+- UNP − ρ1: **+0.26 [+0.10, +0.43]** (L0), **+0.10 [+0.005, +0.21]** (L1) — decorrelation still helps with a positive lower bound in both layouts, but the 0.15 margin fails in L1 and the absolute gate (H ≥ 0.75, C_plan ≥ 0.60) fails in both.
+- **Graded with dose, as the theory predicts:** expert-only early-weighted UNP (50% of draws = early expert frames) reached C_plan 0.49-0.54 / 0.41-0.44; P-MIX (12.5%) reaches 0.34 / 0.10; plain expert-only (≈ 0.5% frame-0 share) 0.04 / 0.11. **Motor style stays BCall's** (commanded displacement 186-226 mm vs. BCall 181 and expert-only 415-440), so mixing retained the approach dynamics. The swapped layout (L1), where BCall's slot prior is strongest (BCall C_plan 0.00), moves least: the decorrelated stream must overcome a larger initial bias there.
