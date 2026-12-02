@@ -282,7 +282,7 @@ threads:
     - 2
     focus:
     - C-0043
-    status: active
+    status: paused
     priority: normal
     title: Teacher-inherited behaviour under init shift
     scope:
