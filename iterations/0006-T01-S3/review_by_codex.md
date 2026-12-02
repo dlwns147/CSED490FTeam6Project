@@ -1,0 +1,33 @@
+**Prefer B.** On the 30 perturbed robot starting poses, with one episode per cell and system, BCall completed 20 placements on the Raspberry Pi and 19 in float simulation. TurboVLA completed 18 on the board. These totals establish the observed ranking for BCall. [OBS:context/selection_line_queue.md] [OBS:context/latest_results.md] B’s within-scene comparison can test whether changing the starting pose causes additional failures. A’s retrospective analysis could help select informative scenes, but it cannot establish why a distant start failed. Confidence is higher in that design judgment than in any proposed mechanism. [INFER]
+
+### Candidate A
+
+- **Fatal flaw.** A says that failure increasing with distance from training starts would confirm inadequate training coverage, while a flat relationship would refute it. A longer approach, reduced joint clearance, or a difficult task sampled at larger offsets could produce the same gradient. Conversely, sensitivity to the *direction* of displacement could disappear when offsets are reduced to a single distance. With one outcome per cell, an imprecise slope settles neither question. This invalidates A’s main conclusion that the retrospective measurements can resolve five explanations. [INFER]
+- **Evidence problems.** A calls capacity and quantization “largely falsified.” The reported mean delays were 25 control steps for TurboVLA and 1.4 for board BCall, while float BCall used a fixed delay of two steps. The model comparison changes architecture, training and timing together. The board–float comparison changes timing along with encoder precision. Neither isolates the factor A claims to exclude. Likewise, the 28 board–simulation disagreements across 210 cells measure cross-system disagreement on single runs. Estimating within-system variation requires repeats. [OBS:context/latest_results.md] [OBS:context/selection_line_queue.md] [INFER]
+- **Evidence availability.** A assumes that realized evaluation poses and the training-start distribution are saved in comparable coordinates. The supplied panel report establishes outcomes and reset keys, but does not establish that those pose records are available. A’s external benchmark citation and numerical summary were not independently verified in this review. Even if accurate, a benchmark-wide decline would give little evidence about which mechanism operated on these 30 scenes. [OBS:context/selection_line_queue.md] [OBS:candidates/A.md] [INFER]
+- **Fixable weaknesses.** Separate deadline exhaustion from poor commands during the first open-loop action sequence. Both can lengthen an episode, but continuing an episode that was making progress at cutoff tests deadline exhaustion directly. Also check the status of the already planned π0.5 teacher reference on these exact Spatial cells before requesting another run. Similar teacher and student failures would establish shared difficulty under the tested settings. Demonstrating inheritance would additionally require evidence linking the teacher’s supervision to the student’s error. [OBS:context/selection_line_queue.md] [INFER]
+- **Unique value.** Retain the training-distance analysis, conditional on available poses, and the comparison of failure rates by base task across perturbation families. Both reuse board evidence and can guide selection of paired scenes. The exact-panel teacher comparison also deserves a place in synthesis as a behavioral baseline. [INFER]
+- **Clarity.** A calls the deployed component a “12M int8 BCall head.” The charter assigns eight-bit inference to the 9.5-million-parameter visual encoder and describes a separate 12-million-parameter action head. That distinction matters when attributing a failure to quantization. Replace internal run labels with the system, panel and timing each run measured. [OBS:CHARTER.md] [OBS:candidates/A.md]
+
+### Candidate B
+
+- **Fatal flaws.** None identified. If the reset can be reconstructed, changing only the robot pose within each scene gives a direct estimate of the pose effect for frozen BCall at the tested simulation timing. B explicitly allows an imprecise result to leave the question open. [OBS:candidates/B.md] [INFER]
+- **Evidence problems.** B appropriately limits the Language-family repeat and the panel-wide lift counts to their original populations. There is also a useful bound in those counts. Robot-init had ten board BCall failures, and the entire panel had only five failures without a lift. Thus **at least five of the ten Robot-init failures occurred after some lift**. The identity of the lifted object is unknown, so this bounds a pure no-lift account without establishing successful pickup of the intended object. [OBS:context/selection_line_queue.md] [INFER]
+- **Fixable weaknesses.** The proposed 180 simulated episodes compare 30 scenes at two poses over three paired noise draws. That contrast estimates a pose penalty on those scenes. Whether Robot-init remains the lowest-ranked family requires repeats on at least the neighboring family as well. The original panel also lacked nominal-pose controls, so there is no previously measured *paired pose penalty* to “shrink.” Report the new paired estimate separately from the original family ranking. [OBS:candidates/B.md] [OBS:knowledge/claims.jsonl] [INFER]
+- **Unique value.** Preserve B’s distinction between an incorrect command that the gripper follows and a suitable command that the arm cannot execute. Logging both at the first approach can separate those explanations even when both episodes end in a missed pickup. Continuing from the exact cutoff state similarly tests whether extra time rescues an otherwise competent placement. [INFER]
+- **Clarity.** Define the axis and control step used to measure “signed error,” the allowable tracking error for a “suitable command,” and the duration of the cutoff extension. The proposed paired runs do not guarantee opposite-sided offsets or different arm postures at comparable gripper-to-target geometry. Check whether those contrasts exist before using their absence to reject a mechanism. [OBS:candidates/B.md] [INFER]
+
+### Head-to-head judgment
+
+B supplies the stronger next measurement because a nominal start can rescue a failed scene while its instruction and object arrangement stay fixed. Begin with B’s reset-reconstruction check, retain A’s retrospective analyses where records permit, and reserve a deployment claim for the paired board measurement at measured timing. [INFER]
+
+```verdict
+preferred: B
+fatal:
+  A:
+    - "The proposed distance gradient cannot identify training-coverage failure or resolve the competing mechanisms claimed for the retrospective analysis."
+  B: []
+fabrication_suspected:
+  A: []
+  B: []
+```

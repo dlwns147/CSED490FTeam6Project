@@ -1,0 +1,26 @@
+{
+  "C-0002": {
+    "key_hypothesis": "C-0003",
+    "key_solution": "C-0021",
+    "why": "The audited reset-frame effect gives the proposed slot-position penalty a matched behavioral baseline.",
+    "iter": 7
+  },
+  "C-0024": {
+    "key_hypothesis": "C-0014",
+    "key_solution": "C-0023",
+    "why": "Comparing prompt responses on expert and student approach states tests the coverage explanation behind learner-state relabeling.",
+    "iter": 7
+  },
+  "C-0027": {
+    "key_hypothesis": null,
+    "key_solution": null,
+    "why": "The ledger records weak performance under perturbed initial poses without a corresponding mechanism or solution claim.",
+    "iter": 7
+  },
+  "C-0029": {
+    "key_hypothesis": "C-0031",
+    "key_solution": null,
+    "why": "Independent readers can establish where scene information resolves a command before the project selects a remedy.",
+    "iter": 7
+  }
+}

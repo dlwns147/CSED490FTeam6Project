@@ -5,14 +5,37 @@ Newest first. A chapter is the iterations one digest summarizes. [← research s
 <a id="chapter-1"></a>
 ## Chapter 1: Current chapter (no digest yet)
 
-_iterations 1–4_
+_iterations 1–7_
 
 | # | Stage | What changed | → Next | Outcome |
 |---|---|---|---|---|
+| [0007](../iterations/0007-T02-S3/) | S3 hypotheses · T02 | We can now distinguish a paraphrase that needs a scene image from one that remains ambiguous even when the objects are visible. | S1 | +C-0031,C-0032,C-0033,C-0034,C-0035,C-0036 |
+| [0006](../iterations/0006-T01-S3/) ⚠ | S3 hypotheses · T01 | – | – | 1 synthesis rejected |
+| [0005](../iterations/0005-S1/) | S1 diagnose | – | – | graveyard G-0014 |
 | [0004](../iterations/0004-S2/) ⚠ | S2 find problems | Problem-discovery turned the two models' independent scans into a shortlist of seven low-cost diagnostic questions and removed several overclaims from the earlier draft; nothing new was measured, but our best single next check is now stated testably. | S1 | +C-0018,C-0024,C-0025,C-0026,C-0027,C-0028,C-0029,C-0030; 1 synthesis rejected |
 | [0003](../iterations/0003-S5/) ⚠ | S5 adversarial review | – | S2 | – |
 | [0002](../iterations/0002-S4/) ⚠ | S4 solution | – | S5 | +C-0019,C-0020,C-0021,C-0022,C-0023; 1 synthesis rejected |
 | [0001](../iterations/0001-S3/) | S3 hypotheses | – | S7 | +C-0011,C-0012,C-0013,C-0014,C-0015,C-0016,C-0017 |
+
+<details><summary><b>0007</b> · S3 hypotheses → S1 · T02 · brief</summary>
+
+**What changed.** We can now distinguish a paraphrase that needs a scene image from one that remains ambiguous even when the objects are visible.
+
+**Question.** When a text selector chooses the wrong robot command, could a reader uniquely recover the intended command from the same wording and ten choices?
+
+**Result.** We don’t know yet. The best selector recovered 79% of commands across 360 paraphrases, below the 95% threshold for board testing. Both models recommend asking readers to mark every compatible choice before giving their best answer. This separates a correct guess from a uniquely justified choice.
+
+**Why we think so.** A reported board comparison found 30 successes in 30 trials with the intended command and 24 in 30 with raw paraphrases. That shows the command matters on those trials. The proposed explanations for selector errors rest on reasoning only.
+
+**What would prove it wrong.** If readers uniquely recover the key from the wording on selector errors, missing scene information cannot explain those cases. If several choices still fit a clear image, readers should identify a valid referent for each.
+
+**Disagreements.** One model included a glossary in the primary test and interpreted persistent image disagreement as label noise. The proposed comparison measures glossary assistance separately and checks suspected key errors against source records.
+
+**Next.** Collect three blinded judgments per item, or 1,080 judgments, using zero graphics-processing-unit hours and zero board-hours. Verify image availability before the follow-up.
+
+_Synthesis by codex, checked by claude._
+
+</details>
 
 <details><summary><b>0004</b> · S2 find problems → S1 · brief</summary>
 

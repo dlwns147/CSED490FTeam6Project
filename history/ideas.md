@@ -14,6 +14,12 @@ One graph per problem: live ideas by title; dropped or refuted ones folded into 
 | **C-0019** Factorize each pre-close reach: supervise its planar heading (target choice) from the decorrelated (rho=0) expert across the whole pre-close phase and its motor profile (planar speed/magnitude, z, yaw, gripper) from frozen BCall on the SAME state; predicted to recover nominal placement without losing the reset-plan name switch and to raise closed-loop named first lifts above a speed-matched control. |  |  |  |  |
 | **C-0021** A specified slot-position penalty may improve behavioral prompt-directed switching over matched decorrelated decision-frame weighting while retaining nominal placement. |  |  |  |  |
 | **C-0023** Collect one DAgger round of student trajectories and relabel the first eligible pre-close replan with the decorrelated expert's named heading (motor profile from frozen BCall) to test whether decorrelated supervision fails because the student visits approach states poorly covered by the expert bank (C-0014). |  |  |  |  |
+| **C-0031** Scene facts resolve ambiguous references |  |  |  |  |
+| **C-0032** Similarity scoring misses encoded command distinctions |  |  |  |  |
+| **C-0033** Equivalent object descriptions disrupt command selection |  |  |  |  |
+| **C-0034** Selectors confuse spatial relational roles |  |  |  |  |
+| **C-0035** Paraphrases omit a distinguishing scene detail |  |  |  |  |
+| **C-0036** Record mismatches inflate command-selection errors |  |  |  |  |
 
 ## C-0027 — Robot-init is the weakest observed board family
 
@@ -37,11 +43,29 @@ From: C-0001 (On 210 fresh LIBERO-Plus Spatial variants the deployed BCall head 
 ```mermaid
 flowchart LR
   C0029["C-0029<br/>Is the paraphrase command identifiable from text alone"]
+  C0031["C-0031<br/>Scene facts resolve ambiguous references"]
+  C0032["C-0032<br/>Similarity scoring misses encoded command distinctions"]
+  C0033["C-0033<br/>Equivalent object descriptions disrupt command selection"]
+  C0034["C-0034<br/>Selectors confuse spatial relational roles"]
+  C0035["C-0035<br/>Paraphrases omit a distinguishing scene detail"]
+  C0036["C-0036<br/>Record mismatches inflate command-selection errors"]
+  C0029 --> C0031
+  C0029 --> C0032
+  C0029 --> C0033
+  C0029 --> C0034
+  C0029 --> C0035
+  C0029 --> C0036
 ```
 
 <details><summary>Full statements, experiments and graveyard</summary>
 
 - **C-0029 — Is the paraphrase command identifiable from text alone** · observed: The LIBERO-Plus Spatial language gap has two separable causes currently conflated: whether an independent human reader can recover the benchmark's intended command from a held-out paraphrase using only the information available to the text model (identifiability), and whether similarity/choice-based off-board canonicalizers can select it; on the tested selectors none reached the 0.95 board-eligibility bar (bge-base 0.79, a 7B chooser 0.72, all-MiniLM 0.63) because the paraphrases vary the referring expression while the ten candidate commands differ only in spatial relation. _(iter 4)_
+  - **C-0031 — Scene facts resolve ambiguous references** · hypothesized: Some LIBERO-Plus Spatial paraphrases permit multiple canonical commands from text alone because choosing the intended command requires locating the described object in the matching scene. _(iter 7)_
+  - **C-0032 — Similarity scoring misses encoded command distinctions** · hypothesized: On some human-resolvable LIBERO-Plus Spatial paraphrases, frozen selector embeddings retain command distinctions that the original similarity ranking fails to recover. _(iter 7)_
+  - **C-0033 — Equivalent object descriptions disrupt command selection** · hypothesized: On some uniquely text-resolvable LIBERO-Plus Spatial paraphrases, changing how the object is described causes a frozen selector to rank an incorrect command first. _(iter 7)_
+  - **C-0034 — Selectors confuse spatial relational roles** · hypothesized: Some tested text selectors fail on uniquely recoverable LIBERO-Plus Spatial commands because they miscompose the described target and its spatial relation to a landmark. _(iter 7)_
+  - **C-0035 — Paraphrases omit a distinguishing scene detail** · hypothesized: Some LIBERO-Plus Spatial paraphrases omit a distinction needed to select one command even when readers can see the relevant objects and landmarks. _(iter 7)_
+  - **C-0036 — Record mismatches inflate command-selection errors** · hypothesized: Some apparent LIBERO-Plus Spatial selector errors arise from a mismatch between the source command, scored candidate identifier, or saved prediction. _(iter 7)_
 
 </details>
 

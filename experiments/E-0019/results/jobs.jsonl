@@ -1,1 +1,2 @@
 {"t": "2026-12-02T18:39:22", "name": "20261202-183922_eb31a3_g377", "cmd": ["bash", "/SSD/dl_imp_vla/rt/g377.sh"], "executor": "local", "gpus": 1, "rc": 0, "secs": 1974.55, "gpu_h": 0.548485, "log": "20261202-183922_eb31a3_g377.log"}
+{"t": "2026-12-02T19:12:54", "name": "20261202-191254_856b5a_g377b", "cmd": ["bash", "/SSD/dl_imp_vla/rt/g377b.sh"], "executor": "local", "gpus": 1, "rc": 0, "secs": 2724.88, "gpu_h": 0.756911, "log": "20261202-191254_856b5a_g377b.log"}

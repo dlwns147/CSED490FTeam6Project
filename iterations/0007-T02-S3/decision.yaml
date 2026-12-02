@@ -1,0 +1,92 @@
+iteration: 7
+from_stage: S3
+next: S1
+rule_applied: agreement
+agreed: true
+rounds: 1
+votes:
+  round1:
+    claude:
+      next: S1
+      focus:
+      - C-0029
+      - C-0031
+      - C-0035
+      reason: Design a zero-GPU blinded reader study on the 360 held-out paraphrases
+        — three independent readers each mark every command that fits, then give one
+        best guess — to measure whether the intended robot command is recoverable
+        from the wording alone (C-0029, the open question of whether the language
+        gap is benchmark ambiguity or a fixable text method); the outcome separates
+        paraphrases that need the scene image (C-0031) or stay ambiguous even with
+        it (C-0035) from cases a stronger text selector could still fix, and alongside
+        it we queue two near-free checks — re-inspecting the saved selector records
+        (C-0036) and re-scoring the already-computed embeddings with a different rule
+        (C-0032) — because this thread's experiment queue is currently empty.
+      est_cost_gpu_h: 0
+      unresolved_fatal: []
+      kill: []
+      park: []
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split: []
+      priority: normal
+      escalate: false
+      escalate_reason: ''
+    codex:
+      next: S1
+      focus:
+      - C-0029
+      - C-0031
+      - C-0035
+      reason: The best selector recovered 79% of intended commands, but human recovery
+        is unknown. Three blinded judgments on each of 360 paraphrases can measure
+        unique text-only recovery, and a matched-image comparison can test whether
+        scene information resolves competing readings.
+      est_cost_gpu_h: 0
+      unresolved_fatal: []
+      kill: []
+      park: []
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split:
+      - C-0036
+      priority: normal
+      escalate: false
+      escalate_reason: ''
+guard_notes: []
+focus:
+- C-0029
+- C-0031
+- C-0035
+killed: []
+kill_one_sided_ignored: []
+parked: []
+claims_changed: 6
+thread: T02
+split:
+- C-0036
+spawned:
+- T03
+priority: normal
+flags:
+  calibration_passed: true
+  review_passed: false
+budget:
+  gpu_h_cap: 500
+  gpu_h_used: 0
+  usd_cap: 150.0
+  usd_used: 59.4262
+  tokens_cap: null
+  tokens_in: 19788925
+  tokens_out: 864283
+  agent_secs: 15261.1
+synthesis:
+  iter: 7
+  by: codex
+  checked_by: claude
+  approved: true
+engine_version: 0.11.0
+prompts_sha: 8ef1cd40d5ac
+t: '2026-12-02T20:01:44'

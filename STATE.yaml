@@ -1,7 +1,7 @@
 stage: S1
-phase: idle
-iteration: 4
-current_iter_dir: null
+phase: review_done
+iteration: 5
+current_iter_dir: iterations/0005-S1
 active_experiment: E-0010
 flags:
   calibration_passed: true
@@ -10,11 +10,11 @@ budget:
   gpu_h_cap: 500
   gpu_h_used: 0
   usd_cap: 150.0
-  usd_used: 41.5583
+  usd_used: 59.4262
   tokens_cap: null
-  tokens_in: 13732692
-  tokens_out: 581667
-  agent_secs: 10317.0
+  tokens_in: 19788925
+  tokens_out: 864283
+  agent_secs: 15261.1
 disagree_streak: 0
 progress_history:
 - 7
@@ -59,6 +59,14 @@ history:
   agreed: true
   claims_changed: 7
   thread: main
+- iter: 7
+  dir: iterations/0007-T02-S3
+  from: S3
+  to: S1
+  rule: agreement
+  agreed: true
+  claims_changed: 6
+  thread: T02
 focus:
 - C-0025
 - C-0026
@@ -95,9 +103,9 @@ resolved_human:
 threads:
   T01:
     stage: S3
-    phase: idle
-    iteration: 0
-    current_iter_dir: null
+    phase: review_done
+    iteration: 6
+    current_iter_dir: iterations/0006-T01-S3
     active_experiment: null
     flags:
       calibration_passed: true
@@ -114,7 +122,30 @@ threads:
     parent: main
     created_iter: 4
   T02:
-    stage: S3
+    stage: S1
+    phase: idle
+    iteration: 7
+    current_iter_dir: null
+    active_experiment: null
+    flags:
+      calibration_passed: true
+      review_passed: false
+    disagree_streak: 0
+    progress_history:
+    - 6
+    focus:
+    - C-0029
+    - C-0031
+    - C-0035
+    status: active
+    priority: normal
+    title: Is the paraphrase command identifiable from text alone
+    scope:
+    - C-0029
+    parent: main
+    created_iter: 4
+  T03:
+    stage: S1
     phase: idle
     iteration: 0
     current_iter_dir: null
@@ -125,17 +156,17 @@ threads:
     disagree_streak: 0
     progress_history: []
     focus:
-    - C-0029
+    - C-0036
     status: active
     priority: normal
-    title: Is the paraphrase command identifiable from text alone
+    title: Record mismatches inflate command-selection errors
     scope:
-    - C-0029
-    parent: main
-    created_iter: 4
+    - C-0036
+    parent: T02
+    created_iter: 7
 status: active
 title: main
 scope: []
 priority: normal
-iteration_counter: 4
+iteration_counter: 7
 queue: []
