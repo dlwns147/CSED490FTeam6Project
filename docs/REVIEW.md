@@ -3423,3 +3423,6 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 
 ### Tick 2026-12-02 21:25 UTC
 - E-0019 board: treatment 29/30, control 21/30 (8-0); BCall arm re-running (8/30). Engine: 5 threads, 9 experiment tickets (E-0020…E-0028), $123 of $150 spent in ~3 h; threads T01 / T04 paused because their tickets E-0025 / E-0027 need the Pi while g378bc holds it (board steps must stay sequential).
+
+### Paused 2026-12-02 21:55 UTC by the PI
+- Cron removed; E-0029 board run stopped at 3 / 210 (no verdict); engine halted; Pi and GPUs idle and clean. Day summary: Q-Pi40 competitive with TurboVLA; E-0013 transfers to Hailo; E-0017 language gap = vocabulary (canonical 30/30); E-0019 paraphrase-trained head qualified on the board (29/30 vs BCall 23/30, 6-0).
