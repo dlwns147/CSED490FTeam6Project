@@ -3327,3 +3327,6 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 
 ### Tick 2026-12-02 04:26 UTC
 - E-0009: the history-boundary bug (found by Codex's audit under the adopted template) had hidden most of the grounding effect; with the fix, early-weighted ρ = 0 heads make directed plan switches on 0.83-0.86 of fresh frames (3 seeds), ρ = 1 stays slot-locked. E-0010 (P-MIX + fix) **passes the plan gate** (C_plan 0.85 / 0.81); closed-loop gate 41 / 120. π0.5 reference on the fresh Spatial panel: 91.9 vs. board BCall 81.9 (−10.0 [−15.7, −4.8]). Q-Pi40 TurboVLA board 34 / 210. Escalations open: audit provenance for E-0005 / E-0009; engine publication decision.
+
+### Tick 2026-12-02 05:28 UTC
+- E-0010 gate 2: first material closed-loop switch gain (+0.19 [+0.10, +0.29]), but retention fails (nominal 0.74) and later replans decay toward the slot → no advance. Engine iteration 4 (S4 solution, both agents independent → blind review → synthesis → votes) running. GPUs were idle → E-0011 (P-REDIRECT: mid-episode instruction swap at step 16, the accepted later-replan measurement) pre-registered and launched through `rloop job`. Q-Pi40 TurboVLA board 52 / 210.
