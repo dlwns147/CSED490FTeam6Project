@@ -1008,6 +1008,7 @@ for ep in range(A.eps):
         _bk=[k for k in R.obj_body_id if k.startswith('basket')]
         rows[-1]['xinst']=dict(A=name,B=XB,swap=XSW,instr=XIN,first_lift=XL['first'],fin=XL.get('pos'))
     if A.instr_alt>=0: rows[-1]['instr_obj']=a_alt
+    if A.trace: rows[-1]['fin_all']={k_:[round(float(x),4) for x in R.sim.data.body_xpos[R.obj_body_id[k_]]] for k_ in R.obj_body_id}  # E-0015: final position of every object (placement of a non-target bowl)
     if A.trace: rows[-1].update(rise={k_:round(OZ[k_]-OZ0[k_],4) for k_ in OZ0},first_close=FCL,target=name,tr=TR,poi={k:[round(float(x),4) for x in R.sim.data.body_xpos[R.obj_body_id[k]]] for k in R.obj_of_interest if k in R.obj_body_id},z0=round(float(z0),4))
 if A.rlrec: np.savez(A.rlrec,img=np.stack(RL['img']),st=np.stack(RL['st']),a0=np.stack(RL['a0']),act=np.stack(RL['act']),ep=np.array(RL['ep']),t=np.array(RL['t']),ok=np.array([r['ok'] for r in rows]),excl=np.array([r['t_lift'] is not None and r['t_lift']<30 for r in rows]),task=A.task,desc=desc)
 if A.feat_pair and FP: np.savez(A.feat_pair,hef=np.stack([x[0] for x in FP]),flt=np.stack([x[1] for x in FP]),state=np.stack([x[2] for x in FP]))
