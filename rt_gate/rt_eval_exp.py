@@ -345,6 +345,16 @@ class RemoteP:  # --policy remote: a baseline policy served from its own environ
         img={k:(o1[k][0].permute(1,2,0).numpy()*255).round().clip(0,255).astype(np.uint8) for k in ('observation.images.image','observation.images.image2')}
         return s._io(dict(vel=True,images=img,state=o1['observation.state'][0].numpy().astype(np.float32),task=desc,xs=xs.astype(np.float32),ts=ts.astype(np.float32),seed=int(seed)))
 P={'remote':RemoteP,'replay':ReplayP,'global':GlobalP,'sp':SpP,'smolvla':SmolP,'pi':PiP}[A.policy]()
+# XSWAP_STEP=K (P-REDIRECT, 2026-12-02; with --xinst, --policy sp): at env step K of every episode the student's instruction is switched to
+# the OTHER object of the A/B pair (A <-> B); the scene, history, noise and controller are untouched. Tests whether later replans read the name.
+XSWAP=int(os.environ.get('XSWAP_STEP','0')); XSW_TXT=None
+if XSWAP:
+    assert A.xinst and A.policy=='sp'; import open_clip as _oc
+    _tgt=env.call('task_description')[0].split('pick up the ')[1].split(' and place')[0]
+    _newname=(XB.rsplit('_',1)[0].replace('_',' ') if XIN=='A' else _tgt)
+    _d2='pick up the '+_newname+' and place it in the basket'
+    with torch.no_grad(): XSW_TXT=torch.nn.functional.normalize(P.m.encode_text(_oc.get_tokenizer('RN50')([_d2]).to(dev)).float(),dim=-1)
+    XSW_TXT0=P.txt.clone(); print('XSWAP at step',XSWAP,'->',_d2,flush=True)
 DSIG=np.load(A.dart).astype(np.float64) if A.dart else None
 # camera effects (--pblur / --pnoise / --pbright) also reach a remote baseline policy, so baselines and ours see the same degraded frames
 # (2026-11-25 fair camera-robustness comparison); the labelling teacher (LAB) keeps its own --lab_camfx switch
@@ -567,7 +577,9 @@ for ep in range(A.eps):
     # --dd_mix p (Q-Pi14, 2026-11-27): with --dauto 1, each decision's delay is 2 steps with probability p, else 1 (seeded), instead of the measured compute time
     DMR=np.random.default_rng(A.seed*1000+ep+19)
     VRNG=np.random.default_rng(A.seed*1000+ep+11); DRNG=np.random.default_rng(A.seed*1000+ep+7); SELK=[]; HY=dict(dec=0,calls=0,acc=1.0-A.hyb_q,pend=None,hold=False); HYR=np.random.default_rng(A.seed*100+ep)
+    if XSWAP: P.txt=XSW_TXT0
     while acts<maxs and t<A.wallcap and not done:
+        if XSWAP and t==XSWAP: P.txt=XSW_TXT
         OB[t]=obs; OB.pop(t-A.hgap-A.d-3,None)
         if STG['g']>0 and grip<=0: STG['n']+=1
         STG['g']=grip
