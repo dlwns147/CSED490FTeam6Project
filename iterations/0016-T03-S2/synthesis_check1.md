@@ -1,0 +1,44 @@
+I reject the synthesis. It correctly separates command-selection accuracy from robot task success and keeps C-0036, the hypothesis that record mismatches inflated selector errors, open. Its account of E-0023, the historical score reconstruction, misstates the latest audit, understates the missing evidence, and treats a fresh run as a way to recover historical choices. [OBS:synthesis.md] [OBS:experiment/audit_codex.md] [OBS:experiment/results/reconstruction.json]
+
+### Faithfulness findings
+
+- **Audit status and prediction display.** The latest audit failed after three rounds. The scorer now requires independent evidence of the original choice, the manifest now includes the four selector files, and the panel regrade now reports saved-string flips separately. The remaining blockers concern reporting: the prediction chart omits the zero-verification denominator, the manifest claims to reproduce held-out scores whose item-level outputs were unavailable, and the figure captions undercount unresolved choices while the final renders are absent from the bundle. The supplied prediction page and chart both use the registered direction, above zero. The live problem is that “prediction not met” can look like evidence against the hypothesis when no original choice was independently verified. [OBS:experiment/audit.json] [OBS:experiment/audit_codex.md] [OBS:experiment/poc.md] [OBS:experiment/figures/prediction-1.svg]
+- **Coverage and provenance.** All 1,560 original choices remain unresolved: 120 panel decisions have saved command strings and 1,440 held-out decisions lack item-level outputs. In one deterministic reconstruction, the 390 current canonical keys matched exactly, the benchmark paraphrases matched after normalization, and substituting the reconstructed key changed 0 of 120 saved-string grades. Those checks establish agreement within the current snapshot. The audit could not trace that snapshot back to all historical inputs, so the synthesis should qualify its categorical exclusion of historical key errors. [OBS:experiment/results/reconstruction.json] [OBS:experiment/audit_codex.md] [OBS:experiment/code/reconstruct.py]
+- **Eligibility and historical recovery.** The synthesis retains B’s 342-of-360 threshold but drops the actual bound. For each selector, if \(K\) historical choices are independently verified correct and \(U\) remain unresolved, the corrected count lies in \([K,K+U]\). The supplied archive gives \(K=0\) and \(U=360\) for every selector, so these decision-level bounds leave eligibility undetermined. The gaps from the reported scores describe how many net corrections would be needed if those starting scores are accurate. A fresh run with complete records can test reproducibility and establish its own eligibility result. Resolving a historical choice requires a contemporaneous item-level artifact tied to the original variant and candidate order. The proposed rerun’s zero graphics processing unit-hour cost is also unsubstantiated. [OBS:candidates/B.md] [OBS:experiment/prereg.md] [OBS:experiment/audit_codex.md] [OBS:experiment/results/reconstruction.json] [INFER]
+- **Board and reader-study checks.** E-0017, the Raspberry Pi comparison of raw, canonical, and retrieved instructions, recorded 23 successful Retrieved episodes versus 24 Raw episodes over 30 cells, with one episode per arm per cell. The joint gate therefore requires 28 Retrieved successes at the observed Raw count. To test a record mismatch, join the intended retrieved choice, delivered instruction, and evaluated goal by cell. Comparing the delivered instruction only with the canonical key conflates a selector’s wrong choice with a delivery fault. The reader-study check can likewise establish record reuse by inspecting its sampling rule, scoring keys, and scene links. If judgments already exist and a key correction is verified, keep those judgments fixed and recompute benchmark agreement. Both provenance inventories can begin with the available study and board records. [OBS:context/latest_results.md] [OBS:candidates/B.md] [OBS:reviews/review_of_A.md] [INFER]
+- **Attribution and scope.** B proposed the three-way breakdown covering board interpretation, eligibility under partial coverage, and reader-study dependencies. A contributed the panel-versus-held-out sensitivity comparison and the possible training-split dependency. Reuse of specific selector fields in that split remains unverified. The supplied A answer keeps panel and held-out denominators separate, so remove the claim that A pooled them. The cited `check_feedback.md` is absent from the bundle. The synthesis gives reasons for dropping the out-of-thread proposals and correctly rejects the causal model-size and architecture-capacity conclusions. Narrow the reader-pilot ruling to what the review establishes: one unavoidable error permits 29/30, or 96.7%, and forced-choice disagreement on that panel cannot establish a ceiling for the separate 360-item held-out set. [OBS:candidates/A.md] [OBS:candidates/B.md] [OBS:reviews/review_of_A.md] [INFER]
+- **Ledger and PI brief.** The claim-update JSON is syntactically valid, uses an existing claim identifier, and leaves the hypothesis open. Its notes and falsification criterion need the corrected audit history and both unresolved strata. In the brief, describe the record-mismatch hypothesis and the historical selector evaluation on first mention, spell out the stage names, and replace the claim that a rerun can refute historical error inflation. Present the key agreement as a deterministic check of the supplied snapshot with a failed audit. The separate `RESEARCH.md` is an existing overview, and this synthesis supplies no `research-md` replacement. [OBS:synthesis.md] [OBS:knowledge/claims.jsonl] [OBS:experiment/audit.json] [INFER]
+
+```verdict
+approved: false
+issues:
+  - "Replace the stale audit history throughout the synthesis with the latest failed audit after three rounds. Identify the remaining chart, historical provenance, and figure reporting blockers."
+  - "Report 1,560 unresolved original choices, including 120 panel decisions with saved strings and 1,440 held-out decisions without item outputs. Limit the key agreement to the current snapshot and distinguish exact canonical-key matching from normalized paraphrase matching."
+  - "Restore the per-selector eligibility bound and show that current coverage leaves it uninformative. Require contemporaneous item-level evidence to resolve historical choices, and describe any fresh rerun as a new evaluation with a separately estimated cost."
+  - "Trace the intended retrieved choice, delivered instruction, and evaluated goal separately. Restore the reader-study sampling and scoring checks, and qualify any reuse of selector records in the training split."
+  - "Attribute the downstream findings to the correct candidates, remove the unsupported pooling allegation and missing feedback citation, and limit the reader-pilot conclusion to the evidence and evaluation population."
+  - "Correct the ledger entry and English PI brief to reflect the audit status, coverage, and historical evidence requirements. Define experiment and claim identifiers on first use, and replace unexplained stage shorthand."
+  - "Reconcile the proposed analysis-stage vote with the failed queue status, the empty inbox in Run info, and the pending human checkpoint."
+```
+
+### Independent stage reasoning
+
+The earlier queue decision identifies the inbox as the destination for E-0023 with a failed audit. The later state marks the experiment failed with a pending blocking human checkpoint, while Run info lists it as pending with an empty inbox. I use the later queue status for the vote. Calibration has passed, and the cheapest remaining in-scope check is whether the archived Raspberry Pi records can establish which commands and goals the board comparison used. The paraphrase-identifiability thread should receive the coverage limits before using any historical error list. [OBS:prev/decision.yaml] [OBS:STATE.yaml] [OBS:PROMPT.md] [INFER]
+
+```vote
+next: S2
+focus: [C-0036]
+reason: "Continue problem discovery for C-0036 (whether record mismatches inflated command-selection errors) by checking which archived Raspberry Pi records identify the command delivered and the goal scored on each of the 30 language variants."
+est_cost_gpu_h: 0
+unresolved_fatal:
+  - "E-0023 (the historical score reconstruction) failed audit and independently verified zero of 1,560 original selector choices."
+kill: []
+park: []
+kill_direction: false
+exploration_exception: false
+calibration_passed: null
+split: []
+priority: normal
+escalate: true
+escalate_reason: "Resolve the existing blocking checkpoint for E-0023 (the historical score reconstruction) and confirm how the queue should record the incomplete result. The archive leaves the record-mismatch hypothesis unresolved."
+```

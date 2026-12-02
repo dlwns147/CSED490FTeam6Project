@@ -10,11 +10,11 @@ budget:
   gpu_h_cap: 500
   gpu_h_used: 0.0
   usd_cap: 150.0
-  usd_used: 130.7164
+  usd_used: 136.2375
   tokens_cap: null
-  tokens_in: 66096066
-  tokens_out: 1935090
-  agent_secs: 44724.1
+  tokens_in: 69265658
+  tokens_out: 2035161
+  agent_secs: 46977.0
 disagree_streak: 1
 progress_history:
 - 7
@@ -62,6 +62,22 @@ pending_human:
 - t: '2026-12-02T21:27:51'
   iter: 15
   reason: '[thread queue: experiment queue (E-0023)] E-0023: audit still failing after
+    2 fix rounds'
+  blocking: true
+  default_next: null
+  thread: queue
+  deadline: null
+- t: '2026-12-02T21:28:48'
+  iter: 16
+  reason: '[thread T03: Record mismatches inflate command-selection errors] iter 16:
+    synthesis rejected twice by codex; applied anyway'
+  blocking: false
+  default_next: null
+  thread: T03
+  deadline: '2026-12-02T21:28:48'
+- t: '2026-12-02T21:32:50'
+  iter: 12
+  reason: '[thread queue: experiment queue (E-0022)] E-0022: audit still failing after
     2 fix rounds'
   blocking: true
   default_next: null
@@ -163,6 +179,15 @@ history:
   claims_changed: 0
   thread: T03
   experiment: E-0023
+- iter: 12
+  dir: iterations/0012-S7
+  from: S7
+  to: S8
+  rule: queue (E-0022)
+  agreed: true
+  claims_changed: 0
+  thread: main
+  experiment: E-0022
 focus:
 - C-0013
 - C-0015
@@ -234,7 +259,7 @@ threads:
     - C-0027
     - C-0041
     status: active
-    priority: normal
+    priority: high
     title: Robot-init is the weakest observed board family
     scope:
     - C-0027
@@ -242,7 +267,7 @@ threads:
     created_iter: 4
   T02:
     stage: S1
-    phase: independent_done
+    phase: review_done
     iteration: 19
     current_iter_dir: iterations/0019-T02-S1
     active_experiment: E-0026
@@ -266,7 +291,7 @@ threads:
     created_iter: 4
   T03:
     stage: S2
-    phase: review_done
+    phase: ready_to_decide
     iteration: 16
     current_iter_dir: iterations/0016-T03-S2
     active_experiment: E-0023
@@ -285,11 +310,19 @@ threads:
     - C-0036
     parent: T02
     created_iter: 7
+    synthesis:
+      iter: 16
+      by: claude
+      checked_by: codex
+      approved: false
+      check_file: synthesis_check1.md
+    _changed_this_iter: 0
+    pending_status: paused
   T04:
     stage: S1
-    phase: idle
-    iteration: 14
-    current_iter_dir: null
+    phase: independent_done
+    iteration: 20
+    current_iter_dir: iterations/0020-T04-S1
     active_experiment: E-0028
     flags:
       calibration_passed: true
@@ -341,7 +374,7 @@ queue:
 - eid: E-0022
   thread: main
   created_iter: 5
-  status: running
+  status: failed
   deps: []
   targets:
   - C-0014
@@ -350,6 +383,7 @@ queue:
     C-0014: hypothesized
     C-0023: hypothesized
   analyzed: false
+  finished_iter: 12
 - eid: E-0023
   thread: T03
   created_iter: 9

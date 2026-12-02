@@ -1,6 +1,6 @@
 # E-0022 — Does student steering weaken away from expert examples?
 
-**prediction not checked** · not run yet
+**prediction not checked** · audit ✗ failed · 0 GPU-h (self_reported)
 
 - Tests **C-0014** (hypothesis, now hypothesized): Prompt-directed steering weakens when student execution enters approach states poorly covered by expert trajectories.
 
@@ -31,7 +31,7 @@ _None listed in `results/figures.yaml`._
 
 ## Model usage
 
-- Running and auditing: Claude 18.84M tok · 6 calls · ≈$16.63 | Codex –
+- Running and auditing: Claude 19.87M tok · 9 calls · ≈$18.51 | Codex –
 - The iteration that designed it (shared with any other experiment it designed): Claude 3.52M tok · 7 calls · ≈$10.75 | Codex 947.1k tok · 9 calls
 
 _Tokens and calls; ≈$ is an API-equivalent estimate, not a bill._

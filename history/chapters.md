@@ -5,14 +5,35 @@ Newest first. A chapter is the iterations one digest summarizes. [← research s
 <a id="chapter-3"></a>
 ## Chapter 3: Current chapter (no digest yet)
 
-_iterations 16–19_
+_iterations 16–20_
 
 | # | Stage | What changed | → Next | Outcome |
 |---|---|---|---|---|
+| [0020](../iterations/0020-T04-S1/) | S1 diagnose · T04 | – | – | – |
 | [0019](../iterations/0019-T02-S1/) | S1 diagnose · T02 | – | – | – |
 | [0018](../iterations/0018-T01-S3/) ⚠ | S3 hypotheses · T01 | – | – | 1 synthesis rejected |
 | [0017](../iterations/0017-S3/) ⚠ | S3 hypotheses | – | – | 1 synthesis rejected |
-| [0016](../iterations/0016-T03-S2/) ⚠ | S2 find problems · T03 | – | – | 1 synthesis rejected |
+| [0016](../iterations/0016-T03-S2/) ⚠ | S2 find problems · T03 | E-0023 (the forensic reconstruction of historical command-selection scores, testing C-0036) returned an incomplete result — the scoring keys were verified correct for all 390 variants, but the original selector choices cannot be recovered from E-0018's archives — so C-0036 (record mismatches inflate command-selection errors) remains hypothesized. | – | 1 synthesis rejected |
+
+<details><summary><b>0016</b> · S2 find problems → … · T03 · brief</summary>
+
+**What changed.** E-0023 (the forensic reconstruction of historical command-selection scores, testing C-0036) returned an incomplete result — the scoring keys were verified correct for all 390 variants, but the original selector choices cannot be recovered from E-0018's archives — so C-0036 (record mismatches inflate command-selection errors) remains hypothesized.
+
+**Question.** In E-0018, the off-board evaluation testing four text models on LIBERO-Plus Spatial paraphrases against ten candidate robot commands, did a mismatch in the archived records cause any correct choice to be counted as an error?
+
+**Result.** The answer key is correct for all 390 variants (0 key mismatches, verified by stable identifier). Re-scoring the saved board-panel picks under the verified key reproduces E-0018's original counts exactly — bge-base-en-v1.5 at 24/30, Qwen2.5-7B-Instruct at 22/30, all-MiniLM-L6-v2 at 22/30, gte-Qwen2-7B-instruct at 14/30 — with 0 items flipping and 0 verified false errors. But E-0018 archived only the chosen-command string for board-panel cells and nothing for the 360 held-out cells, so 1440 of 1560 decisions are unresolved and no choice was independently confirmed as the selector's original output. The hypothesis stays open.
+
+**Why we think so.** The key verification is a deterministic check from stable benchmark identifiers, verified as correct. The panel re-scoring is not independent verification of original outputs. The audit round 1 for E-0023 is still failing (three blocking issues); no passing audit is supplied.
+
+**What would prove it wrong.** A complete independent reconstruction of all 1560 decisions — requiring a fresh re-run of E-0018 to supply held-out predictions — with zero verified false errors and a passing audit would refute C-0036 for these runs.
+
+**Disagreements.** Both models agree on the core finding. One model proposed several boundary-exploration problems outside T03's scope (temporal threshold of name-use loss, dose-boundary capacity argument, init-offset gradient) and two fatally flawed claims (gate-flip from few corrections, reader-pilot ceiling below 95%); all were dropped from this synthesis.
+
+**Next.** S8 to record E-0023's limits (incomplete reconstruction, failing audit); 0 GPU-hours. The key decision at S8 is whether a fresh E-0018 rerun (to archive held-out predictions) is worth pursuing to resolve C-0036.
+
+_Synthesis by claude, checked by codex — not approved by the faithfulness check (codex); read with care._
+
+</details>
 
 <a id="chapter-2"></a>
 ## Chapter 2: Diagnosing pose and language failures
@@ -40,6 +61,7 @@ _Iterations 6–15 · written by codex from the checked briefs._
 | [0015](../iterations/0015-S7/) ⚠ | S7 run experiment · T03 | We now know the answer key E-0018 scored against was correct, but we **cannot** say whether bad records inflated its selector errors, because E-0018 never saved the evidence needed to check. For all 390 LIBERO-Plus Spatial paraphrases, the command each selector's pick was compared against exactly matches the benchmark's own canonical command, checked by tracing each item's stable id to its exact task definition (0 mismatches). Re-grading the 30 saved board-panel picks per selector reproduces E-0018's scores exactly. But confirming a "false error" (a correct pick scored wrong) needs a second, independent record of what each selector actually chose, and E-0018 saved none — so the hypothesis C-0036 ("bad records inflated the errors") stays open: neither shown nor ruled out. | S8 | E-0023 audit FAIL (2 fix) |
 | [0014](../iterations/0014-T04-S1/) ⚠ | S1 diagnose · T04 | Thread T04 moves from an open question ("does the teacher also fail under init shift?") to two preregistered diagnostic experiments and a free prerequisite records check, with explicit guard rails on what behavioral co-failure can and cannot establish. | S1 | prereg E-0027; prereg E-0028; 1 synthesis rejected |
 | [0013](../iterations/0013-T01-S1/) | S1 diagnose · T01 | We turned the low score for perturbed arm starts into two tests, one for the cause and one for whether the board ranking repeats. | S3 | prereg E-0024; prereg E-0025 |
+| [0012](../iterations/0012-S7/) ⚠ | S7 run experiment | E-0022 full 40-job capture relaunched after partial capture (8/40 tasks) was cleared; sanity known-answer controls all 4 PASS (opposed→switch, duplicate→zero, sub-floor→non-hit, feature self-match→0). | S8 | E-0022 audit FAIL (2 fix) |
 | [0009](../iterations/0009-T03-S1/) | S1 diagnose · T03 | We narrowed the diagnosis to one audit that can show whether the original evaluation counted correct choices as errors. | S2 | prereg E-0023 |
 | [0008](../iterations/0008-T02-S1/) ⚠ | S1 diagnose · T02 | We identified that E-0026 (image-assisted reader panel) should focus on C-0031 and C-0035 — the two mechanistic hypotheses about scene-dependent reference and persistent omission — rather than the broader embedding-scoring angle, to yield sharper falsification conditions before reader results arrive. | S1 | prereg E-0026; 1 synthesis rejected |
 | [0007](../iterations/0007-T02-S3/) | S3 hypotheses · T02 | We can now distinguish a paraphrase that needs a scene image from one that remains ambiguous even when the objects are visible. | S1 | +C-0031,C-0032,C-0033,C-0034,C-0035,C-0036 |
@@ -98,6 +120,22 @@ _Synthesis by claude, checked by codex — not approved by the faithfulness chec
 **Next.** Check the saved starts and traces without accelerator compute, then run the paired simulation for an estimated four to six graphics processing unit hours. Repeat both board families within twelve board-hours.
 
 _Synthesis by codex, checked by claude._
+
+</details>
+
+<details><summary><b>0012</b> · S7 run experiment → S8 · brief</summary>
+
+**What changed.** E-0022 full 40-job capture relaunched after partial capture (8/40 tasks) was cleared; sanity known-answer controls all 4 PASS (opposed→switch, duplicate→zero, sub-floor→non-hit, feature self-match→0).
+
+**What was run.** Full-scale capture of 40 tasks across all layouts to test experiment E-0022, comparing scorer behavior against known-answer controls after prior partial run failed.
+
+**Result.** Sanity checks all 4 PASS; 40/40 tasks submitted and running; awaiting completion for scoring and final metrics.
+
+**Checks.** Known-answer gate: opposed→switch (PASS), duplicate→zero (PASS), sub-floor→non-hit (PASS), feature self-match→0 (PASS). No deviations from prereg observed.
+
+**Caveats.** Experiment still running; final metrics.json and results not yet available; GPU compute time pending job completion.
+
+_E-0022 executed by claude. Codex audit: FAILED after 3 round(s); compute 0 GPU-h (self_reported). Interpretation happens in S8._
 
 </details>
 
