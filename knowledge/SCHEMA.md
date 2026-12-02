@@ -7,11 +7,12 @@ each synthesis and applies them.
 ## claims.jsonl — ledger of atomic claims
 One line = one claim.
 ```json
-{"id":"C-0007","kind":"hypothesis","statement":"Loss spike at step ~3k is caused by gradient interference between task A and B heads.",
+{"id":"C-0007","kind":"hypothesis","title":"Task heads interfere via shared gradients","statement":"Loss spike at step ~3k is caused by gradient interference between task A and B heads.",
  "status":"hypothesized","evidence":[{"type":"experiment","ref":"E-0002"}],
  "parents":["C-0003"],"predictions":["grad cosine(A,B) < -0.2 right before spike"],
  "falsified_by":"cosine stays > 0 through the spike","source":"both","created_iter":5,"updated_iter":7,"notes":""}
 ```
+- `title`: at most ~8 words, used as the label in graphs, boards and tables (the statement is the full claim).
 - `kind`: observation | problem | hypothesis | solution | fact | question
 - `status`: open | observed | hypothesized | supported | refuted | parked | killed
 - `evidence[].type`: experiment (ref = E-id) | citation (ref = id in refs.jsonl) | log (ref = path) | reasoning
