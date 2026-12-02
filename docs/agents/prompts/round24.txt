@@ -1,0 +1,16 @@
+You are Codex (two-agent loop; Pi 5 + Hailo-8L robot policy distilled from pi0.5; board-first). NO code, NO file access; evidence in <stdin>
+(QUEUE since 2026-12-02 01:3x UTC, README). Format: Observation -> Research Gap -> Hypothesis -> Falsification -> Minimal PoC + Theory + Board.
+Round 24. (1) AUDIT three verdicts: P-MIX (gate 1 plan probe FAIL, graded with dose; gate 2 closed loop: motor retention passes 50/50, closed-
+loop switch benefit excluded C_UNP - C_rho1 = +0.02 [0, 0.05]; trajectory mechanism: decorrelated head starts toward the named object in 32% of
+crossed episodes (window 0-8) vs 10-14% for rho=1/BCall, then later replans revert to the slot: 22%, 19%, 24%); Q-Pi39 board (81.9 [76.7, 86.7]
+inconclusive vs 79.76 floor; board - sim -1.0 [-5.7, +3.8]); P-USE board non-informative (qualification lower bounds 0.57 / 0.61).
+(2) Claude's next card P-DSEL (decision DAgger with a privileged expert): the reversion happens on states never in training (arm partly committed
+toward the slot while the name points elsewhere). Roll out the P-MIX UNP head in all four cells at training resets (pinned init 20-29); at each
+pre-close decision step clone the sim state, run ExpertP 16 steps toward the NAMED object, record that chunk as the label, restore; aggregate
+into the expert stream (rho=0 by construction, cells balanced) and refit P-MIX (same mixture, same dose); matched control = same procedure with
+labels toward the SLOT occupant (rho=1-like) or plain P-MIX refit with an equal number of extra expert episodes. Theory: Ross et al. 2011 DAgger
+(O(eps T) vs O(eps T^2)); copycat (Wen 2020) - the history cue points to the slot after a slot-ward first window, only on-policy relabels teach
+turning. Rule: closed-loop P-XINST round-20 rule (incl. nominal no-harm) on fresh pinned resets; mechanism: per-window toward-named share must
+stay >= window-0 share. Critique, fix the control and rule, and say whether the phase-partitioned alternative (pre-close frames only from the
+decorrelated expert, post-close only from BCall's pool) should come first. (3) BOARD: the Pi is idle now. What is the most decisive board run
+for the project goal (harder benchmarks, proper baselines) that does not wait for P-DSEL? Give one concrete board card with rule. (4) Table.

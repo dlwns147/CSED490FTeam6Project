@@ -3305,3 +3305,6 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 
 ### Tick 2026-12-02 01:26 UTC
 - P-REACH inconclusive (plans name-blind); harness reset-index drift found + fixed (single-episode board jobs unaffected); P-NCON: primary excluded a within-scene-pair gain, declared secondary showed early-frame weighting raises directed plan switches 0.05-0.13 → 0.44-0.56 in both arms; P-DOSE (ρ = 1 vs. ρ = 0 under early weighting, 3 seeds) running (g355). Pi: Q-Pi39 194 / 210, then P-USE HEF frames.
+
+### Tick 2026-12-02 02:32 UTC
+- Verdicts since 01:26: P-DOSE (decorrelation necessary given decision-frame dose, 3 seeds), P-MIX (plan gate fail, graded with dose; closed loop: retention passes, switch benefit excluded; the name redirects only the first window, later replans revert to the slot), Q-Pi39 board inconclusive vs. 79.76 (81.9 [76.7, 86.7]; board = sim −1.0 [−5.7, +3.8]), P-USE board non-informative (as predicted). Pi idle since 02:2x; Codex round 24 asked for the next board card. GPUs: P-DSEL data collection started (g358, collection only; the fit waits for Codex's rule).
