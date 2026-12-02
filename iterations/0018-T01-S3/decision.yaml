@@ -1,0 +1,131 @@
+iteration: 18
+from_stage: S3
+next: D
+rule_applied: agreement
+agreed: true
+rounds: 2
+votes:
+  round1:
+    claude:
+      next: S1
+      focus:
+      - C-0027
+      - C-0041
+      reason: 'Design one discriminating experiment for the perturbed-start weakness
+        (C-0027): a zero-GPU scoring of saved board traces by the first event that
+        loses intended-object progress, plus an exact-cutoff frozen-policy continuation,
+        to separate episode-horizon exhaustion (C-0041, ran out of time) from a transport
+        stall (C-0045, stuck short of the goal) and from grasp-slip/early-release/wrong-object/scorer
+        artifacts (C-0046-C-0049).'
+      est_cost_gpu_h: 0
+      unresolved_fatal: []
+      kill: []
+      park: []
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split: []
+      priority: normal
+      escalate: false
+      escalate_reason: ''
+    codex:
+      next: S1
+      focus:
+      - C-0027
+      - C-0041
+      reason: Design a diagnostic for the perturbed-start weakness (C-0027). First
+        inventory the saved board traces and specify how to score the first loss of
+        progress toward placing the intended object. For the episode-horizon hypothesis
+        (C-0041), define a bounded continuation for qualifying timeouts only where
+        the original cutoff state and policy execution can be recovered.
+      est_cost_gpu_h: 0
+      unresolved_fatal: []
+      kill: []
+      park: []
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split: []
+      priority: normal
+      escalate: false
+      escalate_reason: ''
+  round2:
+    claude:
+      next: D
+      focus:
+      - C-0027
+      - C-0041
+      reason: 'Design one zero-GPU discriminating experiment for the weakest board
+        family, perturbed robot start (C-0027, 20/30 placements vs 22/30 on paraphrased-command
+        cells): score saved board traces by the first event that loses progress toward
+        the intended object, plus an exact-cutoff frozen-policy continuation, to tell
+        episode-horizon exhaustion (C-0041, ran out of control steps) apart from a
+        transport stall (C-0045, stuck short of the goal) and from grasp-slip / early-release
+        / wrong-object / scorer artifacts (C-0046-C-0049). The round-1 S1 votes meant
+        exactly this; S1 is not a legal stage in this solo_with_gates mode, where
+        the design stage is D.'
+      est_cost_gpu_h: 0
+      unresolved_fatal: []
+      kill: []
+      park: []
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split: []
+      priority: high
+      escalate: false
+      escalate_reason: ''
+    codex:
+      next: D
+      focus:
+      - C-0027
+      - C-0041
+      reason: To test whether the episode deadline explains perturbed-start placement
+        failures (C-0041), first identify where the deployed policy lost progress
+        in the saved board traces (C-0027), then specify a fixed extension for timeouts
+        whose exact environment state, policy history, queued actions, timing, and
+        random state can be restored.
+      est_cost_gpu_h: 0
+      unresolved_fatal: []
+      kill: []
+      park: []
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split: []
+      priority: normal
+      escalate: false
+      escalate_reason: ''
+guard_notes: []
+focus:
+- C-0027
+- C-0041
+killed: []
+kill_one_sided_ignored: []
+parked: []
+claims_changed: 5
+thread: T01
+split: []
+spawned: []
+priority: high
+flags:
+  calibration_passed: true
+  review_passed: false
+budget:
+  gpu_h_cap: 500
+  gpu_h_used: 0.0
+  usd_cap: 200.0
+  usd_used: 139.3832
+  tokens_cap: null
+  tokens_in: 70765657
+  tokens_out: 2092642
+  agent_secs: 48241.3
+synthesis:
+  iter: 18
+  by: claude
+  checked_by: codex
+  approved: false
+  check_file: synthesis_check1.md
+engine_version: 0.16.0
+prompts_sha: 04c8a8c5a126
+t: '2026-12-02T22:12:05'

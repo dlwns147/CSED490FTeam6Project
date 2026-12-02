@@ -10,11 +10,11 @@ budget:
   gpu_h_cap: 500
   gpu_h_used: 0.0
   usd_cap: 200.0
-  usd_used: 138.6589
+  usd_used: 139.3832
   tokens_cap: null
-  tokens_in: 70028961
-  tokens_out: 2081994
-  agent_secs: 48027.3
+  tokens_in: 70765657
+  tokens_out: 2092642
+  agent_secs: 48241.3
 disagree_streak: 1
 progress_history:
 - 7
@@ -127,6 +127,14 @@ history:
   claims_changed: 0
   thread: main
   experiment: E-0022
+- iter: 18
+  dir: iterations/0018-T01-S3
+  from: S3
+  to: D
+  rule: agreement
+  agreed: true
+  claims_changed: 5
+  thread: T01
 focus:
 - C-0013
 - C-0015
@@ -285,10 +293,10 @@ resolved_human:
     head on 210 fresh cells) — do not schedule Pi experiments until it finishes.'
 threads:
   T01:
-    stage: S3
-    phase: ready_to_decide
+    stage: D
+    phase: idle
     iteration: 18
-    current_iter_dir: iterations/0018-T01-S3
+    current_iter_dir: null
     active_experiment: E-0025
     flags:
       calibration_passed: true
@@ -297,6 +305,7 @@ threads:
     progress_history:
     - 8
     - 2
+    - 5
     focus:
     - C-0027
     - C-0041
@@ -307,13 +316,6 @@ threads:
     - C-0027
     parent: main
     created_iter: 4
-    synthesis:
-      iter: 18
-      by: claude
-      checked_by: codex
-      approved: false
-      check_file: synthesis_check1.md
-    _changed_this_iter: 5
   T02:
     stage: S1
     phase: review_done
@@ -392,7 +394,7 @@ status: active
 title: main
 scope: []
 priority: normal
-iteration_counter: 20
+iteration_counter: 22
 queue:
 - eid: E-0020
   thread: main
@@ -447,7 +449,7 @@ queue:
 - eid: E-0024
   thread: T01
   created_iter: 13
-  status: queued
+  status: running
   deps: []
   targets:
   - C-0027
@@ -463,7 +465,7 @@ queue:
 - eid: E-0025
   thread: T01
   created_iter: 13
-  status: queued
+  status: running
   deps: []
   targets:
   - C-0042

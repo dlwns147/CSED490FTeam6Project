@@ -11,11 +11,11 @@ _iterations 16–20_
 |---|---|---|---|---|
 | [0020](../iterations/0020-T04-S1/) | S1 diagnose · T04 | – | – | – |
 | [0019](../iterations/0019-T02-S1/) | S1 diagnose · T02 | – | – | – |
-| [0018](../iterations/0018-T01-S3/) ⚠ | S3 hypotheses · T01 | The low score on perturbed-start cells is now organised into a clear set of competing explanations split into "what goes wrong before the robot first lifts an object" and "what goes wrong after it lifts one", and we found that most failures happen after a lift. | – | +C-0045,C-0046,C-0047,C-0048,C-0049; 1 synthesis rejected |
+| [0018](../iterations/0018-T01-S3/) ⚠ | S3 hypotheses · T01 | The low score on perturbed-start cells is now organised into a clear set of competing explanations split into "what goes wrong before the robot first lifts an object" and "what goes wrong after it lifts one", and we found that most failures happen after a lift. | D | +C-0045,C-0046,C-0047,C-0048,C-0049; 1 synthesis rejected |
 | [0017](../iterations/0017-S3/) ⚠ | S3 hypotheses | We now have a way to measure whether individual Raspberry Pi and simulation disagreements recur, even when their average success rates are close. | – | +C-0050,C-0051,C-0052; 1 synthesis rejected |
 | [0016](../iterations/0016-T03-S2/) ⚠ | S2 find problems · T03 | E-0023 (the forensic reconstruction of historical command-selection scores, testing C-0036) returned an incomplete result — the scoring keys were verified correct for all 390 variants, but the original selector choices cannot be recovered from E-0018's archives — so C-0036 (record mismatches inflate command-selection errors) remains hypothesized. | – | 1 synthesis rejected |
 
-<details><summary><b>0018</b> · S3 hypotheses → … · T01 · brief</summary>
+<details><summary><b>0018</b> · S3 hypotheses → D · T01 · brief</summary>
 
 **What changed.** The low score on perturbed-start cells is now organised into a clear set of competing explanations split into "what goes wrong before the robot first lifts an object" and "what goes wrong after it lifts one", and we found that most failures happen after a lift.
 
