@@ -1,0 +1,2 @@
+{'ncon': {'s0A': 50, 's0B': 50, 's1A': 50, 's1B': 50}, 'unp': {'s0A': 50, 's0B': 50, 's1A': 50, 's1B': 50}}
+ncon pairs 100 identical starts 100 | identical-observation prefix frames: median 1.0 min 1 | share of the pairs' frames inside the ambiguous prefix 0.006 | cos(expert first-8 xy, A vs B) median 0.66

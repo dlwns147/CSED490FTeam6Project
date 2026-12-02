@@ -1,0 +1,5 @@
+files 40 | tg present in all: True
+episodes per cell {'0A': 100, '0B': 100, '1A': 100, '1B': 100} | mean pre-close frames per episode {'0A': np.float64(40.6), '0B': np.float64(40.6), '1A': np.float64(38.7), '1B': np.float64(41.2)}
+paired starts 200 identical policy inputs (non-text): 200 | named-coordinate separation A vs B at frame 0: median 0.173, min 0.078 (image fractions)
+within-slot spread of the named object across the 10 resets (std, image fractions): median 0.0000, min 0.0000, max 0.0088
+slot-only predictor baseline error (predict the slot mean) vs A-B separation: median spread / separation = 0.000
