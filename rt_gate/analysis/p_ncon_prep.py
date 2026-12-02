@@ -4,8 +4,8 @@
 #   unp  : the g352 rho=0 construction (slot-consistent pair 0A+1B at 5 resets, crossed pair 0B+1A at the other 5) -> one name per scene
 # and checks that ncon pairs have identical policy-visible starts and how long their observations stay identical (ambiguous prefix).
 import glob,os,sys,numpy as np
-B=sys.argv[1]; OUT='/SSD/dl_imp_vla/turbo_ft'; cnt={'ncon':{},'unp':{}}
-for d in cnt: os.makedirs(f'{OUT}/dagger_obj_{d}2',exist_ok=True)
+B=sys.argv[1]; SUF=sys.argv[2] if len(sys.argv)>2 else '2'; OUT='/SSD/dl_imp_vla/turbo_ft'; cnt={'ncon':{},'unp':{}}
+for d in cnt: os.makedirs(f'{OUT}/dagger_obj_{d}{SUF}',exist_ok=True)
 Z={}
 for f in sorted(glob.glob(f'{B}/x*_t*.npz')):
     cell='s'+os.path.basename(f)[1:3]; t=int(f.split('_t')[1].split('.')[0]); z=np.load(f); Z[(cell,t)]=z
@@ -15,7 +15,7 @@ for f in sorted(glob.glob(f'{B}/x*_t*.npz')):
          'unp':((first if ev else second) if cons else (second if ev else first))}
     for d,sl in sel.items():
         m=np.isin(e,sl); cnt[d][cell]=cnt[d].get(cell,0)+len(sl)
-        np.savez(f'{OUT}/dagger_obj_{d}2/{cell}_t{t}.npz',lbl=lbl[m],F=z['F'][m],st=z['st'][m],act=z['act'][m],ep=e[m],ok=z['ok'],task=z['task'],desc=z['desc'],tk=np.zeros(int(m.sum()),bool))
+        np.savez(f'{OUT}/dagger_obj_{d}{SUF}/{cell}_t{t}.npz',**({'tg':z['tg'][m]} if 'tg' in z.files else {}),lbl=lbl[m],F=z['F'][m],st=z['st'][m],act=z['act'][m],ep=e[m],ok=z['ok'],task=z['task'],desc=z['desc'],tk=np.zeros(int(m.sum()),bool))
 print(cnt)
 # pair checks on the ncon pairs: identical start (features both views, state) and length of the identical-observation prefix
 same0=[]; pre=[]; tot=[]; dirs=[]
