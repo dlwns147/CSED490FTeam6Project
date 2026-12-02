@@ -21,7 +21,8 @@
         "/NAS/SJ/POSTECH/dl_imp/project/scripts/agents/codex_ro.sh",
         "{workdir}",
         "{outfile}",
-        "{instruction}"
+        "{instruction}",
+        "{model_args}"
       ]
     }
   },
