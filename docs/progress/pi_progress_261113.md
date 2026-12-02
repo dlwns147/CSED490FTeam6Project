@@ -2,7 +2,7 @@
 
 **Problem.** Robot "vision-language-action" models (VLAs) are too slow for a Raspberry Pi 5 + Hailo-8L accelerator: π0.5 (3.6B parameters) does not fit, SmolVLA takes 30 s per decision, TurboVLA 1.2 s. **Our answer:** a ~12M policy, split across the Pi's NPU (vision) and CPU (action head), trained to imitate π0.5. It decides in ~75 ms.
 
-*Updated 2026-12-02 15:50 UTC, for readers outside the day-to-day work.*
+*Updated 2026-12-02 18:50 UTC, for readers outside the day-to-day work.*
 - *"On the Pi" / "board" = hardware-in-the-loop: the Pi runs the policy on frames streamed from the LIBERO simulator, and its actions drive the simulated robot.*
 - *Numbers are task success in %, nothing excluded, with [95% bootstrap CI over tasks]. Every rule was fixed before the data came in. "n.s." = the CI includes 0.*
 - *Benchmarks: LIBERO (4 suites: Spatial, Object, Goal, LIBERO-10 = long multi-step tasks). LIBERO-Plus and LIBERO-PRO are harder public variants: 7 perturbation families (camera, lighting, background, sensor noise, object layout, robot start pose, reworded instructions), swapped object positions and new tasks.*
@@ -14,7 +14,7 @@
 2. **On 210 never-used Spatial variants the Pi scores 81.9, matching simulation (−1.0 [−5.7, +3.8]) but 10 points below the teacher (−10.0 [−15.7, −4.8]).** The old panel had understated that gap (−4.8).
 3. **The method is simple:** copy π0.5's own runs under perturbations (matched or beat DAgger in 4 / 4 tests). The gain comes from the data; our contribution is speed. **Head-to-head with TurboVLA on the Pi, done: ours is competitive** (81.9 vs. 79.0, +2.9 [−2.9, +8.6]; pre-set bar: lower bound > −5) at 18× fewer parameters and ~1/18 the decision delay. Not shown superior.
 4. **Two speed-ups failed** (1-step head −8.6 on the Pi; delay-shifted labels −4 in sim). The 4-step head stays.
-5. **Instructions: a data bug was hiding most of the effect.** After the fix, the head *plans* toward the named object on ~85% of frames (was ≤ 48%), and in closed loop it shows the **first real switch gain: +19 [+10, +29] points**. Two costs remain: later re-plans drift back to the usual spot, and normal-task success drops to 74%. A ceiling test shows **choosing the target is the only missing piece for the grasp**. An extra "locate the named object" loss added nothing. **Revised:** the Pi's language gap is mostly *vocabulary* ("dark rounded container" for "black bowl"), not wrong-object shortcuts: with the original wording the same tasks go 21 → 30 / 30 in sim.
+5. **Instructions: a data bug was hiding most of the effect.** After the fix, the head *plans* toward the named object on ~85% of frames (was ≤ 48%), and in closed loop it shows the **first real switch gain: +19 [+10, +29] points**. Two costs remain: later re-plans drift back to the usual spot, and normal-task success drops to 74%. A ceiling test shows **choosing the target is the only missing piece for the grasp**. An extra "locate the named object" loss added nothing. **On the Pi, the language gap is vocabulary:** given its original wording the head solves all 30 reworded tasks (vs. 24); off-the-shelf paraphrase mappers top out at 79%, so the policy itself will be trained on paraphrases.
 
 ---
 
@@ -57,12 +57,12 @@
 ![turbo_pi](../../figures/turbo_pi.png)
 
 
-**Why we lose on reworded instructions: the words, not the task.**
+**Why we lose on reworded instructions: the words, not the task (now confirmed on the Pi).**
 
 ![language](../../figures/language.png)
 
-- **Replaying the 8 board language failures in sim:** 5 also fail in sim, and all 5 use descriptive paraphrases ("darkhued rounded container", "dish on the timber storage unit"). Our frozen text table (CLIP-RN50) doesn't map them to "black bowl" / "wooden cabinet"; TurboVLA's BERT encoder does.
-- **Same 30 tasks in sim** (my readout of a finished run, not yet in the notebook): reworded 21, mapped to the nearest known instruction by a small sentence model 23, original wording **30 / 30**. Retrieval recovers only 2 and misses the 26 / 30 bar set for the board test (E-0017, running on the Pi). A better text front-end is the lever, within the Pi budget.
+- **On the Pi, same 30 reworded tasks (E-0017):** with the original training wording the head succeeds on **30 / 30** (vs. 24 reworded: 6 wins, 0 losses). The whole language gap to TurboVLA / π0.5 (29) is understanding the words, not perception or control. **Example:** "pick up the darkhued rounded container…" fails; the same scene with "pick up the black bowl…" succeeds.
+- **But no off-the-shelf mapper is good enough (E-0018):** on 360 held-out paraphrases the best model maps only 79% to the exact right command, and a 7B LLM choosing among the 10 commands gets 72%. The paraphrases rewrite the *object description*, while the 10 commands differ only in the *relation*, so mappers confuse relations. A wrong mapping almost always fails (1 / 8). **Next:** train the policy itself on π0.5 runs under the exact paraphrases (240 train / 120 held-out / 30 board split; data collecting, fit awaits review).
  Its language model helps exactly where ours is weakest.
 - **(b) Long tasks (LIBERO-10) resist every single fix** (~+5 each, n.s.). Typical failure: a grasp-retry loop (11.7 gripper closes per failed episode vs. 3.2 for π0.5).
 
@@ -109,7 +109,8 @@
 | …and 84.8 holds on fresh tasks | **Inconclusive**: 81.9 [76.7, 86.7] vs. floor 79.8; teacher gap −10 |
 | Method = copying the perturbed teacher; DAgger adds nothing | **Yes** in 4 / 4 tests |
 | Ours ≈ TurboVLA at 18× fewer parameters, on the Pi | **Yes, competitive** (+2.9 [−2.9, +8.6]); not superior |
-| The Pi's language gap is a text-vocabulary problem | **Likely (sim)**: original wording 30 / 30 vs. reworded 21 |
+| The Pi's language gap is a text-understanding problem | **Yes, board-measured**: original wording 30 / 30 vs. reworded 24 |
+| An off-the-shelf paraphrase mapper fixes it | **No**: best 79% exact (needed 95%); on the Pi 23 vs. 24 |
 | A 1-step head or delay-shifted labels buy speed for free | **No** (−8.6 on the Pi; −4 in sim) |
 | Language scores = instruction following | **No** (Pi): the name changes the lifted object in 1 / 20 pairs |
 | With the right direction, our head's own grasp lifts the named object | **Yes, privileged sim test**: 84% in the hardest cell; placement not solved |
@@ -119,7 +120,7 @@
 ## 6. Constructive criticism
 
 1. **Two data-pipeline bugs in two days** (reset index, then the history boundary). Each one silently changed effect sizes. The second was caught only because a robustness check was pre-registered, which is good practice. But both were invariants a 20-line test can assert: episode k starts from reset k, and frame 0's history is its own frame. Write a sampler-invariants test and run it before every fit. Post the audit of which older numbers are affected.
-2. **The crossed-bowl pivot didn't survive, and the reason was checkable in advance.** A zero-cost sim replay with the original wording (run *after* E-0016) would have shown the failures were vocabulary. Run the cheap counterfactual replay before preregistering a training arm. The blind audit of all 38 board failures is still owed. **Earlier: good pivot, keep it honest.** Linking the grounding line to a measured board gap is the strongest move in days. But only 9 wrong lifts (≤ 4 points) are documented so far. Blind-score all 38 failures *before* E-0016 results come in, as the reviewer required, or "explains the gap" will be fit to the result. Note too that E-0014 was locked within minutes of a result that questioned its premise, and it then came out null. **Earlier:** the ceiling test changed the plan, and that should be said plainly. The lead candidate (direction from the expert, motor commands from our head) assumed the two are separable; E-0012 suggests they may not be, yet the next experiment (E-0014) was locked within 15 minutes. Before more arms, run the cheap audit Codex asked for (align trajectories at the first grasp-ready pose) to settle whether motor commands depend on the believed target.
+2. **The language result is clean; spend it well.** 30 / 30 with the original wording is the strongest diagnosis so far. Two cautions: (i) the 30-cell raw score moved 22 → 24 between runs, so a ±2 difference on this panel is noise; plan the paraphrase-training test on the 120 held-out variants, not the 30-cell panel. (ii) The 0.95 mapper bar was set high for good reason; don't lower it after the fact. Positive: a five-model mapper comparison was cheap and decisive. **Still owed:** the blind audit of all 38 board failures.
 3. **Stop reading exploratory cell splits as mechanisms.** The "slot-gated" story was retracted within 10 minutes. That was the right call, but it was the second over-read in a day (my own previous diagnosis was the first). Pre-register the toward-vs-away comparison before the next run.
 4. **Lead with the fresh panel, not the old one.** The teacher gap doubled on fresh tasks (−10 vs. −4.8). The headline −3.8 on the old Spatial panel is optimistic; quote both.
 5. **Good: the related-work check (17 / 17 references verified) names what is new** (separating slot-name correlation from decision-frame dose, on embedded hardware), plus two proper baselines (CAG-style inference mixing, PerturBot training). Add them before any instruction-following claim. **The automated research loop also stopped at its cost cap** ($26.8 of $25) with a budget decision pending. Decide it explicitly (raise the cap, or run manual review rounds only) so the lead candidate doesn't stall. Set the cap per claim rather than per session.
@@ -130,8 +131,8 @@
 | Direction | Purpose | Criterion | State |
 |---|---|---|---|
 | **TurboVLA vs. ours, on the Pi** (Q-Pi40) | Proper baseline on the fresh panel | ours − TurboVLA CI lower > −5 (competitive), > 0 (superior) | **done: competitive**, +2.9 [−2.9, +8.6]; π0.5 reference done (91.9) |
-| **Instruction front-end on the Pi (E-0017)** | Does mapping paraphrases to known instructions fix the language family? | retrieved ≥ 26 / 30 and ≥ 4 net over raw | **running on the Pi** (sim companion: 23 / 30, below the bar) |
-| Text-encoder upgrade (proposal) | Close the paraphrase gap inside the Pi budget (distilled sentence encoder or a paraphrase-augmented text table) | language family ≥ 26 / 30 on the board, others unchanged | proposal |
+| **Paraphrase training (Q-Pi31 recipe on Spatial)** | Teach the head the paraphrases directly | held-out 120 variants, then board 30-cell language ≥ 26 / 30 | **π0.5 data collecting; fit after review** |
+| Instruction mapper (E-0017 / E-0018) | Cheap fix without retraining | ≥ 95% exact mapping | **closed: no** (best 79%) |
 | Factorized student (C-0019) | Direction from the expert, motor from our head | same rule + skill | **on hold**: E-0012 inconclusive, premise in doubt |
 | Hailo replay of the reset decision | Does the name decision survive int8 on the NPU? | same plan gate per layout | next Pi slot after Q-Pi40 |
 | Combined LIBERO-10 arm (#6) | Do the +5s add up? | combined − base CI > 0 | proposal |

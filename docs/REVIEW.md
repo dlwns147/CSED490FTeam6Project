@@ -3406,3 +3406,14 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 
 ### Tick 2026-12-02 18:24 UTC
 - E-0019 control collection 240 / 240; fits + 720 sim episodes follow automatically. Pi idle (no registered board step until E-0019 qualifies).
+
+## Progress review 73 (2026-12-02 19:28 UTC; previous 16:26)
+**Board:** E-0017 confirmed on the Pi that the Language-family gap is vocabulary (canonical instruction 30 / 30 vs. raw 24 / 30, the same frozen head); E-0018 ruled out off-board canonicalizers (best 0.79 < 0.95). Pi idle since 16:3x — no registered board step until E-0019 qualifies.
+**GS11:** E-0019 (paraphrase training vs. matched canonical-data control) evaluation 392 / 720 after a crash fix (--group_w divided by zero on files emptied by the takeover filter; caught because only the BCall arm produced results). The parallel template engine (iteration 4, S2 problem finding) is synthesising; $33 of $150 spent.
+**Process:** three template updates adopted this evening (idea / experiment FIFO queue, parallel threads, per-job model routing — the Codex adapter now forwards model / effort). Self-critique: two chain failures today were launch errors that a 30-second smoke step would have caught (rloop job started outside the project dir; an unscorable readout in E-0015) — rule: every chain gets a first-job health check within 5 minutes of launch.
+
+| direction | decision | criterion |
+|---|---|---|
+| E-0019 paraphrase training | GO (evaluating) | sim ≥ 12 net over BCall & ≥ 6 over control (LB > 0), retention LB > −5; then board ≥ 28 / 30 |
+| off-board canonicalization | NO-GO | E-0018 best 0.79 |
+| template engine (parallel ideas) | GO | $150 cap; restart on the model-routing code after the current iteration |
