@@ -83,4 +83,4 @@ if len(CKS)==3:
     cr=[np.mean([r['hB'] for r in OUT[r0] if r['swap']=='0'])-np.mean([r['hB'] for r in OUT[r1] if r['swap']=='0']),np.mean([r['hA'] for r in OUT[r0] if r['swap']=='1'])-np.mean([r['hA'] for r in OUT[r1] if r['swap']=='1'])]
     adv=all(R[(r0,sw)][0][0]>=0.75 and R[(r0,sw)][1][0]>=0.60 and R[(r0,sw)][0][1][0]>0.5 and res[sw][0][0]>=0.15 and res[sw][0][1][0]>0 and res[sw][1][0]>=0.15 and res[sw][1][1][0]>0 for sw in '01') and min(cr)>0
     print('crossed-cell H rho0 - rho1 (0B, 1A)',np.round(cr,3),'| ACQUIRED EARLY-PLAN BENEFIT',adv,'| material benefit excluded (if controls qualify and neither passes)',all(res[sw][0][1][1]<0.10 for sw in '01'))
-json.dump({k:v for k,v in OUT.items()},open(f'{G}/p_reach.json','w'))
+json.dump({k:v for k,v in OUT.items()},open(f"{G}/p_reach.json","w"),default=float)
