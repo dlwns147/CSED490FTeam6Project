@@ -2,10 +2,10 @@
 
 Newest first. A chapter is the iterations one digest summarizes. [← research status](../HISTORY.md)
 
-<a id="chapter-2"></a>
-## Chapter 2: Current chapter (no digest yet)
+<a id="chapter-3"></a>
+## Chapter 3: Current chapter (no digest yet)
 
-_iterations 6–19_
+_iterations 16–19_
 
 | # | Stage | What changed | → Next | Outcome |
 |---|---|---|---|---|
@@ -13,6 +13,30 @@ _iterations 6–19_
 | [0018](../iterations/0018-T01-S3/) ⚠ | S3 hypotheses · T01 | – | – | 1 synthesis rejected |
 | [0017](../iterations/0017-S3/) ⚠ | S3 hypotheses | – | – | 1 synthesis rejected |
 | [0016](../iterations/0016-T03-S2/) ⚠ | S2 find problems · T03 | – | – | 1 synthesis rejected |
+
+<a id="chapter-2"></a>
+## Chapter 2: Diagnosing pose and language failures
+
+_iterations 6–15_
+
+**Chapter title.** Diagnosing pose and language failures
+
+**In one paragraph.** The briefs and ledger show two benchmark weaknesses moving toward controlled tests. On LIBERO-Plus Spatial, the deployed policy completed 20 of 30 trials with perturbed arm starts and 22 of 30 Language trials, with one board run per case. The loop designed tests for whether starting pose causes failures and whether readers need scene information to recover paraphrased commands. The only new empirical findings in the briefs come from a selector-record reconstruction whose audit remains unresolved.
+
+**Learned.** E-0023 (historical selector-score reconstruction) reported that all 390 paraphrase answer keys matched the benchmark task definitions. Regrading the 30 saved board-panel choices per selector reproduced the reported scores for all four selectors. Independent original choices were missing for all 1,560 selector decisions, so C-0036 (whether record mismatches inflated selector errors) remains open. The reconstruction has yet to pass audit.
+
+**Tried and dropped.** No research direction was dropped in the supplied briefs.
+
+**Direction changes.** The starting-pose work split into a same-scene simulation comparison and repeated board runs against the Language family. Two queued diagnostics compare the π0.5 teacher’s behavior and opening commands with the distilled policy’s. Shared failures would establish behavioral overlap. Establishing that the student learned the error from the teacher would require evidence from the supervision records.
+
+**Open questions and next.** We don’t know yet whether start pose causes the board deficit. The cheapest next check is to inspect saved poses and traces before running the paired simulation and board repeats. We also don’t know which paraphrases uniquely specify a command. The next step is a blinded text-only reader panel, followed by a matched-image comparison on cases where multiple commands fit. The queued object-grounding tests still lack verified outcomes on steering after motion starts, which policies lift and place the named object, and whether steering weakens away from expert examples.
+
+**Needs your attention.** E-0023 remains blocked after two audit fix rounds and needs your decision. Two non-blocking queue reviews are pending. E-0026 (image-assisted reader panel) points to a starting-pose experiment for its text-ambiguity labels. E-0027 (paired teacher rollouts) and E-0028 (opening-command comparison) need decision rules that require the comparisons needed to establish selective teacher failure or a shared opening-command error.
+
+_Iterations 6–15 · written by codex from the checked briefs._
+
+| # | Stage | What changed | → Next | Outcome |
+|---|---|---|---|---|
 | [0015](../iterations/0015-S7/) ⚠ | S7 run experiment · T03 | We now know the answer key E-0018 scored against was correct, but we **cannot** say whether bad records inflated its selector errors, because E-0018 never saved the evidence needed to check. For all 390 LIBERO-Plus Spatial paraphrases, the command each selector's pick was compared against exactly matches the benchmark's own canonical command, checked by tracing each item's stable id to its exact task definition (0 mismatches). Re-grading the 30 saved board-panel picks per selector reproduces E-0018's scores exactly. But confirming a "false error" (a correct pick scored wrong) needs a second, independent record of what each selector actually chose, and E-0018 saved none — so the hypothesis C-0036 ("bad records inflated the errors") stays open: neither shown nor ruled out. | S8 | E-0023 audit FAIL (2 fix) |
 | [0014](../iterations/0014-T04-S1/) ⚠ | S1 diagnose · T04 | Thread T04 moves from an open question ("does the teacher also fail under init shift?") to two preregistered diagnostic experiments and a free prerequisite records check, with explicit guard rails on what behavioral co-failure can and cannot establish. | S1 | prereg E-0027; prereg E-0028; 1 synthesis rejected |
 | [0013](../iterations/0013-T01-S1/) | S1 diagnose · T01 | We turned the low score for perturbed arm starts into two tests, one for the cause and one for whether the board ranking repeats. | S3 | prereg E-0024; prereg E-0025 |

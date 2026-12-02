@@ -1,12 +1,12 @@
 # project — research status
 
-iteration 20 · GPU 0/500 h · API $130.72 · updated 2026-12-02 21:27
+iteration 20 · GPU 0/500 h · API $130.72 · updated 2026-12-02 21:28
 
 | Model usage | Claude | Codex |
 |---|---|---|
-| last 5 h | 52.95M tok · 57 calls · ≈$103.90 | 5.40M tok · 55 calls |
-| last 7 days | 61.24M tok · 69 calls · ≈$130.72 | 7.43M tok · 76 calls |
-| total | 61.24M tok · 69 calls · ≈$130.72 | 7.43M tok · 76 calls |
+| last 5 h | 53.53M tok · 58 calls · ≈$105.21 | 5.55M tok · 56 calls |
+| last 7 days | 61.81M tok · 70 calls · ≈$132.02 | 7.58M tok · 77 calls |
+| total | 61.81M tok · 70 calls · ≈$132.02 | 7.58M tok · 77 calls |
 
 > ⚠ **Your decision is needed**
 >
@@ -42,7 +42,7 @@ iteration 20 · GPU 0/500 h · API $130.72 · updated 2026-12-02 21:27
 | **Gap** | The LIBERO-Plus Spatial language gap has two separable causes currently conflated: whether an independent human reader can recover the benchmark's intended command from a held-out paraphrase using only the information available to the text model (identifiability), and whether similarity/choice-based off-board canonicalizers can select it; on the tested selectors none reached the 0.95 board-eligibility bar (bge-base 0.79, a 7B chooser 0.72, all-MiniLM 0.63) because the paraphrases vary the referring expression while the ten candidate commands differ only in spatial relation.<br><sub>C-0029 · From C-0001 On 210 fresh LIBERO-Plus Spatial variants the deployed BCall head on the Pi 5 + Hailo-8L scores 81.9% [76.7, 86.7] (family-weighted), board minus float sim -1.0 [-5.7, +3.8]; the pre-registered 79.76% floor verdict is inconclusive. · source `context/latest_results.md` · iter 4</sub> |
 | **Key hypothesis** | **C-0031 Scene facts resolve ambiguous references** — not tested yet<br>Some LIBERO-Plus Spatial paraphrases permit multiple canonical commands from text alone because choosing the intended command requires locating the described object in the matching scene.<br><sub>other hypotheses: not tested yet 5 · why this one: Independent readers can establish where scene information resolves a command before the project selects a remedy.</sub> |
 | **Running** | **T02** Is the paraphrase command identifiable from text alone — S1 diagnose · E-0026<br>**T03** Record mismatches inflate command-selection errors — S2 find problems · E-0023 |
-| **Model usage** | Claude 22.50M tok · 25 calls · ≈$48.71 | Codex 2.87M tok · 25 calls |
+| **Model usage** | Claude 23.08M tok · 26 calls · ≈$50.01 | Codex 3.02M tok · 26 calls |
 | **Latest change** | We now know the answer key E-0018 scored against was correct, but we **cannot** say whether bad records inflated its selector errors, because E-0018 never saved the evidence needed to check. For all 390 LIBERO-Plus Spatial paraphrases, the command each selector's pick was compared against exactly matches the benchmark's own canonical command, checked by tracing each item's stable id to its exact task definition (0 mismatches). Re-grading the 30 saved board-panel picks per selector reproduces E-0018's scores exactly. But confirming a "false error" (a correct pick scored wrong) needs a second, independent record of what each selector actually chose, and E-0018 saved none — so the hypothesis C-0036 ("bad records inflated the errors") stays open: neither shown nor ruled out.<br><sub>iter 15 · S7 run experiment</sub> |
 
 ### ▶ The deployed Object heads do not follow the object name when names and slots are crossed: correctly directed first-lift switches 1/20 pairs on the board (P-XINST, g331); ~70% of first lifts go to the trained-slot occupant.
@@ -84,7 +84,8 @@ First in, first out. Ideas keep developing while these run.
 
 ## How we got here
 
-- [Chapter 2: Current chapter (no digest yet)](history/chapters.md#chapter-2) · iterations 6–19
+- [Chapter 3: Current chapter (no digest yet)](history/chapters.md#chapter-3) · iterations 16–19
+- [Chapter 2: Diagnosing pose and language failures](history/chapters.md#chapter-2) · iterations 6–15
 - [Chapter 1: Iterations 1–5](history/chapters.md#chapter-1) · iterations 1–5
 
 ## Where to look

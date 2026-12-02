@@ -39,7 +39,7 @@ For each selector, the 30 board-panel decisions graded from the ARCHIVED choice 
 
 ## Model usage
 
-- Running and auditing: Claude 10.76M tok · 3 calls · ≈$13.93 | Codex 406.8k tok · 3 calls
+- Running and auditing: Claude 10.76M tok · 3 calls · ≈$13.93 | Codex 557.2k tok · 4 calls
 - The iteration that designed it (shared with any other experiment it designed): Claude 1.55M tok · 3 calls · ≈$4.09 | Codex 412.3k tok · 4 calls
 
 _Tokens and calls; ≈$ is an API-equivalent estimate, not a bill._
