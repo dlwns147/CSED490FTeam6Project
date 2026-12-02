@@ -1,0 +1,10 @@
+You are Codex (two-agent loop; Pi 5 + Hailo-8L robot policy distilled from pi0.5; board-first). NO code, NO file access; evidence in <stdin>
+(QUEUE since 2026-12-02 03:4x UTC, README, experiments E-0011 / E-0012 preregs). Format: Observation -> Research Gap -> Hypothesis -> Falsification -> Minimal PoC + Theory + Board.
+Round 25 (the rloop engine is paused at its cost cap; this round replaces its S5 vote / S6 review). (1) AUDIT the E-0011 verdict (inconclusive by rule;
+descriptive cell split: a mid-episode name switch redirects only when the new name is the trained-slot occupant, in all three heads) — is the
+"later replans are slot-gated in every head" reading justified given that the split was not pre-registered? (2) REVIEW E-0012 (running): a zero-fit
+privileged factorized composition (planar = BCall speed x ExpertP named heading; FACT keeps BCall z/rot/gripper, SPEEDCTL takes them from ExpertP)
+as the cheapest invalidator of C-0019, per the S5 synthesis. Is the control right, is the rule right, what would a pass / fail license? (3) Given
+the E-0010 history-fix result (first closed-loop switch gain +0.19, nominal 0.74) and Q-Pi40 running on the board (TurboVLA vs BCall on the hard
+fresh Spatial panel; pi0.5 reference 91.9 vs board BCall 81.9), what is the next BOARD measurement after Q-Pi40 that best serves the project goal?
+(4) Table.
