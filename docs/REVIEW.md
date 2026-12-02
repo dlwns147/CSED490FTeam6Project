@@ -3386,3 +3386,6 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 
 ### Tick 2026-12-02 13:24 UTC
 - Q-Pi40 195 / 210 (auto-scored on completion), E-0013 queued; E-0016 collecting (12 / 12 job files; π0.5 still places the other bowl under student timing: 10/10, 8/10). Scorer p_xbowl.py ready.
+
+### Tick 2026-12-02 15:24 UTC
+- Board: Q-Pi40 verdict competitive (+2.9 [-2.9, 8.6]); E-0013 transfers (HEF diff <= 0.008); E-0017 (Raw / Canonical / Retrieved instruction on the 30 Language cells) running 28 / 90. GS11: E-0016 not qualified (BCall already follows in-vocabulary relations). GPUs idle → the held-out paraphrase set for E-0017 gate 2 is the next GPU step.
