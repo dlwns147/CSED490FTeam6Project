@@ -277,6 +277,9 @@ if A.dagger:
             else: _w.append(np.full(len(x),(1-_p)/no))
         _w=np.concatenate(_w); DG['w']=torch.tensor(_w/_w.sum(),device=dev,dtype=torch.float32)
         print('group_w',_g,_p,'group files',ng,'other frames',no,'early_w in group',_K,_P,flush=True)
+    if A.aux_tg:  # Codex round 27: weighted share of DAgger draws that carry the aux target, by frame position in the episode
+        _v=((~torch.isnan(DG['tg'][:,0]))&DG['pc']).cpu().numpy(); _ef=np.concatenate(EF); _w=DG['w'].cpu().numpy() if 'w' in DG else np.full(len(_v),1.0/len(_v))
+        print('aux_tg weighted valid share of DAgger draws: frame 0 %.4f, frames 1-7 %.4f, frames 8+ %.4f'%(_w[_v&(_ef==0)].sum(),_w[_v&(_ef>=1)&(_ef<=7)].sum(),_w[_v&(_ef>=8)].sum()),flush=True)
     print('dagger frames',len(DG['st']),flush=True)
 def dbatch(n):
     ix=torch.multinomial(DG['w'],n,replacement=True) if 'w' in DG else torch.randint(0,len(DG['st']),(n,),device=dev); h=torch.stack([ix,DG['prev'][ix] if A.hist_fix else torch.where(ix>=DG['nb'],ix,torch.clamp(ix-1,min=0))],1)
@@ -324,7 +327,7 @@ for it in range(A.iters):
             l=fm(*dbatch(512))
             if A.aux_tg:
                 ix_=LASTH[:,0]; tg_=DG['tg'][ix_]; m_=(~torch.isnan(tg_[:,0]))&DG['pc'][ix_]
-                if m_.any(): l=l+A.aux_tg*((p.aux(AUXH['h'])[m_]-tg_[m_])**2).sum(-1).mean()
+                if m_.any(): l=l+A.aux_tg*((p.aux(AUXH['h'])[m_]-tg_[m_])**2).mean()  # MSE over both coordinates and valid pre-close rows (Codex round 27)
             op.zero_grad(); l.backward(); nn.utils.clip_grad_norm_(p.parameters(),5); op.step(); sc.step(); continue
         l=fm(*batch(tr[np.random.randint(0,len(tr),512 if DG is None else 256)]))
         if DG is not None and A.dlbl=='vel': l=(l+vloss(256))/2
@@ -332,7 +335,13 @@ for it in range(A.iters):
         elif DG is not None: l=(l+fm(*dbatch(256)))/2
         if DG is not None and A.aux_tg and A.mix!='uniform' and A.dlbl=='token':  # the hook holds the DAgger batch's hidden state (last forward)
             ix_=LASTH[:,0]; tg_=DG['tg'][ix_]; m_=(~torch.isnan(tg_[:,0]))&DG['pc'][ix_]
-            if m_.any(): l=l+A.aux_tg*((p.aux(AUXH['h'])[m_]-tg_[m_])**2).sum(-1).mean()
+            if m_.any():
+                la_=A.aux_tg*((p.aux(AUXH['h'])[m_]-tg_[m_])**2).mean()  # MSE over both coordinates and valid pre-close rows (Codex round 27)
+                if it%2000==0:  # gradient norms of the action loss and the aux loss at the shared last block (Codex round 27)
+                    _pp=[q for q in p.b[-1].parameters()]; g1=torch.autograd.grad(l,_pp,retain_graph=True,allow_unused=True); g2=torch.autograd.grad(la_,_pp,retain_graph=True,allow_unused=True)
+                    nrm=lambda g:float(torch.sqrt(sum((x**2).sum() for x in g if x is not None)))
+                    print('aux grad norms at it',it,'action %.4g aux %.4g | aux loss %.4f, supervised rows in batch %d'%(nrm(g1),nrm(g2),la_.item()/max(A.aux_tg,1e-9),int(m_.sum())),flush=True)
+                l=l+la_
         if DG is not None and A.gnd:
             # P-GND: cross-entropy from the true target map to the tsa agentview attention of both frames of the DAgger batch just used
             tg_=DG['tg'][LASTH]; ok_=~torch.isnan(tg_[...,0]); la_=torch.log(p.last_att[:,:,0,:]+1e-9)
@@ -342,5 +351,6 @@ for it in range(A.iters):
     op.zero_grad(); l.backward(); nn.utils.clip_grad_norm_(p.parameters(),5); op.step(); sc.step()
     if it%10000==0 or it==A.iters-1:
         with torch.no_grad(): im,s,t,y=(dbatch(2048) if A.no_demo else batch(va[:4096])); print(it,round(l.item(),4),'val L1',round((p.act(im,s,t)-y).abs().mean().item(),4),round(time.time()-t0),flush=True)
+if A.aux_tg: torch.save(p.aux.state_dict(),f'{S}/ckpt/{A.out}.aux')  # side file for the target-readout diagnostic
 torch.save(dict(state_dim=(15 if A.role_state in (2,3) else 11 if A.stage else 8),role_state=A.role_state,camframe=A.camframe,lookat=(CF.L10_LOOKAT if A.camframe else None),stage=A.stage,sd={k_:v_ for k_,v_ in p.state_dict().items() if not k_.startswith('aux.')} if A.aux_tg else p.state_dict(),Is=Is,smean=smean,sstd=sstd,amin=amin,amax=amax,feat={'ours':'x4dn3','pi05':'pi05','rn50l3':'rn50l3','rn50x4h':'rn50x4h'}[A.feat],suite=A.suite,grid=GRID,H=H,w=A.w,blocks=A.blocks,tsa=A.tsa,t2=vars(A)),f'{S}/ckpt/{A.out}')
 print('saved',A.out,flush=True)
