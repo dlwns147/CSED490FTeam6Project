@@ -3320,3 +3320,7 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 | P-PHASE | can phase-partitioned sources make the name drive the whole approach while keeping BCall's grasping? | GO (running) | plan gate + round-20 closed-loop rule |
 | P-DSEL | learner-state corrections for slotward-committed states | HOLD (pilot data g358 only) | runs if P-PHASE fails on later-window reversion |
 | P-USE / P-DCAD / P-CONF-2 recipes | — | NO-GO (closed) | verdicts recorded |
+
+### Tick 2026-12-02 03:25 UTC
+- Process: adopted the PI's ai-research-loop-template (ledger + graveyard + locked preregs E-0001…E-0008; independent → blind review → synthesis → votes); verified on GS11 (tests pass; Codex's stock read path fails here → stdin adapter). First real engine iteration (S3: why name-directed reaches are lost mid-approach, C-0005 / C-0006) running with both agents independently.
+- Runs: P-PHASE closed loop (E-0005, g361) 74 / 120; Q-Pi40 board (E-0006, g359) 15 / 210; π0.5 reference (g360) 43 / 210. No verdicts due.
