@@ -113,7 +113,7 @@ LOCAL_G={int(k):v for k,v in json.load(open('/NAS/SJ/POSTECH/dl_imp/project/base
 LOCAL_T={int(k):v for k,v in json.load(open('/NAS/SJ/POSTECH/dl_imp/project/baselines/data/libero10_instructions.json')).items()}
 loc=lambda f:((LOCAL_O if 'dagger_obj' in f else LOCAL_G if 'dagger_goal' in f else LOCAL_T if 'dagger_l10' in f else LOCAL_S) if A.suite in ('both','all') else LOCAL)   # --rec task ids are suite-local
 if A.dagger:
-    Fs,Ss,Ls,Ts,Os,Gs=[],[],[],[],[],[]; Xq,Tq,Vq=[],[],[]; PC,FN,EF,MK,PV=[],[],[],[],[]
+    Fs,Ss,Ls,Ts,Os,Gs=[],[],[],[],[],[]; Xq,Tq,Vq=[],[],[]; PC,FN,EF,MK,PV,PVE,PVO=[],[],[],[],[],[],[]
     # --rmd_budget Q (RMD, QUEUE 2026-11-23 09:07): files carry displaced-bowl counterfactuals (rF, rlbl); whole files are taken in sorted
     # order until base + displaced teacher queries reach Q, and the displaced records join the DAgger pool (each used for both history slots).
     used=0; RF,RL,RT=[],[],[]
@@ -221,7 +221,7 @@ if A.dagger:
             # if that frame was kept, else the row itself (as at an episode start / live reset padding); the legacy path used the previous
             # FILTERED row, which crosses episode, file and phase boundaries (e.g. frame 0 got the previous episode's last frame)
             _e=z['ep']; _n=len(_e); _same=np.r_[False,_e[1:]==_e[:-1]]; _po=np.where(_same,np.arange(_n)-1,np.arange(_n)); _kp=np.full(_n,-1); _kp[keep]=np.arange(int(keep.sum()))
-            _pv=np.where(_kp[_po]>=0,_kp[_po],_kp); PV.append((_pv[keep]+sum(len(x) for x in Ss)).astype(np.int64))
+            _pv=np.where(_kp[_po]>=0,_kp[_po],_kp); PV.append((_pv[keep]+sum(len(x) for x in Ss)).astype(np.int64)); PVE.append(np.array([f'{len(FN)}:{x}' for x in _e[keep]])); PVO.append(np.arange(_n)[keep])
         Os.append(z['ok'][z['ep']-z['ep'].min()][keep].astype(bool)); Fs.append(z['F'][keep]); Ss.append(np.concatenate([nst(z['st']),stage_of(z['act'][:,6],z['ep'])],1)[keep] if A.stage else z['st'][keep]); Ls.append(L[keep]); z={'st':z['st'][keep],'task':z['task'],**({'desc':z['desc']} if 'desc' in z.files else {})}
         _d=os.path.basename(os.path.dirname(f))
         if _d in TT:
@@ -243,7 +243,7 @@ if A.dagger:
     DG=dict(F=torch.tensor(np.concatenate(Fs),device=dev).half(),st=torch.tensor(np.concatenate(Ss) if A.stage else nst(np.concatenate(Ss)),device=dev),
             y=torch.tensor(nac(np.concatenate(Ls).reshape(-1,7)).reshape(-1,H,7),device=dev),t=torch.tensor(np.concatenate(Ts),device=dev))
     DG['nb']=NB if A.rmd_budget else len(DG['st'])
-    if A.hist_fix: assert not A.rmd_budget; DG['prev']=torch.tensor(np.concatenate(PV),device=dev); print('hist_fix: rows whose history is itself',int((DG['prev']==torch.arange(len(DG['prev']),device=dev)).sum()),'of',len(DG['prev']),flush=True)
+    if A.hist_fix: assert not A.rmd_budget; DG['prev']=torch.tensor(np.concatenate(PV),device=dev); _pv_=np.concatenate(PV); _pe_=np.concatenate(PVE); _po_=np.concatenate(PVO); _sf_=_pv_==np.arange(len(_pv_)); assert (_pe_[_pv_]==_pe_).all() and (_po_[_pv_][~_sf_]==_po_[~_sf_]-1).all(), 'hist_fix index check failed'; print('hist_fix check passed: every history is the same file+episode and, when not itself, exactly the previous frame;',int((DG['prev']==torch.arange(len(DG['prev']),device=dev)).sum()),'of',len(DG['prev']),flush=True)
     if A.phase_src: DG['mk']=torch.tensor(np.concatenate(MK),device=dev); print('phase_src: DAgger frames',len(DG['st']),'pre-close expert frames',int(sum(len(m_) for m_,f_ in zip(MK,FN) if fnmatch.fnmatch(f_,A.phase_src))),'masked label steps',int((~DG['mk']).sum()),flush=True)
     if A.gnd: assert not A.rmd_budget; DG['tg']=torch.tensor(np.concatenate(Gs),device=dev); print('grounding frames',int((~torch.isnan(DG['tg'][:,0])).sum()),flush=True)
     if A.dlbl!='token':

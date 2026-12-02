@@ -1,0 +1,19 @@
+{
+ "pass": false,
+ "rounds": 2,
+ "gpu_h": 0.2,
+ "gpu_h_source": "self_reported (fits) / measured (probes)",
+ "jobs": 3,
+ "auditor": "codex",
+ "blocking": [
+  "Seven fits and the NCON probe lack measured job records. The three primary probe records lack their named logs in the bundle, and the saved and loaded checkpoint digests are not linked.",
+  "The three reported predecessor checks lack the assertion source, input identifiers and successful run logs needed to verify the history fix on the fit data.",
+  "Resolved training labels, chunk contents, pinned reset identities and the feature-scale convention for Fboth remain unverified."
+ ],
+ "nonblocking": [
+  "The scorer preserves task pairing within each contrast. Crossed-cell H is frame-weighted, while primary H and C_plan are task-weighted.",
+  "The expert passes the numerical horizon criterion with approximate start-state matching. Its undefined ancillary cosine makes the frame exports invalid strict JSON.",
+  "The NCON contrast has a misleading arm label. The structured report retains a minimum of 0.72 after the addendum corrected it to 0.715.",
+  "The full external edit scope and preregistration digest remain unverified. State bookkeeping identifies E-0005."
+ ]
+}

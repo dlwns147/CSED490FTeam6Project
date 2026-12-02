@@ -1,0 +1,4 @@
+# Escalations (template practice: items needing the PI)
+
+- [2026-12-02 04:05 UTC] **E-0005 and E-0009 audits still failing after 2 rounds (blocking per template §6).** Scientific content was confirmed by reruns (E-0009 probes reproduce exactly through `rloop job`; history-index assertion passes on all three training sets), but the audits require measured job records / logs for every fit and rollout, which the pre-adoption gNNN chains did not produce. Proposed resolution: accept these two as "audited with provenance deviations" and require `python -m rloop job` for every command of new experiments (from E-0011). Also found: the template's bundle builder dropped *.log files, so auditors could not see job logs (patched in the vendored engine; template tests still 30/30).
+- [2026-12-02 04:05 UTC] Open question to the PI: commit the vendored engine (`rloop/`, from the private template) to this public repo, keep it local, or add it as a private submodule?

@@ -14,3 +14,7 @@
 {"t": "2026-12-02T03:43:04", "metric": "call", "agent": "codex", "phase": "vote", "secs": 14.78, "in_tok": 47079, "out_tok": 234, "usd": null}
 {"t": "2026-12-02T03:46:07", "metric": "call", "agent": "claude", "phase": "vote", "secs": 197.74, "in_tok": 371674, "out_tok": 14494, "usd": 1.230096}
 {"t": "2026-12-02T03:46:08", "metric": "decision", "iter": 1, "to": "S7", "agreed": true, "rounds": 1, "rule": "agreement", "from": "S3"}
+{"t": "2026-12-02T03:49:26", "metric": "call", "agent": "codex", "phase": "audit", "secs": 57.64, "in_tok": 79700, "out_tok": 1962, "usd": null}
+{"t": "2026-12-02T03:51:48", "metric": "call", "agent": "codex", "phase": "audit", "secs": 69.66, "in_tok": 102239, "out_tok": 2427, "usd": null}
+{"t": "2026-12-02T04:00:05", "metric": "call", "agent": "codex", "phase": "audit", "secs": 53.99, "in_tok": 64776, "out_tok": 1937, "usd": null}
+{"t": "2026-12-02T04:05:01", "metric": "call", "agent": "codex", "phase": "audit", "secs": 62.83, "in_tok": 315731, "out_tok": 2440, "usd": null}
