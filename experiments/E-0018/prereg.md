@@ -1,0 +1,8 @@
+# Preregistration — E-0018: which off-board instruction canonicalizer is accurate enough to deploy? (zero rollouts)
+
+- Type: diagnostic (gates E-0017's Retrieved arm). Context: the E-0017 sim twin (descriptive) — Raw 21 / 30, Canonical 30 / 30, MiniLM-Retrieved 23 / 30; the rescue is bounded by retrieval accuracy (each wrong retrieval hands the head a command for a different bowl or landmark).
+- Data with free ground truth: all 390 LIBERO-Plus Spatial *language* variants (rt_gate/spatial_language_variants.json; the base task is in the variant's task name). **Held-out split = the 360 variants NOT on the Q-Pi39 board panel** (the 30 panel cells are reported separately and never used for selection).
+- Catalog: the 10 Spatial training commands. Canonicalizers (all off-board, frozen, no tuning): (a) all-MiniLM-L6-v2 (E-0017's), (b) bge-base-en-v1.5, (c) gte-Qwen2-7B-instruct (instruction-prompted embedding), (d) Qwen2.5-7B-Instruct as a constrained chooser: the prompt lists the 10 commands, the score of each is the log-likelihood of its index token after the paraphrase (argmax).
+- Metric: exact-command accuracy (= relation, landmark and target preserved, since each catalog command is one base task), with a task-cluster bootstrap 95% interval (20k, seed 20261201) over the 10 base tasks; per-method confusion of relations.
+- Rule: the method with the highest held-out accuracy is selected; it is **board-eligible** if its held-out accuracy ≥ 0.95 (lower bound > 0.90). If eligible, the board Retrieved arm is re-run with it on the 30 Language cells (E-0017's gate: ≥ 26 / 30 and ≥ 4 net over Raw). If no method reaches 0.95, retrieval is not the deployable fix and the next step is policy-side paraphrase training (the Q-Pi31 recipe).
+- Budget ≈ 0.3 GPU-h.
