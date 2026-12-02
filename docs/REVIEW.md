@@ -3400,3 +3400,6 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 | E-0017 board | GO (finishing) | Canonical − Raw net > 0; Retrieved ≥ 26 / 30 & ≥ 4 net |
 | E-0018 canonicalizer | GO (running) | held-out accuracy ≥ 0.95 → board re-run of Retrieved |
 | crossed-bowl Spatial / aux target | NO-GO | E-0016 / E-0014 verdicts |
+
+### Tick 2026-12-02 17:24 UTC
+- E-0017 board: canonical 30/30 vs raw 24/30 (vocabulary gap confirmed on the Pi); E-0018: no off-board canonicalizer >= 0.95 (best bge 0.79). E-0019 (paraphrase training, Codex-30 gates) collecting: 240 / 240 paraphrase episodes, control queued. Pi idle until E-0019 qualifies in sim.
