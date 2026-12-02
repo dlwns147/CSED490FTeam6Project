@@ -1,7 +1,7 @@
 # P-MIX gate 2 (QUEUE 2026-12-02 01:34, Codex round 23): closed-loop sim P-XINST on pinned fresh resets init 50-54 (g356); round-20 rule. Derived from p_conf2.py.
 # protocol at fresh resets init 40-44 (g352), plus frozen BCall on the nominal-A cells. Rule pre-registered before any g352 output was read.
 import json,glob,sys,numpy as np,collections
-G=sys.argv[1]; ARMS=sys.argv[2].split(',') if len(sys.argv)>2 else [R1,R0,'bcall']; R1,R0=ARMS[0],ARMS[1]  # control (rho=1), candidate, bcall; R={}
+G=sys.argv[1]; ARMS=sys.argv[2].split(',') if len(sys.argv)>2 else ['mxr1','mxu','bcall']; R1,R0=ARMS[0],ARMS[1]; R={}  # arms: control (rho=1), candidate, bcall
 for a in ARMS:
     for f in glob.glob(f'{G}/{a}_s*_t*.json'):
         d=json.load(open(f)); t=d['args']['task']; cell=f.split('/')[-1].split('_')[1]
