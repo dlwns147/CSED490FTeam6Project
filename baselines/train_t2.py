@@ -8,7 +8,7 @@ os.environ['MODE']='flow'; sys.path.insert(0,'/NAS/SJ/POSTECH/dl_imp/project/vla
 from train_sp import SpPolicy,gnd_map; import open_clip
 sys.path.insert(0,'/NAS/SJ/POSTECH/dl_imp/project/rt_gate'); import camframe as CF
 a=argparse.ArgumentParser(); a.add_argument('--feat',choices=['ours','pi05','rn50l3','rn50x4h'],required=True); a.add_argument('--dagger',default=''); a.add_argument('--dagger_lbl',choices=['teacher','self','self_ok'],default='teacher'); a.add_argument('--rmd_budget',type=int,default=0); a.add_argument('--rmd_lbl',choices=['teacher','analytic'],default='teacher'); a.add_argument('--out',required=True)
-a.add_argument('--dev',default='cuda:1'); a.add_argument('--txt_aug',default=''); a.add_argument('--task_text',default=''); a.add_argument('--tsa',type=int,default=0); a.add_argument('--gnd',type=float,default=0.0); a.add_argument('--tk_filter',type=int,default=1); a.add_argument('--phase_keep',default=''); a.add_argument('--task_text_raw',type=int,default=0); a.add_argument('--feat_noise',default=''); a.add_argument('--stage',type=int,default=0); a.add_argument('--no_demo',type=int,default=0); a.add_argument('--feat_noise_p',type=float,default=0.5); a.add_argument('--suite',choices=['spatial','object','goal','both','ten','all'],default='spatial'); a.add_argument('--mix',choices=['half','uniform'],default='half'); a.add_argument('--stitch',type=int,default=0); a.add_argument('--w',type=int,default=1024); a.add_argument('--succ_only',type=int,default=0); a.add_argument('--fail_balance',type=int,default=0); a.add_argument('--space',choices=['own','teacher'],default='own'); a.add_argument('--dlbl',choices=['token','vel','both'],default='token'); a.add_argument('--aug_feat',default=''); a.add_argument('--blocks',type=int,default=4); a.add_argument('--camframe',type=int,default=0); a.add_argument('--role_state',type=int,default=0); a.add_argument('--refit_state',type=int,default=0); a.add_argument('--lbl_shift',type=int,default=0); a.add_argument('--init_ckpt',default=''); a.add_argument('--file_balance',type=int,default=0); a.add_argument('--fit_report',type=int,default=0); a.add_argument('--early_w',default=''); a.add_argument('--lbl_shift_glob',default=''); a.add_argument('--iters',type=int,default=60000); a.add_argument('--seed',type=int,default=0); A=a.parse_args()
+a.add_argument('--dev',default='cuda:1'); a.add_argument('--txt_aug',default=''); a.add_argument('--task_text',default=''); a.add_argument('--tsa',type=int,default=0); a.add_argument('--gnd',type=float,default=0.0); a.add_argument('--tk_filter',type=int,default=1); a.add_argument('--phase_keep',default=''); a.add_argument('--task_text_raw',type=int,default=0); a.add_argument('--feat_noise',default=''); a.add_argument('--stage',type=int,default=0); a.add_argument('--no_demo',type=int,default=0); a.add_argument('--feat_noise_p',type=float,default=0.5); a.add_argument('--suite',choices=['spatial','object','goal','both','ten','all'],default='spatial'); a.add_argument('--mix',choices=['half','uniform'],default='half'); a.add_argument('--stitch',type=int,default=0); a.add_argument('--w',type=int,default=1024); a.add_argument('--succ_only',type=int,default=0); a.add_argument('--fail_balance',type=int,default=0); a.add_argument('--space',choices=['own','teacher'],default='own'); a.add_argument('--dlbl',choices=['token','vel','both'],default='token'); a.add_argument('--aug_feat',default=''); a.add_argument('--blocks',type=int,default=4); a.add_argument('--camframe',type=int,default=0); a.add_argument('--role_state',type=int,default=0); a.add_argument('--refit_state',type=int,default=0); a.add_argument('--lbl_shift',type=int,default=0); a.add_argument('--init_ckpt',default=''); a.add_argument('--file_balance',type=int,default=0); a.add_argument('--fit_report',type=int,default=0); a.add_argument('--early_w',default=''); a.add_argument('--group_w',default=''); a.add_argument('--lbl_shift_glob',default=''); a.add_argument('--iters',type=int,default=60000); a.add_argument('--seed',type=int,default=0); A=a.parse_args()
 TT=json.load(open(A.task_text)) if A.task_text else {}  # --task_text: {round dir: {task id: base instruction}}
 torch.manual_seed(A.seed); np.random.seed(A.seed); dev=A.dev; S='/SSD/dl_imp_vla'; D=S+'/data/lerobot_libero'; K,H=2,16
 df=pd.concat([pd.read_parquet(f,columns=['observation.state','action','episode_index','index','task_index','frame_index']) for f in sorted(glob.glob(D+'/data/chunk-*/file-*.parquet'))]).sort_values('index').reset_index(drop=True)
@@ -249,6 +249,17 @@ if A.dagger:
             for x in EF:
                 e_=x<_K; _w.append(np.where(e_,_P/max(e_.sum(),1),(1-_P)/max((~e_).sum(),1)))
             _w=np.concatenate(_w); DG['w']=torch.tensor(_w/_w.sum(),device=dev,dtype=torch.float32); print('early_w',_K,_P,'early frames',int(sum((x<_K).sum() for x in EF)),flush=True)
+    if A.group_w:  # --group_w GLOB:P (P-MIX, 2026-12-02): DAgger files matching GLOB get total sampling weight P, file-balanced, with --early_w
+        # applied inside that group only; all other DAgger frames share 1 - P uniformly (BCall's original per-frame sampling)
+        _g,_p=A.group_w.rsplit(':',1); _p=float(_p); _m=[fnmatch.fnmatch(f,_g) for f in FN]; assert any(_m) and not all(_m), 'group_w must split the pool'
+        _K,_P=(int(A.early_w.split(',')[0]),float(A.early_w.split(',')[1])) if A.early_w else (0,0.0); _w=[]
+        ng=sum(_m); no=sum(len(x) for x,m_ in zip(EF,_m) if not m_)
+        for x,m_ in zip(EF,_m):
+            if m_:
+                e_=x<_K; fw=_p/ng; _w.append(np.where(e_,fw*_P/max(e_.sum(),1),fw*(1-_P)/max((~e_).sum(),1)) if _K else np.full(len(x),fw/len(x)))
+            else: _w.append(np.full(len(x),(1-_p)/no))
+        _w=np.concatenate(_w); DG['w']=torch.tensor(_w/_w.sum(),device=dev,dtype=torch.float32)
+        print('group_w',_g,_p,'group files',ng,'other frames',no,'early_w in group',_K,_P,flush=True)
     print('dagger frames',len(DG['st']),flush=True)
 def dbatch(n):
     ix=torch.multinomial(DG['w'],n,replacement=True) if 'w' in DG else torch.randint(0,len(DG['st']),(n,),device=dev); h=torch.stack([ix,torch.where(ix>=DG['nb'],ix,torch.clamp(ix-1,min=0))],1)
@@ -271,7 +282,9 @@ if A.fit_report:
     torch.manual_seed(0); fid=np.concatenate([np.full(len(x),i) for i,x in enumerate(Ss)]); pc=np.concatenate(PC); R={}
     with torch.no_grad():
         for i,f in enumerate(FN):
-            ix=np.where(fid==i)[0]; ix=np.sort(ix[np.random.RandomState(0).choice(len(ix),min(1024,len(ix)),replace=False)]); ixt=torch.tensor(ix,device=dev); h=torch.stack([ixt,torch.clamp(ixt-1,min=0)],1)
+            ix=np.where(fid==i)[0]
+            if not len(ix): continue
+            ix=np.sort(ix[np.random.RandomState(0).choice(len(ix),min(1024,len(ix)),replace=False)]); ixt=torch.tensor(ix,device=dev); h=torch.stack([ixt,torch.clamp(ixt-1,min=0)],1)
             e=(p.act(DG['F'][h].float()/Is,DG['st'][h],Tg(DG['t'][ixt]))-DG['y'][ixt]).abs().mean((1,2)).cpu().numpy()
             R[os.path.basename(f)]=dict(all=float(e.mean()),pre=(float(e[pc[ix]].mean()) if pc[ix].any() else None),n=int(len(ix)))
     print('FIT '+json.dumps(R),flush=True); sys.exit(0)
