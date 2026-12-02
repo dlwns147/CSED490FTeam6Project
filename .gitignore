@@ -17,3 +17,4 @@ hailo_sdk*.log
 
 # rloop engine: vendored from the private ai-research-loop-template (not published until the owner approves)
 rloop/
+process/report.html
