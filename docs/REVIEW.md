@@ -3367,3 +3367,6 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 
 ### Tick 2026-12-02 10:24 UTC
 - Template updates merged (PI briefs, RESEARCH.md, outsider-readable writing). E-0014 closed loop 336 / 360; Q-Pi40 board 147 / 210; E-0013 queued. No verdicts due.
+
+### Tick 2026-12-02 11:24 UTC
+- E-0014 closed: aux loss inert (D_0 +0.02), decorrelation gain replicated (+0.21/+0.23), R_away ~0 prospectively. Board-gap analysis → crossed-bowl Spatial card accepted (Codex 28); E-0015 (π0.5 acceptance of counterfactual relations) running. Template update de9ea09 merged. Q-Pi40 165 / 210.
