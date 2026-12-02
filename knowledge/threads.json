@@ -2,25 +2,25 @@
   "C-0002": {
     "key_hypothesis": "C-0003",
     "key_solution": "C-0021",
-    "why": "The audited reset-frame effect gives the proposed slot-position penalty a matched behavioral baseline.",
-    "iter": 7
+    "why": "The supported reset-frame dependence on training examples and decision-frame weighting supplies a matched behavioral baseline for the proposed slot-position penalty.",
+    "iter": 17
   },
   "C-0024": {
     "key_hypothesis": "C-0014",
     "key_solution": "C-0023",
-    "why": "Comparing prompt responses on expert and student approach states tests the coverage explanation behind learner-state relabeling.",
-    "iter": 7
+    "why": "The running comparison of student steering on expert and learner approaches tests the coverage premise behind relabeling learner states, provided the scored horizon and history matching meet the design.",
+    "iter": 17
   },
   "C-0027": {
     "key_hypothesis": "C-0037",
     "key_solution": null,
-    "why": "Among the eight explanations, an opening-command error from an unfamiliar start is the leading mechanistic pose account and is exactly what the recommended within-scene paired test plus command-vs-realized readout would confirm or refute; no solution is appropriate until a mechanism is supported.",
-    "iter": 6
+    "why": "Comparing issued commands with realized opening motion from paired starts can distinguish an early command error from a posture constraint.",
+    "iter": 17
   },
   "C-0029": {
     "key_hypothesis": "C-0031",
     "key_solution": null,
-    "why": "Independent readers can establish where scene information resolves a command before the project selects a remedy.",
-    "iter": 7
+    "why": "Independent readers with and without the matching scene can determine whether visual information resolves an ambiguous command.",
+    "iter": 17
   }
 }

@@ -1,5 +1,5 @@
 stage: S3
-phase: review_done
+phase: ready_to_decide
 iteration: 17
 current_iter_dir: iterations/0017-S3
 active_experiment: E-0022
@@ -10,11 +10,11 @@ budget:
   gpu_h_cap: 500
   gpu_h_used: 0.0
   usd_cap: 150.0
-  usd_used: 136.2375
+  usd_used: 138.6589
   tokens_cap: null
-  tokens_in: 69265658
-  tokens_out: 2035161
-  agent_secs: 46977.0
+  tokens_in: 70028961
+  tokens_out: 2081994
+  agent_secs: 48027.3
 disagree_streak: 1
 progress_history:
 - 7
@@ -67,6 +67,7 @@ pending_human:
   default_next: null
   thread: queue
   deadline: null
+  reported: '2026-12-02T21:36:15'
 - t: '2026-12-02T21:28:48'
   iter: 16
   reason: '[thread T03: Record mismatches inflate command-selection errors] iter 16:
@@ -83,6 +84,15 @@ pending_human:
   default_next: null
   thread: queue
   deadline: null
+  reported: '2026-12-02T21:36:15'
+- t: '2026-12-02T21:33:40'
+  iter: 18
+  reason: '[thread T01: Robot-init is the weakest observed board family] iter 18:
+    synthesis rejected twice by codex; applied anyway'
+  blocking: false
+  default_next: null
+  thread: T01
+  deadline: '2026-12-02T21:33:40'
 history:
 - iter: 1
   dir: iterations/0001-S3
@@ -244,7 +254,7 @@ resolved_human:
 threads:
   T01:
     stage: S3
-    phase: review_done
+    phase: ready_to_decide
     iteration: 18
     current_iter_dir: iterations/0018-T01-S3
     active_experiment: E-0025
@@ -265,6 +275,13 @@ threads:
     - C-0027
     parent: main
     created_iter: 4
+    synthesis:
+      iter: 18
+      by: claude
+      checked_by: codex
+      approved: false
+      check_file: synthesis_check1.md
+    _changed_this_iter: 5
   T02:
     stage: S1
     phase: review_done
@@ -455,3 +472,10 @@ queue:
     C-0043: hypothesized
     C-0037: hypothesized
   analyzed: false
+synthesis:
+  iter: 17
+  by: codex
+  checked_by: claude
+  approved: true
+  check_file: synthesis_check1.md
+_changed_this_iter: 3

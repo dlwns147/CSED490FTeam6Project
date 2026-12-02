@@ -14,3 +14,4 @@
 - 2026-12-02T21:27:51 · iter 15 · **BLOCKING** · [thread queue: experiment queue (E-0023)] E-0023: audit still failing after 2 fix rounds
 - 2026-12-02T21:28:48 · iter 16 · **non-blocking (default: continue, after 0h)** · [thread T03: Record mismatches inflate command-selection errors] iter 16: synthesis rejected twice by codex; applied anyway
 - 2026-12-02T21:32:50 · iter 12 · **BLOCKING** · [thread queue: experiment queue (E-0022)] E-0022: audit still failing after 2 fix rounds
+- 2026-12-02T21:33:40 · iter 18 · **non-blocking (default: continue, after 0h)** · [thread T01: Robot-init is the weakest observed board family] iter 18: synthesis rejected twice by codex; applied anyway
