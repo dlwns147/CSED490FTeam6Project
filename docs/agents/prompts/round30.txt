@@ -1,0 +1,11 @@
+You are Codex (two-agent loop; Pi 5 + Hailo-8L robot policy distilled from pi0.5; board-first). NO code, NO file access; evidence in <stdin>
+(QUEUE since 2026-12-02 14:2x UTC, README). Format: Observation -> Research Gap -> Hypothesis -> Falsification -> Minimal PoC + Theory + Board.
+Round 30. (1) AUDIT E-0017 (board: canonical instruction 30/30 vs raw 24/30, net +6, 0 losses; MiniLM retrieval 23/30 fails) and E-0018 (no
+off-board canonicalizer >= 0.95 on 360 held-out variants: bge 0.79, Qwen2.5-7B chooser 0.72, MiniLM 0.63, gte-Qwen2-7B 0.38). (2) Claude's
+card E-0019: policy-side paraphrase training (Q-Pi31 recipe) on Spatial — pi0.5 drives/labels 240 train variants under their exact paraphrases
+(collecting), fit from Spatial BCall with its original mixture + the paraphrase stream (group_w, hist_fix), matched control = same number of
+pi0.5 episodes under the CANONICAL instruction on the same cells (isolates wording from extra data). Eval: 120 held-out paraphrase variants in
+sim (paired raw), then the 30 board Language cells (raw instruction, vs deployed BCall and vs the canonical-instruction ceiling 30/30). Theory:
+the FiLM text path sees CLIP-RN50 embeddings; training under paraphrases populates the paraphrase region with correct action targets (coverage),
+while the control tests whether gains are just more data. Critique, give the exact rule (gates, margins), and the board line. Also: is there a
+principled alternative that beats both (e.g. distilling a stronger text encoder into the 1024-d text input offline), given E-0018? (3) Table.
