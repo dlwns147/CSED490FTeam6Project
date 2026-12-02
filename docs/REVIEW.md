@@ -3352,3 +3352,15 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 
 ### Tick 2026-12-02 08:24 UTC
 - E-0014: bank audit (start positions fixed across resets → reset-frame readout may be a lookup), fits done, readout name-dependent only under ρ0 (0.64 / 0.60 vs 0.00), plan gate passes; closed loop running. Q-Pi40 board 110 / 210, E-0013 queued. 8 new related-work refs verified (CAG, PerturBot, …).
+
+## Progress review 70 (2026-12-02 09:24 UTC; previous 06:26)
+**Board:** Q-Pi40 128 / 210 (TurboVLA 216M on the Pi CPU vs. board BCall, hard fresh Spatial panel); E-0013 (HEF replay of E-0010's reset decision) queued behind it.
+**GS11:** E-0012 (privileged heading + BCall motor: 1A named lifts 0.84, but placement collapses — motor channels coupled to BCall's target) → Codex round 26 → correction: heads have no text-conditioned attention → E-0014 (aux privileged named-target prediction; both agents accepted; locked). Bank audit: start positions fixed across resets (reset-frame readout may be a lookup). Readout name-dependent only under ρ0; plan gate passes. Closed loop 175 / 360.
+**Process:** template update adopted (HISTORY.md + local report); related-work check added 8 verified refs and two baselines to adapt (CAG inference mixing, PerturBot). Self-critique: today's line has spent most GPU time on one problem (instruction grounding on Object) while the board's measured teacher gap on fresh Spatial variants (−10 points, Language / Robot-init / Background families) is untouched; after E-0014 the next card should target that gap directly on the board.
+
+| direction | decision | criterion |
+|---|---|---|
+| Q-Pi40 | GO (running) | BCall − Turbo lower bound > −5 / > 0 |
+| E-0014 | GO (closed loop running) | D_0 ≥ 0.10 LB > 0 & interaction LB > 0 + round-20 gates |
+| E-0013 | GO (queued) | HEF plan gate per layout |
+| Spatial fresh-panel teacher gap (Language / Robot-init) | PROPOSE after E-0014 | Codex review first |
