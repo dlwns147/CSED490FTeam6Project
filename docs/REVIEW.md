@@ -3420,3 +3420,6 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 
 ### Tick 2026-12-02 20:24 UTC
 - E-0019 sim gates passed (+28 vs BCall, +19 vs control); board qualification on the Pi 24 / 90. Template updates for model routing / fewer calls merged; engine restarts on them at the next decision.
+
+### Tick 2026-12-02 21:25 UTC
+- E-0019 board: treatment 29/30, control 21/30 (8-0); BCall arm re-running (8/30). Engine: 5 threads, 9 experiment tickets (E-0020…E-0028), $123 of $150 spent in ~3 h; threads T01 / T04 paused because their tickets E-0025 / E-0027 need the Pi while g378bc holds it (board steps must stay sequential).
