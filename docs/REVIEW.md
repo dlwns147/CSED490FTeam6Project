@@ -3370,3 +3370,16 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 
 ### Tick 2026-12-02 11:24 UTC
 - E-0014 closed: aux loss inert (D_0 +0.02), decorrelation gain replicated (+0.21/+0.23), R_away ~0 prospectively. Board-gap analysis → crossed-bowl Spatial card accepted (Codex 28); E-0015 (π0.5 acceptance of counterfactual relations) running. Template update de9ea09 merged. Q-Pi40 165 / 210.
+
+## Progress review 71 (2026-12-02 12:38 UTC; previous 09:24)
+**Board:** Q-Pi40 186 / 210 (TurboVLA vs. board BCall on the hard fresh Spatial panel), E-0013 queued.
+**GS11:** E-0014 closed (aux target loss inert; decorrelation's closed-loop gain replicated, +0.21 / +0.23; later replans never redirect away from the slot, prospectively). Zero-cost board-gap analysis linked the board's −10-point teacher gap on fresh Spatial variants to wrong-target lifts on relational instructions → Codex round 28 accepted a crossed-bowl Spatial card. E-0015: π0.5 itself follows the counterfactual relation in only 6 / 10 layouts (it is scene-shortcutted in 3) → E-0016 (crossed-bowl training on the 6) collecting (π0.5-driven, first episodes done).
+**Process:** three template updates merged today (history views, PI briefs / outsider-readable writing, idea lineage); every new experiment runs through .
+**Self-critique:** (1) the board-gap analysis should have come right after Q-Pi39's teacher reference (04:2x), not 6 h later; (2) E-0015's placement clause was unscorable on the first run — a missing readout caught only at scoring; check every registered readout field on a smoke episode before launch (now a standing step).
+
+| direction | decision | criterion |
+|---|---|---|
+| Q-Pi40 | GO (finishing) | BCall − Turbo lower bound > −5 / > 0 |
+| E-0013 HEF replay | GO (queued) | HEF plan gate per layout |
+| E-0016 crossed-bowl Spatial | GO (collecting) | sim: C ≥ 0.60, +0.15 vs. ρ1, H ≥ 0.75, nominal LB > −0.05; then board on the Q-Pi39 cells |
+| aux target loss (E-0014) | NO-GO (graveyard) | D_0 upper bound 0.08 < 0.10 |
