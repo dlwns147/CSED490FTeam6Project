@@ -1,0 +1,7 @@
+/SSD/dl_imp_vla/env/lib/python3.11/site-packages/open_clip/factory.py:555: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+frames with both objects visible (>= 20 px): 29
+t2_obj_aux_r0on.pt layout 0 n 14 | both predictions closer to their named objects 0.643 | mean error / A-B separation 0.500 | |pred_A - pred_B| / separation 0.732
+t2_obj_aux_r0on.pt layout 1 n 15 | both predictions closer to their named objects 0.600 | mean error / A-B separation 0.569 | |pred_A - pred_B| / separation 0.675
+t2_obj_aux_r1on.pt layout 0 n 14 | both predictions closer to their named objects 0.000 | mean error / A-B separation 0.706 | |pred_A - pred_B| / separation 0.289
+t2_obj_aux_r1on.pt layout 1 n 15 | both predictions closer to their named objects 0.000 | mean error / A-B separation 0.879 | |pred_A - pred_B| / separation 0.196

@@ -1,0 +1,4 @@
+/SSD/dl_imp_vla/env/lib/python3.11/site-packages/open_clip/factory.py:555: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+frames eligible 272 | geometry exclusions (< 15 deg) by (task, layout): {(9, '0'): 14, (9, '1'): 14}
+t2_obj_dagger3bcall.pt no-op replay max diff 0.0
