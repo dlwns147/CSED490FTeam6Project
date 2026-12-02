@@ -1,8 +1,8 @@
 # Ideas
 
-_One small graph per problem: live ideas by title, dropped or refuted branches folded into one node, experiments as slanted boxes. Full statements in the lists. [← where we are](../HISTORY.md)_
+One graph per problem: live ideas by title; dropped or refuted ones folded into one node. [← research status](../HISTORY.md)
 
-## Board
+## Hypothesis board
 
 | Proposed | Testing | Supported | Refuted | Dropped |
 |---|---|---|---|---|
@@ -17,7 +17,7 @@ _One small graph per problem: live ideas by title, dropped or refuted branches f
 
 ## C-0002 — The deployed Object heads do not follow the object name when names and slots are crossed: correctly directed first-lift switches 1/20 pairs on the board (P-XINST, g331); ~70% of first lifts go to the trained-slot occupant.
 
-_Too many ideas for a readable graph — see the list and the report's Flow tab._
+Too many ideas for a readable graph — see the list below or the report's Flow tab.
 
 <details><summary>Full statements, experiments and graveyard</summary>
 

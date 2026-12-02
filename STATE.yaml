@@ -1,7 +1,7 @@
-stage: S5
-phase: ready_to_decide
+stage: S2
+phase: idle
 iteration: 3
-current_iter_dir: iterations/0003-S5
+current_iter_dir: null
 active_experiment: E-0010
 flags:
   calibration_passed: true
@@ -9,7 +9,7 @@ flags:
 budget:
   gpu_h_cap: 500
   gpu_h_used: 0
-  usd_cap: 25.0
+  usd_cap: 150.0
   usd_used: 26.8139
   tokens_cap: null
   tokens_in: 9318328
@@ -19,14 +19,7 @@ disagree_streak: 0
 progress_history:
 - 7
 - 5
-pending_human:
-- t: '2026-12-02T06:16:42'
-  iter: 3
-  reason: API cost cap reached ($26.8139/25.0)
-  blocking: true
-  default_next: null
-  deadline: null
-  reported: '2026-12-02T06:16:43'
+pending_human: []
 history:
 - iter: 1
   dir: iterations/0001-S3
@@ -42,6 +35,14 @@ history:
   rule: agreement
   agreed: true
   claims_changed: 5
+- iter: 3
+  dir: iterations/0003-S5
+  from: S5
+  to: S2
+  rule: human
+  agreed: true
+  claims_changed: 2
+  thread: main
 focus:
 - C-0019
 - C-0020
@@ -65,9 +66,26 @@ resolved_human:
   default_next: S5
   deadline: '2026-12-02T05:42:55'
   auto_resolved: '2026-12-02T05:43:18'
+- t: '2026-12-02T06:16:42'
+  iter: 3
+  reason: API cost cap reached ($26.8139/25.0)
+  blocking: true
+  default_next: null
+  deadline: null
+  reported: '2026-12-02T06:16:43'
+  resolved: '2026-12-02T18:38:28'
+  resolution: 'Budget raised to $150 for parallel idea search (PI request 2026-12-02:
+    find, hypothesize, verify and test many ideas in parallel). Board steps must stay
+    sequential (one Pi); never install anything on the Pi; never commit Pi access
+    values.'
 synthesis:
   iter: 3
   by: codex
   checked_by: claude
   approved: true
-_changed_this_iter: 2
+threads: {}
+status: active
+title: main
+scope: []
+priority: normal
+iteration_counter: 3

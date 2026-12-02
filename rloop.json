@@ -1,5 +1,5 @@
 {
-  "_doc": "dl_imp adaptation (2026-12-02). The engine's `cycle` is not the default driver here: on GS11 Codex's sandbox (bwrap) cannot run, and the engine's isolated temp copies would expose untracked secrets, so Codex works only from secret-scanned stdin packs (scripts/agents/codex_round.sh). The engine is used for the ledger: `python -m rloop validate` / `verify`. agents.codex.read_cmd is replaced by scripts/agents/codex_ro.sh (stdin pack) because Codex's own sandbox cannot start on GS11.",
+  "_doc": "dl_imp adaptation (2026-12-02). The engine's `cycle` is not the default driver here: on GS11 Codex's sandbox (bwrap) cannot run, and the engine's isolated temp copies would expose untracked secrets, so Codex works only from secret-scanned stdin packs (scripts/agents/codex_round.sh). The engine is used for the ledger: `python -m rloop validate` / `verify`. agents.codex.read_cmd is replaced by scripts/agents/codex_ro.sh (stdin pack) because Codex's own sandbox cannot start on GS11. Parallel idea search (2026-12-02, PI request \"find, hypothesize, verify and test many ideas in parallel\"): 2 executor slots (GS11 has 4 GPUs; the Pi is one board, board steps stay sequential), up to 3 preregistered tickets per S1/S6 synthesis, backlog 8.",
   "executor": {
     "type": "local",
     "gpus": 1
@@ -25,5 +25,17 @@
       ]
     }
   },
-  "human_language": "en"
+  "human_language": "en",
+  "threads": {
+    "exec_slots": 2,
+    "max_concurrent_calls": {
+      "claude": 4,
+      "codex": 4
+    },
+    "coordinate_every": 5
+  },
+  "experiments": {
+    "backlog_max": 8,
+    "max_tickets_per_synthesis": 3
+  }
 }

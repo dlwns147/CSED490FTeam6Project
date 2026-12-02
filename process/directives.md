@@ -6,3 +6,4 @@
 - 2026-12-01: Codex and Claude work independently, review each other and the overall process; only Claude writes code and runs experiments; every idea as Observation → Research Gap → Hypothesis → Falsification → Minimal PoC.
 - 2026-12-01: check progress every hour; clean GPU memory, storage and temporary files on GS11 and the Pi after jobs; no time limit; every hourly check advances a PoC.
 - 2026-12-02: adopt the ai-research-loop-template (claims ledger, graveyard, hash-locked preregs, independent → blind review → synthesis → votes).
+- 2026-12-02: Budget raised to $150 for parallel idea search (PI request 2026-12-02: find, hypothesize, verify and test many ideas in parallel). Board steps must stay sequential (one Pi); never install anything on the Pi; never commit Pi access values.
