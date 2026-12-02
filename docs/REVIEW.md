@@ -3324,3 +3324,6 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 ### Tick 2026-12-02 03:25 UTC
 - Process: adopted the PI's ai-research-loop-template (ledger + graveyard + locked preregs E-0001…E-0008; independent → blind review → synthesis → votes); verified on GS11 (tests pass; Codex's stock read path fails here → stdin adapter). First real engine iteration (S3: why name-directed reaches are lost mid-approach, C-0005 / C-0006) running with both agents independently.
 - Runs: P-PHASE closed loop (E-0005, g361) 74 / 120; Q-Pi40 board (E-0006, g359) 15 / 210; π0.5 reference (g360) 43 / 210. No verdicts due.
+
+### Tick 2026-12-02 04:26 UTC
+- E-0009: the history-boundary bug (found by Codex's audit under the adopted template) had hidden most of the grounding effect; with the fix, early-weighted ρ = 0 heads make directed plan switches on 0.83-0.86 of fresh frames (3 seeds), ρ = 1 stays slot-locked. E-0010 (P-MIX + fix) **passes the plan gate** (C_plan 0.85 / 0.81); closed-loop gate 41 / 120. π0.5 reference on the fresh Spatial panel: 91.9 vs. board BCall 81.9 (−10.0 [−15.7, −4.8]). Q-Pi40 TurboVLA board 34 / 210. Escalations open: audit provenance for E-0005 / E-0009; engine publication decision.
