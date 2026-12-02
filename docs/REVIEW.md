@@ -3299,3 +3299,6 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 | P-CONF-2 recipe | expert-only fine-tune as a deployable head | NO-GO | motor competence lost (nominal −84 points) |
 | P-DCAD | delay-compensated labels on the moving belt | GO (eval running) | Δ₂ ≥ 8 with lower bound > 0, interaction lower bound > 0, Δ₀ lower bound > −5 |
 | P-USE board | instruction-directed use of candidate features on HEF | GO (queued after Q-Pi39), predicted non-informative | decoder qualification lower bound > 0.75 per layout |
+
+### Tick 2026-12-02 00:3x UTC
+- P-DCAD: **no advance** (Δ₂ = −4 [−14, +5]); dose diluted to ≈ 13% of draws (self-caught, recorded); delay costs 9-11 points in both arms, failures are post-pickup, and 2 steps of belt motion is only 1 cm, so the delay cost is not target displacement — open question. Pi: Q-Pi39 147 / 210. P-REACH expert control (g353) 33 / 40.
