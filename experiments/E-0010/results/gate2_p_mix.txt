@@ -1,0 +1,24 @@
+rows Counter({'hmr1': 200, 'hmu': 200, 'bcall': 200})
+hmr1 H orig (0.42, [0.3, 0.52]) H swap (0.26, [0.14, 0.38]) C (0.02, [0.0, 0.06]) named placement (0.33, [0.255, 0.405])
+hmr1 nominal-A success (0.74, [0.52, 0.92])
+   s0A n 50 first lift {'A': 40, 'none': 10} | trained-slot occupant 0.80 | named placement 0.76
+   s0B n 50 first lift {'A': 20, 'B': 2, 'none': 19, 'other': 9} | trained-slot occupant 0.40 | named placement 0.04
+   s1A n 50 first lift {'B': 30, 'none': 20} | trained-slot occupant 0.60 | named placement 0.00
+   s1B n 50 first lift {'B': 26, 'none': 20, 'other': 4} | trained-slot occupant 0.52 | named placement 0.52
+hmu H orig (0.62, [0.51, 0.73]) H swap (0.37, [0.22, 0.52]) C (0.21, [0.1, 0.35]) named placement (0.465, [0.35, 0.58])
+hmu nominal-A success (0.74, [0.58, 0.9])
+   s0A n 50 first lift {'A': 40, 'none': 10} | trained-slot occupant 0.80 | named placement 0.76
+   s0B n 50 first lift {'other': 6, 'B': 22, 'none': 14, 'A': 8} | trained-slot occupant 0.16 | named placement 0.34
+   s1A n 50 first lift {'none': 20, 'A': 10, 'B': 15, 'other': 5} | trained-slot occupant 0.30 | named placement 0.18
+   s1B n 50 first lift {'B': 27, 'none': 21, 'other': 2} | trained-slot occupant 0.54 | named placement 0.58
+bcall H orig (0.54, [0.47, 0.65]) H swap (0.3, [0.15, 0.45]) C (0.05, [0.0, 0.15]) named placement (0.425, [0.35, 0.5])
+bcall nominal-A success (1.0, [1.0, 1.0])
+   s0A n 50 first lift {'A': 49, 'none': 1} | trained-slot occupant 0.98 | named placement 1.00
+   s0B n 50 first lift {'none': 4, 'other': 14, 'A': 27, 'B': 5} | trained-slot occupant 0.54 | named placement 0.10
+   s1A n 50 first lift {'B': 39, 'none': 11} | trained-slot occupant 0.78 | named placement 0.00
+   s1B n 50 first lift {'B': 30, 'none': 1, 'other': 14, 'A': 5} | trained-slot occupant 0.60 | named placement 0.60
+placement score vs env flag on A rows: agree 298/300
+C1 0.020 C0 0.210 | C0-C1 (0.19, [0.1, 0.29]) | nominal-A candidate-bcall (-0.26, [-0.42, -0.1]), control-bcall (-0.26, [-0.48, -0.08]) | ADVANCE False | nominal competence retained in both arms False | material-benefit excluded False
+   no certified first lift hmr1 69 of 200
+   no certified first lift hmu 65 of 200
+   no certified first lift bcall 17 of 200

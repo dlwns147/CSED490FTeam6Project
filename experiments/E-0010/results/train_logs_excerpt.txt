@@ -1,0 +1,6 @@
+hist_fix: rows whose history is itself 1448 of 245769
+group_w *dagger_obj_r1x2/* 0.5 group files 20 other frames 202654 early_w in group 8 0.5
+saved t2_obj_hmix_r1.pt
+hist_fix: rows whose history is itself 1448 of 245076
+group_w *dagger_obj_unp2/* 0.5 group files 40 other frames 202654 early_w in group 8 0.5
+saved t2_obj_hmix_unp.pt

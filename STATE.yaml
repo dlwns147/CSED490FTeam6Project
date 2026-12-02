@@ -1,8 +1,8 @@
-stage: S7
+stage: S4
 phase: idle
 iteration: 1
 current_iter_dir: null
-active_experiment: E-0005
+active_experiment: E-0010
 flags:
   calibration_passed: true
   review_passed: true
@@ -28,7 +28,7 @@ history:
   agreed: true
   claims_changed: 7
 focus:
-- C-0005
+- C-0003
+- C-0018
 - C-0006
-- C-0012
 resolved_human: []
