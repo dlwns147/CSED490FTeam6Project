@@ -1,0 +1,12 @@
+flowchart LR
+  S["Restored moving state"] --> P["Object name (changed)"]
+  P --> H["Frozen student"]
+  H --> Q["Skip shared queued prefix"]
+  Q --> A["First executable action"]
+  Q --> C["Net executable chunk"]
+  A --> R["Compare both target bearings"]
+  C --> R
+  S --> E["Expert horizon check"]
+  E --> R
+  T["Same crossed resets"] --> M["Policy (changed)"]
+  M --> L["First lift and placement"]

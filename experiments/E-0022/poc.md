@@ -1,0 +1,40 @@
+# E-0022 — Does student steering weaken away from expert examples?
+
+**prediction not checked** · not run yet
+
+- Tests **C-0014** (hypothesis, now hypothesized): Prompt-directed steering weakens when student execution enters approach states poorly covered by expert trajectories.
+
+## 1. What the idea changes
+
+```mermaid
+flowchart LR
+  S["Restored moving state"] --> P["Object name (changed)"]
+  P --> H["Frozen student"]
+  H --> Q["Skip shared queued prefix"]
+  Q --> A["First executable action"]
+  Q --> C["Net executable chunk"]
+  A --> R["Compare both target bearings"]
+  C --> R
+  S --> E["Expert horizon check"]
+  E --> R
+  T["Same crossed resets"] --> M["Policy (changed)"]
+  M --> L["First lift and placement"]
+```
+
+## 2. Prediction vs result
+
+- **no data** — matched_expert_minus_learner_switch_fraction (decorrelated_student) = –, predicted < 0 · Stronger student switching on matched held-out expert approaches would be consistent with a training-coverage deficit.
+- **no data** — near_minus_far_switch_fraction (decorrelated_student) = –, predicted < 0 · A positive matched difference would indicate weaker student steering farther from expert training examples.
+## 3. Figures from the run
+
+_None listed in `results/figures.yaml`._
+
+## Model usage
+
+- Running and auditing: Claude – | Codex –
+- The iteration that designed it (shared with any other experiment it designed): Claude 2.90M tok · 4 calls · ≈$9.27 | Codex 651.2k tok · 5 calls
+
+_Tokens and calls; ≈$ is an API-equivalent estimate, not a bill._
+
+---
+_Built by the engine from `prereg.md`, `results/metrics.json`, `results/figures.yaml`, `concept.mmd` and `audit.json`. Raw report: [exec_report.md](exec_report.md)._

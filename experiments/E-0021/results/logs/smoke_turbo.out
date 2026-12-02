@@ -1,0 +1,9 @@
+[20:19:59] starting 1 turbo server(s) on gpus ['3'] (x1)
+[20:19:59]   launched serve turbo port 10590 dev cuda:3 pid 2766095
+[20:20:06]   ready: port 10590
+[20:20:06] 1/1 servers ready
+[20:20:06] 1 cells to run (cells=['s0A'] tasks=[0] eps=2)
+[20:21:27]   turbo s0A t0 port10590 cuda3: ok 80s
+[20:21:27] DONE turbo: 1/1 cells ok; per-cell(eps=2) median 80s
+[20:21:27] killing servers
+[rloop 20:21:29] job 20261202-201959_0c41ca_smoke_turbo: rc=0 89.6s gpus=1 gpu_h=0.024886

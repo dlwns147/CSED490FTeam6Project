@@ -1,0 +1,2 @@
+[20:17:52] starting 1 pi05 server(s) on gpus ['0'] (x1)
+[20:17:52]   launched serve pi05 port 10300 dev cuda:0 pid 2765278

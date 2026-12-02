@@ -83,3 +83,25 @@
 {"t": "2026-12-02T20:01:44", "metric": "thread_spawn", "iter": 7, "thread": "T03", "claim": "C-0036", "parent": "T02", "stage": "S1"}
 {"t": "2026-12-02T20:01:45", "metric": "decision", "iter": 7, "to": "S1", "agreed": true, "rounds": 1, "rule": "agreement", "from": "S3"}
 {"t": "2026-12-02T20:01:46", "metric": "call", "agent": "claude", "phase": "check", "secs": 560.69, "in_tok": 950679, "out_tok": 43399, "cache_tok": 784008, "usd": 3.123962, "iter": 5, "thread": "main", "stage": "S1", "experiment": null}
+{"t": "2026-12-02T20:02:02", "metric": "ticket", "iter": 5, "experiment": "E-0020", "thread": "main", "deps": []}
+{"t": "2026-12-02T20:02:02", "metric": "ticket", "iter": 5, "experiment": "E-0021", "thread": "main", "deps": []}
+{"t": "2026-12-02T20:02:02", "metric": "ticket", "iter": 5, "experiment": "E-0022", "thread": "main", "deps": []}
+{"t": "2026-12-02T20:02:16", "metric": "call", "agent": "codex", "phase": "vote", "secs": 12.89, "in_tok": 76279, "out_tok": 292, "cache_tok": 13824, "usd": null, "iter": 5, "thread": "main", "stage": "S1", "experiment": null}
+{"t": "2026-12-02T20:02:42", "metric": "call", "agent": "codex", "phase": "independent", "secs": 38.99, "in_tok": 58274, "out_tok": 1069, "cache_tok": 13824, "usd": null, "iter": 9, "thread": "T03", "stage": "S1", "experiment": null}
+{"t": "2026-12-02T20:03:02", "metric": "call", "agent": "codex", "phase": "independent", "secs": 59.71, "in_tok": 64000, "out_tok": 1598, "cache_tok": 13824, "usd": null, "iter": 8, "thread": "T02", "stage": "S1", "experiment": null}
+{"t": "2026-12-02T20:08:36", "metric": "call", "agent": "claude", "phase": "independent", "secs": 393.69, "in_tok": 776687, "out_tok": 26632, "cache_tok": 685647, "usd": 1.8998865, "iter": 8, "thread": "T02", "stage": "S1", "experiment": null}
+{"t": "2026-12-02T20:09:33", "metric": "call", "agent": "codex", "phase": "review", "secs": 55.83, "in_tok": 70456, "out_tok": 1481, "cache_tok": 13824, "usd": null, "iter": 8, "thread": "T02", "stage": "S1", "experiment": null}
+{"t": "2026-12-02T20:14:11", "metric": "call", "agent": "claude", "phase": "synthesize", "secs": 832.92, "in_tok": 876396, "out_tok": 63651, "cache_tok": 654718, "usd": 4.120056, "iter": 6, "thread": "T01", "stage": "S3", "experiment": null}
+{"t": "2026-12-02T20:14:46", "metric": "call", "agent": "codex", "phase": "check", "secs": 34.43, "in_tok": 77819, "out_tok": 823, "cache_tok": 16128, "usd": null, "iter": 6, "thread": "T01", "stage": "S3", "experiment": null}
+{"t": "2026-12-02T20:14:48", "metric": "citations", "iter": 6, "checked": 1, "verified": 1, "synthesizer": "claude"}
+{"t": "2026-12-02T20:15:04", "metric": "call", "agent": "codex", "phase": "vote", "secs": 14.9, "in_tok": 71264, "out_tok": 364, "cache_tok": 13824, "usd": null, "iter": 6, "thread": "T01", "stage": "S3", "experiment": null}
+{"t": "2026-12-02T20:15:15", "metric": "call", "agent": "claude", "phase": "independent", "secs": 792.54, "in_tok": 707810, "out_tok": 27502, "cache_tok": 531089, "usd": 2.7243264999999997, "iter": 9, "thread": "T03", "stage": "S1", "experiment": null}
+{"t": "2026-12-02T20:16:00", "metric": "call", "agent": "codex", "phase": "review", "secs": 44.14, "in_tok": 66437, "out_tok": 1253, "cache_tok": 13824, "usd": null, "iter": 9, "thread": "T03", "stage": "S1", "experiment": null}
+{"t": "2026-12-02T20:18:52", "metric": "call", "agent": "claude", "phase": "vote", "secs": 1009.66, "in_tok": 409556, "out_tok": 20330, "cache_tok": 314728, "usd": 1.595427, "iter": 5, "thread": "main", "stage": "S1", "experiment": null}
+{"t": "2026-12-02T20:19:08", "metric": "call", "agent": "codex", "phase": "vote", "secs": 15.26, "in_tok": 80276, "out_tok": 307, "cache_tok": 13824, "usd": null, "iter": 5, "thread": "main", "stage": "S1", "experiment": null}
+{"t": "2026-12-02T20:21:28", "metric": "call", "agent": "claude", "phase": "review", "secs": 770.1, "in_tok": 570555, "out_tok": 26583, "cache_tok": 476861, "usd": 1.8208484999999999, "iter": 8, "thread": "T02", "stage": "S1", "experiment": null}
+{"t": "2026-12-02T20:21:28", "metric": "review", "iter": 8, "stage": "S1", "reviewer": "claude", "preferred_author": "claude", "self_preference": true, "fatal_on": {"codex": 0, "claude": 0}, "fabrication_on": {"codex": 0, "claude": 0}, "parsed": true}
+{"t": "2026-12-02T20:21:28", "metric": "review", "iter": 8, "stage": "S1", "reviewer": "codex", "preferred_author": "codex", "self_preference": true, "fatal_on": {"codex": 0, "claude": 3}, "fabrication_on": {"codex": 0, "claude": 0}, "parsed": true}
+{"t": "2026-12-02T20:21:51", "metric": "call", "agent": "claude", "phase": "vote", "secs": 422.06, "in_tok": 302002, "out_tok": 13245, "cache_tok": 236457, "usd": 1.0863415, "iter": 6, "thread": "T01", "stage": "S3", "experiment": null}
+{"t": "2026-12-02T20:21:51", "metric": "thread_spawn", "iter": 6, "thread": "T04", "claim": "C-0043", "parent": "T01", "stage": "S1"}
+{"t": "2026-12-02T20:21:51", "metric": "decision", "iter": 6, "to": "S1", "agreed": true, "rounds": 1, "rule": "agreement", "from": "S3"}

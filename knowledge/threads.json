@@ -12,10 +12,10 @@
     "iter": 7
   },
   "C-0027": {
-    "key_hypothesis": null,
+    "key_hypothesis": "C-0037",
     "key_solution": null,
-    "why": "The ledger records weak performance under perturbed initial poses without a corresponding mechanism or solution claim.",
-    "iter": 7
+    "why": "Among the eight explanations, an opening-command error from an unfamiliar start is the leading mechanistic pose account and is exactly what the recommended within-scene paired test plus command-vs-realized readout would confirm or refute; no solution is appropriate until a mechanism is supported.",
+    "iter": 6
   },
   "C-0029": {
     "key_hypothesis": "C-0031",

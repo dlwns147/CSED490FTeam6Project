@@ -1,0 +1,2 @@
+[20:17:52] starting 1 turbo server(s) on gpus ['3'] (x1)
+[20:17:52]   launched serve turbo port 10590 dev cuda:3 pid 2765279

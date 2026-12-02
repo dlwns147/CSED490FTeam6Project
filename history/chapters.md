@@ -5,13 +5,15 @@ Newest first. A chapter is the iterations one digest summarizes. [← research s
 <a id="chapter-1"></a>
 ## Chapter 1: Current chapter (no digest yet)
 
-_iterations 1–7_
+_iterations 1–9_
 
 | # | Stage | What changed | → Next | Outcome |
 |---|---|---|---|---|
+| [0009](../iterations/0009-T03-S1/) | S1 diagnose · T03 | – | – | – |
+| [0008](../iterations/0008-T02-S1/) | S1 diagnose · T02 | – | – | – |
 | [0007](../iterations/0007-T02-S3/) | S3 hypotheses · T02 | We can now distinguish a paraphrase that needs a scene image from one that remains ambiguous even when the objects are visible. | S1 | +C-0031,C-0032,C-0033,C-0034,C-0035,C-0036 |
-| [0006](../iterations/0006-T01-S3/) ⚠ | S3 hypotheses · T01 | – | – | 1 synthesis rejected |
-| [0005](../iterations/0005-S1/) | S1 diagnose | – | – | graveyard G-0014 |
+| [0006](../iterations/0006-T01-S3/) ⚠ | S3 hypotheses · T01 | We now have a structured set of competing explanations for why the robot's weakest robustness family is "Robot-init" (scenes where only the arm's starting pose is perturbed), instead of one unexplained weakness; nothing new was measured this round. | S1 | +C-0037,C-0038,C-0039,C-0040,C-0041,C-0042,C-0043,C-0044; 1 synthesis rejected |
+| [0005](../iterations/0005-S1/) | S1 diagnose | We now have a test for when the object name stops steering the robot and a separate comparison for which policies share the failure. | – | prereg E-0020; prereg E-0021; prereg E-0022; graveyard G-0014 |
 | [0004](../iterations/0004-S2/) ⚠ | S2 find problems | Problem-discovery turned the two models' independent scans into a shortlist of seven low-cost diagnostic questions and removed several overclaims from the earlier draft; nothing new was measured, but our best single next check is now stated testably. | S1 | +C-0018,C-0024,C-0025,C-0026,C-0027,C-0028,C-0029,C-0030; 1 synthesis rejected |
 | [0003](../iterations/0003-S5/) ⚠ | S5 adversarial review | – | S2 | – |
 | [0002](../iterations/0002-S4/) ⚠ | S4 solution | – | S5 | +C-0019,C-0020,C-0021,C-0022,C-0023; 1 synthesis rejected |
@@ -32,6 +34,46 @@ _iterations 1–7_
 **Disagreements.** One model included a glossary in the primary test and interpreted persistent image disagreement as label noise. The proposed comparison measures glossary assistance separately and checks suspected key errors against source records.
 
 **Next.** Collect three blinded judgments per item, or 1,080 judgments, using zero graphics-processing-unit hours and zero board-hours. Verify image availability before the follow-up.
+
+_Synthesis by codex, checked by claude._
+
+</details>
+
+<details><summary><b>0006</b> · S3 hypotheses → S1 · T01 · brief</summary>
+
+**What changed.** We now have a structured set of competing explanations for why the robot's weakest robustness family is "Robot-init" (scenes where only the arm's starting pose is perturbed), instead of one unexplained weakness; nothing new was measured this round.
+
+**Question.** Why does the deployed policy — a 9.5-million-parameter 8-bit vision encoder plus a 12-million-parameter action head, together "BCall" — succeed on only 20 of 30 Robot-init scenes on the robot (19/30 in simulation), its worst family?
+
+**Result.** Eight mechanistically distinct explanations: the starting pose itself causes the failures (a faulty opening motion, a reach/clearance limit, or starts outside what training covered); the scenes are just hard; the episode times out; single-run luck; the larger teacher model it was distilled from fails the same way; or the small/quantized model. The one measurement that separates "the pose" from "the scene" is to change only the start pose while holding the scene fixed and compare outcomes.
+
+**Why we think so.** Reasoning and prior results only. One verified benchmark paper reports perturbed robot starts as a general weakness across such models, and our robot, simulation and a larger baseline agree — but no audited experiment has yet isolated the cause here.
+
+**What would prove it wrong.** If the same scenes fail just as often from the normal start, the pose is not the cause.
+
+**Disagreements.** One model judged the free retrospective analyses sufficient and the small/quantized-model and single-run explanations already excluded; the other model and both reviews held that only new within-system and within-scene measurements can settle them — the latter view is adopted.
+
+**Next.** A free check of which start poses and training records exist, then a within-scene paired simulation; a repeatable effect earns a sequential robot run at deployment timing. The simulation, repeats and continuations each need new runs; exact compute is set at preregistration.
+
+_Synthesis by claude, checked by codex — not approved by the faithfulness check (codex); read with care._
+
+</details>
+
+<details><summary><b>0005</b> · S1 diagnose → … · brief</summary>
+
+**What changed.** We now have a test for when the object name stops steering the robot and a separate comparison for which policies share the failure.
+
+**Question.** Once the gripper starts moving, does changing the requested object redirect its next command? Do the π0.5 teacher and the larger TurboVLA policy lift and place the requested object on those same scenes?
+
+**Result.** The first experiment restores a moving decision and changes only the name. It scores the first action that can reach the robot after previously queued actions finish. Repeating the comparison just before closure can reveal a later wrong turn.
+
+**Why we think so.** In one unaudited simulation, 82 of 100 crossed trials began toward the named object. Only 32 of those 82 produced a named first lift. Those counts motivate the experiment. The proposed explanations rest on reasoning only.
+
+**What would prove it wrong.** If the expert reliably redirects one action on the same states and the student produces identical commands under both names, the student shows no name control at those tested decisions. If the expert also gives ambiguous commands, the one-action test is inconclusive.
+
+**Disagreements.** The models differ on whether one action reveals the choice and how much trajectory correlations explain. We will measure both one-action and eight-action responses.
+
+**Next.** Check one saved record per layout. Replay should take about one graphics processing unit hour, capped at three with new capture. The larger-model comparison is estimated at two to four additional hours, with no board time.
 
 _Synthesis by codex, checked by claude._
 

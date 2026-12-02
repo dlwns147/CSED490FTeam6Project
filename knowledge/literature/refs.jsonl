@@ -15,3 +15,4 @@
 {"id": "arXiv:2602.15010", "title": "BPP", "verified": true, "added_iter": 4, "found_title": "BPP: Long-Context Robot Imitation Learning by Focusing on Key History Frames", "checked_at": "2026-12-02T07:48:28"}
 {"id": "arXiv:1912.12294", "title": "Learning by Cheating", "verified": true, "added_iter": 4, "found_title": "Learning by Cheating", "checked_at": "2026-12-02T07:48:29"}
 {"id": "arXiv:2210.03094", "title": "VIMA: General Robot Manipulation with Multimodal Prompts", "verified": true, "added_iter": 4, "found_title": "VIMA: General Robot Manipulation with Multimodal Prompts", "checked_at": "2026-12-02T07:48:31"}
+{"id": "arXiv:2510.13626", "title": "LIBERO-Plus: In-depth Robustness Analysis of Vision-Language-Action Models", "verified": true, "found_title": "LIBERO-Plus: In-depth Robustness Analysis of Vision-Language-Action Models", "checked_at": "2026-12-02T20:14:48", "added_iter": 6}

@@ -3417,3 +3417,6 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 | E-0019 paraphrase training | GO (evaluating) | sim ≥ 12 net over BCall & ≥ 6 over control (LB > 0), retention LB > −5; then board ≥ 28 / 30 |
 | off-board canonicalization | NO-GO | E-0018 best 0.79 |
 | template engine (parallel ideas) | GO | $150 cap; restart on the model-routing code after the current iteration |
+
+### Tick 2026-12-02 20:24 UTC
+- E-0019 sim gates passed (+28 vs BCall, +19 vs control); board qualification on the Pi 24 / 90. Template updates for model routing / fewer calls merged; engine restarts on them at the next decision.

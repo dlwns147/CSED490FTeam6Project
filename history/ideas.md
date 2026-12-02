@@ -6,20 +6,25 @@ One graph per problem: live ideas by title; dropped or refuted ones folded into 
 
 | Proposed | Testing | Supported | Refuted | Dropped |
 |---|---|---|---|---|
-| **C-0012** In a subset of crossed-cell failures the head continues to select the named object but fails during grasp execution. | **C-0006** BCall's own pre-close supervision (demos + DAgger, slot-consistent) re-teaches the slot during the selection phase; removing it (pre-close loss only from the decorrelated expert) restores name use through the approach. (in E-0011) | **C-0003** At the reset frame, name-directed plans need BOTH a training distribution where the slot rule fails (rho = 0) AND enough supervision on decision frames: early-weighted rho=0 heads make directed switches on 0.41-0.54 of fresh frames under a history-boundary training bug and 0.83-0.86 with it fixed (3 seeds), rho=1 heads with the same weighting 0.00-0.06, rho=0 at the plain dose 0.04-0.13. | **C-0004** Within-scene name pairs (same start, both names) add a material (>= 10 point) increment in directed plan switches over one-name-per-scene decorrelated data at the plain dose. |  |
-| **C-0013** Recent motion substitutes for the instructed name during pre-close replanning. | **C-0011** A positive single-prompt heading margin overcounts name-induced choices among apparent named starts that later fail. (in E-0011) |  | **C-0007** Expert-only fine-tuning of the BCall Object head at exact rho retains motor competence while changing target choice. |  |
-| **C-0014** Prompt-directed steering weakens when student execution enters approach states poorly covered by expert trajectories. | **C-0017** Variation across training seeds inflates the apparent P-MIX reset redirection and its association with named lifts. (in E-0011) |  |  |  |
-| **C-0015** Approach geometry strengthens steering toward the trained slot as the gripper nears it. |  |  |  |  |
-| **C-0016** Requested identity remains available in a prompt-conditioned representation but has weak influence on approach commands. |  |  |  |  |
-| **C-0019** Factorize each pre-close reach: supervise its planar heading (target choice) from the decorrelated (rho=0) expert across the whole pre-close phase and its motor profile (planar speed/magnitude, z, yaw, gripper) from frozen BCall on the SAME state; predicted to recover nominal placement without losing the reset-plan name switch and to raise closed-loop named first lifts above a speed-matched control. |  |  |  |  |
-| **C-0021** A specified slot-position penalty may improve behavioral prompt-directed switching over matched decorrelated decision-frame weighting while retaining nominal placement. |  |  |  |  |
-| **C-0023** Collect one DAgger round of student trajectories and relabel the first eligible pre-close replan with the decorrelated expert's named heading (motor profile from frozen BCall) to test whether decorrelated supervision fails because the student visits approach states poorly covered by the expert bank (C-0014). |  |  |  |  |
-| **C-0031** Scene facts resolve ambiguous references |  |  |  |  |
+| **C-0013** Recent motion substitutes for the instructed name during pre-close replanning. | **C-0006** BCall's own pre-close supervision (demos + DAgger, slot-consistent) re-teaches the slot during the selection phase; removing it (pre-close loss only from the decorrelated expert) restores name use through the approach. (in E-0011) | **C-0003** At the reset frame, name-directed plans need BOTH a training distribution where the slot rule fails (rho = 0) AND enough supervision on decision frames: early-weighted rho=0 heads make directed switches on 0.41-0.54 of fresh frames under a history-boundary training bug and 0.83-0.86 with it fixed (3 seeds), rho=1 heads with the same weighting 0.00-0.06, rho=0 at the plain dose 0.04-0.13. | **C-0004** Within-scene name pairs (same start, both names) add a material (>= 10 point) increment in directed plan switches over one-name-per-scene decorrelated data at the plain dose. |  |
+| **C-0015** Approach geometry strengthens steering toward the trained slot as the gripper nears it. | **C-0011** A positive single-prompt heading margin overcounts name-induced choices among apparent named starts that later fail. (in E-0011, E-0020) |  | **C-0007** Expert-only fine-tuning of the BCall Object head at exact rho retains motor competence while changing target choice. |  |
+| **C-0016** Requested identity remains available in a prompt-conditioned representation but has weak influence on approach commands. | **C-0012** In a subset of crossed-cell failures the head continues to select the named object but fails during grasp execution. (in E-0020) |  |  |  |
+| **C-0019** Factorize each pre-close reach: supervise its planar heading (target choice) from the decorrelated (rho=0) expert across the whole pre-close phase and its motor profile (planar speed/magnitude, z, yaw, gripper) from frozen BCall on the SAME state; predicted to recover nominal placement without losing the reset-plan name switch and to raise closed-loop named first lifts above a speed-matched control. | **C-0014** Prompt-directed steering weakens when student execution enters approach states poorly covered by expert trajectories. (in E-0022) |  |  |  |
+| **C-0021** A specified slot-position penalty may improve behavioral prompt-directed switching over matched decorrelated decision-frame weighting while retaining nominal placement. | **C-0017** Variation across training seeds inflates the apparent P-MIX reset redirection and its association with named lifts. (in E-0011) |  |  |  |
+| **C-0031** Scene facts resolve ambiguous references | **C-0023** Collect one DAgger round of student trajectories and relabel the first eligible pre-close replan with the decorrelated expert's named heading (motor profile from frozen BCall) to test whether decorrelated supervision fails because the student visits approach states poorly covered by the expert bank (C-0014). (in E-0022) |  |  |  |
 | **C-0032** Similarity scoring misses encoded command distinctions |  |  |  |  |
 | **C-0033** Equivalent object descriptions disrupt command selection |  |  |  |  |
 | **C-0034** Selectors confuse spatial relational roles |  |  |  |  |
 | **C-0035** Paraphrases omit a distinguishing scene detail |  |  |  |  |
 | **C-0036** Record mismatches inflate command-selection errors |  |  |  |  |
+| **C-0037** Opening-command error from unfamiliar start |  |  |  |  |
+| **C-0038** Arm-posture kinematic execution limit |  |  |  |  |
+| **C-0039** Training-init coverage gap (OOD start) |  |  |  |  |
+| **C-0040** Shared base-task difficulty confound |  |  |  |  |
+| **C-0041** Episode-horizon exhaustion (eval artifact) |  |  |  |  |
+| **C-0042** Single-run family-ranking variance |  |  |  |  |
+| **C-0043** Teacher-inherited behaviour under init shift |  |  |  |  |
+| **C-0044** 12M capacity or int8 precision limit |  |  |  |  |
 
 ## C-0027 — Robot-init is the weakest observed board family
 
@@ -28,11 +33,35 @@ From: C-0001 (On 210 fresh LIBERO-Plus Spatial variants the deployed BCall head 
 ```mermaid
 flowchart LR
   C0027["C-0027<br/>Robot-init is the weakest observed board family"]
+  C0037["C-0037<br/>Opening-command error from unfamiliar start"]
+  C0038["C-0038<br/>Arm-posture kinematic execution limit"]
+  C0039["C-0039<br/>Training-init coverage gap  OOD start"]
+  C0040["C-0040<br/>Shared base-task difficulty confound"]
+  C0041["C-0041<br/>Episode-horizon exhaustion  eval artifact"]
+  C0042["C-0042<br/>Single-run family-ranking variance"]
+  C0043["C-0043<br/>Teacher-inherited behaviour under init shift"]
+  C0044["C-0044<br/>12M capacity or int8 precision limit"]
+  C0027 --> C0037
+  C0027 --> C0038
+  C0027 --> C0039
+  C0027 --> C0040
+  C0027 --> C0041
+  C0027 --> C0042
+  C0027 --> C0043
+  C0027 --> C0044
 ```
 
 <details><summary>Full statements, experiments and graveyard</summary>
 
 - **C-0027 — Robot-init is the weakest observed board family** · observed: On 210 fresh LIBERO-Plus Spatial cells (30 per perturbation family, one run per cell), the perturbed-initial-robot-pose (Robot-init) family is the weakest observed for the deployed 12M BCall head (board 20/30, float sim 19/30), and the 216M BC-adapted TurboVLA scores 18/30 on it on the board; with single runs and different per-system deployment timing, whether this reflects sensitivity to initial-pose shift versus shared task difficulty, capacity, distillation or quantization is unresolved. _(iter 4)_
+  - **C-0037 — Opening-command error from unfamiliar start** · hypothesized: On the LIBERO-Plus Spatial Robot-init cells the deployed BCall policy issues a faulty first open-loop action chunk from a perturbed start - under-correcting so the signed first-approach error tracks the start-offset direction, and/or emitting a clipped/saturated command - rather than failing because the scene is hard or time runs out. _(iter 6)_
+  - **C-0038 — Arm-posture kinematic execution limit** · hypothesized: On some Robot-init cells the perturbed joint configuration reduces clearance or brings a joint near its limit, so a target-directed command produces too little realized gripper motion, independent of command correctness. _(iter 6)_
+  - **C-0039 — Training-init coverage gap (OOD start)** · hypothesized: The perturbed Robot-init starting poses fall outside BCall's realized distillation/BC training-init distribution, so the first action chunk is computed from an out-of-distribution input and early motion is miscalibrated. _(iter 6)_
+  - **C-0040 — Shared base-task difficulty confound** · hypothesized: The 30 Robot-init cells over-sample intrinsically hard base tasks, so the low family score reflects task difficulty with the initial-pose perturbation incidental and no distinct init boundary. _(iter 6)_
+  - **C-0041 — Episode-horizon exhaustion (eval artifact)** · hypothesized: On Robot-init cells the shifted start lengthens the approach so an otherwise-competent placement runs out of control steps and times out; the failure is a fixed-horizon evaluation artifact rather than a grounding or control deficit. _(iter 6)_
+  - **C-0042 — Single-run family-ranking variance** · hypothesized: With one episode per cell, Robot-init at 20/30 versus 22-25/30 for neighbouring families is within binomial noise, so 'weakest family' may be a ranking artifact of a noisy single-run 30-cell estimate rather than a stable deficit. _(iter 6)_
+  - **C-0043 — Teacher-inherited behaviour under init shift** · hypothesized: The pi0.5 teacher that produced BCall's distillation targets itself fails under initial-pose perturbation on these cells, so the student's Robot-init failures reflect behaviour shared with the supervision source rather than a student-specific gap. _(iter 6)_
+  - **C-0044 — 12M capacity or int8 precision limit** · hypothesized: BCall fails more on the broadened initial-pose distribution because its 12M action head lacks capacity and/or the 9.5M 8-bit vision encoder loses precision on these inputs. _(iter 6)_
 
 </details>
 
@@ -76,6 +105,7 @@ Too many ideas for a readable graph — see the list below or the report's Flow 
 <details><summary>Full statements, experiments and graveyard</summary>
 
 - **C-0002 — The deployed Object heads do not follow the object name when names and slots are crossed: correctly directed first-lift switches 1/20 pairs on the board (P-XINST, g331); ~70% of first lifts go to the trained-slot occupant.** · observed: The deployed Object heads do not follow the object name when names and slots are crossed: correctly directed first-lift switches 1/20 pairs on the board (P-XINST, g331); ~70% of first lifts go to the trained-slot occupant. _(iter 0)_
+  - experiment **E-0021** diagnostic — Which policies lift and place the named object? · not run yet
   - **C-0003 — At the reset frame, name-directed plans need BOTH a training distribution where the slot rule fails (rho = 0) AND enough supervision on decision frames: early-weighted rho=0 heads make directed switches on 0.41-0.54 of fresh frames under a history-boundary training bug and 0.83-0.86 with it fixed (3 seeds), rho=1 heads with the same weighting 0.00-0.06, rho=0 at the plain dose 0.04-0.13.** · ✓ supported: At the reset frame, name-directed plans need BOTH a training distribution where the slot rule fails (rho = 0) AND enough supervision on decision frames: early-weighted rho=0 heads make directed switches on 0.41-0.54 of fresh frames under a history-boundary training bug and 0.83-0.86 with it fixed (3 seeds), rho=1 heads with the same weighting 0.00-0.06, rho=0 at the plain dose 0.04-0.13. _(iter 0)_
     - experiment **E-0009** diagnostic (robustness of supported claim C-0003 to a training bug found by Codex's E-0005 audit) — does the DAgger history-boundary bug change the P-DOSE conclusions? · audit ✗ fail
     - experiment **E-0010** poc (re-run of E-0004's design after the history-boundary bug; E-0009 showed the bug suppressed reset-frame name use: UNP-early C_plan 0.49-0.54 → 0.83-0.86 with the fix) — P-MIX with episode-correct history (--hist_fix 1) · not run yet
@@ -89,14 +119,18 @@ Too many ideas for a readable graph — see the list below or the report's Flow 
         - experiment **E-0005**  — P-PHASE: phase-partitioned sources (plan + closed loop) · audit ✗ fail
       - **C-0011 — A positive single-prompt heading margin overcounts name-induced choices among apparent named starts that later fail.** · hypothesized: A positive single-prompt heading margin overcounts name-induced choices among apparent named starts that later fail. _(iter 1)_
         - experiment **E-0011** discriminative (accepted measurement: Codex round 23 "test later replanning", rloop iteration 0001 synthesis "same-state prompt swap at a later replan"; implemented in vivo with valid histories) — E-0011 (P-REDIRECT): do later replans read the instruction? · not run yet
+        - experiment **E-0020** diagnostic — Does the object name steer the first moving command? · not run yet
         - experiment **E-0004**  — P-MIX: BCall mixture + 25% factorial expert stream (plan + closed loop) · audit ✓ pass
       - **C-0012 — In a subset of crossed-cell failures the head continues to select the named object but fails during grasp execution.** · hypothesized: In a subset of crossed-cell failures the head continues to select the named object but fails during grasp execution. _(iter 1)_
+        - experiment **E-0020** diagnostic — Does the object name steer the first moving command? · not run yet
         - experiment **E-0004**  — P-MIX: BCall mixture + 25% factorial expert stream (plan + closed loop) · audit ✓ pass
       - **C-0013 — Recent motion substitutes for the instructed name during pre-close replanning.** · hypothesized: Recent motion substitutes for the instructed name during pre-close replanning. _(iter 1)_
         - experiment **E-0004**  — P-MIX: BCall mixture + 25% factorial expert stream (plan + closed loop) · audit ✓ pass
       - **C-0014 — Prompt-directed steering weakens when student execution enters approach states poorly covered by expert trajectories.** · hypothesized: Prompt-directed steering weakens when student execution enters approach states poorly covered by expert trajectories. _(iter 1)_
+        - experiment **E-0022** discriminative — Does student steering weaken away from expert examples? · not run yet
         - experiment **E-0007**  — P-CONF-2: expert-only fine-tuning at exact rho (closed loop) · audit ✓ pass
         - **C-0023 — Collect one DAgger round of student trajectories and relabel the first eligible pre-close replan with the decorrelated expert's named heading (motor profile from frozen BCall) to test whether decorrelated supervision fails because the student visits approach states poorly covered by the expert bank (C-0014).** · hypothesized: Collect one DAgger round of student trajectories and relabel the first eligible pre-close replan with the decorrelated expert's named heading (motor profile from frozen BCall) to test whether decorrelated supervision fails because the student visits approach states poorly covered by the expert bank (C-0014). _(iter 2)_
+          - experiment **E-0022** discriminative — Does student steering weaken away from expert examples? · not run yet
       - **C-0015 — Approach geometry strengthens steering toward the trained slot as the gripper nears it.** · hypothesized: Approach geometry strengthens steering toward the trained slot as the gripper nears it. _(iter 1)_
         - experiment **E-0004**  — P-MIX: BCall mixture + 25% factorial expert stream (plan + closed loop) · audit ✓ pass
       - **C-0016 — Requested identity remains available in a prompt-conditioned representation but has weak influence on approach commands.** · hypothesized: Requested identity remains available in a prompt-conditioned representation but has weak influence on approach commands. _(iter 1)_
@@ -110,6 +144,7 @@ Too many ideas for a readable graph — see the list below or the report's Flow 
       - **C-0022 — At fixed reset mass and total expert share, how does redistributing later pre-close weights change motor targets, prompt-directed steering and nominal placement?** · open: At fixed reset mass and total expert share, how does redistributing later pre-close weights change motor targets, prompt-directed steering and nominal placement? _(iter 2)_
       - **C-0024 — Reset-plan gate can pass with closed-loop failure** · observed: In the active experiment E-0010 (single-seed, corrected-history motor-retaining mixture), the decorrelated head passed the reset-frame plan gate (float C_plan 0.847/0.813 on the init 35-49 panel) yet missed the closed-loop named-lift gate on fresh init 60-64 resets (closed-loop switch score C 0.21), showing a reset-frame plan-selection pass is not sufficient for sustained named lifts; whether the reset-plan metric systematically overcounts deployable grounding by a calibrated margin is not established. _(iter 4)_
       - **C-0025 — Does the name still steer after motion starts** · open: On a crossed-cell state the policy actually reaches after it has begun moving (the first eligible replan after the 8-action reset chunk), does changing only the named object redirect the next executable command toward the newly named object, holding both camera views, observation history, queued actions and sampled policy noise fixed and first reproducing the recorded factual command? _(iter 4)_
+        - experiment **E-0020** diagnostic — Does the object name steer the first moving command? · not run yet
     - **C-0019 — Factorize each pre-close reach: supervise its planar heading (target choice) from the decorrelated (rho=0) expert across the whole pre-close phase and its motor profile (planar speed/magnitude, z, yaw, gripper) from frozen BCall on the SAME state; predicted to recover nominal placement without losing the reset-plan name switch and to raise closed-loop named first lifts above a speed-matched control.** · hypothesized: Factorize each pre-close reach: supervise its planar heading (target choice) from the decorrelated (rho=0) expert across the whole pre-close phase and its motor profile (planar speed/magnitude, z, yaw, gripper) from frozen BCall on the SAME state; predicted to recover nominal placement without losing the reset-plan name switch and to raise closed-loop named first lifts above a speed-matched control. _(iter 2)_
     - **C-0021 — A specified slot-position penalty may improve behavioral prompt-directed switching over matched decorrelated decision-frame weighting while retaining nominal placement.** · hypothesized: A specified slot-position penalty may improve behavioral prompt-directed switching over matched decorrelated decision-frame weighting while retaining nominal placement. _(iter 2)_
   - **C-0004 — Within-scene name pairs (same start, both names) add a material (>= 10 point) increment in directed plan switches over one-name-per-scene decorrelated data at the plain dose.** · ✗ refuted: Within-scene name pairs (same start, both names) add a material (>= 10 point) increment in directed plan switches over one-name-per-scene decorrelated data at the plain dose. _(iter 0)_
@@ -117,6 +152,7 @@ Too many ideas for a readable graph — see the list below or the report's Flow 
   - **C-0009 — Plans of fine-tuned heads trained with one name per scene are name-blind at reset: H ~0.5, cos(plan_A, plan_B) ~0.97, although the expert control reveals the target within 8 actions (H 0.98-1.00).** · ✓ supported: Plans of fine-tuned heads trained with one name per scene are name-blind at reset: H ~0.5, cos(plan_A, plan_B) ~0.97, although the expert control reveals the target within 8 actions (H 0.98-1.00). _(iter 0)_
     - experiment **E-0008**  — P-REACH: zero-rollout early-plan identity probe · audit ✓ pass
   - **C-0026 — Teacher and 216M baseline on crossed cells unmeasured** · open: The named-first-lift and named-placement behavior of the pi0.5 teacher and of the 216M BC-adapted TurboVLA on our exact crossed Object cells is unmeasured; a matched behavioral baseline (named first lift and named placement on the crossed scenes, with standard placement as a separate control) is needed before the crossed-cell name-following failure can be attributed to the teacher, to model capacity, or to the recipe. _(iter 4)_
+    - experiment **E-0021** diagnostic — Which policies lift and place the named object? · not run yet
 
 </details>
 
