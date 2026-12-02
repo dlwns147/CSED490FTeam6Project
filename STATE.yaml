@@ -1,6 +1,6 @@
-stage: S2
+stage: S1
 phase: idle
-iteration: 3
+iteration: 4
 current_iter_dir: null
 active_experiment: E-0010
 flags:
@@ -10,16 +10,24 @@ budget:
   gpu_h_cap: 500
   gpu_h_used: 0
   usd_cap: 150.0
-  usd_used: 26.8139
+  usd_used: 41.5583
   tokens_cap: null
-  tokens_in: 9318328
-  tokens_out: 378338
-  agent_secs: 6113.8
+  tokens_in: 13732692
+  tokens_out: 581667
+  agent_secs: 10317.0
 disagree_streak: 0
 progress_history:
 - 7
 - 5
-pending_human: []
+- 7
+pending_human:
+- t: '2026-12-02T19:29:50'
+  iter: 4
+  reason: 'iter 4: synthesis rejected twice by codex; applied anyway'
+  blocking: false
+  default_next: null
+  thread: main
+  deadline: '2026-12-02T19:29:50'
 history:
 - iter: 1
   dir: iterations/0001-S3
@@ -43,11 +51,17 @@ history:
   agreed: true
   claims_changed: 2
   thread: main
+- iter: 4
+  dir: iterations/0004-S2
+  from: S2
+  to: S1
+  rule: agreement
+  agreed: true
+  claims_changed: 7
+  thread: main
 focus:
-- C-0019
-- C-0020
-- C-0021
-- C-0023
+- C-0025
+- C-0026
 resolved_human:
 - t: '2026-12-02T05:39:07'
   iter: 2
@@ -78,14 +92,50 @@ resolved_human:
     find, hypothesize, verify and test many ideas in parallel). Board steps must stay
     sequential (one Pi); never install anything on the Pi; never commit Pi access
     values.'
-synthesis:
-  iter: 3
-  by: codex
-  checked_by: claude
-  approved: true
-threads: {}
+threads:
+  T01:
+    stage: S3
+    phase: idle
+    iteration: 0
+    current_iter_dir: null
+    active_experiment: null
+    flags:
+      calibration_passed: true
+      review_passed: false
+    disagree_streak: 0
+    progress_history: []
+    focus:
+    - C-0027
+    status: active
+    priority: normal
+    title: Robot-init is the weakest observed board family
+    scope:
+    - C-0027
+    parent: main
+    created_iter: 4
+  T02:
+    stage: S3
+    phase: idle
+    iteration: 0
+    current_iter_dir: null
+    active_experiment: null
+    flags:
+      calibration_passed: true
+      review_passed: false
+    disagree_streak: 0
+    progress_history: []
+    focus:
+    - C-0029
+    status: active
+    priority: normal
+    title: Is the paraphrase command identifiable from text alone
+    scope:
+    - C-0029
+    parent: main
+    created_iter: 4
 status: active
 title: main
 scope: []
 priority: normal
-iteration_counter: 3
+iteration_counter: 4
+queue: []

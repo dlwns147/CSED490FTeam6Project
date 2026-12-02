@@ -15,6 +15,36 @@ One graph per problem: live ideas by title; dropped or refuted ones folded into 
 | **C-0021** A specified slot-position penalty may improve behavioral prompt-directed switching over matched decorrelated decision-frame weighting while retaining nominal placement. |  |  |  |  |
 | **C-0023** Collect one DAgger round of student trajectories and relabel the first eligible pre-close replan with the decorrelated expert's named heading (motor profile from frozen BCall) to test whether decorrelated supervision fails because the student visits approach states poorly covered by the expert bank (C-0014). |  |  |  |  |
 
+## C-0027 — Robot-init is the weakest observed board family
+
+From: C-0001 (On 210 fresh LIBERO-Plus Spatial variants the deployed BCall head on the Pi 5 + Hailo-8L scores 81.9% [76.7, 86.7] (family-weighted), board minus float sim -1.0 [-5.7, +3.8]; the pre-registered 79.76% floor verdict is inconclusive.)
+
+```mermaid
+flowchart LR
+  C0027["C-0027<br/>Robot-init is the weakest observed board family"]
+```
+
+<details><summary>Full statements, experiments and graveyard</summary>
+
+- **C-0027 — Robot-init is the weakest observed board family** · observed: On 210 fresh LIBERO-Plus Spatial cells (30 per perturbation family, one run per cell), the perturbed-initial-robot-pose (Robot-init) family is the weakest observed for the deployed 12M BCall head (board 20/30, float sim 19/30), and the 216M BC-adapted TurboVLA scores 18/30 on it on the board; with single runs and different per-system deployment timing, whether this reflects sensitivity to initial-pose shift versus shared task difficulty, capacity, distillation or quantization is unresolved. _(iter 4)_
+
+</details>
+
+## C-0029 — Is the paraphrase command identifiable from text alone
+
+From: C-0001 (On 210 fresh LIBERO-Plus Spatial variants the deployed BCall head on the Pi 5 + Hailo-8L scores 81.9% [76.7, 86.7] (family-weighted), board minus float sim -1.0 [-5.7, +3.8]; the pre-registered 79.76% floor verdict is inconclusive.)
+
+```mermaid
+flowchart LR
+  C0029["C-0029<br/>Is the paraphrase command identifiable from text alone"]
+```
+
+<details><summary>Full statements, experiments and graveyard</summary>
+
+- **C-0029 — Is the paraphrase command identifiable from text alone** · observed: The LIBERO-Plus Spatial language gap has two separable causes currently conflated: whether an independent human reader can recover the benchmark's intended command from a held-out paraphrase using only the information available to the text model (identifiability), and whether similarity/choice-based off-board canonicalizers can select it; on the tested selectors none reached the 0.95 board-eligibility bar (bge-base 0.79, a 7B chooser 0.72, all-MiniLM 0.63) because the paraphrases vary the referring expression while the ten candidate commands differ only in spatial relation. _(iter 4)_
+
+</details>
+
 ## C-0002 — The deployed Object heads do not follow the object name when names and slots are crossed: correctly directed first-lift switches 1/20 pairs on the board (P-XINST, g331); ~70% of first lifts go to the trained-slot occupant.
 
 Too many ideas for a readable graph — see the list below or the report's Flow tab.
@@ -54,25 +84,27 @@ Too many ideas for a readable graph — see the list below or the report's Flow 
       - experiment **E-0011** discriminative (accepted measurement: Codex round 23 "test later replanning", rloop iteration 0001 synthesis "same-state prompt swap at a later replan"; implemented in vivo with valid histories) — E-0011 (P-REDIRECT): do later replans read the instruction? · not run yet
       - **C-0020 — On common held-out pre-close states, does the decorrelated donor supply prompt-directed heading changes, and does applying its net-heading rotation to BCall increments improve unconditional named first lifts in paired simulation?** · open: On common held-out pre-close states, does the decorrelated donor supply prompt-directed heading changes, and does applying its net-heading rotation to BCall increments improve unconditional named first lifts in paired simulation? _(iter 2)_
       - **C-0022 — At fixed reset mass and total expert share, how does redistributing later pre-close weights change motor targets, prompt-directed steering and nominal placement?** · open: At fixed reset mass and total expert share, how does redistributing later pre-close weights change motor targets, prompt-directed steering and nominal placement? _(iter 2)_
+      - **C-0024 — Reset-plan gate can pass with closed-loop failure** · observed: In the active experiment E-0010 (single-seed, corrected-history motor-retaining mixture), the decorrelated head passed the reset-frame plan gate (float C_plan 0.847/0.813 on the init 35-49 panel) yet missed the closed-loop named-lift gate on fresh init 60-64 resets (closed-loop switch score C 0.21), showing a reset-frame plan-selection pass is not sufficient for sustained named lifts; whether the reset-plan metric systematically overcounts deployable grounding by a calibrated margin is not established. _(iter 4)_
+      - **C-0025 — Does the name still steer after motion starts** · open: On a crossed-cell state the policy actually reaches after it has begun moving (the first eligible replan after the 8-action reset chunk), does changing only the named object redirect the next executable command toward the newly named object, holding both camera views, observation history, queued actions and sampled policy noise fixed and first reproducing the recorded factual command? _(iter 4)_
     - **C-0019 — Factorize each pre-close reach: supervise its planar heading (target choice) from the decorrelated (rho=0) expert across the whole pre-close phase and its motor profile (planar speed/magnitude, z, yaw, gripper) from frozen BCall on the SAME state; predicted to recover nominal placement without losing the reset-plan name switch and to raise closed-loop named first lifts above a speed-matched control.** · hypothesized: Factorize each pre-close reach: supervise its planar heading (target choice) from the decorrelated (rho=0) expert across the whole pre-close phase and its motor profile (planar speed/magnitude, z, yaw, gripper) from frozen BCall on the SAME state; predicted to recover nominal placement without losing the reset-plan name switch and to raise closed-loop named first lifts above a speed-matched control. _(iter 2)_
     - **C-0021 — A specified slot-position penalty may improve behavioral prompt-directed switching over matched decorrelated decision-frame weighting while retaining nominal placement.** · hypothesized: A specified slot-position penalty may improve behavioral prompt-directed switching over matched decorrelated decision-frame weighting while retaining nominal placement. _(iter 2)_
   - **C-0004 — Within-scene name pairs (same start, both names) add a material (>= 10 point) increment in directed plan switches over one-name-per-scene decorrelated data at the plain dose.** · ✗ refuted: Within-scene name pairs (same start, both names) add a material (>= 10 point) increment in directed plan switches over one-name-per-scene decorrelated data at the plain dose. _(iter 0)_
     - experiment **E-0002**  — P-NCON: within-scene name pairs vs one-name-per-scene (plan probe) · audit ✓ pass
   - **C-0009 — Plans of fine-tuned heads trained with one name per scene are name-blind at reset: H ~0.5, cos(plan_A, plan_B) ~0.97, although the expert control reveals the target within 8 actions (H 0.98-1.00).** · ✓ supported: Plans of fine-tuned heads trained with one name per scene are name-blind at reset: H ~0.5, cos(plan_A, plan_B) ~0.97, although the expert control reveals the target within 8 actions (H 0.98-1.00). _(iter 0)_
     - experiment **E-0008**  — P-REACH: zero-rollout early-plan identity probe · audit ✓ pass
+  - **C-0026 — Teacher and 216M baseline on crossed cells unmeasured** · open: The named-first-lift and named-placement behavior of the pi0.5 teacher and of the 216M BC-adapted TurboVLA on our exact crossed Object cells is unmeasured; a matched behavioral baseline (named first lift and named placement on the crossed scenes, with standard placement as a separate control) is needed before the crossed-cell name-following failure can be attributed to the teacher, to model capacity, or to the recipe. _(iter 4)_
 
 </details>
 
 ## Other findings (not under a problem)
 
-- **C-0001 — On 210 fresh LIBERO-Plus Spatial variants the deployed BCall head on the Pi 5 + Hailo-8L scores 81.9% [76.7, 86.7] (family-weighted), board minus float sim -1.0 [-5.7, +3.8]; the pre-registered 79.76% floor verdict is inconclusive.** · ✓ supported: On 210 fresh LIBERO-Plus Spatial variants the deployed BCall head on the Pi 5 + Hailo-8L scores 81.9% [76.7, 86.7] (family-weighted), board minus float sim -1.0 [-5.7, +3.8]; the pre-registered 79.76% floor verdict is inconclusive. _(iter 0)_
-  - experiment **E-0001**  — Q-Pi39: board BCall Spatial on 210 fresh LIBERO-Plus variants · audit ✓ pass
 - **C-0007 — Expert-only fine-tuning of the BCall Object head at exact rho retains motor competence while changing target choice.** · ✗ refuted: Expert-only fine-tuning of the BCall Object head at exact rho retains motor competence while changing target choice. _(iter 0)_
   - experiment **E-0007**  — P-CONF-2: expert-only fine-tuning at exact rho (closed loop) · audit ✓ pass
   - ✗ graveyard **G-0005**: motor competence collapsed (nominal 0.32 / 0.16 vs 1.00) · revive if: a motor-retaining recipe makes the same contrast interpretable
 - **C-0008 — Does BC-adapted TurboVLA (216M, Pi CPU, deployment timing) beat or match the 12M board BCall on the hard fresh Spatial panel?** · open: Does BC-adapted TurboVLA (216M, Pi CPU, deployment timing) beat or match the 12M board BCall on the hard fresh Spatial panel? _(iter 0)_
   - experiment **E-0006**  — Q-Pi40: BC-adapted TurboVLA on the Pi CPU vs board BCall on the Q-Pi39 cells · not run yet
 - **C-0010 — Harness bug (fixed 2026-12-02): SAME_STEP auto-reset advanced LiberoEnv.init_state_id after every env-terminated episode, so in multi-episode jobs episode k used init init0 + k + (#earlier terminated episodes); per-reset pairings across separately run arms before the fix are approximate; single-episode jobs unaffected.** · observed: Harness bug (fixed 2026-12-02): SAME_STEP auto-reset advanced LiberoEnv.init_state_id after every env-terminated episode, so in multi-episode jobs episode k used init init0 + k + (#earlier terminated episodes); per-reset pairings across separately run arms before the fix are approximate; single-episode jobs unaffected. _(iter 0)_
+- **C-0030 — Why the 2-step belt delay costs 9-11 points** · open: On the 10 cm/s moving belt a 2-step async execution delay costs the policy 9-11 points of success (control 72->63, treatment 70->59 of 100) with failures concentrated after pickup (lift >=96%), and delay-compensated labels did not reduce it; the cause is unidentified, with displacement of the target at release and stale action chunks during placement/release timing left as competing explanations. _(iter 4)_
 
 ## Dropped before becoming a claim
 
