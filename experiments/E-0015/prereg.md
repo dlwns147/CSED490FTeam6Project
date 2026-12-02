@@ -1,0 +1,6 @@
+# Preregistration — E-0015: does π0.5 follow counterfactual relational instructions in LIBERO-Spatial? (data qualification for the crossed-bowl card, Codex round 28)
+
+- Type: diagnostic (teacher acceptance; gates which layouts enter the crossed-bowl bank). Target: the round-28 card's demonstrator requirement.
+- Design: for each of the 10 Spatial tasks, the instruction is replaced by the relation that the BDDL file assigns to the OTHER bowl (akita_black_bowl_2), built mechanically from its `(On akita_black_bowl_2 <region>)` line into an existing LIBERO-Spatial phrase (rt_gate/spatial_cf_instructions.json). π0.5 (remote, native E5, zero delay, sim), 10 pinned resets per task (init 0-9, seed 10100). Readout per episode: first object risen ≥ 2 cm (trace `rise`), final positions of both bowls vs. the plate (placement within 7 cm of the plate centre and above it).
+- Rule (per task): **accepted** for the bank if π0.5 first-lifts bowl_2 in ≥ 8 / 10 and places bowl_2 on the plate in ≥ 7 / 10; **ambiguous** if it lifts bowl_1 in ≥ 3 / 10 (the relation also fits bowl_1, e.g. task 0 "next to the ramekin" vs. "between the plate and the ramekin"); otherwise rejected. The card proceeds only if ≥ 6 of 10 tasks are accepted (both sides of the relation covered in ≥ 3 layouts).
+- Budget ≈ 0.3 GPU-h; through `rloop job --exp E-0015`.
