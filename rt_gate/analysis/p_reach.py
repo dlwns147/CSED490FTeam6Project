@@ -6,6 +6,9 @@
 import glob,sys,os,json,numpy as np,torch,open_clip
 sys.path.insert(0,'/NAS/SJ/POSTECH/dl_imp/project/vla_gate'); os.environ['MODE']='flow'; from train_sp import SpPolicy
 G=sys.argv[1]; CKS=sys.argv[2].split(',') if len(sys.argv)>2 and sys.argv[2] else []; XD=sys.argv[3] if len(sys.argv)>3 else ''; K=8; dev='cuda:0'; SEEDS=[7000,7001,7002,7003]
+# E-0013: REACH_HEF=<npz from rt_gate/pi_hef_panel.py> replaces both views' features by the real Hailo-8L features of the same frame
+HEF={}
+if os.environ.get('REACH_HEF'): _h=np.load(os.environ['REACH_HEF']); HEF={str(f):F for f,F in zip(_h['files'],_h['F_hef'])}
 m,_,_=open_clip.create_model_and_transforms('RN50',pretrained='openai',device=dev); m.eval(); tok=open_clip.get_tokenizer('RN50')
 def txt(n):
     s='pick up the '+n.rsplit('_',1)[0].replace('_',' ')+' and place it in the basket'
@@ -17,7 +20,8 @@ for f in sorted(glob.glob(f'{G}/use_s*_t*_ep*.npz')):
     t=int(f.split('_t')[1].split('_')[0]); sw=str(z['swap']); ep=int(f.split('_ep')[1].split('.')[0])
     uA,uB=pos[A]-ee,pos[B]-ee; ang=np.degrees(np.arccos(np.clip(cos(uA,uB),-1,1))) if min(np.linalg.norm(uA),np.linalg.norm(uB))>1e-6 else 0.0
     if ang<15: EXC[(t,sw)]=EXC.get((t,sw),0)+1; continue
-    FR.append(dict(f=f,t=t,swap=sw,ep=ep,A=A,B=B,ee=ee,st3=st[:3],u={A:uA,B:uB},Fb=z['Fboth'].astype(np.float32),st=st))
+    FR.append(dict(f=f,t=t,swap=sw,ep=ep,A=A,B=B,ee=ee,st3=st[:3],u={A:uA,B:uB},Fb=(HEF[f] if HEF else z['Fboth']).astype(np.float32),st=st))
+    if HEF and f not in HEF: FR.pop(); EXC[('nohef',sw)]=EXC.get(('nohef',sw),0)+1
 print('frames eligible',len(FR),'| geometry exclusions (< 15 deg) by (task, layout):',EXC,flush=True)
 def score(d,n,o,u):  # d: (draws, 2) net displacement in metres
     return [float(np.linalg.norm(x)>=0.002 and cos(x,u[n])>0 and cos(x,u[n])-cos(x,u[o])>0) for x in d]
