@@ -1,0 +1,25 @@
+{
+  "all_passed": true,
+  "checks": [
+    {
+      "name": "duplicate_zero_reversals",
+      "passed": true,
+      "detail": "reversals=0 (expected 0), placement_change=0 (expected 0)"
+    },
+    {
+      "name": "single_flip_one_reversal",
+      "passed": true,
+      "detail": "reversals=1 (expected 1), placement_change=-1 (expected +/-1)"
+    },
+    {
+      "name": "mismatched_cellset_raises",
+      "passed": true,
+      "detail": "reversals() raised ValueError on different cell sets"
+    },
+    {
+      "name": "g339_loader_reproduces_original_counts",
+      "passed": true,
+      "detail": "g339 Language 22/30 (expected 22/30), Robot-init 20/30 (expected 20/30), gap=2 (expected +2)"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+[PASS] duplicate_zero_reversals: reversals=0 (expected 0), placement_change=0 (expected 0)
+[PASS] single_flip_one_reversal: reversals=1 (expected 1), placement_change=-1 (expected +/-1)
+[PASS] mismatched_cellset_raises: reversals() raised ValueError on different cell sets
+[PASS] g339_loader_reproduces_original_counts: g339 Language 22/30 (expected 22/30), Robot-init 20/30 (expected 20/30), gap=2 (expected +2)
+
+SANITY PASSED -> experiments/E-0025/results/sanity/sanity_result.json
+[rloop 22:13:38] job 20261202-221338_55e35a_sanity: rc=0 0.1s gpus=1 gpu_h=2.3e-05

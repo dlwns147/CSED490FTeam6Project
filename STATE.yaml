@@ -1,7 +1,7 @@
-stage: S3
-phase: ready_to_decide
+stage: S2
+phase: idle
 iteration: 17
-current_iter_dir: iterations/0017-S3
+current_iter_dir: null
 active_experiment: E-0022
 flags:
   calibration_passed: true
@@ -10,16 +10,17 @@ budget:
   gpu_h_cap: 500
   gpu_h_used: 0.0
   usd_cap: 200.0
-  usd_used: 139.3832
+  usd_used: 139.9651
   tokens_cap: null
-  tokens_in: 70765657
-  tokens_out: 2092642
-  agent_secs: 48241.3
-disagree_streak: 1
+  tokens_in: 70983480
+  tokens_out: 2106469
+  agent_secs: 48576.8
+disagree_streak: 0
 progress_history:
 - 7
 - 5
 - 7
+- 3
 - 3
 pending_human: []
 history:
@@ -135,12 +136,21 @@ history:
   agreed: true
   claims_changed: 5
   thread: T01
+- iter: 17
+  dir: iterations/0017-S3
+  from: S3
+  to: S2
+  rule: agreement
+  agreed: true
+  claims_changed: 3
+  thread: main
 focus:
 - C-0013
 - C-0015
-- C-0016
-- C-0017
 - C-0028
+- C-0050
+- C-0051
+- C-0052
 resolved_human:
 - t: '2026-12-02T05:39:07'
   iter: 2
@@ -390,11 +400,57 @@ threads:
     - C-0043
     parent: T01
     created_iter: 6
+  T05:
+    stage: D
+    phase: idle
+    iteration: 0
+    current_iter_dir: null
+    active_experiment: null
+    flags:
+      calibration_passed: true
+      review_passed: false
+    disagree_streak: 0
+    progress_history: []
+    focus:
+    - C-0016
+    status: active
+    priority: normal
+    title: Requested identity remains available in a prompt-conditioned representation
+      but has weak influence on approach commands.
+    scope:
+    - C-0016
+    parent: main
+    created_iter: 17
+    origin: split
+    owner: codex
+  T06:
+    stage: D
+    phase: idle
+    iteration: 0
+    current_iter_dir: null
+    active_experiment: null
+    flags:
+      calibration_passed: true
+      review_passed: false
+    disagree_streak: 0
+    progress_history: []
+    focus:
+    - C-0017
+    status: active
+    priority: normal
+    title: Variation across training seeds inflates the apparent P-MIX reset redirection
+      and its association with named lifts.
+    scope:
+    - C-0017
+    parent: main
+    created_iter: 17
+    origin: split
+    owner: claude
 status: active
 title: main
 scope: []
 priority: normal
-iteration_counter: 22
+iteration_counter: 23
 queue:
 - eid: E-0020
   thread: main
@@ -506,10 +562,3 @@ queue:
     C-0043: hypothesized
     C-0037: hypothesized
   analyzed: false
-synthesis:
-  iter: 17
-  by: codex
-  checked_by: claude
-  approved: true
-  check_file: synthesis_check1.md
-_changed_this_iter: 3

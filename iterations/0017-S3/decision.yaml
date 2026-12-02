@@ -1,0 +1,165 @@
+iteration: 17
+from_stage: S3
+next: S2
+rule_applied: agreement
+agreed: true
+rounds: 2
+votes:
+  round1:
+    codex:
+      next: S1
+      focus:
+      - C-0028
+      - C-0050
+      - C-0051
+      - C-0052
+      - C-0013
+      - C-0015
+      reason: Design fresh board and simulation repeats to test whether scene-specific
+        differences persist, and a shared opposing-history comparison to distinguish
+        recent-motion steering from attraction to the usual slot.
+      est_cost_gpu_h: 0
+      unresolved_fatal: []
+      kill: []
+      park: []
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split:
+      - C-0016
+      - C-0017
+      priority: normal
+      escalate: true
+      escalate_reason: E-0022 (expert-versus-learner approach coverage) currently
+        scores one action and omits recent-direction matching. Please flag these differences
+        for the execution audit before interpreting a coverage result.
+    claude:
+      next: S1
+      focus:
+      - C-0013
+      - C-0015
+      - C-0028
+      - C-0045
+      - C-0046
+      - C-0047
+      reason: Design (1) the opposing-history name-swap experiment to separate recent-motion
+        steering (C-0013) from slot-proximity attraction (C-0015) using saved E-0010
+        rollouts, and (2) stratified fresh board-and-simulation repeats on the 28
+        discordant Spatial cells to test whether per-cell deployment disagreements
+        (C-0028) are stable or run variation.
+      est_cost_gpu_h: 0
+      unresolved_fatal: []
+      kill: []
+      park: []
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split:
+      - C-0016
+      - C-0017
+      priority: normal
+      escalate: true
+      escalate_reason: E-0022 (expert-versus-learner approach coverage, running) scores
+        only the first executable action but the preregistration requires the net
+        newly executable pre-close chunk, and matches on bearing separation alone
+        but the preregistration also requires incoming-direction matching. Please
+        flag these differences for the execution audit before the coverage result
+        is used as evidence for or against C-0014.
+  round2:
+    claude:
+      next: D
+      focus:
+      - C-0013
+      - C-0015
+      - C-0028
+      - C-0050
+      - C-0051
+      - C-0052
+      reason: 'Design the smallest discriminating tests: (1) an opposing-motion-history
+        name-swap on the saved E-0010 rollouts (offline, no board needed) to separate
+        ''recent motion replaces the instructed name'' (C-0013) from ''the gripper
+        is pulled to the trained slot as it nears it'' (C-0015); and (2) stratified
+        fresh board-plus-simulation repeats on the 28 Spatial cells where board and
+        sim disagree (C-0028) to decide among run-to-run variation (C-0050), execution
+        timing (C-0051), and on-device inference altering commands (C-0052). Board
+        runs queue behind the paraphrase job now using the Pi.'
+      est_cost_gpu_h: 3
+      unresolved_fatal: []
+      kill: []
+      park: []
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split:
+      - C-0016
+      - C-0017
+      priority: normal
+      escalate: false
+      escalate_reason: ''
+    codex:
+      next: D
+      focus:
+      - C-0028
+      - C-0050
+      - C-0051
+      - C-0052
+      - C-0013
+      - C-0015
+      reason: Design fresh within-system and cross-system repeats to test whether
+        the same scenes consistently favor one system, and check whether changing
+        the object name after opposite approaches to the same pose can distinguish
+        motion-following from attraction to the usual slot.
+      est_cost_gpu_h: 0
+      unresolved_fatal: []
+      kill: []
+      park: []
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split:
+      - C-0016
+      - C-0017
+      priority: normal
+      escalate: false
+      escalate_reason: ''
+guard_notes: []
+focus:
+- C-0013
+- C-0015
+- C-0028
+- C-0050
+- C-0051
+- C-0052
+killed: []
+kill_one_sided_ignored: []
+parked: []
+claims_changed: 3
+thread: main
+split:
+- C-0016
+- C-0017
+spawned:
+- T05
+- T06
+priority: normal
+flags:
+  calibration_passed: true
+  review_passed: false
+budget:
+  gpu_h_cap: 500
+  gpu_h_used: 0.0
+  usd_cap: 200.0
+  usd_used: 139.9651
+  tokens_cap: null
+  tokens_in: 70983480
+  tokens_out: 2106469
+  agent_secs: 48576.8
+synthesis:
+  iter: 17
+  by: codex
+  checked_by: claude
+  approved: true
+  check_file: synthesis_check1.md
+engine_version: 0.16.0
+prompts_sha: 04c8a8c5a126
+t: '2026-12-02T22:13:39'
