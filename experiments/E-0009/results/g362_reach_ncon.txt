@@ -1,0 +1,21 @@
+/SSD/dl_imp_vla/env/lib/python3.11/site-packages/open_clip/factory.py:555: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+frames eligible 272 | geometry exclusions (< 15 deg) by (task, layout): {(9, '0'): 14, (9, '1'): 14}
+t2_obj_dagger3bcall.pt no-op replay max diff 0.0
+t2_obj_hf_unp_s0.pt no-op replay max diff 0.0
+t2_obj_hf_ncon_s0.pt no-op replay max diff 0.0
+expert frames matched 272 start-state mismatches (> 1 mm) 370
+/NAS/SJ/POSTECH/dl_imp/project/rt_gate/analysis/p_reach.py:76: RuntimeWarning: Mean of empty slice
+  print('%-28s layout %s  H %s  C_plan %s  crossed-cell H %.3f  |d| %.1f mm  cos(plan_A, plan_B) %.3f'%(k,sw,H,Cp,np.mean([r[cross] for r in rows if r['swap']==sw]),np.mean([r['mm'] for r in rows if r['swap']==sw]),np.nanmean([r['same'] for r in rows if r['swap']==sw])))
+t2_obj_dagger3bcall.pt       layout 0  H (0.597, [0.481, 0.738], 10)  C_plan (0.225, [0.0, 0.5], 10)  crossed-cell H 0.256  |d| 180.8 mm  cos(plan_A, plan_B) 0.887
+t2_obj_dagger3bcall.pt       layout 1  H (0.391, [0.25, 0.5], 10)  C_plan (0.0, [0.0, 0.0], 10)  crossed-cell H 0.007  |d| 181.6 mm  cos(plan_A, plan_B) 0.896
+t2_obj_hf_unp_s0.pt          layout 0  H (0.932, [0.829, 0.994], 10)  C_plan (0.863, [0.658, 0.987], 10)  crossed-cell H 0.969  |d| 419.2 mm  cos(plan_A, plan_B) 0.526
+t2_obj_hf_unp_s0.pt          layout 1  H (0.92, [0.818, 0.993], 10)  C_plan (0.84, [0.623, 0.987], 10)  crossed-cell H 0.938  |d| 414.9 mm  cos(plan_A, plan_B) 0.507
+t2_obj_hf_ncon_s0.pt         layout 0  H (0.928, [0.825, 0.993], 10)  C_plan (0.857, [0.65, 0.987], 10)  crossed-cell H 0.960  |d| 421.6 mm  cos(plan_A, plan_B) 0.524
+t2_obj_hf_ncon_s0.pt         layout 1  H (0.938, [0.837, 0.997], 10)  C_plan (0.877, [0.673, 0.993], 10)  crossed-cell H 0.974  |d| 413.5 mm  cos(plan_A, plan_B) 0.489
+expert                       layout 0  H (1.0, [1.0, 1.0], 10)  C_plan (1.0, [1.0, 1.0], 10)  crossed-cell H 1.000  |d| 456.2 mm  cos(plan_A, plan_B) nan
+expert                       layout 1  H (0.98, [0.94, 1.0], 10)  C_plan (0.96, [0.88, 1.0], 10)  crossed-cell H 0.956  |d| 444.3 mm  cos(plan_A, plan_B) nan
+expert horizon qualifies True
+layout 0 C_plan rho0 - rho1 (-0.007, [-0.048, 0.025], 10) | rho0 - BCall (0.632, [0.343, 0.887], 10)
+layout 1 C_plan rho0 - rho1 (0.037, [0.0, 0.097], 10) | rho0 - BCall (0.877, [0.673, 0.993], 10)
+crossed-cell H rho0 - rho1 (0B, 1A) [-0.009  0.037] | ACQUIRED EARLY-PLAN BENEFIT False | material benefit excluded (if controls qualify and neither passes) True

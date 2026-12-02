@@ -5719,3 +5719,15 @@ C_UNP − C_ρ1 = +0.02 [0, +0.05] (upper < 0.10, fits and nominal competence ve
 - [process] First real rloop iteration (iterations/0001-S3, .43): both agents independently produced competing hypotheses for the mid-approach loss; blind reviews each preferred their own candidate (self-preference recorded); Codex synthesised, Claude checked faithfulness; both voted S7 (read the locked E-0005 gate first). Highest-value new measurement named by the synthesis: same-state A/B prompt-swap command replay at the first executable pre-close replan after frame 7, P-MIX vs. P-PHASE on common states.
 
 [CORRECTION, Codex audit of E-0005] The P-PHASE no-first-lift counts in the 03:4x entry were wrong (64 / 61); correct: ρ = 1 **88**, UNP **83**, BCall 18 of 200. p_mix.py's 'material-benefit excluded' flag now enforces the competence prerequisite (it printed True for P-PHASE; the QUEUE verdict already said inconclusive).
+[2026-12-02 03:58 UTC] **E-0009 verdict (history-boundary bug robustness; experiments/E-0009): C-0003 ROBUST — and the bug had been hiding most of the effect.** With each DAgger row's history taken from its own episode (--hist_fix 1; 200 self-history rows = the 200 episode starts):
+
+| early-weighted heads, P-REACH | H L0 / L1 | C_plan L0 / L1 | cos(plan_A, plan_B) | UNP − ρ1 C_plan L0 / L1 |
+|---|---|---|---|---|
+| ρ = 1, seeds 0 / 1 / 2 | 0.56-0.57 / 0.45-0.46 | 0.12-0.14 / 0.00 | 0.99-1.00 | — |
+| UNP ρ = 0, seeds 0 / 1 / 2 | **0.93 / 0.91-0.92** | **0.86 / 0.83-0.84** | 0.51-0.53 | **+0.72 to +0.75 [≥ +0.30] / +0.83 to +0.84 [≥ +0.62]** |
+| NCON, seed 0 | 0.93 / 0.94 | 0.86 / 0.88 | 0.49-0.52 | NCON − UNP −0.01 / +0.04 |
+| legacy (bugged) UNP, E-0003 | 0.75-0.77 / 0.70-0.72 | 0.49-0.54 / 0.41-0.44 | 0.74-0.88 | +0.41 to +0.48 |
+
+- Rule: contrast ≥ 0.15 with positive lower bound for every seed and layout; ρ1 seed-mean 0.13 / 0.00 < 0.30 → **C-0003 robust**. Magnitude clause triggered (UNP C_plan +0.32 to +0.43 vs. legacy) → **all quantitative E-0003 / E-0004 / E-0005 magnitudes were bug-affected**; the expert-only fixed heads now clear the plan-level absolute gate (H ≥ 0.75, C_plan ≥ 0.60) in both layouts.
+- Mechanism of the bug: the legacy DAgger sampler gave frame 0 (the decision frame, half of the early_w mass) the previous episode's last frame as history — a different scene, often with the arm over the basket — while at test time frame 0's history is itself. The head was taught decisions under a corrupted history exactly where the name is the only cue.
+- **Next (pre-registered now, E-0010):** P-MIX re-run with --hist_fix 1 (motor-retaining mixture), same E-0004 gates, fresh pinned resets init 60-64. Launched.
