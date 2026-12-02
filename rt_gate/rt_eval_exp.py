@@ -622,7 +622,7 @@ for ep in range(A.eps):
                 FC[t]=P.feat(oc); FC.pop(t-A.d-A.hgap-3,None); REC['F'].append((FC[t][0]*P.C['Is']).half().cpu().numpy()); REC['st'].append(oc['observation.state'][0].numpy()); REC['ep'].append(ep); REC.setdefault('tk',[]).append(TK is not None)
                 if A.rec_tgt:
                     from robosuite.utils.camera_utils import get_camera_transform_matrix as _gctm, project_points_from_world_to_camera as _pp
-                    _hh,_ww=oc['observation.images.image'].shape[-2:]; _rc=_pp(R.sim.data.body_xpos[bid][None].astype(np.float64),_gctm(R.sim,'agentview',_hh,_ww),_hh,_ww)[0]
+                    _hh,_ww=oc['observation.images.image'].shape[-2:]; _rc=_pp(R.sim.data.body_xpos[(R.obj_body_id[XB] if (A.xinst and XIN=='B') else bid)][None].astype(np.float64),_gctm(R.sim,'agentview',_hh,_ww),_hh,_ww)[0]
                     REC.setdefault('tg',[]).append(np.array([_rc[0]/_hh,1-_rc[1]/_ww],np.float32))  # the policy image is the render rotated 180 deg: robosuite's projection gives the row directly, the column mirrored (checked on all objects of a scene)
                     if os.environ.get('GND_DBG') and len(REC['tg'])<=3: np.savez(os.environ['GND_DBG']+f"_{len(REC['tg'])}.npz",img=oc['observation.images.image'][0].cpu().numpy(),tg=REC['tg'][-1],target=name,names=np.array(list(R.obj_body_id)),allp=np.stack([_pp(R.sim.data.body_xpos[b_][None].astype(np.float64),_gctm(R.sim,'agentview',_hh,_ww),_hh,_ww)[0]/np.array([_hh,_ww])*np.array([1,-1])+np.array([0,1]) for b_ in R.obj_body_id.values()]))
                 # --rmd D1,D2,.. (response-matching distillation data): before the lift, every --rmd_every steps, displace the target by each
