@@ -3330,3 +3330,16 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 
 ### Tick 2026-12-02 05:28 UTC
 - E-0010 gate 2: first material closed-loop switch gain (+0.19 [+0.10, +0.29]), but retention fails (nominal 0.74) and later replans decay toward the slot → no advance. Engine iteration 4 (S4 solution, both agents independent → blind review → synthesis → votes) running. GPUs were idle → E-0011 (P-REDIRECT: mid-episode instruction swap at step 16, the accepted later-replan measurement) pre-registered and launched through `rloop job`. Q-Pi40 TurboVLA board 52 / 210.
+
+## Progress review 69 (2026-12-02 06:26 UTC; previous 02:37)
+**Board:** Q-Pi40 (BC-adapted TurboVLA 216M on the Pi CPU vs. our board BCall, 210 hard fresh Spatial cells) 75 / 210, ≈ 6 h left. Teacher reference done: π0.5 91.9 vs. board BCall 81.9 on the same cells (−10.0 [−15.7, −4.8]); gap concentrated in Language / Robot-init / Background.
+**GS11 / research line (instruction grounding):** P-PHASE (retention fails, heading persists) → the adopted template's first audit found a DAgger history-boundary bug → E-0009: the grounding mechanism (decorrelation × decision-frame dose) is robust and much stronger without the bug (plan switches 0.83-0.86, 3 seeds) → E-0010 (motor-retaining mixture + fix): **first closed-loop switch gain, +0.19 [+0.10, +0.29]**, but nominal placement drops to 0.74 and later replans decay toward the slot. E-0011 (mid-episode instruction swap) nearly complete.
+**Process (template adopted 03:2x):** ledger 23 claims / 13 graveyard / 9 verified refs; E-0001…E-0011 locked preregs; 3 engine iterations ($26.8) — they produced an independent hypothesis set, a solution set and an adversarial triage, and Codex's audits caught two real errors (miscounted no-lifts, the history bug). Weak points: (1) every engine-run audit fails on provenance until all commands run through `rloop job` (now enforced from E-0011); (2) each iteration costs $5-13 of Claude CLI — a budget decision for the PI; (3) self-preference showed in iteration 1 (each reviewer preferred its own candidate), not in iteration 2.
+
+| direction | purpose | decision | criterion |
+|---|---|---|---|
+| Q-Pi40 (board) | proper baseline on the hard fresh panel | GO (running) | BCall − Turbo lower bound > −5 / > 0 |
+| E-0011 P-REDIRECT | do later replans read the name? decides C-0019 vs. a commit-the-first-decision fix | GO (running, measured) | R_UNP ≥ 0.20 & R_UNP − R_ρ1 ≥ 0.15 (use) / all R upper < 0.10 (copy) |
+| C-0019 factorized distillation | fix both remaining deficits (reversion, motor cost) | REVISE → prereg after E-0011 | E-0010's gates + matched-speed control |
+| C-0020 inference-only composition | cheapest sim diagnostic of steering transfer | GO after E-0011 shows prompt-swap steering | paired rollouts on common states |
+| engine budget | continue template iterations | ASK PI | cost cap reached ($26.8 / 25) |
