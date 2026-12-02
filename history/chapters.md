@@ -5,19 +5,37 @@ Newest first. A chapter is the iterations one digest summarizes. [← research s
 <a id="chapter-2"></a>
 ## Chapter 2: Current chapter (no digest yet)
 
-_iterations 6–18_
+_iterations 6–19_
 
 | # | Stage | What changed | → Next | Outcome |
 |---|---|---|---|---|
+| [0019](../iterations/0019-T02-S1/) | S1 diagnose · T02 | – | – | – |
 | [0018](../iterations/0018-T01-S3/) ⚠ | S3 hypotheses · T01 | – | – | 1 synthesis rejected |
-| [0017](../iterations/0017-S3/) | S3 hypotheses | – | – | – |
+| [0017](../iterations/0017-S3/) ⚠ | S3 hypotheses | – | – | 1 synthesis rejected |
 | [0016](../iterations/0016-T03-S2/) ⚠ | S2 find problems · T03 | – | – | 1 synthesis rejected |
+| [0015](../iterations/0015-S7/) ⚠ | S7 run experiment · T03 | We now know the answer key E-0018 scored against was correct, but we **cannot** say whether bad records inflated its selector errors, because E-0018 never saved the evidence needed to check. For all 390 LIBERO-Plus Spatial paraphrases, the command each selector's pick was compared against exactly matches the benchmark's own canonical command, checked by tracing each item's stable id to its exact task definition (0 mismatches). Re-grading the 30 saved board-panel picks per selector reproduces E-0018's scores exactly. But confirming a "false error" (a correct pick scored wrong) needs a second, independent record of what each selector actually chose, and E-0018 saved none — so the hypothesis C-0036 ("bad records inflated the errors") stays open: neither shown nor ruled out. | S8 | E-0023 audit FAIL (2 fix) |
 | [0014](../iterations/0014-T04-S1/) ⚠ | S1 diagnose · T04 | Thread T04 moves from an open question ("does the teacher also fail under init shift?") to two preregistered diagnostic experiments and a free prerequisite records check, with explicit guard rails on what behavioral co-failure can and cannot establish. | S1 | prereg E-0027; prereg E-0028; 1 synthesis rejected |
 | [0013](../iterations/0013-T01-S1/) | S1 diagnose · T01 | We turned the low score for perturbed arm starts into two tests, one for the cause and one for whether the board ranking repeats. | S3 | prereg E-0024; prereg E-0025 |
 | [0009](../iterations/0009-T03-S1/) | S1 diagnose · T03 | We narrowed the diagnosis to one audit that can show whether the original evaluation counted correct choices as errors. | S2 | prereg E-0023 |
 | [0008](../iterations/0008-T02-S1/) ⚠ | S1 diagnose · T02 | We identified that E-0026 (image-assisted reader panel) should focus on C-0031 and C-0035 — the two mechanistic hypotheses about scene-dependent reference and persistent omission — rather than the broader embedding-scoring angle, to yield sharper falsification conditions before reader results arrive. | S1 | prereg E-0026; 1 synthesis rejected |
 | [0007](../iterations/0007-T02-S3/) | S3 hypotheses · T02 | We can now distinguish a paraphrase that needs a scene image from one that remains ambiguous even when the objects are visible. | S1 | +C-0031,C-0032,C-0033,C-0034,C-0035,C-0036 |
 | [0006](../iterations/0006-T01-S3/) ⚠ | S3 hypotheses · T01 | We now have a structured set of competing explanations for why the robot's weakest robustness family is "Robot-init" (scenes where only the arm's starting pose is perturbed), instead of one unexplained weakness; nothing new was measured this round. | S1 | +C-0037,C-0038,C-0039,C-0040,C-0041,C-0042,C-0043,C-0044; 1 synthesis rejected |
+
+<details><summary><b>0015</b> · S7 run experiment → S8 · T03 · brief</summary>
+
+**What changed.** We now know the answer key E-0018 scored against was correct, but we **cannot** say whether bad records inflated its selector errors, because E-0018 never saved the evidence needed to check. For all 390 LIBERO-Plus Spatial paraphrases, the command each selector's pick was compared against exactly matches the benchmark's own canonical command, checked by tracing each item's stable id to its exact task definition (0 mismatches). Re-grading the 30 saved board-panel picks per selector reproduces E-0018's scores exactly. But confirming a "false error" (a correct pick scored wrong) needs a second, independent record of what each selector actually chose, and E-0018 saved none — so the hypothesis C-0036 ("bad records inflated the errors") stays open: neither shown nor ruled out.
+
+**What was run.** E-0023 re-checked E-0018's command-selection scoring with no model re-run (0 GPU). It rebuilt the correct answer for every paraphrase from the benchmark task files, compared it to E-0018's answer key, and re-graded the four selectors' saved board-panel picks. To count a false error it now requires two separate records — how E-0018 scored the item, and an independent record of the selector's original choice — and marks the item "unresolved" when the second is missing.
+
+**Result.** Answer key correct for 390/390 variants. Board-panel accuracy reproduces exactly: bge-base 24/30, Qwen2.5-7B-Instruct 22/30, all-MiniLM-L6-v2 22/30, gte-Qwen2-7B 14/30. Zero verified false errors — but this zero is "cannot be checked", not "checked and none found": 0 of all 1,560 selector decisions have the independent original-choice record needed, so every one is unresolved. The prereg predicted even one verified false error would support the idea; none could be verified either way.
+
+**Checks.** The known-answer test passed (33/33). The decisive new check: a correct pick stored under a corrupted index is counted as exactly one verified false error **when** its independent original choice is supplied, and "unresolved" (zero) **when** that choice is withheld — the grader no longer credits a false error without the evidence for it.
+
+**Caveats.** This corrects the earlier version, which figured and counted the zero as a demonstrated result. E-0018 saved only the final chosen-command text for the 30 panel cells — no raw ranking, candidate index, or per-item verdict — and nothing for the 360 held-out cells. So corrected held-out accuracy and whether any selector crosses the 95% deployment bar are undetermined, and even on the panel a mis-decoded or misfiled pick could not be detected. We reproduce the totals from the current saved files and link them to E-0018's own run logs, but cannot prove byte-identity with what E-0018 scored at the time. The one bookkeeping quirk (these tasks numbered one lower than the LIBERO-Plus catalog) is established and affects no score.
+
+_E-0023 executed by claude. Codex audit: FAILED after 3 round(s); compute 0 GPU-h (measured). Interpretation happens in S8._
+
+</details>
 
 <details><summary><b>0014</b> · S1 diagnose → S1 · T04 · brief</summary>
 

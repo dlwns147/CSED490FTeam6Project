@@ -1,6 +1,6 @@
 # E-0023 — Reconstruct historical selector scores
 
-**prediction not met** · not run yet
+**prediction not met** · audit ✗ failed · 0 GPU-h (measured)
 
 - Tests **C-0036** (hypothesis, now hypothesized): Some apparent LIBERO-Plus Spatial selector errors arise from a mismatch between the source command, scored candidate identifier, or saved prediction.
 
@@ -39,7 +39,7 @@ For each selector, the 30 board-panel decisions graded from the ARCHIVED choice 
 
 ## Model usage
 
-- Running and auditing: Claude 6.75M tok · 2 calls · ≈$8.38 | Codex 217.5k tok · 2 calls
+- Running and auditing: Claude 10.76M tok · 3 calls · ≈$13.93 | Codex 406.8k tok · 3 calls
 - The iteration that designed it (shared with any other experiment it designed): Claude 1.55M tok · 3 calls · ≈$4.09 | Codex 412.3k tok · 4 calls
 
 _Tokens and calls; ≈$ is an API-equivalent estimate, not a bill._

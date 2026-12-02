@@ -8,13 +8,13 @@ flags:
   review_passed: false
 budget:
   gpu_h_cap: 500
-  gpu_h_used: 0
+  gpu_h_used: 0.0
   usd_cap: 150.0
-  usd_used: 123.3939
+  usd_used: 130.7164
   tokens_cap: null
-  tokens_in: 61204890
-  tokens_out: 1832835
-  agent_secs: 42218.2
+  tokens_in: 66096066
+  tokens_out: 1935090
+  agent_secs: 44724.1
 disagree_streak: 1
 progress_history:
 - 7
@@ -59,6 +59,14 @@ pending_human:
   default_next: S1
   thread: T04
   deadline: '2026-12-02T21:23:55'
+- t: '2026-12-02T21:27:51'
+  iter: 15
+  reason: '[thread queue: experiment queue (E-0023)] E-0023: audit still failing after
+    2 fix rounds'
+  blocking: true
+  default_next: null
+  thread: queue
+  deadline: null
 history:
 - iter: 1
   dir: iterations/0001-S3
@@ -146,6 +154,15 @@ history:
   agreed: false
   claims_changed: 0
   thread: T04
+- iter: 15
+  dir: iterations/0015-S7
+  from: S7
+  to: S8
+  rule: queue (E-0023)
+  agreed: true
+  claims_changed: 0
+  thread: T03
+  experiment: E-0023
 focus:
 - C-0013
 - C-0015
@@ -216,7 +233,7 @@ threads:
     focus:
     - C-0027
     - C-0041
-    status: paused
+    status: active
     priority: normal
     title: Robot-init is the weakest observed board family
     scope:
@@ -225,9 +242,9 @@ threads:
     created_iter: 4
   T02:
     stage: S1
-    phase: idle
-    iteration: 8
-    current_iter_dir: null
+    phase: independent_done
+    iteration: 19
+    current_iter_dir: iterations/0019-T02-S1
     active_experiment: E-0026
     flags:
       calibration_passed: true
@@ -282,7 +299,7 @@ threads:
     - 2
     focus:
     - C-0043
-    status: paused
+    status: active
     priority: normal
     title: Teacher-inherited behaviour under init shift
     scope:
@@ -293,7 +310,7 @@ status: active
 title: main
 scope: []
 priority: normal
-iteration_counter: 19
+iteration_counter: 20
 queue:
 - eid: E-0020
   thread: main
@@ -336,13 +353,14 @@ queue:
 - eid: E-0023
   thread: T03
   created_iter: 9
-  status: running
+  status: failed
   deps: []
   targets:
   - C-0036
   target_status:
     C-0036: hypothesized
   analyzed: false
+  finished_iter: 15
 - eid: E-0024
   thread: T01
   created_iter: 13

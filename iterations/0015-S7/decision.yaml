@@ -1,0 +1,22 @@
+iteration: 15
+from_stage: S7
+next: inbox
+rule_applied: queue
+agreed: true
+rounds: 0
+votes: {}
+experiment: E-0023
+thread: T03
+audit_pass: false
+budget:
+  gpu_h_cap: 500
+  gpu_h_used: 0.0
+  usd_cap: 150.0
+  usd_used: 130.7164
+  tokens_cap: null
+  tokens_in: 66096066
+  tokens_out: 1935090
+  agent_secs: 44724.1
+engine_version: 0.13.0
+prompts_sha: fe902cfe9f4d
+t: '2026-12-02T21:27:51'
