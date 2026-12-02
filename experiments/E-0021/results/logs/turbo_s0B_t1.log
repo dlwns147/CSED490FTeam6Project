@@ -16,3 +16,5 @@ remote 1 0 {'takeover': None, 'retries': 0, 'ep': 0, 'v': 0.0, 'dd': None, 'clea
 remote 1 1 {'takeover': None, 'retries': 0, 'ep': 1, 'v': 0.0, 'dd': None, 'clear': None, 'ok': True, 't_ok': 157, 't_lift': 73, 't': 157, 'acts': 155, 'holds': 2, 'ninf': 20, 'dmin': 0.014799603236455001, 'hyb': None, 'sel': None, 'camth': None} 78
 remote 1 2 {'takeover': None, 'retries': 0, 'ep': 2, 'v': 0.0, 'dd': None, 'clear': None, 'ok': True, 't_ok': 122, 't_lift': 56, 't': 122, 'acts': 120, 'holds': 2, 'ninf': 15, 'dmin': 0.004594697969688551, 'hyb': None, 'sel': None, 'camth': None} 110
 remote 1 3 {'takeover': None, 'retries': 0, 'ep': 3, 'v': 0.0, 'dd': None, 'clear': None, 'ok': True, 't_ok': 160, 't_lift': 68, 't': 160, 'acts': 158, 'holds': 2, 'ninf': 20, 'dmin': 0.006567979900656374, 'hyb': None, 'sel': None, 'camth': None} 149
+remote 1 4 {'takeover': None, 'retries': 0, 'ep': 4, 'v': 0.0, 'dd': None, 'clear': None, 'ok': True, 't_ok': 160, 't_lift': 68, 't': 160, 'acts': 158, 'holds': 2, 'ninf': 20, 'dmin': 0.01260709522907129, 'hyb': None, 'sel': None, 'camth': None} 189
+RATE 1.0

@@ -1,19 +1,28 @@
-E-0023 reconstruction of historical E-0018 selector scores
-============================================================
-variants=390  panel=30  heldout=360
+E-0023 reconstruction of historical E-0018 selector scores (corrected after audit 0)
+==============================================================================
+variants=390  panel=30  heldout=360  selectors=4  total_decisions=1560
 
-Scoring-key check vs independent bddl reference:
-  key_correct=390  key_mismatch=0  no_ref=0
+Scoring-key / identity verification per stable id (variant id -> classification id+1 -> bddl):
+  identity_confirmed     390
+  key_mismatch           0
+  text_mismatch          0
+  both_mismatch          0
+  unresolved_identity    0
   panel text == g339 benchmark desc: 30/30
+  id offset: base matches at id+1 390/390, at id 380/390
 
-Panel reconstruction (archived per-item outputs):
-  bge-base             acc  24/30  false_error=0 false_credit=0 unresolved=0 invalid=0
-  qwen2.5-7b-choice    acc  22/30  false_error=0 false_credit=0 unresolved=0 invalid=0
-  minilm               acc  22/30  false_error=0 false_credit=0 unresolved=0 invalid=0
-  gte-qwen2-7b         acc  14/30  false_error=0 false_credit=0 unresolved=0 invalid=0
+Panel stratum (120 decisions WITH a saved choice string; original-choice provenance UNRESOLVED for all):
+  bge-base             hist  24/30  corr  24/30  false_error=0 false_credit=0 invalid=0 covers_exactly=True
+  qwen2.5-7b-choice    hist  22/30  corr  22/30  false_error=0 false_credit=0 invalid=0 covers_exactly=True
+  minilm               hist  22/30  corr  22/30  false_error=0 false_credit=0 invalid=0 covers_exactly=True
+  gte-qwen2-7b         hist  14/30  corr  14/30  false_error=0 false_credit=0 invalid=0 covers_exactly=True
 
-  TOTAL verified_false_error_count = 0
+  TOTAL verified_false_error_count = 0 (found under incomplete coverage)
   TOTAL verified_false_credit_count = 0
+  panel items that flipped verdict (paired records) = 0/120
 
-Held-out (360): per-item selector outputs never archived by E-0018 -> unresolved.
-  key verified correct for 360/360 held-out rows; key mismatches: []
+Held-out stratum (1440 decisions): per-item outputs never archived by E-0018 -> ALL unresolved.
+  held-out keys identity-confirmed: 360/360  (bounds key-induced errors only, NOT decode/saving/association errors)
+  corrected held-out accuracy / pp change / 95% eligibility decision: UNDETERMINED
+
+OUTCOME: Incomplete reconstruction with zero verified false errors -> C-0036 remains hypothesized (prereg decision rule, incomplete-coverage row): zero verified false errors were found, but coverage is incomplete, so error inflation is neither demonstrated nor excluded.

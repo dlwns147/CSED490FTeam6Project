@@ -1,0 +1,48 @@
+[20:49:17] starting 6 turbo server(s) on gpus ['0', '2', '3'] (x2)
+[20:49:17]   launched serve turbo port 10590 dev cuda:0 pid 2793043
+[20:49:18]   launched serve turbo port 10591 dev cuda:2 pid 2793051
+[20:49:19]   launched serve turbo port 10592 dev cuda:3 pid 2793056
+[20:49:20]   launched serve turbo port 10593 dev cuda:0 pid 2793067
+[20:49:22]   launched serve turbo port 10594 dev cuda:2 pid 2793072
+[20:49:23]   launched serve turbo port 10595 dev cuda:3 pid 2793086
+[20:49:27]   ready: port 10590
+[20:49:27]   ready: port 10591
+[20:49:31]   ready: port 10592
+[20:49:32]   ready: port 10593
+[20:49:33]   ready: port 10594
+[20:49:37]   ready: port 10595
+[20:49:37] 6/6 servers ready
+[20:49:37] 30 cells to run (cells=['s0A', 's0B', 's1A'] tasks=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9] eps=5)
+[20:52:28]   turbo s0A t2 port10592 cuda3: ok 171s
+[20:52:33]   turbo s0A t5 port10595 cuda3: ok 176s
+[20:52:44]   turbo s0A t4 port10594 cuda2: ok 187s
+[20:52:49]   turbo s0A t1 port10591 cuda2: ok 192s
+[20:52:50]   turbo s0A t0 port10590 cuda0: ok 193s
+[20:52:52]   turbo s0A t3 port10593 cuda0: ok 195s
+[20:55:41]   turbo s0A t6 port10592 cuda3: ok 193s
+[20:55:41]   turbo s0A t9 port10591 cuda2: ok 172s
+[20:55:48]   turbo s0A t8 port10594 cuda2: ok 183s
+[20:56:03]   turbo s0A t7 port10595 cuda3: ok 210s
+[20:56:03]   turbo s0B t0 port10590 cuda0: ok 194s
+[20:56:14]   turbo s0B t1 port10593 cuda0: ok 202s
+[20:58:26]   turbo s0B t2 port10592 cuda3: ok 165s
+[20:58:29]   turbo s0B t3 port10591 cuda2: ok 168s
+[20:58:46]   turbo s0B t4 port10594 cuda2: ok 178s
+[20:58:58]   turbo s0B t5 port10595 cuda3: ok 176s
+[20:59:20]   turbo s0B t6 port10590 cuda0: ok 197s
+[20:59:40]   turbo s0B t7 port10593 cuda0: ok 206s
+[21:01:09]   turbo s0B t9 port10591 cuda2: ok 160s
+[21:01:21]   turbo s0B t8 port10592 cuda3: ok 174s
+[21:03:46]   turbo s1A t0 port10594 cuda2: ok 300s
+[21:04:00]   turbo s1A t1 port10595 cuda3: ok 302s
+[21:04:14]   turbo s1A t3 port10593 cuda0: ok 274s
+[21:04:23]   turbo s1A t2 port10590 cuda0: ok 302s
+[21:06:02]   turbo s1A t4 port10591 cuda2: ok 293s
+[21:06:25]   turbo s1A t5 port10592 cuda3: ok 304s
+[21:08:55]   turbo s1A t6 port10594 cuda2: ok 309s
+[21:09:06]   turbo s1A t7 port10595 cuda3: ok 305s
+[21:09:12]   turbo s1A t8 port10593 cuda0: ok 298s
+[21:09:15]   turbo s1A t9 port10590 cuda0: ok 292s
+[21:09:16] DONE turbo: 30/30 cells ok; per-cell(eps=5) median 195s
+[21:09:16] killing servers
+[rloop 21:09:18] job 20261202-204917_8cd07b_turbo_full: rc=0 1201.8s gpus=3 gpu_h=1.001472

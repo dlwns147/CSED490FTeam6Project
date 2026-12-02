@@ -1,0 +1,4 @@
+# md5 of policies used in E-0021 (reproducibility)
+d75d76730f22dd58b102755a4ab53358  /SSD/dl_imp_vla/ckpt/t2_obj_dagger3bcall.pt            # frozen BCall reference (reused from E-0010/g363)
+79c72e1f9f7fc25127ba716f69c2478c  /SSD/dl_imp_vla/turbo_ft/turbo_bcall.pth               # BC-adapted TurboVLA, 216,073,239 params, chunk 12
+247eb4ca669cc46af849b01b17b034fe  /SSD/huggingface/lerobot/pi05_libero_finetuned/model.safetensors  # pi0.5 teacher, 3,616,757,520 params, chunk 50

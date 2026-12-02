@@ -1,0 +1,148 @@
+iteration: 8
+from_stage: S1
+next: S1
+rule_applied: agreement
+agreed: true
+rounds: 2
+votes:
+  round1:
+    claude:
+      next: S3
+      focus:
+      - C-0031
+      - C-0035
+      reason: Sharpen the mechanistic predictions of scene-dependent reference (C-0031)
+        and omission persistence (C-0035) — the two hypotheses E-0026 will adjudicate
+        — so their falsification conditions are precise before the reader panel results
+        arrive, while E-0024 and E-0025 run in the queue.
+      est_cost_gpu_h: 0
+      unresolved_fatal: []
+      kill: []
+      park: []
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split: []
+      priority: normal
+      escalate: false
+      escalate_reason: ''
+    codex:
+      next: S1
+      focus:
+      - C-0029
+      - C-0031
+      - C-0035
+      reason: Register a runnable blinded text panel to measure whether readers can
+        uniquely identify the intended robot command, then use its judgments to test
+        which alternatives a matching image eliminates and which remain valid.
+      est_cost_gpu_h: 0
+      unresolved_fatal:
+      - The supplied synthesis lacks a complete text-panel preregistration, and the
+        image experiment depends on an unrelated starting-pose study.
+      - The proposed model-reader measurements leave human recoverability unresolved,
+        and the prediction blocks do not meet the queue schema.
+      kill: []
+      park: []
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split: []
+      priority: normal
+      escalate: false
+      escalate_reason: ''
+  round2:
+    claude:
+      next: S1
+      focus:
+      - C-0029
+      - C-0031
+      - C-0035
+      reason: 'Design and preregister the missing blinded text-reader panel (testing
+        whether readers can uniquely identify the intended robot command from paraphrase
+        text alone) that is a prerequisite for E-0026: E-0026 currently has no claim
+        targets in the queue schema and depends on E-0024 (a T01 starting-pose experiment)
+        that will never produce the Item-MK eligibility labels E-0026 requires. The
+        text panel must be registered as a T02 experiment with correct targets (C-0029,
+        C-0031, C-0035) before E-0026 can be admitted as runnable.'
+      est_cost_gpu_h: 0
+      unresolved_fatal:
+      - E-0026 has empty targets in STATE.yaml — its results cannot update claims
+        C-0031 or C-0035 through the queue machinery.
+      - E-0026 depends on E-0024 (T01 robot-init experiment) for Item-MK eligibility
+        labels, but E-0024 targets C-0027/C-0037/C-0038/C-0040 and will produce no
+        such labels; a T02 text-reader panel experiment must be preregistered and
+        run first.
+      kill: []
+      park: []
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split: []
+      priority: normal
+      escalate: false
+      escalate_reason: ''
+    codex:
+      next: S1
+      focus:
+      - C-0029
+      - C-0031
+      - C-0035
+      reason: Preregister a blinded human text-only panel for C-0029 (whether wording
+        uniquely identifies the intended command), then use its compatibility judgments
+        to design a matched-image follow-up for C-0031 (scene-dependent reference)
+        and C-0035 (ambiguity that persists with a clear scene).
+      est_cost_gpu_h: 0
+      unresolved_fatal:
+      - E-0026 (the locked image-assisted model-reader panel) requires text-ambiguity
+        labels from E-0024 (a starting-pose diagnostic), and its queue record lists
+        neither a dependency nor target claims.
+      - The supplied text-only panel proposal lacks a runnable human-reader preregistration,
+        and the locked model-reader panel cannot establish human recoverability.
+      - The locked image panel uses a YAML prediction block and comparison operators
+        where the experiment template requires a predictions block with above or below
+        directions.
+      kill: []
+      park: []
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split: []
+      priority: normal
+      escalate: true
+      escalate_reason: Please flag E-0026 (the locked image-assisted model-reader
+        panel) for queue review before execution because its required text-ambiguity
+        labels point to an unrelated starting-pose experiment.
+guard_notes: []
+focus:
+- C-0029
+- C-0031
+- C-0035
+killed: []
+kill_one_sided_ignored: []
+parked: []
+claims_changed: 0
+thread: T02
+split: []
+spawned: []
+priority: normal
+flags:
+  calibration_passed: true
+  review_passed: false
+budget:
+  gpu_h_cap: 500
+  gpu_h_used: 0
+  usd_cap: 150.0
+  usd_used: 119.6438
+  tokens_cap: null
+  tokens_in: 59295396
+  tokens_out: 1790627
+  agent_secs: 40558.8
+synthesis:
+  iter: 8
+  by: claude
+  checked_by: codex
+  approved: false
+  check_file: synthesis_check1.md
+engine_version: 0.13.0
+prompts_sha: fe902cfe9f4d
+t: '2026-12-02T21:17:44'

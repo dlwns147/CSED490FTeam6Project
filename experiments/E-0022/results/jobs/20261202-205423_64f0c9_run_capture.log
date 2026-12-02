@@ -75,3 +75,6 @@ Local assets not found. Downloading from HuggingFace Hub...
 Assets already downloaded at /root/.cache/libero/assets
 Built vec env | suite=libero_object | task_id=0 | n_envs=1
 XINST B butter_1 swap 1 instr A | pick up the alphabet soup and place it in the basket
+sp 0 3 {'takeover': None, 'retries': 0, 'ep': 3, 'v': 0.0, 'dd': None, 'clear': None, 'ok': False, 't_ok': None, 't_lift': None, 't': 11, 'acts': 9, 'holds': 2, 'ninf': 2, 'dmin': 0.030137458266309956, 'hyb': None, 'sel': None, 'camth': None} 26
+sp 0 4 {'takeover': None, 'retries': 0, 'ep': 4, 'v': 0.0, 'dd': None, 'clear': None, 'ok': False, 't_ok': None, 't_lift': None, 't': 11, 'acts': 9, 'holds': 2, 'ninf': 2, 'dmin': 0.031250354919569796, 'hyb': None, 'sel': None, 'camth': None} 33
+RATE 0.0

@@ -7,3 +7,6 @@
 - 2026-12-02T06:16:42 · iter 3 · **BLOCKING** · API cost cap reached ($26.8139/25.0)
 - 2026-12-02T19:29:50 · iter 4 · **non-blocking (default: continue, after 0h)** · iter 4: synthesis rejected twice by codex; applied anyway
 - 2026-12-02T20:14:46 · iter 6 · **non-blocking (default: continue, after 0h)** · [thread T01: Robot-init is the weakest observed board family] iter 6: synthesis rejected twice by codex; applied anyway
+- 2026-12-02T21:14:27 · iter 8 · **non-blocking (default: continue, after 0h)** · [thread T02: Is the paraphrase command identifiable from text alone] iter 8: synthesis rejected twice by codex; applied anyway
+- 2026-12-02T21:15:54 · iter 14 · **non-blocking (default: continue, after 0h)** · [thread T04: Teacher-inherited behaviour under init shift] iter 14: synthesis rejected twice by codex; applied anyway
+- 2026-12-02T21:17:44 · iter 8 · **non-blocking (default: S1, after 0h)** · [thread T02: Is the paraphrase command identifiable from text alone] codex requests attention: Please flag E-0026 (the locked image-assisted model-reader panel) for queue review before execution because its required text-ambiguity labels point to an unrelated starting-pose experiment.

@@ -2,2731 +2,3901 @@
   {
     "id": 984,
     "stored_base": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+    "class_id": 985,
+    "lang_n": 1,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 985,
     "stored_base": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+    "class_id": 986,
+    "lang_n": 2,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 986,
     "stored_base": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+    "class_id": 987,
+    "lang_n": 3,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 987,
     "stored_base": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+    "class_id": 988,
+    "lang_n": 4,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 988,
     "stored_base": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+    "class_id": 989,
+    "lang_n": 5,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 989,
     "stored_base": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+    "class_id": 990,
+    "lang_n": 6,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 990,
     "stored_base": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+    "class_id": 991,
+    "lang_n": 7,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 991,
     "stored_base": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+    "class_id": 992,
+    "lang_n": 8,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 992,
     "stored_base": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+    "class_id": 993,
+    "lang_n": 9,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 993,
     "stored_base": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+    "class_id": 994,
+    "lang_n": 10,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 994,
     "stored_base": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+    "class_id": 995,
+    "lang_n": 11,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 995,
     "stored_base": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+    "class_id": 996,
+    "lang_n": 12,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 996,
     "stored_base": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+    "class_id": 997,
+    "lang_n": 13,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 997,
     "stored_base": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+    "class_id": 998,
+    "lang_n": 14,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 998,
     "stored_base": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+    "class_id": 999,
+    "lang_n": 15,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 999,
     "stored_base": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+    "class_id": 1000,
+    "lang_n": 18,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1000,
     "stored_base": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+    "class_id": 1001,
+    "lang_n": 19,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1001,
     "stored_base": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+    "class_id": 1002,
+    "lang_n": 20,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1002,
     "stored_base": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "in_panel": true,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+    "class_id": 1003,
+    "lang_n": 21,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1003,
     "stored_base": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+    "class_id": 1004,
+    "lang_n": 22,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1004,
     "stored_base": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+    "class_id": 1005,
+    "lang_n": 23,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1005,
     "stored_base": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+    "class_id": 1006,
+    "lang_n": 24,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1006,
     "stored_base": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+    "class_id": 1007,
+    "lang_n": 25,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1007,
     "stored_base": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+    "class_id": 1008,
+    "lang_n": 26,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1008,
     "stored_base": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+    "class_id": 1009,
+    "lang_n": 27,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1009,
     "stored_base": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "in_panel": true,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+    "class_id": 1010,
+    "lang_n": 28,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1010,
     "stored_base": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+    "class_id": 1011,
+    "lang_n": 30,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1011,
     "stored_base": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+    "class_id": 1012,
+    "lang_n": 31,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1012,
     "stored_base": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+    "class_id": 1013,
+    "lang_n": 32,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1013,
     "stored_base": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+    "class_id": 1014,
+    "lang_n": 33,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1014,
     "stored_base": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+    "class_id": 1015,
+    "lang_n": 34,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1015,
     "stored_base": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+    "class_id": 1016,
+    "lang_n": 36,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1016,
     "stored_base": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+    "class_id": 1017,
+    "lang_n": 37,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1017,
     "stored_base": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "in_panel": true,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+    "class_id": 1018,
+    "lang_n": 38,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1018,
     "stored_base": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+    "class_id": 1019,
+    "lang_n": 39,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1019,
     "stored_base": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+    "class_id": 1020,
+    "lang_n": 40,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1020,
     "stored_base": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+    "class_id": 1021,
+    "lang_n": 41,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1021,
     "stored_base": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+    "class_id": 1022,
+    "lang_n": 42,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1022,
     "stored_base": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+    "class_id": 1023,
+    "lang_n": 43,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1023,
     "stored_base": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+    "class_id": 1024,
+    "lang_n": 44,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1024,
     "stored_base": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+    "class_id": 1025,
+    "lang_n": 45,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1025,
     "stored_base": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+    "class_id": 1026,
+    "lang_n": 46,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1026,
     "stored_base": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+    "class_id": 1027,
+    "lang_n": 47,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1027,
     "stored_base": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+    "class_id": 1028,
+    "lang_n": 48,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1028,
     "stored_base": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+    "class_id": 1029,
+    "lang_n": 49,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1029,
     "stored_base": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+    "class_id": 1030,
+    "lang_n": 50,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1030,
     "stored_base": "pick up the black bowl next to the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the ramekin and place it on the plate",
+    "class_id": 1031,
+    "lang_n": 1,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1031,
     "stored_base": "pick up the black bowl next to the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the ramekin and place it on the plate",
+    "class_id": 1032,
+    "lang_n": 2,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1032,
     "stored_base": "pick up the black bowl next to the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the ramekin and place it on the plate",
+    "class_id": 1033,
+    "lang_n": 3,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1033,
     "stored_base": "pick up the black bowl next to the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the ramekin and place it on the plate",
-    "in_panel": true,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the ramekin and place it on the plate",
+    "class_id": 1034,
+    "lang_n": 5,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1034,
     "stored_base": "pick up the black bowl next to the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the ramekin and place it on the plate",
+    "class_id": 1035,
+    "lang_n": 6,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1035,
     "stored_base": "pick up the black bowl next to the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the ramekin and place it on the plate",
+    "class_id": 1036,
+    "lang_n": 7,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1036,
     "stored_base": "pick up the black bowl next to the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the ramekin and place it on the plate",
+    "class_id": 1037,
+    "lang_n": 8,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1037,
     "stored_base": "pick up the black bowl next to the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the ramekin and place it on the plate",
-    "in_panel": true,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the ramekin and place it on the plate",
+    "class_id": 1038,
+    "lang_n": 10,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1038,
     "stored_base": "pick up the black bowl next to the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the ramekin and place it on the plate",
+    "class_id": 1039,
+    "lang_n": 14,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1039,
     "stored_base": "pick up the black bowl next to the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the ramekin and place it on the plate",
+    "class_id": 1040,
+    "lang_n": 15,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1040,
     "stored_base": "pick up the black bowl next to the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the ramekin and place it on the plate",
+    "class_id": 1041,
+    "lang_n": 16,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1041,
     "stored_base": "pick up the black bowl next to the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the ramekin and place it on the plate",
-    "in_panel": true,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the ramekin and place it on the plate",
+    "class_id": 1042,
+    "lang_n": 18,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1042,
     "stored_base": "pick up the black bowl next to the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the ramekin and place it on the plate",
+    "class_id": 1043,
+    "lang_n": 20,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1043,
     "stored_base": "pick up the black bowl next to the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the ramekin and place it on the plate",
+    "class_id": 1044,
+    "lang_n": 21,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1044,
     "stored_base": "pick up the black bowl next to the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the ramekin and place it on the plate",
+    "class_id": 1045,
+    "lang_n": 24,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1045,
     "stored_base": "pick up the black bowl next to the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the ramekin and place it on the plate",
+    "class_id": 1046,
+    "lang_n": 25,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1046,
     "stored_base": "pick up the black bowl next to the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the ramekin and place it on the plate",
+    "class_id": 1047,
+    "lang_n": 26,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1047,
     "stored_base": "pick up the black bowl next to the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the ramekin and place it on the plate",
+    "class_id": 1048,
+    "lang_n": 27,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1048,
     "stored_base": "pick up the black bowl next to the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the ramekin and place it on the plate",
+    "class_id": 1049,
+    "lang_n": 28,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1049,
     "stored_base": "pick up the black bowl next to the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the ramekin and place it on the plate",
+    "class_id": 1050,
+    "lang_n": 29,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1050,
     "stored_base": "pick up the black bowl next to the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the ramekin and place it on the plate",
+    "class_id": 1051,
+    "lang_n": 30,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1051,
     "stored_base": "pick up the black bowl next to the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the ramekin and place it on the plate",
+    "class_id": 1052,
+    "lang_n": 32,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1052,
     "stored_base": "pick up the black bowl next to the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the ramekin and place it on the plate",
-    "in_panel": true,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the ramekin and place it on the plate",
+    "class_id": 1053,
+    "lang_n": 34,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1053,
     "stored_base": "pick up the black bowl next to the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the ramekin and place it on the plate",
-    "in_panel": true,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the ramekin and place it on the plate",
+    "class_id": 1054,
+    "lang_n": 36,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1054,
     "stored_base": "pick up the black bowl next to the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the ramekin and place it on the plate",
+    "class_id": 1055,
+    "lang_n": 40,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1055,
     "stored_base": "pick up the black bowl next to the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the ramekin and place it on the plate",
+    "class_id": 1056,
+    "lang_n": 41,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1056,
     "stored_base": "pick up the black bowl next to the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the ramekin and place it on the plate",
+    "class_id": 1057,
+    "lang_n": 44,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1057,
     "stored_base": "pick up the black bowl next to the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the ramekin and place it on the plate",
+    "class_id": 1058,
+    "lang_n": 45,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1058,
     "stored_base": "pick up the black bowl next to the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the ramekin and place it on the plate",
+    "class_id": 1059,
+    "lang_n": 46,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1059,
     "stored_base": "pick up the black bowl next to the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the ramekin and place it on the plate",
+    "class_id": 1060,
+    "lang_n": 47,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1060,
     "stored_base": "pick up the black bowl next to the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the ramekin and place it on the plate",
+    "class_id": 1061,
+    "lang_n": 49,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1061,
     "stored_base": "pick up the black bowl next to the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the ramekin and place it on the plate",
+    "class_id": 1062,
+    "lang_n": 50,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1062,
     "stored_base": "pick up the black bowl from table center and place it on the plate",
-    "bddl_true_source": "pick up the black bowl from table center and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl from table center and place it on the plate",
+    "class_id": 1063,
+    "lang_n": 1,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1063,
     "stored_base": "pick up the black bowl from table center and place it on the plate",
-    "bddl_true_source": "pick up the black bowl from table center and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl from table center and place it on the plate",
+    "class_id": 1064,
+    "lang_n": 4,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1064,
     "stored_base": "pick up the black bowl from table center and place it on the plate",
-    "bddl_true_source": "pick up the black bowl from table center and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl from table center and place it on the plate",
+    "class_id": 1065,
+    "lang_n": 6,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1065,
     "stored_base": "pick up the black bowl from table center and place it on the plate",
-    "bddl_true_source": "pick up the black bowl from table center and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl from table center and place it on the plate",
+    "class_id": 1066,
+    "lang_n": 7,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1066,
     "stored_base": "pick up the black bowl from table center and place it on the plate",
-    "bddl_true_source": "pick up the black bowl from table center and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl from table center and place it on the plate",
+    "class_id": 1067,
+    "lang_n": 8,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1067,
     "stored_base": "pick up the black bowl from table center and place it on the plate",
-    "bddl_true_source": "pick up the black bowl from table center and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl from table center and place it on the plate",
+    "class_id": 1068,
+    "lang_n": 10,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1068,
     "stored_base": "pick up the black bowl from table center and place it on the plate",
-    "bddl_true_source": "pick up the black bowl from table center and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl from table center and place it on the plate",
+    "class_id": 1069,
+    "lang_n": 11,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1069,
     "stored_base": "pick up the black bowl from table center and place it on the plate",
-    "bddl_true_source": "pick up the black bowl from table center and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl from table center and place it on the plate",
+    "class_id": 1070,
+    "lang_n": 12,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1070,
     "stored_base": "pick up the black bowl from table center and place it on the plate",
-    "bddl_true_source": "pick up the black bowl from table center and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl from table center and place it on the plate",
+    "class_id": 1071,
+    "lang_n": 16,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1071,
     "stored_base": "pick up the black bowl from table center and place it on the plate",
-    "bddl_true_source": "pick up the black bowl from table center and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl from table center and place it on the plate",
+    "class_id": 1072,
+    "lang_n": 17,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1072,
     "stored_base": "pick up the black bowl from table center and place it on the plate",
-    "bddl_true_source": "pick up the black bowl from table center and place it on the plate",
-    "in_panel": true,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl from table center and place it on the plate",
+    "class_id": 1073,
+    "lang_n": 20,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1073,
     "stored_base": "pick up the black bowl from table center and place it on the plate",
-    "bddl_true_source": "pick up the black bowl from table center and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl from table center and place it on the plate",
+    "class_id": 1074,
+    "lang_n": 21,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1074,
     "stored_base": "pick up the black bowl from table center and place it on the plate",
-    "bddl_true_source": "pick up the black bowl from table center and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl from table center and place it on the plate",
+    "class_id": 1075,
+    "lang_n": 22,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1075,
     "stored_base": "pick up the black bowl from table center and place it on the plate",
-    "bddl_true_source": "pick up the black bowl from table center and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl from table center and place it on the plate",
+    "class_id": 1076,
+    "lang_n": 23,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1076,
     "stored_base": "pick up the black bowl from table center and place it on the plate",
-    "bddl_true_source": "pick up the black bowl from table center and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl from table center and place it on the plate",
+    "class_id": 1077,
+    "lang_n": 25,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1077,
     "stored_base": "pick up the black bowl from table center and place it on the plate",
-    "bddl_true_source": "pick up the black bowl from table center and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl from table center and place it on the plate",
+    "class_id": 1078,
+    "lang_n": 26,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1078,
     "stored_base": "pick up the black bowl from table center and place it on the plate",
-    "bddl_true_source": "pick up the black bowl from table center and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl from table center and place it on the plate",
+    "class_id": 1079,
+    "lang_n": 31,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1079,
     "stored_base": "pick up the black bowl from table center and place it on the plate",
-    "bddl_true_source": "pick up the black bowl from table center and place it on the plate",
-    "in_panel": true,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl from table center and place it on the plate",
+    "class_id": 1080,
+    "lang_n": 32,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1080,
     "stored_base": "pick up the black bowl from table center and place it on the plate",
-    "bddl_true_source": "pick up the black bowl from table center and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl from table center and place it on the plate",
+    "class_id": 1081,
+    "lang_n": 33,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1081,
     "stored_base": "pick up the black bowl from table center and place it on the plate",
-    "bddl_true_source": "pick up the black bowl from table center and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl from table center and place it on the plate",
+    "class_id": 1082,
+    "lang_n": 35,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1082,
     "stored_base": "pick up the black bowl from table center and place it on the plate",
-    "bddl_true_source": "pick up the black bowl from table center and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl from table center and place it on the plate",
+    "class_id": 1083,
+    "lang_n": 37,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1083,
     "stored_base": "pick up the black bowl from table center and place it on the plate",
-    "bddl_true_source": "pick up the black bowl from table center and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl from table center and place it on the plate",
+    "class_id": 1084,
+    "lang_n": 39,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1084,
     "stored_base": "pick up the black bowl from table center and place it on the plate",
-    "bddl_true_source": "pick up the black bowl from table center and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl from table center and place it on the plate",
+    "class_id": 1085,
+    "lang_n": 40,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1085,
     "stored_base": "pick up the black bowl from table center and place it on the plate",
-    "bddl_true_source": "pick up the black bowl from table center and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl from table center and place it on the plate",
+    "class_id": 1086,
+    "lang_n": 41,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1086,
     "stored_base": "pick up the black bowl from table center and place it on the plate",
-    "bddl_true_source": "pick up the black bowl from table center and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl from table center and place it on the plate",
+    "class_id": 1087,
+    "lang_n": 42,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1087,
     "stored_base": "pick up the black bowl from table center and place it on the plate",
-    "bddl_true_source": "pick up the black bowl from table center and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl from table center and place it on the plate",
+    "class_id": 1088,
+    "lang_n": 43,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1088,
     "stored_base": "pick up the black bowl from table center and place it on the plate",
-    "bddl_true_source": "pick up the black bowl from table center and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl from table center and place it on the plate",
+    "class_id": 1089,
+    "lang_n": 48,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1089,
     "stored_base": "pick up the black bowl from table center and place it on the plate",
-    "bddl_true_source": "pick up the black bowl from table center and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl from table center and place it on the plate",
+    "class_id": 1090,
+    "lang_n": 49,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1090,
     "stored_base": "pick up the black bowl on the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the cookie box and place it on the plate",
+    "class_id": 1091,
+    "lang_n": 1,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1091,
     "stored_base": "pick up the black bowl on the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the cookie box and place it on the plate",
+    "class_id": 1092,
+    "lang_n": 2,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1092,
     "stored_base": "pick up the black bowl on the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the cookie box and place it on the plate",
+    "class_id": 1093,
+    "lang_n": 3,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1093,
     "stored_base": "pick up the black bowl on the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the cookie box and place it on the plate",
+    "class_id": 1094,
+    "lang_n": 4,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1094,
     "stored_base": "pick up the black bowl on the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the cookie box and place it on the plate",
+    "class_id": 1095,
+    "lang_n": 5,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1095,
     "stored_base": "pick up the black bowl on the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the cookie box and place it on the plate",
+    "class_id": 1096,
+    "lang_n": 6,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1096,
     "stored_base": "pick up the black bowl on the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the cookie box and place it on the plate",
+    "class_id": 1097,
+    "lang_n": 7,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1097,
     "stored_base": "pick up the black bowl on the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the cookie box and place it on the plate",
+    "class_id": 1098,
+    "lang_n": 8,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1098,
     "stored_base": "pick up the black bowl on the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the cookie box and place it on the plate",
+    "class_id": 1099,
+    "lang_n": 10,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1099,
     "stored_base": "pick up the black bowl on the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the cookie box and place it on the plate",
-    "in_panel": true,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the cookie box and place it on the plate",
+    "class_id": 1100,
+    "lang_n": 12,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1100,
     "stored_base": "pick up the black bowl on the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the cookie box and place it on the plate",
+    "class_id": 1101,
+    "lang_n": 14,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1101,
     "stored_base": "pick up the black bowl on the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the cookie box and place it on the plate",
+    "class_id": 1102,
+    "lang_n": 16,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1102,
     "stored_base": "pick up the black bowl on the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the cookie box and place it on the plate",
+    "class_id": 1103,
+    "lang_n": 17,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1103,
     "stored_base": "pick up the black bowl on the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the cookie box and place it on the plate",
+    "class_id": 1104,
+    "lang_n": 18,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1104,
     "stored_base": "pick up the black bowl on the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the cookie box and place it on the plate",
+    "class_id": 1105,
+    "lang_n": 19,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1105,
     "stored_base": "pick up the black bowl on the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the cookie box and place it on the plate",
+    "class_id": 1106,
+    "lang_n": 20,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1106,
     "stored_base": "pick up the black bowl on the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the cookie box and place it on the plate",
+    "class_id": 1107,
+    "lang_n": 22,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1107,
     "stored_base": "pick up the black bowl on the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the cookie box and place it on the plate",
+    "class_id": 1108,
+    "lang_n": 23,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1108,
     "stored_base": "pick up the black bowl on the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the cookie box and place it on the plate",
+    "class_id": 1109,
+    "lang_n": 24,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1109,
     "stored_base": "pick up the black bowl on the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the cookie box and place it on the plate",
+    "class_id": 1110,
+    "lang_n": 25,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1110,
     "stored_base": "pick up the black bowl on the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the cookie box and place it on the plate",
+    "class_id": 1111,
+    "lang_n": 26,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1111,
     "stored_base": "pick up the black bowl on the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the cookie box and place it on the plate",
+    "class_id": 1112,
+    "lang_n": 27,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1112,
     "stored_base": "pick up the black bowl on the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the cookie box and place it on the plate",
+    "class_id": 1113,
+    "lang_n": 29,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1113,
     "stored_base": "pick up the black bowl on the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the cookie box and place it on the plate",
+    "class_id": 1114,
+    "lang_n": 30,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1114,
     "stored_base": "pick up the black bowl on the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the cookie box and place it on the plate",
+    "class_id": 1115,
+    "lang_n": 31,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1115,
     "stored_base": "pick up the black bowl on the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the cookie box and place it on the plate",
+    "class_id": 1116,
+    "lang_n": 32,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1116,
     "stored_base": "pick up the black bowl on the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the cookie box and place it on the plate",
+    "class_id": 1117,
+    "lang_n": 33,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1117,
     "stored_base": "pick up the black bowl on the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the cookie box and place it on the plate",
+    "class_id": 1118,
+    "lang_n": 34,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1118,
     "stored_base": "pick up the black bowl on the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the cookie box and place it on the plate",
+    "class_id": 1119,
+    "lang_n": 36,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1119,
     "stored_base": "pick up the black bowl on the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the cookie box and place it on the plate",
-    "in_panel": true,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the cookie box and place it on the plate",
+    "class_id": 1120,
+    "lang_n": 37,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1120,
     "stored_base": "pick up the black bowl on the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the cookie box and place it on the plate",
+    "class_id": 1121,
+    "lang_n": 38,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1121,
     "stored_base": "pick up the black bowl on the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the cookie box and place it on the plate",
+    "class_id": 1122,
+    "lang_n": 39,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1122,
     "stored_base": "pick up the black bowl on the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the cookie box and place it on the plate",
+    "class_id": 1123,
+    "lang_n": 40,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1123,
     "stored_base": "pick up the black bowl on the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the cookie box and place it on the plate",
+    "class_id": 1124,
+    "lang_n": 41,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1124,
     "stored_base": "pick up the black bowl on the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the cookie box and place it on the plate",
+    "class_id": 1125,
+    "lang_n": 42,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1125,
     "stored_base": "pick up the black bowl on the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the cookie box and place it on the plate",
+    "class_id": 1126,
+    "lang_n": 43,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1126,
     "stored_base": "pick up the black bowl on the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the cookie box and place it on the plate",
+    "class_id": 1127,
+    "lang_n": 44,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1127,
     "stored_base": "pick up the black bowl on the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the cookie box and place it on the plate",
+    "class_id": 1128,
+    "lang_n": 45,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1128,
     "stored_base": "pick up the black bowl on the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the cookie box and place it on the plate",
+    "class_id": 1129,
+    "lang_n": 46,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1129,
     "stored_base": "pick up the black bowl on the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the cookie box and place it on the plate",
+    "class_id": 1130,
+    "lang_n": 47,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1130,
     "stored_base": "pick up the black bowl on the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the cookie box and place it on the plate",
+    "class_id": 1131,
+    "lang_n": 48,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1131,
     "stored_base": "pick up the black bowl on the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the cookie box and place it on the plate",
+    "class_id": 1132,
+    "lang_n": 49,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1132,
     "stored_base": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+    "class_id": 1133,
+    "lang_n": 1,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1133,
     "stored_base": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+    "class_id": 1134,
+    "lang_n": 2,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1134,
     "stored_base": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+    "class_id": 1135,
+    "lang_n": 5,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1135,
     "stored_base": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+    "class_id": 1136,
+    "lang_n": 7,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1136,
     "stored_base": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+    "class_id": 1137,
+    "lang_n": 8,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1137,
     "stored_base": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+    "class_id": 1138,
+    "lang_n": 9,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1138,
     "stored_base": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+    "class_id": 1139,
+    "lang_n": 10,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1139,
     "stored_base": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+    "class_id": 1140,
+    "lang_n": 11,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1140,
     "stored_base": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+    "class_id": 1141,
+    "lang_n": 12,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1141,
     "stored_base": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+    "class_id": 1142,
+    "lang_n": 13,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1142,
     "stored_base": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+    "class_id": 1143,
+    "lang_n": 15,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1143,
     "stored_base": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+    "class_id": 1144,
+    "lang_n": 17,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1144,
     "stored_base": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+    "class_id": 1145,
+    "lang_n": 18,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1145,
     "stored_base": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+    "class_id": 1146,
+    "lang_n": 19,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1146,
     "stored_base": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+    "class_id": 1147,
+    "lang_n": 20,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1147,
     "stored_base": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+    "class_id": 1148,
+    "lang_n": 21,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1148,
     "stored_base": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+    "class_id": 1149,
+    "lang_n": 24,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1149,
     "stored_base": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+    "class_id": 1150,
+    "lang_n": 25,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1150,
     "stored_base": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+    "class_id": 1151,
+    "lang_n": 27,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1151,
     "stored_base": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "in_panel": true,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+    "class_id": 1152,
+    "lang_n": 28,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1152,
     "stored_base": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+    "class_id": 1153,
+    "lang_n": 29,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1153,
     "stored_base": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+    "class_id": 1154,
+    "lang_n": 30,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1154,
     "stored_base": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+    "class_id": 1155,
+    "lang_n": 31,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1155,
     "stored_base": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+    "class_id": 1156,
+    "lang_n": 33,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1156,
     "stored_base": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+    "class_id": 1157,
+    "lang_n": 35,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1157,
     "stored_base": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+    "class_id": 1158,
+    "lang_n": 36,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1158,
     "stored_base": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+    "class_id": 1159,
+    "lang_n": 37,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1159,
     "stored_base": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+    "class_id": 1160,
+    "lang_n": 38,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1160,
     "stored_base": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+    "class_id": 1161,
+    "lang_n": 39,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1161,
     "stored_base": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+    "class_id": 1162,
+    "lang_n": 40,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1162,
     "stored_base": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+    "class_id": 1163,
+    "lang_n": 41,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1163,
     "stored_base": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+    "class_id": 1164,
+    "lang_n": 43,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1164,
     "stored_base": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+    "class_id": 1165,
+    "lang_n": 44,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1165,
     "stored_base": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "in_panel": true,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+    "class_id": 1166,
+    "lang_n": 45,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1166,
     "stored_base": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+    "class_id": 1167,
+    "lang_n": 46,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1167,
     "stored_base": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+    "class_id": 1168,
+    "lang_n": 48,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1168,
     "stored_base": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+    "class_id": 1169,
+    "lang_n": 49,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1169,
     "stored_base": "pick up the black bowl on the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the ramekin and place it on the plate",
+    "class_id": 1170,
+    "lang_n": 1,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1170,
     "stored_base": "pick up the black bowl on the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the ramekin and place it on the plate",
+    "class_id": 1171,
+    "lang_n": 2,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1171,
     "stored_base": "pick up the black bowl on the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the ramekin and place it on the plate",
+    "class_id": 1172,
+    "lang_n": 6,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1172,
     "stored_base": "pick up the black bowl on the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the ramekin and place it on the plate",
-    "in_panel": true,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the ramekin and place it on the plate",
+    "class_id": 1173,
+    "lang_n": 8,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1173,
     "stored_base": "pick up the black bowl on the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the ramekin and place it on the plate",
+    "class_id": 1174,
+    "lang_n": 10,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1174,
     "stored_base": "pick up the black bowl on the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the ramekin and place it on the plate",
+    "class_id": 1175,
+    "lang_n": 13,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1175,
     "stored_base": "pick up the black bowl on the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the ramekin and place it on the plate",
+    "class_id": 1176,
+    "lang_n": 14,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1176,
     "stored_base": "pick up the black bowl on the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the ramekin and place it on the plate",
+    "class_id": 1177,
+    "lang_n": 15,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1177,
     "stored_base": "pick up the black bowl on the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the ramekin and place it on the plate",
+    "class_id": 1178,
+    "lang_n": 16,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1178,
     "stored_base": "pick up the black bowl on the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the ramekin and place it on the plate",
+    "class_id": 1179,
+    "lang_n": 18,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1179,
     "stored_base": "pick up the black bowl on the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the ramekin and place it on the plate",
+    "class_id": 1180,
+    "lang_n": 19,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1180,
     "stored_base": "pick up the black bowl on the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the ramekin and place it on the plate",
+    "class_id": 1181,
+    "lang_n": 20,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1181,
     "stored_base": "pick up the black bowl on the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the ramekin and place it on the plate",
+    "class_id": 1182,
+    "lang_n": 21,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1182,
     "stored_base": "pick up the black bowl on the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the ramekin and place it on the plate",
-    "in_panel": true,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the ramekin and place it on the plate",
+    "class_id": 1183,
+    "lang_n": 23,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1183,
     "stored_base": "pick up the black bowl on the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the ramekin and place it on the plate",
+    "class_id": 1184,
+    "lang_n": 25,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1184,
     "stored_base": "pick up the black bowl on the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the ramekin and place it on the plate",
+    "class_id": 1185,
+    "lang_n": 26,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1185,
     "stored_base": "pick up the black bowl on the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the ramekin and place it on the plate",
+    "class_id": 1186,
+    "lang_n": 27,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1186,
     "stored_base": "pick up the black bowl on the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the ramekin and place it on the plate",
+    "class_id": 1187,
+    "lang_n": 28,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1187,
     "stored_base": "pick up the black bowl on the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the ramekin and place it on the plate",
+    "class_id": 1188,
+    "lang_n": 29,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1188,
     "stored_base": "pick up the black bowl on the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the ramekin and place it on the plate",
+    "class_id": 1189,
+    "lang_n": 30,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1189,
     "stored_base": "pick up the black bowl on the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the ramekin and place it on the plate",
-    "in_panel": true,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the ramekin and place it on the plate",
+    "class_id": 1190,
+    "lang_n": 31,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1190,
     "stored_base": "pick up the black bowl on the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the ramekin and place it on the plate",
+    "class_id": 1191,
+    "lang_n": 32,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1191,
     "stored_base": "pick up the black bowl on the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the ramekin and place it on the plate",
+    "class_id": 1192,
+    "lang_n": 34,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1192,
     "stored_base": "pick up the black bowl on the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the ramekin and place it on the plate",
+    "class_id": 1193,
+    "lang_n": 35,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1193,
     "stored_base": "pick up the black bowl on the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the ramekin and place it on the plate",
+    "class_id": 1194,
+    "lang_n": 36,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1194,
     "stored_base": "pick up the black bowl on the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the ramekin and place it on the plate",
+    "class_id": 1195,
+    "lang_n": 38,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1195,
     "stored_base": "pick up the black bowl on the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the ramekin and place it on the plate",
+    "class_id": 1196,
+    "lang_n": 42,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1196,
     "stored_base": "pick up the black bowl on the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the ramekin and place it on the plate",
+    "class_id": 1197,
+    "lang_n": 44,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1197,
     "stored_base": "pick up the black bowl on the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the ramekin and place it on the plate",
+    "class_id": 1198,
+    "lang_n": 46,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1198,
     "stored_base": "pick up the black bowl on the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the ramekin and place it on the plate",
+    "class_id": 1199,
+    "lang_n": 48,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1199,
     "stored_base": "pick up the black bowl on the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the ramekin and place it on the plate",
+    "class_id": 1200,
+    "lang_n": 49,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1200,
     "stored_base": "pick up the black bowl on the ramekin and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the ramekin and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the ramekin and place it on the plate",
+    "class_id": 1201,
+    "lang_n": 50,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1201,
     "stored_base": "pick up the black bowl next to the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the cookie box and place it on the plate",
+    "class_id": 1202,
+    "lang_n": 1,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1202,
     "stored_base": "pick up the black bowl next to the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the cookie box and place it on the plate",
+    "class_id": 1203,
+    "lang_n": 2,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1203,
     "stored_base": "pick up the black bowl next to the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the cookie box and place it on the plate",
+    "class_id": 1204,
+    "lang_n": 4,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1204,
     "stored_base": "pick up the black bowl next to the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the cookie box and place it on the plate",
+    "class_id": 1205,
+    "lang_n": 5,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1205,
     "stored_base": "pick up the black bowl next to the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the cookie box and place it on the plate",
+    "class_id": 1206,
+    "lang_n": 6,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1206,
     "stored_base": "pick up the black bowl next to the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the cookie box and place it on the plate",
+    "class_id": 1207,
+    "lang_n": 7,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1207,
     "stored_base": "pick up the black bowl next to the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the cookie box and place it on the plate",
+    "class_id": 1208,
+    "lang_n": 9,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1208,
     "stored_base": "pick up the black bowl next to the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the cookie box and place it on the plate",
-    "in_panel": true,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the cookie box and place it on the plate",
+    "class_id": 1209,
+    "lang_n": 10,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1209,
     "stored_base": "pick up the black bowl next to the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the cookie box and place it on the plate",
+    "class_id": 1210,
+    "lang_n": 11,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1210,
     "stored_base": "pick up the black bowl next to the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the cookie box and place it on the plate",
+    "class_id": 1211,
+    "lang_n": 12,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1211,
     "stored_base": "pick up the black bowl next to the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the cookie box and place it on the plate",
+    "class_id": 1212,
+    "lang_n": 13,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1212,
     "stored_base": "pick up the black bowl next to the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the cookie box and place it on the plate",
+    "class_id": 1213,
+    "lang_n": 14,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1213,
     "stored_base": "pick up the black bowl next to the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the cookie box and place it on the plate",
+    "class_id": 1214,
+    "lang_n": 15,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1214,
     "stored_base": "pick up the black bowl next to the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the cookie box and place it on the plate",
-    "in_panel": true,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the cookie box and place it on the plate",
+    "class_id": 1215,
+    "lang_n": 16,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1215,
     "stored_base": "pick up the black bowl next to the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the cookie box and place it on the plate",
+    "class_id": 1216,
+    "lang_n": 17,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1216,
     "stored_base": "pick up the black bowl next to the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the cookie box and place it on the plate",
+    "class_id": 1217,
+    "lang_n": 18,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1217,
     "stored_base": "pick up the black bowl next to the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the cookie box and place it on the plate",
+    "class_id": 1218,
+    "lang_n": 19,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1218,
     "stored_base": "pick up the black bowl next to the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the cookie box and place it on the plate",
+    "class_id": 1219,
+    "lang_n": 20,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1219,
     "stored_base": "pick up the black bowl next to the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the cookie box and place it on the plate",
+    "class_id": 1220,
+    "lang_n": 21,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1220,
     "stored_base": "pick up the black bowl next to the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the cookie box and place it on the plate",
+    "class_id": 1221,
+    "lang_n": 22,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1221,
     "stored_base": "pick up the black bowl next to the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the cookie box and place it on the plate",
+    "class_id": 1222,
+    "lang_n": 23,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1222,
     "stored_base": "pick up the black bowl next to the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the cookie box and place it on the plate",
+    "class_id": 1223,
+    "lang_n": 24,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1223,
     "stored_base": "pick up the black bowl next to the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the cookie box and place it on the plate",
+    "class_id": 1224,
+    "lang_n": 25,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1224,
     "stored_base": "pick up the black bowl next to the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the cookie box and place it on the plate",
+    "class_id": 1225,
+    "lang_n": 26,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1225,
     "stored_base": "pick up the black bowl next to the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the cookie box and place it on the plate",
+    "class_id": 1226,
+    "lang_n": 27,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1226,
     "stored_base": "pick up the black bowl next to the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the cookie box and place it on the plate",
+    "class_id": 1227,
+    "lang_n": 28,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1227,
     "stored_base": "pick up the black bowl next to the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the cookie box and place it on the plate",
+    "class_id": 1228,
+    "lang_n": 29,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1228,
     "stored_base": "pick up the black bowl next to the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the cookie box and place it on the plate",
+    "class_id": 1229,
+    "lang_n": 30,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1229,
     "stored_base": "pick up the black bowl next to the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the cookie box and place it on the plate",
-    "in_panel": true,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the cookie box and place it on the plate",
+    "class_id": 1230,
+    "lang_n": 31,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1230,
     "stored_base": "pick up the black bowl next to the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the cookie box and place it on the plate",
+    "class_id": 1231,
+    "lang_n": 32,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1231,
     "stored_base": "pick up the black bowl next to the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the cookie box and place it on the plate",
+    "class_id": 1232,
+    "lang_n": 33,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1232,
     "stored_base": "pick up the black bowl next to the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the cookie box and place it on the plate",
+    "class_id": 1233,
+    "lang_n": 34,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1233,
     "stored_base": "pick up the black bowl next to the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the cookie box and place it on the plate",
+    "class_id": 1234,
+    "lang_n": 35,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1234,
     "stored_base": "pick up the black bowl next to the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the cookie box and place it on the plate",
+    "class_id": 1235,
+    "lang_n": 36,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1235,
     "stored_base": "pick up the black bowl next to the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the cookie box and place it on the plate",
+    "class_id": 1236,
+    "lang_n": 37,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1236,
     "stored_base": "pick up the black bowl next to the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the cookie box and place it on the plate",
+    "class_id": 1237,
+    "lang_n": 38,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1237,
     "stored_base": "pick up the black bowl next to the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the cookie box and place it on the plate",
+    "class_id": 1238,
+    "lang_n": 39,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1238,
     "stored_base": "pick up the black bowl next to the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the cookie box and place it on the plate",
+    "class_id": 1239,
+    "lang_n": 40,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1239,
     "stored_base": "pick up the black bowl next to the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the cookie box and place it on the plate",
+    "class_id": 1240,
+    "lang_n": 41,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1240,
     "stored_base": "pick up the black bowl next to the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the cookie box and place it on the plate",
+    "class_id": 1241,
+    "lang_n": 42,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1241,
     "stored_base": "pick up the black bowl next to the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the cookie box and place it on the plate",
+    "class_id": 1242,
+    "lang_n": 43,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1242,
     "stored_base": "pick up the black bowl next to the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the cookie box and place it on the plate",
+    "class_id": 1243,
+    "lang_n": 44,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1243,
     "stored_base": "pick up the black bowl next to the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the cookie box and place it on the plate",
+    "class_id": 1244,
+    "lang_n": 45,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1244,
     "stored_base": "pick up the black bowl next to the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the cookie box and place it on the plate",
+    "class_id": 1245,
+    "lang_n": 46,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1245,
     "stored_base": "pick up the black bowl next to the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the cookie box and place it on the plate",
+    "class_id": 1246,
+    "lang_n": 47,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1246,
     "stored_base": "pick up the black bowl next to the cookie box and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the cookie box and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the cookie box and place it on the plate",
+    "class_id": 1247,
+    "lang_n": 48,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1247,
     "stored_base": "pick up the black bowl on the stove and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the stove and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the stove and place it on the plate",
+    "class_id": 1248,
+    "lang_n": 1,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1248,
     "stored_base": "pick up the black bowl on the stove and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the stove and place it on the plate",
-    "in_panel": true,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the stove and place it on the plate",
+    "class_id": 1249,
+    "lang_n": 2,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1249,
     "stored_base": "pick up the black bowl on the stove and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the stove and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the stove and place it on the plate",
+    "class_id": 1250,
+    "lang_n": 3,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1250,
     "stored_base": "pick up the black bowl on the stove and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the stove and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the stove and place it on the plate",
+    "class_id": 1251,
+    "lang_n": 5,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1251,
     "stored_base": "pick up the black bowl on the stove and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the stove and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the stove and place it on the plate",
+    "class_id": 1252,
+    "lang_n": 6,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1252,
     "stored_base": "pick up the black bowl on the stove and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the stove and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the stove and place it on the plate",
+    "class_id": 1253,
+    "lang_n": 7,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1253,
     "stored_base": "pick up the black bowl on the stove and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the stove and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the stove and place it on the plate",
+    "class_id": 1254,
+    "lang_n": 10,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1254,
     "stored_base": "pick up the black bowl on the stove and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the stove and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the stove and place it on the plate",
+    "class_id": 1255,
+    "lang_n": 11,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1255,
     "stored_base": "pick up the black bowl on the stove and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the stove and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the stove and place it on the plate",
+    "class_id": 1256,
+    "lang_n": 12,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1256,
     "stored_base": "pick up the black bowl on the stove and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the stove and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the stove and place it on the plate",
+    "class_id": 1257,
+    "lang_n": 13,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1257,
     "stored_base": "pick up the black bowl on the stove and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the stove and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the stove and place it on the plate",
+    "class_id": 1258,
+    "lang_n": 14,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1258,
     "stored_base": "pick up the black bowl on the stove and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the stove and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the stove and place it on the plate",
+    "class_id": 1259,
+    "lang_n": 15,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1259,
     "stored_base": "pick up the black bowl on the stove and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the stove and place it on the plate",
-    "in_panel": true,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the stove and place it on the plate",
+    "class_id": 1260,
+    "lang_n": 16,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1260,
     "stored_base": "pick up the black bowl on the stove and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the stove and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the stove and place it on the plate",
+    "class_id": 1261,
+    "lang_n": 17,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1261,
     "stored_base": "pick up the black bowl on the stove and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the stove and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the stove and place it on the plate",
+    "class_id": 1262,
+    "lang_n": 18,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1262,
     "stored_base": "pick up the black bowl on the stove and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the stove and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the stove and place it on the plate",
+    "class_id": 1263,
+    "lang_n": 19,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1263,
     "stored_base": "pick up the black bowl on the stove and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the stove and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the stove and place it on the plate",
+    "class_id": 1264,
+    "lang_n": 21,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1264,
     "stored_base": "pick up the black bowl on the stove and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the stove and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the stove and place it on the plate",
+    "class_id": 1265,
+    "lang_n": 23,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1265,
     "stored_base": "pick up the black bowl on the stove and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the stove and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the stove and place it on the plate",
+    "class_id": 1266,
+    "lang_n": 25,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1266,
     "stored_base": "pick up the black bowl on the stove and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the stove and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the stove and place it on the plate",
+    "class_id": 1267,
+    "lang_n": 26,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1267,
     "stored_base": "pick up the black bowl on the stove and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the stove and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the stove and place it on the plate",
+    "class_id": 1268,
+    "lang_n": 27,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1268,
     "stored_base": "pick up the black bowl on the stove and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the stove and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the stove and place it on the plate",
+    "class_id": 1269,
+    "lang_n": 29,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1269,
     "stored_base": "pick up the black bowl on the stove and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the stove and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the stove and place it on the plate",
+    "class_id": 1270,
+    "lang_n": 30,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1270,
     "stored_base": "pick up the black bowl on the stove and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the stove and place it on the plate",
-    "in_panel": true,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the stove and place it on the plate",
+    "class_id": 1271,
+    "lang_n": 33,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1271,
     "stored_base": "pick up the black bowl on the stove and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the stove and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the stove and place it on the plate",
+    "class_id": 1272,
+    "lang_n": 36,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1272,
     "stored_base": "pick up the black bowl on the stove and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the stove and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the stove and place it on the plate",
+    "class_id": 1273,
+    "lang_n": 38,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1273,
     "stored_base": "pick up the black bowl on the stove and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the stove and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the stove and place it on the plate",
+    "class_id": 1274,
+    "lang_n": 41,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1274,
     "stored_base": "pick up the black bowl on the stove and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the stove and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the stove and place it on the plate",
+    "class_id": 1275,
+    "lang_n": 42,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1275,
     "stored_base": "pick up the black bowl on the stove and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the stove and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the stove and place it on the plate",
+    "class_id": 1276,
+    "lang_n": 43,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1276,
     "stored_base": "pick up the black bowl on the stove and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the stove and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the stove and place it on the plate",
+    "class_id": 1277,
+    "lang_n": 44,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1277,
     "stored_base": "pick up the black bowl on the stove and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the stove and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the stove and place it on the plate",
+    "class_id": 1278,
+    "lang_n": 46,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1278,
     "stored_base": "pick up the black bowl on the stove and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the stove and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the stove and place it on the plate",
+    "class_id": 1279,
+    "lang_n": 47,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1279,
     "stored_base": "pick up the black bowl on the stove and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the stove and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the stove and place it on the plate",
+    "class_id": 1280,
+    "lang_n": 48,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1280,
     "stored_base": "pick up the black bowl on the stove and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the stove and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the stove and place it on the plate",
+    "class_id": 1281,
+    "lang_n": 49,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1281,
     "stored_base": "pick up the black bowl on the stove and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the stove and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the stove and place it on the plate",
+    "class_id": 1282,
+    "lang_n": 50,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1282,
     "stored_base": "pick up the black bowl next to the plate and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the plate and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the plate and place it on the plate",
+    "class_id": 1283,
+    "lang_n": 1,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1283,
     "stored_base": "pick up the black bowl next to the plate and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the plate and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the plate and place it on the plate",
+    "class_id": 1284,
+    "lang_n": 2,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1284,
     "stored_base": "pick up the black bowl next to the plate and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the plate and place it on the plate",
-    "in_panel": true,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the plate and place it on the plate",
+    "class_id": 1285,
+    "lang_n": 3,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1285,
     "stored_base": "pick up the black bowl next to the plate and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the plate and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the plate and place it on the plate",
+    "class_id": 1286,
+    "lang_n": 4,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1286,
     "stored_base": "pick up the black bowl next to the plate and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the plate and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the plate and place it on the plate",
+    "class_id": 1287,
+    "lang_n": 5,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1287,
     "stored_base": "pick up the black bowl next to the plate and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the plate and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the plate and place it on the plate",
+    "class_id": 1288,
+    "lang_n": 6,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1288,
     "stored_base": "pick up the black bowl next to the plate and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the plate and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the plate and place it on the plate",
+    "class_id": 1289,
+    "lang_n": 7,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1289,
     "stored_base": "pick up the black bowl next to the plate and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the plate and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the plate and place it on the plate",
+    "class_id": 1290,
+    "lang_n": 8,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1290,
     "stored_base": "pick up the black bowl next to the plate and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the plate and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the plate and place it on the plate",
+    "class_id": 1291,
+    "lang_n": 9,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1291,
     "stored_base": "pick up the black bowl next to the plate and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the plate and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the plate and place it on the plate",
+    "class_id": 1292,
+    "lang_n": 10,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1292,
     "stored_base": "pick up the black bowl next to the plate and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the plate and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the plate and place it on the plate",
+    "class_id": 1293,
+    "lang_n": 12,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1293,
     "stored_base": "pick up the black bowl next to the plate and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the plate and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the plate and place it on the plate",
+    "class_id": 1294,
+    "lang_n": 13,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1294,
     "stored_base": "pick up the black bowl next to the plate and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the plate and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the plate and place it on the plate",
+    "class_id": 1295,
+    "lang_n": 14,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1295,
     "stored_base": "pick up the black bowl next to the plate and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the plate and place it on the plate",
-    "in_panel": true,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the plate and place it on the plate",
+    "class_id": 1296,
+    "lang_n": 15,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1296,
     "stored_base": "pick up the black bowl next to the plate and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the plate and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the plate and place it on the plate",
+    "class_id": 1297,
+    "lang_n": 16,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1297,
     "stored_base": "pick up the black bowl next to the plate and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the plate and place it on the plate",
-    "in_panel": true,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the plate and place it on the plate",
+    "class_id": 1298,
+    "lang_n": 17,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1298,
     "stored_base": "pick up the black bowl next to the plate and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the plate and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the plate and place it on the plate",
+    "class_id": 1299,
+    "lang_n": 18,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1299,
     "stored_base": "pick up the black bowl next to the plate and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the plate and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the plate and place it on the plate",
+    "class_id": 1300,
+    "lang_n": 19,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1300,
     "stored_base": "pick up the black bowl next to the plate and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the plate and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the plate and place it on the plate",
+    "class_id": 1301,
+    "lang_n": 20,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1301,
     "stored_base": "pick up the black bowl next to the plate and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the plate and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the plate and place it on the plate",
+    "class_id": 1302,
+    "lang_n": 21,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1302,
     "stored_base": "pick up the black bowl next to the plate and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the plate and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the plate and place it on the plate",
+    "class_id": 1303,
+    "lang_n": 22,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1303,
     "stored_base": "pick up the black bowl next to the plate and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the plate and place it on the plate",
-    "in_panel": true,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the plate and place it on the plate",
+    "class_id": 1304,
+    "lang_n": 23,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1304,
     "stored_base": "pick up the black bowl next to the plate and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the plate and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the plate and place it on the plate",
+    "class_id": 1305,
+    "lang_n": 24,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1305,
     "stored_base": "pick up the black bowl next to the plate and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the plate and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the plate and place it on the plate",
+    "class_id": 1306,
+    "lang_n": 25,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1306,
     "stored_base": "pick up the black bowl next to the plate and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the plate and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the plate and place it on the plate",
+    "class_id": 1307,
+    "lang_n": 26,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1307,
     "stored_base": "pick up the black bowl next to the plate and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the plate and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the plate and place it on the plate",
+    "class_id": 1308,
+    "lang_n": 27,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1308,
     "stored_base": "pick up the black bowl next to the plate and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the plate and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the plate and place it on the plate",
+    "class_id": 1309,
+    "lang_n": 28,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1309,
     "stored_base": "pick up the black bowl next to the plate and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the plate and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the plate and place it on the plate",
+    "class_id": 1310,
+    "lang_n": 30,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1310,
     "stored_base": "pick up the black bowl next to the plate and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the plate and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the plate and place it on the plate",
+    "class_id": 1311,
+    "lang_n": 31,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1311,
     "stored_base": "pick up the black bowl next to the plate and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the plate and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the plate and place it on the plate",
+    "class_id": 1312,
+    "lang_n": 32,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1312,
     "stored_base": "pick up the black bowl next to the plate and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the plate and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the plate and place it on the plate",
+    "class_id": 1313,
+    "lang_n": 33,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1313,
     "stored_base": "pick up the black bowl next to the plate and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the plate and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the plate and place it on the plate",
+    "class_id": 1314,
+    "lang_n": 34,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1314,
     "stored_base": "pick up the black bowl next to the plate and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the plate and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the plate and place it on the plate",
+    "class_id": 1315,
+    "lang_n": 36,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1315,
     "stored_base": "pick up the black bowl next to the plate and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the plate and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the plate and place it on the plate",
+    "class_id": 1316,
+    "lang_n": 37,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1316,
     "stored_base": "pick up the black bowl next to the plate and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the plate and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the plate and place it on the plate",
+    "class_id": 1317,
+    "lang_n": 38,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1317,
     "stored_base": "pick up the black bowl next to the plate and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the plate and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the plate and place it on the plate",
+    "class_id": 1318,
+    "lang_n": 39,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1318,
     "stored_base": "pick up the black bowl next to the plate and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the plate and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the plate and place it on the plate",
+    "class_id": 1319,
+    "lang_n": 40,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1319,
     "stored_base": "pick up the black bowl next to the plate and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the plate and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the plate and place it on the plate",
+    "class_id": 1320,
+    "lang_n": 42,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1320,
     "stored_base": "pick up the black bowl next to the plate and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the plate and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the plate and place it on the plate",
+    "class_id": 1321,
+    "lang_n": 43,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1321,
     "stored_base": "pick up the black bowl next to the plate and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the plate and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the plate and place it on the plate",
+    "class_id": 1322,
+    "lang_n": 44,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1322,
     "stored_base": "pick up the black bowl next to the plate and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the plate and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the plate and place it on the plate",
+    "class_id": 1323,
+    "lang_n": 46,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1323,
     "stored_base": "pick up the black bowl next to the plate and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the plate and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the plate and place it on the plate",
+    "class_id": 1324,
+    "lang_n": 47,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1324,
     "stored_base": "pick up the black bowl next to the plate and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the plate and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the plate and place it on the plate",
+    "class_id": 1325,
+    "lang_n": 48,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1325,
     "stored_base": "pick up the black bowl next to the plate and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the plate and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the plate and place it on the plate",
+    "class_id": 1326,
+    "lang_n": 49,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1326,
     "stored_base": "pick up the black bowl next to the plate and place it on the plate",
-    "bddl_true_source": "pick up the black bowl next to the plate and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl next to the plate and place it on the plate",
+    "class_id": 1327,
+    "lang_n": 50,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1327,
     "stored_base": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
+    "class_id": 1328,
+    "lang_n": 1,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1328,
     "stored_base": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
+    "class_id": 1329,
+    "lang_n": 2,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1329,
     "stored_base": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
+    "class_id": 1330,
+    "lang_n": 3,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1330,
     "stored_base": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
+    "class_id": 1331,
+    "lang_n": 4,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1331,
     "stored_base": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
+    "class_id": 1332,
+    "lang_n": 5,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1332,
     "stored_base": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
+    "class_id": 1333,
+    "lang_n": 6,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1333,
     "stored_base": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "in_panel": true,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
+    "class_id": 1334,
+    "lang_n": 7,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1334,
     "stored_base": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
+    "class_id": 1335,
+    "lang_n": 9,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1335,
     "stored_base": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
+    "class_id": 1336,
+    "lang_n": 10,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1336,
     "stored_base": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
+    "class_id": 1337,
+    "lang_n": 11,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1337,
     "stored_base": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
+    "class_id": 1338,
+    "lang_n": 12,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1338,
     "stored_base": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
+    "class_id": 1339,
+    "lang_n": 13,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1339,
     "stored_base": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
+    "class_id": 1340,
+    "lang_n": 14,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1340,
     "stored_base": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
+    "class_id": 1341,
+    "lang_n": 15,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1341,
     "stored_base": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
+    "class_id": 1342,
+    "lang_n": 16,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1342,
     "stored_base": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
+    "class_id": 1343,
+    "lang_n": 17,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1343,
     "stored_base": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
+    "class_id": 1344,
+    "lang_n": 19,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1344,
     "stored_base": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
+    "class_id": 1345,
+    "lang_n": 20,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1345,
     "stored_base": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
+    "class_id": 1346,
+    "lang_n": 21,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1346,
     "stored_base": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
+    "class_id": 1347,
+    "lang_n": 22,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1347,
     "stored_base": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
+    "class_id": 1348,
+    "lang_n": 23,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1348,
     "stored_base": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
+    "class_id": 1349,
+    "lang_n": 24,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1349,
     "stored_base": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "in_panel": true,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
+    "class_id": 1350,
+    "lang_n": 25,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1350,
     "stored_base": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
+    "class_id": 1351,
+    "lang_n": 26,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1351,
     "stored_base": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
+    "class_id": 1352,
+    "lang_n": 27,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1352,
     "stored_base": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
+    "class_id": 1353,
+    "lang_n": 28,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1353,
     "stored_base": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
+    "class_id": 1354,
+    "lang_n": 29,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1354,
     "stored_base": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
+    "class_id": 1355,
+    "lang_n": 30,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1355,
     "stored_base": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
+    "class_id": 1356,
+    "lang_n": 31,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1356,
     "stored_base": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
+    "class_id": 1357,
+    "lang_n": 32,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1357,
     "stored_base": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
+    "class_id": 1358,
+    "lang_n": 33,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1358,
     "stored_base": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
+    "class_id": 1359,
+    "lang_n": 34,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1359,
     "stored_base": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
+    "class_id": 1360,
+    "lang_n": 35,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1360,
     "stored_base": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
+    "class_id": 1361,
+    "lang_n": 36,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1361,
     "stored_base": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
+    "class_id": 1362,
+    "lang_n": 37,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1362,
     "stored_base": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
+    "class_id": 1363,
+    "lang_n": 38,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1363,
     "stored_base": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
+    "class_id": 1364,
+    "lang_n": 39,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1364,
     "stored_base": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
+    "class_id": 1365,
+    "lang_n": 41,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1365,
     "stored_base": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
+    "class_id": 1366,
+    "lang_n": 42,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1366,
     "stored_base": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
+    "class_id": 1367,
+    "lang_n": 43,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1367,
     "stored_base": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
+    "class_id": 1368,
+    "lang_n": 44,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1368,
     "stored_base": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
+    "class_id": 1369,
+    "lang_n": 45,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1369,
     "stored_base": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
+    "class_id": 1370,
+    "lang_n": 46,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1370,
     "stored_base": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
+    "class_id": 1371,
+    "lang_n": 47,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1371,
     "stored_base": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
+    "class_id": 1372,
+    "lang_n": 48,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1372,
     "stored_base": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "in_panel": true,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
+    "class_id": 1373,
+    "lang_n": 49,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   },
   {
     "id": 1373,
     "stored_base": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "bddl_true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
-    "in_panel": false,
-    "status": "key_correct"
+    "true_source": "pick up the black bowl on the wooden cabinet and place it on the plate",
+    "class_id": 1374,
+    "lang_n": 50,
+    "key_link_ok": true,
+    "text_link_ok": true,
+    "status": "identity_confirmed"
   }
 ]

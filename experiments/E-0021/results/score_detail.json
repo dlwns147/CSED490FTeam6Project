@@ -1,0 +1,190 @@
+{
+  "tasks": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "eps": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "crossed_cells": [
+    "s0B",
+    "s1A"
+  ],
+  "control_cell": "s0A",
+  "n_boot": 20000,
+  "boot_seed": 20261201,
+  "arms": {
+    "pi05": {
+      "group": "pi05",
+      "n_rows": 150,
+      "crossed_named_first_lift_rate": 0.22,
+      "crossed_named_placement_rate": 0.15,
+      "crossed_named_first_lift_diff_vs_bcall": [
+        0.17,
+        [
+          0.04,
+          0.33
+        ]
+      ],
+      "crossed_named_placement_diff_vs_bcall": [
+        0.1,
+        [
+          0.02,
+          0.19
+        ]
+      ],
+      "control_s0A_standard_success": 0.98,
+      "control_s0A_standard_success_diff_vs_bcall": [
+        -0.02,
+        [
+          -0.06,
+          0.0
+        ]
+      ],
+      "control_retention_ok": false,
+      "per_layer": {
+        "s0B": {
+          "named_first_lift_rate": 0.22,
+          "named_placement_rate": 0.14,
+          "named_first_lift_diff_vs_bcall": [
+            0.12,
+            [
+              0.0,
+              0.26
+            ]
+          ],
+          "named_placement_diff_vs_bcall": [
+            0.04,
+            [
+              0.0,
+              0.12
+            ]
+          ]
+        },
+        "s1A": {
+          "named_first_lift_rate": 0.22,
+          "named_placement_rate": 0.16,
+          "named_first_lift_diff_vs_bcall": [
+            0.22,
+            [
+              0.0,
+              0.5
+            ]
+          ],
+          "named_placement_diff_vs_bcall": [
+            0.16,
+            [
+              0.0,
+              0.34
+            ]
+          ]
+        }
+      },
+      "first_lift_x_named_placement": {
+        "named|placed=0": 7,
+        "named|placed=1": 15,
+        "none|placed=0": 8,
+        "other|placed=0": 15,
+        "slot|placed=0": 55
+      },
+      "nolift_failures": 8,
+      "postlift_failures": 77,
+      "named_lift_then_place": 15,
+      "named_lift_no_place": 7,
+      "no_certified_first_lift": 8
+    },
+    "turbo": {
+      "group": "turbovla",
+      "n_rows": 150,
+      "crossed_named_first_lift_rate": 0.0,
+      "crossed_named_placement_rate": 0.0,
+      "crossed_named_first_lift_diff_vs_bcall": [
+        -0.05,
+        [
+          -0.15,
+          0.0
+        ]
+      ],
+      "crossed_named_placement_diff_vs_bcall": [
+        -0.05,
+        [
+          -0.15,
+          0.0
+        ]
+      ],
+      "control_s0A_standard_success": 0.96,
+      "control_s0A_standard_success_diff_vs_bcall": [
+        -0.04,
+        [
+          -0.1,
+          0.0
+        ]
+      ],
+      "control_retention_ok": false,
+      "per_layer": {
+        "s0B": {
+          "named_first_lift_rate": 0.0,
+          "named_placement_rate": 0.0,
+          "named_first_lift_diff_vs_bcall": [
+            -0.1,
+            [
+              -0.3,
+              0.0
+            ]
+          ],
+          "named_placement_diff_vs_bcall": [
+            -0.1,
+            [
+              -0.3,
+              0.0
+            ]
+          ]
+        },
+        "s1A": {
+          "named_first_lift_rate": 0.0,
+          "named_placement_rate": 0.0,
+          "named_first_lift_diff_vs_bcall": [
+            0.0,
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "named_placement_diff_vs_bcall": [
+            0.0,
+            [
+              0.0,
+              0.0
+            ]
+          ]
+        }
+      },
+      "first_lift_x_named_placement": {
+        "none|placed=0": 10,
+        "slot|placed=0": 90
+      },
+      "nolift_failures": 10,
+      "postlift_failures": 90,
+      "named_lift_then_place": 0,
+      "named_lift_no_place": 0,
+      "no_certified_first_lift": 16
+    }
+  },
+  "bcall_reference": {
+    "crossed_named_first_lift": 0.05,
+    "crossed_named_placement": 0.05,
+    "control_s0A_standard_success": 1.0
+  }
+}

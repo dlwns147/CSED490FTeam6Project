@@ -1,26 +1,65 @@
 {
-  "n_variants": 390,
-  "n_panel": 30,
-  "n_heldout": 360,
+  "benchmark_pin": {
+    "task_classification_json": {
+      "path": "/SSD/dl_imp_vla/bench/libero_plus/libero/libero/benchmark/task_classification.json",
+      "sha256": "faa87cce3e3ba434da01df7c77523a391b5f2912e4774330b0aa1be5f6a999e6",
+      "bytes": 1994795
+    },
+    "variants_json": {
+      "path": "/NAS/SJ/POSTECH/dl_imp/project/rt_gate/spatial_language_variants.json",
+      "sha256": "1a8cca090f1a8c3c53d5755ecc8cfd2459e632f0141f69722dc90815d8fd29cd",
+      "bytes": 82172
+    },
+    "catalog_json": {
+      "path": "/NAS/SJ/POSTECH/dl_imp/project/baselines/data/spatial_instructions.json",
+      "sha256": "65389085bb219f8f30a7f258dba829cdb0f7b6fb1336ac6c485a0d15dbb9c1c2",
+      "bytes": 791
+    },
+    "bddl_language_files": 500,
+    "g339_panel_files": 30
+  },
+  "identity": {
+    "n_variants": 390,
+    "n_selectors": 4,
+    "variant_ids_unique": true,
+    "n_panel": 30,
+    "n_heldout": 360,
+    "panel_ids_subset_of_variants": true,
+    "resolved_to_exact_task": 390,
+    "unresolved_joins": []
+  },
   "key_verification": {
-    "key_correct": 390,
+    "identity_confirmed": 390,
     "key_mismatch": 0,
-    "no_independent_reference": 0,
-    "bddl_base_conflicts": 0
+    "text_mismatch": 0,
+    "both_mismatch": 0,
+    "unresolved_identity": 0
   },
   "panel_text_matches_g339_desc": "30/30",
-  "id_numbering": {
-    "variant_base==classification_base[id]": "380/390",
-    "variant_base==classification_base[id+1]": "390/390",
-    "note": "variant/g339 task id = task_classification.json id - 1 (numbering offset, score-preserving: bddl confirms the stored base is correct for every row)"
+  "id_offset": {
+    "base_from_name_matches_at_id_plus_1": "390/390",
+    "base_from_name_matches_at_id": "380/390",
+    "note": "Variant id maps to task_classification.json id = variant id + 1. The +1 join resolves the base command from the benchmark task name for every variant, versus fewer without it, so the offset is established, not merely consistent with repeated base counts. It is score-preserving: E-0018 pairs text and base within one variant row (both verified here) and joins the panel by the project g339 ids; it never indexes task_classification."
   },
   "heldout": {
-    "n": 360,
+    "n_variants": 360,
+    "decisions_per_selector": 360,
+    "total_heldout_decisions": 1440,
     "archived_per_item_outputs": 0,
-    "reason_unresolved": "E-0018 (rt_gate/analysis/p_canon.py) dumped only the 30 board-panel choices (panel_*.json); the 360 held-out per-item selector choices were never saved, so individual held-out verdicts cannot be reconstructed.",
-    "key_verified_correct": 360,
-    "key_mismatch_ids": [],
-    "max_possible_false_errors_given_keys": 0
+    "unresolved_decisions_per_selector": {
+      "bge-base": 360,
+      "qwen2.5-7b-choice": 360,
+      "minilm": 360,
+      "gte-qwen2-7b": 360
+    },
+    "total_unresolved_decisions": 1440,
+    "reason_unresolved": "E-0018 (rt_gate/analysis/p_canon.py line 50) saved only the 30 board-panel choices (panel_*.json); the 360 held-out per-item choices were computed (line 44, the ph array) but never written, so no held-out decision can be re-scored or decoded. A held-out false error can be neither confirmed nor excluded.",
+    "heldout_keys_identity_confirmed": 360,
+    "heldout_key_or_identity_problems": [],
+    "corrected_heldout_accuracy": "undetermined",
+    "heldout_accuracy_change_pp": "undetermined",
+    "eligibility_95_decision_change": "undetermined",
+    "note": "Verifying the 360 held-out KEYS bounds only KEY-induced errors; it cannot bound errors from candidate decoding, prediction saving, or item association, which are counted in different units (a four-selector decision count, not a variant count). verified_false_error_count is the number FOUND under incomplete coverage, not a proof that none exist."
   },
   "by_selector": {
     "bge-base": {
@@ -31,8 +70,13 @@
       "unresolved": 0,
       "invalid_choice": 0,
       "scored_correct": 24,
+      "original_choice_provenance_unresolved": 30,
+      "covers_panel_exactly": true,
+      "missing_panel_ids": [],
+      "extra_ids": [],
       "n": 30,
-      "panel_accuracy": "24/30"
+      "panel_accuracy_historical": "24/30",
+      "panel_accuracy_corrected": "24/30"
     },
     "qwen2.5-7b-choice": {
       "agree_correct": 22,
@@ -42,8 +86,13 @@
       "unresolved": 0,
       "invalid_choice": 0,
       "scored_correct": 22,
+      "original_choice_provenance_unresolved": 30,
+      "covers_panel_exactly": true,
+      "missing_panel_ids": [],
+      "extra_ids": [],
       "n": 30,
-      "panel_accuracy": "22/30"
+      "panel_accuracy_historical": "22/30",
+      "panel_accuracy_corrected": "22/30"
     },
     "minilm": {
       "agree_correct": 22,
@@ -53,8 +102,13 @@
       "unresolved": 0,
       "invalid_choice": 0,
       "scored_correct": 22,
+      "original_choice_provenance_unresolved": 30,
+      "covers_panel_exactly": true,
+      "missing_panel_ids": [],
+      "extra_ids": [],
       "n": 30,
-      "panel_accuracy": "22/30"
+      "panel_accuracy_historical": "22/30",
+      "panel_accuracy_corrected": "22/30"
     },
     "gte-qwen2-7b": {
       "agree_correct": 14,
@@ -64,10 +118,26 @@
       "unresolved": 0,
       "invalid_choice": 0,
       "scored_correct": 14,
+      "original_choice_provenance_unresolved": 30,
+      "covers_panel_exactly": true,
+      "missing_panel_ids": [],
+      "extra_ids": [],
       "n": 30,
-      "panel_accuracy": "14/30"
+      "panel_accuracy_historical": "14/30",
+      "panel_accuracy_corrected": "14/30"
     }
   },
   "verified_false_error_count": 0,
-  "verified_false_credit_count": 0
+  "verified_false_credit_count": 0,
+  "coverage": {
+    "total_decisions": 1560,
+    "panel_decisions_saved_string_present": 120,
+    "panel_decisions_independently_decoded": 0,
+    "heldout_decisions_with_any_archived_output": 0,
+    "heldout_decisions_unresolved": 1440,
+    "panel_items_flipped_verdict_paired": 0,
+    "completeness": "incomplete",
+    "prereg_outcome_row": "Incomplete reconstruction with zero verified false errors",
+    "claim_status": "C-0036 remains hypothesized (prereg decision rule, incomplete-coverage row): zero verified false errors were found, but coverage is incomplete, so error inflation is neither demonstrated nor excluded."
+  }
 }

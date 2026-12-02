@@ -1,0 +1,30 @@
+PASS F1 control: A decodes cmd0 & agree_correct
+PASS F1 control: B decodes cmd1 & agree_wrong
+PASS F1 control: C decodes cmd2 & agree_correct
+PASS F1 seed0: per-identifier verdict preserved under row shuffle
+PASS F1 seed1: per-identifier verdict preserved under row shuffle
+PASS F1 seed2: per-identifier verdict preserved under row shuffle
+PASS F2 seed0: wrong index decodes to the corrupt table entry (cmd3)
+PASS F2 seed0: wrong index localised at the decode link
+PASS F2 seed0: wrong index flips verdict to agree_wrong
+PASS F2 seed1: wrong index decodes to the corrupt table entry (cmd3)
+PASS F2 seed1: wrong index localised at the decode link
+PASS F2 seed1: wrong index flips verdict to agree_wrong
+PASS F2 seed2: wrong index decodes to the corrupt table entry (cmd3)
+PASS F2 seed2: wrong index localised at the decode link
+PASS F2 seed2: wrong index flips verdict to agree_wrong
+PASS F3 seed0: consistent relabel preserves decoded command (cmd0)
+PASS F3 seed0: consistent relabel preserves verdict & no broken link
+PASS F3 seed1: consistent relabel preserves decoded command (cmd0)
+PASS F3 seed1: consistent relabel preserves verdict & no broken link
+PASS F3 seed2: consistent relabel preserves decoded command (cmd0)
+PASS F3 seed2: consistent relabel preserves verdict & no broken link
+PASS F4 swap: X is a verified false_error, localised at the source link
+PASS F4 swap: Y is a false_credit
+PASS F4 swap: exactly one false_error and one false_credit across the two ids
+PASS F4 swap: aggregate scored-accuracy unchanged (opposite flips cancel)
+PASS F5 missing output: unresolved for that row only, other row still scores
+PASS F6 formatting change flagged at the score link under the exact rule
+PASS F6 formatting change round-trips under normalisation
+
+SANITY PASSED - 0 failures

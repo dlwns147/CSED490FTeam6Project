@@ -58,7 +58,7 @@ for ax, data, title in [(axes[0], fl, 'Named FIRST LIFT'), (axes[1], pl, 'Named 
     ax.set_ylim(0, 1.0); ax.set_ylabel('fraction of crossed episodes'); ax.set_title(title)
     ax.axhline(0.5, ls=':', c='k', lw=0.6)
 fig.suptitle('Crossed LIBERO-Object cells (s0B + s1A): does the policy act on the NAMED object?\n'
-             '10 tasks x 5 resets x 2 crossed layouts per policy; bars = mean, whiskers = 95%% task-bootstrap CI', fontsize=9)
+             '10 tasks x 5 resets x 2 crossed layouts per policy; bars = mean, whiskers = 95% task-bootstrap CI', fontsize=9)
 fig.tight_layout(rect=[0, 0, 1, 0.98])
 fig.savefig(f'{FIGS}/fig_grounding.png', dpi=110); plt.close(fig)
 

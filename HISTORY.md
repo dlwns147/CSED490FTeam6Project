@@ -1,26 +1,22 @@
 # project — research status
 
-iteration 17 · GPU 0/500 h · API $86.95 · updated 2026-12-02 20:54
+iteration 18 · GPU 0/500 h · API $119.64 · updated 2026-12-02 21:17
 
 | Model usage | Claude | Codex |
 |---|---|---|
-| last 5 h | 18.23M tok · 34 calls · ≈$60.14 | 3.93M tok · 40 calls |
-| last 7 days | 26.52M tok · 46 calls · ≈$86.95 | 5.97M tok · 61 calls |
-| total | 26.52M tok · 46 calls · ≈$86.95 | 5.97M tok · 61 calls |
+| last 5 h | 46.41M tok · 49 calls · ≈$92.83 | 4.99M tok · 51 calls |
+| last 7 days | 54.70M tok · 61 calls · ≈$119.64 | 7.03M tok · 72 calls |
+| total | 54.70M tok · 61 calls · ≈$119.64 | 7.03M tok · 72 calls |
+
+> ⚠ **Your decision is needed**
+>
+> - **non-blocking** — [thread T02: Is the paraphrase command identifiable from text alone] iter 8: synthesis rejected twice by codex; applied anyway
+> - **non-blocking** — [thread T04: Teacher-inherited behaviour under init shift] iter 14: synthesis rejected twice by codex; applied anyway
+> - **non-blocking** — [thread T02: Is the paraphrase command identifiable from text alone] codex requests attention: Please flag E-0026 (the locked image-assisted model-reader panel) for queue review before execution because its required text-ambiguity labels point to an unrelated starting-pose experiment.
+>
+> Answer with: `python -m rloop resolve "..." [--next Sx] [--thread T01]`
 
 ## In progress
-
-### ▶ Is the paraphrase command identifiable from text alone
-
-`Gap ✓ ─ Key hypothesis ◐ ─ Test ◐ ─ PoC ○ ─ Result ○`
-
-| | |
-|---|---|
-| **Gap** | The LIBERO-Plus Spatial language gap has two separable causes currently conflated: whether an independent human reader can recover the benchmark's intended command from a held-out paraphrase using only the information available to the text model (identifiability), and whether similarity/choice-based off-board canonicalizers can select it; on the tested selectors none reached the 0.95 board-eligibility bar (bge-base 0.79, a 7B chooser 0.72, all-MiniLM 0.63) because the paraphrases vary the referring expression while the ten candidate commands differ only in spatial relation.<br><sub>C-0029 · From C-0001 On 210 fresh LIBERO-Plus Spatial variants the deployed BCall head on the Pi 5 + Hailo-8L scores 81.9% [76.7, 86.7] (family-weighted), board minus float sim -1.0 [-5.7, +3.8]; the pre-registered 79.76% floor verdict is inconclusive. · source `context/latest_results.md` · iter 4</sub> |
-| **Key hypothesis** | **C-0031 Scene facts resolve ambiguous references** — not tested yet<br>Some LIBERO-Plus Spatial paraphrases permit multiple canonical commands from text alone because choosing the intended command requires locating the described object in the matching scene.<br><sub>other hypotheses: not tested yet 5 · why this one: Independent readers can establish where scene information resolves a command before the project selects a remedy.</sub> |
-| **Running** | **T02** Is the paraphrase command identifiable from text alone — S1 diagnose<br>**T03** Record mismatches inflate command-selection errors — S2 find problems · E-0023 |
-| **Model usage** | Claude 9.42M tok · 16 calls · ≈$30.07 | Codex 2.08M tok · 18 calls |
-| **Latest change** | We narrowed the diagnosis to one audit that can show whether the original evaluation counted correct choices as errors.<br><sub>iter 9 · S1 diagnose</sub> |
 
 ### ▶ Robot-init is the weakest observed board family
 
@@ -30,10 +26,22 @@ iteration 17 · GPU 0/500 h · API $86.95 · updated 2026-12-02 20:54
 |---|---|
 | **Gap** | On 210 fresh LIBERO-Plus Spatial cells (30 per perturbation family, one run per cell), the perturbed-initial-robot-pose (Robot-init) family is the weakest observed for the deployed 12M BCall head (board 20/30, float sim 19/30), and the 216M BC-adapted TurboVLA scores 18/30 on it on the board; with single runs and different per-system deployment timing, whether this reflects sensitivity to initial-pose shift versus shared task difficulty, capacity, distillation or quantization is unresolved.<br><sub>C-0027 · From C-0001 On 210 fresh LIBERO-Plus Spatial variants the deployed BCall head on the Pi 5 + Hailo-8L scores 81.9% [76.7, 86.7] (family-weighted), board minus float sim -1.0 [-5.7, +3.8]; the pre-registered 79.76% floor verdict is inconclusive. · source `context/latest_results.md`, `context/selection_line_queue.md` · iter 4</sub> |
 | **Key hypothesis** | **C-0037 Opening-command error from unfamiliar start** — not tested yet<br>On the LIBERO-Plus Spatial Robot-init cells the deployed BCall policy issues a faulty first open-loop action chunk from a perturbed start - under-correcting so the signed first-approach error tracks the start-offset direction, and/or emitting a clipped/saturated command - rather than failing because the scene is hard or time runs out.<br><sub>other hypotheses: not tested yet 7 · why this one: Among the eight explanations, an opening-command error from an unfamiliar start is the leading mechanistic pose account and is exactly what the recommended within-scene paired test plus command-vs-realized readout would confirm or refute; no solution is appropriate until a mechanism is supported.</sub> |
-| **Test** | **E-0024** Paired nominal and perturbed starts — not run yet · [PoC page](experiments/E-0024/poc.md) |
-| **Running** | **T01** Robot-init is the weakest observed board family — S3 hypotheses · E-0025<br>**T04** Teacher-inherited behaviour under init shift — S1 diagnose |
-| **Model usage** | Claude 9.11M tok · 16 calls · ≈$34.07 | Codex 1.59M tok · 16 calls |
-| **Latest change** | We turned the low score for perturbed arm starts into two tests, one for the cause and one for whether the board ranking repeats.<br><sub>iter 13 · S1 diagnose</sub> |
+| **Test** | **E-0028** Open-loop first-chunk command comparison on matched Robot-init states — not run yet · [PoC page](experiments/E-0028/poc.md) |
+| **Running** | **T01** Robot-init is the weakest observed board family — S3 hypotheses · E-0025<br>**T04** Teacher-inherited behaviour under init shift — S1 diagnose · E-0028 |
+| **Model usage** | Claude 10.15M tok · 19 calls · ≈$37.41 | Codex 1.85M tok · 20 calls |
+| **Latest change** | Thread T04 moves from an open question ("does the teacher also fail under init shift?") to two preregistered diagnostic experiments and a free prerequisite records check, with explicit guard rails on what behavioral co-failure can and cannot establish.<br><sub>iter 14 · S1 diagnose</sub> |
+
+### ▶ Is the paraphrase command identifiable from text alone
+
+`Gap ✓ ─ Key hypothesis ◐ ─ Test ◐ ─ PoC ○ ─ Result ○`
+
+| | |
+|---|---|
+| **Gap** | The LIBERO-Plus Spatial language gap has two separable causes currently conflated: whether an independent human reader can recover the benchmark's intended command from a held-out paraphrase using only the information available to the text model (identifiability), and whether similarity/choice-based off-board canonicalizers can select it; on the tested selectors none reached the 0.95 board-eligibility bar (bge-base 0.79, a 7B chooser 0.72, all-MiniLM 0.63) because the paraphrases vary the referring expression while the ten candidate commands differ only in spatial relation.<br><sub>C-0029 · From C-0001 On 210 fresh LIBERO-Plus Spatial variants the deployed BCall head on the Pi 5 + Hailo-8L scores 81.9% [76.7, 86.7] (family-weighted), board minus float sim -1.0 [-5.7, +3.8]; the pre-registered 79.76% floor verdict is inconclusive. · source `context/latest_results.md` · iter 4</sub> |
+| **Key hypothesis** | **C-0031 Scene facts resolve ambiguous references** — not tested yet<br>Some LIBERO-Plus Spatial paraphrases permit multiple canonical commands from text alone because choosing the intended command requires locating the described object in the matching scene.<br><sub>other hypotheses: not tested yet 5 · why this one: Independent readers can establish where scene information resolves a command before the project selects a remedy.</sub> |
+| **Running** | **T02** Is the paraphrase command identifiable from text alone — S1 diagnose · E-0026<br>**T03** Record mismatches inflate command-selection errors — S2 find problems · E-0023 |
+| **Model usage** | Claude 11.45M tok · 21 calls · ≈$33.80 | Codex 2.40M tok · 21 calls |
+| **Latest change** | We narrowed the diagnosis to one audit that can show whether the original evaluation counted correct choices as errors.<br><sub>iter 9 · S1 diagnose</sub> |
 
 ### ▶ The deployed Object heads do not follow the object name when names and slots are crossed: correctly directed first-lift switches 1/20 pairs on the board (P-XINST, g331); ~70% of first lifts go to the trained-slot occupant.
 
@@ -60,18 +68,21 @@ First in, first out. Ideas keep developing while these run.
 | E-0023 | Reconstruct historical selector scores | ▶ running | T03 | C-0036 |
 | E-0024 | Paired nominal and perturbed starts | ready | T01 | C-0027, C-0037, C-0038, C-0040 |
 | E-0025 | Repeat Robot-init and Language on the Pi | ready | T01 | C-0042, C-0027 |
+| E-0026 | Image-assisted reader panel on ambiguous subset (E-0026) | ready | T02 | – |
+| E-0027 | Teacher behavioral overlap and nominal-start paired rollouts on Robot-init cells | ready | T04 | C-0043, C-0040 |
+| E-0028 | Open-loop first-chunk command comparison on matched Robot-init states | ready | T04 | C-0043, C-0037 |
 
 ## Next steps
 
 - **main** → S3 hypotheses · C-0013 (Recent motion substitutes for the instructed name during pre-close replanning.), C-0015 (Approach geometry strengthens steering toward the trained slot as the gripper nears it.), C-0016 (Requested identity remains available in a prompt-conditioned representation but has weak influence on approach commands.), C-0017 (Variation across training seeds inflates the apparent P-MIX reset redirection and its association with named lifts.), C-0028 (Do board and sim disagree reproducibly per cell)<br><sub>claude: E-0020/E-0021/E-0022 are running and cover their targets; the inbox is empty so S8 is not yet warranted. Four mechanism hypotheses — motion substitution for the name (C-0013), slot-proximity geometry strengthening slot steering (C-0015), name represented but weakly commanding actions (C-0016), and seed variance inflating the P-MIX reset result (C-0017) — have no queued experiments. Designing factual-history swaps and regressions for C-0013/C-0015/C-0016 and independent P-MIX refits for C-0017 uses existing trajectories at near-zero GPU cost and keeps the queue from running dry. Voter 2's S3 for C-0028 (board/sim disagreement stability) is premature: C-0028 already has clear falsification predictions and needs a diagnostic experiment design, not a hypothesis-formulation stage. / codex: For C-0028 (whether Raspberry Pi and floating-point simulation disagree reproducibly on the same benchmark trials), formulate distinct predictions for run-to-run variation, execution timing, and persistent deployment differences while the instruction-grounding experiments run.</sub>
 - **T01 Robot-init is the weakest observed board family** → S3 hypotheses · C-0027 (Robot-init is the weakest observed board family), C-0041 (Episode-horizon exhaustion (eval artifact))<br><sub>codex: While the paired-start and board repeat experiments enter the queue, use the saved Robot-init trajectories to sharpen the episode-horizon hypothesis by separating episodes that still hold the intended object at cutoff from those that have already failed during carry or release. / claude: While the paired-start simulation and the Robot-init-vs-Language board repeat run in the queue, use the saved Robot-init trajectories (perturbed-start cells, C-0027) to sharpen the episode-horizon hypothesis C-0041 at zero GPU cost by separating episodes still holding the intended object at the cutoff from those already lost during carry or release.</sub>
-- **T02 Is the paraphrase command identifiable from text alone** → S1 diagnose · C-0029 (Is the paraphrase command identifiable from text alone), C-0031 (Scene facts resolve ambiguous references), C-0035 (Paraphrases omit a distinguishing scene detail)<br><sub>claude: Design a zero-GPU blinded reader study on the 360 held-out paraphrases — three independent readers each mark every command that fits, then give one best guess — to measure whether the intended robot command is recoverable from the wording alone (C-0029, the open question of whether the language gap is benchmark ambiguity or a fixable text method); the outcome separates paraphrases that need the scene image (C-0031) or stay ambiguous even with it (C-0035) from cases a stronger text selector could still fix, and alongside it we queue two near-free checks — re-inspecting the saved selector records (C-0036) and re-scoring the already-computed embeddings with a different rule (C-0032) — because this thread's experiment queue is currently empty. / codex: The best selector recovered 79% of intended commands, but human recovery is unknown. Three blinded judgments on each of 360 paraphrases can measure unique text-only recovery, and a matched-image comparison can test whether scene information resolves competing readings.</sub>
+- **T02 Is the paraphrase command identifiable from text alone** → S1 diagnose · C-0029 (Is the paraphrase command identifiable from text alone), C-0031 (Scene facts resolve ambiguous references), C-0035 (Paraphrases omit a distinguishing scene detail)<br><sub>claude: Design and preregister the missing blinded text-reader panel (testing whether readers can uniquely identify the intended robot command from paraphrase text alone) that is a prerequisite for E-0026: E-0026 currently has no claim targets in the queue schema and depends on E-0024 (a T01 starting-pose experiment) that will never produce the Item-MK eligibility labels E-0026 requires. The text panel must be registered as a T02 experiment with correct targets (C-0029, C-0031, C-0035) before E-0026 can be admitted as runnable. / codex: Preregister a blinded human text-only panel for C-0029 (whether wording uniquely identifies the intended command), then use its compatibility judgments to design a matched-image follow-up for C-0031 (scene-dependent reference) and C-0035 (ambiguity that persists with a clear scene).</sub>
 - **T03 Record mismatches inflate command-selection errors** → S2 find problems · C-0036 (Record mismatches inflate command-selection errors)<br><sub>codex: For C-0036, the hypothesis that record mismatches inflate command-selection errors, trace which downstream language comparisons reuse the same keys or saved predictions so any audited correction can be applied to the affected comparisons. / claude: For C-0036 (whether record mismatches, not model mistakes, inflate the off-board command-selection error rate), while the zero-cost reconstruction audit runs in the queue, trace which downstream paraphrase comparisons reuse the same intended-command keys or saved predictions, so any audited correction is propagated to the affected conclusions.</sub>
 - **T04 Teacher-inherited behaviour under init shift** → S1 diagnose · C-0043 (Teacher-inherited behaviour under init shift)
 
 ## How we got here
 
-- [Chapter 2: Current chapter (no digest yet)](history/chapters.md#chapter-2) · iterations 6–17
+- [Chapter 2: Current chapter (no digest yet)](history/chapters.md#chapter-2) · iterations 6–18
 - [Chapter 1: Iterations 1–5](history/chapters.md#chapter-1) · iterations 1–5
 
 ## Where to look

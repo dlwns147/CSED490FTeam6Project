@@ -1,0 +1,18 @@
+{
+  "crossed_named_first_lift_difference_vs_bcall": {
+    "pi05": [
+      0.17
+    ],
+    "turbovla": [
+      -0.05
+    ]
+  },
+  "crossed_named_placement_difference_vs_bcall": {
+    "pi05": [
+      0.1
+    ],
+    "turbovla": [
+      -0.05
+    ]
+  }
+}

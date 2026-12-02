@@ -1,5 +1,5 @@
 stage: S3
-phase: idle
+phase: review_done
 iteration: 17
 current_iter_dir: iterations/0017-S3
 active_experiment: E-0022
@@ -10,18 +10,44 @@ budget:
   gpu_h_cap: 500
   gpu_h_used: 0
   usd_cap: 150.0
-  usd_used: 86.9511
+  usd_used: 119.6438
   tokens_cap: null
-  tokens_in: 30534423
-  tokens_out: 1313422
-  agent_secs: 26972.9
+  tokens_in: 59295396
+  tokens_out: 1790627
+  agent_secs: 40558.8
 disagree_streak: 1
 progress_history:
 - 7
 - 5
 - 7
 - 3
-pending_human: []
+pending_human:
+- t: '2026-12-02T21:14:27'
+  iter: 8
+  reason: '[thread T02: Is the paraphrase command identifiable from text alone] iter
+    8: synthesis rejected twice by codex; applied anyway'
+  blocking: false
+  default_next: null
+  thread: T02
+  deadline: '2026-12-02T21:14:27'
+- t: '2026-12-02T21:15:54'
+  iter: 14
+  reason: '[thread T04: Teacher-inherited behaviour under init shift] iter 14: synthesis
+    rejected twice by codex; applied anyway'
+  blocking: false
+  default_next: null
+  thread: T04
+  deadline: '2026-12-02T21:15:54'
+- t: '2026-12-02T21:17:44'
+  iter: 8
+  reason: '[thread T02: Is the paraphrase command identifiable from text alone] codex
+    requests attention: Please flag E-0026 (the locked image-assisted model-reader
+    panel) for queue review before execution because its required text-ambiguity labels
+    point to an unrelated starting-pose experiment.'
+  blocking: false
+  default_next: S1
+  thread: T02
+  deadline: '2026-12-02T21:17:44'
 history:
 - iter: 1
   dir: iterations/0001-S3
@@ -93,6 +119,14 @@ history:
   agreed: true
   claims_changed: 0
   thread: T01
+- iter: 8
+  dir: iterations/0008-T02-S1
+  from: S1
+  to: S1
+  rule: agreement
+  agreed: true
+  claims_changed: 0
+  thread: T02
 focus:
 - C-0013
 - C-0015
@@ -149,9 +183,9 @@ resolved_human:
 threads:
   T01:
     stage: S3
-    phase: idle
-    iteration: 13
-    current_iter_dir: null
+    phase: review_done
+    iteration: 18
+    current_iter_dir: iterations/0018-T01-S3
     active_experiment: E-0025
     flags:
       calibration_passed: true
@@ -172,16 +206,17 @@ threads:
     created_iter: 4
   T02:
     stage: S1
-    phase: review_done
+    phase: idle
     iteration: 8
-    current_iter_dir: iterations/0008-T02-S1
-    active_experiment: null
+    current_iter_dir: null
+    active_experiment: E-0026
     flags:
       calibration_passed: true
       review_passed: false
     disagree_streak: 0
     progress_history:
     - 6
+    - 1
     focus:
     - C-0029
     - C-0031
@@ -195,7 +230,7 @@ threads:
     created_iter: 4
   T03:
     stage: S2
-    phase: independent_done
+    phase: review_done
     iteration: 16
     current_iter_dir: iterations/0016-T03-S2
     active_experiment: E-0023
@@ -216,10 +251,10 @@ threads:
     created_iter: 7
   T04:
     stage: S1
-    phase: review_done
+    phase: ready_to_decide
     iteration: 14
     current_iter_dir: iterations/0014-T04-S1
-    active_experiment: null
+    active_experiment: E-0028
     flags:
       calibration_passed: true
       review_passed: false
@@ -234,11 +269,19 @@ threads:
     - C-0043
     parent: T01
     created_iter: 6
+    synthesis:
+      iter: 14
+      by: claude
+      checked_by: codex
+      approved: false
+      check_file: synthesis_check1.md
+    _progress_this_iter: 2
+    _changed_this_iter: 0
 status: active
 title: main
 scope: []
 priority: normal
-iteration_counter: 17
+iteration_counter: 18
 queue:
 - eid: E-0020
   thread: main
@@ -315,4 +358,36 @@ queue:
   target_status:
     C-0042: hypothesized
     C-0027: observed
+  analyzed: false
+- eid: E-0026
+  thread: T02
+  created_iter: 8
+  status: queued
+  deps: []
+  targets: []
+  target_status: {}
+  analyzed: false
+- eid: E-0027
+  thread: T04
+  created_iter: 14
+  status: queued
+  deps: []
+  targets:
+  - C-0043
+  - C-0040
+  target_status:
+    C-0043: hypothesized
+    C-0040: hypothesized
+  analyzed: false
+- eid: E-0028
+  thread: T04
+  created_iter: 14
+  status: queued
+  deps: []
+  targets:
+  - C-0043
+  - C-0037
+  target_status:
+    C-0043: hypothesized
+    C-0037: hypothesized
   analyzed: false

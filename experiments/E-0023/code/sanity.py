@@ -1,22 +1,17 @@
-# E-0023 known-answer / sanity test (prereg "Known-answer / sanity test" paragraph).
-# Builds synthetic fixtures with known ground truth and asserts the scorer behaves as specified.
-# No benchmark data is touched here; this validates the reconstruction pipeline itself.
-import sys, numpy as np
+# E-0023 known-answer / sanity test (corrected after audit round 0, blocking issue 4).
+# Exercises the FULL reconstruction path reconstruct_item() = decode (index->command) + score +
+# link localisation, on synthetic fixtures with known ground truth. Every check asserts the
+# decoded command, the first broken link, and the verdict PER IDENTIFIER (never a sorted multiset
+# that would hide a swap between two ids, and never a direct string compare that bypasses the
+# scorer). Shuffle / relabel checks run under fixed seeds 0, 1, 2. No benchmark data is touched.
+import sys
+import numpy as np
 sys.path.insert(0, __file__.rsplit('/', 1)[0])
-from recon_lib import score_item, norm
+from recon_lib import reconstruct_item, norm
 
-CMD_A = 'pick up the black bowl on the stove and place it on the plate'
-CMD_B = 'pick up the black bowl next to the plate and place it on the plate'
-
-def verdicts(items):
-    """items: list of dict(choice, scoring_key, true_source, present). Returns list of verdict strings."""
-    return [score_item(it['choice'], it['scoring_key'], it['true_source'], it.get('present', True))[2]
-            for it in items]
-
-def acc(items):
-    v = [score_item(it['choice'], it['scoring_key'], it['true_source'], it.get('present', True))[0] for it in items]
-    v = [x for x in v if x is not None]
-    return sum(v) / len(v) if v else None
+# Candidate table: index == catalog id. Commands are distinct strings.
+TABLE = [f'cmd-{i}: pick up bowl {i} and place it on the plate' for i in range(4)]
+C = {i: TABLE[i] for i in range(4)}
 
 fails = []
 def check(name, cond):
@@ -24,65 +19,91 @@ def check(name, cond):
     if not cond:
         fails.append(name)
 
-# Fixture 1: two items, one recorded correct (choice matches key & source), one recorded wrong
-# (choice is the other command). Keys are correct, so both must reproduce (agree), no false error.
-base = [
-    {'id': 1, 'choice': CMD_A, 'scoring_key': CMD_A, 'true_source': CMD_A},   # correct
-    {'id': 2, 'choice': CMD_A, 'scoring_key': CMD_B, 'true_source': CMD_B},   # wrong (chose A, truth B)
-]
-v = verdicts(base)
-check('F1 round-trips: item1 agree_correct, item2 agree_wrong', v == ['agree_correct', 'agree_wrong'])
-check('F1 no false errors/credits', not any(x in ('false_error', 'false_credit') for x in v))
-acc0 = acc(base)
+def RI(out_id, key, src, expected=None, present=True):
+    return reconstruct_item(TABLE, out_id, key, src, expected_choice=expected,
+                            recorded_output_present=present)
 
-# Shuffle rows with their ids intact -> verdicts unchanged (scorer is order-independent).
-rng = np.random.default_rng(0)
+# --- Fixture 1: untouched control, three items stored as INDICES, keys correct ---------------
+# A: idx0, key/src cmd0 -> agree_correct ; B: idx1, key/src cmd0 -> agree_wrong (chose cmd1) ;
+# C: idx2, key/src cmd2 -> agree_correct.
+CTRL = {'A': dict(out_id=0, key=C[0], src=C[0]),
+        'B': dict(out_id=1, key=C[0], src=C[0]),
+        'C': dict(out_id=2, key=C[2], src=C[2])}
+def run_world(world, table=TABLE):
+    return {k: reconstruct_item(table, it['out_id'], it['key'], it['src'],
+                                recorded_output_present=it.get('present', True))
+            for k, it in world.items()}
+base = run_world(CTRL)
+check('F1 control: A decodes cmd0 & agree_correct',
+      base['A']['decoded'] == C[0] and base['A']['verdict'] == 'agree_correct')
+check('F1 control: B decodes cmd1 & agree_wrong',
+      base['B']['decoded'] == C[1] and base['B']['verdict'] == 'agree_wrong')
+check('F1 control: C decodes cmd2 & agree_correct',
+      base['C']['decoded'] == C[2] and base['C']['verdict'] == 'agree_correct')
+def scored_acc(res):
+    xs = [r['scored_correct'] for r in res.values() if r['scored_correct'] is not None]
+    return sum(xs) / len(xs)
+acc0 = scored_acc(base)
+
+# Row-shuffle with ids intact: per-identifier verdict & decoded command unchanged (seeds 0,1,2).
 for seed in (0, 1, 2):
-    idx = np.random.default_rng(seed).permutation(len(base))
-    sh = [base[i] for i in idx]
-    check(f'F1 shuffle seed{seed} preserves verdict multiset',
-          sorted(verdicts(sh)) == sorted(v))
+    keys = list(CTRL)
+    order = [keys[i] for i in np.random.default_rng(seed).permutation(len(keys))]
+    res = run_world({k: CTRL[k] for k in order})
+    check(f'F1 seed{seed}: per-identifier verdict preserved under row shuffle',
+          all(res[k]['verdict'] == base[k]['verdict'] and res[k]['decoded'] == base[k]['decoded']
+              for k in CTRL))
 
-# Fixture 2: SWAP the two scoring keys (corrupt the key records, hold choices & true sources fixed).
-# Item1 choice A, key now B -> scored wrong but truly correct => false_error.
-# Item2 choice A, key now A -> scored correct but truly wrong  => false_credit.
-# Aggregate accuracy must be unchanged (one flips each way).
-swap = [
-    {'id': 1, 'choice': CMD_A, 'scoring_key': CMD_B, 'true_source': CMD_A},
-    {'id': 2, 'choice': CMD_A, 'scoring_key': CMD_A, 'true_source': CMD_B},
-]
-vs = verdicts(swap)
-check('F2 swapped keys -> exactly one false_error', vs.count('false_error') == 1)
-check('F2 swapped keys -> exactly one false_credit', vs.count('false_credit') == 1)
-check('F2 aggregate scored-accuracy unchanged by key swap', acc(swap) == acc0)
+# --- Fixture 2: planted WRONG candidate index -------------------------------------------------
+# A was faithfully chosen as cmd0 (expected), but the stored index is corrupted to 3.
+# The reconstruction must decode cmd3, localise the break at the 'decode' link, and flip the verdict.
+for seed in (0, 1, 2):
+    r = RI(out_id=3, key=C[0], src=C[0], expected=C[0])
+    check(f'F2 seed{seed}: wrong index decodes to the corrupt table entry (cmd3)', r['decoded'] == C[3])
+    check(f'F2 seed{seed}: wrong index localised at the decode link', r['first_broken_link'] == 'decode')
+    check(f'F2 seed{seed}: wrong index flips verdict to agree_wrong', r['verdict'] == 'agree_wrong')
 
-# Fixture 3: remove an original output -> that row is unresolved, the other still scores.
-rm = [
-    {'id': 1, 'choice': None, 'scoring_key': CMD_A, 'true_source': CMD_A, 'present': False},
-    {'id': 2, 'choice': CMD_A, 'scoring_key': CMD_A, 'true_source': CMD_A},
-]
-vr = verdicts(rm)
-check('F3 missing output -> unresolved for that row only',
-      vr[0] == 'unresolved' and vr[1] == 'agree_correct')
+# --- Fixture 3: consistent relabel of table AND output identifier preserves command & verdict --
+# Relabel the candidate table by a permutation and remap the frozen index so the decoded command
+# is unchanged; the decoded command and verdict must be invariant (seeds 0,1,2).
+for seed in (0, 1, 2):
+    perm = np.random.default_rng(seed).permutation(4)          # new position i holds TABLE[perm[i]]
+    table2 = [TABLE[int(perm[i])] for i in range(4)]
+    inv = {int(perm[i]): i for i in range(4)}                  # old index -> new index
+    new_idx = inv[0]                                           # A originally pointed at index 0
+    r = reconstruct_item(table2, new_idx, C[0], C[0], expected_choice=C[0])
+    check(f'F3 seed{seed}: consistent relabel preserves decoded command (cmd0)', r['decoded'] == C[0])
+    check(f'F3 seed{seed}: consistent relabel preserves verdict & no broken link',
+          r['verdict'] == 'agree_correct' and r['first_broken_link'] is None)
 
-# Fixture 4: whitespace / case change in the choice string, under the EXACT historical rule
-# this is flagged (choice != key); under normalization it round-trips. Shows the rule is exact.
-ws_choice = '  Pick Up The Black Bowl On The Stove And Place It On The Plate '
-exact_correct = (ws_choice == CMD_A)
-norm_correct = (norm(ws_choice) == norm(CMD_A))
-check('F4 whitespace/case: flagged under exact rule', exact_correct is False)
-check('F4 whitespace/case: round-trips under normalization', norm_correct is True)
+# --- Fixture 4: SWAP two scoring keys -> one false_error + one false_credit, acc unchanged -----
+# X: idx0 (cmd0), src cmd0 ; Y: idx0 (cmd0), src cmd1. Correct keys: X agree_correct, Y agree_wrong.
+pre = {'X': RI(0, C[0], C[0]), 'Y': RI(0, C[1], C[1])}
+# Swap the key records (choices and true sources held fixed):
+post = {'X': RI(0, C[1], C[0]),   # chose cmd0, key now cmd1 -> scored wrong, truly cmd0 -> false_error
+        'Y': RI(0, C[0], C[1])}   # chose cmd0, key now cmd0 -> scored right, truly cmd1 -> false_credit
+check('F4 swap: X is a verified false_error, localised at the source link',
+      post['X']['verdict'] == 'false_error' and post['X']['first_broken_link'] == 'source')
+check('F4 swap: Y is a false_credit', post['Y']['verdict'] == 'false_credit')
+check('F4 swap: exactly one false_error and one false_credit across the two ids',
+      [post['X']['verdict'], post['Y']['verdict']].count('false_error') == 1 and
+      [post['X']['verdict'], post['Y']['verdict']].count('false_credit') == 1)
+check('F4 swap: aggregate scored-accuracy unchanged (opposite flips cancel)',
+      scored_acc(post) == scored_acc(pre))
 
-# Fixture 5: consistent relabeling of a candidate table and its frozen output identifier
-# must preserve the decoded command and verdict. We decode by STRING, so relabeling the
-# index map while keeping the output string fixed leaves choice (a string) and verdict unchanged.
-cat1 = [CMD_A, CMD_B]
-cat2 = [CMD_B, CMD_A]                 # relabeled order
-out_index = 0                          # frozen index-in-table-1
-choice_via_t1 = cat1[out_index]
-# if the same decision is stored as the string, relabeling the table does not change the string
-check('F5 consistent relabel preserves decoded command',
-      score_item(choice_via_t1, CMD_A, CMD_A)[2] == 'agree_correct')
+# --- Fixture 5: removed output -> unresolved for that row only ---------------------------------
+rm = {'A': RI(None, C[0], C[0], present=False), 'B': RI(0, C[0], C[0])}
+check('F5 missing output: unresolved for that row only, other row still scores',
+      rm['A']['verdict'] == 'unresolved' and rm['A']['first_broken_link'] == 'missing_output'
+      and rm['B']['verdict'] == 'agree_correct')
+
+# --- Fixture 6: whitespace/case change in a stored STRING choice ------------------------------
+# Under the exact historical rule it is flagged at the 'score' link; under normalisation it matches.
+ws = '  ' + C[0].upper() + '  '
+r = RI(out_id=ws, key=C[0], src=C[0])
+check('F6 formatting change flagged at the score link under the exact rule',
+      r['scored_correct'] is False and r['first_broken_link'] == 'score')
+check('F6 formatting change round-trips under normalisation', norm(ws) == norm(C[0]))
 
 print('\nSANITY', 'PASSED' if not fails else 'FAILED', '-', len(fails), 'failures')
 sys.exit(1 if fails else 0)

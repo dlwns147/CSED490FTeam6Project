@@ -5,18 +5,39 @@ Newest first. A chapter is the iterations one digest summarizes. [← research s
 <a id="chapter-2"></a>
 ## Chapter 2: Current chapter (no digest yet)
 
-_iterations 6–17_
+_iterations 6–18_
 
 | # | Stage | What changed | → Next | Outcome |
 |---|---|---|---|---|
+| [0018](../iterations/0018-T01-S3/) | S3 hypotheses · T01 | – | – | – |
 | [0017](../iterations/0017-S3/) | S3 hypotheses | – | – | – |
-| [0016](../iterations/0016-T03-S2/) | S2 find problems · T03 | – | – | – |
-| [0014](../iterations/0014-T04-S1/) ⚠ | S1 diagnose · T04 | – | – | 1 synthesis rejected |
+| [0016](../iterations/0016-T03-S2/) ⚠ | S2 find problems · T03 | – | – | 1 synthesis rejected |
+| [0014](../iterations/0014-T04-S1/) ⚠ | S1 diagnose · T04 | Thread T04 moves from an open question ("does the teacher also fail under init shift?") to two preregistered diagnostic experiments and a free prerequisite records check, with explicit guard rails on what behavioral co-failure can and cannot establish. | – | prereg E-0027; prereg E-0028; 1 synthesis rejected |
 | [0013](../iterations/0013-T01-S1/) | S1 diagnose · T01 | We turned the low score for perturbed arm starts into two tests, one for the cause and one for whether the board ranking repeats. | S3 | prereg E-0024; prereg E-0025 |
 | [0009](../iterations/0009-T03-S1/) | S1 diagnose · T03 | We narrowed the diagnosis to one audit that can show whether the original evaluation counted correct choices as errors. | S2 | prereg E-0023 |
-| [0008](../iterations/0008-T02-S1/) ⚠ | S1 diagnose · T02 | – | – | 1 synthesis rejected |
+| [0008](../iterations/0008-T02-S1/) ⚠ | S1 diagnose · T02 | We identified that E-0026 (image-assisted reader panel) should focus on C-0031 and C-0035 — the two mechanistic hypotheses about scene-dependent reference and persistent omission — rather than the broader embedding-scoring angle, to yield sharper falsification conditions before reader results arrive. | S1 | prereg E-0026; 1 synthesis rejected |
 | [0007](../iterations/0007-T02-S3/) | S3 hypotheses · T02 | We can now distinguish a paraphrase that needs a scene image from one that remains ambiguous even when the objects are visible. | S1 | +C-0031,C-0032,C-0033,C-0034,C-0035,C-0036 |
 | [0006](../iterations/0006-T01-S3/) ⚠ | S3 hypotheses · T01 | We now have a structured set of competing explanations for why the robot's weakest robustness family is "Robot-init" (scenes where only the arm's starting pose is perturbed), instead of one unexplained weakness; nothing new was measured this round. | S1 | +C-0037,C-0038,C-0039,C-0040,C-0041,C-0042,C-0043,C-0044; 1 synthesis rejected |
+
+<details><summary><b>0014</b> · S1 diagnose → … · T04 · brief</summary>
+
+**What changed.** Thread T04 moves from an open question ("does the teacher also fail under init shift?") to two preregistered diagnostic experiments and a free prerequisite records check, with explicit guard rails on what behavioral co-failure can and cannot establish.
+
+**Question.** Does the π0.5 teacher — the model whose rollouts supplied BCall's distillation targets — also fail on the same LIBERO-Plus Spatial Robot-init cells where BCall scores 20 out of 30, and do both models share the same first-chunk under-correcting heading error from perturbed starts?
+
+**Result.** Two experiments are preregistered: (1) a behavioral overlap and within-scene nominal-start comparison for the teacher on the 30 Robot-init cells, costing 0–8 GPU-h depending on whether a planned teacher simulation has already completed; (2) a cheap open-loop first-chunk command comparison — querying teacher and student commands from identical reset states without running full episodes — costing 0.3–0.5 GPU-h. A free CPU records check (whether the teacher's distillation labels covered perturbed starts) is a prerequisite that determines how to interpret both experiments.
+
+**Why we think so.** The proposals are grounded in the structure of the problem and in prior board runs establishing BCall's per-cell outcomes; no teacher results on these cells exist yet, so both experiments are designs, not findings.
+
+**What would prove it wrong.** If the teacher succeeds all ten BCall board failures from perturbed starts (experiment 1), inherited behaviour is refuted on this panel and the gap is student-specific. If both models emit target-directed first chunks from perturbed starts (experiment 2), the under-correction signature is absent and later failure modes become the priority.
+
+**Disagreements.** Both models agreed on the core design and on the key limitation that shared failure does not prove supervision causality. The main resolved difference was experiment ordering, settled by conditioning on g360 completion status.
+
+**Next.** Records check (free, CPU only), then run both preregistered experiments; total estimated cost 1–9 GPU-h. While they run, advance T04 to S3 to sharpen the mechanistic distinction between inherited policy brittleness and training-coverage gap, so the thread has a prepared interpretation for each outcome.
+
+_Synthesis by claude, checked by codex — not approved by the faithfulness check (codex); read with care._
+
+</details>
 
 <details><summary><b>0013</b> · S1 diagnose → S3 · T01 · brief</summary>
 
@@ -55,6 +76,26 @@ _Synthesis by codex, checked by claude._
 **Next.** Inventory and reconstruct the records, with up to two hours of elapsed time as a planning estimate, zero graphics processing unit hours, and zero Raspberry Pi time.
 
 _Synthesis by codex, checked by claude._
+
+</details>
+
+<details><summary><b>0008</b> · S1 diagnose → S1 · T02 · brief</summary>
+
+**What changed.** We identified that E-0026 (image-assisted reader panel) should focus on C-0031 and C-0035 — the two mechanistic hypotheses about scene-dependent reference and persistent omission — rather than the broader embedding-scoring angle, to yield sharper falsification conditions before reader results arrive.
+
+**Question.** Which of the competing mechanisms (scene-dependent reference resolution vs. persistent omission despite clear scenes) better explains the residual errors in paraphrase-to-command mapping, and what controlled experiments would distinguish them?
+
+**Result.** A preregistered image-assisted reader panel (E-0026) on ambiguous items with rendered 3D scenes, comparing text-only vs. text+image readers across fresh model instances, designed to measure whether scene information resolves reference ambiguity (supports C-0031) or whether ambiguity persists despite visual clarity (supports C-0035).
+
+**Why we think so.** The embedded predictions (C-0032, C-0034, C-0033) motivated case selection but were insufficient to isolate mechanism. E-0026 adds a direct manipulation — scene visibility — with strong controls: invariance checks on text-unique items, planted resolution and preservation items, and requirement that readers name the same scene fact to count as resolution. This reduces confounding from reader disagreement or image quality issues.
+
+**What would prove it wrong.** (1) If fresh text-only readers drop below 0.70 on previously-confirmed text-unique items, the reader panel itself regresses. (2) If planted controls fail (resolution control < 0.80 image-arm unique-key rate, or preservation control < 0.80 multi-compat in both arms), the protocol cannot resolve ambiguity by design. (3) If both C-0031 and C-0035 show weak evidence (Δ ≤ 0.0 or residual multi-compat < 0.20), neither mechanism is supported and we return to S1.
+
+**Disagreements.** None — the vote is unanimous on E-0026 design and the C-0031/C-0035 focus.
+
+**Next.** Execute E-0026 (estimated ≤ 3 GPU-h, ≤ 6 wall-clock h after E-0024 completes) to test whether scene information resolves reference ambiguity. Sharpen mechanistic predictions of C-0031 and C-0035 in parallel (0 GPU-h, S3 work) so falsification thresholds are precise before results arrive.
+
+_Synthesis by claude, checked by codex — not approved by the faithfulness check (codex); read with care._
 
 </details>
 
