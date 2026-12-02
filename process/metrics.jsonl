@@ -127,3 +127,6 @@
 {"t": "2026-12-02T20:33:57", "metric": "decision", "iter": 9, "to": "S2", "agreed": true, "rounds": 1, "rule": "agreement", "from": "S1"}
 {"t": "2026-12-02T20:34:50", "metric": "call", "agent": "claude", "phase": "vote", "secs": 178.0, "in_tok": 236970, "out_tok": 2643, "cache_tok": 191752, "usd": 0.3690626, "model_used": "claude-haiku-4-5-20251001,claude-sonnet-4-6", "iter": 5, "thread": "main", "stage": "S1", "experiment": null, "bundle_kb": 255.4, "model": "sonnet", "effort": "low"}
 {"t": "2026-12-02T20:34:50", "metric": "decision", "iter": 5, "to": "S3", "agreed": false, "rounds": 2, "rule": "cheapest_uncertainty_reduction", "from": "S1"}
+{"t": "2026-12-02T20:35:29", "metric": "call", "agent": "codex", "phase": "digest", "secs": 16.07, "in_tok": 63097, "out_tok": 518, "cache_tok": 13696, "usd": null, "iter": 5, "thread": "main", "stage": "S3", "experiment": null, "bundle_kb": 186.4, "model": "gpt-6.2-sol", "effort": "low"}
+{"t": "2026-12-02T20:35:29", "metric": "digest", "iter": 5, "agent": "codex", "ok": true}
+{"t": "2026-12-02T20:35:31", "metric": "call", "agent": "codex", "phase": "independent", "secs": 84.8, "in_tok": 311499, "out_tok": 3303, "cache_tok": 235776, "usd": null, "iter": 16, "thread": "T03", "stage": "S2", "experiment": null, "bundle_kb": 179.1, "model": "gpt-6.2-sol", "effort": "high"}

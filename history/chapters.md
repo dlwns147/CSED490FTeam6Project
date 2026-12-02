@@ -2,10 +2,10 @@
 
 Newest first. A chapter is the iterations one digest summarizes. [← research status](../HISTORY.md)
 
-<a id="chapter-1"></a>
-## Chapter 1: Current chapter (no digest yet)
+<a id="chapter-2"></a>
+## Chapter 2: Current chapter (no digest yet)
 
-_iterations 1–14_
+_iterations 6–14_
 
 | # | Stage | What changed | → Next | Outcome |
 |---|---|---|---|---|
@@ -15,11 +15,6 @@ _iterations 1–14_
 | [0008](../iterations/0008-T02-S1/) | S1 diagnose · T02 | – | – | – |
 | [0007](../iterations/0007-T02-S3/) | S3 hypotheses · T02 | We can now distinguish a paraphrase that needs a scene image from one that remains ambiguous even when the objects are visible. | S1 | +C-0031,C-0032,C-0033,C-0034,C-0035,C-0036 |
 | [0006](../iterations/0006-T01-S3/) ⚠ | S3 hypotheses · T01 | We now have a structured set of competing explanations for why the robot's weakest robustness family is "Robot-init" (scenes where only the arm's starting pose is perturbed), instead of one unexplained weakness; nothing new was measured this round. | S1 | +C-0037,C-0038,C-0039,C-0040,C-0041,C-0042,C-0043,C-0044; 1 synthesis rejected |
-| [0005](../iterations/0005-S1/) ⚠ | S1 diagnose | We now have a test for when the object name stops steering the robot and a separate comparison for which policies share the failure. | S3 | prereg E-0020; prereg E-0021; prereg E-0022; graveyard G-0014 |
-| [0004](../iterations/0004-S2/) ⚠ | S2 find problems | Problem-discovery turned the two models' independent scans into a shortlist of seven low-cost diagnostic questions and removed several overclaims from the earlier draft; nothing new was measured, but our best single next check is now stated testably. | S1 | +C-0018,C-0024,C-0025,C-0026,C-0027,C-0028,C-0029,C-0030; 1 synthesis rejected |
-| [0003](../iterations/0003-S5/) ⚠ | S5 adversarial review | – | S2 | – |
-| [0002](../iterations/0002-S4/) ⚠ | S4 solution | – | S5 | +C-0019,C-0020,C-0021,C-0022,C-0023; 1 synthesis rejected |
-| [0001](../iterations/0001-S3/) | S3 hypotheses | – | S7 | +C-0011,C-0012,C-0013,C-0014,C-0015,C-0016,C-0017 |
 
 <details><summary><b>0009</b> · S1 diagnose → S2 · T03 · brief</summary>
 
@@ -80,6 +75,35 @@ _Synthesis by codex, checked by claude._
 _Synthesis by claude, checked by codex — not approved by the faithfulness check (codex); read with care._
 
 </details>
+
+<a id="chapter-1"></a>
+## Chapter 1: Iterations 1–5
+
+_iterations 1–5_
+
+**From reset plans to sustained grounding**
+
+**In one paragraph.** The chapter began with a board failure: when the requested object occupied the other object’s usual slot, the deployed policy correctly switched its first lift in only 1 of 20 paired trials. The loop designed tests for whether the object name still steers the gripper after motion starts and whether larger policies share the failure. It also narrowed two separate questions about perturbed starting poses and paraphrased instructions. The new tests have no reported outcomes in the supplied records.
+
+**Learned.** C-0003 (name-directed planning at reset) is supported by audited experiments. In the tested recipes, steering improved when training broke the association between the named object and its usual slot and emphasized early decision frames. C-0018 (steering across the approach) has weaker support. In one unaudited simulation run, 82 of 100 crossed trials started toward the named object, and 32 of those 82 first lifted it. C-0028 (repeatability of board–simulation disagreements) remains open. The two systems disagreed on 28 of 210 benchmark cases with one run per system per case.
+
+**Tried and dropped.** E-0007 (expert-only fine-tuning) was dropped after an audited experiment found 16–32% standard placement success versus 100% for the frozen deployed policy.
+
+**Direction changes.** The grounding work shifted from scoring plans at reset to replaying decisions after motion starts. The language work split into a blinded reader study and an audit of whether saved records were scored against the correct command.
+
+**Open questions and next.** E-0020 (moving-command replay) tests whether changing only the object name redirects the next executable command. E-0021 (matched policy comparison) measures named lifts and placements for the π0.5 teacher and the 216-million-parameter TurboVLA on the same scenes. E-0022 (expert coverage) compares steering on matched student and expert approaches. For perturbed starts, the cheapest check is to inventory saved poses before comparing nominal and perturbed starts in the same scenes. For paraphrases, the best reported selector recovered 79% of 360 commands against a 95% board-testing threshold. We don’t know yet what readers can recover from text alone. The plan is to collect three blinded judgments per item, check image availability, and reconstruct the historical scores in E-0023 (selector record audit).
+
+**Needs your attention.** Nothing.
+
+_Iterations 1–5 · written by codex from the checked briefs._
+
+| # | Stage | What changed | → Next | Outcome |
+|---|---|---|---|---|
+| [0005](../iterations/0005-S1/) ⚠ | S1 diagnose | We now have a test for when the object name stops steering the robot and a separate comparison for which policies share the failure. | S3 | prereg E-0020; prereg E-0021; prereg E-0022; graveyard G-0014 |
+| [0004](../iterations/0004-S2/) ⚠ | S2 find problems | Problem-discovery turned the two models' independent scans into a shortlist of seven low-cost diagnostic questions and removed several overclaims from the earlier draft; nothing new was measured, but our best single next check is now stated testably. | S1 | +C-0018,C-0024,C-0025,C-0026,C-0027,C-0028,C-0029,C-0030; 1 synthesis rejected |
+| [0003](../iterations/0003-S5/) ⚠ | S5 adversarial review | – | S2 | – |
+| [0002](../iterations/0002-S4/) ⚠ | S4 solution | – | S5 | +C-0019,C-0020,C-0021,C-0022,C-0023; 1 synthesis rejected |
+| [0001](../iterations/0001-S3/) | S3 hypotheses | – | S7 | +C-0011,C-0012,C-0013,C-0014,C-0015,C-0016,C-0017 |
 
 <details><summary><b>0005</b> · S1 diagnose → S3 · brief</summary>
 

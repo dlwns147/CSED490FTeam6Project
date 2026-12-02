@@ -1,12 +1,12 @@
 # project — research status
 
-iteration 16 · GPU 0/500 h · API $81.56 · updated 2026-12-02 20:34
+iteration 16 · GPU 0/500 h · API $81.56 · updated 2026-12-02 20:35
 
 | Model usage | Claude | Codex |
 |---|---|---|
-| last 5 h | 16.30M tok · 28 calls · ≈$54.74 | 3.06M tok · 32 calls |
-| last 7 days | 24.58M tok · 40 calls · ≈$81.56 | 5.10M tok · 53 calls |
-| total | 24.58M tok · 40 calls · ≈$81.56 | 5.10M tok · 53 calls |
+| last 5 h | 16.30M tok · 28 calls · ≈$54.74 | 3.44M tok · 34 calls |
+| last 7 days | 24.58M tok · 40 calls · ≈$81.56 | 5.48M tok · 55 calls |
+| total | 24.58M tok · 40 calls · ≈$81.56 | 5.48M tok · 55 calls |
 
 ## In progress
 
@@ -44,7 +44,7 @@ iteration 16 · GPU 0/500 h · API $81.56 · updated 2026-12-02 20:34
 | **Key hypothesis** | **C-0003 At the reset frame, name-directed plans need BOTH a training distribution where the slot rule fails (rho = 0) AND enough supervision on decision frames: early-weighted rho=0 heads make directed switches on 0.41-0.54 of fresh frames under a history-boundary training bug and 0.83-0.86 with it fixed (3 seeds), rho=1 heads with the same weighting 0.00-0.06, rho=0 at the plain dose 0.04-0.13.** — ✓ supported<br>At the reset frame, name-directed plans need BOTH a training distribution where the slot rule fails (rho = 0) AND enough supervision on decision frames: early-weighted rho=0 heads make directed switches on 0.41-0.54 of fresh frames under a history-boundary training bug and 0.83-0.86 with it fixed (3 seeds), rho=1 heads with the same weighting 0.00-0.06, rho=0 at the plain dose 0.04-0.13.<br><sub>other hypotheses: not tested yet 8, ✗ refuted 1 · why this one: The audited reset-frame effect gives the proposed slot-position penalty a matched behavioral baseline.</sub> |
 | **Test** | **E-0009** does the DAgger history-boundary bug change the P-DOSE conclusions? — audit ✗ · [PoC page](experiments/E-0009/poc.md) |
 | **PoC** | **C-0021 A specified slot-position penalty may improve behavioral prompt-directed switching over matched decorrelated decision-frame weighting while retaining nominal placement.** — not tested yet<br>A specified slot-position penalty may improve behavioral prompt-directed switching over matched decorrelated decision-frame weighting while retaining nominal placement. |
-| **Model usage** | Claude 3.33M tok · 6 calls · ≈$10.17 | Codex 819.6k tok · 7 calls |
+| **Model usage** | Claude 3.33M tok · 6 calls · ≈$10.17 | Codex 883.2k tok · 8 calls |
 | **Latest change** | We now have a test for when the object name stops steering the robot and a separate comparison for which policies share the failure.<br><sub>iter 5 · S1 diagnose</sub> |
 
 ## Experiment queue
@@ -68,7 +68,8 @@ First in, first out. Ideas keep developing while these run.
 
 ## How we got here
 
-- [Chapter 1: Current chapter (no digest yet)](history/chapters.md#chapter-1) · iterations 1–14
+- [Chapter 2: Current chapter (no digest yet)](history/chapters.md#chapter-2) · iterations 6–14
+- [Chapter 1: Iterations 1–5](history/chapters.md#chapter-1) · iterations 1–5
 
 ## Where to look
 
