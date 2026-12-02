@@ -3346,3 +3346,6 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 
 ### Tick 2026-12-02 07:3x UTC
 - E-0011 inconclusive (Codex corrected my "slot-gated in every head" wording: exploratory split, BCall exception). E-0012 (zero-fit privileged composition): a name-directed heading alone makes BCall's grasp lift the named object in the swapped crossed cell 84% of the time (all learned heads ≤ 17%), but BCall's z / gripper are coupled to its own target belief — splicing channels fails nominal placement and slows grasps → C-0019's motor-label premise weakened. Next: Codex round 26 on intervening on the head's internal target belief instead of its outputs. Pi: Q-Pi40 96 / 210; next board slot = HEF replay of E-0010's reset decision.
+
+### Tick 2026-12-02 07:47 UTC
+- Correction recorded: our heads have no text-conditioned attention (tsa = 0), so the round-26 attention-substitution assay does not apply. Replacement card E-0014 (auxiliary privileged named-target prediction, LUPI-style) accepted by both agents with Codex's amendments, locked, and queued behind the named-target expert bank (g366). Pi: Q-Pi40 ≈ 100 / 210; next slot = HEF replay of E-0010's reset decision.

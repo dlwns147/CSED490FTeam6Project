@@ -1,0 +1,13 @@
+You are Codex (two-agent loop; Pi 5 + Hailo-8L robot policy distilled from pi0.5; board-first). NO code, NO file access; evidence in <stdin>
+(QUEUE since 2026-12-02 07:3x UTC, README). Format: Observation -> Research Gap -> Hypothesis -> Falsification -> Minimal PoC + Theory + Board.
+Round 27 — review the E-0014 card BEFORE any fit (both must accept). Context: our heads have tsa=0 (no text-conditioned attention; text only via
+FiLM in the residual blocks; image keypoints are text-independent), so your round-26 attention-substitution assay does not apply. Card E-0014
+(auxiliary privileged target prediction, LUPI-style): a linear head on the last residual block's hidden state regresses the NAMED object's agentview
+image position (row, col fractions; recorded with --rec_tgt for the named object; pre-close frames only; training only, stripped at save). Recipe =
+E-0010 exactly (BCall init, BCall's original mixture 50% demos + 50% DAgger, half of the DAgger half = reset-pinned factorial expert bank g366,
+early_w 8,0.5 inside it, --hist_fix 1, 8,000 updates, seed 0). Arms (4 fits): rho0 aux on / rho0 aux off / rho1 aux on / rho1 aux off, aux weight
+fixed before fitting (W = 1.0; smoke test: 691 of 2,255 frames supervised in two files). Gates: (a) P-REACH plan gate per layout; (b) closed-loop
+round-20 rule on fresh pinned resets (init 85-89) incl. nominal-A retention vs frozen BCall; (c) prospective toward-vs-away name-swap at step 16
+(your round-25 interaction test) on the same resets. Claim an aux benefit only if rho0 on - off closed-loop C >= 0.10 with lower bound > 0 and the
+interaction (on-off at rho0 minus on-off at rho1) lower bound > 0. Critique: is the aux target identifiable / informative enough to change the
+FiLM-conditioned action path (theory)? dose? what result would kill the line? Fix the rule. Table.
