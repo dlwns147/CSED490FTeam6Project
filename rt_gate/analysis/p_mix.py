@@ -1,7 +1,7 @@
 # P-MIX gate 2 (QUEUE 2026-12-02 01:34, Codex round 23): closed-loop sim P-XINST on pinned fresh resets init 50-54 (g356); round-20 rule. Derived from p_conf2.py.
 # protocol at fresh resets init 40-44 (g352), plus frozen BCall on the nominal-A cells. Rule pre-registered before any g352 output was read.
 import json,glob,sys,numpy as np,collections
-G=sys.argv[1]; ARMS=['mxr1','mxu','bcall']; R={}
+G=sys.argv[1]; ARMS=sys.argv[2].split(',') if len(sys.argv)>2 else [R1,R0,'bcall']; R1,R0=ARMS[0],ARMS[1]  # control (rho=1), candidate, bcall; R={}
 for a in ARMS:
     for f in glob.glob(f'{G}/{a}_s*_t*.json'):
         d=json.load(open(f)); t=d['args']['task']; cell=f.split('/')[-1].split('_')[1]
@@ -32,8 +32,8 @@ for a in ARMS:
         print('   %s n %d first lift %s | trained-slot occupant %.2f | named placement %.2f'%(c,len(rs),dict(fl),slot,np.mean([inbasket(r,named(r)) for r in rs])))
 # calibration of the descriptive placement score against the environment flag on instruction-A rows
 cal=[(inbasket(r,r['xinst']['A']),float(r['ok'])) for k,r in R.items() if r['xinst']['instr']=='A']; print('placement score vs env flag on A rows: agree %d/%d'%(sum(x==y for x,y in cal),len(cal)))
-if all(any(k[0]==a for k in R) for a in ('mxr1','mxu','bcall')):
-    c1,c0=stat(C,'mxr1')[0],stat(C,'mxu')[0]; dC=stat(C,'mxu','mxr1'); dN=stat(NOM,'mxu','bcall')
-    H00,H01=stat(lambda x,t:H(x,t,'0'),'mxu'),stat(lambda x,t:H(x,t,'1'),'mxu')
+if all(any(k[0]==a for k in R) for a in (R1,R0,'bcall')):
+    c1,c0=stat(C,R1)[0],stat(C,R0)[0]; dC=stat(C,R0,R1); dN=stat(NOM,R0,'bcall')
+    H00,H01=stat(lambda x,t:H(x,t,'0'),R0),stat(lambda x,t:H(x,t,'1'),R0)
     adv=dC[0]>=0.15 and dC[1][0]>0 and c0>=0.60 and H00[0]>=0.75 and H00[1][0]>0.5 and H01[0]>=0.75 and H01[1][0]>0.5 and dN[1][0]>-0.05
     print('C1 %.3f C0 %.3f | C0-C1 %s | nominal-A c2r0-bcall %s | ADVANCE %s | material-benefit excluded (upper < 0.10, if fit and competence verified) %s'%(c1,c0,dC,dN,adv,dC[1][1]<0.10))
