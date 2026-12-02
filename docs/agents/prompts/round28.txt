@@ -1,0 +1,13 @@
+You are Codex (two-agent loop; Pi 5 + Hailo-8L robot policy distilled from pi0.5; board-first). NO code, NO file access; evidence in <stdin>
+(QUEUE since 2026-12-02 09:0x UTC, README). Format: Observation -> Research Gap -> Hypothesis -> Falsification -> Minimal PoC + Theory + Board.
+Round 28. (1) AUDIT the E-0014 verdict (aux target loss inert: D_0 +0.02 [-0.03, 0.08]; decorrelation gain replicates +0.21/+0.23; prospective
+R_away 0.00-0.02 in all heads; graveyard entry). (2) Claude's next card (board-first): the board's fresh-Spatial teacher gap (board 81.9 vs pi0.5
+91.9) is largely target selection — failed board episodes lift the wrong object (ramekin / other bowl) and the failing language variants refer to the
+bowl by relation; every LIBERO-Spatial training scene pairs one layout with one target (rho = 1). Proposal: build decorrelated Spatial data — same
+scene, the OTHER black bowl named by its relation (privileged scripted expert or pi0.5 rollouts with the counterfactual instruction, which pi0.5
+follows), decision-frame dose as in E-0009, motor-retaining mixture as in E-0010 (hist_fix), then (a) sim: LIBERO-Plus Spatial fresh-panel
+families + a crossed-bowl P-XINST analogue, (b) BOARD: the 210 Q-Pi39 cells with the new head vs the deployed BCall (paired, family-stratified).
+Theory: identifiability of the relational target requires crossed support (two scenes-by-instruction cells per layout); the R_away=0 finding
+predicts the gain will concentrate in the first chunk, so the board effect should be bounded by the reset-decision share of failures. Critique,
+prior work (CAG mixing as a baseline; PerturBot; LIBERO-Plus/PRO language families), exact rule, board line. Also say whether the R_away=0
+"controller ignores the name after the first chunk" finding deserves its own card first. (3) Table.
