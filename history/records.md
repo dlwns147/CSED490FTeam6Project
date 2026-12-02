@@ -28,6 +28,7 @@ The raw lists behind the other pages. [← research status](../HISTORY.md)
 | [E-0020](../experiments/E-0020/) | Does the object name steer the first moving command? | diagnostic | C-0025 (name control after motion starts), C-0011 (apparent named starts), C-0012 (grasp failure despite correct selection). | 5 | – | not run yet | – | – |
 | [E-0021](../experiments/E-0021/) | Which policies lift and place the named object? | diagnostic | C-0026 (teacher and TurboVLA on crossed Object scenes), C-0002 (usual-slot first lifts by deployed Object heads). | 5 | – | not run yet | – | – |
 | [E-0022](../experiments/E-0022/) | Does student steering weaken away from expert examples? | discriminative | C-0014 (student steering weakens outside expert coverage), C-0023 (learner-state relabeling requires usable expert headings). | 5 | – | not run yet | – | – |
+| [E-0023](../experiments/E-0023/) | Reconstruct historical selector scores | discriminative | C-0036 (whether record mismatches inflate command-selection errors) | 9 | – | not run yet | – | – |
 
 ## Claims
 
@@ -101,8 +102,8 @@ The raw lists behind the other pages. [← research status](../HISTORY.md)
 
 | Iter | | Reason | Resolution |
 |---|---|---|---|
+| 6 | non-blocking | [thread T01: Robot-init is the weakest observed board family] iter 6: synthesis rejected twice by codex; applied anyway | (defaulted) |
+| 4 | non-blocking | iter 4: synthesis rejected twice by codex; applied anyway | (defaulted) |
 | 3 | blocking | API cost cap reached ($26.8139/25.0) | Budget raised to $150 for parallel idea search (PI request 2026-12-02: find, hypothesize, verify and test many ideas in parallel). Board steps must stay sequential (one Pi); never install anything on the Pi; never commit Pi access values. |
 | 2 | non-blocking | claude requests attention: Solution claims C-0019/C-0020/C-0022 depend on C-0018 from the unaudited E-0010 while sibling E-0009's audit is failing on provenance; also ReGuide (arXiv:2609.38616)/DynaGuide (arXiv:2506.13922) remain unverified — confirm E-0010's audit before S6 locks a prereg. | (defaulted) |
 | 2 | non-blocking | iter 2: synthesis rejected twice by codex; applied anyway | (defaulted) |
-| 6 | non-blocking | [thread T01: Robot-init is the weakest observed board family] iter 6: synthesis rejected twice by codex; applied anyway | open |
-| 4 | non-blocking | iter 4: synthesis rejected twice by codex; applied anyway | open |

@@ -123,7 +123,7 @@ shot or waits on another thread. A change applies only if both voters give the s
 iteration: 5
 stage: S1
 stage_name: diagnose
-next_free_claim_id: C-0037
+next_free_claim_id: C-0045
 active_experiment: E-0022
 focus:
 - C-0025
@@ -142,7 +142,7 @@ other_threads:
   title: Robot-init is the weakest observed board family
   scope:
   - C-0027
-  stage: S3
+  stage: S1
   status: active
   priority: normal
 - id: T02
@@ -159,16 +159,28 @@ other_threads:
   stage: S1
   status: active
   priority: normal
+- id: T04
+  title: Teacher-inherited behaviour under init shift
+  scope:
+  - C-0043
+  stage: S1
+  status: active
+  priority: normal
 experiment_queue:
-  queued:
-  - E-0021
-  - E-0022
+  queued: []
   running:
   - E-0020
+  - E-0021
+  - E-0022
   inbox: []
   mine_pending:
   - E-0020
   - E-0021
   - E-0022
-  room: 6
+  room: 8
 ```
+
+
+---
+
+**Before you finish:** your answer must contain a ````vote` block, exactly in the format given above.

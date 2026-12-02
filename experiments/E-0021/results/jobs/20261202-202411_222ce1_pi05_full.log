@@ -1,0 +1,26 @@
+[20:24:11] starting 6 pi05 server(s) on gpus ['0', '2', '3'] (x2)
+[20:24:11]   launched serve pi05 port 10300 dev cuda:0 pid 2769355
+[20:24:12]   launched serve pi05 port 10301 dev cuda:2 pid 2769360
+[20:24:13]   launched serve pi05 port 10302 dev cuda:3 pid 2769380
+[20:24:14]   launched serve pi05 port 10303 dev cuda:0 pid 2769386
+[20:24:15]   launched serve pi05 port 10304 dev cuda:2 pid 2769394
+[20:24:16]   launched serve pi05 port 10305 dev cuda:3 pid 2769402
+[20:25:10]   ready: port 10300
+[20:25:10]   ready: port 10301
+[20:25:14]   ready: port 10302
+[20:25:14]   ready: port 10303
+[20:25:14]   ready: port 10304
+[20:25:15]   ready: port 10305
+[20:25:15] 6/6 servers ready
+[20:25:15] 30 cells to run (cells=['s0A', 's0B', 's1A'] tasks=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9] eps=5)
+[20:28:45]   pi05 s0A t2 port10302 cuda3: ok 209s
+[20:28:55]   pi05 s0A t4 port10304 cuda2: ok 219s
+[20:28:55]   pi05 s0A t1 port10301 cuda2: ok 220s
+[20:29:06]   pi05 s0A t5 port10305 cuda3: ok 230s
+[20:29:06]   pi05 s0A t0 port10300 cuda0: ok 230s
+[20:29:19]   pi05 s0A t3 port10303 cuda0: ok 243s
+[20:31:53]   pi05 s0A t7 port10304 cuda2: ok 178s
+[20:31:56]   pi05 s0A t9 port10305 cuda3: ok 170s
+[20:32:04]   pi05 s0A t8 port10301 cuda2: ok 188s
+[20:32:05]   pi05 s0A t6 port10302 cuda3: ok 200s
+[20:32:13]   pi05 s0B t0 port10300 cuda0: ok 187s

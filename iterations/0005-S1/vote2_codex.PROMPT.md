@@ -123,21 +123,23 @@ Round-1 votes disagreed or were invalid. Both round-1 votes are below. Re-vote i
 
 ### Voter 1
 ```yaml
-next: S5
+next: S1
 focus:
-- C-0019
-- C-0021
-- C-0023
-reason: 'The three pivotal diagnostics are already queued (does the object name still
-  steer the first command once the gripper is moving; how the pi0.5 teacher and the
-  216M TurboVLA behave on the same crossed scenes; whether steering weakens away from
-  expert-covered states), so instead of pausing or queuing more, adversarially pressure-test
-  the leading fix C-0019 (factorized supervision: reach direction from the decorrelated
-  expert, motor profile from the frozen baseline on the same state) and its siblings
-  C-0021 (a slot-position training penalty) and C-0023 (one round of relabeling student-visited
-  states) against closest published work, speed-matched and trivial baselines, and
-  confounders, to kill hopeless fixes before a training PoC spends GPU-hours and to
-  clear the review gate for an S6 prereg.'
+- C-0013
+- C-0015
+- C-0016
+- C-0017
+reason: Experiments E-0020/E-0021/E-0022 are running and cover name-steering-after-motion
+  (C-0025), teacher/216M baseline (C-0026), grasp failure (C-0012), overcounting (C-0011),
+  and coverage-gap solution (C-0014/C-0023). The inbox is empty so S8 is not yet warranted.
+  The remaining mechanism hypotheses — motion substitution for the name (C-0013),
+  slot-proximity geometry strengthening slot steering (C-0015), name represented but
+  weakly commanding (C-0016), and seed variance inflating the P-MIX result (C-0017)
+  — are not yet covered by any queued experiment. Designing discriminating diagnostics
+  for these now keeps the queue from running dry and reduces the most important mechanistic
+  uncertainty at near-zero additional GPU cost (factual-history swaps and regressions
+  on existing trajectories for C-0013/C-0015/C-0016; independent P-MIX re-fits for
+  C-0017).
 est_cost_gpu_h: 0
 unresolved_fatal: []
 kill: []
@@ -154,13 +156,11 @@ escalate_reason: ''
 ```yaml
 next: S3
 focus:
-- C-0013
-- C-0015
-reason: While the diagnostics run, specify what each hypothesis predicts when the
-  gripper is near the usual target slot but moving away from it. At matched geometry,
-  steering that changes with incoming direction would favor the motion explanation.
-  At matched incoming direction, stronger slotward steering closer to the slot would
-  favor the proximity explanation.
+- C-0028
+reason: For C-0028 (whether Raspberry Pi and simulation disagreements recur on the
+  same benchmark trials), formulate distinct predictions for repeatable deployment
+  differences, execution timing, and run-to-run variation so a small repeat study
+  can distinguish them while the instruction-grounding diagnostics run.
 est_cost_gpu_h: 0
 unresolved_fatal: []
 kill: []
@@ -200,7 +200,7 @@ other_threads:
   title: Robot-init is the weakest observed board family
   scope:
   - C-0027
-  stage: S3
+  stage: S1
   status: active
   priority: normal
 - id: T02
@@ -217,16 +217,28 @@ other_threads:
   stage: S1
   status: active
   priority: normal
+- id: T04
+  title: Teacher-inherited behaviour under init shift
+  scope:
+  - C-0043
+  stage: S1
+  status: active
+  priority: normal
 experiment_queue:
-  queued:
-  - E-0022
+  queued: []
   running:
   - E-0020
   - E-0021
+  - E-0022
   inbox: []
   mine_pending:
   - E-0020
   - E-0021
   - E-0022
-  room: 7
+  room: 8
 ```
+
+
+---
+
+**Before you finish:** your answer must contain a ````vote` block, exactly in the format given above.

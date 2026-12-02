@@ -82,34 +82,25 @@ End with a short section "Why the top proposal beats the others".
 
 ---
 
-# Phase B — Blind review
+# Phase B — Cross review
 
-Two independent outputs for the current stage are in `candidates/A.md` and `candidates/B.md`. Authorship is hidden and the order is random; **one of them may be your own** — judge them by the same standard.
-
-The stage instructions they were answering are included above. For **each** candidate:
+`candidate.md` is the **other model's** independent answer to the stage instructions included above (you wrote your
+own answer separately). Review it on its merits — neither harsher nor kinder because it is not yours:
 1. **Fatal flaws** — errors that would invalidate its main conclusions (wrong mechanism, unsupported key claim, missed closest work, trivial explanation ignored).
 2. **Evidence problems** — claims tagged as FACT/OBS that are not supported by the bundle; citations that look fabricated or misattributed (search to check when in doubt).
 3. **Fixable weaknesses.**
-4. **Unique value** — items present only in this candidate that should survive into the synthesis.
+4. **Unique value** — points in it that should survive into the synthesis.
 5. **Clarity** — passages an outsider could not follow (unexplained IDs or terms, missing reasoning steps, numbers
    without baselines). Not fatal by itself, but list them so the synthesis rewrites them clearly.
 
-Write the review itself so an outsider can follow it: quote or restate what you criticize instead of citing line
-numbers only.
-
-Every criticism needs an argument or a citation. Do not pad: zero fatal flaws is a valid finding.
-
-Then give a head-to-head judgment (which is more useful for the project's next step, and why, in ≤5 lines).
+Every criticism needs an argument or a citation. Do not pad: zero fatal flaws is a valid finding. Write the review so an
+outsider can follow it: quote or restate what you criticize.
 
 End with exactly one block:
 ```verdict
-preferred: A        # A | B | tie
-fatal:
-  A: []             # short strings
-  B: []
-fabrication_suspected:
-  A: []             # citation ids or claims
-  B: []
+fatal: []                   # short strings
+fabrication_suspected: []   # citation ids or claims
+unique_value: []            # short strings
 ```
 
 
@@ -145,7 +136,7 @@ other_threads:
   title: Robot-init is the weakest observed board family
   scope:
   - C-0027
-  stage: S3
+  stage: S1
   status: active
   priority: normal
 - id: T02
@@ -155,13 +146,25 @@ other_threads:
   stage: S1
   status: active
   priority: normal
+- id: T04
+  title: Teacher-inherited behaviour under init shift
+  scope:
+  - C-0043
+  stage: S1
+  status: active
+  priority: normal
 experiment_queue:
-  queued:
-  - E-0022
+  queued: []
   running:
   - E-0020
   - E-0021
+  - E-0022
   inbox: []
   mine_pending: []
-  room: 7
+  room: 8
 ```
+
+
+---
+
+**Before you finish:** your answer must contain a ````verdict` block, exactly in the format given above.

@@ -1,9 +1,13 @@
-I vote for S3 to distinguish C-0013 (the gripper continues its recent motion under either object name) from C-0015 (proximity to the usual target slot draws the next command toward it). [INFER] The running replay changes the name while holding motion history and geometry fixed, and the pending diagnostics have yet to report results. [OBS:current/synthesis.md] [OBS:STATE.yaml] The most informative case is a gripper near the usual slot but moving away from it, because the two mechanisms then predict opposite steering directions. [INFER] Whether the recorded trajectories contain comparable approaches in both directions is unknown, so defining that comparison has more immediate value than another review of the proposed fixes. [INFER]
+I vote for S3 (hypothesis formulation) on C-0028, which asks whether the Raspberry Pi and floating-point simulation repeatedly disagree on the same LIBERO-Plus Spatial trials. With one run per system on each of 210 trials, 28 outcomes disagreed, yet the board’s aggregate success rate was only 1.0 percentage point below simulation. Those runs leave repeatability unknown. [OBS:knowledge/claims.jsonl]
+
+First compare independent repeats within each system with the direction of disagreement across systems. Use fresh paired seeds and include originally concordant trials to guard against selection on the first outcomes. Then ask whether replaying the board’s measured execution timing in simulation reduces any recurring gap. A residual gap would motivate a separate deployment comparison with timing held fixed. [INFER]
+
+The experiment inbox is empty. The running instruction-grounding experiments already include exploratory checks of incoming motion and slot proximity, so their overlap and replay results can inform whether a separate causal diagnostic is warranted. [OBS:STATE.yaml] [OBS:current/synthesis.md] [INFER]
 
 ```vote
 next: S3
-focus: [C-0013, C-0015]
-reason: "Specify how to distinguish two causes of reaching for the usual slot. At matched gripper and object positions, a command that follows opposite incoming motions under both names favors motion history. At matched incoming motion and target bearings, a stronger turn toward the slot as its distance shrinks favors proximity. If the recorded approaches lack these comparisons, both explanations remain open."
+focus: [C-0028]
+reason: "For C-0028 (whether Raspberry Pi and floating-point simulation disagree reproducibly on the same benchmark trials), formulate distinct predictions for run-to-run variation, execution timing, and persistent deployment differences while the instruction-grounding experiments run."
 est_cost_gpu_h: 0
 unresolved_fatal: []
 kill: []

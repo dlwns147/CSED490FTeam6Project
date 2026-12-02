@@ -1,0 +1,8 @@
+flowchart LR
+  S[Benchmark source] --> K["Source command (changed)"]
+  R[Archived output and candidate order] --> D["Independent choice decoding (changed)"]
+  K --> V[Reconstructed verdict]
+  D --> V
+  H[Historical verdict] --> C[Compare by variant and selector]
+  V --> C
+  C --> F[False errors, false credits, unresolved]

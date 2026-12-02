@@ -12,11 +12,10 @@ One graph per problem: live ideas by title; dropped or refuted ones folded into 
 | **C-0019** Factorize each pre-close reach: supervise its planar heading (target choice) from the decorrelated (rho=0) expert across the whole pre-close phase and its motor profile (planar speed/magnitude, z, yaw, gripper) from frozen BCall on the SAME state; predicted to recover nominal placement without losing the reset-plan name switch and to raise closed-loop named first lifts above a speed-matched control. | **C-0014** Prompt-directed steering weakens when student execution enters approach states poorly covered by expert trajectories. (in E-0022) |  |  |  |
 | **C-0021** A specified slot-position penalty may improve behavioral prompt-directed switching over matched decorrelated decision-frame weighting while retaining nominal placement. | **C-0017** Variation across training seeds inflates the apparent P-MIX reset redirection and its association with named lifts. (in E-0011) |  |  |  |
 | **C-0031** Scene facts resolve ambiguous references | **C-0023** Collect one DAgger round of student trajectories and relabel the first eligible pre-close replan with the decorrelated expert's named heading (motor profile from frozen BCall) to test whether decorrelated supervision fails because the student visits approach states poorly covered by the expert bank (C-0014). (in E-0022) |  |  |  |
-| **C-0032** Similarity scoring misses encoded command distinctions |  |  |  |  |
+| **C-0032** Similarity scoring misses encoded command distinctions | **C-0036** Record mismatches inflate command-selection errors (in E-0023) |  |  |  |
 | **C-0033** Equivalent object descriptions disrupt command selection |  |  |  |  |
 | **C-0034** Selectors confuse spatial relational roles |  |  |  |  |
 | **C-0035** Paraphrases omit a distinguishing scene detail |  |  |  |  |
-| **C-0036** Record mismatches inflate command-selection errors |  |  |  |  |
 | **C-0037** Opening-command error from unfamiliar start |  |  |  |  |
 | **C-0038** Arm-posture kinematic execution limit |  |  |  |  |
 | **C-0039** Training-init coverage gap (OOD start) |  |  |  |  |
@@ -78,12 +77,16 @@ flowchart LR
   C0034["C-0034<br/>Selectors confuse spatial relational roles"]
   C0035["C-0035<br/>Paraphrases omit a distinguishing scene detail"]
   C0036["C-0036<br/>Record mismatches inflate command-selection errors"]
+  E0023C0036[/"E-0023 not run"/]
   C0029 --> C0031
   C0029 --> C0032
   C0029 --> C0033
   C0029 --> C0034
   C0029 --> C0035
   C0029 --> C0036
+  C0036 -.- E0023C0036
+  classDef experiment fill:#e3eefc,stroke:#2a78d6
+  class E0023C0036 experiment
 ```
 
 <details><summary>Full statements, experiments and graveyard</summary>
@@ -95,6 +98,7 @@ flowchart LR
   - **C-0034 — Selectors confuse spatial relational roles** · hypothesized: Some tested text selectors fail on uniquely recoverable LIBERO-Plus Spatial commands because they miscompose the described target and its spatial relation to a landmark. _(iter 7)_
   - **C-0035 — Paraphrases omit a distinguishing scene detail** · hypothesized: Some LIBERO-Plus Spatial paraphrases omit a distinction needed to select one command even when readers can see the relevant objects and landmarks. _(iter 7)_
   - **C-0036 — Record mismatches inflate command-selection errors** · hypothesized: Some apparent LIBERO-Plus Spatial selector errors arise from a mismatch between the source command, scored candidate identifier, or saved prediction. _(iter 7)_
+    - experiment **E-0023** discriminative — Reconstruct historical selector scores · not run yet
 
 </details>
 

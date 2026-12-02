@@ -215,6 +215,67 @@ tildes so inner code fences survive:
 
 ---
 
+## Your vote for the next stage
+End your answer with your own **independent** vote, following these decide instructions (your inputs are the documents above, not `current/`):
+
+# Phase D — Decide the next stage
+
+Inputs: `current/` (this iteration's synthesis or exec report + audit), the knowledge ledger, `STATE.yaml`, `process/PROCESS.md` (stages, guards, rules).
+
+Vote for the next stage **independently**. Choose the action that most cheaply reduces the most important uncertainty toward the CHARTER goal.
+
+Stages: S0 Calibrate · S1 Diagnose (design discriminating experiments) · S2 Problem · S3 Hypothesis · S4 Solution · S5 Adversarial · S6 PoC prereg · S8 Analyze results · STOP
+
+**Ideas and experiments run separately.** Experiments preregistered in S1/S6 go into the experiment queue (Run info
+`experiment_queue`) and run there first-in-first-out — Claude executes, Codex audits — while this thread keeps
+thinking. Do not wait for them: keep finding gaps, sharpening and pruning hypotheses, and designing the next
+discriminating experiments, so the queue never runs dry. Choose S8 when `experiment_queue.inbox` has results (or to
+wait for this thread's `mine_pending` experiments when nothing else is worth doing). When `room` is 0 the queue is
+full: prefer S2/S3/S5 work over designing more experiments.
+
+Guards (votes that violate them are invalid):
+- S1–S8 need calibration passed.
+- S4 needs a `supported` hypothesis, or set `exploration_exception: true` with a strong reason.
+- S6 needs the last S5 to have no unresolved fatal flaws.
+- S7 is not a stage any more (experiments run in the queue).
+- S8 needs results in this thread's inbox or this thread's experiments queued/running.
+
+Typical paths (not mandatory): S0→S2 · S2→S3 · S3→S5 or S1 · S1→S2/S3 (more ideas while the queue runs) or S8 ·
+S8→S3 (refuted) or S4 (supported) or S2 (new observations) · S4→S5 · S5→S6 or S4 (revise) or S2 (all killed) · S6→S2/S3 or S8.
+
+Write ≤10 lines of reasoning, then exactly one block:
+```vote
+next: S3
+focus: [C-0007]            # claim ids the next stage should target
+reason: "one line, in human_language, understandable without this file (describe IDs)"
+est_cost_gpu_h: 0
+unresolved_fatal: []       # fatal flaws you believe are still open (strings or claim ids)
+kill: []                   # claim ids to kill now (moved to graveyard by the synthesis)
+park: []                   # claim ids to park
+kill_direction: false      # true = the whole CHARTER direction should be abandoned (human decides)
+exploration_exception: false
+calibration_passed: null   # S0 only: true/false
+split: []                  # problem / hypothesis ids to pursue in parallel, each in its own thread (see below)
+priority: normal           # this thread's place in the queue: high | normal | low (applied when both voters agree)
+escalate: false            # true = a human should look (non-blocking)
+escalate_reason: ""        # in human_language: what the PI should look at and why
+```
+
+**`split` — run ideas in parallel.** List problems or hypotheses that need *different* experiments and can move
+forward independently of this thread's next stage; each becomes its own research thread with its own loop (a
+problem starts at S3, a hypothesis at S1) and they run at the same time. Split when several live candidates would
+otherwise wait in line for one experiment slot; keep together hypotheses that one discriminative experiment can
+separate (do not split those). Ids already owned by a thread (`thread.scope` / `other_threads` in Run info) are
+ignored. The split ids leave this thread's focus.
+
+**`priority` — the queue.** All threads run at once; they wait only for shared resources (experiment slots / GPUs,
+model-call slots), and those go to `high` before `normal` before `low`. Raise this thread when its next result would
+change the most other work (e.g. it can kill or confirm the leading hypothesis cheaply); lower it when it is a long
+shot or waits on another thread. A change applies only if both voters give the same value.
+
+
+---
+
 ## Run info
 ```yaml
 iteration: 8
@@ -247,7 +308,7 @@ other_threads:
   title: Robot-init is the weakest observed board family
   scope:
   - C-0027
-  stage: S3
+  stage: S1
   status: active
   priority: normal
 - id: T03
@@ -257,13 +318,25 @@ other_threads:
   stage: S1
   status: active
   priority: normal
+- id: T04
+  title: Teacher-inherited behaviour under init shift
+  scope:
+  - C-0043
+  stage: S1
+  status: active
+  priority: normal
 experiment_queue:
-  queued:
-  - E-0022
+  queued: []
   running:
   - E-0020
   - E-0021
+  - E-0022
   inbox: []
   mine_pending: []
-  room: 7
+  room: 8
 ```
+
+
+---
+
+**Before you finish:** your answer must contain a `~~~brief` block, a `~~~prereg` block, a ````vote` block, exactly in the format given above.

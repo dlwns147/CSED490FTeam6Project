@@ -38,7 +38,7 @@ _None listed in `results/figures.yaml`._
 ## Model usage
 
 - Running and auditing: Claude – | Codex –
-- The iteration that designed it (shared with any other experiment it designed): Claude 2.90M tok · 4 calls · ≈$9.27 | Codex 651.2k tok · 5 calls
+- The iteration that designed it (shared with any other experiment it designed): Claude 3.09M tok · 5 calls · ≈$9.80 | Codex 819.6k tok · 7 calls
 
 _Tokens and calls; ≈$ is an API-equivalent estimate, not a bill._
 

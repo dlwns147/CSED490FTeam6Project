@@ -3,3 +3,6 @@
 [20:20:55]   ready: port 10300
 [20:20:55] 1/1 servers ready
 [20:20:55] 1 cells to run (cells=['s0A'] tasks=[0] eps=2)
+[20:22:48]   pi05 s0A t0 port10300 cuda0: ok 113s
+[20:22:48] DONE pi05: 1/1 cells ok; per-cell(eps=2) median 113s
+[20:22:48] killing servers

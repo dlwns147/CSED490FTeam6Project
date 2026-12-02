@@ -1,11 +1,11 @@
-Three preregistered diagnostics cover changing the object name during a reach, comparing policies on scenes where objects exchange positions, and checking whether steering weakens on approaches poorly represented in expert training data. The main thread has no results to analyze yet. [OBS:current/synthesis.md] [OBS:PROMPT.md]
-
-I vote for S3 (hypothesis refinement) to distinguish C-0013 (recent motion steers the next command) from C-0015 (proximity to the usual target slot draws the reach toward it). The most informative cases are those where incoming motion points away from the usual slot: the two hypotheses then predict different directions. Whether enough physically comparable cases exist remains unknown. [INFER]
+I reviewed the diagnostic synthesis and the experiment queue. The main thread has pending tests for instruction steering after motion starts, matched policy baselines, and expert coverage, with no results in its inbox. [OBS:PROMPT.md] [OBS:current/synthesis.md]
+I vote for S3 (Hypothesis) on C-0028 (whether board and simulation disagree reproducibly on individual trials). The Raspberry Pi and simulation disagreed on 28 of 210 matched LIBERO-Plus Spatial trials, with one run per trial in each system, so we do not yet know whether those disagreements recur. [OBS:knowledge/claims.jsonl]
+The next stage can sharpen predictions for repeatable deployment differences, execution timing, and ordinary run-to-run variation before committing scarce board time. That work can proceed while the grounding diagnostics run. [INFER]
 
 ```vote
 next: S3
-focus: [C-0013, C-0015]
-reason: "While the diagnostics run, specify what each hypothesis predicts when the gripper is near the usual target slot but moving away from it. At matched geometry, steering that changes with incoming direction would favor the motion explanation. At matched incoming direction, stronger slotward steering closer to the slot would favor the proximity explanation."
+focus: [C-0028]
+reason: "For C-0028 (whether Raspberry Pi and simulation disagreements recur on the same benchmark trials), formulate distinct predictions for repeatable deployment differences, execution timing, and run-to-run variation so a small repeat study can distinguish them while the instruction-grounding diagnostics run."
 est_cost_gpu_h: 0
 unresolved_fatal: []
 kill: []

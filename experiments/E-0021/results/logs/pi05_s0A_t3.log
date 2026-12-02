@@ -1,0 +1,20 @@
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+WARNING:robosuite_logs:No private macro file found!
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+WARNING:robosuite_logs:It is recommended to use a private macro file
+[robosuite WARNING] To setup, run: python /SSD/dl_imp_vla/env/lib/python3.11/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)
+WARNING:robosuite_logs:To setup, run: python /SSD/dl_imp_vla/env/lib/python3.11/site-packages/robosuite/scripts/setup_macros.py
+MESA-EGL: warning: Not allowed to force software rendering when API explicitly selects a hardware device.
+Creating LIBERO envs | suites=['libero_object'] | n_envs(per task)=1 | init_states=True
+Restricting to task_ids=[3]
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+Local assets not found. Downloading from HuggingFace Hub...
+Assets already downloaded at /root/.cache/libero/assets
+Built vec env | suite=libero_object | task_id=3 | n_envs=1
+XINST B alphabet_soup_1 swap 0 instr A | pick up the bbq sauce and place it in the basket
+remote 3 0 {'takeover': None, 'retries': 0, 'ep': 0, 'v': 0.0, 'dd': None, 'clear': None, 'ok': True, 't_ok': 130, 't_lift': 62, 't': 130, 'acts': 128, 'holds': 2, 'ninf': 16, 'dmin': 0.001972101422136517, 'hyb': None, 'sel': None, 'camth': None} 65
+remote 3 1 {'takeover': None, 'retries': 0, 'ep': 1, 'v': 0.0, 'dd': None, 'clear': None, 'ok': True, 't_ok': 179, 't_lift': 109, 't': 179, 'acts': 177, 'holds': 2, 'ninf': 23, 'dmin': 0.0029885647255694595, 'hyb': None, 'sel': None, 'camth': None} 105
+remote 3 2 {'takeover': None, 'retries': 0, 'ep': 2, 'v': 0.0, 'dd': None, 'clear': None, 'ok': True, 't_ok': 129, 't_lift': 65, 't': 129, 'acts': 127, 'holds': 2, 'ninf': 16, 'dmin': 0.0035041685661825715, 'hyb': None, 'sel': None, 'camth': None} 136
+remote 3 3 {'takeover': None, 'retries': 0, 'ep': 3, 'v': 0.0, 'dd': None, 'clear': None, 'ok': True, 't_ok': 124, 't_lift': 58, 't': 124, 'acts': 122, 'holds': 2, 'ninf': 16, 'dmin': 0.006091562092896888, 'hyb': None, 'sel': None, 'camth': None} 166
+remote 3 4 {'takeover': None, 'retries': 0, 'ep': 4, 'v': 0.0, 'dd': None, 'clear': None, 'ok': False, 't_ok': None, 't_lift': 66, 't': 282, 'acts': 280, 'holds': 2, 'ninf': 35, 'dmin': 0.006068152740063151, 'hyb': None, 'sel': None, 'camth': None} 222
+RATE 0.8

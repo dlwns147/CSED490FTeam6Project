@@ -5,11 +5,13 @@ Newest first. A chapter is the iterations one digest summarizes. [← research s
 <a id="chapter-1"></a>
 ## Chapter 1: Current chapter (no digest yet)
 
-_iterations 1–9_
+_iterations 1–14_
 
 | # | Stage | What changed | → Next | Outcome |
 |---|---|---|---|---|
-| [0009](../iterations/0009-T03-S1/) | S1 diagnose · T03 | – | – | – |
+| [0014](../iterations/0014-T04-S1/) | S1 diagnose · T04 | – | – | – |
+| [0013](../iterations/0013-T01-S1/) | S1 diagnose · T01 | – | – | – |
+| [0009](../iterations/0009-T03-S1/) | S1 diagnose · T03 | We narrowed the diagnosis to one audit that can show whether the original evaluation counted correct choices as errors. | S2 | prereg E-0023 |
 | [0008](../iterations/0008-T02-S1/) | S1 diagnose · T02 | – | – | – |
 | [0007](../iterations/0007-T02-S3/) | S3 hypotheses · T02 | We can now distinguish a paraphrase that needs a scene image from one that remains ambiguous even when the objects are visible. | S1 | +C-0031,C-0032,C-0033,C-0034,C-0035,C-0036 |
 | [0006](../iterations/0006-T01-S3/) ⚠ | S3 hypotheses · T01 | We now have a structured set of competing explanations for why the robot's weakest robustness family is "Robot-init" (scenes where only the arm's starting pose is perturbed), instead of one unexplained weakness; nothing new was measured this round. | S1 | +C-0037,C-0038,C-0039,C-0040,C-0041,C-0042,C-0043,C-0044; 1 synthesis rejected |
@@ -18,6 +20,26 @@ _iterations 1–9_
 | [0003](../iterations/0003-S5/) ⚠ | S5 adversarial review | – | S2 | – |
 | [0002](../iterations/0002-S4/) ⚠ | S4 solution | – | S5 | +C-0019,C-0020,C-0021,C-0022,C-0023; 1 synthesis rejected |
 | [0001](../iterations/0001-S3/) | S3 hypotheses | – | S7 | +C-0011,C-0012,C-0013,C-0014,C-0015,C-0016,C-0017 |
+
+<details><summary><b>0009</b> · S1 diagnose → S2 · T03 · brief</summary>
+
+**What changed.** We narrowed the diagnosis to one audit that can show whether the original evaluation counted correct choices as errors.
+
+**Question.** In E-0018 (the off-board text-selector evaluation), did a mismatch between the benchmark’s intended command, the model’s original choice, and the saved records make any correct choices look wrong?
+
+**Result.** Both models recommend reconstructing the scores item by item for all four selectors. The best reported selector, bge-base, matched the intended command on 79% of 360 held-out paraphrases in its reported run, against a 95% threshold for board testing. The audit also checks the 30 board-panel paraphrases separately.
+
+**Why we think so.** The results log reports aggregate scores. The proposed diagnosis is based on reasoning alone, and we don’t know yet whether independent records of the original choices survive. The cheapest check is to inventory the archived outputs, candidate lists, and scoring records.
+
+**What would prove it wrong.** Complete reconstruction with zero falsely recorded errors would rule out record mismatch as a source of apparent errors in these runs.
+
+**Disagreements.** One model favored complete coverage from the start. The other favored beginning with a subset and expanding if it found a defect.
+
+**Next.** Inventory and reconstruct the records, with up to two hours of elapsed time as a planning estimate, zero graphics processing unit hours, and zero Raspberry Pi time.
+
+_Synthesis by codex, checked by claude._
+
+</details>
 
 <details><summary><b>0007</b> · S3 hypotheses → S1 · T02 · brief</summary>
 

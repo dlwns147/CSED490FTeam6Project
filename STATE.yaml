@@ -10,32 +10,17 @@ budget:
   gpu_h_cap: 500
   gpu_h_used: 0
   usd_cap: 150.0
-  usd_used: 75.797
+  usd_used: 81.1869
   tokens_cap: null
-  tokens_in: 24947415
-  tokens_out: 1092812
-  agent_secs: 20318.9
+  tokens_in: 27632868
+  tokens_out: 1169561
+  agent_secs: 22047.5
 disagree_streak: 0
 progress_history:
 - 7
 - 5
 - 7
-pending_human:
-- t: '2026-12-02T19:29:50'
-  iter: 4
-  reason: 'iter 4: synthesis rejected twice by codex; applied anyway'
-  blocking: false
-  default_next: null
-  thread: main
-  deadline: '2026-12-02T19:29:50'
-- t: '2026-12-02T20:14:46'
-  iter: 6
-  reason: '[thread T01: Robot-init is the weakest observed board family] iter 6: synthesis
-    rejected twice by codex; applied anyway'
-  blocking: false
-  default_next: null
-  thread: T01
-  deadline: '2026-12-02T20:14:46'
+pending_human: []
 history:
 - iter: 1
   dir: iterations/0001-S3
@@ -83,6 +68,14 @@ history:
   agreed: true
   claims_changed: 8
   thread: T01
+- iter: 9
+  dir: iterations/0009-T03-S1
+  from: S1
+  to: S2
+  rule: agreement
+  agreed: true
+  claims_changed: 0
+  thread: T03
 focus:
 - C-0025
 - C-0026
@@ -116,12 +109,29 @@ resolved_human:
     find, hypothesize, verify and test many ideas in parallel). Board steps must stay
     sequential (one Pi); never install anything on the Pi; never commit Pi access
     values.'
+- t: '2026-12-02T19:29:50'
+  iter: 4
+  reason: 'iter 4: synthesis rejected twice by codex; applied anyway'
+  blocking: false
+  default_next: null
+  thread: main
+  deadline: '2026-12-02T19:29:50'
+  auto_resolved: '2026-12-02T20:26:45'
+- t: '2026-12-02T20:14:46'
+  iter: 6
+  reason: '[thread T01: Robot-init is the weakest observed board family] iter 6: synthesis
+    rejected twice by codex; applied anyway'
+  blocking: false
+  default_next: null
+  thread: T01
+  deadline: '2026-12-02T20:14:46'
+  auto_resolved: '2026-12-02T20:26:45'
 threads:
   T01:
     stage: S1
-    phase: idle
-    iteration: 6
-    current_iter_dir: null
+    phase: independent_done
+    iteration: 13
+    current_iter_dir: iterations/0013-T01-S1
     active_experiment: null
     flags:
       calibration_passed: true
@@ -166,16 +176,17 @@ threads:
     parent: main
     created_iter: 4
   T03:
-    stage: S1
-    phase: independent_done
+    stage: S2
+    phase: idle
     iteration: 9
-    current_iter_dir: iterations/0009-T03-S1
-    active_experiment: null
+    current_iter_dir: null
+    active_experiment: E-0023
     flags:
       calibration_passed: true
       review_passed: false
     disagree_streak: 0
-    progress_history: []
+    progress_history:
+    - 1
     focus:
     - C-0036
     status: active
@@ -187,9 +198,9 @@ threads:
     created_iter: 7
   T04:
     stage: S1
-    phase: idle
-    iteration: 0
-    current_iter_dir: null
+    phase: review_done
+    iteration: 14
+    current_iter_dir: iterations/0014-T04-S1
     active_experiment: null
     flags:
       calibration_passed: true
@@ -209,7 +220,7 @@ status: active
 title: main
 scope: []
 priority: normal
-iteration_counter: 11
+iteration_counter: 15
 queue:
 - eid: E-0020
   thread: main
@@ -240,7 +251,7 @@ queue:
 - eid: E-0022
   thread: main
   created_iter: 5
-  status: queued
+  status: running
   deps: []
   targets:
   - C-0014
@@ -248,6 +259,16 @@ queue:
   target_status:
     C-0014: hypothesized
     C-0023: hypothesized
+  analyzed: false
+- eid: E-0023
+  thread: T03
+  created_iter: 9
+  status: running
+  deps: []
+  targets:
+  - C-0036
+  target_status:
+    C-0036: hypothesized
   analyzed: false
 synthesis:
   iter: 5

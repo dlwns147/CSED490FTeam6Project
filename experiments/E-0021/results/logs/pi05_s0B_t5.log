@@ -1,0 +1,17 @@
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+WARNING:robosuite_logs:No private macro file found!
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+WARNING:robosuite_logs:It is recommended to use a private macro file
+[robosuite WARNING] To setup, run: python /SSD/dl_imp_vla/env/lib/python3.11/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)
+WARNING:robosuite_logs:To setup, run: python /SSD/dl_imp_vla/env/lib/python3.11/site-packages/robosuite/scripts/setup_macros.py
+MESA-EGL: warning: Not allowed to force software rendering when API explicitly selects a hardware device.
+Creating LIBERO envs | suites=['libero_object'] | n_envs(per task)=1 | init_states=True
+Restricting to task_ids=[5]
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+Local assets not found. Downloading from HuggingFace Hub...
+Assets already downloaded at /root/.cache/libero/assets
+Built vec env | suite=libero_object | task_id=5 | n_envs=1
+XINST B bbq_sauce_1 swap 0 instr B | pick up the bbq sauce and place it in the basket
+remote 5 0 {'takeover': None, 'retries': 0, 'ep': 0, 'v': 0.0, 'dd': None, 'clear': None, 'ok': True, 't_ok': 126, 't_lift': 64, 't': 126, 'acts': 124, 'holds': 2, 'ninf': 16, 'dmin': 0.004152252791984995, 'hyb': None, 'sel': None, 'camth': None} 33
+remote 5 1 {'takeover': None, 'retries': 0, 'ep': 1, 'v': 0.0, 'dd': None, 'clear': None, 'ok': True, 't_ok': 112, 't_lift': 59, 't': 112, 'acts': 110, 'holds': 2, 'ninf': 14, 'dmin': 0.0029953902239745842, 'hyb': None, 'sel': None, 'camth': None} 64
+remote 5 2 {'takeover': None, 'retries': 0, 'ep': 2, 'v': 0.0, 'dd': None, 'clear': None, 'ok': True, 't_ok': 157, 't_lift': 102, 't': 157, 'acts': 155, 'holds': 2, 'ninf': 20, 'dmin': 0.015542860314472412, 'hyb': None, 'sel': None, 'camth': None} 103

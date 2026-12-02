@@ -1,0 +1,79 @@
+iteration: 9
+from_stage: S1
+next: S2
+rule_applied: agreement
+agreed: true
+rounds: 1
+votes:
+  round1:
+    codex:
+      next: S2
+      focus:
+      - C-0036
+      reason: For C-0036, the hypothesis that record mismatches inflate command-selection
+        errors, trace which downstream language comparisons reuse the same keys or
+        saved predictions so any audited correction can be applied to the affected
+        comparisons.
+      est_cost_gpu_h: 0
+      unresolved_fatal: []
+      kill: []
+      park: []
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split: []
+      priority: normal
+      escalate: false
+      escalate_reason: ''
+    claude:
+      next: S2
+      focus:
+      - C-0036
+      reason: For C-0036 (whether record mismatches, not model mistakes, inflate the
+        off-board command-selection error rate), while the zero-cost reconstruction
+        audit runs in the queue, trace which downstream paraphrase comparisons reuse
+        the same intended-command keys or saved predictions, so any audited correction
+        is propagated to the affected conclusions.
+      est_cost_gpu_h: 0
+      unresolved_fatal: []
+      kill: []
+      park: []
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      split: []
+      priority: normal
+      escalate: false
+      escalate_reason: ''
+guard_notes: []
+focus:
+- C-0036
+killed: []
+kill_one_sided_ignored: []
+parked: []
+claims_changed: 0
+thread: T03
+split: []
+spawned: []
+priority: normal
+flags:
+  calibration_passed: true
+  review_passed: false
+budget:
+  gpu_h_cap: 500
+  gpu_h_used: 0
+  usd_cap: 150.0
+  usd_used: 81.1869
+  tokens_cap: null
+  tokens_in: 27632868
+  tokens_out: 1169561
+  agent_secs: 22047.5
+synthesis:
+  iter: 9
+  by: codex
+  checked_by: claude
+  approved: true
+  check_file: synthesis_check0.md
+engine_version: 0.13.0
+prompts_sha: fe902cfe9f4d
+t: '2026-12-02T20:33:57'

@@ -1,0 +1,9 @@
+[20:19:59] starting 1 pi05 server(s) on gpus ['0'] (x1)
+[20:19:59]   launched serve pi05 port 10300 dev cuda:0 pid 2766094
+[20:20:55]   ready: port 10300
+[20:20:55] 1/1 servers ready
+[20:20:55] 1 cells to run (cells=['s0A'] tasks=[0] eps=2)
+[20:22:48]   pi05 s0A t0 port10300 cuda0: ok 113s
+[20:22:48] DONE pi05: 1/1 cells ok; per-cell(eps=2) median 113s
+[20:22:48] killing servers
+[rloop 20:22:51] job 20261202-201959_a70774_smoke_pi05: rc=0 171.3s gpus=1 gpu_h=0.047586
