@@ -1,0 +1,78 @@
+iteration: 2
+from_stage: S4
+next: S5
+rule_applied: agreement
+agreed: true
+rounds: 1
+votes:
+  round1:
+    claude:
+      next: S5
+      focus:
+      - C-0019
+      - C-0020
+      - C-0021
+      - C-0023
+      reason: Five hypothesized solutions exist but S6/S8 are guard-blocked (review_passed
+        reset; E-0010 unaudited); S5 is the cheapest on-path move to kill weak solutions
+        on closest-work, trivial baselines and the slow-reach confound before any
+        GPU spend.
+      est_cost_gpu_h: 0
+      unresolved_fatal: []
+      kill: []
+      park: []
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      escalate: true
+      escalate_reason: Solution claims C-0019/C-0020/C-0022 depend on C-0018 from
+        the unaudited E-0010 while sibling E-0009's audit is failing on provenance;
+        also ReGuide (arXiv:2609.38616)/DynaGuide (arXiv:2506.13922) remain unverified
+        — confirm E-0010's audit before S6 locks a prereg.
+    codex:
+      next: S5
+      focus:
+      - C-0019
+      reason: '[INFER] Review whether C-0019 can distinguish a motor-profile benefit
+        from slower reaches using a matched control and one consistent primary outcome.'
+      est_cost_gpu_h: 0
+      unresolved_fatal:
+      - The pooled switching contrast cannot falsify the stated 1A named-first-lift
+        prediction.
+      kill: []
+      park: []
+      kill_direction: false
+      exploration_exception: false
+      calibration_passed: null
+      escalate: false
+      escalate_reason: ''
+guard_notes: []
+focus:
+- C-0019
+- C-0020
+- C-0021
+- C-0023
+killed: []
+kill_one_sided_ignored: []
+parked: []
+claims_changed: 5
+flags:
+  calibration_passed: true
+  review_passed: false
+budget:
+  gpu_h_cap: 500
+  gpu_h_used: 0
+  usd_cap: 25.0
+  usd_used: 18.0481
+  tokens_cap: null
+  tokens_in: 6253375
+  tokens_out: 273107
+  agent_secs: 3958.1
+synthesis:
+  iter: 2
+  by: claude
+  checked_by: codex
+  approved: false
+engine_version: 0.2.0
+prompts_sha: 070e3a7952e2
+t: '2026-12-02T05:42:55'

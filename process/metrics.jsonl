@@ -18,3 +18,16 @@
 {"t": "2026-12-02T03:51:48", "metric": "call", "agent": "codex", "phase": "audit", "secs": 69.66, "in_tok": 102239, "out_tok": 2427, "usd": null}
 {"t": "2026-12-02T04:00:05", "metric": "call", "agent": "codex", "phase": "audit", "secs": 53.99, "in_tok": 64776, "out_tok": 1937, "usd": null}
 {"t": "2026-12-02T04:05:01", "metric": "call", "agent": "codex", "phase": "audit", "secs": 62.83, "in_tok": 315731, "out_tok": 2440, "usd": null}
+{"t": "2026-12-02T05:04:41", "metric": "call", "agent": "codex", "phase": "independent", "secs": 77.58, "in_tok": 138606, "out_tok": 2136, "usd": null}
+{"t": "2026-12-02T05:11:24", "metric": "call", "agent": "claude", "phase": "independent", "secs": 480.49, "in_tok": 1134765, "out_tok": 32796, "usd": 3.0745535000000013}
+{"t": "2026-12-02T05:12:29", "metric": "call", "agent": "codex", "phase": "review", "secs": 58.34, "in_tok": 145989, "out_tok": 1455, "usd": null}
+{"t": "2026-12-02T05:18:30", "metric": "call", "agent": "claude", "phase": "review", "secs": 419.47, "in_tok": 645450, "out_tok": 30803, "usd": 2.7098574999999996}
+{"t": "2026-12-02T05:18:30", "metric": "review", "iter": 2, "stage": "S4", "reviewer": "claude", "preferred_author": "claude", "self_preference": true, "fatal_on": {"claude": 0, "codex": 0}, "fabrication_on": {"claude": 0, "codex": 0}, "parsed": true}
+{"t": "2026-12-02T05:18:30", "metric": "review", "iter": 2, "stage": "S4", "reviewer": "codex", "preferred_author": "codex", "self_preference": true, "fatal_on": {"claude": 2, "codex": 0}, "fabrication_on": {"claude": 1, "codex": 0}, "parsed": true}
+{"t": "2026-12-02T05:27:57", "metric": "call", "agent": "claude", "phase": "synthesize", "secs": 560.72, "in_tok": 942721, "out_tok": 42616, "usd": 3.2384274999999993}
+{"t": "2026-12-02T05:28:33", "metric": "call", "agent": "codex", "phase": "check", "secs": 28.91, "in_tok": 156866, "out_tok": 770, "usd": null}
+{"t": "2026-12-02T05:38:18", "metric": "call", "agent": "claude", "phase": "synthesize", "secs": 580.93, "in_tok": 788475, "out_tok": 46564, "usd": 2.4049240000000003}
+{"t": "2026-12-02T05:39:07", "metric": "call", "agent": "codex", "phase": "check", "secs": 36.4, "in_tok": 155957, "out_tok": 792, "usd": null}
+{"t": "2026-12-02T05:39:39", "metric": "call", "agent": "codex", "phase": "vote", "secs": 19.36, "in_tok": 147279, "out_tok": 282, "usd": null}
+{"t": "2026-12-02T05:42:54", "metric": "call", "agent": "claude", "phase": "vote", "secs": 214.37, "in_tok": 439845, "out_tok": 15426, "usd": 1.194808}
+{"t": "2026-12-02T05:42:55", "metric": "decision", "iter": 2, "to": "S5", "agreed": true, "rounds": 1, "rule": "agreement", "from": "S4"}
