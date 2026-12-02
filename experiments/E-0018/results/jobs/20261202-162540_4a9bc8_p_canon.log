@@ -1,0 +1,24 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+held-out 360 panel 30
+Loading checkpoint shards:   0%|          | 0/7 [00:00<?, ?it/s]Loading checkpoint shards:  14%|█▍        | 1/7 [00:01<00:06,  1.02s/it]Loading checkpoint shards:  29%|██▊       | 2/7 [00:02<00:05,  1.02s/it]Loading checkpoint shards:  43%|████▎     | 3/7 [00:03<00:04,  1.03s/it]Loading checkpoint shards:  57%|█████▋    | 4/7 [00:04<00:03,  1.02s/it]Loading checkpoint shards:  71%|███████▏  | 5/7 [00:05<00:02,  1.02s/it]Loading checkpoint shards:  86%|████████▌ | 6/7 [00:05<00:00,  1.08it/s]Loading checkpoint shards: 100%|██████████| 7/7 [00:05<00:00,  1.19it/s]
+past_key_values should not be None in from_legacy_cache()
+Traceback (most recent call last):
+  File "/NAS/SJ/POSTECH/dl_imp/project/rt_gate/analysis/p_canon.py", line 36, in <module>
+    'gte-qwen2-7b':emb_method(lasttok,'/SSD/huggingface/Alibaba-NLP/gte-Qwen2-7B-instruct','Instruct: Given a robot instruction, retrieve the command that describes the same task\nQuery: '),
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/NAS/SJ/POSTECH/dl_imp/project/rt_gate/analysis/p_canon.py", line 21, in emb_method
+    C=fn(path,cat); return lambda xs:[cat[i] for i in (fn(path,xs,qpre)@C.T).argmax(1).tolist()]
+      ^^^^^^^^^^^^
+  File "/NAS/SJ/POSTECH/dl_imp/project/rt_gate/analysis/p_canon.py", line 18, in lasttok
+    with torch.no_grad(): out.append(m(**b).last_hidden_state[:,-1].float())
+                                     ^^^^^^
+  File "/SSD/dl_imp_vla/env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/dl_imp_vla/env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.cache/huggingface/modules/transformers_modules/gte_hyphen_Qwen2_hyphen_7B_hyphen_instruct/modeling_qwen.py", line 1001, in forward
+    past_key_values_length = past_key_values.get_usable_length(seq_length)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'DynamicCache' object has no attribute 'get_usable_length'. Did you mean: 'get_seq_length'?

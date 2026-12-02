@@ -12,7 +12,7 @@ def meanpool(path,texts,prefix=''):
         out.append((h*b['attention_mask'][...,None]).sum(1)/b['attention_mask'].sum(1,keepdim=True))
     del m; torch.cuda.empty_cache(); return torch.nn.functional.normalize(torch.cat(out),dim=-1)
 def lasttok(path,texts,prefix=''):
-    tok=AutoTokenizer.from_pretrained(path); tok.padding_side='left'; m=AutoModel.from_pretrained(path,torch_dtype=torch.float16)  # native Qwen2 (the repo's remote code is incompatible with transformers 4.57).to(dev).eval(); out=[]
+    tok=AutoTokenizer.from_pretrained(path); tok.padding_side='left'; m=AutoModel.from_pretrained(path,torch_dtype=torch.float16).to(dev).eval(); out=[]  # native Qwen2 (the repo's remote code is incompatible with transformers 4.57)
     for i in range(0,len(texts),16):
         b=tok([prefix+x for x in texts[i:i+16]],padding=True,truncation=True,return_tensors='pt').to(dev)
         with torch.no_grad(): out.append(m(**b).last_hidden_state[:,-1].float())
@@ -31,12 +31,14 @@ def llm_choice(path):
             r.append(cat[int(torch.argmax(lg[ids]))])
         return r
     return f
+ONLY=__import__('os').environ.get('ONLY')
 M={'minilm':lambda: emb_method(meanpool,'/SSD/huggingface/sentence-transformers/all-MiniLM-L6-v2'),
    'bge-base':lambda: emb_method(meanpool,'/SSD/huggingface/BAAI/bge-base-en-v1.5','Represent this sentence for searching relevant passages: '),
    'gte-qwen2-7b':lambda: emb_method(lasttok,'/SSD/huggingface/Alibaba-NLP/gte-Qwen2-7B-instruct','Instruct: Given a robot instruction, retrieve the command that describes the same task\nQuery: '),
    'qwen2.5-7b-choice':lambda: llm_choice('/SSD/huggingface/Qwen/Qwen2.5-7B-Instruct')}
 rng=np.random.default_rng(20261201); R={}
 for k,mk in M.items():
+    if ONLY and k!=ONLY: continue
     try:
         f=mk()
         ph=f([v['text'] for v in H]); pp=f([v['text'] for v in Pn])
