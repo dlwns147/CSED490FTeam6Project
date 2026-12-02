@@ -22,6 +22,14 @@ One graph per problem: live ideas by title; dropped or refuted ones folded into 
 | **C-0039** Training-init coverage gap (OOD start) |  |  |  |  |
 | **C-0041** Episode-horizon exhaustion (eval artifact) |  |  |  |  |
 | **C-0044** 12M capacity or int8 precision limit |  |  |  |  |
+| **C-0045** Destination-directed transport stall after lift |  |  |  |  |
+| **C-0046** Grasp slip during carry |  |  |  |  |
+| **C-0047** Premature release outside valid region |  |  |  |  |
+| **C-0048** Wrong-object lift miscounted as post-lift failure |  |  |  |  |
+| **C-0049** Success-detector false negative on valid placement |  |  |  |  |
+| **C-0050** Run variation explains Spatial disagreements |  |  |  |  |
+| **C-0051** Execution timing changes Spatial outcomes |  |  |  |  |
+| **C-0052** Deployed inference changes consequential commands |  |  |  |  |
 
 ## C-0027 — Robot-init is the weakest observed board family
 
@@ -50,6 +58,11 @@ Too many ideas for a readable graph — see the list below or the report's Flow 
     - experiment **E-0027** discriminative — Teacher behavioral overlap and nominal-start paired rollouts on Robot-init cells · not run yet
     - experiment **E-0028** discriminative — Open-loop first-chunk command comparison on matched Robot-init states · not run yet
   - **C-0044 — 12M capacity or int8 precision limit** · hypothesized: BCall fails more on the broadened initial-pose distribution because its 12M action head lacks capacity and/or the 9.5M 8-bit vision encoder loses precision on these inputs. _(iter 6)_
+  - **C-0045 — Destination-directed transport stall after lift** · hypothesized: On some Robot-init cells the deployed BCall policy lifts the intended object but then commands hold or repeatedly return it to an off-destination region, so placement never completes even with extra time - a failure of destination-directed control, distinct from the opening reach and from the episode horizon. _(iter 18)_
+  - **C-0046 — Grasp slip during carry** · hypothesized: On some Robot-init cells BCall lifts the intended object but loses mechanical purchase during carry, the object separating from the gripper while the executed gripper command still requests closure and before the fingers open. _(iter 18)_
+  - **C-0047 — Premature release outside valid region** · hypothesized: On some Robot-init cells BCall carries the intended object but issues an opening command that takes effect outside the task's valid release region, dropping the object before placement. _(iter 18)_
+  - **C-0048 — Wrong-object lift miscounted as post-lift failure** · hypothesized: A share of the ten Robot-init board failures are wrong-object lifts - BCall reaches and lifts an object that cannot satisfy the instruction and never acquires the intended one - which the any-lift board detector records as a post-lift failure, inflating the apparent post-lift count. _(iter 18)_
+  - **C-0049 — Success-detector false negative on valid placement** · hypothesized: A share of Robot-init failures are valid placements that BCall completes within the horizon but that the board success detector scores as failures because its contact or region threshold is too tight; this is distinct from a placement that only settles after the cutoff, which is a horizon rather than a scoring artifact. _(iter 18)_
 
 </details>
 

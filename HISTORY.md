@@ -1,12 +1,12 @@
 # project — research status
 
-iteration 20 · GPU 0/500 h · API $136.24 · updated 2026-12-02 21:32
+iteration 20 · GPU 0/500 h · API $138.66 · updated 2026-12-02 21:49
 
 | Model usage | Claude | Codex |
 |---|---|---|
-| last 5 h | 55.46M tok · 64 calls · ≈$109.42 | 6.16M tok · 60 calls |
-| last 7 days | 63.74M tok · 76 calls · ≈$136.24 | 8.20M tok · 81 calls |
-| total | 63.74M tok · 76 calls · ≈$136.24 | 8.20M tok · 81 calls |
+| last 5 h | 56.19M tok · 66 calls · ≈$111.84 | 6.24M tok · 61 calls |
+| last 7 days | 64.48M tok · 78 calls · ≈$138.66 | 8.27M tok · 82 calls |
+| total | 64.48M tok · 78 calls · ≈$138.66 | 8.27M tok · 82 calls |
 
 > ⚠ **Your decision is needed**
 >
@@ -17,22 +17,11 @@ iteration 20 · GPU 0/500 h · API $136.24 · updated 2026-12-02 21:32
 > - **blocking** — [thread queue: experiment queue (E-0023)] E-0023: audit still failing after 2 fix rounds
 > - **non-blocking** — [thread T03: Record mismatches inflate command-selection errors] iter 16: synthesis rejected twice by codex; applied anyway
 > - **blocking** — [thread queue: experiment queue (E-0022)] E-0022: audit still failing after 2 fix rounds
+> - **non-blocking** — [thread T01: Robot-init is the weakest observed board family] iter 18: synthesis rejected twice by codex; applied anyway
 >
 > Answer with: `python -m rloop resolve "..." [--next Sx] [--thread T01]`
 
 ## In progress
-
-### ▶ Is the paraphrase command identifiable from text alone
-
-`Gap ✓ ─ Key hypothesis ◐ ─ Test ◐ ─ PoC ○ ─ Result ○`
-
-| | |
-|---|---|
-| **Gap** | The LIBERO-Plus Spatial language gap has two separable causes currently conflated: whether an independent human reader can recover the benchmark's intended command from a held-out paraphrase using only the information available to the text model (identifiability), and whether similarity/choice-based off-board canonicalizers can select it; on the tested selectors none reached the 0.95 board-eligibility bar (bge-base 0.79, a 7B chooser 0.72, all-MiniLM 0.63) because the paraphrases vary the referring expression while the ten candidate commands differ only in spatial relation.<br><sub>C-0029 · From C-0001 On 210 fresh LIBERO-Plus Spatial variants the deployed BCall head on the Pi 5 + Hailo-8L scores 81.9% [76.7, 86.7] (family-weighted), board minus float sim -1.0 [-5.7, +3.8]; the pre-registered 79.76% floor verdict is inconclusive. · source `context/latest_results.md` · iter 4</sub> |
-| **Key hypothesis** | **C-0031 Scene facts resolve ambiguous references** — not tested yet<br>Some LIBERO-Plus Spatial paraphrases permit multiple canonical commands from text alone because choosing the intended command requires locating the described object in the matching scene.<br><sub>other hypotheses: not tested yet 5 · why this one: Independent readers can establish where scene information resolves a command before the project selects a remedy.</sub> |
-| **Running** | **T02** Is the paraphrase command identifiable from text alone — S1 diagnose · E-0026<br>**T03** Record mismatches inflate command-selection errors — S2 find problems · E-0023 |
-| **Model usage** | Claude 23.52M tok · 28 calls · ≈$50.86 | Codex 3.48M tok · 29 calls |
-| **Latest change** | E-0023 (the forensic reconstruction of historical command-selection scores, testing C-0036) returned an incomplete result — the scoring keys were verified correct for all 390 variants, but the original selector choices cannot be recovered from E-0018's archives — so C-0036 (record mismatches inflate command-selection errors) remains hypothesized.<br><sub>iter 16 · S2 find problems</sub> |
 
 ### ▶ Robot-init is the weakest observed board family
 
@@ -41,11 +30,23 @@ iteration 20 · GPU 0/500 h · API $136.24 · updated 2026-12-02 21:32
 | | |
 |---|---|
 | **Gap** | On 210 fresh LIBERO-Plus Spatial cells (30 per perturbation family, one run per cell), the perturbed-initial-robot-pose (Robot-init) family is the weakest observed for the deployed 12M BCall head (board 20/30, float sim 19/30), and the 216M BC-adapted TurboVLA scores 18/30 on it on the board; with single runs and different per-system deployment timing, whether this reflects sensitivity to initial-pose shift versus shared task difficulty, capacity, distillation or quantization is unresolved.<br><sub>C-0027 · From C-0001 On 210 fresh LIBERO-Plus Spatial variants the deployed BCall head on the Pi 5 + Hailo-8L scores 81.9% [76.7, 86.7] (family-weighted), board minus float sim -1.0 [-5.7, +3.8]; the pre-registered 79.76% floor verdict is inconclusive. · source `context/latest_results.md`, `context/selection_line_queue.md` · iter 4</sub> |
-| **Key hypothesis** | **C-0037 Opening-command error from unfamiliar start** — not tested yet<br>On the LIBERO-Plus Spatial Robot-init cells the deployed BCall policy issues a faulty first open-loop action chunk from a perturbed start - under-correcting so the signed first-approach error tracks the start-offset direction, and/or emitting a clipped/saturated command - rather than failing because the scene is hard or time runs out.<br><sub>other hypotheses: not tested yet 7 · why this one: Among the eight explanations, an opening-command error from an unfamiliar start is the leading mechanistic pose account and is exactly what the recommended within-scene paired test plus command-vs-realized readout would confirm or refute; no solution is appropriate until a mechanism is supported.</sub> |
+| **Key hypothesis** | **C-0037 Opening-command error from unfamiliar start** — not tested yet<br>On the LIBERO-Plus Spatial Robot-init cells the deployed BCall policy issues a faulty first open-loop action chunk from a perturbed start - under-correcting so the signed first-approach error tracks the start-offset direction, and/or emitting a clipped/saturated command - rather than failing because the scene is hard or time runs out.<br><sub>other hypotheses: not tested yet 12 · why this one: Comparing issued commands with realized opening motion from paired starts can distinguish an early command error from a posture constraint.</sub> |
 | **Test** | **E-0028** Open-loop first-chunk command comparison on matched Robot-init states — not run yet · [PoC page](experiments/E-0028/poc.md) |
 | **Running** | **T01** Robot-init is the weakest observed board family — S3 hypotheses · E-0025<br>**T04** Teacher-inherited behaviour under init shift — S1 diagnose · E-0028 |
-| **Model usage** | Claude 11.27M tok · 22 calls · ≈$40.72 | Codex 1.99M tok · 22 calls |
-| **Latest change** | Thread T04 moves from an open question ("does the teacher also fail under init shift?") to two preregistered diagnostic experiments and a free prerequisite records check, with explicit guard rails on what behavioral co-failure can and cannot establish.<br><sub>iter 14 · S1 diagnose</sub> |
+| **Model usage** | Claude 11.77M tok · 23 calls · ≈$42.48 | Codex 2.06M tok · 23 calls |
+| **Latest change** | The low score on perturbed-start cells is now organised into a clear set of competing explanations split into "what goes wrong before the robot first lifts an object" and "what goes wrong after it lifts one", and we found that most failures happen after a lift.<br><sub>iter 18 · S3 hypotheses</sub> |
+
+### ▶ Is the paraphrase command identifiable from text alone
+
+`Gap ✓ ─ Key hypothesis ◐ ─ Test ◐ ─ PoC ○ ─ Result ○`
+
+| | |
+|---|---|
+| **Gap** | The LIBERO-Plus Spatial language gap has two separable causes currently conflated: whether an independent human reader can recover the benchmark's intended command from a held-out paraphrase using only the information available to the text model (identifiability), and whether similarity/choice-based off-board canonicalizers can select it; on the tested selectors none reached the 0.95 board-eligibility bar (bge-base 0.79, a 7B chooser 0.72, all-MiniLM 0.63) because the paraphrases vary the referring expression while the ten candidate commands differ only in spatial relation.<br><sub>C-0029 · From C-0001 On 210 fresh LIBERO-Plus Spatial variants the deployed BCall head on the Pi 5 + Hailo-8L scores 81.9% [76.7, 86.7] (family-weighted), board minus float sim -1.0 [-5.7, +3.8]; the pre-registered 79.76% floor verdict is inconclusive. · source `context/latest_results.md` · iter 4</sub> |
+| **Key hypothesis** | **C-0031 Scene facts resolve ambiguous references** — not tested yet<br>Some LIBERO-Plus Spatial paraphrases permit multiple canonical commands from text alone because choosing the intended command requires locating the described object in the matching scene.<br><sub>other hypotheses: not tested yet 5 · why this one: Independent readers with and without the matching scene can determine whether visual information resolves an ambiguous command.</sub> |
+| **Running** | **T02** Is the paraphrase command identifiable from text alone — S1 diagnose · E-0026<br>**T03** Record mismatches inflate command-selection errors — S2 find problems · E-0023 |
+| **Model usage** | Claude 23.52M tok · 28 calls · ≈$50.86 | Codex 3.48M tok · 29 calls |
+| **Latest change** | E-0023 (the forensic reconstruction of historical command-selection scores, testing C-0036) returned an incomplete result — the scoring keys were verified correct for all 390 variants, but the original selector choices cannot be recovered from E-0018's archives — so C-0036 (record mismatches inflate command-selection errors) remains hypothesized.<br><sub>iter 16 · S2 find problems</sub> |
 
 ### ▶ The deployed Object heads do not follow the object name when names and slots are crossed: correctly directed first-lift switches 1/20 pairs on the board (P-XINST, g331); ~70% of first lifts go to the trained-slot occupant.
 
@@ -54,7 +55,7 @@ iteration 20 · GPU 0/500 h · API $136.24 · updated 2026-12-02 21:32
 | | |
 |---|---|
 | **Gap** | The deployed Object heads do not follow the object name when names and slots are crossed: correctly directed first-lift switches 1/20 pairs on the board (P-XINST, g331); ~70% of first lifts go to the trained-slot occupant.<br><sub>C-0002 · source `docs/QUEUE.md#P-XINST` · iter 0</sub> |
-| **Key hypothesis** | **C-0003 At the reset frame, name-directed plans need BOTH a training distribution where the slot rule fails (rho = 0) AND enough supervision on decision frames: early-weighted rho=0 heads make directed switches on 0.41-0.54 of fresh frames under a history-boundary training bug and 0.83-0.86 with it fixed (3 seeds), rho=1 heads with the same weighting 0.00-0.06, rho=0 at the plain dose 0.04-0.13.** — ✓ supported<br>At the reset frame, name-directed plans need BOTH a training distribution where the slot rule fails (rho = 0) AND enough supervision on decision frames: early-weighted rho=0 heads make directed switches on 0.41-0.54 of fresh frames under a history-boundary training bug and 0.83-0.86 with it fixed (3 seeds), rho=1 heads with the same weighting 0.00-0.06, rho=0 at the plain dose 0.04-0.13.<br><sub>other hypotheses: not tested yet 8, ✗ refuted 1 · why this one: The audited reset-frame effect gives the proposed slot-position penalty a matched behavioral baseline.</sub> |
+| **Key hypothesis** | **C-0003 At the reset frame, name-directed plans need BOTH a training distribution where the slot rule fails (rho = 0) AND enough supervision on decision frames: early-weighted rho=0 heads make directed switches on 0.41-0.54 of fresh frames under a history-boundary training bug and 0.83-0.86 with it fixed (3 seeds), rho=1 heads with the same weighting 0.00-0.06, rho=0 at the plain dose 0.04-0.13.** — ✓ supported<br>At the reset frame, name-directed plans need BOTH a training distribution where the slot rule fails (rho = 0) AND enough supervision on decision frames: early-weighted rho=0 heads make directed switches on 0.41-0.54 of fresh frames under a history-boundary training bug and 0.83-0.86 with it fixed (3 seeds), rho=1 heads with the same weighting 0.00-0.06, rho=0 at the plain dose 0.04-0.13.<br><sub>other hypotheses: not tested yet 8, ✗ refuted 1 · why this one: The supported reset-frame dependence on training examples and decision-frame weighting supplies a matched behavioral baseline for the proposed slot-position penalty.</sub> |
 | **Test** | **E-0009** does the DAgger history-boundary bug change the P-DOSE conclusions? — audit ✗ · [PoC page](experiments/E-0009/poc.md) |
 | **PoC** | **C-0021 A specified slot-position penalty may improve behavioral prompt-directed switching over matched decorrelated decision-frame weighting while retaining nominal placement.** — not tested yet<br>A specified slot-position penalty may improve behavioral prompt-directed switching over matched decorrelated decision-frame weighting while retaining nominal placement. |
 | **Model usage** | Claude 3.52M tok · 7 calls · ≈$10.75 | Codex 947.1k tok · 9 calls |

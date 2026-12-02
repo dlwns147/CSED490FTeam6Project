@@ -11,9 +11,49 @@ _iterations 16–20_
 |---|---|---|---|---|
 | [0020](../iterations/0020-T04-S1/) | S1 diagnose · T04 | – | – | – |
 | [0019](../iterations/0019-T02-S1/) | S1 diagnose · T02 | – | – | – |
-| [0018](../iterations/0018-T01-S3/) ⚠ | S3 hypotheses · T01 | – | – | 1 synthesis rejected |
-| [0017](../iterations/0017-S3/) ⚠ | S3 hypotheses | – | – | 1 synthesis rejected |
+| [0018](../iterations/0018-T01-S3/) ⚠ | S3 hypotheses · T01 | The low score on perturbed-start cells is now organised into a clear set of competing explanations split into "what goes wrong before the robot first lifts an object" and "what goes wrong after it lifts one", and we found that most failures happen after a lift. | – | +C-0045,C-0046,C-0047,C-0048,C-0049; 1 synthesis rejected |
+| [0017](../iterations/0017-S3/) ⚠ | S3 hypotheses | We now have a way to measure whether individual Raspberry Pi and simulation disagreements recur, even when their average success rates are close. | – | +C-0050,C-0051,C-0052; 1 synthesis rejected |
 | [0016](../iterations/0016-T03-S2/) ⚠ | S2 find problems · T03 | E-0023 (the forensic reconstruction of historical command-selection scores, testing C-0036) returned an incomplete result — the scoring keys were verified correct for all 390 variants, but the original selector choices cannot be recovered from E-0018's archives — so C-0036 (record mismatches inflate command-selection errors) remains hypothesized. | – | 1 synthesis rejected |
+
+<details><summary><b>0018</b> · S3 hypotheses → … · T01 · brief</summary>
+
+**What changed.** The low score on perturbed-start cells is now organised into a clear set of competing explanations split into "what goes wrong before the robot first lifts an object" and "what goes wrong after it lifts one", and we found that most failures happen after a lift.
+
+**Question.** Why is the perturbed-initial-robot-pose family the weakest on the board (20 of 30 placements, versus 22 of 30 on the paraphrased-command family, one run per cell), and is that ranking even stable?
+
+**Result.** We will label each saved failure trace by the first thing that went wrong — never lifted, lifted the wrong object, lifted the intended object then dropped it in carry, released it too early, held it stuck away from the goal, or still held it heading for the goal when time ran out — and also check whether a valid placement was simply scored as a failure. This costs no accelerator time if the recordings were saved; if they were not, it needs re-running the 30 board cells with extra logging (up to about twelve board-hours on the single Pi, which runs one job at a time).
+
+**Why we think so.** This is reasoning over existing board logs, not a tested result. At least five of the ten perturbed-start failures followed some lift. We do not yet know which object was lifted or whether it was still held at the deadline.
+
+**What would prove it wrong.** If most failures turn out to have never lifted anything, or if the same scenes fail at the same stage from the normal start too, the "perturbed start causes the loss" story is wrong.
+
+**Disagreements.** One model emphasised the before-lift reach errors; the other emphasised the after-lift carry and release errors, including a stall in goal-directed transport. Both are kept.
+
+**Next.** Run the no-accelerator trace screen, then a frozen-policy continuation from the exact cutoff to tell "ran out of time" apart from "stuck short of the goal"; the paired normal-versus-perturbed simulation (about four to six accelerator-hours) and the board repeat (up to twelve board-hours) are already queued.
+
+_Synthesis by claude, checked by codex — not approved by the faithfulness check (codex); read with care._
+
+</details>
+
+<details><summary><b>0017</b> · S3 hypotheses → … · brief</summary>
+
+**What changed.** We now have a way to measure whether individual Raspberry Pi and simulation disagreements recur, even when their average success rates are close.
+
+**Question.** Do the same scenes reliably favor one system? Separately, when a reach returns to an object's usual slot, did the policy follow its recent motion or the nearby slot?
+
+**Result.** Repeat the same scenes independently on both systems and compare disagreement across systems with disagreement within each. For grounding, compare two reaches arriving at the same pose from opposite directions, including a hand close to the usual slot but moving away. Change the object name under each history.
+
+**Why we think so.** The calibration recorded 13 board-only successes and 15 simulation-only successes in 210 scenes tested once per system. The repeat comparison follows from probability theory. The motion and proximity mechanisms are reasoning only. An earlier single-seed simulation reported 82 named starts in 100 crossed trials, of which only 32 first lifted the named object.
+
+**What would prove it wrong.** A precisely positive excess between systems would rule out run variation alone. Reliable name-directed reversals under opposing histories would weaken motion substitution.
+
+**Disagreements.** One model prioritizes fresh board evidence. The other prioritizes replaying later approach decisions, whose saved inputs have yet to be verified.
+
+**Next.** Check historical episode runtimes and one late record per layout at zero new rollout cost. Use those checks to size sequential board repeats and the matched-history simulation.
+
+_Synthesis by codex, checked by claude._
+
+</details>
 
 <details><summary><b>0016</b> · S2 find problems → … · T03 · brief</summary>
 
