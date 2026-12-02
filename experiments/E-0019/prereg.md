@@ -1,0 +1,13 @@
+# Preregistration — E-0019: policy-side paraphrase training on Spatial (Codex round 30 rule, verbatim gates below)
+
+- Split locked: rt_gate/spatial_lang_split.json (240 train / 120 held-out / 30 board panel). Treatment data: π0.5-driven, π0.5-labelled episodes under the exact paraphrase for each train variant (g375, init 0, seed 5000). Matched control data: same cells, same count, canonical (base-task) instruction (g376). Both heads from Spatial BCall, original mixture + the new stream via --group_w 0.5 of the DAgger half, --hist_fix 1, 8,000 updates, seed 0, final checkpoint; match update and sampled chunk counts; report teacher success by base task and realised draw shares.
+- Evaluation: sim on the 120 held-out variants with the RAW paraphrase (treatment, control, frozen BCall) and with the CANONICAL wording on the same starts (retention); then the board on the 30 locked cells.
+
+| Gate | Proposed rule |
+|---|---|
+| Data and fit | Lock the **240/120/30** split. Verify all 240 paired starts and logged instructions, with raw text reaching the treatment’s teacher and student. Report teacher success by base task, usable action chunks, and actual training-draw share in each arm. Match update count and sampled chunk count. Exclude the 120 and the board 30 from fitting and checkpoint selection. |
+| Sim efficacy | Run treatment, canonical-trained control, and frozen BCall on the **same 120 raw variants**. Advance only if treatment gains **≥12 net wins over BCall** and **≥6 over the matched control**, with the lower bound above zero for both. These are 10- and 5-point margins for practical benefit and the incremental value of paraphrase collection. |
+| Sim retention | Use the canonical wording on the same 120 starts. Require the lower bound for treatment minus frozen BCall to exceed **−5 percentage points**. A raw gain accompanied by failure of retention earns no board promotion. |
+| Board qualification | On the locked 30 cells require **≥28/30 raw**, **≥4 net wins over contemporaneous raw BCall**, **zero BCall-only successes**, and **≥2 net wins over the canonical-trained control evaluated raw**. At the observed 24/30 baseline, this recovers at least four of six failures and finishes within two of the oracle. **30/30** matches the observed ceiling. |
+
+If the qualified sim comparison’s upper bound against the matched control is **below +5 points**, exclude the prespecified incremental benefit for this recipe and dose. If the interval still includes +5 and the advance rule fails, call it inconclusive. A board miss means no promotion on this panel. Report which clause failed, especially if the canonical-trained control obtains the same gain.
