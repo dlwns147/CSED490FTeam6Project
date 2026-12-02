@@ -268,12 +268,12 @@ if A.dagger:
             _w=np.concatenate(_w); DG['w']=torch.tensor(_w/_w.sum(),device=dev,dtype=torch.float32); print('early_w',_K,_P,'early frames',int(sum((x<_K).sum() for x in EF)),flush=True)
     if A.group_w:  # --group_w GLOB:P (P-MIX, 2026-12-02): DAgger files matching GLOB get total sampling weight P, file-balanced, with --early_w
         # applied inside that group only; all other DAgger frames share 1 - P uniformly (BCall's original per-frame sampling)
-        _g,_p=A.group_w.rsplit(':',1); _p=float(_p); _m=[fnmatch.fnmatch(f,_g) for f in FN]; assert any(_m) and not all(_m), 'group_w must split the pool'
+        _g,_p=A.group_w.rsplit(':',1); _p=float(_p); _m=[fnmatch.fnmatch(f,_g) and len(x)>0 for f,x in zip(FN,EF)]; assert any(_m) and not all(_m), 'group_w must split the pool'
         _K,_P=(int(A.early_w.split(',')[0]),float(A.early_w.split(',')[1])) if A.early_w else (0,0.0); _w=[]
         ng=sum(_m); no=sum(len(x) for x,m_ in zip(EF,_m) if not m_)
         for x,m_ in zip(EF,_m):
             if m_:
-                e_=x<_K; fw=_p/ng; _w.append(np.where(e_,fw*_P/max(e_.sum(),1),fw*(1-_P)/max((~e_).sum(),1)) if _K else np.full(len(x),fw/len(x)))
+                e_=x<_K; fw=_p/ng; _w.append(np.where(e_,fw*_P/max(e_.sum(),1),fw*(1-_P)/max((~e_).sum(),1)) if _K else np.full(len(x),fw/max(len(x),1)))  # files emptied by tk_filter carry no rows
             else: _w.append(np.full(len(x),(1-_p)/no))
         _w=np.concatenate(_w); DG['w']=torch.tensor(_w/_w.sum(),device=dev,dtype=torch.float32)
         print('group_w',_g,_p,'group files',ng,'other frames',no,'early_w in group',_K,_P,flush=True)
