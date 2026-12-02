@@ -31,3 +31,11 @@
 {"t": "2026-12-02T05:39:39", "metric": "call", "agent": "codex", "phase": "vote", "secs": 19.36, "in_tok": 147279, "out_tok": 282, "usd": null}
 {"t": "2026-12-02T05:42:54", "metric": "call", "agent": "claude", "phase": "vote", "secs": 214.37, "in_tok": 439845, "out_tok": 15426, "usd": 1.194808}
 {"t": "2026-12-02T05:42:55", "metric": "decision", "iter": 2, "to": "S5", "agreed": true, "rounds": 1, "rule": "agreement", "from": "S4"}
+{"t": "2026-12-02T05:45:42", "metric": "call", "agent": "codex", "phase": "independent", "secs": 129.14, "in_tok": 143564, "out_tok": 3352, "usd": null}
+{"t": "2026-12-02T05:52:47", "metric": "call", "agent": "claude", "phase": "independent", "secs": 554.56, "in_tok": 922736, "out_tok": 38271, "usd": 3.2855849999999998}
+{"t": "2026-12-02T05:53:50", "metric": "call", "agent": "codex", "phase": "review", "secs": 53.54, "in_tok": 153644, "out_tok": 1497, "usd": null}
+{"t": "2026-12-02T05:59:45", "metric": "call", "agent": "claude", "phase": "review", "secs": 409.13, "in_tok": 895179, "out_tok": 30154, "usd": 3.4155010000000003}
+{"t": "2026-12-02T05:59:46", "metric": "review", "iter": 3, "stage": "S5", "reviewer": "claude", "preferred_author": "claude", "self_preference": true, "fatal_on": {"claude": 0, "codex": 0}, "fabrication_on": {"claude": 0, "codex": 0}, "parsed": true}
+{"t": "2026-12-02T05:59:46", "metric": "review", "iter": 3, "stage": "S5", "reviewer": "codex", "preferred_author": "codex", "self_preference": true, "fatal_on": {"claude": 3, "codex": 0}, "fabrication_on": {"claude": 1, "codex": 0}, "parsed": true}
+{"t": "2026-12-02T06:10:50", "metric": "call", "agent": "codex", "phase": "synthesize", "secs": 663.37, "in_tok": 158494, "out_tok": 5025, "usd": null}
+{"t": "2026-12-02T06:16:41", "metric": "call", "agent": "claude", "phase": "check", "secs": 345.95, "in_tok": 791336, "out_tok": 26932, "usd": 2.0647339999999996}

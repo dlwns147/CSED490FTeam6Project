@@ -4,3 +4,4 @@
 - [2026-12-02 04:05 UTC] Open question to the PI: commit the vendored engine (`rloop/`, from the private template) to this public repo, keep it local, or add it as a private submodule?
 - 2026-12-02T05:39:07 · iter 2 · **non-blocking (default: continue, after 0h)** · iter 2: synthesis rejected twice by codex; applied anyway
 - 2026-12-02T05:42:55 · iter 2 · **non-blocking (default: S5, after 0h)** · claude requests attention: Solution claims C-0019/C-0020/C-0022 depend on C-0018 from the unaudited E-0010 while sibling E-0009's audit is failing on provenance; also ReGuide (arXiv:2609.38616)/DynaGuide (arXiv:2506.13922) remain unverified — confirm E-0010's audit before S6 locks a prereg.
+- 2026-12-02T06:16:42 · iter 3 · **BLOCKING** · API cost cap reached ($26.8139/25.0)

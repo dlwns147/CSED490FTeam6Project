@@ -1,7 +1,7 @@
 stage: S5
-phase: idle
-iteration: 2
-current_iter_dir: null
+phase: ready_to_decide
+iteration: 3
+current_iter_dir: iterations/0003-S5
 active_experiment: E-0010
 flags:
   calibration_passed: true
@@ -10,31 +10,23 @@ budget:
   gpu_h_cap: 500
   gpu_h_used: 0
   usd_cap: 25.0
-  usd_used: 18.0481
+  usd_used: 26.8139
   tokens_cap: null
-  tokens_in: 6253375
-  tokens_out: 273107
-  agent_secs: 3958.1
+  tokens_in: 9318328
+  tokens_out: 378338
+  agent_secs: 6113.8
 disagree_streak: 0
 progress_history:
 - 7
 - 5
 pending_human:
-- t: '2026-12-02T05:39:07'
-  iter: 2
-  reason: 'iter 2: synthesis rejected twice by codex; applied anyway'
-  blocking: false
+- t: '2026-12-02T06:16:42'
+  iter: 3
+  reason: API cost cap reached ($26.8139/25.0)
+  blocking: true
   default_next: null
-  deadline: '2026-12-02T05:39:07'
-- t: '2026-12-02T05:42:55'
-  iter: 2
-  reason: 'claude requests attention: Solution claims C-0019/C-0020/C-0022 depend
-    on C-0018 from the unaudited E-0010 while sibling E-0009''s audit is failing on
-    provenance; also ReGuide (arXiv:2609.38616)/DynaGuide (arXiv:2506.13922) remain
-    unverified — confirm E-0010''s audit before S6 locks a prereg.'
-  blocking: false
-  default_next: S5
-  deadline: '2026-12-02T05:42:55'
+  deadline: null
+  reported: '2026-12-02T06:16:43'
 history:
 - iter: 1
   dir: iterations/0001-S3
@@ -55,4 +47,27 @@ focus:
 - C-0020
 - C-0021
 - C-0023
-resolved_human: []
+resolved_human:
+- t: '2026-12-02T05:39:07'
+  iter: 2
+  reason: 'iter 2: synthesis rejected twice by codex; applied anyway'
+  blocking: false
+  default_next: null
+  deadline: '2026-12-02T05:39:07'
+  auto_resolved: '2026-12-02T05:43:18'
+- t: '2026-12-02T05:42:55'
+  iter: 2
+  reason: 'claude requests attention: Solution claims C-0019/C-0020/C-0022 depend
+    on C-0018 from the unaudited E-0010 while sibling E-0009''s audit is failing on
+    provenance; also ReGuide (arXiv:2609.38616)/DynaGuide (arXiv:2506.13922) remain
+    unverified — confirm E-0010''s audit before S6 locks a prereg.'
+  blocking: false
+  default_next: S5
+  deadline: '2026-12-02T05:42:55'
+  auto_resolved: '2026-12-02T05:43:18'
+synthesis:
+  iter: 3
+  by: codex
+  checked_by: claude
+  approved: true
+_changed_this_iter: 2
