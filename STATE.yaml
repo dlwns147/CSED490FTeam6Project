@@ -1,6 +1,6 @@
-stage: S3
+stage: S7
 phase: idle
-iteration: 0
+iteration: 1
 current_iter_dir: null
 active_experiment: E-0005
 flags:
@@ -10,16 +10,25 @@ budget:
   gpu_h_cap: 500
   gpu_h_used: 0
   usd_cap: 25.0
-  usd_used: 0.0
+  usd_used: 5.4255
   tokens_cap: null
-  tokens_in: 0
-  tokens_out: 0
-  agent_secs: 0.0
+  tokens_in: 1557422
+  tokens_out: 99467
+  agent_secs: 1481.5
 disagree_streak: 0
-progress_history: []
+progress_history:
+- 7
 pending_human: []
-history: []
+history:
+- iter: 1
+  dir: iterations/0001-S3
+  from: S3
+  to: S7
+  rule: agreement
+  agreed: true
+  claims_changed: 7
 focus:
 - C-0005
 - C-0006
+- C-0012
 resolved_human: []

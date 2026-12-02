@@ -3,3 +3,14 @@
 {"t": "2026-12-02T03:20:41", "metric": "call", "agent": "codex", "phase": "probe", "secs": 0.01, "in_tok": 0, "out_tok": 0, "usd": null}
 {"t": "2026-12-02T03:20:46", "metric": "call", "agent": "codex", "phase": "probe", "secs": 0.03, "in_tok": 0, "out_tok": 0, "usd": null}
 {"t": "2026-12-02T03:21:17", "metric": "call", "agent": "codex", "phase": "probe", "secs": 9.72, "in_tok": 17028, "out_tok": 6, "usd": null}
+{"t": "2026-12-02T03:24:36", "metric": "call", "agent": "codex", "phase": "independent", "secs": 69.18, "in_tok": 42604, "out_tok": 1830, "usd": null}
+{"t": "2026-12-02T03:29:40", "metric": "call", "agent": "claude", "phase": "independent", "secs": 372.84, "in_tok": 250099, "out_tok": 26221, "usd": 1.2564974999999998}
+{"t": "2026-12-02T03:30:26", "metric": "call", "agent": "codex", "phase": "review", "secs": 45.13, "in_tok": 48802, "out_tok": 1199, "usd": null}
+{"t": "2026-12-02T03:35:38", "metric": "call", "agent": "claude", "phase": "review", "secs": 356.89, "in_tok": 276444, "out_tok": 25740, "usd": 1.3647575}
+{"t": "2026-12-02T03:35:38", "metric": "review", "iter": 1, "stage": "S3", "reviewer": "claude", "preferred_author": "claude", "self_preference": true, "fatal_on": {"claude": 0, "codex": 0}, "fabrication_on": {"claude": 0, "codex": 0}, "parsed": true}
+{"t": "2026-12-02T03:35:38", "metric": "review", "iter": 1, "stage": "S3", "reviewer": "codex", "preferred_author": "codex", "self_preference": true, "fatal_on": {"claude": 2, "codex": 0}, "fabrication_on": {"claude": 0, "codex": 0}, "parsed": true}
+{"t": "2026-12-02T03:37:10", "metric": "call", "agent": "codex", "phase": "synthesize", "secs": 91.08, "in_tok": 52223, "out_tok": 3822, "usd": null}
+{"t": "2026-12-02T03:42:45", "metric": "call", "agent": "claude", "phase": "check", "secs": 333.92, "in_tok": 468497, "out_tok": 25927, "usd": 1.5740545}
+{"t": "2026-12-02T03:43:04", "metric": "call", "agent": "codex", "phase": "vote", "secs": 14.78, "in_tok": 47079, "out_tok": 234, "usd": null}
+{"t": "2026-12-02T03:46:07", "metric": "call", "agent": "claude", "phase": "vote", "secs": 197.74, "in_tok": 371674, "out_tok": 14494, "usd": 1.230096}
+{"t": "2026-12-02T03:46:08", "metric": "decision", "iter": 1, "to": "S7", "agreed": true, "rounds": 1, "rule": "agreement", "from": "S3"}
