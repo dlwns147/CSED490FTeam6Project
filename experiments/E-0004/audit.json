@@ -1,0 +1,7 @@
+{
+ "pass": true,
+ "auditor": "codex",
+ "source": "docs/agents/ROUND24_codex.md",
+ "gpu_h_source": "not_measured",
+ "note": "audit = Codex verdict audit in the cited round (stdin evidence pack); retro-recorded 2026-12-02"
+}

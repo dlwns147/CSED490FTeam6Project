@@ -1,0 +1,5 @@
+{"t": "2026-12-02T03:20:09", "metric": "call", "agent": "codex", "phase": "probe", "secs": 6.9, "in_tok": 16991, "out_tok": 29, "usd": null}
+{"t": "2026-12-02T03:20:35", "metric": "call", "agent": "codex", "phase": "probe", "secs": 9.3, "in_tok": 16993, "out_tok": 34, "usd": null}
+{"t": "2026-12-02T03:20:41", "metric": "call", "agent": "codex", "phase": "probe", "secs": 0.01, "in_tok": 0, "out_tok": 0, "usd": null}
+{"t": "2026-12-02T03:20:46", "metric": "call", "agent": "codex", "phase": "probe", "secs": 0.03, "in_tok": 0, "out_tok": 0, "usd": null}
+{"t": "2026-12-02T03:21:17", "metric": "call", "agent": "codex", "phase": "probe", "secs": 9.72, "in_tok": 17028, "out_tok": 6, "usd": null}

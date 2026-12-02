@@ -1,0 +1,25 @@
+stage: S3
+phase: idle
+iteration: 0
+current_iter_dir: null
+active_experiment: E-0005
+flags:
+  calibration_passed: true
+  review_passed: true
+budget:
+  gpu_h_cap: 500
+  gpu_h_used: 0
+  usd_cap: 25.0
+  usd_used: 0.0
+  tokens_cap: null
+  tokens_in: 0
+  tokens_out: 0
+  agent_secs: 0.0
+disagree_streak: 0
+progress_history: []
+pending_human: []
+history: []
+focus:
+- C-0005
+- C-0006
+resolved_human: []

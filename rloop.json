@@ -1,0 +1,28 @@
+{
+  "_doc": "dl_imp adaptation (2026-12-02). The engine's `cycle` is not the default driver here: on GS11 Codex's sandbox (bwrap) cannot run, and the engine's isolated temp copies would expose untracked secrets, so Codex works only from secret-scanned stdin packs (scripts/agents/codex_round.sh). The engine is used for the ledger: `python -m rloop validate` / `verify`. agents.codex.read_cmd is replaced by scripts/agents/codex_ro.sh (stdin pack) because Codex's own sandbox cannot start on GS11.",
+  "executor": {
+    "type": "local",
+    "gpus": 1
+  },
+  "git": {
+    "commit": "none",
+    "push": false,
+    "pr_on_blocking": false
+  },
+  "notify": {
+    "type": "none"
+  },
+  "verify_citations": true,
+  "agents": {
+    "codex": {
+      "parser": "codex_jsonl",
+      "read_cmd": [
+        "bash",
+        "/NAS/SJ/POSTECH/dl_imp/project/scripts/agents/codex_ro.sh",
+        "{workdir}",
+        "{outfile}",
+        "{instruction}"
+      ]
+    }
+  }
+}
