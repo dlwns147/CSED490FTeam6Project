@@ -49,7 +49,7 @@ ax.legend(fontsize=7.5, loc='lower left')
 fig.tight_layout(); fig.savefig(f'{OUT}/panel_recon.png', dpi=110); plt.close(fig)
 
 # ---- Fig 2: variant-level key integrity vs decision-level coverage ---------------------------
-fig, (axL, axR) = plt.subplots(1, 2, figsize=(9.2, 3.8))
+fig, (axL, axR) = plt.subplots(1, 2, figsize=(9.8, 3.9))
 kv = R['key_verification']
 cats = ['identity\nconfirmed', 'key\nmismatch', 'text\nmismatch', 'unresolved\nidentity']
 vals = [kv['identity_confirmed'], kv['key_mismatch'], kv['text_mismatch'], kv['unresolved_identity']]
@@ -70,9 +70,9 @@ for b, v in zip(dbars, dvals):
     axR.text(b.get_x() + b.get_width() / 2, v + max(dvals) * 0.01, str(v), ha='center', fontsize=8)
 axR.set_ylabel('decisions')
 axR.set_title(f"(b) Coverage over {cov['total_decisions']} DECISIONS (390 variants x 4 selectors)\n"
-              f"independently verified original choices: "
-              f"{cov['original_choices_independently_verified']}; "
-              f"verified false errors found: {R['verified_false_error_count']}", fontsize=8.5)
+              f"indep. verified original choices: "
+              f"{cov['original_choices_independently_verified']}  |  "
+              f"verified false errors found: {R['verified_false_error_count']}", fontsize=8)
 axR.tick_params(axis='x', labelsize=7.5)
 fig.tight_layout(); fig.savefig(f'{OUT}/coverage.png', dpi=110); plt.close(fig)
 print('wrote figures: panel_recon.png, coverage.png')

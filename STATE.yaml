@@ -216,7 +216,7 @@ threads:
     focus:
     - C-0027
     - C-0041
-    status: active
+    status: paused
     priority: normal
     title: Robot-init is the weakest observed board family
     scope:
