@@ -1,0 +1,14 @@
+You are Codex (two-agent loop; Pi 5 + Hailo-8L robot policy distilled from pi0.5; board-first). NO code, NO file access; evidence in <stdin>
+(QUEUE since 2026-12-02 06:2x UTC, README, E-0012 prereg). Format: Observation -> Research Gap -> Hypothesis -> Falsification -> Minimal PoC + Theory + Board.
+Round 26. (1) AUDIT the E-0012 verdict (inconclusive by rule: FACT 1A named first lift 0.84, Delta_1A +0.84 [0.62, 1.00], nominal-A placement 0.02 vs
+BCall 1.00 because the expert heading keeps pointing at the object after the grasp; SPEEDCTL never grasps) and Claude's exploratory follow-up
+(composition only until the first lift + speed cap: named lifts but late closes t 102-261 and timeouts) read as "BCall's non-planar motor commands are
+conditioned on its own target belief; target choice and motor profile cannot be separated by splicing output channels". Is that reading licensed?
+(2) Claude's next card: intervene on the head's INTERNAL target variable instead of its outputs. The SpPolicy head reads each camera via spatial-
+softmax keypoints over cells plus text-conditioned attention; an existing --gnd option adds a cross-entropy from a target image map to the text-
+conditioned attention. Proposal: decorrelated (rho=0) expert stream + history fix + attention supervision toward the NAMED object's cells (privileged
+masks / projected positions, LUPI-style auxiliary target), so that every downstream channel is conditioned on the named target; rho=1 matched
+control; P-REACH plan gate + closed-loop round-20 rule incl. nominal retention + the mid-episode name-swap redirect test (toward vs away from slot).
+Theory: if motor channels are a function of an internal target estimate z, supervising z (not actions) removes the shortcut without fighting the
+motor prior; identifiability needs crossed data (rho=0). Critique; name prior work (privileged information / LUPI, learning by cheating,
+auxiliary attention supervision in VLAs, object-centric target conditioning); specify the cheapest decisive test and its rule. (3) Table.

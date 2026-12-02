@@ -3343,3 +3343,6 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 | C-0019 factorized distillation | fix both remaining deficits (reversion, motor cost) | REVISE → prereg after E-0011 | E-0010's gates + matched-speed control |
 | C-0020 inference-only composition | cheapest sim diagnostic of steering transfer | GO after E-0011 shows prompt-swap steering | paired rollouts on common states |
 | engine budget | continue template iterations | ASK PI | cost cap reached ($26.8 / 25) |
+
+### Tick 2026-12-02 07:3x UTC
+- E-0011 inconclusive (Codex corrected my "slot-gated in every head" wording: exploratory split, BCall exception). E-0012 (zero-fit privileged composition): a name-directed heading alone makes BCall's grasp lift the named object in the swapped crossed cell 84% of the time (all learned heads ≤ 17%), but BCall's z / gripper are coupled to its own target belief — splicing channels fails nominal placement and slows grasps → C-0019's motor-label premise weakened. Next: Codex round 26 on intervening on the head's internal target belief instead of its outputs. Pi: Q-Pi40 96 / 210; next board slot = HEF replay of E-0010's reset decision.
