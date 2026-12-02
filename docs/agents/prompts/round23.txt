@@ -1,0 +1,16 @@
+You are Codex (two-agent loop; Pi 5 + Hailo-8L robot policy distilled from pi0.5; board-first). NO code, NO file access; evidence in <stdin>
+(QUEUE since 2026-12-02 00:3x UTC, README). Format: Observation -> Research Gap -> Hypothesis -> Falsification -> Minimal PoC + Theory + Board.
+Round 23. (1) AUDIT: harness reset-index drift fix; P-NCON verdict (primary: within-scene-pair gain excluded at plain dose; declared secondary:
+early-frame weighting -> directed plan switches in both arms); P-DOSE verdict (decorrelation necessary given dose, all 3 seeds x 2 layouts;
+dose alone insufficient: rho=1 early stays slot-locked; seed robust). Is the two-factor reading (rho=0 AND decision-frame dose) justified? Any
+confound (early_w also changes the expert-style share; the probe uses the reset frame = exactly the up-weighted frames -> is this partly
+"probe matched to training emphasis"? what transfer to later replanning frames?) (2) Claude's next card P-MIX (motor-retaining recipe): start
+from BCall; continue its ORIGINAL training mixture (50% LIBERO demos + 50% its DAgger pool, teacher labels) and route a fixed share P of the DAgger
+half to the reset-pinned factorial expert bank (UNP rho=0 vs rho=1 arms matched), with early_w 8,0.5 inside the expert stream only (expert stream
+= 25% of each batch, decision frames ~12.5%). 8,000 updates. Gates: (a) P-REACH plan probe (same rule as P-NCON advance); (b) closed-loop sim
+P-XINST protocol on fresh pinned resets with the round-20 rule incl. nominal-A placement no-harm vs frozen BCall (lower bound > -5). Alternative
+you proposed: selection loss on expert pre-close reach DIRECTION only + same-noise chunk matching to frozen BCall. Which is the better minimal
+PoC and why (expert's saturated approach speed 43 cm/8 steps vs BCall 18 cm in the early chunks may harm motor retention)? Specify the exact
+rule and arms; include the board line (270-episode board test only after sim pass; first the matched-frame HEF replay of the plan probe).
+(3) Prior work: shortcut learning / spurious-correlation mitigation by group-balanced reweighting (e.g. Sagawa et al. group DRO; JTT), keyframe /
+decision-point weighting in imitation (e.g. "Keyframe-focused" IL, copycat problem Wen et al. 2020), CAST 2025. (4) Table.

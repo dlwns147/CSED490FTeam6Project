@@ -5648,3 +5648,16 @@ C_plan ρ = 0 − ρ = 1: −0.02 [−0.19, +0.10] (layout 0), +0.07 [+0.02, +0.
 - **Heads (g355; all early_w 8,0.5, same recipe):** ρ = 1 (consistent cells 0A, 1B at all 10 resets of the g354 bank; 100 / 100 / 0 / 0) seeds 0, 1, 2; UNP (ρ = 0) seeds 1, 2 (+ g354 seed 0); NCON seeds 1, 2 (+ seed 0).
 - **Rule (P-REACH metrics, same panel / bootstrap):** **decorrelation necessary given dose** if for every seed s and each layout D_s = C_plan(UNP-early_s) − C_plan(ρ1-early_s) ≥ 0.15 with lower bound > 0. **Dose sufficient alone** if ρ1-early has seed-mean C_plan ≥ 0.30 in each layout. **Seed robustness** of the UNP-early effect: all three seeds C_plan ≥ 0.30 in each layout (else the seed-0 result is not reproducible). NCON vs. UNP across seeds reported descriptively (primary already excluded a material gain at the plain dose).
 - **Next if decorrelation + dose holds:** the motor-retention recipe (Codex round 21/22: decision-frame selection loss on factorial expert data + same-noise chunk matching to frozen BCall on its successful nominal trajectories), closed-loop sim gate, then the 270-episode board test.
+[2026-12-02 01:31 UTC] **P-DOSE verdict (g355; P-REACH panel g345, expert control g353, all heads early_w 8,0.5): DECORRELATION NECESSARY GIVEN DOSE — YES (all 3 seeds × both layouts); DOSE SUFFICIENT ALONE — NO; UNP-early effect SEED-ROBUST — YES.**
+
+| C_plan (H) | seed 0 L0 / L1 | seed 1 L0 / L1 | seed 2 L0 / L1 |
+|---|---|---|---|
+| ρ = 1, early-weighted | 0.05 (0.52) / 0.00 (0.46) | 0.06 (0.53) / 0.00 (0.45) | 0.06 (0.53) / 0.00 (0.45) |
+| UNP ρ = 0, early-weighted | 0.52 (0.76) / 0.44 (0.72) | 0.49 (0.75) / 0.41 (0.70) | 0.54 (0.77) / 0.41 (0.70) |
+| NCON ρ = 0, early-weighted | 0.56 (0.78) / 0.49 (0.75) | 0.54 (0.77) / 0.49 (0.74) | 0.56 (0.78) / 0.49 (0.75) |
+| D = UNP − ρ1 | +0.47 [0.20, 0.74] / +0.44 [0.16, 0.72] | +0.43 [0.18, 0.69] / +0.41 [0.16, 0.67] | +0.48 [0.20, 0.74] / +0.41 [0.15, 0.68] |
+| NCON − UNP | +0.04 [0, 0.11] / +0.05 [0.01, 0.11] | +0.05 [0.01, 0.10] / +0.08 [0.01, 0.16] | +0.03 [0, 0.08] / +0.09 [0, 0.17] |
+
+- ρ = 1 heads stay slot-locked under early weighting (crossed-cell H 0.06-0.07 / 0.00, A/B plan cosine 0.99-1.00); ρ = 0 heads make directed switches on ≈ 40-55% of fresh frames (crossed-cell H 0.52-0.63, cosine 0.71-0.88). Seeds 1 / 2 of ρ = 1 give identical scores with different checkpoints (MD5 differ): the slot-locked plan is deterministic enough that hits do not change.
+- **Theory confirmed at plan level:** name use needs **both** (i) a training distribution in which the slot rule fails (ρ = 0; at ρ = 1 the slot rule has zero loss and wins) and (ii) enough supervision on the decision frames (the only frames where the name is the sole cue; ≈ 0.5% of draws under the plain sampler). Neither alone works (P-CONF-2 / P-NCON plain: ρ = 0 without dose; P-DOSE ρ = 1: dose without decorrelation). Within-scene pairs add a small, consistent +3-9 points.
+- **Still open:** no head reaches the absolute gate (H ≥ 0.75 and C_plan ≥ 0.60 in both layouts); all are expert-only heads whose closed-loop grasping collapsed in g352. Next: a motor-retaining recipe that carries the decorrelated decision-frame stream at a controlled dose (→ Codex round 23).
