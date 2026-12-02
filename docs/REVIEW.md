@@ -3383,3 +3383,6 @@ Hourly cron 768aff00 deleted. No jobs or servers running. Final summary given to
 | E-0013 HEF replay | GO (queued) | HEF plan gate per layout |
 | E-0016 crossed-bowl Spatial | GO (collecting) | sim: C ≥ 0.60, +0.15 vs. ρ1, H ≥ 0.75, nominal LB > −0.05; then board on the Q-Pi39 cells |
 | aux target loss (E-0014) | NO-GO (graveyard) | D_0 upper bound 0.08 < 0.10 |
+
+### Tick 2026-12-02 13:24 UTC
+- Q-Pi40 195 / 210 (auto-scored on completion), E-0013 queued; E-0016 collecting (12 / 12 job files; π0.5 still places the other bowl under student timing: 10/10, 8/10). Scorer p_xbowl.py ready.
