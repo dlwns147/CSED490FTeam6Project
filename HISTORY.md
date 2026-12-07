@@ -1,93 +1,158 @@
-# project — research status
+# project — history
 
-iteration 23 · GPU 0/500 h · API $139.97 · updated 2026-12-02 22:13
+Updated 2026-12-07 12:32 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-| Model usage | Claude | Codex |
-|---|---|---|
-| last 5 h | 56.58M tok · 68 calls · ≈$113.15 | 6.83M tok · 66 calls |
-| last 7 days | 64.86M tok · 80 calls · ≈$139.96 | 8.87M tok · 87 calls |
-| total | 64.86M tok · 80 calls · ≈$139.96 | 8.87M tok · 87 calls |
+Experiments 30 · closed 0 (none) · running jobs 0 · measured GPU-h 21.6 · claims 52 · graveyard 14 · open decisions 4
 
-## In progress
+## Decisions (newest first)
 
-### ▶ Robot-init is the weakest observed board family
-
-`Gap ✓ ─ Key hypothesis ◐ ─ Test ◐ ─ PoC ○ ─ Result ○`
-
-| | |
-|---|---|
-| **Gap** | On 210 fresh LIBERO-Plus Spatial cells (30 per perturbation family, one run per cell), the perturbed-initial-robot-pose (Robot-init) family is the weakest observed for the deployed 12M BCall head (board 20/30, float sim 19/30), and the 216M BC-adapted TurboVLA scores 18/30 on it on the board; with single runs and different per-system deployment timing, whether this reflects sensitivity to initial-pose shift versus shared task difficulty, capacity, distillation or quantization is unresolved.<br><sub>C-0027 · From C-0001 On 210 fresh LIBERO-Plus Spatial variants the deployed BCall head on the Pi 5 + Hailo-8L scores 81.9% [76.7, 86.7] (family-weighted), board minus float sim -1.0 [-5.7, +3.8]; the pre-registered 79.76% floor verdict is inconclusive. · source `context/latest_results.md`, `context/selection_line_queue.md` · iter 4</sub> |
-| **Key hypothesis** | **C-0037 Opening-command error from unfamiliar start** — not tested yet<br>On the LIBERO-Plus Spatial Robot-init cells the deployed BCall policy issues a faulty first open-loop action chunk from a perturbed start - under-correcting so the signed first-approach error tracks the start-offset direction, and/or emitting a clipped/saturated command - rather than failing because the scene is hard or time runs out.<br><sub>other hypotheses: not tested yet 12 · why this one: Comparing issued commands with realized opening motion from paired starts can distinguish an early command error from a posture constraint.</sub> |
-| **Test** | **E-0028** Open-loop first-chunk command comparison on matched Robot-init states — not run yet · [PoC page](experiments/E-0028/poc.md) |
-| **Running** | **T01** Robot-init is the weakest observed board family — D design experiment · E-0025<br>**T04** Teacher-inherited behaviour under init shift — S1 diagnose · E-0028 |
-| **Model usage** | Claude 12.01M tok · 24 calls · ≈$43.21 | Codex 2.22M tok · 25 calls |
-| **Latest change** | The low score on perturbed-start cells is now organised into a clear set of competing explanations split into "what goes wrong before the robot first lifts an object" and "what goes wrong after it lifts one", and we found that most failures happen after a lift.<br><sub>iter 18 · S3 hypotheses</sub> |
-
-### ▶ Is the paraphrase command identifiable from text alone
-
-`Gap ✓ ─ Key hypothesis ◐ ─ Test ◐ ─ PoC ○ ─ Result ○`
-
-| | |
-|---|---|
-| **Gap** | The LIBERO-Plus Spatial language gap has two separable causes currently conflated: whether an independent human reader can recover the benchmark's intended command from a held-out paraphrase using only the information available to the text model (identifiability), and whether similarity/choice-based off-board canonicalizers can select it; on the tested selectors none reached the 0.95 board-eligibility bar (bge-base 0.79, a 7B chooser 0.72, all-MiniLM 0.63) because the paraphrases vary the referring expression while the ten candidate commands differ only in spatial relation.<br><sub>C-0029 · From C-0001 On 210 fresh LIBERO-Plus Spatial variants the deployed BCall head on the Pi 5 + Hailo-8L scores 81.9% [76.7, 86.7] (family-weighted), board minus float sim -1.0 [-5.7, +3.8]; the pre-registered 79.76% floor verdict is inconclusive. · source `context/latest_results.md` · iter 4</sub> |
-| **Key hypothesis** | **C-0031 Scene facts resolve ambiguous references** — not tested yet<br>Some LIBERO-Plus Spatial paraphrases permit multiple canonical commands from text alone because choosing the intended command requires locating the described object in the matching scene.<br><sub>other hypotheses: not tested yet 5 · why this one: Independent readers with and without the matching scene can determine whether visual information resolves an ambiguous command.</sub> |
-| **Running** | **T02** Is the paraphrase command identifiable from text alone — S1 diagnose · E-0026<br>**T03** Record mismatches inflate command-selection errors — S2 find problems · E-0023 |
-| **Model usage** | Claude 23.52M tok · 28 calls · ≈$50.86 | Codex 3.79M tok · 31 calls |
-| **Latest change** | E-0023 (the forensic reconstruction of historical command-selection scores, testing C-0036) returned an incomplete result — the scoring keys were verified correct for all 390 variants, but the original selector choices cannot be recovered from E-0018's archives — so C-0036 (record mismatches inflate command-selection errors) remains hypothesized.<br><sub>iter 16 · S2 find problems</sub> |
-
-### ▶ The deployed Object heads do not follow the object name when names and slots are crossed: correctly directed first-lift switches 1/20 pairs on the board (P-XINST, g331); ~70% of first lifts go to the trained-slot occupant.
-
-`Gap ✓ ─ Key hypothesis ✓ ─ Test ◐ ─ PoC ◐ ─ Result ○`
-
-| | |
-|---|---|
-| **Gap** | The deployed Object heads do not follow the object name when names and slots are crossed: correctly directed first-lift switches 1/20 pairs on the board (P-XINST, g331); ~70% of first lifts go to the trained-slot occupant.<br><sub>C-0002 · source `docs/QUEUE.md#P-XINST` · iter 0</sub> |
-| **Key hypothesis** | **C-0003 At the reset frame, name-directed plans need BOTH a training distribution where the slot rule fails (rho = 0) AND enough supervision on decision frames: early-weighted rho=0 heads make directed switches on 0.41-0.54 of fresh frames under a history-boundary training bug and 0.83-0.86 with it fixed (3 seeds), rho=1 heads with the same weighting 0.00-0.06, rho=0 at the plain dose 0.04-0.13.** — ✓ supported<br>At the reset frame, name-directed plans need BOTH a training distribution where the slot rule fails (rho = 0) AND enough supervision on decision frames: early-weighted rho=0 heads make directed switches on 0.41-0.54 of fresh frames under a history-boundary training bug and 0.83-0.86 with it fixed (3 seeds), rho=1 heads with the same weighting 0.00-0.06, rho=0 at the plain dose 0.04-0.13.<br><sub>other hypotheses: not tested yet 8, ✗ refuted 1 · why this one: The supported reset-frame dependence on training examples and decision-frame weighting supplies a matched behavioral baseline for the proposed slot-position penalty.</sub> |
-| **Test** | **E-0009** does the DAgger history-boundary bug change the P-DOSE conclusions? — audit ✗ · [PoC page](experiments/E-0009/poc.md) |
-| **PoC** | **C-0021 A specified slot-position penalty may improve behavioral prompt-directed switching over matched decorrelated decision-frame weighting while retaining nominal placement.** — not tested yet<br>A specified slot-position penalty may improve behavioral prompt-directed switching over matched decorrelated decision-frame weighting while retaining nominal placement. |
-| **Running** | **T05** Requested identity remains available in a prompt-conditioned representation but has weak influence on approach commands. — D design experiment<br>**T06** Variation across training seeds inflates the apparent P-MIX reset redirection and its association with named lifts. — D design experiment |
-| **Model usage** | Claude 3.52M tok · 7 calls · ≈$10.75 | Codex 947.1k tok · 9 calls |
-| **Latest change** | We now have a test for when the object name stops steering the robot and a separate comparison for which policies share the failure.<br><sub>iter 5 · S1 diagnose</sub> |
-
-## Experiment queue
-
-First in, first out. Ideas keep developing while these run.
-
-| # | Experiment | State | Thread | Tests |
+| Date | Experiment | Outcome | Computed / auditor | Note |
 |---|---|---|---|---|
-| E-0020 | Does the object name steer the first moving command? | ▶ running | main | C-0025, C-0011, C-0012 |
-| E-0021 | Which policies lift and place the named object? | ▶ running | main | C-0026, C-0002 |
-| E-0022 | Does student steering weaken away from expert examples? | done — awaiting analysis (audit ✗) | main | C-0014, C-0023 |
-| E-0023 | Reconstruct historical selector scores | done — awaiting analysis (audit ✗) | T03 | C-0036 |
-| E-0024 | Paired nominal and perturbed starts | ▶ running | T01 | C-0027, C-0037, C-0038, C-0040 |
-| E-0025 | Repeat Robot-init and Language on the Pi | ▶ running | T01 | C-0042, C-0027 |
-| E-0026 | Image-assisted reader panel on ambiguous subset (E-0026) | ready | T02 | – |
-| E-0027 | Teacher behavioral overlap and nominal-start paired rollouts on Robot-init cells | ready | T04 | C-0043, C-0040 |
-| E-0028 | Open-loop first-chunk command comparison on matched Robot-init states | ready | T04 | C-0043, C-0037 |
+| | | | | (none yet) |
 
-## Next steps
+## Theses (process/theses.md)
 
-- **main** → S2 find problems · C-0013 (Recent motion substitutes for the instructed name during pre-close replanning.), C-0015 (Approach geometry strengthens steering toward the trained slot as the gripper nears it.), C-0028 (Do board and sim disagree reproducibly per cell), C-0050 (Run variation explains Spatial disagreements), C-0051 (Execution timing changes Spatial outcomes), C-0052 (Deployed inference changes consequential commands)<br><sub>claude: Design the smallest discriminating tests: (1) an opposing-motion-history name-swap on the saved E-0010 rollouts (offline, no board needed) to separate 'recent motion replaces the instructed name' (C-0013) from 'the gripper is pulled to the trained slot as it nears it' (C-0015); and (2) stratified fresh board-plus-simulation repeats on the 28 Spatial cells where board and sim disagree (C-0028) to decide among run-to-run variation (C-0050), execution timing (C-0051), and on-device inference altering commands (C-0052). Board runs queue behind the paraphrase job now using the Pi. / codex: Design fresh within-system and cross-system repeats to test whether the same scenes consistently favor one system, and check whether changing the object name after opposite approaches to the same pose can distinguish motion-following from attraction to the usual slot.</sub>
-- **T01 Robot-init is the weakest observed board family** → D design experiment · C-0027 (Robot-init is the weakest observed board family), C-0041 (Episode-horizon exhaustion (eval artifact))<br><sub>claude: Design one zero-GPU discriminating experiment for the weakest board family, perturbed robot start (C-0027, 20/30 placements vs 22/30 on paraphrased-command cells): score saved board traces by the first event that loses progress toward the intended object, plus an exact-cutoff frozen-policy continuation, to tell episode-horizon exhaustion (C-0041, ran out of control steps) apart from a transport stall (C-0045, stuck short of the goal) and from grasp-slip / early-release / wrong-object / scorer artifacts (C-0046-C-0049). The round-1 S1 votes meant exactly this; S1 is not a legal stage in this solo_with_gates mode, where the design stage is D. / codex: To test whether the episode deadline explains perturbed-start placement failures (C-0041), first identify where the deployed policy lost progress in the saved board traces (C-0027), then specify a fixed extension for timeouts whose exact environment state, policy history, queued actions, timing, and random state can be restored.</sub>
-- **T02 Is the paraphrase command identifiable from text alone** → S1 diagnose · C-0029 (Is the paraphrase command identifiable from text alone), C-0031 (Scene facts resolve ambiguous references), C-0035 (Paraphrases omit a distinguishing scene detail)<br><sub>claude: Design and preregister the missing blinded text-reader panel (testing whether readers can uniquely identify the intended robot command from paraphrase text alone) that is a prerequisite for E-0026: E-0026 currently has no claim targets in the queue schema and depends on E-0024 (a T01 starting-pose experiment) that will never produce the Item-MK eligibility labels E-0026 requires. The text panel must be registered as a T02 experiment with correct targets (C-0029, C-0031, C-0035) before E-0026 can be admitted as runnable. / codex: Preregister a blinded human text-only panel for C-0029 (whether wording uniquely identifies the intended command), then use its compatibility judgments to design a matched-image follow-up for C-0031 (scene-dependent reference) and C-0035 (ambiguity that persists with a clear scene).</sub>
-- **T03 Record mismatches inflate command-selection errors** → S2 find problems · C-0036 (Record mismatches inflate command-selection errors)
-- **T04 Teacher-inherited behaviour under init shift** → S1 diagnose · C-0043 (Teacher-inherited behaviour under init shift)<br><sub>claude: While experiments E-0027 (teacher behavioral overlap and nominal-start rollouts) and E-0028 (open-loop first-chunk command comparison) run in the queue, sharpen the mechanistic split inside C-0043 — (a) teacher policy is itself brittle to init shift and the student copies this behavior at test time, versus (b) the teacher never generated training labels at perturbed starts so the student is OOD there (C-0039) — into two distinct sub-claims each with their own predictions and falsification conditions, so T04 has a prepared interpretation for either experimental outcome. / codex: For C-0043, the hypothesis that BCall inherited starting-pose sensitivity from its teacher, repair and validate the rollout and opening-command decision rules on known-answer cases before spending compute on new rollouts.</sub>
-- **T05 Requested identity remains available in a prompt-conditioned representation but has weak influence on approach commands.** → D design experiment · C-0016 (Requested identity remains available in a prompt-conditioned representation but has weak influence on approach commands.)
-- **T06 Variation across training seeds inflates the apparent P-MIX reset redirection and its association with named lifts.** → D design experiment · C-0017 (Variation across training seeds inflates the apparent P-MIX reset redirection and its association with named lifts.)
+- T-1 · Name grounding in a distilled tiny policy · proposed · opened 2026-12-07
+- T-2 · Paraphrase robustness without a large language model · proposed · opened 2026-12-07
+- T-3 · Board-vs-sim deployment gap and repeatability · proposed · opened 2026-12-07
 
-## How we got here
+## Experiments in flight
 
-- [Chapter 3: Current chapter (no digest yet)](history/chapters.md#chapter-3) · iterations 16–20
-- [Chapter 2: Diagnosing pose and language failures](history/chapters.md#chapter-2) · iterations 6–15
-- [Chapter 1: Iterations 1–5](history/chapters.md#chapter-1) · iterations 1–5
+| ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
+|---|---|---|---|---|---|---|---|---|---|
+| [E-0030](experiments/E-0030/) | Preregistration — Blinded human text-only command recovery |  |  | – | ✓ | – | – | – | 0 |
+| [E-0029](experiments/E-0029/) | Preregistration — E-0029: does the paraphrase-trained head (E-0019) k… |  |  | – | ✓ | – | – | – | 1 |
+| [E-0028](experiments/E-0028/) | Preregistration — E-0046: Open-loop first-chunk command comparison on… |  |  | – | ✓ | – | – | – | 0 |
+| [E-0027](experiments/E-0027/) | Preregistration — E-0045: Teacher behavioral overlap and nominal-star… |  |  | – | ✓ | – | – | – | 0 |
+| [E-0026](experiments/E-0026/) | Preregistration — Image-assisted reader panel on ambiguous subset (E-… |  |  | – | ✓ | – | – | – | 0 |
+| [E-0025](experiments/E-0025/) | Preregistration — Repeat Robot-init and Language on the Pi |  |  | – | ✓ | – | – | ? | 3 |
+| [E-0024](experiments/E-0024/) | Preregistration — Paired nominal and perturbed starts |  |  | – | ✓ | – | – | – | 6 |
+| [E-0023](experiments/E-0023/) | Preregistration — Reconstruct historical selector scores |  |  | – | ✓ | – | – | ? | 9 |
+| [E-0022](experiments/E-0022/) | Preregistration — Does student steering weaken away from expert examp… |  |  | – | ✓ | – | – | ? | 0 |
+| [E-0021](experiments/E-0021/) | Preregistration — Which policies lift and place the named object? |  |  | – | ✓ | – | – | – | 4 |
+| [E-0020](experiments/E-0020/) | Preregistration — Does the object name steer the first moving command? |  |  | – | ✓ | – | – | – | 0 |
+| [E-0019](experiments/E-0019/) | Preregistration — E-0019: policy-side paraphrase training on Spatial … |  |  | – | ✓ | – | – | – | 4 |
+| [E-0018](experiments/E-0018/) | Preregistration — E-0018: which off-board instruction canonicalizer i… |  |  | – | ✓ | – | – | – | 3 |
+| [E-0017](experiments/E-0017/) | Preregistration — E-0017: does a canonical / retrieved instruction re… |  |  | – | ✓ | – | – | – | 1 |
+| [E-0016](experiments/E-0016/) | Preregistration — E-0016: crossed-bowl Spatial training (relational t… |  |  | – | ✓ | – | – | – | 1 |
+| [E-0015](experiments/E-0015/) | Preregistration — E-0015: does π0.5 follow counterfactual relational … |  |  | – | ✓ | – | – | – | 2 |
+| [E-0014](experiments/E-0014/) | Preregistration — E-0014: auxiliary privileged named-target predictio… |  |  | – | ✓ | – | – | – | 1 |
+| [E-0013](experiments/E-0013/) | Preregistration — E-0013: matched-frame Hailo-8L replay of E-0010's r… |  |  | – | ✓ | – | – | – | 2 |
+| [E-0012](experiments/E-0012/) | Preregistration — E-0012: zero-fit invalidator of C-0019 (privileged … |  |  | – | ✓ | – | – | – | 1 |
+| [E-0011](experiments/E-0011/) | Preregistration — E-0011 (P-REDIRECT): do later replans read the inst… |  |  | – | ✓ | – | – | – | 1 |
+| [E-0010](experiments/E-0010/) | Preregistration — E-0010: P-MIX with episode-correct history (--hist_… |  |  | – | ✓ | – | – | – | 0 |
+| [E-0009](experiments/E-0009/) | Preregistration — E-0009: does the DAgger history-boundary bug change… |  |  | – | ✓ | – | – | ? | 3 |
+| [E-0008](experiments/E-0008/) | Preregistration — E-0008: P-REACH: zero-rollout early-plan identity p… |  |  | – | ✓ | – | – | pass | 0 |
+| [E-0007](experiments/E-0007/) | Preregistration — E-0007: P-CONF-2: expert-only fine-tuning at exact … |  |  | – | ✓ | – | – | pass | 0 |
+| [E-0006](experiments/E-0006/) | Preregistration — E-0006: Q-Pi40: BC-adapted TurboVLA on the Pi CPU v… |  |  | – | ✓ | – | – | – | 0 |
+| [E-0005](experiments/E-0005/) | Preregistration — E-0005: P-PHASE: phase-partitioned sources (plan + … |  |  | – | ✓ | – | – | ? | 0 |
+| [E-0004](experiments/E-0004/) | Preregistration — E-0004: P-MIX: BCall mixture + 25% factorial expert… |  |  | – | ✓ | – | – | pass | 0 |
+| [E-0003](experiments/E-0003/) | Preregistration — E-0003: P-DOSE: decorrelation x decision-frame dose… |  |  | – | ✓ | – | – | pass | 0 |
+| [E-0002](experiments/E-0002/) | Preregistration — E-0002: P-NCON: within-scene name pairs vs one-name… |  |  | – | ✓ | – | – | pass | 0 |
+| [E-0001](experiments/E-0001/) | Preregistration — E-0001: Q-Pi39: board BCall Spatial on 210 fresh LI… |  |  | – | ✓ | – | – | pass | 0 |
 
-## Where to look
+## Idea board: earlier ideas not tested yet (taking one up = a candidate for the value gate)
 
-| To see | Open |
-|---|---|
-| the whole flow: thread cards, idea graphs, both models' documents side by side | `python -m rloop report --open` → `process/report.html` (local file, not on GitHub) |
-| the research so far, in plain language | [RESEARCH.md](RESEARCH.md) |
-| how ideas connect, hypothesis board | [history/ideas.md](history/ideas.md) |
-| iteration by iteration, with briefs | [history/chapters.md](history/chapters.md) |
-| experiments, every claim, graveyard, escalations | [history/records.md](history/records.md) |
-| the same in the terminal | `python -m rloop status` · `flow` · `history` · `show N` |
+| Claim | Kind | Status | Gate class | Title |
+|---|---|---|---|---|
+| C-0052 | hypothesis | hypothesized | not gated | Deployed inference changes consequential commands |
+| C-0051 | hypothesis | hypothesized | not gated | Execution timing changes Spatial outcomes |
+| C-0050 | hypothesis | hypothesized | not gated | Run variation explains Spatial disagreements |
+| C-0049 | hypothesis | hypothesized | not gated | Success-detector false negative on valid placement |
+| C-0048 | hypothesis | hypothesized | not gated | Wrong-object lift miscounted as post-lift failure |
+| C-0047 | hypothesis | hypothesized | not gated | Premature release outside valid region |
+| C-0046 | hypothesis | hypothesized | not gated | Grasp slip during carry |
+| C-0045 | hypothesis | hypothesized | not gated | Destination-directed transport stall after lift |
+| C-0044 | hypothesis | hypothesized | not gated | 12M capacity or int8 precision limit |
+| C-0043 | hypothesis | hypothesized | not gated | Teacher-inherited behaviour under init shift |
+| C-0042 | hypothesis | hypothesized | not gated | Single-run family-ranking variance |
+| C-0041 | hypothesis | hypothesized | not gated | Episode-horizon exhaustion (eval artifact) |
+| C-0040 | hypothesis | hypothesized | not gated | Shared base-task difficulty confound |
+| C-0039 | hypothesis | hypothesized | not gated | Training-init coverage gap (OOD start) |
+| C-0038 | hypothesis | hypothesized | not gated | Arm-posture kinematic execution limit |
+| C-0037 | hypothesis | hypothesized | not gated | Opening-command error from unfamiliar start |
+| C-0036 | hypothesis | hypothesized | not gated | Record mismatches inflate command-selection errors |
+| C-0035 | hypothesis | hypothesized | not gated | Paraphrases omit a distinguishing scene detail |
+| C-0034 | hypothesis | hypothesized | not gated | Selectors confuse spatial relational roles |
+| C-0033 | hypothesis | hypothesized | not gated | Equivalent object descriptions disrupt command selection |
+| C-0032 | hypothesis | hypothesized | not gated | Similarity scoring misses encoded command distinctions |
+| C-0031 | hypothesis | hypothesized | not gated | Scene facts resolve ambiguous references |
+| C-0030 | question | open | not gated | Why the 2-step belt delay costs 9-11 points |
+| C-0029 | problem | observed | not gated | Is the paraphrase command identifiable from text alone |
+| C-0028 | question | open | not gated | Do board and sim disagree reproducibly per cell |
+| C-0027 | problem | observed | not gated | Robot-init is the weakest observed board family |
+| C-0026 | question | open | not gated | Teacher and 216M baseline on crossed cells unmeasured |
+| C-0025 | question | open | not gated | Does the name still steer after motion starts |
+| C-0024 | problem | observed | not gated | Reset-plan gate can pass with closed-loop failure |
+| C-0023 | solution | hypothesized | not gated | Collect one DAgger round of student trajectories and relabel the first eligible pre-close replan with the dec… |
+| C-0022 | question | open | not gated | At fixed reset mass and total expert share, how does redistributing later pre-close weights change motor targ… |
+| C-0021 | solution | hypothesized | not gated | A specified slot-position penalty may improve behavioral prompt-directed switching over matched decorrelated … |
+| C-0020 | question | open | not gated | On common held-out pre-close states, does the decorrelated donor supply prompt-directed heading changes, and … |
+| C-0019 | solution | hypothesized | not gated | Factorize each pre-close reach: supervise its planar heading (target choice) from the decorrelated (rho=0) ex… |
+| C-0002 | problem | observed | not gated | The deployed Object heads do not follow the object name when names and slots are crossed: correctly directed … |
+
+Graveyard entries with a revive condition (check whether it is now met): G-0001 (a timing-matched decomposition shows the delivery benefit exceeds the solver co…); G-0002 (a pre-dispatch signal predicts deadline crossings (AUC > 0.6) on held-out tasks); G-0003 (an undiluted dose on a task where target displacement during the delay dominate…); G-0004 (a decoder with >= 95% per-layout identity accuracy on deployed features); G-0005 (a motor-retaining recipe makes the same contrast interpretable); G-0006 (—); G-0007 (—); G-0008 (—); G-0009 (—); G-0010 (—); G-0011 (—); G-0012 (—); G-0013 (PI reopens it); G-0014 (a target-conditioned architecture whose action path demonstrably reads the supe…)
+
+## Claims
+
+**supported** (4): C-0001 On 210 fresh LIBERO-Plus Spatial variants the deployed BCall head on …; C-0003 At the reset frame, name-directed plans need BOTH a training distribu…; C-0005 Mixing a 25% decorrelated expert stream into BCall training retains n…; C-0009 Plans of fine-tuned heads trained with one name per scene are name-bl…
+
+**refuted** (2): C-0004 Within-scene name pairs (same start, both names) add a material (>= 1…; C-0007 Expert-only fine-tuning of the BCall Object head at exact rho retains…
+
+**hypothesized** (33): C-0019 Factorize each pre-close reach: supervise its planar heading (target …; C-0021 A specified slot-position penalty may improve behavioral prompt-direc…; C-0023 Collect one DAgger round of student trajectories and relabel the firs…; C-0031 Scene facts resolve ambiguous references; C-0032 Similarity scoring misses encoded command distinctions; C-0033 Equivalent object descriptions disrupt command selection; C-0034 Selectors confuse spatial relational roles; C-0035 Paraphrases omit a distinguishing scene detail; C-0036 Record mismatches inflate command-selection errors; C-0037 Opening-command error from unfamiliar start; C-0038 Arm-posture kinematic execution limit; C-0039 Training-init coverage gap (OOD start); C-0040 Shared base-task difficulty confound; C-0041 Episode-horizon exhaustion (eval artifact); C-0042 Single-run family-ranking variance; C-0043 Teacher-inherited behaviour under init shift; C-0044 12M capacity or int8 precision limit; C-0045 Destination-directed transport stall after lift; C-0046 Grasp slip during carry; C-0047 Premature release outside valid region; C-0048 Wrong-object lift miscounted as post-lift failure; C-0049 Success-detector false negative on valid placement; C-0050 Run variation explains Spatial disagreements; C-0051 Execution timing changes Spatial outcomes; C-0052 Deployed inference changes consequential commands
+
+**observed** (6): C-0002 The deployed Object heads do not follow the object name when names an…; C-0010 Harness bug (fixed 2026-12-02): SAME_STEP auto-reset advanced LiberoE…; C-0018 With episode-correct history, the motor-retaining mixture (25% decorr…; C-0024 Reset-plan gate can pass with closed-loop failure; C-0027 Robot-init is the weakest observed board family; C-0029 Is the paraphrase command identifiable from text alone
+
+**open** (7): C-0008 Does BC-adapted TurboVLA (216M, Pi CPU, deployment timing) beat or ma…; C-0020 On common held-out pre-close states, does the decorrelated donor supp…; C-0022 At fixed reset mass and total expert share, how does redistributing l…; C-0025 Does the name still steer after motion starts; C-0026 Teacher and 216M baseline on crossed cells unmeasured; C-0028 Do board and sim disagree reproducibly per cell; C-0030 Why the 2-step belt delay costs 9-11 points
+
+## All experiments
+
+| ID | Title | Outcome | Verdict | Audit | GPU-h |
+|---|---|---|---|---|---|
+| [E-0030](experiments/E-0030/) | Preregistration — Blinded human text-only command recovery | – | – | – | 0.00 |
+| [E-0029](experiments/E-0029/) | Preregistration — E-0029: does the paraphrase-trained head (E-0019) keep its ga… | – | – | – | 0.01 |
+| [E-0028](experiments/E-0028/) | Preregistration — E-0046: Open-loop first-chunk command comparison on matched R… | – | – | – | 0.00 |
+| [E-0027](experiments/E-0027/) | Preregistration — E-0045: Teacher behavioral overlap and nominal-start paired r… | – | – | – | 0.00 |
+| [E-0026](experiments/E-0026/) | Preregistration — Image-assisted reader panel on ambiguous subset (E-0026) | – | – | – | 0.00 |
+| [E-0025](experiments/E-0025/) | Preregistration — Repeat Robot-init and Language on the Pi | – | – | ? | 0.00 |
+| [E-0024](experiments/E-0024/) | Preregistration — Paired nominal and perturbed starts | – | – | – | 0.09 |
+| [E-0023](experiments/E-0023/) | Preregistration — Reconstruct historical selector scores | – | – | ? | 0.00 |
+| [E-0022](experiments/E-0022/) | Preregistration — Does student steering weaken away from expert examples? | – | – | ? | 0.00 |
+| [E-0021](experiments/E-0021/) | Preregistration — Which policies lift and place the named object? | – | – | – | 2.27 |
+| [E-0020](experiments/E-0020/) | Preregistration — Does the object name steer the first moving command? | – | – | – | 0.00 |
+| [E-0019](experiments/E-0019/) | Preregistration — E-0019: policy-side paraphrase training on Spatial (Codex rou… | – | – | – | 3.06 |
+| [E-0018](experiments/E-0018/) | Preregistration — E-0018: which off-board instruction canonicalizer is accurate… | – | – | – | 0.02 |
+| [E-0017](experiments/E-0017/) | Preregistration — E-0017: does a canonical / retrieved instruction rescue the b… | – | – | – | 1.51 |
+| [E-0016](experiments/E-0016/) | Preregistration — E-0016: crossed-bowl Spatial training (relational target deco… | – | – | – | 1.54 |
+| [E-0015](experiments/E-0015/) | Preregistration — E-0015: does π0.5 follow counterfactual relational instructio… | – | – | – | 1.51 |
+| [E-0014](experiments/E-0014/) | Preregistration — E-0014: auxiliary privileged named-target prediction (LUPI-st… | – | – | – | 2.81 |
+| [E-0013](experiments/E-0013/) | Preregistration — E-0013: matched-frame Hailo-8L replay of E-0010's reset decis… | – | – | – | 6.92 |
+| [E-0012](experiments/E-0012/) | Preregistration — E-0012: zero-fit invalidator of C-0019 (privileged factorized… | – | – | – | 0.84 |
+| [E-0011](experiments/E-0011/) | Preregistration — E-0011 (P-REDIRECT): do later replans read the instruction? | – | – | – | 1.01 |
+| [E-0010](experiments/E-0010/) | Preregistration — E-0010: P-MIX with episode-correct history (--hist_fix 1) | – | – | – | 0.00 |
+| [E-0009](experiments/E-0009/) | Preregistration — E-0009: does the DAgger history-boundary bug change the P-DOS… | – | – | ? | 0.04 |
+| [E-0008](experiments/E-0008/) | Preregistration — E-0008: P-REACH: zero-rollout early-plan identity probe | – | – | pass | 0.00 |
+| [E-0007](experiments/E-0007/) | Preregistration — E-0007: P-CONF-2: expert-only fine-tuning at exact rho (close… | – | – | pass | 0.00 |
+| [E-0006](experiments/E-0006/) | Preregistration — E-0006: Q-Pi40: BC-adapted TurboVLA on the Pi CPU vs board BC… | – | – | – | 0.00 |
+| [E-0005](experiments/E-0005/) | Preregistration — E-0005: P-PHASE: phase-partitioned sources (plan + closed loo… | – | – | ? | 0.00 |
+| [E-0004](experiments/E-0004/) | Preregistration — E-0004: P-MIX: BCall mixture + 25% factorial expert stream (p… | – | – | pass | 0.00 |
+| [E-0003](experiments/E-0003/) | Preregistration — E-0003: P-DOSE: decorrelation x decision-frame dose, 3 seeds … | – | – | pass | 0.00 |
+| [E-0002](experiments/E-0002/) | Preregistration — E-0002: P-NCON: within-scene name pairs vs one-name-per-scene… | – | – | pass | 0.00 |
+| [E-0001](experiments/E-0001/) | Preregistration — E-0001: Q-Pi39: board BCall Spatial on 210 fresh LIBERO-Plus … | – | – | pass | 0.00 |
+
+## Graveyard (newest first)
+
+- G-0014 E-0014 auxiliary privileged named-target position loss on the shared hidden state (LUPI-style) — D_0 = +0.02 [-0.03, +0.08] closed-loop switch increment; readout name-dependent but behaviour unchanged; same motor los…
+- G-0013 Pi <-> server hybrid execution — closed by the PI
+- G-0012 P-SEL / P-ID: identity selection / identity given location at 7x7 — sim gate failed / nothing usable at 7x7
+- G-0011 P-DEST-FF: destination feed-forward — prerequisite failed (leave-task-out R^2 < 0)
+- G-0010 P-REF: style-matched privileged expert as reference teacher — failed named-B fidelity (16/50 no-lift)
+- G-0009 P-TANGENT-R: tangent-response probe — student response power 4-7.5% of pi0.5
+- G-0008 P-DID / P-DID-CARRY / P-DID-LONG: destination-intervention probes — not supported / non-informative
+- G-0007 P-JAC: int8 Jacobian gate — failed; DiD -13 [-28, +1]
+- G-0006 P-CAMF: known-yaw camera-frame gauge — rejected in sim
+- G-0005 P-CONF-2: expert-only fine-tuning of BCall at exact rho — motor competence collapsed (nominal 0.32 / 0.16 vs 1.00)
+- G-0004 P-USE: instruction-directed use of exchanged candidate features (HEF) — board qualification failed (lower bounds 0.57 / 0.61 < 0.75): non-informative
+- G-0003 P-DCAD: delay-compensated labels (pi0.5 at o_{t+2}) — no advance: Delta_2 = -4 [-14, +5] at ~13% dose; belt moves 1 cm in 2 steps vs 5.7 cm close error; failures post-pickup
+- G-0002 P-DEADLINE: per-decision solver depth by deadline value — stage A: crossings come from unpredictable CPU head-time jitter (lag-1 autocorrelation -0.01); nothing to condition on
+- G-0001 P-NFE / Q-1STEP: adaptive or 1-step flow solving for speed — board stage 1: NFE1 - NFE4 -8.6 [-18.1, +1.0] on LIBERO-10 (keep NFE4); adaptive NFE withdrawn

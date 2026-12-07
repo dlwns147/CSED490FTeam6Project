@@ -18,3 +18,17 @@ hailo_sdk*.log
 # rloop engine: vendored from the private ai-research-loop-template (not published until the owner approves)
 rloop/
 process/report.html
+# kit (private ai-research-loop-template; publication pending Q-003)
+PROCESS.md
+prompts/
+templates/
+hooks/
+scripts/kit.sh
+scripts/history.py
+scripts/install_hook.py
+scripts/issue.py
+scripts/literature.py
+scripts/packet.py
+scripts/score.py
+scripts/watch.py
+reference/engine/

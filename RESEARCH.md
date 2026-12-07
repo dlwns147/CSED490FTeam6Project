@@ -1,91 +1,36 @@
-# Grounding and robustness of a distilled Raspberry Pi robot policy
+# RESEARCH.md — Pi 5 + Hailo-8L robot policy (PI state page; rewritten, not appended; <= 5 KB)
 
-## Problem
+Updated: 2026-12-07 12:35 (migrated from the rloop engine to kit 563c2e4; engine-era page: archive/engine/RESEARCH_engine.md)
 
-BCall uses a 9.5-million-parameter 8-bit vision encoder on the Hailo-8L and a 12-million-parameter action head on a Raspberry Pi 5. The project aims to improve board-measured behavior on harder tasks and compare it with its π0.5 teacher and other policies at deployment timing. When an Object instruction names an object outside its usual slot, the deployed policy correctly switches its first lift in only 1 of 20 paired board trials. Two other weaknesses concern paraphrased commands and perturbed starting poses.
+## Now
+- Method in use: BCall (9.5M int8 x4dn3 encoder on Hailo-8L + 12M FiLM flow head on Pi CPU); candidate = paraphrase-trained head t2_ours_para_t (E-0019).
+- Running: NOTHING. User stopped all work twice (last 2026-12-06); engine, cron, GPUs, Pi all idle and clean. Do not restart without a user instruction.
+- Just finished / reply owed: kit migration (this page). Owed to user: answers in decisions.jsonl Q-001..Q-004.
+- Armed wait: none (stopped).
+- Next (when the user says resume): E-0029 = paraphrase head on all 210 fresh LIBERO-Plus cells on the board (stopped at 1/210, no verdict; prereg locked). Restart on GS11: `mkdir -p /SSD/dl_imp_vla/rt/g379; rm -f /SSD/dl_imp_vla/rt/g379.done; bash /SSD/dl_imp_vla/rt/g379.sh` (one board job at a time). Then the queue below.
+- Open decisions: Q-001 budget/continuation, Q-002 E-0005/E-0009 audited?, Q-003 publish kit/engine code in the public repo, Q-004 confirm theses + CHARTER §2b/Contributions.
 
-## What is established
+## Standing
+- Goal: novel, principled improvements to a distilled robot policy on Pi 5 + Hailo-8L, board-measured, on harder benchmarks, vs π0.5 / TurboVLA at deployment timing -> CHARTER.md
+- Theses (proposed, await Q-004): T-1 name grounding, T-2 paraphrase robustness, T-3 board-vs-sim deployment gap -> process/theses.md
+- Claims (full ledger knowledge/claims.jsonl, ~43; graveyard knowledge/graveyard.jsonl):
+  - C-0001 board Spatial 81.9 [76.7, 86.7], board−sim −1.0 [−5.7, +3.8] (E-0001); BCall vs TurboVLA +2.9 [−2.9, +8.6] (Q-Pi40); π0.5 ref 91.9.
+  - C-0002 crossed-name Object: directed first-lift switch 1/20 on board. C-0003 reset-frame steering needs rho=0 + early weighting (0.83-0.86 with hist fix, E-0002/3/9). C-0005 steering does not convert to lifts in closed loop (E-0004).
+  - E-0013 name response transfers to HEF features (Δ≤0.008); E-0014 aux target loss inert.
+  - E-0017 board canonical instruction 30/30 vs raw 24/30; E-0018 no off-board canonicalizer ≥0.95 (best 0.79).
+  - E-0019 paraphrase-trained head qualified on board 29/30 vs BCall 23/30 (6-0), control 21/30; sim +28 net vs BCall.
 
-The ledger records the following as experiment-backed supported or refuted claims. The underlying historical audit files were unavailable for independent inspection this iteration.
+## Queue
+(best first; preregs exist and are locked unless noted)
+1. E-0029 paraphrase head, all 7 families x 210 cells, board (retention without losses).
+2. E-0025 Robot-init vs Language repeats on the Pi (repeatability of C-0028 disagreements); audited by Codex.
+3. E-0024 paired nominal/perturbed starts (C-0027; interrupted).
+4. E-0020 moving-state name replay; E-0021 π0.5/TurboVLA crossed-object baselines.
+5. E-0027/E-0028 teacher overlap + first-chunk comparison on Robot-init; E-0026/E-0030 reader panels (C-0029).
+6. E-0023 selector-score reconstruction (audit failed); E-0022 cancelled.
 
-- C-0001 (board calibration), from E-0001 (fresh Spatial evaluation), reports 81.9% family-weighted board success, interval 76.7–86.7%, over 210 cells tested once per system. Board minus float simulation was −1.0 percentage point, interval −5.7 to +3.8. The 79.76% floor remains inconclusive.
-- C-0003 (reset-frame name steering), from E-0002 (paired versus decorrelated names) and E-0003 (decision-frame weighting), supports giving early decisions enough supervision on examples where the usual slot rule fails. C-0004 (additional benefit from within-scene name pairs) was refuted for a gain of at least 10 percentage points at the plain dose. C-0009 (name-blind reset plans), from E-0008 (one-name-per-scene heads), found nearly identical plans under both names in the tested heads.
-- C-0005 (early steering with poor lift conversion), from E-0004 (mixed supervision), reports 32% name-directed first windows versus 10–14% for controls, 50/50 standard placements, and zero named recoveries among 162 slotward starts pooled across arms. C-0007 (motor retention under expert-only fine-tuning) was refuted in E-0007 (expert-only Object training), with 16–32% standard placement versus 100% for frozen BCall.
-
-## Current hypotheses
-
-C-0024 (reset plans can pass while lifts fail) comes from E-0010 (unaudited corrected-history simulation). One fitted mixture began toward the name on 82/100 crossed trials. Only 32 of those 82 first lifted it. Later windows had changing denominators. E-0020 (moving-state name replay) tests whether changing the name changes the executable command. E-0021 (matched crossed-object baselines) compares named lifts and placements for π0.5 and the 216-million-parameter TurboVLA.
-
-C-0013 (recent motion substitutes for the name) and C-0015 (usual-slot proximity attracts the reach) are hypotheses with a shared test: query both names after physically opposing approaches to the same pose. C-0016 (represented location weakly influences action) requires a scene-grounded decoder and command readout on identical moving states. C-0017 (training-seed inflation) requires independent training fits. Check action indices, episode exits, and grasp errors separately. C-0014 (weak steering outside expert coverage) is under test in E-0022 (expert and learner approach comparison). Its scorer uses one action and omits incoming-direction matching. Coverage remains unresolved. Heading and motor factorization, a slot-position penalty, and learner-state relabeling remain proposed solutions.
-
-C-0028 (per-cell deployment repeatability) concerns 28 disagreements in 210 Spatial cells. Run variation, timing, and consequential numerical differences are hypotheses. Independent repeats test for a stable gap. Exchanging schedules and inference implementations on recurrent cells would locate its source.
-
-C-0029 (paraphrase identifiability) has six hypothesized explanations: scene-dependent reference, weak similarity ranking, unfamiliar equivalent descriptions, reversed relational roles, missing distinctions, and record mismatch. Independent readers with and without images and a reconstruction of scored records address different explanations. An unaudited board comparison reported 30/30 successes with canonical instructions versus 24/30 with raw text. The best tested off-board selector reached 79% against a 95% eligibility bar.
-
-C-0027 (weak perturbed starting poses) has eight hypotheses: opening-command error, limited clearance, missing training coverage, shared task difficulty, timeouts, ranking variance, teacher behavior, and capacity or precision limits. Paired starts, commanded versus realized motion, repeats, and teacher comparisons test different predictions. A reported Spatial baseline gave BCall +2.9 percentage points over behavior-cloning-adapted TurboVLA, interval −2.9 to +8.6, on 210 cells.
-
-## Tried and dropped
-
-Expert-only tuning impaired grasping. Adaptive or one-step solving, deadline-conditioned depth, and delay-compensated labels failed their speed or behavior tests. Camera-frame and numerical-sensitivity methods failed simulation checks. Feature exchange, coarse identity, destination, and tangent probes lacked resolving power. Destination feed-forward lacked predictive accuracy. The style-matched expert missed named objects. Auxiliary target-position supervision changed decoding without improving behavior. The principal investigator closed hybrid execution.
-
-## Open questions and next step
-
-We do not know whether Spatial disagreements recur. Price fresh sequential board repeats from recorded runtimes. Check late Object replay and opposing-history availability in parallel. The post-pickup success cost of a two-step moving-belt delay also remains unexplained.
-
----
-_Rewritten at iteration 17 (S3 synthesis by codex, checked by claude). The claim status below is copied from `knowledge/claims.jsonl` by the engine and wins if the text above disagrees; killed ideas are in `knowledge/graveyard.jsonl` and HISTORY.md._
-
-| ID | Kind | Status | Statement |
-|---|---|---|---|
-| C-0001 | observation | supported | On 210 fresh LIBERO-Plus Spatial variants the deployed BCall head on the Pi 5 + Hailo-8L scores 81.9% [76.7, 86.7] (family-weighted), board minus float sim -1.0 [-5.7, +3.8]; the pre-registered 79.76% floor verdict is inconclusive. |
-| C-0002 | problem | observed | The deployed Object heads do not follow the object name when names and slots are crossed: correctly directed first-lift switches 1/20 pairs on the board (P-XINST, g331); ~70% of first lifts go to the trained-slot occupant. |
-| C-0003 | hypothesis | supported | At the reset frame, name-directed plans need BOTH a training distribution where the slot rule fails (rho = 0) AND enough supervision on decision frames: early-weighted rho=0 heads make directed switches on 0.41-0.54 of fresh frames under a history-boundary training bug and 0.83-0.86 with it fixed (3 seeds), rho=1 heads with the same weighting 0.00-0.06, rho=0 at the plain dose 0.04-0.13. |
-| C-0004 | hypothesis | refuted | Within-scene name pairs (same start, both names) add a material (>= 10 point) increment in directed plan switches over one-name-per-scene decorrelated data at the plain dose. |
-| C-0005 | observation | supported | Mixing a 25% decorrelated expert stream into BCall training retains nominal placement (50/50) but the plan-level name redirection does not survive closed loop: crossed-cell first-window heading toward the named object 32% vs 10-14% for controls, later windows 22/19/24%; no slotward start recovers to the named object (0/162 across arms); C_UNP - C_rho1 = +0.02 [0, 0.05]. |
-| C-0006 | hypothesis | hypothesized | BCall's own pre-close supervision (demos + DAgger, slot-consistent) re-teaches the slot during the selection phase; removing it (pre-close loss only from the decorrelated expert) restores name use through the approach. |
-| C-0007 | hypothesis | refuted | Expert-only fine-tuning of the BCall Object head at exact rho retains motor competence while changing target choice. |
-| C-0008 | question | open | Does BC-adapted TurboVLA (216M, Pi CPU, deployment timing) beat or match the 12M board BCall on the hard fresh Spatial panel? |
-| C-0009 | observation | supported | Plans of fine-tuned heads trained with one name per scene are name-blind at reset: H ~0.5, cos(plan_A, plan_B) ~0.97, although the expert control reveals the target within 8 actions (H 0.98-1.00). |
-| C-0010 | fact | observed | Harness bug (fixed 2026-12-02): SAME_STEP auto-reset advanced LiberoEnv.init_state_id after every env-terminated episode, so in multi-episode jobs episode k used init init0 + k + (#earlier terminated episodes); per-reset pairings across separately run arms before the fix are approximate; single-episode jobs unaffected. |
-| C-0011 | hypothesis | hypothesized | A positive single-prompt heading margin overcounts name-induced choices among apparent named starts that later fail. |
-| C-0012 | hypothesis | hypothesized | In a subset of crossed-cell failures the head continues to select the named object but fails during grasp execution. |
-| C-0013 | hypothesis | hypothesized | Recent motion substitutes for the instructed name during pre-close replanning. |
-| C-0014 | hypothesis | hypothesized | Prompt-directed steering weakens when student execution enters approach states poorly covered by expert trajectories. |
-| C-0015 | hypothesis | hypothesized | Approach geometry strengthens steering toward the trained slot as the gripper nears it. |
-| C-0016 | hypothesis | hypothesized | Requested identity remains available in a prompt-conditioned representation but has weak influence on approach commands. |
-| C-0017 | hypothesis | hypothesized | Variation across training seeds inflates the apparent P-MIX reset redirection and its association with named lifts. |
-| C-0018 | observation | observed | With episode-correct history, the motor-retaining mixture (25% decorrelated expert stream, early-weighted) yields the first material closed-loop switch gain (C 0.21 vs 0.02, +0.19 [0.10, 0.29]) and 82% name-directed first windows on crossed cells, but later replans decay toward the slot (56/50/39/24%) and both trained arms lose nominal placement (0.74 vs 1.00). |
-| C-0019 | solution | hypothesized | Factorize each pre-close reach: supervise its planar heading (target choice) from the decorrelated (rho=0) expert across the whole pre-close phase and its motor profile (planar speed/magnitude, z, yaw, gripper) from frozen BCall on the SAME state; predicted to recover nominal placement without losing the reset-plan name switch and to raise closed-loop named first lifts above a speed-matched control. |
-| C-0020 | question | open | On common held-out pre-close states, does the decorrelated donor supply prompt-directed heading changes, and does applying its net-heading rotation to BCall increments improve unconditional named first lifts in paired simulation? |
-| C-0021 | solution | hypothesized | A specified slot-position penalty may improve behavioral prompt-directed switching over matched decorrelated decision-frame weighting while retaining nominal placement. |
-| C-0022 | question | open | At fixed reset mass and total expert share, how does redistributing later pre-close weights change motor targets, prompt-directed steering and nominal placement? |
-| C-0023 | solution | hypothesized | Collect one DAgger round of student trajectories and relabel the first eligible pre-close replan with the decorrelated expert's named heading (motor profile from frozen BCall) to test whether decorrelated supervision fails because the student visits approach states poorly covered by the expert bank (C-0014). |
-| C-0024 | problem | observed | In the active experiment E-0010 (single-seed, corrected-history motor-retaining mixture), the decorrelated head passed the reset-frame plan gate (float C_plan 0.847/0.813 on the init 35-49 panel) yet missed the closed-loop named-lift gate on fresh init 60-64 resets (closed-loop switch score C 0.21), showing a reset-frame plan-selection pass is not sufficient for sustained named lifts; whether the reset-plan metric systematically overcounts deployable grounding by a calibrated margin is not established. |
-| C-0025 | question | open | On a crossed-cell state the policy actually reaches after it has begun moving (the first eligible replan after the 8-action reset chunk), does changing only the named object redirect the next executable command toward the newly named object, holding both camera views, observation history, queued actions and sampled policy noise fixed and first reproducing the recorded factual command? |
-| C-0026 | question | open | The named-first-lift and named-placement behavior of the pi0.5 teacher and of the 216M BC-adapted TurboVLA on our exact crossed Object cells is unmeasured; a matched behavioral baseline (named first lift and named placement on the crossed scenes, with standard placement as a separate control) is needed before the crossed-cell name-following failure can be attributed to the teacher, to model capacity, or to the recipe. |
-| C-0027 | problem | observed | On 210 fresh LIBERO-Plus Spatial cells (30 per perturbation family, one run per cell), the perturbed-initial-robot-pose (Robot-init) family is the weakest observed for the deployed 12M BCall head (board 20/30, float sim 19/30), and the 216M BC-adapted TurboVLA scores 18/30 on it on the board; with single runs and different per-system deployment timing, whether this reflects sensitivity to initial-pose shift versus shared task difficulty, capacity, distillation or quantization is unresolved. |
-| C-0028 | question | open | In the matched board-vs-float-sim evaluation of frozen BCall on 210 LIBERO-Plus Spatial cells the mean board-minus-sim difference was -1.0 points [-5.7, +3.8], yet 28 of 210 cells disagreed on their single run each (13 board-only successes, 15 sim-only); whether these per-cell disagreements recur (stable board-specific failures) or reverse as often as within-system run-to-run variation is unknown. |
-| C-0029 | problem | observed | The LIBERO-Plus Spatial language gap has two separable causes currently conflated: whether an independent human reader can recover the benchmark's intended command from a held-out paraphrase using only the information available to the text model (identifiability), and whether similarity/choice-based off-board canonicalizers can select it; on the tested selectors none reached the 0.95 board-eligibility bar (bge-base 0.79, a 7B chooser 0.72, all-MiniLM 0.63) because the paraphrases vary the referring expression while the ten candidate commands differ only in spatial relation. |
-| C-0030 | question | open | On the 10 cm/s moving belt a 2-step async execution delay costs the policy 9-11 points of success (control 72->63, treatment 70->59 of 100) with failures concentrated after pickup (lift >=96%), and delay-compensated labels did not reduce it; the cause is unidentified, with displacement of the target at release and stale action chunks during placement/release timing left as competing explanations. |
-| C-0031 | hypothesis | hypothesized | Some LIBERO-Plus Spatial paraphrases permit multiple canonical commands from text alone because choosing the intended command requires locating the described object in the matching scene. |
-| C-0032 | hypothesis | hypothesized | On some human-resolvable LIBERO-Plus Spatial paraphrases, frozen selector embeddings retain command distinctions that the original similarity ranking fails to recover. |
-| C-0033 | hypothesis | hypothesized | On some uniquely text-resolvable LIBERO-Plus Spatial paraphrases, changing how the object is described causes a frozen selector to rank an incorrect command first. |
-| C-0034 | hypothesis | hypothesized | Some tested text selectors fail on uniquely recoverable LIBERO-Plus Spatial commands because they miscompose the described target and its spatial relation to a landmark. |
-| C-0035 | hypothesis | hypothesized | Some LIBERO-Plus Spatial paraphrases omit a distinction needed to select one command even when readers can see the relevant objects and landmarks. |
-| C-0036 | hypothesis | hypothesized | Some apparent LIBERO-Plus Spatial selector errors arise from a mismatch between the source command, scored candidate identifier, or saved prediction. |
-| C-0037 | hypothesis | hypothesized | On the LIBERO-Plus Spatial Robot-init cells the deployed BCall policy issues a faulty first open-loop action chunk from a perturbed start - under-correcting so the signed first-approach error tracks the start-offset direction, and/or emitting a clipped/saturated command - rather than failing because the scene is hard or time runs out. |
-| C-0038 | hypothesis | hypothesized | On some Robot-init cells the perturbed joint configuration reduces clearance or brings a joint near its limit, so a target-directed command produces too little realized gripper motion, independent of command correctness. |
-| C-0039 | hypothesis | hypothesized | The perturbed Robot-init starting poses fall outside BCall's realized distillation/BC training-init distribution, so the first action chunk is computed from an out-of-distribution input and early motion is miscalibrated. |
-| C-0040 | hypothesis | hypothesized | The 30 Robot-init cells over-sample intrinsically hard base tasks, so the low family score reflects task difficulty with the initial-pose perturbation incidental and no distinct init boundary. |
-| C-0041 | hypothesis | hypothesized | On Robot-init cells the shifted start lengthens the approach so an otherwise-competent placement runs out of control steps and times out; the failure is a fixed-horizon evaluation artifact rather than a grounding or control deficit. |
-| C-0042 | hypothesis | hypothesized | With one episode per cell, Robot-init at 20/30 versus 22-25/30 for neighbouring families is within binomial noise, so 'weakest family' may be a ranking artifact of a noisy single-run 30-cell estimate rather than a stable deficit. |
-| C-0043 | hypothesis | hypothesized | The pi0.5 teacher that produced BCall's distillation targets itself fails under initial-pose perturbation on these cells, so the student's Robot-init failures reflect behaviour shared with the supervision source rather than a student-specific gap. |
-| C-0044 | hypothesis | hypothesized | BCall fails more on the broadened initial-pose distribution because its 12M action head lacks capacity and/or the 9.5M 8-bit vision encoder loses precision on these inputs. |
-| C-0045 | hypothesis | hypothesized | On some Robot-init cells the deployed BCall policy lifts the intended object but then commands hold or repeatedly return it to an off-destination region, so placement never completes even with extra time - a failure of destination-directed control, distinct from the opening reach and from the episode horizon. |
-| C-0046 | hypothesis | hypothesized | On some Robot-init cells BCall lifts the intended object but loses mechanical purchase during carry, the object separating from the gripper while the executed gripper command still requests closure and before the fingers open. |
-| C-0047 | hypothesis | hypothesized | On some Robot-init cells BCall carries the intended object but issues an opening command that takes effect outside the task's valid release region, dropping the object before placement. |
-| C-0048 | hypothesis | hypothesized | A share of the ten Robot-init board failures are wrong-object lifts - BCall reaches and lifts an object that cannot satisfy the instruction and never acquires the intended one - which the any-lift board detector records as a post-lift failure, inflating the apparent post-lift count. |
-| C-0049 | hypothesis | hypothesized | A share of Robot-init failures are valid placements that BCall completes within the horizon but that the board success detector scores as failures because its contact or region threshold is too tight; this is distinct from a placement that only settles after the cutoff, which is a horizon rather than a scoring artifact. |
-| C-0050 | hypothesis | hypothesized | On pinned LIBERO-Plus Spatial cells, independent run variation can explain the original board and float outcome disagreements for frozen BCall with equal per-cell success probabilities across systems. |
-| C-0051 | hypothesis | hypothesized | On some LIBERO-Plus Spatial cells with recurring board and float differences, the request-and-arrival schedule changes which action executes and thereby changes frozen BCall's success probability. |
-| C-0052 | hypothesis | hypothesized | On some LIBERO-Plus Spatial cells with recurring board and float differences, the deployed inference implementation changes a command on identical inputs sufficiently to change a later behavioral outcome at fixed timing. |
+## Recent
+- 2026-12-07 migrated rloop engine -> kit 563c2e4 (engine in reference/engine/, history in archive/engine/).
+- 2026-12-06 user: stop the progress for now; all jobs stopped (E-0029 at 1/210).
+- 2026-12-02 engine spend $147.28 of $200 cap.
+- E-0019 qualified (paraphrase head); E-0018 NO-GO (off-board canonicalizer); E-0014 NO-GO (aux loss); E-0016 not qualified.

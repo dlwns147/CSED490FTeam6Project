@@ -1,0 +1,4 @@
+{"id": "Q-001", "opened": "2026-12-07", "what": "Resume work, and with what budget? (engine spent $147.28 of the $200 cap; next = E-0029 on the board)", "for": "user", "status": "open"}
+{"id": "Q-002", "opened": "2026-12-07", "what": "Count E-0005 and E-0009 as audited (their claims rely on them)?", "for": "user", "status": "open"}
+{"id": "Q-003", "opened": "2026-12-07", "what": "Publish the private template kit/engine code in the public project repo? (currently git-ignored)", "for": "user", "status": "open"}
+{"id": "Q-004", "opened": "2026-12-07", "what": "Confirm theses T-1..T-3 (process/theses.md) and fill CHARTER §2b 'Weak for this project' and §2 Contributions", "for": "user", "status": "open"}
