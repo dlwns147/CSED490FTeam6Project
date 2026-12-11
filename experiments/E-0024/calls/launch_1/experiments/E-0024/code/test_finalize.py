@@ -12,19 +12,25 @@ from test_scorer import _row
 import run_panel as RP
 import numpy as np
 
-def mk(d, arm, t, n, ok, short, base='X', scene='s0', args_over=None, empty=False):
+def mk(d, arm, t, n, ok, short, base='X', scene='s0', args_over=None, empty=False, nsteps=10, mutate=None, obs0=None):
+    """Synthetic rollout, fix-round-2 trace schema: nsteps control steps, t = 0..nsteps-1, 2 hold steps then executed actions."""
     k = 8
     a = [[0.05, 0.0]] * k if short else [[0.5, 0.0]] * k
     e = [[0.0025 * (j + 1), 0.0] for j in range(k)]
     r = _row(a, e, np.array([0.2, 0.0]), margins=[[0.5] * 7] * k)
     r.update(ok=ok, t=80, t_ok=80 if ok else None, t_lift=50, ninf=10, dmin=0.05)
-    r['tr'] = r['tr'][:len(r['tr2'])]
-    r['tr3'] = [] if empty else [dict(t=j, t_plan=0, i=j, acts=j + 1, holds=0, raw=[a[j][0], 0, 0, 0, 0, 0, -1], clip=[a[j][0], 0, 0, 0, 0, 0, -1],
-                ee_pre=[0.0025 * j, 0, 1.0], ee_post=[0.0025 * (j + 1), 0, 1.0], goal_pos=[0.0025 * j + 0.05 * a[j][0], 0, 1.0], ee_ctrl=[0, 0, 1.0],
-                robot_contacts=[], ncon=87, obs_sha='h', nonrobot_sha='n') for j in range(k)]
-    r['scene0'] = dict(bodies={'obj': [0.0] * 7}, nonrobot_bodies_sha=scene, nonrobot_qpos_sha='q', obs0_sha=arm,
+    act = lambda t: a[t - 2][0] if 2 <= t < 2 + k else 0.0
+    r['tr'] = [row[:] for row in r['tr'][:2]] + r['tr'][2:]
+    r['tr'] = r['tr'][:nsteps]
+    r['tr2'] = [[t] + [0.0] * 7 + [0.5] * 7 + [80] + [act(t), 0, 0, 0, 0, 0, -1.0] for t in range(len(r['tr']))]
+    r['tr3'] = [] if empty else [dict(t=t, t_plan=(None if t < 2 else 0), i=(None if t < 2 else t), acts=max(0, min(t - 1, k)), holds=min(t, 2),
+                raw=[act(t), 0, 0, 0, 0, 0, -1], clip=[act(t), 0, 0, 0, 0, 0, -1],
+                ee_pre=[0.0025 * (t - 2), 0, 1.0], ee_post=[0.0025 * (t - 1), 0, 1.0], goal_pos=[0.0025 * (t - 2) + 0.05 * act(t), 0, 1.0], ee_ctrl=[0, 0, 1.0],
+                robot_contacts=[], ncon=87, obs_sha='h%d' % t, nonrobot_sha='n') for t in range(len(r['tr']))]
+    r['scene0'] = dict(bodies={'obj': [0.0] * 7}, nonrobot_bodies_sha=scene, nonrobot_qpos_sha='q', obs0_sha=obs0 or arm,
                        arm_qpos=[0.0] * 7 if arm == 'nom' else [0.1] * 7)
     r['ctrl'] = dict(output_max=[0.05] * 6)
+    if mutate: mutate(r)
     args = dict(RP.EXPECT, task=t, armnom=1 if arm == 'nom' else 0, noise_seed=n); args.update(args_over or {})
     json.dump(dict(args=args, desc=f'pick up {base} view 0 0 100 0 0 initstate 1' if arm == 'pert' else f'pick up {base}', rows=[r]),
               open(f'{d}/{arm}_t{t}_n{n}.json', 'w'))
@@ -91,6 +97,55 @@ if __name__ == '__main__':
         r = run(roll, f'{tmp}/o6', '1,2,3,4'); m6 = json.load(open(f'{tmp}/o6/metrics.json'))
         assert m6['discordance_by_base_task']['pick up A']['pert_only'] == 3, m6['discordance_by_base_task']
         print('DISCORDANCE D2: cell 3 reversed -> A pert_only=3 (expected = actual)')
+        # (1) planted trace failures: each must be rejected by out_ok (not skipped on resume) and stop finalize; early termination is kept
+        P = f'{roll}/pert_t2_n1.json'
+        def bad(name, fn, **kw):
+            mk(roll, 'pert', 2, 1, False, True, 'A', mutate=fn, **kw)
+            assert not RP.out_ok(P, 2, 'pert', 1), name
+            rr = run(roll, f'{tmp}/ob', '1,2,3,4'); assert rr.returncode == 1 and not os.path.exists(f'{tmp}/ob/finalize.done'), name
+        def ts(r): r['tr3'][4]['t'] = 5
+        def nocon(r): del r['tr3'][3]['robot_contacts']
+        def noclip(r): del r['tr3'][3]['clip']
+        def noee(r): r['tr3'][6]['ee_post'] = [0.0]
+        def jump(r): r['tr3'][5]['acts'] += 2
+        def idx(r): r['tr3'][5]['i'] = 99
+        def short3(r): r['tr3'] = r['tr3'][:6]
+        def tr2ts(r): r['tr2'][3][0] = 7
+        for nm, fn in (('timestamp', ts), ('no robot_contacts', nocon), ('no clip', noclip), ('bad ee_post', noee), ('acts jump', jump),
+                       ('exec index', idx), ('tr3 shorter than episode', short3), ('tr2 timestamp', tr2ts)): bad(nm, fn)
+        mk(roll, 'pert', 2, 1, False, True, 'A', nsteps=6)                       # early termination: 6 valid steps, 4 executed < 8
+        assert RP.out_ok(P, 2, 'pert', 1)
+        rr = run(roll, f'{tmp}/oe', '1,2,3,4'); assert rr.returncode == 0, rr.stdout + rr.stderr
+        oo = [json.loads(l) for l in open(f'{tmp}/oe/outputs.jsonl')]
+        x = [o for o in oo if o['task'] == 2 and o['arm'] == 'pert' and o['noise'] == 1][0]
+        assert x['opening'].get('inconclusive') and x['ok'] is False
+        assert any(json.loads(l)['unit'] == '2' and json.loads(l)['metric'] == 'placement_success' for l in open(f'{tmp}/oe/per_unit.jsonl'))
+        print('PLANTED (1): 8 corrupted traces (timestamp, missing robot_contacts / clip, bad ee_post, acts jump, exec index, short tr3, tr2 timestamp) -> out_ok False and finalize exit 1, no finalize.done; genuine early termination (6 steps) -> valid, placement kept, opening inconclusive (expected = actual)')
+        mk(roll, 'pert', 2, 1, False, True, 'A')
+        # (3) a reset that changes between draws: pert arm in cell 2 draw 1 has another scene hash / other first observation
+        mk(roll, 'pert', 2, 1, False, True, 'A', scene='s_drift')
+        rr = run(roll, f'{tmp}/oc', '1,2,3,4'); mc = json.load(open(f'{tmp}/oc/metrics.json'))
+        pcs = [json.loads(l) for l in open(f'{tmp}/oc/pair_check.jsonl')]
+        assert 2 in mc['cells_ineligible'] and all(not p['eligible'] for p in pcs if p['task'] == 2), mc['cells_ineligible']
+        mk(roll, 'pert', 2, 1, False, True, 'A', obs0='drift')
+        rr = run(roll, f'{tmp}/oc2', '1,2,3,4'); assert 2 in json.load(open(f'{tmp}/oc2/metrics.json'))['cells_ineligible']
+        mk(roll, 'nom', 3, 2, True, False, 'A', mutate=lambda r: r['scene0'].update(arm_qpos=[0.01] * 7))
+        rr = run(roll, f'{tmp}/oc3', '1,2,3,4'); assert 3 in json.load(open(f'{tmp}/oc3/metrics.json'))['cells_ineligible']
+        print('PLANTED (3): start changes across draws (scene hash / first observation / initial joint pose of one arm) -> cell ineligible in all three cases (expected = actual)')
+        mk(roll, 'pert', 2, 1, False, True, 'A'); mk(roll, 'nom', 3, 2, True, False, 'A')
+        # (4) finalize.sh: failing finalize.py must stop before the scorer
+        sh = f'{HERE}/finalize.sh'; mark = f'{tmp}/scorer_ran'
+        open(f'{tmp}/score_stub.sh', 'w').write(f'#!/bin/bash\necho "$@" > {mark}\n'); os.chmod(f'{tmp}/score_stub.sh', 0o755)
+        env = dict(os.environ, FIN_SKIP_PULL='1', FIN_SCORE=f'{tmp}/score_stub.sh', FIN_ARGS='--tasks 1,2,3,4')
+        os.remove(f'{roll}/pert_t4_n2.json')                                    # planted failing finalize: one rollout missing
+        rr = subprocess.run(['bash', sh], env=dict(env, FIN_ROLL=roll, FIN_OUT=f'{tmp}/f1'), capture_output=True, text=True)
+        assert rr.returncode != 0 and not os.path.exists(mark), (rr.returncode, os.path.exists(mark), rr.stdout[-300:], rr.stderr[-300:])
+        mk(roll, 'pert', 4, 2, True, True, 'B')
+        mk(roll, 'pert', 3, 2, True, True, 'A')
+        rr = subprocess.run(['bash', sh], env=dict(env, FIN_ROLL=roll, FIN_OUT=f'{tmp}/f2'), capture_output=True, text=True)
+        print('finalize.sh good run rc', rr.returncode, rr.stderr[-200:])
+        assert os.path.exists(mark), rr.stderr[-300:]
+        print('PLANTED (4): finalize.sh with a missing rollout -> exit non-zero, scorer NOT run; with a complete set -> scorer runs (expected = actual)')
         print('ALL FINALIZE TESTS PASSED')
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

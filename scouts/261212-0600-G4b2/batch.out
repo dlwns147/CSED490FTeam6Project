@@ -1,1 +1,6 @@
 LIBERO-Plus, LIBERO-PRO, robust, init, synonym, ground, paraphrase, delay, latency, jitter, edge: 37 papers, newest 2026-12, 30 searches -> scouts/261212-0600-G4b2/literature.md
+searches +6, refs 10, papers 3 -> map 58 rows
+searches +3, refs 2, papers 1 -> map 59 rows
+searches +5, refs 7, papers 3 -> map 62 rows
+searches +5, refs 3, papers 2 -> map 64 rows
+ended 06:23: codex ok, claude ok; next: python3 scripts/candidates.py scouts/261212-0600-G4b2

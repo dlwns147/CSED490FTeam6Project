@@ -3,22 +3,22 @@
  "cells_ineligible": [],
  "discordance_by_base_task": {
   "pick up the black bowl between the plate and the ramekin and place it on the plate": {
-   "n": 1,
+   "n": 2,
    "nom_only": 0,
    "pert_only": 0,
-   "both": 1,
+   "both": 2,
    "neither": 0
   },
   "ALL": {
-   "n": 1,
+   "n": 2,
    "nom_only": 0,
    "pert_only": 0,
-   "both": 1,
+   "both": 2,
    "neither": 0
   }
  },
  "discordance_unit": "matched (cell, noise-seed) pairs; nom_only = nominal ok & perturbed not (rescue); pert_only = reverse",
- "n_pairs_checked": 1,
+ "n_pairs_checked": 2,
  "cells_missing": [],
  "missing_rollouts": [],
  "placement_pair": {

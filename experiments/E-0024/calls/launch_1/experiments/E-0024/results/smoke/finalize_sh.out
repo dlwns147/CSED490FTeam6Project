@@ -1,0 +1,3 @@
+cells=1/1 missing_rollouts=0 complete=True
+{"placement_pair": {"point_pp": 0.0, "lo_pp": 0.0, "hi_pp": 0.0, "n_cells": 1, "n_bases": 1}, "cells_ineligible": [], "qualified_cells": [], "command_signature_tasks": 0, "posture_signature_tasks": 0}
+legacy compare: 4/4 placement outcomes match on the same keys

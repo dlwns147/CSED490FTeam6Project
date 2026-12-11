@@ -30,10 +30,21 @@ def load(p, t=None, arm=None, n=None):
         return None, None
 
 
+def start_across_draws(R, t, arm, nss):
+    """Each arm's realized start must be identical across the noise draws: settled scene hashes (non-robot bodies / qpos),
+    first-observation hash and initial arm joint pose. Returns (fixed, detail)."""
+    s = [R[(t, arm, n)][1]['scene0'] for n in nss]
+    h = {k: len({x[k] for x in s}) == 1 for k in ('nonrobot_bodies_sha', 'nonrobot_qpos_sha', 'obs0_sha')}
+    dq = max(float(np.abs(np.array(x['arm_qpos']) - np.array(s[0]['arm_qpos'])).max()) for x in s)
+    h['arm_qpos_maxdiff_rad'] = dq
+    return bool(all(v for k, v in h.items() if k != 'arm_qpos_maxdiff_rad') and dq <= 1e-9), h
+
+
 def pair_check(R, t, nss):
     """Eligibility of one cell's matched pose pair (nominal vs perturbed), checked before placement outcomes are used:
-    identical settled non-robot scene state and the pose intervention present (arm joints differ), nominal arm = canonical home."""
+    identical settled non-robot scene state and the pose intervention present (arm joints differ), and each arm's realized start (scene hashes, first observation, initial joint pose) identical across the noise draws."""
     out = []
+    fx = {arm: start_across_draws(R, t, arm, nss) for arm in ('nom', 'pert')}
     for n in nss:
         a, b = R[(t, 'nom', n)][1], R[(t, 'pert', n)][1]
         sa, sb = a['scene0'], b['scene0']
@@ -42,7 +53,8 @@ def pair_check(R, t, nss):
         dq = float(np.abs(np.array(sa['arm_qpos']) - np.array(sb['arm_qpos'])).max())
         out.append(dict(task=t, noise=n, same_nonrobot_scene=bool(same_scene), nonrobot_body_maxdiff=bd, arm_qpos_max_diff_rad=dq,
                         pose_differs=bool(dq > 1e-3), obs0_sha_nom=sa['obs0_sha'], obs0_sha_pert=sb['obs0_sha'],
-                        eligible=bool(same_scene and dq > 1e-3)))
+                        start_fixed_nom=fx['nom'][0], start_fixed_pert=fx['pert'][0], start_detail=dict(nom=fx['nom'][1], pert=fx['pert'][1]),
+                        eligible=bool(same_scene and dq > 1e-3 and fx['nom'][0] and fx['pert'][0])))
     return out
 
 
@@ -78,7 +90,8 @@ def main():
         for arm in ('nom', 'pert'):
             rows = [R[(t, arm, n)][1] for n in nss]
             info['ok'][arm] = S.cell_mean_ok(rows)
-            info['om'][arm] = [S.opening_metrics(r) for r in rows]
+            # early termination (valid trace, < 8 executed steps): placement kept, opening inconclusive
+            info['om'][arm] = [S.opening_metrics(r) if RP.trace_status(r)[1] else dict(motion_class='inconclusive', inconclusive=True) for r in rows]
             li = [S.lift_identity(r) for r in rows]
             for n, r, om, l in zip(nss, rows, info['om'][arm], li):
                 outs.append(dict(task=t, arm=arm, noise=n, base=base, ok=bool(r['ok']), t_end=r.get('t'),
@@ -100,7 +113,7 @@ def main():
     for t, i in qual.items():
         ri = i['rescue']
         P = [i['om']['pert'][k] for k in ri]; N = [i['om']['nom'][k] for k in ri]
-        if all(p['motion_class'] == 'command_limited' and p['cmd_mag_mm'] < RATIO_SHORT * max(nn['cmd_mag_mm'], 1e-9)
+        if all(p['motion_class'] == 'command_limited' and not nn.get('inconclusive') and p['cmd_mag_mm'] < RATIO_SHORT * max(nn['cmd_mag_mm'], 1e-9)
                for p, nn in zip(P, N)):
             cmd_cells[t] = float(np.mean([p['eef_lat_mm'] - nn['eef_lat_mm'] for p, nn in zip(P, N)]))
         if all(p['motion_class'] == 'execution_limited' and p.get('min_jnt_margin_rad', 9) < JNT_LIMIT_RAD for p in P):

@@ -5,4 +5,8 @@ DECISION CASE P: --partial-ok -> exit 0, still no finalize.done (expected = actu
 DECISION CASE R: wrong arm / noise seed / task / config / empty trace -> not valid, not skipped on resume, finalize exit 1 (expected = actual)
 DECISION CASE E: non-robot scene differs across pose arms in cell 3 -> cell ineligible, excluded from placement (expected = actual)
 DISCORDANCE D2: cell 3 reversed -> A pert_only=3 (expected = actual)
+PLANTED (1): 8 corrupted traces (timestamp, missing robot_contacts / clip, bad ee_post, acts jump, exec index, short tr3, tr2 timestamp) -> out_ok False and finalize exit 1, no finalize.done; genuine early termination (6 steps) -> valid, placement kept, opening inconclusive (expected = actual)
+PLANTED (3): start changes across draws (scene hash / first observation / initial joint pose of one arm) -> cell ineligible in all three cases (expected = actual)
+finalize.sh good run rc 0 
+PLANTED (4): finalize.sh with a missing rollout -> exit non-zero, scorer NOT run; with a complete set -> scorer runs (expected = actual)
 ALL FINALIZE TESTS PASSED

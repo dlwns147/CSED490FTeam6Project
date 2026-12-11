@@ -1,0 +1,4 @@
+{"run_id": "E-0027-smoke2", "exp": "E-0027", "event": "launch", "launched": "2026-12-12T06:24:35+09:00", "where": "ssh:gs02-gs09", "gpus": 1, "gpu_ids": "7", "gpu_type": "RTX3090", "log": "experiments/E-0027/results/smoke/smoke.log", "cmd": "bash experiments/E-0027/code/smoke_run.sh", "code_rev": "exec_2", "status": "running"}
+{"run_id": "E-0027-smoke2", "event": "submitted", "pid": 26541, "host": "gs09"}
+{"run_id": "E-0027-smoke2", "event": "end", "status": "failed", "rc": 1, "by": "executor", "from": "log: CUDA_VISIBLE_DEVICES=7 made cuda:7 invalid"}
+{"run_id": "E-0027-smoke3", "exp": "E-0027", "event": "launch", "supersedes": "E-0027-smoke2", "launched": "2026-12-12T06:24:48+09:00", "where": "ssh:gs02-gs09", "host": "gs09", "gpus": 1, "gpu_ids": "7", "gpu_type": "RTX3090", "log": "experiments/E-0027/results/smoke/smoke.log", "cmd": "bash experiments/E-0027/code/smoke_run.sh", "code_rev": "exec_2", "status": "running"}

@@ -1,8 +1,10 @@
 {
  "replay_window_steps": [
-  10,
-  10
+  11,
+  11
  ],
+ "replay_post8_obs_row_present": true,
+ "replay_post8_obs_sha_equal": true,
  "replay_obs_sha_equal": true,
  "replay_raw_equal": true,
  "replay_goal_maxdiff": 0.0,

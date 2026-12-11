@@ -1,4 +1,4 @@
-# E-0024 smoke, fix round 2 (gs09, 2026-12-12) — code hash 28469dc1bdccb3afeaba032b3af00254cd4fd57291740774700722ac796e96b3
+# E-0024 smoke, fix round 2 (gs09, 2026-12-12) — code hash d416873aca3ebda4a6af939b9a76b7a2221ed8bf066785568e24de5a7da877d6
 Run ids E-0024-smoke3 (output superseded) and E-0024-smoke4 (the one cited; pair t270 draw 0 on GPUs 0,3 + no-op replay of pert on GPU 2; EXIT 0). Logs: smoke.log, logs/. Rollouts use code/rt_eval_e24.py (copy of rt_gate/rt_eval_exp.py + extra --rtraj logging; policy/env unchanged).
 Honest scope: after smoke4 I changed code/test_finalize.py, code/legacy_compare.py, code/finalize.sh (downstream of the rollouts). Those were exercised separately (test_finalize.out, legacy_compare on the smoke rollouts); finalize.sh end-to-end (pull + legacy compare + score) has not run on gs09 output and is first run at the launch.
 
@@ -16,3 +16,12 @@ Production scorer on the smoke pair: finalize.py -> per_unit.jsonl, outputs.json
 Legacy comparison (code/legacy_compare.py, run at finalize): on the smoke keys nom_t270_n0 / pert_t270_n0 gs11 and new placement outcomes agree 2/2 (legacy_compare_smoke.json).
 ## Known-answer contrast
 Synthetic cells, nominal always ok, perturbed ok only in cells 1 and 4: registered difference expected +50.00 pp, actual +50.00 pp; rescue cells expected [2,3], actual [2,3].
+
+
+## Fix round 3 (launch_2 issues 1-4), code hash d416873aca3ebda4a6af939b9a76b7a2221ed8bf066785568e24de5a7da877d6
+Run E-0024-smoke5 (gs09, GPUs 0,3 + replay on 2, EXIT 0, 4/4 rollouts ok: pair t270 x draws 0,1; smoke.log). test_finalize.py (test_finalize.out) and test_scorer.py pass.
+(1) Planted trace failures (test_finalize PLANTED 1): timestamp, missing robot_contacts, missing clip, bad ee_post shape, acts jump, bad execution index, tr3 shorter than episode, tr2 timestamp -> expected out_ok False and finalize exit 1 without finalize.done; actual same. Genuine early termination (6 steps, 4 executed): expected valid, placement kept, opening inconclusive; actual same. The 4 real smoke rollouts pass the stricter check.
+(2) smoke_check.json: replay window now 11 rows (through the row after the 8th execution): replay_post8_obs_row_present True, replay_post8_obs_sha_equal True (expected True), whole-window obs hashes equal True, raw/goal/ee_post/whole tr maxdiff 0.0.
+(3) Planted start drift (PLANTED 3): scene hash change, first-observation change, initial joint pose change of one arm in one draw -> expected cell ineligible; actual ineligible in all three. Real smoke, 2 draws: pair_check.jsonl both draws eligible (start_fixed_nom/pert True, scene hashes, obs0 hash, joint pose identical across draws 0 and 1; pose differs across arms by 0.0924 rad).
+(4) finalize.sh: planted failing finalize (one rollout missing) -> expected non-zero exit and scorer not run; actual same (sentinel absent). Complete set -> scorer runs, rc 0. End to end on the smoke: finalize_sh.out rc 0 (finalize 1/1 cell, legacy compare 4/4 outcomes match on same keys, scripts/score.py --results results/smoke): verdict none, problems [] (score.out). Outputs: per_unit.jsonl, outputs.jsonl, metrics.json, pair_check.jsonl, verdict_smoke.json.
+Known-answer contrast: unchanged (K: expected +50.00 pp, actual +50.00 pp).
