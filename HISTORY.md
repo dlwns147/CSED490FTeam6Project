@@ -1,8 +1,8 @@
 # project — history
 
-Updated 2026-12-12 06:16 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-12 06:21 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 30 · closed 1 (abandoned 1) · running jobs 2 · measured GPU-h 22.0 · claims 52 · graveyard 14 · open decisions 4
+Experiments 30 · closed 1 (abandoned 1) · running jobs 3 · measured GPU-h 22.0 · claims 52 · graveyard 14 · open decisions 4
 
 ## Decisions (newest first)
 
@@ -20,27 +20,27 @@ Experiments 30 · closed 1 (abandoned 1) · running jobs 2 · measured GPU-h 22.
 
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
-| [E-0030](experiments/E-0030/) | Preregistration — Blinded human text-only command recovery |  |  | – | ✓ | – | – | – | 0 |
+| [E-0030](experiments/E-0030/) | Preregistration — Blinded human text-only command recovery | (question) On held-out paraphrases, can blinded human reade… |  | – | ✓ | – | – | – | 0 |
 | [E-0029](experiments/E-0029/) | Preregistration — E-0029: does the paraphrase-trained head (E-0019) k… |  |  | – | ✓ | – | – | – | 2 (1 running) |
-| [E-0027](experiments/E-0027/) | Preregistration — E-0045: Teacher behavioral overlap and nominal-star… |  |  | – | ✓ | blocked | – | – | 0 |
-| [E-0026](experiments/E-0026/) | Preregistration — Image-assisted reader panel on ambiguous subset (E-… |  |  | – | ✓ | – | – | – | 0 |
-| [E-0025](experiments/E-0025/) | Preregistration — Repeat Robot-init and Language on the Pi |  |  | – | ✓ | – | – | ? | 3 |
-| [E-0024](experiments/E-0024/) | Preregistration — Paired nominal and perturbed starts |  |  | – | ✓ | ready | – | – | 10 (1 running) |
-| [E-0023](experiments/E-0023/) | Preregistration — Reconstruct historical selector scores |  |  | – | ✓ | – | – | ? | 9 |
-| [E-0022](experiments/E-0022/) | Preregistration — Does student steering weaken away from expert examp… |  |  | – | ✓ | – | – | ? | 0 |
-| [E-0021](experiments/E-0021/) | Preregistration — Which policies lift and place the named object? |  |  | – | ✓ | – | – | – | 4 |
-| [E-0020](experiments/E-0020/) | Preregistration — Does the object name steer the first moving command? |  |  | – | ✓ | ready | – | – | 4 |
+| [E-0027](experiments/E-0027/) | Preregistration — E-0045: Teacher behavioral overlap and nominal-star… | (metrics) teacher_failure_rate_on_board_failures, teacher_v… |  | – | ✓ | blocked | – | – | 0 |
+| [E-0026](experiments/E-0026/) | Preregistration — Image-assisted reader panel on ambiguous subset (E-… | (metrics) delta_U_image_minus_U_fresh_text, fraction_resolv… |  | – | ✓ | – | – | – | 0 |
+| [E-0025](experiments/E-0025/) | Preregistration — Repeat Robot-init and Language on the Pi | (question) Does Robot-init reproducibly finish below Langua… |  | – | ✓ | – | – | ? | 3 |
+| [E-0024](experiments/E-0024/) | Preregistration — Paired nominal and perturbed starts | (question) Does changing only the realized initial robot po… |  | – | ✓ | ready | – | – | 11 (2 running) |
+| [E-0023](experiments/E-0023/) | Preregistration — Reconstruct historical selector scores | (question) Did a traceable mismatch in the source command, … |  | – | ✓ | – | – | ? | 9 |
+| [E-0022](experiments/E-0022/) | Preregistration — Does student steering weaken away from expert examp… | (question) At matched approach geometry and history, does s… |  | – | ✓ | – | – | ? | 0 |
+| [E-0021](experiments/E-0021/) | Preregistration — Which policies lift and place the named object? | (question) Which tested policies show a named-first-lift or… |  | – | ✓ | – | – | – | 4 |
+| [E-0020](experiments/E-0020/) | Preregistration — Does the object name steer the first moving command? | (question) At the first eligible moving replan, how often d… |  | – | ✓ | ready | – | – | 4 |
 | [E-0019](experiments/E-0019/) | Preregistration — E-0019: policy-side paraphrase training on Spatial … |  |  | – | ✓ | – | – | – | 4 |
 | [E-0018](experiments/E-0018/) | Preregistration — E-0018: which off-board instruction canonicalizer i… |  |  | – | ✓ | – | – | – | 3 |
-| [E-0017](experiments/E-0017/) | Preregistration — E-0017: does a canonical / retrieved instruction re… |  |  | – | ✓ | – | – | – | 1 |
+| [E-0017](experiments/E-0017/) | Preregistration — E-0017: does a canonical / retrieved instruction re… | (question) BCall's Language family on the fresh panel is 22… |  | – | ✓ | – | – | – | 1 |
 | [E-0016](experiments/E-0016/) | Preregistration — E-0016: crossed-bowl Spatial training (relational t… |  |  | – | ✓ | – | – | – | 1 |
 | [E-0015](experiments/E-0015/) | Preregistration — E-0015: does π0.5 follow counterfactual relational … |  |  | – | ✓ | – | – | – | 2 |
-| [E-0014](experiments/E-0014/) | Preregistration — E-0014: auxiliary privileged named-target predictio… |  |  | – | ✓ | – | – | – | 1 |
-| [E-0013](experiments/E-0013/) | Preregistration — E-0013: matched-frame Hailo-8L replay of E-0010's r… |  |  | – | ✓ | – | – | – | 2 |
-| [E-0012](experiments/E-0012/) | Preregistration — E-0012: zero-fit invalidator of C-0019 (privileged … |  |  | – | ✓ | – | – | – | 1 |
-| [E-0011](experiments/E-0011/) | Preregistration — E-0011 (P-REDIRECT): do later replans read the inst… |  |  | – | ✓ | – | – | – | 1 |
-| [E-0010](experiments/E-0010/) | Preregistration — E-0010: P-MIX with episode-correct history (--hist_… |  |  | – | ✓ | – | – | – | 0 |
-| [E-0009](experiments/E-0009/) | Preregistration — E-0009: does the DAgger history-boundary bug change… |  |  | – | ✓ | – | – | ? | 3 |
+| [E-0014](experiments/E-0014/) | Preregistration — E-0014: auxiliary privileged named-target predictio… | (question) does supervising the FiLM-conditioned shared hid… |  | – | ✓ | – | – | – | 1 |
+| [E-0013](experiments/E-0013/) | Preregistration — E-0013: matched-frame Hailo-8L replay of E-0010's r… | (question) does the reset-level name response of the E-0010… |  | – | ✓ | – | – | – | 2 |
+| [E-0012](experiments/E-0012/) | Preregistration — E-0012: zero-fit invalidator of C-0019 (privileged … | (question) if a controller had a perfect name-directed plan… |  | – | ✓ | – | – | – | 1 |
+| [E-0011](experiments/E-0011/) | Preregistration — E-0011 (P-REDIRECT): do later replans read the inst… | (question) when the student's instruction is switched to th… |  | – | ✓ | – | – | – | 1 |
+| [E-0010](experiments/E-0010/) | Preregistration — E-0010: P-MIX with episode-correct history (--hist_… | (question) once the decision frame's history is correct, do… |  | – | ✓ | – | – | – | 0 |
+| [E-0009](experiments/E-0009/) | Preregistration — E-0009: does the DAgger history-boundary bug change… | (question) with each DAgger row's history taken from its ow… |  | – | ✓ | – | – | ? | 3 |
 | [E-0008](experiments/E-0008/) | Preregistration — E-0008: P-REACH: zero-rollout early-plan identity p… |  |  | – | ✓ | – | – | pass | 0 |
 | [E-0007](experiments/E-0007/) | Preregistration — E-0007: P-CONF-2: expert-only fine-tuning at exact … |  |  | – | ✓ | – | – | pass | 0 |
 | [E-0006](experiments/E-0006/) | Preregistration — E-0006: Q-Pi40: BC-adapted TurboVLA on the Pi CPU v… |  |  | – | ✓ | – | – | – | 0 |
@@ -114,7 +114,7 @@ Request: R: G-4, batch 2 (user 2026-12-12 gap analysis; resume approved D-013). 
 - A · Goal A, rows 1-2 (our BCall; RageVLA arXiv:2611.23517) · open: no LIBERO-Plus / PRO success measured on CPU / NPU boards; Robot-initial-state robustness <= ~62 for every model, perturbed training included.
 - B · Goal B, rows 1-3 (LIBERO-Para arXiv:2603.28301; RageVLA pose shuffle; Anchor-Align) · open: object-synonym and counterfactual / crossed-position grounding in a <=0.3B on-device policy without an LM at inference.
 - C · Goal C, rows 1-2 (our board-sim per-cell flips; A2C2 / LIBERO-Dynamic) · open: paired sim-vs-hardware gap under real, variable (jittered) delay; delay methods assume a fixed integer delay.
-New inputs since batch 1: (1) Codex scout lead from batch 1: fork after a verified pickup and add delay only during transport (a phase-conditioned delay probe). (2) The measurable share of LIBERO-10 failures that occur after a satisfied sub-goal predicate is an open measurement, not a result.) | – | – | – | – | 0 |
+New inputs since batch 1: (1) Codex scout lead from batch 1: fork after a verified pickup and add delay only during transport (a phase-conditioned delay probe). (2) The measurable share of LIBERO-10 failures that occur after a satisfied sub-goal predicate is an open measurement, not a result.) | [0 gaps](scouts/261212-0600-G4b2/codex.md) | – | – | – | 0 |
 | 261212-0410-G4 (codex=literature claude=observations | areas: LIBERO-Plus, LIBERO-PRO, distill, paraphrase, ground, latency, delay, edge, Pi 5, chunk, robust
 Request: R: G-4 (user 2026-12-12: find the gaps from the project and the latest work, with Codex, and propose what to do). Areas from process/frontier.md open points:
 - A1 · Goal A, row 1-2 (our BCall; RageVLA arXiv:2611.23517) · open: no LIBERO-Plus / PRO success measured on CPU / NPU boards; Robot-initial-state robustness ≤ ~62 for every model, perturbed training included.

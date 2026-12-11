@@ -599,7 +599,7 @@ for ep in range(A.eps):
         return float(np.linalg.norm(R_.sim.data.site_xpos[_s][:2]-R_.sim.data.body_xpos[bid_][:2]))>cm/100
     STG['n']=0; STG['g']=-1.0
     prev=obs; plan=None; t_plan=0; pend=None; nxt=0; t=0; acts=0; ok=False; t_ok=None; t_lift=None; grip=-1.0; ninf=0; holds=0; dmin=9.0; TK=None
-    NP=None; NR=None; NPx=dict(seen=0,max_ang=0.0); ee0=R.sim.data.site_xpos[R.robots[0].eef_site_id][:2].copy()  # E-0020: reset end-effector xy; probe records (moving-replan NP, reset-decision NR)
+    NL=None; SER=[]; NP=None; NR=None; NPx=dict(seen=0,max_ang=0.0); ee0=R.sim.data.site_xpos[R.robots[0].eef_site_id][:2].copy()  # E-0020: reset end-effector xy; probe records (moving-replan NP, reset-decision NR)
     done=False; FC={}; OB={}; PL=[]; DD.clear()
     JP=dict(t=None,tinfo=None,closed=False,u=None); JRNG=np.random.default_rng(A.seed*1000+ep+13)
     # --dd_mix p (Q-Pi14, 2026-11-27): with --dauto 1, each decision's delay is 2 steps with probability p, else 1 (seeded), instead of the measured compute time
@@ -737,17 +737,23 @@ for ep in range(A.eps):
                             r['np_seeds']=NP_SEEDS
                             r.update(_np_query(o1,o0,_i,name,XB)); return r
                         if NR is None: NR=_mk()
+                        _el=bool(_disp>=0.002 and _ang>=15.0); _cur=None
                         if _disp>=0.002:
                             NPx['seen']+=1; NPx['max_ang']=max(NPx['max_ang'],_ang)
-                            if NP is None and _ang>=15.0:
-                                NP=_mk()
+                        if _el:
+                            _u8=lambda o,k:(o[k][0].permute(1,2,0).cpu().numpy()*255).round().astype(np.uint8)
+                            _sc=dict(rgb=_u8(o1,'observation.images.image'),rgb2=_u8(o1,'observation.images.image2'),
+                                     rgb_prev=_u8(o0,'observation.images.image'),rgb2_prev=_u8(o0,'observation.images.image2'),
+                                     state=o1['observation.state'][0].cpu().numpy().astype(np.float32),state_prev=o0['observation.state'][0].cpu().numpy().astype(np.float32),
+                                     A=name,B=XB,ee=_ee,posA=_pA,posB=_pB,i=_i,t_arr=t,desc=desc,rng_cpu=_RS0[0].numpy(),rng_cuda=(_RS0[1].numpy() if _RS0[1] is not None else np.zeros(0,np.uint8)),np_seeds=np.array(NP_SEEDS))
+                            if NP is None:
+                                NP=_mk(); _cur=NP
                                 # raw both-view frames + state at the restored moving state (now + history), for a later ExpertP (pi0.5) query without re-rolling
-                                _u8=lambda o,k:(o[k][0].permute(1,2,0).cpu().numpy()*255).round().astype(np.uint8)
-                                np.savez(f"{NAMEPROBE}/exp_s{XSW}{XIN}_t{A.task}_ep{ep}.npz",
-                                         rgb=_u8(o1,'observation.images.image'),rgb2=_u8(o1,'observation.images.image2'),
-                                         rgb_prev=_u8(o0,'observation.images.image'),rgb2_prev=_u8(o0,'observation.images.image2'),
-                                         state=o1['observation.state'][0].cpu().numpy().astype(np.float32),state_prev=o0['observation.state'][0].cpu().numpy().astype(np.float32),
-                                         A=name,B=XB,ee=_ee,posA=_pA,posB=_pB,i=_i,t_arr=t,desc=desc,rng_cpu=_RS0[0].numpy(),rng_cuda=(_RS0[1].numpy() if _RS0[1] is not None else np.zeros(0,np.uint8)),np_seeds=np.array(NP_SEEDS))
+                                np.savez(f"{NAMEPROBE}/exp_s{XSW}{XIN}_t{A.task}_ep{ep}.npz",**_sc)
+                            else: _cur=_mk()
+                            NL=_cur  # last eligible pre-close decision so far (overwritten at every later eligible one; the final value is the last)
+                            np.savez(f"{NAMEPROBE}/expL_s{XSW}{XIN}_t{A.task}_ep{ep}.npz",**_sc)
+                        SER.append(dict(k=len(SER),t_req=int(pend[0]),t_arr=int(t),ang=_ang,disp_mm=1000.0*_disp,eligible=_el,first=bool(_el and _cur is NP),rec=_cur))  # per-decision series (horizon trend)
                 if A.ens>=0: PL.append((t_plan,plan)); PL[:]=[q for q in PL if t-q[0]<P.H]  # --ens m: ACT temporal ensembling (Zhao et al. 2023)
                 if A.hyb and LAB is not None and HY['pend'] is None:
                     # hybrid decision (see --hyb): ULAP accumulator starts at the local fraction rho and its first decision always calls
@@ -1071,7 +1077,7 @@ for ep in range(A.eps):
     if A.xinst:
         _bk=[k for k in R.obj_body_id if k.startswith('basket')]
         rows[-1]['xinst']=dict(A=name,B=XB,swap=XSW,instr=XIN,first_lift=XL['first'],fin=XL.get('pos'))
-    if NAMEPROBE: rows[-1]['np']=NP; rows[-1]['nr']=NR; rows[-1]['npx']=NPx  # E-0020 moving-replan / reset dual-name probe records
+    if NAMEPROBE: rows[-1]['np']=NP; rows[-1]['nr']=NR; rows[-1]['npx']=NPx; rows[-1]['nl']=NL; rows[-1]['ser']=SER  # E-0020 moving-replan / reset dual-name probe records
     if A.instr_alt>=0: rows[-1]['instr_obj']=a_alt
     if A.trace: rows[-1]['fin_all']={k_:[round(float(x),4) for x in R.sim.data.body_xpos[R.obj_body_id[k_]]] for k_ in R.obj_body_id}  # E-0015: final position of every object (placement of a non-target bowl)
     if A.trace: rows[-1].update(rise={k_:round(OZ[k_]-OZ0[k_],4) for k_ in OZ0},first_close=FCL,target=name,tr=TR,poi={k:[round(float(x),4) for x in R.sim.data.body_xpos[R.obj_body_id[k]]] for k in R.obj_of_interest if k in R.obj_body_id},z0=round(float(z0),4))

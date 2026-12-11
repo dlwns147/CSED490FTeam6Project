@@ -48,6 +48,55 @@
     "8": 5,
     "9": 5
    },
+   "n_last_record_ok": 50,
+   "last_switch_1act": [
+    1.0,
+    [
+     1.0,
+     1.0
+    ],
+    10
+   ],
+   "last_minus_first": [
+    0.0,
+    [
+     0.0,
+     0.0
+    ],
+    10
+   ],
+   "last_minus_reset": [
+    0.0,
+    [
+     0.0,
+     0.0
+    ],
+    10
+   ],
+   "first_equals_last": [
+    1.0,
+    [
+     1.0,
+     1.0
+    ],
+    10
+   ],
+   "last_horizon_tasks": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "decisions_per_episode": {
+    "1": 50
+   },
+   "horizon_trend_by_J": {},
    "complete_panel": true
   },
   "decorrelated_layout1": {
@@ -95,6 +144,52 @@
     "8": 0,
     "9": 0
    },
+   "n_last_record_ok": 35,
+   "last_switch_1act": [
+    1.0,
+    [
+     1.0,
+     1.0
+    ],
+    7
+   ],
+   "last_minus_first": [
+    0.0,
+    [
+     0.0,
+     0.0
+    ],
+    7
+   ],
+   "last_minus_reset": [
+    0.0,
+    [
+     0.0,
+     0.0
+    ],
+    7
+   ],
+   "first_equals_last": [
+    1.0,
+    [
+     1.0,
+     1.0
+    ],
+    7
+   ],
+   "last_horizon_tasks": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "decisions_per_episode": {
+    "1": 35
+   },
+   "horizon_trend_by_J": {},
    "complete_panel": false
   }
  },
@@ -109,7 +204,17 @@
     10
    ],
    "expert_qualifies": true,
-   "action": "above 0.50: record majority steering (C-0025)"
+   "action": "above 0.50: record majority steering (C-0025)",
+   "last_interval": [
+    1.0,
+    [
+     1.0,
+     1.0
+    ],
+    10
+   ],
+   "last_expert_qualifies": true,
+   "last_action": "above 0.50: majority steering at the last pre-close decision"
   },
   "decorrelated_layout1": {
    "interval": [
@@ -121,7 +226,17 @@
     7
    ],
    "expert_qualifies": true,
-   "action": "above 0.50: record majority steering (C-0025)"
+   "action": "above 0.50: record majority steering (C-0025)",
+   "last_interval": [
+    1.0,
+    [
+     1.0,
+     1.0
+    ],
+    7
+   ],
+   "last_expert_qualifies": true,
+   "last_action": "above 0.50: majority steering at the last pre-close decision"
   }
  },
  "problems": []

@@ -9,5 +9,6 @@ PYTHONPATH=/SSD/dl_imp_vla/baselines/pi05_site /SSD/dl_imp_vla/env/bin/python ex
 SP=$!
 for i in $(seq 1 90); do grep -q '^ready' $OUT/logs/serve_pi05.log && break; kill -0 $SP 2>/dev/null || { echo "server died"; tail -5 $OUT/logs/serve_pi05.log; exit 3; }; sleep 5; done
 grep -q '^ready' $OUT/logs/serve_pi05.log || { echo "server not ready"; kill $SP; exit 4; }
-/SSD/dl_imp_vla/env/bin/python experiments/E-0020/code/expert_gate.py $CAP $OUT $PORT; rc=$?
+/SSD/dl_imp_vla/env/bin/python experiments/E-0020/code/expert_gate.py $CAP $OUT $PORT exp; rc=$?
+/SSD/dl_imp_vla/env/bin/python experiments/E-0020/code/expert_gate.py $CAP $OUT $PORT expL; r2=$?; [ $rc = 0 ] && rc=$r2
 kill $SP; wait $SP 2>/dev/null; exit $rc

@@ -27,27 +27,59 @@ EXPECT = dict(policy='sp', suite='libero_spatial', eps=1, seed=5000, init0=0, E=
               ckpt=CKPT, trace=1, rtraj=1)
 
 
+T3_REQ = {'t': 0, 'acts': 0, 'raw': 7, 'clip': 7, 'ee_pre': 3, 'ee_post': 3, 'goal_pos': 3, 'obs_sha': None, 'robot_contacts': None,
+          'ncon': 0, 't_plan': None, 'i': None}
+NTR3 = 40   # rt_eval_e24.py logs tr3 for t < NTR3
+
+
+def _num_vec(v, n):
+    return isinstance(v, (list, tuple)) and len(v) == n and all(isinstance(x, (int, float)) and x == x for x in v)
+
+
+def trace_status(r, nopen=8):
+    """Validate the aligned opening trace of one episode row against its recorded length.
+    Returns (valid, opening_complete, why). Checks: tr / tr2 / tr3 lengths agree with the episode length
+    (tr3 = min(len(tr), NTR3) rows), timestamps t = 0,1,2,... equal to tr[j][0] and tr2[j][0], required tr3 fields present with
+    the right shape (raw, clip, ee_pre, ee_post, goal_pos, robot_contacts, obs_sha, ...), execution counter 'acts' non-decreasing in
+    steps of 0/1, decision index t_plan / in-plan index i consistent (i = t - t_plan) at executed steps.
+    opening_complete = >= nopen executed steps. A valid trace with fewer executed steps ended early (genuine early
+    termination: placement is kept, the opening is inconclusive); a longer episode (len(tr) >= NTR3) must complete."""
+    tr, tr2, t3 = r.get('tr'), r.get('tr2'), r.get('tr3')
+    if not (tr and tr2 and t3 and r.get('scene0') and r.get('ctrl')):
+        return False, False, 'empty trace/scene0/ctrl'
+    if len(tr) != len(tr2): return False, False, 'tr/tr2 length'
+    if len(t3) != min(len(tr), NTR3): return False, False, f'tr3 length {len(t3)} vs episode {len(tr)}'
+    prev, n_exec = 0, 0
+    for j, e in enumerate(t3):
+        for k, n in T3_REQ.items():
+            if k not in e: return False, False, f'tr3[{j}] missing {k}'
+            if n and not _num_vec(e[k], n): return False, False, f'tr3[{j}].{k} shape'
+        if e['t'] != j or tr[j][0] != j or tr2[j][0] != j: return False, False, f'timestamp at {j}'
+        if not isinstance(e['robot_contacts'], list) or not isinstance(e['obs_sha'], str): return False, False, f'tr3[{j}] fields'
+        d = e['acts'] - prev
+        if d not in (0, 1): return False, False, f'acts jump at {j}'
+        if d == 1:
+            n_exec += 1
+            if e['t_plan'] is None or e['i'] != e['t'] - e['t_plan'] or e['i'] < 0: return False, False, f'plan index at {j}'
+        prev = e['acts']
+    complete = n_exec >= nopen
+    if not complete and len(tr) >= NTR3: return False, False, f'only {n_exec} executed in {len(tr)} steps'
+    return True, complete, 'ok'
+
+
 def out_ok(p, task=None, arm=None, ns=None, nopen=8):
     """Valid only if the saved args match the requested job (task, pose arm, noise seed, registered configuration) and
-    the aligned opening trace (tr3: >= nopen executed steps with goal / contacts) and tr / tr2 are non-empty."""
+    trace_status() accepts the aligned trace (early termination is valid, the opening then inconclusive)."""
     try:
         d = json.load(open(p)); r = d['rows']; a = d['args']
-        if not (len(r) == 1 and 'ok' in r[0] and r[0].get('tr') and r[0].get('tr2') and r[0].get('tr3')
-                and r[0].get('scene0') and r[0].get('ctrl')):
+        if not (len(r) == 1 and 'ok' in r[0]):
             return False
         if any(a.get(k) != v for k, v in EXPECT.items()):
             return False
         if task is not None and (a.get('task') != task or a.get('armnom') != (1 if arm == 'nom' else 0)
                                  or a.get('noise_seed') != ns):
             return False
-        t3 = r[0]['tr3']; ex = [e for e in t3 if 'goal_pos' in e]
-        if len(ex) < len(t3) or not (len(r[0]['tr']) == len(r[0]['tr2'])):
-            return False
-        n_exec = 0; prev = 0
-        for e in t3:
-            if e['acts'] > prev: n_exec += 1
-            prev = e['acts']
-        return n_exec >= nopen or len(r[0]['tr']) < 40
+        return trace_status(r[0], nopen)[0]
     except Exception:
         return False
 

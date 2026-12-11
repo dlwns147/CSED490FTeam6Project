@@ -10,10 +10,14 @@ ld = lambda p: json.load(open(p))['rows'][0]
 nom, pert, rep = ld(f'{R}/rollouts/nom_t270_n0.json'), ld(f'{R}/rollouts/pert_t270_n0.json'), ld(f'{R}/replay/pert_t270_n0.json')
 res = {}
 def window(x, k=S.KOPEN):
+    """tr3 rows through the 8th executed action PLUS the next row: each row's obs_sha is taken before env.step, so the row after the
+    8th execution carries the post-step observation of that action."""
     st = S.exec_steps(x, k); last = st[-1]['t']
-    return [e for e in x['tr3'] if e['t'] <= last]
+    return [e for e in x['tr3'] if e['t'] <= last + 1]
 a, b = window(pert), window(rep)
 res['replay_window_steps'] = (len(a), len(b))
+res['replay_post8_obs_row_present'] = bool(a and b and a[-1]['t'] == S.exec_steps(pert)[-1]['t'] + 1 and b[-1]['t'] == a[-1]['t'])
+res['replay_post8_obs_sha_equal'] = bool(res['replay_post8_obs_row_present'] and a[-1]['obs_sha'] == b[-1]['obs_sha'])
 res['replay_obs_sha_equal'] = all(x['obs_sha'] == y['obs_sha'] for x, y in zip(a, b)) and len(a) == len(b)
 res['replay_raw_equal'] = all(x['raw'] == y['raw'] for x, y in zip(a, b))
 res['replay_goal_maxdiff'] = float(max(np.abs(np.array(x['goal_pos']) - np.array(y['goal_pos'])).max() for x, y in zip(a, b)))

@@ -48,6 +48,55 @@
     "8": 5,
     "9": 5
    },
+   "n_last_record_ok": 50,
+   "last_switch_1act": [
+    0.0,
+    [
+     0.0,
+     0.0
+    ],
+    10
+   ],
+   "last_minus_first": [
+    0.0,
+    [
+     0.0,
+     0.0
+    ],
+    10
+   ],
+   "last_minus_reset": [
+    0.0,
+    [
+     0.0,
+     0.0
+    ],
+    10
+   ],
+   "first_equals_last": [
+    1.0,
+    [
+     1.0,
+     1.0
+    ],
+    10
+   ],
+   "last_horizon_tasks": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "decisions_per_episode": {
+    "1": 50
+   },
+   "horizon_trend_by_J": {},
    "complete_panel": true
   },
   "decorrelated_layout1": {
@@ -98,6 +147,55 @@
     "8": 5,
     "9": 5
    },
+   "n_last_record_ok": 50,
+   "last_switch_1act": [
+    0.0,
+    [
+     0.0,
+     0.0
+    ],
+    10
+   ],
+   "last_minus_first": [
+    0.0,
+    [
+     0.0,
+     0.0
+    ],
+    10
+   ],
+   "last_minus_reset": [
+    0.0,
+    [
+     0.0,
+     0.0
+    ],
+    10
+   ],
+   "first_equals_last": [
+    1.0,
+    [
+     1.0,
+     1.0
+    ],
+    10
+   ],
+   "last_horizon_tasks": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "decisions_per_episode": {
+    "1": 50
+   },
+   "horizon_trend_by_J": {},
    "complete_panel": true
   }
  },
@@ -112,7 +210,17 @@
     10
    ],
    "expert_qualifies": true,
-   "action": "below 0.50: record infrequent switching"
+   "action": "below 0.50: record infrequent switching",
+   "last_interval": [
+    0.0,
+    [
+     0.0,
+     0.0
+    ],
+    10
+   ],
+   "last_expert_qualifies": true,
+   "last_action": "below 0.50: infrequent switching at the last pre-close decision"
   },
   "decorrelated_layout1": {
    "interval": [
@@ -124,7 +232,17 @@
     10
    ],
    "expert_qualifies": true,
-   "action": "below 0.50: record infrequent switching"
+   "action": "below 0.50: record infrequent switching",
+   "last_interval": [
+    0.0,
+    [
+     0.0,
+     0.0
+    ],
+    10
+   ],
+   "last_expert_qualifies": true,
+   "last_action": "below 0.50: infrequent switching at the last pre-close decision"
   }
  },
  "problems": []

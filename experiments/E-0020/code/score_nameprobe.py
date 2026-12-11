@@ -51,7 +51,7 @@ def load():
             cell='s%s%s'%(r.get('xinst',{}).get('swap','?'),r.get('xinst',{}).get('instr','?'))
             eps.append(dict(f=os.path.basename(f),task=d['args']['task'],ep=r['ep'],cell=cell,
                             first_lift=r.get('xinst',{}).get('first_lift'),ok=r.get('ok'),
-                            np=r.get('np'),nr=r.get('nr'),npx=r.get('npx')))
+                            np=r.get('np'),nr=r.get('nr'),npx=r.get('npx'),nl=r.get('nl'),ser=r.get('ser')))
     return eps
 
 def score_rec(rec):  # returns dict with per-seed and mean hitA,hitB,switch (one-action) + 8-action-sum switch + continuous margins

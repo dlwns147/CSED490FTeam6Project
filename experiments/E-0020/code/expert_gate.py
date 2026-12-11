@@ -12,6 +12,8 @@ import sys,os,json,glob,socket,struct,pickle,numpy as np,collections
 CAP=sys.argv[1] if len(sys.argv)>1 else 'experiments/E-0020/results/cap'
 OUT=sys.argv[2] if len(sys.argv)>2 else 'experiments/E-0020/results'
 PORT=int(sys.argv[3]) if len(sys.argv)>3 else 10321
+PREFIX=sys.argv[4] if len(sys.argv)>4 else 'exp'   # 'exp' = first eligible moving decision sidecars, 'expL' = last eligible pre-close decision sidecars
+OUTNAME='expert_gate.json' if PREFIX=='exp' else 'expert_gate_last.json'
 norm=np.linalg.norm
 def cos(u,v): return float(u@v/(norm(u)*norm(v)+1e-12))
 def prompt(key): return 'pick up the '+str(key).rsplit('_',1)[0].replace('_',' ')+' and place it in the basket'
@@ -35,7 +37,7 @@ class Cli:
 def main():
     cli=Cli(PORT); LAY={'s0B':'decorrelated_layout0','s1A':'decorrelated_layout1'}
     by=collections.defaultdict(lambda:collections.defaultdict(lambda:collections.defaultdict(list)))  # (layout) -> {metric: {task:[vals]}}
-    files=sorted(glob.glob(f'{CAP}/exp_s*_t*_ep*.npz')); print('sidecar states:',len(files),flush=True)
+    files=sorted(glob.glob(f'{CAP}/{PREFIX}_s*_t*_ep*.npz')); print('sidecar states:',len(files),flush=True)
     rowlog=[]
     for f in files:
         z=np.load(f,allow_pickle=True); cell='s'+os.path.basename(f).split('_s')[1][:2]
@@ -69,6 +71,6 @@ def main():
         print('%s (%s): expert single-prompt hit H=%s  paired switch=%s  (8-act H=%s switch=%s)  tasks=%s  QUALIFIES=%s'%(
               lay,cell,H,sw,H8,sw8,(H[2] if H else 0),q))
     res['expert_horizon_qualifies']=bool(qual_all); print('EXPERT HORIZON QUALIFIES (both layouts):',qual_all)
-    json.dump(dict(res=res,rows=rowlog),open(f'{OUT}/expert_gate.json','w'),indent=2); print('wrote',f'{OUT}/expert_gate.json')
+    json.dump(dict(res=res,rows=rowlog),open(f'{OUT}/{OUTNAME}','w'),indent=2); print('wrote',f'{OUT}/{OUTNAME}')
 
 if __name__=='__main__': main()

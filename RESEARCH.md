@@ -10,7 +10,7 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
   - E-0020 exec_1 ready but last pre-close decision + horizon trend not captured -> exec_2 fix round (gs09 4-5); E-0027 exec_2 (tokenizer fixed; gs09 7 / Slurm <= 2), G-4 batch 2 scouts/261212-0600-G4b2 (rows A, B, C).
   - E-0028 ABANDONED 12-12 (review_1: open-loop first-chunk heading has no target-independent reference; question kept by E-0027). gs09 6-7 freed -> E-0027 full run.
 - Setup: gs09 has pi0.5 weights, baselines, huggingface/local. Slurm SIF built; GPU smoke ok (job.sbatch re-adds /.singularity.d/libs after renv.sh). Asset jobs 1755925 (core), 1756264 (extra), 1756448 (local) -> sim smoke, then delete /NAS/SJ/dl_imp_vla_stage tars. turbo_ft (118 GB) not staged: only subdirs an executor names.
-- Records owed: E-0021 ran on gs11 (exec_report + metrics; pi0.5 named first lift 0.22 vs BCall 0.05), never audited -> step 7. E-0025 blocked -> board after E-0029. index.md "ESTIMAND MISSING" -> kit issue 261212-0500-project-5501.
+- Records owed: E-0021 ran on gs11 (exec_report + metrics; pi0.5 named first lift 0.22 vs BCall 0.05), never audited -> step 7. E-0025 blocked -> board after E-0029. Kit 39a5eb1 applied 12-12 06:25 (slots cap 16/8 per project, cost.py, method-contest gate rules); Codex plan window 74% of 7 d (resets 12-16): spend Codex on launch checks and gates first.
 - Open decisions: Q-002 E-0005/E-0009 audited?, Q-003 publish kit code in the public repo, Q-004 confirm theses + CHARTER 2b / Contributions.
 
 ## Standing

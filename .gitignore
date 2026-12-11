@@ -25,6 +25,7 @@ templates/
 hooks/
 scripts/kit.sh
 scripts/history.py
+scripts/cost.py
 scripts/install_hook.py
 scripts/issue.py
 scripts/literature.py
