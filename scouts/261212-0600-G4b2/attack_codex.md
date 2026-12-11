@@ -1,0 +1,16 @@
+**The registered WIN can fire when the perturbed starts are feasible.** Suppose the privileged script always approaches the object along the straight Cartesian path used from the nominal pose. From some perturbed elbow configurations, that path drives a joint to its limit. A short lateral detour reaches the same grasp through the same operational-space controller. A π0.5 policy trained on nominal approaches can fail on those same starts because its demonstrations omit the detour. Privileged access to object pose does nothing to correct the script’s choice of path.
+
+For a concrete counterexample, suppose the script solves 98/100 nominal cells and 70/100 Robot cells. Of its 30 Robot failures, 27 log saturation (90%). Suppose π0.5 fails on all 30 plus 10 other cells. Then 30/40 of its failures coincide with script failures (75%), and it solves 60/70 script-feasible cells (85.7%). Every registered WIN threshold passes. Even a successful joint-space planner leaves the ambiguity intact because it changes both the route and the controller.
+
+**One separating intervention** is to take each successful joint-space detour, convert its end-effector trajectory into legal Cartesian delta commands, and execute those commands closed-loop through the original benchmark controller from the identical saved state. Keep the action limits and episode deadline fixed, with no homing. Each recovered cell is a direct feasibility witness. In this counterexample, recovering 25 of the 30 would raise demonstrated same-controller feasibility to 95/100 and leave at most 5/40 π0.5 failures attributable to infeasible starts.
+
+The Libra-VLA numbers check out. Table 2 reports fine-tuned Robot scores of 21.1 for π0*, 41.7 for π0.5*, 30.3 for OpenVLA-OFT+, and 41.8 for Libra, versus 48.8 for zero-shot Libra. The Camera scores of 92.8 and 94.5 also check out. The LIBERO-Plus training set used for OFT+ omitted robot-initial-state perturbations, so the Camera–Robot difference is compatible with the coverage rival. [Libra-VLA, Table 2](https://arxiv.org/html/2604.24921v1) · [LIBERO-Plus, Appendix D](https://arxiv.org/html/2510.13626v3)
+
+**The claimed ~62 ceiling is already exceeded.** Motubrain 2.0-WAM reports **94.2% Robot** in Table 17, distinct from 95.1% overall. Its published inference protocol describes pose-delta policy actions and reports no homing step. InteractVLA + RSI separately reports **98.9% Robot** with a planner. I verified both Robot columns. I could not independently verify the executed reset-to-first-action sequence for either evaluation, so the numerical premise fails and the stricter no-homing condition remains provisional. [Motubrain, Table 17](https://www.motubrain.com/assets/motubrain-2-tech-report.pdf#page=39) · [Motubrain inference protocol](https://huggingface.co/GensPI/Motubrain2.0-LIBERO-Plus) · [InteractVLA results](https://lingwupro.github.io/InteractVLA/)
+
+```refs
+arXiv:2604.24921 — Libra-VLA, Table 2
+arXiv:2510.13626v3 — LIBERO-Plus, Appendix D
+Motubrain 2.0 technical report — Table 17 and released LIBERO-Plus model card
+arXiv:2611.22584 — InteractVLA, LIBERO-Plus per-perturbation results
+```

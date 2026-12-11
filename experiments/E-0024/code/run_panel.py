@@ -47,8 +47,10 @@ def trace_status(r, nopen=8):
     tr, tr2, t3 = r.get('tr'), r.get('tr2'), r.get('tr3')
     if not (tr and tr2 and t3 and r.get('scene0') and r.get('ctrl')):
         return False, False, 'empty trace/scene0/ctrl'
-    if len(tr) != len(tr2): return False, False, 'tr/tr2 length'
-    if len(t3) != min(len(tr), NTR3): return False, False, f'tr3 length {len(t3)} vs episode {len(tr)}'
+    T = r.get('t')
+    if not isinstance(T, int) or isinstance(T, bool): return False, False, 'episode length r[t] missing'
+    if not (len(tr) == len(tr2) == T): return False, False, f'tr/tr2 length {len(tr)}/{len(tr2)} vs recorded t={T}'
+    if len(t3) != min(T, NTR3): return False, False, f'tr3 length {len(t3)} vs episode {T}'
     prev, n_exec = 0, 0
     for j, e in enumerate(t3):
         for k, n in T3_REQ.items():
@@ -63,7 +65,7 @@ def trace_status(r, nopen=8):
             if e['t_plan'] is None or e['i'] != e['t'] - e['t_plan'] or e['i'] < 0: return False, False, f'plan index at {j}'
         prev = e['acts']
     complete = n_exec >= nopen
-    if not complete and len(tr) >= NTR3: return False, False, f'only {n_exec} executed in {len(tr)} steps'
+    if not complete and T >= NTR3: return False, False, f'only {n_exec} executed in {len(tr)} steps'
     return True, complete, 'ok'
 
 
