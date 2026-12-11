@@ -1,0 +1,9 @@
+[22:39:12] 180 rollouts: 30 cells x 2 arms x 3 noise seeds; gpus=['0', '1', '2', '3']
+[22:40:10]   nom t291 n1 cuda2: ok 58s
+[22:40:11]   nom t291 n0 cuda1: ok 59s
+[22:40:15]   nom t291 n2 cuda3: ok 63s
+[22:40:16]   pert t291 n2 cuda0: ok 64s
+[22:41:37]   pert t297 n2 cuda3: ok 82s
+[22:41:49]   pert t297 n1 cuda1: ok 98s
+[22:41:49]   pert t297 n0 cuda2: ok 99s
+[22:41:54]   nom t297 n0 cuda0: ok 98s

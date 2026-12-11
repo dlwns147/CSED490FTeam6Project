@@ -1,0 +1,136 @@
+# Literature map: LIBERO-Plus, robust, init, pose
+
+21 papers (newest 2026-11); showing 21. Ids listed here need not be searched again.
+
+- hf:GensPI/Motubrain2.0-LIBERO-Plus (2026-11) Motubrain 2.0 · LIBERO-Plus
+  - result: 9,538/10,030 = 95.1%
+  - assumption: Two camera histories, four denoising steps, 12 executed actions
+  - endpoint: Pooled Plus success
+  - open: No edge latency or energy
+- arXiv:2611.20314 (2026-11) NF-VLA
+  - result: LIBERO-Plus 72.6 zero-shot; Robot 53.8; LIBERO 98.4; 74.1 ms on 4080S
+  - assumption: SmolVLM backbone
+  - endpoint: %
+  - open: Language 64.8 weak; no limitations section
+- doi:10.3390/robotics15110228 (2026-11) Multilevel Evaluation of Reactive Velocity Control for Moving Targets in Conveyor-Based Construction and Demolition Waste Sorting
+  - result: At 0.5 m/s, adding feedforward conveyor compensation to feedback control raised mean pick completion from 40.8% to 78.1%. At 0.6 m/s it rose from 23.0% to 91.7%.
+  - assumption: After acquisition the simulator attaches the object to the gripper at its acquired relative pose. It excludes frictional slip and tipping.
+  - endpoint: Pick completion and recovered objects per minute across three independently seeded 600-second simulation runs per condition.
+  - open: Whether compensation changes post-lift retention when the payload remains under contact dynamics.
+- arXiv:2610.02832 (2026-10) FastOPD: On-Policy Distillation for Lightweight VLA Deployment
+  - result: 81.8% two-step vs 71.4% base student
+  - assumption: Frozen backbone and teacher flow access
+  - endpoint: Four-suite clean LIBERO success
+  - open: 59.6% Long; no board robustness
+- arXiv:2610.14885 (2026-10) Verify, Act, Distill
+  - result: LIBERO-Plus +3.9 ± 1.4 on 35 tasks
+  - assumption: success filter
+  - endpoint: pp
+  - open: gain vanishes without the filter
+- arXiv:2611.01011 (2026-10) Leap-VLA
+  - result: LIBERO 95.2 at 1 s cache refresh; 97.1 with soft-nudge
+  - assumption: cache age as input
+  - endpoint: %
+  - open: no hardware or LIBERO-Plus
+- arXiv:2609.25562 (2026-09) IndustrialVLA-Bench
+  - result: Clean→Para drop π0.5 25.19 pp; Plus-language rank ≠ Para rank
+  - endpoint: pp
+  - open: unverified beyond snippet
+  - contradicts: using LIBERO-Plus Language as a paraphrase measure
+- arXiv:2609.03715 (2026-09) MINERVA
+  - result: 0.54M parameters: LIBERO 95.1; LIBERO-Plus 46–56; 5–9 ms on CPU
+  - endpoint: %
+  - open: photometric robustness ≈0; task-ID permutation → chance
+  - contradicts: parameter count as the driver of LIBERO success
+- Entropy:28(9):975 (2026-09) Restoring the Right Stream: Training-Free OOD Robustness for VLA Policies (G-PSMR)
+  - result: Frozen OpenVLA-OFT on LIBERO-Plus. Robot-init 26.3→32.2 (+5.8, CI [3.2, 8.5]) with proprio orientation debiasing on 600 gated instances. Blind test 23.8→28.7, not significant after Holm correction. Overall 71.4→72.1. Latency +1.9 ms.
+  - assumption: Robot-init perturbation acts through the proprioceptive token
+  - endpoint: LIBERO-Plus per-factor success, OpenVLA-OFT
+  - open: Gain shrinks to +2.0 at ≥0.35 rad with no dose-response, so most Robot-init loss is unexplained. Single policy, sim only.
+  - contradicts: data-coverage account as the only route (training-free gain)
+- arXiv:2607.27205 (2026-07) TurboVLA
+  - result: LIBERO 97.6 at 31.2 ms, 0.9 GiB, 0.2B (RTX 4090); task-ID 96.6 vs language 97.6
+  - assumption: desktop GPU
+  - endpoint: LIBERO success %, ms per chunk
+  - open: no LIBERO-Plus/PRO; open-ended commands
+- arXiv:2607.25487 (2026-07) CoTinyVLA
+  - result: 0.9B student on LIBERO-Plus; removing paraphrase augmentation costs 12.3 pts on the Language axis only
+  - assumption: language robustness comes from augmentation, not the teacher
+  - endpoint: LIBERO-Plus per-axis success
+  - open: inheritance of teacher robustness
+- Princeton:4602f31b (2026-04) Distillation of Vision Language Action Models for Robust Robotic Manipulation
+  - result: 51.8→63.9% BC Transformer; 84.25→86.5% SmolVLA
+  - assumption: Equal training dataset sizes
+  - endpoint: LIBERO mean task success
+  - open: Tenfold data increase gives inconsistent gains
+  - contradicts: Volume alone explains the distillation benefit.
+- arXiv:2604.24921 (2026-04) Libra-VLA
+  - result: LIBERO-Plus zero-shot avg 79.5 (Robot 48.8, Camera 68.9). SFT avg 82.3 (Robot 41.8, Camera 94.5). Reproduced SFT baselines: π0.5* Robot 41.7 / Camera 70.3; OFT+ Robot 30.3 / Camera 92.8.
+  - assumption: SFT on the LIBERO-Plus training set (perturbation content unstated)
+  - endpoint: LIBERO-Plus per-axis success
+  - open: Why SFT lifts Camera but not Robot (Robot falls 48.8→41.8)
+  - contradicts: the frontier's data-coverage account for the Robot axis
+- arXiv:2603.28301 (2026-03) LIBERO-Para
+  - result: π0.5 97.6→71.4; VLA-Adapter 98.2→46.3; object paraphrase costs 19.8–51.0 pp; 79.5–95.5% of failures are planning-level
+  - assumption: LIBERO-Goal shared initial state
+  - endpoint: SR %, PRIDE
+  - open: sim only; one axis at a time; no model <0.6B
+- arXiv:2602.24143 (2026-02) Robust Skills, Brittle Grounding
+  - result: for SmolVLA and π0.5, executing the primitive is much more reliable than instruction-conditioned success at held-out object-position pairs (abstract)
+  - assumption: execution transfers across layouts; the failure is in grounding
+  - endpoint: decomposed execution vs instruction success, multi-object picking
+  - open: execution given a correct target at unseen pairs
+  - contradicts: our E-0004/E-0010
+- arXiv:2511.15605 (2025-11) SRPO
+  - result: LIBERO-Plus 82.1 (perturbed RL) from 30.7; zero-shot block 59.6
+  - assumption: online RL in perturbed simulators
+  - endpoint: LIBERO-Plus %
+  - open: perturbation source unspecified; 7B
+- arXiv:2510.13626 (2025-10) LIBERO-Plus
+  - result: OFT 69.6 zero-shot, OFT+ 79.5; models largely ignore language
+  - assumption: 1 trial per cell
+  - endpoint: success % across 7 dimensions
+  - open: π0.5 absent; file-name instructions
+- arXiv:2510.03827 (2025-10) LIBERO-PRO: Towards Robust and Fair Evaluation of Vision-Language-Action Models Beyond Memorization
+  - result: Official π0.5 total 53%, with near-zero Task cells
+  - assumption: Four suites across five perturbation types
+  - endpoint: PRO success
+  - open: Instruction source can change Task results
+- github:PrahladhRaja/vla-liberoplus () vla-liberoplus
+  - result: TurboVLA LIBERO-Plus 45.5 → 68.9 after fine-tuning; about 82.1 with clean instructions; 2.56 ms on A30
+  - assumption: 1 trial per task; fixed order; McNemar tests
+  - endpoint: LIBERO-Plus %
+  - open: not peer-reviewed
+  - contradicts: reading LIBERO-Plus Language scores as instruction-insensitivity
+- NeurIPS2026:152584 () Counterfactual Instruction Grounding for VLA Models
+  - result: LIBERO-Plus 86.3; RoboCasa 71.3
+  - assumption: imitation optimum is language-invariant
+  - endpoint: %
+  - open: base model and protocol unverified
+- NeurIPS2026-178329 () Same Scene, Different Answer
+  - result: fixed initial state leaves 61-84% of outcome variance; flow sampler 38.5% vs system nondeterminism 46.0%; 500-episode rerun band 2.2 pts; π0.5 1 Euler step ≈ 10 steps at horizon 10 (2.7× faster), π0 not
+  - assumption: variance partition generalises across policies
+  - endpoint: LIBERO success, per-episode outcomes
+  - open: per-episode cross-platform flips; why few-step tolerance is policy-specific
+
+## Searches already made
+
+- LIBERO-Plus leaderboard December 2026; InteractVLA 99.4; Motubrain 2.0 LIBERO Plus model card; official OpenVLA-OFT+ leaderboard -> Agent practice, pooled success and seven-family means differ.
+- LIBERO-Plus leaderboard robustness VLA 2026 -> π0.5 not in the official table; 1 trial per cell
+- VLA leaderboard LIBERO-Plus pi0.5 total success 2026 robust fine-tuning -> π0.5 LIBERO-Plus total not found
+- LIBERO-Plus state-of-the-art robustness VLA total arXiv 2026 -> StarVLA-α table not parsed
+- SRPO VLA LIBERO-Plus 82.1 -> perturbation source unspecified
+- paraphrase robustness VLA LIBERO 2026 -> no ≤0.3B model tested
+- lightweight VLA under 300M LIBERO-Plus November 2026 -> file-name instruction artifact
+- distilled student robustness LIBERO-Plus / LIBERO-PRO 2026 -> inheritance of teacher robustness untested
+- variable inference latency jitter action chunking robot policy stochastic delay robustness 2026 arXiv -> no method tested on explicit delay distributions
+- VLA distillation small student instruction paraphrase robustness inherits teacher language generalization LIBERO-Plus December 2026 -> student vs teacher paraphrase inheritance untested
+- LIBERO-PRO initial state, pose shuffle, object binding, robustness and auxiliary loss -> Perturbation-trained and skill-based systems already address large position shifts. The reported board family rankings do not isolate a new cause of failure.
+- LIBERO long-horizon flow integration steps, teacher robustness, TurboVLA and Raspberry Pi deployment -> Model- and horizon-dependent integration effects already have direct tests. The project's one-versus-four-step interval includes zero.
+- robot moving conveyor visuomotor policy grasp success post lift grasp stability regrasp matched grasp pose slip inertial transport replay normalized grasp contact wrench perturbation -> The authors specify exactly how the object is attached after acquisition. The project's moving-belt observation does not specify its contact model.
+- LIBERO-Plus robot initial state perturbation failure proprioception VLA -> no study separates controller/kinematic feasibility from policy failure on the Robot axis; proprio debiasing gains shrink with offset
+- action chunking stochastic variable inference latency jitter robust real-time chunking 2026 -> no method trained/evaluated on delay distributions
+- robot initial state robustness VLA out-of-support start states homing recovery LIBERO-Plus 2026 -> no oracle/scripted ceiling on the Robot axis
+- Motubrain 2.0 LIBERO-Plus per-dimension results Robot initial state Camera -> Motubrain per-axis Robot score not found
+- LIBERO-Plus Robot initial state per-dimension table 2026 state of the art -> no Robot score ≥62 found; perturbed SFT does not lift Robot
+- InteractVLA LIBERO-Plus 99.4 per-dimension -> InteractVLA not found; its Robot column is the main kill precheck

@@ -1,0 +1,95 @@
+{
+ "n_legacy_files": 16,
+ "n_compared": 4,
+ "n_outcome_match": 4,
+ "rows": [
+  {
+   "key": "nom_t270_n0",
+   "ok_legacy": true,
+   "ok_new": true,
+   "match": true,
+   "t_legacy": 81,
+   "t_new": 81,
+   "t_lift_legacy": 46,
+   "t_lift_new": 46
+  },
+  {
+   "key": "nom_t270_n1",
+   "ok_legacy": true,
+   "ok_new": true,
+   "match": true,
+   "t_legacy": 81,
+   "t_new": 80,
+   "t_lift_legacy": 50,
+   "t_lift_new": 55
+  },
+  {
+   "key": "nom_t270_n2.json",
+   "new": "missing"
+  },
+  {
+   "key": "nom_t291_n0.json",
+   "new": "missing"
+  },
+  {
+   "key": "nom_t291_n1.json",
+   "new": "missing"
+  },
+  {
+   "key": "nom_t291_n2.json",
+   "new": "missing"
+  },
+  {
+   "key": "nom_t297_n0.json",
+   "new": "missing"
+  },
+  {
+   "key": "pert_t270_n0",
+   "ok_legacy": true,
+   "ok_new": true,
+   "match": true,
+   "t_legacy": 81,
+   "t_new": 81,
+   "t_lift_legacy": 52,
+   "t_lift_new": 52
+  },
+  {
+   "key": "pert_t270_n1",
+   "ok_legacy": true,
+   "ok_new": true,
+   "match": true,
+   "t_legacy": 79,
+   "t_new": 79,
+   "t_lift_legacy": 55,
+   "t_lift_new": 55
+  },
+  {
+   "key": "pert_t270_n2.json",
+   "new": "missing"
+  },
+  {
+   "key": "pert_t291_n0.json",
+   "new": "missing"
+  },
+  {
+   "key": "pert_t291_n1.json",
+   "new": "missing"
+  },
+  {
+   "key": "pert_t291_n2.json",
+   "new": "missing"
+  },
+  {
+   "key": "pert_t297_n0.json",
+   "new": "missing"
+  },
+  {
+   "key": "pert_t297_n1.json",
+   "new": "missing"
+  },
+  {
+   "key": "pert_t297_n2.json",
+   "new": "missing"
+  }
+ ]
+}

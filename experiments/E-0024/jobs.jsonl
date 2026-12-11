@@ -10,3 +10,4 @@
 {"run_id": "E-0024-panel-gs09", "exp": "E-0024", "event": "launch", "launched": "2026-12-12T06:27:51", "where": "ssh:gs09", "host": "gs09", "gpus": 4, "gpu_ids": "0,1,2,3", "gpu_type": "RTX3090", "log": "experiments/E-0024/results/logs/E-0024-panel-gs09.log", "cmd": "python3 experiments/E-0024/code/run_panel.py --gpus 0,1,2,3", "code_rev": "62b6948daadd", "status": "running"}
 {"run_id": "E-0024-panel-gs09", "event": "submitted", "host": "gs09", "pid": 27155}
 {"run_id": "E-0024-panel-gs09", "event": "note", "done_file": "gs09:/NAS/SJ/POSTECH/dl_imp/project/experiments/E-0024/results/panel.done.*", "note": "end line is written to the gs09 run checkout jobs.jsonl; copy it here at the end"}
+{"run_id": "E-0024-panel-gs09", "event": "end", "status": "done", "rc": 0, "start": 1797024472, "end": 1797030134, "gpu_h": 6.29, "note": "values from the run log (START/EXIT lines); the gs09 end line had unexpanded $rc/$s/$e (launch.sh quoting)"}

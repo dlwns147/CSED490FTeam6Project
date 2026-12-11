@@ -1,0 +1,167 @@
+{
+ "n_legacy_files": 16,
+ "n_compared": 16,
+ "n_outcome_match": 16,
+ "rows": [
+  {
+   "key": "nom_t270_n0",
+   "ok_legacy": true,
+   "ok_new": true,
+   "match": true,
+   "t_legacy": 81,
+   "t_new": 81,
+   "t_lift_legacy": 46,
+   "t_lift_new": 46
+  },
+  {
+   "key": "nom_t270_n1",
+   "ok_legacy": true,
+   "ok_new": true,
+   "match": true,
+   "t_legacy": 81,
+   "t_new": 80,
+   "t_lift_legacy": 50,
+   "t_lift_new": 55
+  },
+  {
+   "key": "nom_t270_n2",
+   "ok_legacy": true,
+   "ok_new": true,
+   "match": true,
+   "t_legacy": 84,
+   "t_new": 84,
+   "t_lift_legacy": 46,
+   "t_lift_new": 46
+  },
+  {
+   "key": "nom_t291_n0",
+   "ok_legacy": true,
+   "ok_new": true,
+   "match": true,
+   "t_legacy": 112,
+   "t_new": 112,
+   "t_lift_legacy": 62,
+   "t_lift_new": 62
+  },
+  {
+   "key": "nom_t291_n1",
+   "ok_legacy": true,
+   "ok_new": true,
+   "match": true,
+   "t_legacy": 110,
+   "t_new": 111,
+   "t_lift_legacy": 66,
+   "t_lift_new": 66
+  },
+  {
+   "key": "nom_t291_n2",
+   "ok_legacy": true,
+   "ok_new": true,
+   "match": true,
+   "t_legacy": 109,
+   "t_new": 109,
+   "t_lift_legacy": 62,
+   "t_lift_new": 62
+  },
+  {
+   "key": "nom_t297_n0",
+   "ok_legacy": false,
+   "ok_new": false,
+   "match": true,
+   "t_legacy": 282,
+   "t_new": 282,
+   "t_lift_legacy": null,
+   "t_lift_new": 139
+  },
+  {
+   "key": "pert_t270_n0",
+   "ok_legacy": true,
+   "ok_new": true,
+   "match": true,
+   "t_legacy": 81,
+   "t_new": 81,
+   "t_lift_legacy": 52,
+   "t_lift_new": 52
+  },
+  {
+   "key": "pert_t270_n1",
+   "ok_legacy": true,
+   "ok_new": true,
+   "match": true,
+   "t_legacy": 79,
+   "t_new": 79,
+   "t_lift_legacy": 55,
+   "t_lift_new": 55
+  },
+  {
+   "key": "pert_t270_n2",
+   "ok_legacy": true,
+   "ok_new": true,
+   "match": true,
+   "t_legacy": 83,
+   "t_new": 81,
+   "t_lift_legacy": 51,
+   "t_lift_new": 52
+  },
+  {
+   "key": "pert_t291_n0",
+   "ok_legacy": true,
+   "ok_new": true,
+   "match": true,
+   "t_legacy": 112,
+   "t_new": 112,
+   "t_lift_legacy": 66,
+   "t_lift_new": 66
+  },
+  {
+   "key": "pert_t291_n1",
+   "ok_legacy": true,
+   "ok_new": true,
+   "match": true,
+   "t_legacy": 109,
+   "t_new": 110,
+   "t_lift_legacy": 66,
+   "t_lift_new": 66
+  },
+  {
+   "key": "pert_t291_n2",
+   "ok_legacy": true,
+   "ok_new": true,
+   "match": true,
+   "t_legacy": 111,
+   "t_new": 111,
+   "t_lift_legacy": 66,
+   "t_lift_new": 66
+  },
+  {
+   "key": "pert_t297_n0",
+   "ok_legacy": false,
+   "ok_new": false,
+   "match": true,
+   "t_legacy": 282,
+   "t_new": 282,
+   "t_lift_legacy": 102,
+   "t_lift_new": 117
+  },
+  {
+   "key": "pert_t297_n1",
+   "ok_legacy": false,
+   "ok_new": false,
+   "match": true,
+   "t_legacy": 282,
+   "t_new": 282,
+   "t_lift_legacy": 139,
+   "t_lift_new": null
+  },
+  {
+   "key": "pert_t297_n2",
+   "ok_legacy": true,
+   "ok_new": true,
+   "match": true,
+   "t_legacy": 195,
+   "t_new": 192,
+   "t_lift_legacy": 148,
+   "t_lift_new": 148
+  }
+ ]
+}

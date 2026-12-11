@@ -1,0 +1,89 @@
+{
+ "n_cells": 28,
+ "cells_ineligible": [
+  431,
+  432
+ ],
+ "discordance_by_base_task": {
+  "pick up the black bowl between the plate and the ramekin and place it on the plate": {
+   "n": 3,
+   "nom_only": 0,
+   "pert_only": 0,
+   "both": 3,
+   "neither": 0
+  },
+  "ALL": {
+   "n": 84,
+   "nom_only": 8,
+   "pert_only": 8,
+   "both": 52,
+   "neither": 16
+  },
+  "pick up the black bowl next to the ramekin and place it on the plate": {
+   "n": 15,
+   "nom_only": 3,
+   "pert_only": 1,
+   "both": 7,
+   "neither": 4
+  },
+  "pick up the black bowl on the cookie box and place it on the plate": {
+   "n": 6,
+   "nom_only": 0,
+   "pert_only": 0,
+   "both": 6,
+   "neither": 0
+  },
+  "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate": {
+   "n": 21,
+   "nom_only": 2,
+   "pert_only": 4,
+   "both": 4,
+   "neither": 11
+  },
+  "pick up the black bowl next to the cookie box and place it on the plate": {
+   "n": 15,
+   "nom_only": 0,
+   "pert_only": 0,
+   "both": 15,
+   "neither": 0
+  },
+  "pick up the black bowl on the stove and place it on the plate": {
+   "n": 6,
+   "nom_only": 0,
+   "pert_only": 2,
+   "both": 4,
+   "neither": 0
+  },
+  "pick up the black bowl next to the plate and place it on the plate": {
+   "n": 18,
+   "nom_only": 3,
+   "pert_only": 1,
+   "both": 13,
+   "neither": 1
+  }
+ },
+ "discordance_unit": "matched (cell, noise-seed) pairs; nom_only = nominal ok & perturbed not (rescue); pert_only = reverse",
+ "n_pairs_checked": 90,
+ "cells_missing": [
+  431,
+  432
+ ],
+ "missing_rollouts": [],
+ "placement_pair": {
+  "point_pp": 3.96508223080413e-16,
+  "lo_pp": -10.256410256410255,
+  "hi_pp": 8.695652173913047,
+  "n_cells": 28,
+  "n_bases": 7
+ },
+ "qualified_cells": [
+  303
+ ],
+ "command_signature_cells": {},
+ "command_both_sides": false,
+ "posture_signature_cells": {},
+ "command_signature_tasks": 0,
+ "posture_signature_tasks": 0,
+ "reference_qualified": false,
+ "note": "calibration-trace reference qualification not implemented: mechanism rows are screening only"
+}

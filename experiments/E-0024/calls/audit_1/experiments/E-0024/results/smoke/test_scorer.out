@@ -1,0 +1,6 @@
+OK (1) short-tracked -> command_limited; truncated-feasible -> execution_limited (same endpoint)
+OK (2) mirroring the lateral axis reverses the signed residual (40.0 -> -40.0 mm)
+OK (3) base-task keying strips the perturbation tag
+OK (4) bootstrap recovers +50.0 pp [50.0,50.0]; zero-diff CI covers 0
+
+ALL SCORER KNOWN-ANSWER TESTS PASSED

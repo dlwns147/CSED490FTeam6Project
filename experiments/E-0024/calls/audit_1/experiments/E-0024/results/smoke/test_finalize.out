@@ -1,0 +1,12 @@
+KNOWN-ANSWER K: unequal cells (A:3, B:1), expected cell-weighted +50.00 pp (base-weighted would be +33.33), actual 50.00 pp; rescue cells [2, 3] (expected [2, 3])
+DISCORDANCE D1: expected ALL n=12 nom_only=6 pert_only=0 both=6; A nom_only=6, B nom_only=0 (actual = expected)
+DECISION CASE M: missing perturbed draw -> exit 1, no finalize.done, cell 2 dropped from pairs (expected = actual)
+DECISION CASE P: --partial-ok -> exit 0, still no finalize.done (expected = actual)
+DECISION CASE R: wrong arm / noise seed / task / config / empty trace -> not valid, not skipped on resume, finalize exit 1 (expected = actual)
+DECISION CASE E: non-robot scene differs across pose arms in cell 3 -> cell ineligible, excluded from placement (expected = actual)
+DISCORDANCE D2: cell 3 reversed -> A pert_only=3 (expected = actual)
+PLANTED (1): 8 corrupted traces (timestamp, missing robot_contacts / clip, bad ee_post, acts jump, exec index, short tr3, tr2 timestamp) -> out_ok False and finalize exit 1, no finalize.done; genuine early termination (6 steps) -> valid, placement kept, opening inconclusive (expected = actual)
+PLANTED (3): start changes across draws (scene hash / first observation / initial joint pose of one arm) -> cell ineligible in all three cases (expected = actual)
+finalize.sh good run rc 0 
+PLANTED (4): finalize.sh with a missing rollout -> exit non-zero, scorer NOT run; with a complete set -> scorer runs (expected = actual)
+ALL FINALIZE TESTS PASSED

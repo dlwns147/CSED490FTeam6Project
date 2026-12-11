@@ -1,0 +1,10 @@
+START 1797019747 46b9340cfd1f GPUS=0,1,2
+[20:09:08] 2 rollouts: 1 cells x 2 arms x 1 noise seeds; gpus=['0', '1']
+[20:09:27]   pert t270 n0 cuda0: FAIL rc=1 19s
+[20:09:27]   nom t270 n0 cuda1: FAIL rc=1 20s
+[20:09:27] rerun pass: 2 missing
+[20:09:47]   nom t270 n0 cuda1: FAIL rc=1 19s
+[20:09:47]   pert t270 n0 cuda0: FAIL rc=1 20s
+[20:09:47] DONE 0/2 rollouts ok
+[20:09:47] MISSING: pert_t270_n0, nom_t270_n0
+EXIT 0 1797019787

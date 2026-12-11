@@ -1,0 +1,39 @@
+{
+ "n_cells": 1,
+ "cells_ineligible": [],
+ "discordance_by_base_task": {
+  "pick up the black bowl between the plate and the ramekin and place it on the plate": {
+   "n": 2,
+   "nom_only": 0,
+   "pert_only": 0,
+   "both": 2,
+   "neither": 0
+  },
+  "ALL": {
+   "n": 2,
+   "nom_only": 0,
+   "pert_only": 0,
+   "both": 2,
+   "neither": 0
+  }
+ },
+ "discordance_unit": "matched (cell, noise-seed) pairs; nom_only = nominal ok & perturbed not (rescue); pert_only = reverse",
+ "n_pairs_checked": 2,
+ "cells_missing": [],
+ "missing_rollouts": [],
+ "placement_pair": {
+  "point_pp": 0.0,
+  "lo_pp": 0.0,
+  "hi_pp": 0.0,
+  "n_cells": 1,
+  "n_bases": 1
+ },
+ "qualified_cells": [],
+ "command_signature_cells": {},
+ "command_both_sides": false,
+ "posture_signature_cells": {},
+ "command_signature_tasks": 0,
+ "posture_signature_tasks": 0,
+ "reference_qualified": false,
+ "note": "calibration-trace reference qualification not implemented: mechanism rows are screening only"
+}
