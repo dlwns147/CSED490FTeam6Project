@@ -1,0 +1,1 @@
+{"task": 270, "noise": 0, "same_nonrobot_scene": true, "nonrobot_body_maxdiff": 0.0, "arm_qpos_max_diff_rad": 0.09240100000000018, "pose_differs": true, "obs0_sha_nom": "ea12023ce3584a67", "obs0_sha_pert": "f255c75ab0d6fb47", "eligible": true}

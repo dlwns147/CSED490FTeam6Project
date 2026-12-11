@@ -1,0 +1,354 @@
+{
+ "replay_window_steps": [
+  10,
+  10
+ ],
+ "replay_obs_sha_equal": true,
+ "replay_raw_equal": true,
+ "replay_goal_maxdiff": 0.0,
+ "replay_ee_post_maxdiff": 0.0,
+ "replay_tr_maxdiff_whole": 0.0,
+ "replay_scene0_equal": true,
+ "replay_ok_len": [
+  true,
+  true,
+  81,
+  81
+ ],
+ "align_nom": {
+  "n_exec": 8,
+  "exec_t": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "t_plan": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "i_in_plan": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "first_exec_vs_old_nonzero_rule": [
+   2,
+   2
+  ],
+  "tr2_cmd_eq_raw": true,
+  "ee_post_eq_next_ee_pre": true,
+  "goal_minus_pre_over_scale": [
+   [
+    0.86,
+    0.412,
+    0.157
+   ],
+   [
+    0.886,
+    0.442,
+    0.11
+   ],
+   [
+    0.875,
+    0.452,
+    0.063
+   ]
+  ],
+  "clip_xyz": [
+   [
+    0.86,
+    0.412,
+    0.157
+   ],
+   [
+    0.881,
+    0.439,
+    0.11
+   ],
+   [
+    0.868,
+    0.448,
+    0.064
+   ]
+  ],
+  "raw_xyz": [
+   [
+    0.86,
+    0.412,
+    0.157
+   ],
+   [
+    0.881,
+    0.439,
+    0.11
+   ],
+   [
+    0.868,
+    0.448,
+    0.064
+   ]
+  ],
+  "realized_over_scale": [
+   [
+    0.084,
+    0.044,
+    0.001
+   ],
+   [
+    0.16,
+    0.088,
+    -0.016
+   ],
+   [
+    0.182,
+    0.104,
+    -0.024
+   ]
+  ],
+  "zero_translation_steps_in_window": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "contact_pairs_step0": [],
+  "ncon_by_step": [
+   87,
+   87,
+   87,
+   87,
+   87,
+   87,
+   87,
+   87
+  ],
+  "ctrl": {
+   "type": "OperationalSpaceController",
+   "output_max": [
+    0.05,
+    0.05,
+    0.05,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "output_min": [
+    -0.05,
+    -0.05,
+    -0.05,
+    -0.5,
+    -0.5,
+    -0.5
+   ],
+   "input_max": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "input_min": [
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0
+   ],
+   "control_freq": 20.0,
+   "position_limits": null
+  }
+ },
+ "align_pert": {
+  "n_exec": 8,
+  "exec_t": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "t_plan": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "i_in_plan": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "first_exec_vs_old_nonzero_rule": [
+   2,
+   2
+  ],
+  "tr2_cmd_eq_raw": true,
+  "ee_post_eq_next_ee_pre": true,
+  "goal_minus_pre_over_scale": [
+   [
+    0.804,
+    0.389,
+    0.211
+   ],
+   [
+    0.857,
+    0.427,
+    0.172
+   ],
+   [
+    0.874,
+    0.432,
+    0.137
+   ]
+  ],
+  "clip_xyz": [
+   [
+    0.805,
+    0.389,
+    0.212
+   ],
+   [
+    0.853,
+    0.425,
+    0.172
+   ],
+   [
+    0.868,
+    0.429,
+    0.138
+   ]
+  ],
+  "raw_xyz": [
+   [
+    0.805,
+    0.389,
+    0.212
+   ],
+   [
+    0.853,
+    0.425,
+    0.172
+   ],
+   [
+    0.868,
+    0.429,
+    0.138
+   ]
+  ],
+  "realized_over_scale": [
+   [
+    0.06,
+    0.037,
+    -0.01
+   ],
+   [
+    0.136,
+    0.078,
+    -0.015
+   ],
+   [
+    0.166,
+    0.095,
+    -0.017
+   ]
+  ],
+  "zero_translation_steps_in_window": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "contact_pairs_step0": [],
+  "ncon_by_step": [
+   87,
+   87,
+   87,
+   87,
+   87,
+   87,
+   87,
+   87
+  ],
+  "ctrl": {
+   "type": "OperationalSpaceController",
+   "output_max": [
+    0.05,
+    0.05,
+    0.05,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "output_min": [
+    -0.05,
+    -0.05,
+    -0.05,
+    -0.5,
+    -0.5,
+    -0.5
+   ],
+   "input_max": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "input_min": [
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0
+   ],
+   "control_freq": 20.0,
+   "position_limits": null
+  }
+ },
+ "scene_nonrobot_bodies_equal": true,
+ "scene_nonrobot_qpos_equal": true,
+ "nonrobot_body_maxdiff": 0.0,
+ "arm_qpos_maxdiff_rad": 0.09240100000000018,
+ "obs0_sha_differs_across_arms": true,
+ "scene0_nom_note": "no physics step between env.reset and the first action; armnom replaces arm qpos then forward() only"
+}

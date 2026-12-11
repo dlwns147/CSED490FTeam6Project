@@ -1,0 +1,6 @@
+{"cell": "s0B", "task": 0, "ep": 0, "kind": "np", "replay_maxabs_norm": 0.0, "tol": 1e-05, "index_ok": true, "prefix_ok": true, "sidecar_ok": true, "record_ok": true}
+{"cell": "s0B", "task": 0, "ep": 0, "kind": "nr", "replay_maxabs_norm": 0.0, "tol": 1e-05, "index_ok": true, "prefix_ok": true, "sidecar_ok": null, "record_ok": true}
+{"cell": "s0B", "task": 0, "ep": 1, "kind": "np", "replay_maxabs_norm": 0.0, "tol": 1e-05, "index_ok": true, "prefix_ok": true, "sidecar_ok": true, "record_ok": true}
+{"cell": "s0B", "task": 0, "ep": 1, "kind": "nr", "replay_maxabs_norm": 0.0, "tol": 1e-05, "index_ok": true, "prefix_ok": true, "sidecar_ok": null, "record_ok": true}
+{"cell": "s1A", "task": 0, "ep": 0, "kind": "np", "replay_maxabs_norm": 0.0, "tol": 1e-05, "index_ok": true, "prefix_ok": true, "sidecar_ok": true, "record_ok": true}
+{"cell": "s1A", "task": 0, "ep": 0, "kind": "nr", "replay_maxabs_norm": 0.0, "tol": 1e-05, "index_ok": true, "prefix_ok": true, "sidecar_ok": null, "record_ok": true}

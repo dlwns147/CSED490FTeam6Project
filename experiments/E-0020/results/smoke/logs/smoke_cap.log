@@ -30,3 +30,6 @@ XINST B butter_1 swap 1 instr A | pick up the alphabet soup and place it in the 
 sp 0 0 {'takeover': None, 'retries': 0, 'ep': 0, 'v': 0.0, 'dd': None, 'clear': None, 'ok': True, 't_ok': 245, 't_lift': 165, 't': 245, 'acts': 243, 'holds': 2, 'ninf': 31, 'dmin': 0.0304234309051051, 'hyb': None, 'sel': None, 'camth': None} 95
 sp 0 0 {'takeover': None, 'retries': 0, 'ep': 0, 'v': 0.0, 'dd': None, 'clear': None, 'ok': False, 't_ok': None, 't_lift': 181, 't': 282, 'acts': 280, 'holds': 2, 'ninf': 35, 'dmin': 0.053949534612732615, 'hyb': None, 'sel': None, 'camth': None} 98
 RATE 0.0
+sp 0 1 {'takeover': None, 'retries': 0, 'ep': 1, 'v': 0.0, 'dd': None, 'clear': None, 'ok': True, 't_ok': 212, 't_lift': 125, 't': 212, 'acts': 210, 'holds': 2, 'ninf': 27, 'dmin': 0.0037664231415261576, 'hyb': None, 'sel': None, 'camth': None} 180
+RATE 1.0
+EXIT 0 1797021614

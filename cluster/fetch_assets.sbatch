@@ -26,10 +26,11 @@ fi
 if [ "$what" = image ] || [ "$what" = all ]; then
   T=$BASE/tmp/sif; mkdir -p "$T"
   [ -s "$T/actquant_261212.tar" ] || { $SSHC gs02-gs09 "cat $TARIMG" > "$T/actquant_261212.tar"; echo "image tar copied $(date -Is)"; }
-  # /data-store1 refuses xattr calls (unpriv.lclearxattrs: permission denied): unpack on node-local disk.
+  # /data-store1 refuses xattr calls (unpriv.lclearxattrs: permission denied): unpack on node-local disk;
+  # on CPU nodes that is tmpfs (RAM): submit the image step with --mem=100G.
   B=""; for d in /local-data /scratch /tmp /dev/shm; do mkdir -p "$d/${USER}_sif" 2>/dev/null || continue
     a=$(df --output=avail -BG "$d" | tail -1 | tr -dc 0-9); [ "${a:-0}" -ge 60 ] && { B=$d/${USER}_sif; break; }; done
-  echo "build tmp: ${B:-none}"; df -h /local-data /scratch /tmp /dev/shm 2>/dev/null
+  echo "build tmp: ${B:-none}"; df -h /local-data /tmp /dev/shm 2>/dev/null || true
   [ -n "$B" ] || { echo "EXIT 3 no node-local dir with 60 GB"; exit 3; }
   SINGULARITY_TMPDIR=$B SINGULARITY_CACHEDIR=$B singularity build --force "$BASE/img/actquant_261212.sif" "docker-archive://$T/actquant_261212.tar"
   rm -rf "$B"; [ -s "$BASE/img/actquant_261212.sif" ] && rm -rf "$T"; ls -la "$BASE/img"

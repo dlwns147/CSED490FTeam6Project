@@ -6,7 +6,7 @@ status: ready        # running | smoke_pending | ready | done | failed | infeasi
 ## Milestones
 - [x] code written (code/finalize.py, smoke.sh, smoke_check.py, launch.sh, finalize.sh, sync_gs09.sh, pull_gs09.sh, test_finalize.py; run_panel.py/score.py unchanged)
 - [x] sanity test: scorer known-answer 4/4, finalize known-answer +66.67 pp = expected, replay exact on gs09; **normal-tracking check on a successful nominal trace FAILS** (see Problems)
-- [x] smoke on gs09 (t270 pair, draw 0): per_unit.jsonl written, score.py runs (verdict none, problems [], the prereg has no win/kill rows). Code hash 40f3bcd7b44459bbab5e5bc8ce893e2c4d66cd8c003baff9e71ee50df71ccd65. results/smoke/{smoke.md,manifest.md}
+- [x] smoke on gs09 (t270 pair, draw 0 + no-op replay), fix round 2 (launch_1 issues 1-6): per_unit.jsonl written, score.py verdict none, problems [] (the prereg has no win/kill rows). Code hash 28469dc1bdccb3afeaba032b3af00254cd4fd57291740774700722ac796e96b3. results/smoke/{smoke.md,manifest.md,smoke_check.json}
 - [ ] full run launched (run ids in jobs.jsonl)
 - [ ] done (results/per_unit.jsonl complete; `python scripts/score.py` output saved as verdict.json)
 
@@ -16,6 +16,7 @@ reproduction status; for settings that cannot be compared, the difference and th
 
 ## Calls
 - 2026-12-12 · exec_1 (resume): inventoried 15/180 valid rollouts (nom t270 n0-2, t291 n0-2, t297 n0; pert t270, t291, t297 n0-2; pert t303 n0-1 log only, no valid json; 16 files, 1 invalid) from the 2026-12-02 gs11 run; wrote code for finalize/launch/smoke; copied 17 KB feat/x4dn3_pca.npz gs11->gs09 /SSD/dl_imp_vla/feat; synced code to the gs09 checkout; ran smoke on gs09. Files changed: experiments/E-0024/{report.md,jobs.jsonl,code/*,results/smoke/*}; outside: gs09 /SSD/dl_imp_vla/feat/x4dn3_pca.npz and gs09 checkout experiments/E-0024/code + results/smoke. No full run launched.
+- 2026-12-12 · exec_2 (fix round, launch_1 issues 1-6): added code/rt_eval_e24.py (copy of rt_gate/rt_eval_exp.py + extra --rtraj logging: tr3 per opening step with decision/execution indices, raw + clipped command, applied OSC goal, pre/post eef pose, robot contact body/geom pairs, observation hash; scene0 settled non-robot state; ctrl constants) and code/rt_run_e24.sh (wrapper); run_panel.py (new wrapper, strict out_ok); score.py (tr3 opening metrics, cell-weighted bootstrap, discordance); finalize.py (strict load, pair eligibility, discordance, pair_check.jsonl); smoke_check.py, smoke.sh, test_finalize.py, legacy_compare.py, finalize.sh; moved results/rollouts (16 gs11 files) to results/legacy_gs11/rollouts (also on gs09); smoke on gs09 (smoke3, smoke4); results/smoke/*. No full run launched. Outside E-0024: none in the repo (rt_gate/rt_eval_exp.py untouched); gs09 checkout experiments/E-0024/{code,results} synced/moved. Issue 7 (prereg marker) left to the PI.
 <!-- one line per executor call: date · what it did · files changed -->
 
 ## Breakdown and outputs
@@ -26,13 +27,13 @@ arm (a win, a loss) with their signals -->
 <!-- each: what, registered, ran, does it change what the win / kill rows compare -->
 
 ## Problems / what a fix round needs
-- Pending rollouts: 165 of 180 (30 cells x 2 arms x 3 draws). Complete cells: t270 and t291 (6 each), t297 pert 3 / nom 1. Budget: ~165 x 70 s = ~3.2 GPU-h plus ~0.3 GPU-h already spent, under the 12 GPU-h cap. launch.sh resumes only missing ones (run_panel skips valid outputs), 4 GPUs on gs09, ~1 h wall.
-- Checkpoint: gs09 /SSD/dl_imp_vla/ckpt/t2_ours_dagger3bcall.pt md5 bc0799727f2345b2cd5561e375757146 equals the cluster copy; same size/date as the gs11 file; no md5 recorded in the earlier run. gs09 replay of pert t270 n0 matches the gs11 rollout in outcome and length (max trace diff 0.03, not bit-exact).
-- Mechanism scorer not calibrated: successful nominal traces give realized/commanded = ~0.21 with the 0.05 m/unit convention, so every opening is classed execution_limited; ncon_max is the whole-scene contact count (87 everywhere); the step-eight reference qualification and frozen tolerances are not implemented (metrics.json reference_qualified=false). Per the prereg, the command/posture rows would be inconclusive as coded. Fix for the PI to decide: calibrate scale and tolerances on calibration traces before scoring test pairs (a source of calibration traces separate from the test cells is not defined). The placement metric is unaffected.
-- The prereg has no win/kill-role rows and no "Units per arm" line, so scripts/score.py yields verdict none; replicated_*_tasks rows are written as per-task 0/1 units (the registered threshold is a task count; counts are in metrics.json).
-- "Breakdown" line missing in the prereg; per_unit rows carry by={base_task, task}.
+- Full run: all 180 rollouts rerun (30 cells x 2 arms x 3 draws; ~73 s each on gs09 => ~3.7 GPU-h, cap 12). The 15 legacy gs11 rollouts are kept as data in results/legacy_gs11/rollouts; finalize.sh runs code/legacy_compare.py (results/legacy_compare.json: do legacy and new placement outcomes match on the same keys). On the two smoke keys (nom/pert t270 n0) they match 2/2.
+- Not smoked end-to-end: code/finalize.sh (pull + legacy compare + score) was edited after smoke4; its pieces ran separately (see smoke.md). Its first run is on the full output.
+- Mechanism scorer NOT calibrated (PI prereg revision, as instructed): successful nominal trace realized/commanded = 82/383 mm = 0.21 (OSC applied goal = ee_pre + 0.05 x clipped command confirmed, so the shortfall is in realized motion per 50 ms step), every opening classed execution_limited, reference_qualified=false; ncon (whole scene) is 87 in every step, robot-contact pairs are now logged separately (none in the smoke openings).
+- Prereg has no win/kill rows and no "Units per arm"/"Breakdown" line: score.py gives verdict none; per_unit rows carry by={base_task, task}.
+- Checkpoint md5 bc0799727f2345b2cd5561e375757146 (gs09 = cluster copy). gs09 GPU 1 has a foreign process (254 MiB); the smoke used GPUs 0,2,3; launch.sh uses 0-3 (the PI should confirm GPU 1 is free or edit the lane).
+- Issue 7 (prereg fix-check marker): PI's.
 
 ## Cleanup
-- Deleted: gs09 /tmp/e24_probe.json (probe output), gs09 results/smoke of the failed first attempt (re-created by smoke2), code/__pycache__.
-- Left on purpose: results/smoke/* (cited), gs09 /SSD/dl_imp_vla/feat/x4dn3_pca.npz (needed by the full run), gs09 checkout experiments/E-0024/code (used by launch.sh), legacy results/smoke/t270_*.json and results/jobs.jsonl from the gs11 run (data).
-<!-- deleted (paths, size); left on purpose (path, why) -->
+- Deleted: code/__pycache__; temporary dirs of test_finalize (auto). gs09 results/smoke/{rollouts,replay,logs} of earlier smokes (regenerated by smoke4).
+- Left on purpose: results/smoke/* (cited; includes legacy t270_*.json and smoke_attempt1.log), results/legacy_gs11/ (legacy data, moved from results/rollouts), results/jobs.jsonl (gs11 run), gs09 /SSD/dl_imp_vla/feat/x4dn3_pca.npz and gs09 checkout code (used by launch.sh).

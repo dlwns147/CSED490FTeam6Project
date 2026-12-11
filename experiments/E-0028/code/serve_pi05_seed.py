@@ -14,7 +14,8 @@ pol=PI05Policy.from_pretrained(CK).to(DEV).eval(); pre,post=make_pre_post_proces
 # T2 feature endpoint: a request {'feat': True, 'images': {...}} returns pi0.5's image features for both cameras in our policy's
 # format (7x7 pooled, PCA-64 with the projection fitted in extract_pi05_feat.py), so a small head can run on pi0.5's perception.
 from lerobot.policies.pi05.modeling_pi05 import resize_with_pad_torch
-_Z=np.load('/SSD/dl_imp_vla/turbo_ft/pi05feat_spatial.npz'); _MU=torch.tensor(_Z['mu'],device=DEV); _PP=torch.tensor(_Z['P'],device=DEV)
+import os
+if os.path.exists('/SSD/dl_imp_vla/turbo_ft/pi05feat_spatial.npz'): _Z=np.load('/SSD/dl_imp_vla/turbo_ft/pi05feat_spatial.npz'); _MU=torch.tensor(_Z['mu'],device=DEV); _PP=torch.tensor(_Z['P'],device=DEV)  # E-0028: feature endpoint unused; file absent on gs09
 def pi05_feat(u8):
     x=torch.from_numpy(np.ascontiguousarray(u8)).to(DEV).float()/255.0; x=resize_with_pad_torch(x,*tuple(pol.config.image_resolution))*2.0-1.0; x=x.permute(0,3,1,2)
     with torch.no_grad(), torch.autocast('cuda',dtype=torch.bfloat16): t=pol.model.paligemma_with_expert.embed_image(x)
