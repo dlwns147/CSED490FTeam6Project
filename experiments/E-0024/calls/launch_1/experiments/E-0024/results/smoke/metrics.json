@@ -1,0 +1,20 @@
+{
+ "n_cells": 1,
+ "cells_missing": [],
+ "missing_rollouts": [],
+ "placement_pair": {
+  "point_pp": 0.0,
+  "lo_pp": 0.0,
+  "hi_pp": 0.0,
+  "n_cells": 1,
+  "n_bases": 1
+ },
+ "qualified_cells": [],
+ "command_signature_cells": {},
+ "command_both_sides": false,
+ "posture_signature_cells": {},
+ "command_signature_tasks": 0,
+ "posture_signature_tasks": 0,
+ "reference_qualified": false,
+ "note": "calibration-trace reference qualification not implemented: mechanism rows are screening only"
+}

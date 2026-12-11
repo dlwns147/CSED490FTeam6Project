@@ -1,0 +1,8 @@
+slurmstepd-n2: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n2: error: Setting TMPDIR to /tmp
+start 2026-12-12T05:35:54+09:00 on n2: image
+build tmp: /tmp/leesangjun_sif
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda        954G  223G  732G  24% /local-data
+tmpfs           126G  6.7G  120G   6% /
+tmpfs           126G     0  126G   0% /dev/shm

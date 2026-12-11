@@ -1,0 +1,47 @@
+# Scout, stage 2: challenge your first pass with the other source
+
+`stage2/` now holds the source you did not have (`literature.md` or `observations.md`). Read it, search where it
+points, and try to break each first-pass entry: does a paper already answer it, does an observation contradict its
+mechanism, does the rival predict the same thing on these units? New questions that the second source opens are
+welcome.
+
+**Proposal rule.** Never propose easy, heuristic, incremental or superficial ideas: a knob, threshold, prompt or
+pipeline tweak; a subset, stratum or variant of an earlier question; a re-measurement, more seeds or a larger run; an
+association read as a mechanism; a peripheral application. Propose only questions whose answer would change what the
+field believes or does. A method is not a tweak when its design follows from an established mechanism or a published
+failure and it is tested against the strongest existing method at matched cost.
+
+**Counterexample test.** For every gap, build the strongest case in which the rival is true and your WIN rule still
+fires. If one survives, change the contrast or drop the gap. An allocator names a feasible equal-cost decision on
+which the methods disagree; a predictor names the held-out decision that changes when it is used. A gap returning to
+a family in the graveyard or a parked claim names what is new since that verdict (observation, paper, intervention).
+
+**Develop, do not only find.** A gap that is an observation, a disagreement or an absence is not done: give it a
+mechanism with its own prediction and, where the charter allows methods, the method that follows from it (what it
+changes, why that beats the strongest existing method at matched cost). Sketch up to two genuinely different
+mechanisms or interventions and keep the stronger. A gap you cannot develop goes under `leads:`, not `gaps`.
+
+**Anchoring test.** For every gap, say what removing each cited source would change in the question, the rival or
+the test. A paper or an observation that changes none of them is decoration: drop it from `source`. A gap with a
+single real source is fine; label it honestly.
+
+## Output
+Return **0-3** gaps; `gaps: []` is a good answer when nothing survives (say which first-pass entries died and why).
+If the decisive test needs more than the charter's per-experiment cap, say how much; the PI asks the user.
+```gaps
+gaps:
+- title: "..."
+  root_question: "the field-level question, one sentence"
+  contribution: "the abstract sentence if the hypothesis wins, and who would act differently"
+  source_type: "bridge (our observation x a paper's account) | lit-lit (papers disagree) | lit-open (a stated limitation) | obs-only"
+  source: "each source: id + passage / observation line, and what removing it would change"
+  first_pass: "the stage-1 entry this came from and what the second source changed | new in stage 2"
+  thesis: "an existing direction it serves, or new: the field-level question it opens"
+  hypothesis: "the mechanism / model and its quantitative prediction"
+  rival: "the strongest published or simplest account, and its different prediction on the same units and endpoint"
+  estimand: "the one quantity the PoC estimates"
+  poc: "units (eligible count), arms, scorer, precision at that size, GPU-hours"
+  win_kill: "thresholds, their basis, and what each outcome changes"
+```
+and the `searches` block of stage 1 for anything new you read in this stage (searches / refs / papers).
+Say which evidence you could not verify.

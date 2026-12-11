@@ -1,0 +1,4 @@
+KNOWN-ANSWER: expected nominal-minus-perturbed +66.67 pp, actual 66.67 pp; rescue cells [2, 3] (expected [2, 3])
+DECISION CASE M: missing perturbed draw -> exit 1, no finalize.done, cell 2 dropped from pairs (expected = actual)
+DECISION CASE P: --partial-ok -> exit 0, still no finalize.done (expected = actual)
+ALL FINALIZE TESTS PASSED

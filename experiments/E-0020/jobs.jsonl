@@ -1,0 +1,2 @@
+{"run_id": "E-0020-smoke", "where": "gs09 dlimp", "gpus": 1, "gpu_ids": [4], "gpu_type": "RTX3090", "log": "experiments/E-0020/results/smoke/logs/smoke_cap.log", "cmd": "bash experiments/E-0020/code/smoke_cap.sh", "code_rev": "0573670+uncommitted", "status": "running", "host": "gs09"}
+{"run_id": "E-0020-smoke2", "where": "gs09 dlimp", "gpus": 1, "gpu_ids": [4], "gpu_type": "RTX3090", "log": "experiments/E-0020/results/smoke/logs/smoke_cap.log", "cmd": "bash experiments/E-0020/code/smoke_cap.sh", "code_rev": "0573670+uncommitted", "status": "running", "host": "gs09"}

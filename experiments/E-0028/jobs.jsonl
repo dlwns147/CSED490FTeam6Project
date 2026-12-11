@@ -1,0 +1,2 @@
+{"run_id": "E-0028-teacher-server", "exp": "E-0028", "event": "launch", "where": "ssh:gs09", "host": "gs09", "gpus": 1, "gpu_ids": "6", "gpu_type": "RTX3090", "log": "experiments/E-0028/results/logs/E-0028-teacher-server.log", "cmd": "serve_pi05_seed.py 10460 cuda:6 (2h timeout)", "code_rev": "89927456fc61", "status": "running"}
+{"run_id": "E-0028-teacher-server", "event": "submitted", "host": "gs09", "pid": 6042}

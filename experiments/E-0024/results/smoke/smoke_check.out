@@ -1,0 +1,2 @@
+REPLAY gs09 vs gs09 (pert t270 n0): i0=2 len=81/81 max|diff| first8=0.0 whole=0.0 ok=True/True
+SITE   gs09 vs gs11 (pert t270 n0): i0=2 len=81/81 max|diff| first8=0.00010000000000001674 whole=0.030000000000000027 ok=True/True
