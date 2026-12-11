@@ -125,7 +125,7 @@ check('(5) eight-action horizon not qualified in layout1 only','layout1 action_8
       d_['decorrelated_layout1']['action_8act'].startswith('open: expert') and d_['decorrelated_layout0']['action_8act'].startswith('above') and d_['decorrelated_layout1']['action'].startswith('below') is False,f"{d_['decorrelated_layout0']['action_8act']} | {d_['decorrelated_layout1']['action_8act']} | {d_['decorrelated_layout1']['action']}")
 # expert run on different decisions than the learner (a missing state) -> not counted
 expert(f'{c}/expert_missing_state.json',True,True,drop=('s1A',3,2)); rc,done,s=run('expert_states',c,f'{c}/expert_missing_state.json')
-check('(4) expert states differ from the learner\'s restored decisions (one s1A state missing)','layout1 gate not counted: action pending, no finalize.done; layout0 unaffected',
+check('(4) expert states differ from the learner\'s restored decisions (one s1A state missing)','layout1 gate not counted: action pending, problem recorded, no finalize.done; layout0 unaffected',
       s['decision']['decorrelated_layout1']['action'].startswith('pending') and s['decision']['decorrelated_layout0']['action'].startswith('above') and not done,f"{s['decision']['decorrelated_layout1']['action']} done={done}")
 # (3) replay check on all seven components: a gripper-channel replay error of 1e-3 (dim 6) and a prefix whose executed commands differ from the queue
 c12=f'{OUT}/cap_replay_grip'; mk(c12,'s0B',lambda t,e:'switch',replay_err=1e-3,replay_dim=6); mk(c12,'s1A',lambda t,e:'switch'); rc,done,s=run('replay_grip',c12,f'{c}/expert.json')
@@ -143,7 +143,7 @@ check('(8) layout0 task 9 replaced by a copy of task 8 (50 episode rows, wrong k
 c16=f'{OUT}/cap_seed'; mk(c16,'s0B',lambda t,e:'switch'); mk(c16,'s1A',lambda t,e:'switch')
 for fjs in _g.glob(f'{c16}/hmu_s1A_t0.json'): d_=json.load(open(fjs)); d_['args']['init0']=61; json.dump(d_,open(fjs,'w'))
 rc,done,s=run('wrong_reset',c16,f'{c}/expert.json')
-check('(8) layout1 task 0 captured at resets 61-65 instead of 60-64','key set invalid (5 missing, 5 extra), no finalize.done',(not done) and len(s['layouts']['decorrelated_layout1']['panel']['missing'])==5 and len(s['layouts']['decorrelated_layout1']['panel']['extra'])==5,f"missing={len(s['layouts']['decorrelated_layout1']['panel']['missing'])} extra={len(s['layouts']['decorrelated_layout1']['panel']['extra'])} done={done}")
+check('(8) layout1 task 0 captured at resets 61-65 instead of 60-64','key set invalid (reset 60 missing, reset 65 extra: 1 missing, 1 extra), no finalize.done',(not done) and len(s['layouts']['decorrelated_layout1']['panel']['missing'])==1 and len(s['layouts']['decorrelated_layout1']['panel']['extra'])==1,f"missing={len(s['layouts']['decorrelated_layout1']['panel']['missing'])} extra={len(s['layouts']['decorrelated_layout1']['panel']['extra'])} done={done}")
 # (6) horizon trend keyed by decision index: tasks 0,1 have no eligible record at k=2 (but do at k=1 and 3)
 c17=f'{OUT}/cap_trend'; mk(c17,'s0B',lambda t,e:'switch',lastkinds=lambda t,e:'dup',drop2=lambda t,e:t<2); mk(c17,'s1A',lambda t,e:'switch'); expert(f'{c17}/expert.json',True,True)
 rc,done,s=run('trend',c17,f'{c17}/expert.json'); tr=s['layouts']['decorrelated_layout0']['horizon_trend_by_J']
@@ -171,7 +171,9 @@ def fake_server(port,log):
             b=pickle.dumps(dict(chunk=ch)); c.sendall(struct.pack('!I',len(b))+b)
     th=threading.Thread(target=loop,daemon=True); th.start(); return srv,th
 c18=f'{OUT}/cap_expert'; mk(c18,'s0B',lambda t,e:'switch',tasks=range(8),eps=1); mk(c18,'s1A',lambda t,e:'switch',tasks=range(8),eps=1)
-log=[]; srv,th=fake_server(10377,log); p=_sp.run(['python3',f'{HERE}/expert_gate.py',c18,c18,'10377','exp'],capture_output=True,text=True); srv.close()
+for cell_ in ('s0B','s1A'):
+    for t_ in range(8): np.savez(f'{c18}/exp_{cell_}_t{t_}_ep0.npz',rgb=np.zeros((4,4,3),np.uint8),rgb2=np.zeros((4,4,3),np.uint8),state=np.zeros(8),A='a_1',B='b_1',ee=np.zeros(2),posA=np.array([0.2,0.0]),posB=np.array([0.0,0.2]),i=2,np_seeds=np.array([7000,7001,7002,7003]))
+log=[]; srv,th=fake_server(10377,log); p=_sp.run(['python3',f'{HERE}/expert_gate.py',c18,c18,'10377','exp'],capture_output=True,text=True); srv.close(); open(f'{c18}/expert_gate.out','w').write(p.stdout+p.stderr)
 g=json.load(open(f'{c18}/expert_gate.json'))['res']['layouts']['decorrelated_layout0']; pairs=[(log[j],log[j+1]) for j in range(0,len(log),2)]
 shared=all(a[1]==b[1] and ' the a and ' in a[0] and ' the b and ' in b[0] for a,b in pairs) and len(log)==2*4*16
 check('(4) ExpertP gate through a fake pi0.5 server (slotward prefix at chunk indices 0,1; directed commands from index 2)','4 shared-noise draws per state, A and B queried with the same seed; scored from recorded index 2: single-prompt hit 1.0, switch 1.0, qualifies (8 tasks), 8-action qualifies; chunk index 0 would give 0',

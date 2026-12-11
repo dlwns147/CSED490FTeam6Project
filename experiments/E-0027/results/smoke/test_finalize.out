@@ -5,4 +5,18 @@ PASS b permuted outcome: rate shifts by -1/10 (a failing BCall cell now succeeds
 PASS c missing nom draw: exit code 1, no finalize.done | expected 1, absent | actual 1, absent
 PASS d complete panel: exit 0, finalize.done present | expected 0, present | actual 0, present
 PASS e broken pair excluded | expected [412], 29 cells, no done | actual [412], 29 cells
+PASS f scene state unrecorded -> all cells unverified, exit 1, no done | expected 30 unverified, 0 cells, rc 1 | actual 30 unverified, 0 cells, rc 1
+PASS g instruction differs on one pair cell -> excluded | expected [303] | actual [303]
+PASS g2 lighting/view/initstate text differs -> excluded | expected [312] | actual [312]
+PASS g3 non-robot scene sha differs on every cell -> all excluded | expected 30 unverified | actual 30
+PASS h missing g339 record: labelled missing, not success; incomplete, rc 1, no done | expected ['missing'], g339_missing [cell] | actual ['missing'], [270]
+PASS h2 missing g338 record: incomplete, rc 1, no done | expected g338_missing [cell] | actual [291]
+PASS i signed teacher penalty (nominal - perturbed) per cell: +1 on planted cells, 0 elsewhere | expected True | actual True
+PASS i signed BCall penalty (T01 nominal - g338) per cell: +1 on planted cells, 0 elsewhere | expected True | actual True
+PASS i Pearson r from the synthetic complete BCall nominal panel through finalize.py | expected 0.7 | actual 0.7000000000000004
+PASS i2 BCall penalty of opposite sign (T01 nominal 0, g338 success on 2..11) -> r = -0.7 | expected -0.7 | actual -0.7000000000000004
+PASS j partial BCall nominal panel (2 cells missing) -> deferred, r None, missing cells listed | expected deferred, [372, 397] | actual deferred: incomplete paired coverage, [372, 397]
+PASS j2 one unverified cell + complete T01 file -> deferred, missing [412] | expected deferred, [412] | actual deferred: incomplete paired coverage, [412]
+PASS j3 no T01 file -> deferred | expected deferred | actual deferred: BCall nominal-start panel (E-0024 / T01) not available
+PASS k BCall stage per cell (g339/g338) emitted next to teacher stages; nominal BCall stage marked unavailable | expected post_lift x10 on planted fails, none elsewhere | actual {'none': 20, 'pre_lift': 0, 'post_lift': 10, 'unavailable': 0, 'missing_record': 0}
 ALL PASS

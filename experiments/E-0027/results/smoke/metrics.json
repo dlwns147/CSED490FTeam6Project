@@ -1,124 +1,67 @@
 {
- "n_cells": 2,
- "unverified_pairs": [],
- "complete": true,
+ "n_cells": 0,
+ "unverified_pairs": [
+  412,
+  270
+ ],
+ "board_missing": {
+  "g339": [],
+  "g338": []
+ },
+ "complete": false,
  "missing": [],
  "teacher_nominal_failure_rate": {
-  "value": 0.5,
-  "n": 2,
-  "ci95_task_clustered": [
-   0.0,
-   1.0
-  ]
+  "value": null,
+  "n": 0,
+  "ci95_task_clustered": null
  },
  "teacher_failure_rate_on_board_failures": {
-  "value": 0.0,
-  "n": 1,
-  "cells": [
-   412
-  ],
-  "ci95_task_clustered": [
-   0.0,
-   0.0
-  ]
+  "value": null,
+  "n": 0,
+  "cells": [],
+  "ci95_task_clustered": null
  },
  "tfr_g338_crosscheck": {
-  "value": 0.0,
-  "n": 1,
-  "cells": [
-   412
-  ],
-  "ci95_task_clustered": [
-   0.0,
-   0.0
-  ]
+  "value": null,
+  "n": 0,
+  "cells": [],
+  "ci95_task_clustered": null
  },
  "discordant_g339": {
-  "teacher_succeeds_bcall_fails": [
-   412
-  ],
+  "teacher_succeeds_bcall_fails": [],
   "teacher_fails_bcall_succeeds": []
  },
  "pert_success_rate_by_bcall_status": {
-  "bcall_fail": 0.6666666666666666,
-  "bcall_success": 1.0
+  "bcall_fail": null,
+  "bcall_success": null
  },
  "stage_counts": {
   "pert": {
-   "none": 5,
+   "none": 0,
    "pre_lift": 0,
-   "post_lift": 1
+   "post_lift": 0
   },
   "nom": {
-   "none": 2,
+   "none": 0,
    "pre_lift": 0,
-   "post_lift": 4
+   "post_lift": 0
   }
  },
- "per_cell": {
-  "412": {
-   "pert": {
-    "ok": [
-     false,
-     true,
-     true
-    ],
-    "succ_rate": 0.6666666666666666,
-    "maj_fail": 0,
-    "stages": [
-     "post_lift",
-     "none",
-     "none"
-    ]
-   },
-   "nom": {
-    "ok": [
-     false,
-     false,
-     false
-    ],
-    "succ_rate": 0.0,
-    "maj_fail": 1,
-    "stages": [
-     "post_lift",
-     "post_lift",
-     "post_lift"
-    ]
-   },
-   "bcall_g339_ok": false,
-   "bcall_g338_ok": false
+ "per_cell": {},
+ "bcall_stage_counts": {
+  "g339": {
+   "none": 0,
+   "pre_lift": 0,
+   "post_lift": 0,
+   "unavailable": 0,
+   "missing_record": 0
   },
-  "270": {
-   "pert": {
-    "ok": [
-     true,
-     true,
-     true
-    ],
-    "succ_rate": 1.0,
-    "maj_fail": 0,
-    "stages": [
-     "none",
-     "none",
-     "none"
-    ]
-   },
-   "nom": {
-    "ok": [
-     true,
-     true,
-     false
-    ],
-    "succ_rate": 0.6666666666666666,
-    "maj_fail": 0,
-    "stages": [
-     "none",
-     "none",
-     "post_lift"
-    ]
-   },
-   "bcall_g339_ok": true,
-   "bcall_g338_ok": true
+  "g338": {
+   "none": 0,
+   "pre_lift": 0,
+   "post_lift": 0,
+   "unavailable": 0,
+   "missing_record": 0
   }
  },
  "teacher_vs_student_pose_penalty_correlation": {

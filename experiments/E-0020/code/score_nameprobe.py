@@ -95,13 +95,12 @@ def agg(by_task):  # by_task: {task:[per-episode values]} -> point estimate (mea
     ks=sorted(by_task);
     if not ks: return None
     tm=np.array([np.mean(by_task[t]) for t in ks]); return float(tm.mean())
-def ci(by_task,ref=None):
+def ci(by_task,ref=None):  # task-cluster bootstrap (20,000 resamples of whole tasks, seed 20261201); vectorised, same draw order as one integers() call per resample
     ks=sorted(set(by_task)&(set(ref) if ref is not None else set(by_task)))
     if not ks: return None
-    rng=np.random.default_rng(20261201)
-    f=lambda idx:np.mean([np.mean(by_task[ks[i]])-(np.mean(ref[ks[i]]) if ref is not None else 0) for i in idx])
-    pt=f(range(len(ks))); bs=[f(rng.integers(0,len(ks),len(ks))) for _ in range(20000)]
-    return [round(float(pt),4),[round(float(np.percentile(bs,2.5)),4),round(float(np.percentile(bs,97.5)),4)],len(ks)]
+    tm=np.array([np.mean(by_task[k])-(np.mean(ref[k]) if ref is not None else 0) for k in ks])
+    rng=np.random.default_rng(20261201); idx=rng.integers(0,len(ks),(20000,len(ks))); bs=tm[idx].mean(1)
+    return [round(float(tm.mean()),4),[round(float(np.percentile(bs,2.5)),4),round(float(np.percentile(bs,97.5)),4)],len(ks)]
 
 def main():
     ctrl_ok,ctrl=controls()

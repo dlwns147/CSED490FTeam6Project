@@ -431,5 +431,7 @@
       "last_action_8act": "open: no eligible last-decision 8-action record"
     }
   },
-  "problems": []
+  "problems": [
+    "decorrelated_layout1: expert gate (nl) was not run on exactly the learner's restored decisions (expert 50 states, learner 0; only in expert [('s1A', 0, 0), ('s1A', 0, 1), ('s1A', 0, 2)], only in learner [])"
+  ]
 }

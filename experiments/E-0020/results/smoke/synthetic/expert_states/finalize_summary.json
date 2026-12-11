@@ -493,5 +493,8 @@
       "last_action_8act": "pending: expert gate (last-decision 8-action) not run or not on the same restored decisions"
     }
   },
-  "problems": []
+  "problems": [
+    "decorrelated_layout1: expert gate (np) was not run on exactly the learner's restored decisions (expert 49 states, learner 50; only in expert [], only in learner [('s1A', 3, 2)])",
+    "decorrelated_layout1: expert gate (nl) was not run on exactly the learner's restored decisions (expert 49 states, learner 50; only in expert [], only in learner [('s1A', 3, 2)])"
+  ]
 }

@@ -31,6 +31,7 @@ def ref(g, pfx, t):
 def stage(r):
     """first missed milestone: pre_lift (no lift) / post_lift (lifted, no success) / none (success)"""
     if r['ok']: return 'none'
+    if 't_lift' not in r: return 'unavailable'
     return 'post_lift' if r.get('t_lift') is not None else 'pre_lift'
 
 
@@ -83,24 +84,40 @@ def main():
     complete = not missing
     # cells with all draws of both arms
     cells = [t for t in tasks if all((t, 'pert', n) in R for n in PERT_DRAWS) and all((t, 'nom', n) in R for n in NOM_DRAWS)]
-    # (e) pair check: same scene (target object position tr[0][1:4], z0, target) and the pose intervention present (arm columns tr[0][4:7] differ)
+    # (e) pair check per (pert draw, nom draw): same instruction + view/lighting + initstate text (desc), same task / suite / seed args,
+    # same target, target start position and z0, pose intervention present (arm columns tr[0][4:7] differ), and the full non-robot scene state
+    # at reset equal. The full state exists only in rows carrying 'scene0' (rt_eval --rtraj); a pair without it on both sides is
+    # scene_state='unrecorded' = equality cannot be established -> the cell is NOT verified (excluded, panel incomplete).
     pairs = {}
     for t in cells:
         ok, det = True, []
         for np_ in PERT_DRAWS:
             for nn in NOM_DRAWS:
-                p, q = R[(t, 'pert', np_)][1], R[(t, 'nom', nn)][1]
-                same = p['tr'][0][1:4] == q['tr'][0][1:4] and p['z0'] == q['z0'] and p['target'] == q['target']
+                dp, p = R[(t, 'pert', np_)]; dq, q = R[(t, 'nom', nn)]
+                instr = (dp.get('desc') or '') == (dq.get('desc') or '') and bool(dp.get('desc'))
+                ap, aq = dp.get('args', {}), dq.get('args', {})
+                argsame = all(ap.get(k) == aq.get(k) for k in ('task', 'suite', 'seed', 'init0'))
+                tgt = p['tr'][0][1:4] == q['tr'][0][1:4] and p['z0'] == q['z0'] and p['target'] == q['target']
                 diff = max(abs(x - y) for x, y in zip(p['tr'][0][4:7], q['tr'][0][4:7])) > 1e-3
-                ok = ok and same and diff; det.append(dict(pert=np_, nom=nn, scene_same=bool(same), pose_differs=bool(diff)))
+                sp, sq = p.get('scene0'), q.get('scene0')
+                if sp and sq: scene = 'equal' if sp.get('nonrobot_bodies_sha') == sq.get('nonrobot_bodies_sha') and sp.get('nonrobot_qpos_sha') == sq.get('nonrobot_qpos_sha') else 'differs'
+                else: scene = 'unrecorded'
+                good = instr and argsame and tgt and diff and scene == 'equal'
+                ok = ok and good
+                det.append(dict(pert=np_, nom=nn, instruction_view_initstate_same=bool(instr), task_args_same=bool(argsame), target_start_same=bool(tgt),
+                                full_nonrobot_scene_state=scene, pose_differs=bool(diff), verified=bool(good)))
         pairs[t] = ok
-        outs_pair.append(dict(cell=t, verified=ok, detail=det))
+        outs_pair.append(dict(cell=t, verified=ok, scene_state=sorted(set(x['full_nonrobot_scene_state'] for x in det)), detail=det))
     unver = [t for t in cells if not pairs[t]]
     cells = [t for t in cells if pairs[t]]
+    if unver: complete = False
     g339 = {t: ref('g339', 'pibcallSp_Robot_sc5000', t)[1] for t in tasks}
     g338 = {t: ref('g338', 'simbcallSp_Robot_sc5000', t)[1] for t in tasks}
-    bf339 = [t for t in cells if g339[t] and not g339[t]['ok']]
-    bf338 = [t for t in cells if g338[t] and not g338[t]['ok']]
+    # every included cell needs a valid g339 (primary) and g338 (cross-check) outcome; a missing record is explicit, never a success
+    board_missing = {'g339': [t for t in cells if g339[t] is None], 'g338': [t for t in cells if g338[t] is None]}
+    if board_missing['g339'] or board_missing['g338']: complete = False
+    bf339 = [t for t in cells if g339[t] is not None and not g339[t]['ok']]
+    bf338 = [t for t in cells if g338[t] is not None and not g338[t]['ok']]
     pu, per = [], {}
     for t in cells:
         d0 = R[(t, 'pert', 0)][0]
@@ -115,12 +132,12 @@ def main():
                                  t_ok=r.get('t_ok'), stage=stage(r), n_actions=r.get('acts'), dmin=r.get('dmin'),
                                  target=r.get('target'), source='g360' if (arm == 'pert' and n == 0) else 'new'))
         per[t] = info
-        by = dict(task=base_task(d0), cell=str(t), board_g339='fail' if g339[t] and not g339[t]['ok'] else 'success')
+        by = dict(task=base_task(d0), cell=str(t), board_g339='missing' if g339[t] is None else ('fail' if not g339[t]['ok'] else 'success'))
         pu.append(dict(metric='teacher_nominal_failure_rate', group='teacher_nominal', unit=str(t), value=info['nom']['maj_fail'], by=by))
         if t in bf339:
             pu.append(dict(metric='teacher_failure_rate_on_board_failures', group='teacher_perturbed', unit=str(t), value=info['pert']['maj_fail'], by=by))
     # metrics
-    M = dict(n_cells=len(cells), unverified_pairs=unver, complete=complete, missing=[list(m) for m in missing])
+    M = dict(n_cells=len(cells), unverified_pairs=unver, board_missing=board_missing, complete=complete, missing=[list(m) for m in missing])
     tn = [per[t]['nom']['maj_fail'] for t in cells]
     M['teacher_nominal_failure_rate'] = dict(value=sum(tn) / len(tn) if tn else None, n=len(tn),
                                              ci95_task_clustered=boot_ci(tn, [base_task(R[(t, 'pert', 0)][0]) for t in cells]))
@@ -131,23 +148,34 @@ def main():
     # discordant counts on g339: board failures where teacher succeeds (maj), board successes where teacher fails (maj, perturbed)
     M['discordant_g339'] = dict(
         teacher_succeeds_bcall_fails=[t for t in bf339 if not per[t]['pert']['maj_fail']],
-        teacher_fails_bcall_succeeds=[t for t in cells if t not in bf339 and per[t]['pert']['maj_fail']])
+        teacher_fails_bcall_succeeds=[t for t in cells if g339[t] is not None and t not in bf339 and per[t]['pert']['maj_fail']])
     M['pert_success_rate_by_bcall_status'] = {
-        s: (lambda ts: sum(per[t]['pert']['succ_rate'] for t in ts) / len(ts) if ts else None)([t for t in cells if (t in bf339) == (s == 'bcall_fail')])
+        s: (lambda ts: sum(per[t]['pert']['succ_rate'] for t in ts) / len(ts) if ts else None)([t for t in cells if g339[t] is not None and (t in bf339) == (s == 'bcall_fail')])
         for s in ('bcall_fail', 'bcall_success')}
     M['stage_counts'] = {arm: {s: sum(x['stages'].count(s) for x in (per[t][arm] for t in cells)) for s in ('none', 'pre_lift', 'post_lift')} for arm in ('pert', 'nom')}
-    M['per_cell'] = {str(t): dict(pert=per[t]['pert'], nom=per[t]['nom'], bcall_g339_ok=bool(g339[t]['ok']) if g339[t] else None,
-                                  bcall_g338_ok=bool(g338[t]['ok']) if g338[t] else None) for t in cells}
-    # correlation: needs BCall nominal-start success per cell (E-0024 panel); deferred when not supplied
+    NOMSTAGE = 'unavailable: T01 supplies the BCall nominal success rate only, no milestone data'
+    def bstage(g, t): return 'missing_record' if g[t] is None else stage(g[t])
+    for t in cells:
+        per[t]['teacher_pose_penalty'] = per[t]['nom']['succ_rate'] - per[t]['pert']['succ_rate']   # nominal minus perturbed (prereg)
+    M['per_cell'] = {str(t): dict(pert=per[t]['pert'], nom=per[t]['nom'], teacher_pose_penalty=per[t]['teacher_pose_penalty'],
+                                  bcall_g339_ok=None if g339[t] is None else bool(g339[t]['ok']), bcall_g338_ok=None if g338[t] is None else bool(g338[t]['ok']),
+                                  bcall_g339_stage=bstage(g339, t), bcall_g338_stage=bstage(g338, t), bcall_nominal_stage=NOMSTAGE) for t in cells}
+    M['bcall_stage_counts'] = {g: {s_: sum(1 for t in cells if bstage(G, t) == s_) for s_ in ('none', 'pre_lift', 'post_lift', 'unavailable', 'missing_record')}
+                               for g, G in (('g339', g339), ('g338', g338))}
+    # correlation: needs BCall nominal-start success per cell (T01 / E-0024 panel). Reported only with COMPLETE paired coverage of the registered
+    # cells (all tasks verified, valid g338, a nominal value each); otherwise the missing cells are recorded and the metric is deferred.
     corr = dict(status='deferred: BCall nominal-start panel (E-0024 / T01) not available', r=None)
-    if A.bcall_nom and os.path.exists(A.bcall_nom):
+    if A.bcall_nom and not os.path.exists(A.bcall_nom):
+        corr = dict(status='deferred: BCall nominal file not found: ' + A.bcall_nom, r=None)
+    elif A.bcall_nom:
         bn = json.load(open(A.bcall_nom))  # {cell: nominal success rate}; BCall perturbed = g338 outcome
-        xs, ys = [], []
-        for t in cells:
-            if str(t) in bn and g338[t]:
-                xs.append(per[t]['nom']['succ_rate'] - per[t]['pert']['succ_rate'])
-                ys.append(float(bn[str(t)]) - float(g338[t]['ok']))
-        corr = dict(status='computed', n=len(xs), r=pearson(xs, ys))
+        miss = sorted(set([t for t in tasks if t not in cells] + [t for t in tasks if str(t) not in bn] + [t for t in cells if g338[t] is None]))
+        if miss:
+            corr = dict(status='deferred: incomplete paired coverage', r=None, missing_cells=miss, n_paired=len(tasks) - len(miss))
+        else:
+            xs = [per[t]['teacher_pose_penalty'] for t in tasks]                    # teacher: nominal - perturbed success rate
+            ys = [float(bn[str(t)]) - float(g338[t]['ok']) for t in tasks]          # BCall: T01 nominal - g338 perturbed
+            corr = dict(status='computed', n=len(xs), r=pearson(xs, ys), teacher_penalty={str(t): x for t, x in zip(tasks, xs)}, bcall_penalty={str(t): y for t, y in zip(tasks, ys)})
     M['teacher_vs_student_pose_penalty_correlation'] = corr
     with open(f'{A.out}/per_unit.jsonl', 'w') as f:
         for x in pu: f.write(json.dumps(x) + '\n')

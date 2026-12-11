@@ -624,7 +624,9 @@
   }
  },
  "problems": [
-  "decorrelated_layout1: panel key set invalid: duplicates [] missing 50 extra 0"
+  "decorrelated_layout1: panel key set invalid: duplicates [] missing 50 extra 0",
+  "decorrelated_layout1: expert gate (np) was not run on exactly the learner's restored decisions (expert 50 states, learner 0; only in expert [('s1A', 0, 0), ('s1A', 0, 1), ('s1A', 0, 2)], only in learner [])",
+  "decorrelated_layout1: expert gate (nl) was not run on exactly the learner's restored decisions (expert 50 states, learner 0; only in expert [('s1A', 0, 0), ('s1A', 0, 1), ('s1A', 0, 2)], only in learner [])"
  ]
 }
 COMPLETE False

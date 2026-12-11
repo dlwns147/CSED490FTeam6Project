@@ -472,7 +472,9 @@
   "decorrelated_layout0 task 9 ep 3: record check failed {'cell': 's0B', 'task': 9, 'ep': 3, 'kind': 'np', 'k': 8, 'replay_maxabs_norm_7comp': 0.0010980392002867267, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'prefix_vs_executed_maxabs': 0.0, 'sidecar_ok': True, 'record_ok': False}",
   "decorrelated_layout0 task 9 ep 4: LAST-decision record check failed {'cell': 's0B', 'task': 9, 'ep': 4, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm_7comp': 0.0010980392002867267, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'prefix_vs_executed_maxabs': 0.0, 'sidecar_ok': True, 'record_ok': False}",
   "decorrelated_layout0 task 9 ep 4 decision 1: series record check failed {'cell': 's0B', 'task': 9, 'ep': 4, 'kind': 'ser', 'k': 1, 'replay_maxabs_norm_7comp': 0.0010980392002867267, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'prefix_vs_executed_maxabs': 0.0, 'sidecar_ok': None, 'record_ok': False}",
-  "decorrelated_layout0 task 9 ep 4: record check failed {'cell': 's0B', 'task': 9, 'ep': 4, 'kind': 'np', 'k': 8, 'replay_maxabs_norm_7comp': 0.0010980392002867267, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'prefix_vs_executed_maxabs': 0.0, 'sidecar_ok': True, 'record_ok': False}"
+  "decorrelated_layout0 task 9 ep 4: record check failed {'cell': 's0B', 'task': 9, 'ep': 4, 'kind': 'np', 'k': 8, 'replay_maxabs_norm_7comp': 0.0010980392002867267, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'prefix_vs_executed_maxabs': 0.0, 'sidecar_ok': True, 'record_ok': False}",
+  "decorrelated_layout0: expert gate (np) was not run on exactly the learner's restored decisions (expert 50 states, learner 0; only in expert [('s0B', 0, 0), ('s0B', 0, 1), ('s0B', 0, 2)], only in learner [])",
+  "decorrelated_layout0: expert gate (nl) was not run on exactly the learner's restored decisions (expert 50 states, learner 0; only in expert [('s0B', 0, 0), ('s0B', 0, 1), ('s0B', 0, 2)], only in learner [])"
  ]
 }
 COMPLETE False

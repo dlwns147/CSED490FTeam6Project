@@ -149,7 +149,9 @@ def load_exp(path,key):
         rl=r['layouts'].get(lay)
         if rl is not None:
             rl['states_match']=bool(got==want); rl['n_states_expert']=len(got); rl['n_states_student']=len(want)
-            if got!=want: rl['qualifies']=None; rl['qualifies_8act']=None
+            if got!=want:
+                rl['qualifies']=None; rl['qualifies_8act']=None
+                problems.append(f"{lay}: expert gate ({key}) was not run on exactly the learner's restored decisions (expert {len(got)} states, learner {len(want)}; only in expert {sorted(got-want)[:3]}, only in learner {sorted(want-got)[:3]})")
     return r
 for e in eps: e['np_ok']=bool(e['np'] and any(c['record_ok'] for c in rec_rows if (c['cell'],c['task'],c['ep'],c['kind'])==(e['cell'],e['task'],e['ep'],'np')))
 exp=load_exp(A.expert,'np'); expL=load_exp(A.expert_last,'nl')

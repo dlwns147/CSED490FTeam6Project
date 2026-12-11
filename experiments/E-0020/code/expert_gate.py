@@ -62,7 +62,7 @@ def main():
         ks=sorted(bt);
         if not ks: return None
         tm=np.array([np.mean(bt[t]) for t in ks]); f=lambda idx:float(np.mean(tm[idx]))
-        bs=[f(rng.integers(0,len(ks),len(ks))) for _ in range(20000)]
+        bs=tm[rng.integers(0,len(ks),(20000,len(ks)))].mean(1)
         return [round(float(tm.mean()),4),[round(float(np.percentile(bs,2.5)),4),round(float(np.percentile(bs,97.5)),4)],len(ks)]
     res={'port':PORT,'n_states':len(files),'layouts':{}}
     qual_all=True
