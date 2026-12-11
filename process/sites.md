@@ -8,10 +8,10 @@ other files. Public repository: no addresses, user names, ports or keys here (ss
 - Project root: /login2-data/leesangjun/SJ/POSTECH/dl_imp/project
 - Claude binary: auto
 - Compute: dedicated: gs09 GPUs 0-7 (RTX 3090 24 GB) via ssh alias `gs02-gs09`, inside the container `dlimp` (image
-  actquant:261212slim), used first; a GPU another user holds at launch is not ours that time. Shared: Slurm partition
-  RTX3090 (24 GB), image /data-store1/leesangjun/dl_imp_vla/img/actquant_261212.sif (Singularity). Never another
+  actquant:261212slim), used first; a GPU another user holds at launch is not ours that time. Shared: Slurm partitions
+  RTX3090 and RTXA5000 (24 GB; D-014), image /data-store1/leesangjun/dl_imp_vla/img/actquant_261212.sif (Singularity). Never another
   GPU or partition.
-- Shared queue: RTX3090 at most 8 GPUs of this project queued or running at once (D-011; jobs named `pi_*`)
+- Shared queue: RTX3090 + RTXA5000 together at most 4 GPUs of this project queued or running at once (D-013, D-014; jobs named `pi_*`; submit with `-p RTX3090,RTXA5000`)
 - Board: Pi 5 + Hailo-8L, reachable from this node, gs09 and Slurm RTX3090 nodes (checked 2026-12-12); access
   values in the untracked pi.env of each checkout; one board job at a time (D-006).
 - Assets: /data-store1/leesangjun/dl_imp_vla/ssd/dl_imp_vla (cluster copy; that ssd/ folder is bound to /SSD inside the image, HF cache in ssd/huggingface); gs09 copy at

@@ -3,9 +3,9 @@
 #   sbatch -p RTX3090 --gres=gpu:N -J pi_<E>-<run> cluster/job.sbatch <command...>
 # Runs <command> inside the actquant image (Singularity) with the same paths as on GS11 / gs09:
 #   $SSD_HOST -> /SSD (assets at /SSD/dl_imp_vla, HF cache at /SSD/huggingface), this checkout -> /NAS/SJ/POSTECH/dl_imp/project
-# Site values: process/sites.md (block gsai-login-2). This project uses at most 8 RTX3090 GPUs at once (D-011).
+# Site values: process/sites.md (block gsai-login-2). This project uses at most 4 GPUs at once across RTX3090 + RTXA5000 (D-013, D-014).
 #SBATCH --job-name=pi_job
-#SBATCH --partition=RTX3090
+#SBATCH --partition=RTX3090,RTXA5000
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=48G

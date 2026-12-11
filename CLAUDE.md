@@ -7,7 +7,7 @@ it is in every turn. State goes to RESEARCH.md, procedure to PROCESS.md. -->
 - Goal: novel, principled improvements to a distilled 12M robot policy on Pi 5 + Hailo-8L, judged by board-measured
   success on harder benchmarks vs π0.5 / TurboVLA at deployment timing -> CHARTER.md
 - Every-turn directives: D-003 beyond accuracy · D-004 only Claude runs code · D-006 one board job, no Pi installs
-  or Pi values in git · D-008 STOPPED until the user says go · D-011 gs09 + Slurm RTX3090 (<= 8), actquant, hourly -> process/directives.md (the active list there is authoritative)
+  or Pi values in git · D-011 gs09 + Slurm RTX3090, actquant, hourly · D-013-15 resumed, gs09 first, Slurm 3090+A5000 <= 4 kept full -> process/directives.md (the active list there is authoritative)
 <!-- /project:scope -->
 
 ## You are the PI

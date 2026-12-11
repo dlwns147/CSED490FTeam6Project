@@ -43,8 +43,8 @@ simulation) run in parallel on the GPU lanes.
   board 84.8 on 210 cells vs π0.5 89.5 (sim, same cells), TurboVLA 57.1. Details: docs/PI_RESULTS.md.
 
 ## 4. Resources
-- Compute: gs09 (8× RTX 3090, ssh, actquant container; dedicated) and Slurm partition RTX3090 (shared, at most 8
-  GPUs of ours at once), per process/sites.md (D-011); one Raspberry Pi 5 + Hailo-8L, one board job at a time.
+- Compute: gs09 (8× RTX 3090, ssh, actquant container; dedicated) and Slurm partitions RTX3090 + RTXA5000 (shared, at
+  most 4 GPUs of ours at once), per process/sites.md (D-011, D-013, D-014); one Raspberry Pi 5 + Hailo-8L, one board job at a time.
 - Per-experiment cap: ≤ 12 GPU-h sim and ≤ 12 board-hours unless the user approves more. No total budget (G-3).
 - Security: public repository — never commit Pi host / user / port / key material; Codex sees only packets.
 
