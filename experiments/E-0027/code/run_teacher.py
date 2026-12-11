@@ -50,7 +50,7 @@ def main():
     srv = None
     if not A.noserve:
         sl = f'{A.logdir}/serve_{A.port}.log'
-        srv = subprocess.Popen(['bash', '-c', f'. /SSD/dl_imp_vla/renv.sh; exec env PYTHONPATH=/SSD/dl_imp_vla/baselines/pi05_site /SSD/dl_imp_vla/env/bin/python baselines/serve_pi05.py {A.port} cuda:{A.gpu}'],
+        srv = subprocess.Popen(['bash', '-c', f'. /SSD/dl_imp_vla/renv.sh; exec env PYTHONPATH=/SSD/dl_imp_vla/baselines/pi05_site /SSD/dl_imp_vla/env/bin/python experiments/E-0027/code/serve_pi05_e27.py {A.port} cuda:{A.gpu}'],
                                stdout=open(sl, 'w'), stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
         t0 = time.time()
         while 'ready' not in open(sl).read():
