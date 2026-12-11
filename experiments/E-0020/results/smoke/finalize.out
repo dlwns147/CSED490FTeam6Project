@@ -1,0 +1,96 @@
+{
+ "layouts": {
+  "decorrelated_layout0": {
+   "cell": "s0B",
+   "n_episodes": 2,
+   "n_eligible_record_ok": 2,
+   "n_tasks": 1,
+   "excl_no_moving_replan": 0,
+   "excl_moving_but_bearing_lt15": 0,
+   "excl_record_failed": 0,
+   "switch_1act": [
+    0.0,
+    [
+     0.0,
+     0.0
+    ],
+    1
+   ],
+   "switch_8act": [
+    0.0,
+    [
+     0.0,
+     0.0
+    ],
+    1
+   ],
+   "tasks_with_eligible": [
+    0
+   ],
+   "episodes_per_task": {
+    "0": 2
+   },
+   "complete_panel": true
+  },
+  "decorrelated_layout1": {
+   "cell": "s1A",
+   "n_episodes": 1,
+   "n_eligible_record_ok": 1,
+   "n_tasks": 1,
+   "excl_no_moving_replan": 0,
+   "excl_moving_but_bearing_lt15": 0,
+   "excl_record_failed": 0,
+   "switch_1act": [
+    0.0,
+    [
+     0.0,
+     0.0
+    ],
+    1
+   ],
+   "switch_8act": [
+    0.0,
+    [
+     0.0,
+     0.0
+    ],
+    1
+   ],
+   "tasks_with_eligible": [
+    0
+   ],
+   "episodes_per_task": {
+    "0": 1
+   },
+   "complete_panel": false
+  }
+ },
+ "decision": {
+  "decorrelated_layout0": {
+   "interval": [
+    0.0,
+    [
+     0.0,
+     0.0
+    ],
+    1
+   ],
+   "expert_qualifies": false,
+   "action": "open: expert gate failed (horizon left open; qualified 8-action result reported separately)"
+  },
+  "decorrelated_layout1": {
+   "interval": [
+    0.0,
+    [
+     0.0,
+     0.0
+    ],
+    1
+   ],
+   "expert_qualifies": false,
+   "action": "open: expert gate failed (horizon left open; qualified 8-action result reported separately)"
+  }
+ },
+ "problems": []
+}
+COMPLETE False

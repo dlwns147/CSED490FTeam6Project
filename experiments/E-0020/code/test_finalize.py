@@ -57,5 +57,5 @@ check('factual replay differs by 1e-3 in layout0 (> 1e-5 tolerance)','records re
 c6=f'{OUT}/cap_sub'; mk(c6,'s0B',lambda t,e:'below'); mk(c6,'s1A',lambda t,e:'below'); rc,done,s=run('subfloor',c6,f'{c}/expert.json')
 check('all first actions below 2 mm floor','switch=0 (sub-floor counts as non-switch) -> below 0.50',s['layouts']['decorrelated_layout0']['switch_1act'][0]==0.0 and s['decision']['decorrelated_layout0']['action'].startswith('below'),s['decision']['decorrelated_layout0']['action'])
 # --- score.py on the contrast per_unit
-p=subprocess.run(['python3','scripts/score.py','experiments/E-0020','--results',f'{OUT}/contrast'],capture_output=True,text=True); open(f'{OUT}/contrast/score.out','w').write(p.stdout+p.stderr)
+p=subprocess.run(['python3','scripts/score.py','experiments/E-0020','--results',os.path.relpath(f'{OUT}/contrast','experiments/E-0020')],capture_output=True,text=True); open(f'{OUT}/contrast/score.out','w').write(p.stdout+p.stderr)
 print('| case | expected | actual | result |\n|---|---|---|---|'); print('\n'.join(lines)); print('ALL PASS:',ok_all); sys.exit(0 if ok_all else 1)

@@ -1,0 +1,12 @@
+| case | expected | actual | result |
+|---|---|---|---|
+| contrast: layout0 opposed-directed vs layout1 duplicate | layout0=1.0, layout1=0.0, difference=+1.0 (per_unit) | layout0=1.0, layout1=0.0, diff=1.0 | PASS |
+| contrast: decisions | layout0 above 0.50; layout1 below 0.50; finalize.done written | above 0.50: record majority steering (C-0025) | below 0.50: record infrequent switching | done=True | PASS |
+| interval spans 0.50 (5 of 10 tasks switch) | unresolved; layout1 above | interval spans 0.50: unresolved | PASS |
+| expert gate not run | pending; no finalize.done (require_expert) | pending: expert gate not run | done=False | PASS |
+| expert fails in layout1 | layout1 action = open (horizon left open); layout0 unaffected | open: expert gate failed (horizon left open; qualified 8-action result reported separately) | PASS |
+| layout1 arm missing entirely | no finalize.done (rc 2); layout1 action = open: no eligible record | rc=2, done=False, open: no eligible record | PASS |
+| layout1 only 7 of 10 tasks captured | no finalize.done (rc 2) | rc=2, done=False, complete_panel=False | PASS |
+| factual replay differs by 1e-3 in layout0 (> 1e-5 tolerance) | records rejected: layout0 eligible=0, no finalize.done | eligible=0, problems=50, done=False | PASS |
+| all first actions below 2 mm floor | switch=0 (sub-floor counts as non-switch) -> below 0.50 | below 0.50: record infrequent switching | PASS |
+ALL PASS: True

@@ -75,8 +75,8 @@
         ],
         1
       ],
-      "expert_qualifies": null,
-      "action": "pending: expert gate not run"
+      "expert_qualifies": false,
+      "action": "open: expert gate failed (horizon left open; qualified 8-action result reported separately)"
     },
     "decorrelated_layout1": {
       "interval": [
@@ -87,8 +87,8 @@
         ],
         1
       ],
-      "expert_qualifies": null,
-      "action": "pending: expert gate not run"
+      "expert_qualifies": false,
+      "action": "open: expert gate failed (horizon left open; qualified 8-action result reported separately)"
     }
   },
   "problems": []
