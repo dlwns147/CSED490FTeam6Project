@@ -722,7 +722,7 @@ for ep in range(A.eps):
                         _uA=_pA-_ee; _uB=_pB-_ee; _nA=float(np.linalg.norm(_uA)); _nB=float(np.linalg.norm(_uB))
                         _ang=float(np.degrees(np.arccos(np.clip(_uA@_uB/(_nA*_nB+1e-12),-1,1)))) if min(_nA,_nB)>1e-6 else 0.0
                         _disp=float(np.linalg.norm(_ee-ee0))
-                        def _mk():
+                        def _mk(sc=None):
                             _w=lambda ch:NW.select_window(ch,_i,8,P.H)
                             r=dict(ang=_ang,disp_mm=1000.0*_disp,t_req=int(pend[0]),t_arr=int(t),i=int(_i),A=name,B=XB,instr=XIN,swap=XSW,
                                    ee=[float(_ee[0]),float(_ee[1])],posA=[float(_pA[0]),float(_pA[1])],posB=[float(_pB[0]),float(_pB[1])],
@@ -737,9 +737,10 @@ for ep in range(A.eps):
                             torch.set_rng_state(_c1)
                             if _g1 is not None: torch.cuda.set_rng_state(_g1,dev)
                             r['np_seeds']=NP_SEEDS
+                            if sc is not None: r['cap_id']=sc['cap_id']; r['sidecar_t_req']=int(sc['t_req'])
                             r.update(_np_query(o1,o0,_i,name,XB)); return r
                         if NR is None: NR=_mk()
-                        _el=bool(_disp>=0.002 and _ang>=15.0); _cur=None
+                        _el=bool(_disp>=0.002 and _ang>=15.0 and not NW.first_action_closes(plan[_i])); _cur=None   # E-0020: pre-close eligibility from the FACTUAL first executable action, decided before either name query
                         if _disp>=0.002:
                             NPx['seen']+=1; NPx['max_ang']=max(NPx['max_ang'],_ang)
                         if _el:
@@ -747,12 +748,13 @@ for ep in range(A.eps):
                             _sc=dict(rgb=_u8(o1,'observation.images.image'),rgb2=_u8(o1,'observation.images.image2'),
                                      rgb_prev=_u8(o0,'observation.images.image'),rgb2_prev=_u8(o0,'observation.images.image2'),
                                      state=o1['observation.state'][0].cpu().numpy().astype(np.float32),state_prev=o0['observation.state'][0].cpu().numpy().astype(np.float32),
-                                     A=name,B=XB,ee=_ee,posA=_pA,posB=_pB,i=_i,t_arr=t,desc=desc,rng_cpu=_RS0[0].numpy(),rng_cuda=(_RS0[1].numpy() if _RS0[1] is not None else np.zeros(0,np.uint8)),np_seeds=np.array(NP_SEEDS))
+                                     A=name,B=XB,ee=_ee,posA=_pA,posB=_pB,i=_i,t_arr=t,desc=desc,rng_cpu=_RS0[0].numpy(),rng_cuda=(_RS0[1].numpy() if _RS0[1] is not None else np.zeros(0,np.uint8)),np_seeds=np.array(NP_SEEDS),t_req=int(pend[0]))
+                            _sc['cap_id']=NW.capture_id(_sc)
                             if NP is None:
-                                NP=_mk(); _cur=NP
+                                NP=_mk(_sc); _cur=NP
                                 # raw both-view frames + state at the restored moving state (now + history), for a later ExpertP (pi0.5) query without re-rolling
                                 np.savez(f"{NAMEPROBE}/exp_s{XSW}{XIN}_t{A.task}_ep{ep}.npz",**_sc)
-                            else: _cur=_mk()
+                            else: _cur=_mk(_sc)
                             NL=_cur  # last eligible pre-close decision so far (overwritten at every later eligible one; the final value is the last)
                             np.savez(f"{NAMEPROBE}/expL_s{XSW}{XIN}_t{A.task}_ep{ep}.npz",**_sc)
                         SER.append(dict(k=len(SER),t_req=int(pend[0]),t_arr=int(t),ang=_ang,disp_mm=1000.0*_disp,eligible=_el,first=bool(_el and _cur is NP),rec=_cur))  # per-decision series (horizon trend)

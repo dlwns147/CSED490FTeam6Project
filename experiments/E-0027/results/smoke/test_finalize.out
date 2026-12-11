@@ -6,6 +6,8 @@ PASS c missing nom draw: exit code 1, no finalize.done | expected 1, absent | ac
 PASS d complete panel: exit 0, finalize.done present | expected 0, present | actual 0, present
 PASS e broken pair excluded | expected [412], 29 cells, no done | actual [412], 29 cells
 PASS f scene state unrecorded -> all cells unverified, exit 1, no done | expected 30 unverified, 0 cells, rc 1 | actual 30 unverified, 0 cells, rc 1
+PASS f2 scene0 missing on pert rows -> all cells unverified, exit 1, no done | expected 30 unverified, rc 1 | actual 30 unverified, rc 1
+PASS f3 full verified panel -> 30 cells, rc 0, finalize.done | expected 30 cells, rc 0, done | actual 30 cells, rc 0
 PASS g instruction differs on one pair cell -> excluded | expected [303] | actual [303]
 PASS g2 lighting/view/initstate text differs -> excluded | expected [312] | actual [312]
 PASS g3 non-robot scene sha differs on every cell -> all excluded | expected 30 unverified | actual 30

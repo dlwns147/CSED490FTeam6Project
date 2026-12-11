@@ -1,0 +1,12 @@
+{"cell": 412, "arm": "pert", "draw": 0, "ok": true, "t_steps": 121, "t_lift": 57, "t_ok": 121, "stage": "none", "n_actions": 121, "dmin": 0.03773253817716163, "target": "akita_black_bowl_1", "source": "new"}
+{"cell": 412, "arm": "pert", "draw": 1, "ok": false, "t_steps": 280, "t_lift": null, "t_ok": null, "stage": "pre_lift", "n_actions": 280, "dmin": 0.038788740240244986, "target": "akita_black_bowl_1", "source": "new"}
+{"cell": 412, "arm": "pert", "draw": 2, "ok": false, "t_steps": 280, "t_lift": null, "t_ok": null, "stage": "pre_lift", "n_actions": 280, "dmin": 0.03778595821631211, "target": "akita_black_bowl_1", "source": "new"}
+{"cell": 412, "arm": "nom", "draw": 0, "ok": false, "t_steps": 280, "t_lift": null, "t_ok": null, "stage": "pre_lift", "n_actions": 280, "dmin": 0.011103229027036404, "target": "akita_black_bowl_1", "source": "new"}
+{"cell": 412, "arm": "nom", "draw": 1, "ok": false, "t_steps": 280, "t_lift": 93, "t_ok": null, "stage": "post_lift", "n_actions": 280, "dmin": 0.013814421872440986, "target": "akita_black_bowl_1", "source": "new"}
+{"cell": 412, "arm": "nom", "draw": 2, "ok": false, "t_steps": 280, "t_lift": 245, "t_ok": null, "stage": "post_lift", "n_actions": 280, "dmin": 0.004826901928758888, "target": "akita_black_bowl_1", "source": "new"}
+{"cell": 270, "arm": "pert", "draw": 0, "ok": true, "t_steps": 88, "t_lift": 46, "t_ok": 88, "stage": "none", "n_actions": 88, "dmin": 0.060325743849753186, "target": "akita_black_bowl_1", "source": "new"}
+{"cell": 270, "arm": "pert", "draw": 1, "ok": true, "t_steps": 84, "t_lift": 42, "t_ok": 84, "stage": "none", "n_actions": 84, "dmin": 0.06336422843807381, "target": "akita_black_bowl_1", "source": "new"}
+{"cell": 270, "arm": "pert", "draw": 2, "ok": true, "t_steps": 137, "t_lift": 111, "t_ok": 137, "stage": "none", "n_actions": 137, "dmin": 0.031014121461177775, "target": "akita_black_bowl_1", "source": "new"}
+{"cell": 270, "arm": "nom", "draw": 0, "ok": true, "t_steps": 261, "t_lift": 198, "t_ok": 261, "stage": "none", "n_actions": 261, "dmin": 0.000896476969901336, "target": "akita_black_bowl_1", "source": "new"}
+{"cell": 270, "arm": "nom", "draw": 1, "ok": true, "t_steps": 252, "t_lift": 181, "t_ok": 252, "stage": "none", "n_actions": 252, "dmin": 0.016651291614436698, "target": "akita_black_bowl_1", "source": "new"}
+{"cell": 270, "arm": "nom", "draw": 2, "ok": true, "t_steps": 213, "t_lift": 185, "t_ok": 213, "stage": "none", "n_actions": 213, "dmin": 0.01787070727185497, "target": "akita_black_bowl_1", "source": "new"}

@@ -399,6 +399,7 @@
   },
   "decision": {
     "decorrelated_layout0": {
+      "panel_complete": true,
       "interval": [
         1.0,
         [
@@ -474,6 +475,7 @@
       "last_action_8act": "below 0.50: record infrequent switching at the last pre-close decision"
     },
     "decorrelated_layout1": {
+      "panel_complete": true,
       "interval": [
         1.0,
         [

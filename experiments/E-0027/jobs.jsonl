@@ -17,3 +17,5 @@
 {"run_id": "E-0027-smoke6-c412", "event": "submitted", "pid": 55031, "host": "gs09"}
 {"run_id": "E-0027-smoke6-c270", "exp": "E-0027", "event": "launch", "supersedes": "E-0027-smoke5-c270", "launched": "2026-12-12T07:19:25+09:00", "where": "ssh:gs02-gs09", "host": "gs09", "gpus": 1, "gpu_ids": "7", "gpu_type": "RTX3090", "log": "experiments/E-0027/results/smoke/E-0027-smoke6-c270.log", "cmd": "smoke_run.sh 7 10761 270", "code_rev": "f2510d3+exec_4", "status": "running"}
 {"run_id": "E-0027-smoke6-c270", "event": "submitted", "pid": 55102, "host": "gs09"}
+{"run_id": "E-0027-smoke6-c412", "event": "end", "status": "done", "rc": 0, "end": 1797028502, "from": "log"}
+{"run_id": "E-0027-smoke6-c270", "event": "end", "status": "done", "rc": 0, "end": 1797028227, "from": "log"}

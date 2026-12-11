@@ -22,8 +22,8 @@ def cos(u,v): return float(u@v/(norm(u)*norm(v)+1e-12))
 # [-1,1] and scale 0.05 m (namewin.commanded_xy); no checkpoint (amin/amax) inversion. The window is truncated at the first gripper-close command
 # (closure cutoff) for reset and moving records alike.
 def exec_win(win): return NW.cut_at_closure(win)
-def disp1(win):  # first executable action; a window whose first action already closes the gripper has no executable motion (zero)
-    w=exec_win(win)[:1]; return NW.commanded_xy(w).sum(0) if len(w) else np.zeros(2)
+def disp1(win):  # the first returned executable action's planar command, scored directly (no closure cutoff: pre-close eligibility comes from the factual trajectory; the cutoff applies to the chunk sum only)
+    w=list(win[:1]); return NW.commanded_xy(w).sum(0) if len(w) else np.zeros(2)
 def disp8(win):  # sum over the (closure-truncated) 8-action window
     w=exec_win(win); return NW.commanded_xy(w).sum(0) if len(w) else np.zeros(2)
 def hit(d,un,uo): return float(norm(d)>=0.002 and cos(d,un)>0 and cos(d,un)-cos(d,uo)>0)
@@ -55,6 +55,10 @@ def controls():
     # Control 5: closure cutoff: a window whose actions 3.. command closure scores only the 3 pre-closure actions
     w=[_env_act([0.2,0.0]) for _ in range(3)]+[_env_act([0.2,0.0],1.0) for _ in range(5)]; d=disp8(w); c5=abs(norm(d)-0.03)<1e-12
     out.append(('closure_cutoff(3 of 8 actions)',float(norm(d))*1000,None,float(c5),c5)); ok&=c5
+    # Control 5b (closure on the FIRST returned action): both names command 0.6 planar toward their own object AND closure; the first action is scored directly (30 mm, hit, switch 1)
+    # while the chunk sum cut at closure is empty (0, non-switch)
+    cA=_chunk([0.0,0.6],[0.6,0.0],g=1.0); cB=_chunk([0.6,0.0],[0.0,0.6],g=1.0); a,b,s_,s8=sw(cA,cB)
+    c5b=(s_==1.0 and s8==0.0 and abs(norm(disp1(NW.select_window(cA,2)))-0.03)<1e-12); out.append(('closure_on_first_action: disp1 scores it (switch 1), chunk sum cut at closure (0)',a,b,s_,c5b)); ok&=c5b
     # Control 6 (production bounds): the superseded transform (invert the checkpoint normalisation with the production bounds, clip, scale) moves an env action of
     # 0.6 in x by a different amount than the executable env action does (0.6*50 = 30 mm); the registered rule is the env-action one.
     amin=np.array(PROD_AMIN)[:2]; amax=np.array(PROD_AMAX)[:2]; legacy=np.clip(2*(np.array([0.6,0.0])-amin)/(amax-amin)-1,-1,1)*0.05

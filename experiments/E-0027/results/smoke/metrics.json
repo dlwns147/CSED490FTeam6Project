@@ -1,65 +1,148 @@
 {
- "n_cells": 0,
- "unverified_pairs": [
-  412,
-  270
- ],
+ "n_cells": 2,
+ "unverified_pairs": [],
  "board_missing": {
   "g339": [],
   "g338": []
  },
- "complete": false,
+ "complete": true,
  "missing": [],
  "teacher_nominal_failure_rate": {
-  "value": null,
-  "n": 0,
-  "ci95_task_clustered": null
+  "value": 0.5,
+  "n": 2,
+  "ci95_task_clustered": [
+   0.0,
+   1.0
+  ]
  },
  "teacher_failure_rate_on_board_failures": {
-  "value": null,
-  "n": 0,
-  "cells": [],
-  "ci95_task_clustered": null
+  "value": 1.0,
+  "n": 1,
+  "cells": [
+   412
+  ],
+  "ci95_task_clustered": [
+   1.0,
+   1.0
+  ]
  },
  "tfr_g338_crosscheck": {
-  "value": null,
-  "n": 0,
-  "cells": [],
-  "ci95_task_clustered": null
+  "value": 1.0,
+  "n": 1,
+  "cells": [
+   412
+  ],
+  "ci95_task_clustered": [
+   1.0,
+   1.0
+  ]
  },
  "discordant_g339": {
   "teacher_succeeds_bcall_fails": [],
   "teacher_fails_bcall_succeeds": []
  },
  "pert_success_rate_by_bcall_status": {
-  "bcall_fail": null,
-  "bcall_success": null
+  "bcall_fail": 0.3333333333333333,
+  "bcall_success": 1.0
  },
  "stage_counts": {
   "pert": {
-   "none": 0,
-   "pre_lift": 0,
+   "none": 4,
+   "pre_lift": 2,
    "post_lift": 0
   },
   "nom": {
-   "none": 0,
-   "pre_lift": 0,
-   "post_lift": 0
+   "none": 3,
+   "pre_lift": 1,
+   "post_lift": 2
   }
  },
- "per_cell": {},
+ "per_cell": {
+  "412": {
+   "pert": {
+    "ok": [
+     true,
+     false,
+     false
+    ],
+    "succ_rate": 0.3333333333333333,
+    "maj_fail": 1,
+    "stages": [
+     "none",
+     "pre_lift",
+     "pre_lift"
+    ]
+   },
+   "nom": {
+    "ok": [
+     false,
+     false,
+     false
+    ],
+    "succ_rate": 0.0,
+    "maj_fail": 1,
+    "stages": [
+     "pre_lift",
+     "post_lift",
+     "post_lift"
+    ]
+   },
+   "teacher_pose_penalty": -0.3333333333333333,
+   "bcall_g339_ok": false,
+   "bcall_g338_ok": false,
+   "bcall_g339_stage": "post_lift",
+   "bcall_g338_stage": "post_lift",
+   "bcall_nominal_stage": "unavailable: T01 supplies the BCall nominal success rate only, no milestone data"
+  },
+  "270": {
+   "pert": {
+    "ok": [
+     true,
+     true,
+     true
+    ],
+    "succ_rate": 1.0,
+    "maj_fail": 0,
+    "stages": [
+     "none",
+     "none",
+     "none"
+    ]
+   },
+   "nom": {
+    "ok": [
+     true,
+     true,
+     true
+    ],
+    "succ_rate": 1.0,
+    "maj_fail": 0,
+    "stages": [
+     "none",
+     "none",
+     "none"
+    ]
+   },
+   "teacher_pose_penalty": 0.0,
+   "bcall_g339_ok": true,
+   "bcall_g338_ok": true,
+   "bcall_g339_stage": "none",
+   "bcall_g338_stage": "none",
+   "bcall_nominal_stage": "unavailable: T01 supplies the BCall nominal success rate only, no milestone data"
+  }
+ },
  "bcall_stage_counts": {
   "g339": {
-   "none": 0,
+   "none": 1,
    "pre_lift": 0,
-   "post_lift": 0,
+   "post_lift": 1,
    "unavailable": 0,
    "missing_record": 0
   },
   "g338": {
-   "none": 0,
+   "none": 1,
    "pre_lift": 0,
-   "post_lift": 0,
+   "post_lift": 1,
    "unavailable": 0,
    "missing_record": 0
   }

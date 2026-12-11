@@ -14,3 +14,4 @@
 - 2026-12-12 · README · TurboVLA (216M) on the Pi CPU: Object 53 vs ours 83 on the board; on official LIBERO-Plus / LIBERO-PRO ours ≈ TurboVLA, π0.5 far ahead
 - (2026-12-12, E-0028 smoke, 2 cells, not audited) pi0.5 nominal-start first chunk (plan[0:8] xy) points 0.6 rad off the hand->bowl direction on cell 270 and 0.02-0.04 rad on cell 291: first chunks need not aim at the object.
 - (2026-12-12, literature, verified by Codex seat) LIBERO-Plus Robot-init: Motubrain 2.0 94.2 (no homing reported), InteractVLA + RSI 98.9 (planner); perturbed-SFT models stay 21-42 (Libra-VLA Table 2) and LIBERO-Plus training data omits robot-init perturbations (App. D).
+- (2026-12-12, E-0027 smoke, not a result) pi0.5 reruns with the same noise seed are not bit-identical on gs09 (cell 412 perturbed draw 0: success here, failure in g360 on gs11); per-draw teacher outcomes on a cell are stochastic beyond the seed.

@@ -13,6 +13,7 @@ CAP=sys.argv[1] if len(sys.argv)>1 else 'experiments/E-0020/results/cap'
 OUT=sys.argv[2] if len(sys.argv)>2 else 'experiments/E-0020/results'
 PORT=int(sys.argv[3]) if len(sys.argv)>3 else 10321
 PREFIX=sys.argv[4] if len(sys.argv)>4 else 'exp'   # 'exp' = first eligible moving decision sidecars, 'expL' = last eligible pre-close decision sidecars
+HORIZON='first' if PREFIX=='exp' else 'last'
 OUTNAME='expert_gate.json' if PREFIX=='exp' else 'expert_gate_last.json'
 HERE_=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE_)
 import namewin as NW, score_nameprobe as SN   # same window selection, closure cutoff, controller clip / scale and hit rule as the learner's scorer
@@ -43,7 +44,11 @@ def main():
         task=int(os.path.basename(f).split('_t')[1].split('_')[0])
         A=str(z['A']); B=str(z['B']); ee=np.array(z['ee'],float); uA=np.array(z['posA'],float)-ee; uB=np.array(z['posB'],float)-ee
         rgb=z['rgb']; rgb2=z['rgb2']; st=np.array(z['state'],float)
-        i=int(z['i']); seeds=[int(x) for x in z['np_seeds']]   # recorded executable index (chunk index after the common queued prefix) and the learner's four noise draws
+        i=int(z['i']); seeds=[int(x) for x in z['np_seeds']]
+        t_req=int(z['t_req']); cap_id=str(z['cap_id'])
+        assert i==int(z['t_arr'])-t_req, f'{f}: executable index {i} != t_arr-t_req'
+        zz={k:z[k] for k in ('rgb','rgb2','rgb_prev','rgb2_prev','state','state_prev','rng_cpu','rng_cuda')}; zz.update(t_req=t_req,i=i)
+        assert NW.capture_id(zz)==cap_id, f'{f}: capture id does not match the restored inputs in the sidecar'   # recorded executable index (chunk index after the common queued prefix) and the learner's four noise draws
         sw1=[];sw8=[];hA1=[];hB1=[];hA8=[];hB8=[];dmm=[];ntr=[]
         for sd in seeds:   # both names are queried with the SAME seed (shared sampled noise); only the prompt changes
             chA=cli.chunk(rgb,rgb2,st,prompt(A),sd); chB=cli.chunk(rgb,rgb2,st,prompt(B),sd)
@@ -55,8 +60,10 @@ def main():
         ep=int(os.path.basename(f).split('_ep')[1].split('.')[0])
         by[lay]['hA'][task].append(hA); by[lay]['hB'][task].append(hB); by[lay]['sw'][task].append(sw)
         by[lay]['H'][task].append(0.5*(hA+hB)); by[lay]['sw8'][task].append(sw8); by[lay]['H8'][task].append(0.5*(hA8+hB8))
-        rowlog.append(dict(f=os.path.basename(f),cell=cell,lay=lay,task=task,ep=ep,i=i,seeds=seeds,hA=hA,hB=hB,sw=sw,hA8=hA8,hB8=hB8,sw8=sw8,sw_per_draw=sw1,
+        rowlog.append(dict(f=os.path.basename(f),horizon=HORIZON,t_req=t_req,cap_id=cap_id,cell=cell,lay=lay,task=task,ep=ep,i=i,seeds=seeds,hA=hA,hB=hB,sw=sw,hA8=hA8,hB8=hB8,sw8=sw8,sw_per_draw=sw1,
                            cmd_mm=round(float(np.mean(dmm)),1),n_exec_8=round(float(np.mean(ntr)),2)))
+    dupk=[k for k,c in collections.Counter((r['cell'],r['task'],r['ep'],r['horizon']) for r in rowlog).items() if c>1]
+    assert not dupk, f'duplicate expert rows rejected before aggregation: {dupk[:5]}'
     rng=np.random.default_rng(20261201)
     def ci(bt):
         ks=sorted(bt);

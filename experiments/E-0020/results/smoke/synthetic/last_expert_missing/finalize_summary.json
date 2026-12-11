@@ -398,6 +398,7 @@
   },
   "decision": {
     "decorrelated_layout0": {
+      "panel_complete": true,
       "interval": [
         1.0,
         [
@@ -473,6 +474,7 @@
       "last_action_8act": "pending: expert gate (last-decision 8-action) not run or not on the same restored decisions"
     },
     "decorrelated_layout1": {
+      "panel_complete": true,
       "interval": [
         1.0,
         [

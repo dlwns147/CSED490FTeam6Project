@@ -1,65 +1,74 @@
-INCOMPLETE: missing []
 {
- "n_cells": 0,
- "unverified_pairs": [
-  412,
-  270
- ],
+ "n_cells": 2,
+ "unverified_pairs": [],
  "board_missing": {
   "g339": [],
   "g338": []
  },
- "complete": false,
+ "complete": true,
  "missing": [],
  "teacher_nominal_failure_rate": {
-  "value": null,
-  "n": 0,
-  "ci95_task_clustered": null
+  "value": 0.5,
+  "n": 2,
+  "ci95_task_clustered": [
+   0.0,
+   1.0
+  ]
  },
  "teacher_failure_rate_on_board_failures": {
-  "value": null,
-  "n": 0,
-  "cells": [],
-  "ci95_task_clustered": null
+  "value": 1.0,
+  "n": 1,
+  "cells": [
+   412
+  ],
+  "ci95_task_clustered": [
+   1.0,
+   1.0
+  ]
  },
  "tfr_g338_crosscheck": {
-  "value": null,
-  "n": 0,
-  "cells": [],
-  "ci95_task_clustered": null
+  "value": 1.0,
+  "n": 1,
+  "cells": [
+   412
+  ],
+  "ci95_task_clustered": [
+   1.0,
+   1.0
+  ]
  },
  "discordant_g339": {
   "teacher_succeeds_bcall_fails": [],
   "teacher_fails_bcall_succeeds": []
  },
  "pert_success_rate_by_bcall_status": {
-  "bcall_fail": null,
-  "bcall_success": null
+  "bcall_fail": 0.3333333333333333,
+  "bcall_success": 1.0
  },
  "stage_counts": {
   "pert": {
-   "none": 0,
-   "pre_lift": 0,
+   "none": 4,
+   "pre_lift": 2,
    "post_lift": 0
   },
   "nom": {
-   "none": 0,
-   "pre_lift": 0,
-   "post_lift": 0
+   "none": 3,
+   "pre_lift": 1,
+   "post_lift": 2
   }
  },
  "bcall_stage_counts": {
   "g339": {
-   "none": 0,
+   "none": 1,
    "pre_lift": 0,
-   "post_lift": 0,
+   "post_lift": 1,
    "unavailable": 0,
    "missing_record": 0
   },
   "g338": {
-   "none": 0,
+   "none": 1,
    "pre_lift": 0,
-   "post_lift": 0,
+   "post_lift": 1,
    "unavailable": 0,
    "missing_record": 0
   }
@@ -68,4 +77,15 @@ INCOMPLETE: missing []
   "status": "deferred: BCall nominal-start panel (E-0024 / T01) not available",
   "r": null
  }
+}
+{
+ "verdict": "none",
+ "problems": [],
+ "notes": [],
+ "units_short": {},
+ "units_required": 0,
+ "checks": [],
+ "prereg_sha256": "2405203d2effa45d99d352354ec4d26dafab4807bddd983304bebfcac8920851",
+ "lock_ok": true,
+ "source": "results/smoke/per_unit.jsonl"
 }
