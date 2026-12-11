@@ -1,14 +1,14 @@
 # project — history
 
-Updated 2026-12-12 04:22 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-12 06:16 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 30 · closed 0 (none) · running jobs 0 · measured GPU-h 21.6 · claims 52 · graveyard 14 · open decisions 4
+Experiments 30 · closed 1 (abandoned 1) · running jobs 2 · measured GPU-h 22.0 · claims 52 · graveyard 14 · open decisions 4
 
 ## Decisions (newest first)
 
 | Date | Experiment | Outcome | Computed / auditor | Note |
 |---|---|---|---|---|
-| | | | | (none yet) |
+| 2026-12-12T06:16 | [E-0028](experiments/E-0028/) | **abandoned** |  /  | open-loop first-chunk heading has no target-independent reference: geometric target voids on curved approaches (smoke teacher nominal 0.31 rad); own-endpoint r… |
 
 ## Theses (process/theses.md)
 
@@ -21,16 +21,15 @@ Experiments 30 · closed 0 (none) · running jobs 0 · measured GPU-h 21.6 · cl
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
 | [E-0030](experiments/E-0030/) | Preregistration — Blinded human text-only command recovery |  |  | – | ✓ | – | – | – | 0 |
-| [E-0029](experiments/E-0029/) | Preregistration — E-0029: does the paraphrase-trained head (E-0019) k… |  |  | – | ✓ | – | – | – | 1 |
-| [E-0028](experiments/E-0028/) | Preregistration — E-0046: Open-loop first-chunk command comparison on… |  |  | – | ✓ | – | – | – | 0 |
-| [E-0027](experiments/E-0027/) | Preregistration — E-0045: Teacher behavioral overlap and nominal-star… |  |  | – | ✓ | – | – | – | 0 |
+| [E-0029](experiments/E-0029/) | Preregistration — E-0029: does the paraphrase-trained head (E-0019) k… |  |  | – | ✓ | – | – | – | 2 (1 running) |
+| [E-0027](experiments/E-0027/) | Preregistration — E-0045: Teacher behavioral overlap and nominal-star… |  |  | – | ✓ | blocked | – | – | 0 |
 | [E-0026](experiments/E-0026/) | Preregistration — Image-assisted reader panel on ambiguous subset (E-… |  |  | – | ✓ | – | – | – | 0 |
 | [E-0025](experiments/E-0025/) | Preregistration — Repeat Robot-init and Language on the Pi |  |  | – | ✓ | – | – | ? | 3 |
-| [E-0024](experiments/E-0024/) | Preregistration — Paired nominal and perturbed starts |  |  | – | ✓ | – | – | – | 6 |
+| [E-0024](experiments/E-0024/) | Preregistration — Paired nominal and perturbed starts |  |  | – | ✓ | ready | – | – | 10 (1 running) |
 | [E-0023](experiments/E-0023/) | Preregistration — Reconstruct historical selector scores |  |  | – | ✓ | – | – | ? | 9 |
 | [E-0022](experiments/E-0022/) | Preregistration — Does student steering weaken away from expert examp… |  |  | – | ✓ | – | – | ? | 0 |
 | [E-0021](experiments/E-0021/) | Preregistration — Which policies lift and place the named object? |  |  | – | ✓ | – | – | – | 4 |
-| [E-0020](experiments/E-0020/) | Preregistration — Does the object name steer the first moving command? |  |  | – | ✓ | – | – | – | 0 |
+| [E-0020](experiments/E-0020/) | Preregistration — Does the object name steer the first moving command? |  |  | – | ✓ | ready | – | – | 4 |
 | [E-0019](experiments/E-0019/) | Preregistration — E-0019: policy-side paraphrase training on Spatial … |  |  | – | ✓ | – | – | – | 4 |
 | [E-0018](experiments/E-0018/) | Preregistration — E-0018: which off-board instruction canonicalizer i… |  |  | – | ✓ | – | – | – | 3 |
 | [E-0017](experiments/E-0017/) | Preregistration — E-0017: does a canonical / retrieved instruction re… |  |  | – | ✓ | – | – | – | 1 |
@@ -110,6 +109,12 @@ Graveyard entries with a revive condition (check whether it is now met): G-0001 
 | Batch (seats) | Codex | Claude | Gate (PASS / MERGE / PARK / REJECT) | Classes | Adopted |
 |---|---|---|---|---|---|
 | frontier-261212 | [0 gaps](scouts/frontier-261212/codex.md) | [0 gaps](scouts/frontier-261212/claude.md) | – | – | 0 |
+| 261212-0600-G4b2 (claude=literature codex=observations | areas: LIBERO-Plus, LIBERO-PRO, robust, init, synonym, ground, paraphrase, delay, latency, jitter, edge
+Request: R: G-4, batch 2 (user 2026-12-12 gap analysis; resume approved D-013). Batch 1 (scouts/261212-0410-G4) adopted nothing: K1 stage-cue vs DAgger and K2 grasp tied to the training slot were rejected after two repairs (see its dispositions.md; do not re-propose them). This batch covers the rows batch 1 left uncovered:
+- A · Goal A, rows 1-2 (our BCall; RageVLA arXiv:2611.23517) · open: no LIBERO-Plus / PRO success measured on CPU / NPU boards; Robot-initial-state robustness <= ~62 for every model, perturbed training included.
+- B · Goal B, rows 1-3 (LIBERO-Para arXiv:2603.28301; RageVLA pose shuffle; Anchor-Align) · open: object-synonym and counterfactual / crossed-position grounding in a <=0.3B on-device policy without an LM at inference.
+- C · Goal C, rows 1-2 (our board-sim per-cell flips; A2C2 / LIBERO-Dynamic) · open: paired sim-vs-hardware gap under real, variable (jittered) delay; delay methods assume a fixed integer delay.
+New inputs since batch 1: (1) Codex scout lead from batch 1: fork after a verified pickup and add delay only during transport (a phase-conditioned delay probe). (2) The measurable share of LIBERO-10 failures that occur after a satisfied sub-goal predicate is an open measurement, not a result.) | – | – | – | – | 0 |
 | 261212-0410-G4 (codex=literature claude=observations | areas: LIBERO-Plus, LIBERO-PRO, distill, paraphrase, ground, latency, delay, edge, Pi 5, chunk, robust
 Request: R: G-4 (user 2026-12-12: find the gaps from the project and the latest work, with Codex, and propose what to do). Areas from process/frontier.md open points:
 - A1 · Goal A, row 1-2 (our BCall; RageVLA arXiv:2611.23517) · open: no LIBERO-Plus / PRO success measured on CPU / NPU boards; Robot-initial-state robustness ≤ ~62 for every model, perturbed training included.
@@ -125,15 +130,15 @@ Last 30 batches: 1 gate verdicts, 0 PASS, 0 candidates the two gates split on, 0
 |---|---|---|---|---|---|
 | [E-0030](experiments/E-0030/) | Preregistration — Blinded human text-only command recovery | – | – | – | 0.00 |
 | [E-0029](experiments/E-0029/) | Preregistration — E-0029: does the paraphrase-trained head (E-0019) keep its ga… | – | – | – | 0.01 |
-| [E-0028](experiments/E-0028/) | Preregistration — E-0046: Open-loop first-chunk command comparison on matched R… | – | – | – | 0.00 |
+| [E-0028](experiments/E-0028/) | Preregistration — E-0046: Open-loop first-chunk command comparison on matched R… | abandoned | – | – | 0.00 |
 | [E-0027](experiments/E-0027/) | Preregistration — E-0045: Teacher behavioral overlap and nominal-start paired r… | – | – | – | 0.00 |
 | [E-0026](experiments/E-0026/) | Preregistration — Image-assisted reader panel on ambiguous subset (E-0026) | – | – | – | 0.00 |
 | [E-0025](experiments/E-0025/) | Preregistration — Repeat Robot-init and Language on the Pi | – | – | ? | 0.00 |
-| [E-0024](experiments/E-0024/) | Preregistration — Paired nominal and perturbed starts | – | – | – | 0.09 |
+| [E-0024](experiments/E-0024/) | Preregistration — Paired nominal and perturbed starts | – | – | – | 0.19 |
 | [E-0023](experiments/E-0023/) | Preregistration — Reconstruct historical selector scores | – | – | ? | 0.00 |
 | [E-0022](experiments/E-0022/) | Preregistration — Does student steering weaken away from expert examples? | – | – | ? | 0.00 |
 | [E-0021](experiments/E-0021/) | Preregistration — Which policies lift and place the named object? | – | – | – | 2.27 |
-| [E-0020](experiments/E-0020/) | Preregistration — Does the object name steer the first moving command? | – | – | – | 0.00 |
+| [E-0020](experiments/E-0020/) | Preregistration — Does the object name steer the first moving command? | – | – | – | 0.25 |
 | [E-0019](experiments/E-0019/) | Preregistration — E-0019: policy-side paraphrase training on Spatial (Codex rou… | – | – | – | 3.06 |
 | [E-0018](experiments/E-0018/) | Preregistration — E-0018: which off-board instruction canonicalizer is accurate… | – | – | – | 0.02 |
 | [E-0017](experiments/E-0017/) | Preregistration — E-0017: does a canonical / retrieved instruction rescue the b… | – | – | – | 1.51 |

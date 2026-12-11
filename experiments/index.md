@@ -19,14 +19,14 @@
 - E-0017 · - · Preregistration — E-0017: does a canonical / retrieved instruction rescue the board's Language fail… · ESTIMAND MISSING
 - E-0018 · - · Preregistration — E-0018: which off-board instruction canonicalizer is accurate enough to deploy? (… · ESTIMAND MISSING
 - E-0019 · - · Preregistration — E-0019: policy-side paraphrase training on Spatial (Codex round 30 rule, verbatim… · ESTIMAND MISSING
-- E-0020 · - · Preregistration — Does the object name steer the first moving command? · ESTIMAND MISSING
+- E-0020 · ready · Preregistration — Does the object name steer the first moving command? · ESTIMAND MISSING
 - E-0021 · - · Preregistration — Which policies lift and place the named object? · ESTIMAND MISSING
 - E-0022 · - · Preregistration — Does student steering weaken away from expert examples? · ESTIMAND MISSING
 - E-0023 · - · Preregistration — Reconstruct historical selector scores · ESTIMAND MISSING
-- E-0024 · - · Preregistration — Paired nominal and perturbed starts · ESTIMAND MISSING
+- E-0024 · running · Preregistration — Paired nominal and perturbed starts · ESTIMAND MISSING
 - E-0025 · - · Preregistration — Repeat Robot-init and Language on the Pi · ESTIMAND MISSING
 - E-0026 · - · Preregistration — Image-assisted reader panel on ambiguous subset (E-0026) · ESTIMAND MISSING
-- E-0027 · - · Preregistration — E-0045: Teacher behavioral overlap and nominal-start paired rollouts on Robot-ini… · ESTIMAND MISSING
-- E-0028 · - · Preregistration — E-0046: Open-loop first-chunk command comparison on matched Robot-init states · ESTIMAND MISSING
-- E-0029 · - · Preregistration — E-0029: does the paraphrase-trained head (E-0019) keep its gains without losses a… · ESTIMAND MISSING
+- E-0027 · blocked · Preregistration — E-0045: Teacher behavioral overlap and nominal-start paired rollouts on Robot-ini… · ESTIMAND MISSING
+- E-0028 · abandoned · Preregistration — E-0046: Open-loop first-chunk command comparison on matched Robot-init states · ESTIMAND MISSING
+- E-0029 · running · Preregistration — E-0029: does the paraphrase-trained head (E-0019) keep its gains without losses a… · ESTIMAND MISSING
 - E-0030 · - · Preregistration — Blinded human text-only command recovery · ESTIMAND MISSING

@@ -12,3 +12,4 @@
 - 2026-12-12 · G-0001 · flow head with 1 vs 4 integration steps on the board: −8.6 [−18.1, +1.0] on LIBERO-10
 - 2026-12-12 · G-0002 · deadline crossings of the CPU head: lag-1 autocorrelation of head time −0.01
 - 2026-12-12 · README · TurboVLA (216M) on the Pi CPU: Object 53 vs ours 83 on the board; on official LIBERO-Plus / LIBERO-PRO ours ≈ TurboVLA, π0.5 far ahead
+- (2026-12-12, E-0028 smoke, 2 cells, not audited) pi0.5 nominal-start first chunk (plan[0:8] xy) points 0.6 rad off the hand->bowl direction on cell 270 and 0.02-0.04 rad on cell 291: first chunks need not aim at the object.

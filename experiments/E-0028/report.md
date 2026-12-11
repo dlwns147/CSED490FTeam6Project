@@ -1,4 +1,4 @@
-status: ready        # smoke passed except sanity (b) on the 2 smoke cells (see below); full run not launched
+status: infeasible        # running | smoke_pending | ready | done | failed | infeasible | blocked
 
 # Report E-0028 — open-loop first-chunk comparison (teacher vs BCall, 30 Robot-init cells x 2 poses x 3 seeds)
 
@@ -36,3 +36,7 @@ Smoke only: results/smoke/metrics.json (teacher perturbed -0.300, BCall perturbe
 ## Cleanup
 - Deleted: gs09 results/smoke_old (first smoke cells, bit-identical to the rerun), local scratchpad copies; teacher server E-0028-teacher-server3 killed (pid 9564). No __pycache__ left in code/.
 - Left on purpose: results/smoke/ (cells, logs, outputs), teacher-server logs on gs09 only (experiments/E-0028/results/logs there; evidence of the 2 failed launches), code synced on gs09 under experiments/E-0028/code (launch.sh re-syncs it).
+
+## PI disposition (2026-12-12): abandoned
+- Revision 1 (model-relative waypoint reference) failed Codex review_1 with five blocking issues (experiments/E-0028/review_1.md). The decisive one: an open-loop first chunk has no target-independent reference — with the model's own nominal endpoint as reference, nominal travel distance alone flips WIN / KILL (two accurate policies score +0.177 rad); with a geometric target (r0) a curved approach voids the run (smoke 0.31 rad). The only fix that keeps the decision rows needs an independently justified common approach reference, which this design cannot supply without rollouts; the narrower fix (deviation from own endpoint) changes no claim. Per PROCESS "redesign, not fallback branches", E-0028 is abandoned; the C-0043 / C-0037 question stays with E-0027 (closed-loop teacher on matched nominal / perturbed starts), which needs no heading reference.
+- Resources released: gs09 GPUs 6-7. Kept: code/, results/smoke/ (cited), prereg r0 (prereg.r1.md + lock), revision draft prereg.md + review_1.md.
