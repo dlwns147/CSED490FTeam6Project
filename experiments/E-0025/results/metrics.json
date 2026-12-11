@@ -1,0 +1,9 @@
+{
+  "minimum_language_minus_robot_init_placements": {
+    "fresh_board_repeats": []
+  },
+  "maximum_language_minus_robot_init_placements": {
+    "fresh_board_repeats": []
+  },
+  "_note": "No fresh board seeds were collected: E-0025 is board-only (0 GPU-h, 180 Pi episodes) and the Pi is held by E-0029 under the 2026-12-02 PI directive forbidding new Pi jobs until E-0029 finishes. Arrays are empty because no seed block ran. Audit-fix round 1 hardened the scorer and the known-answer test (now run on serialized 30-cell board-cell files through the real board loader, 11/11 checks pass), verified matched-panel provenance (exact frozen cell ids + checkpoint/HEF SHA-256 hashes), froze the three fresh evaluation seeds before any outcome (experiments/E-0025/frozen_seeds.json), and reran the scorer job with --gpus 0. These arrays will populate once the board is free."
+}

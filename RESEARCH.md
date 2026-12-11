@@ -7,6 +7,7 @@ Updated: 2026-12-07 12:35 (migrated from the rloop engine to kit 563c2e4; engine
 - Running: NOTHING. User stopped all work twice (last 2026-12-06); engine, cron, GPUs, Pi all idle and clean. Do not restart without a user instruction.
 - Just finished / reply owed: kit migration (this page). Owed to user: answers in decisions.jsonl Q-001..Q-004.
 - Armed wait: none (stopped).
+- Cluster: setup for a Slurm cluster in cluster/README.md (bootstrap.sh, job.sbatch); board jobs stay one-at-a-time from a host that reaches the Pi.
 - Next (when the user says resume): E-0029 = paraphrase head on all 210 fresh LIBERO-Plus cells on the board (stopped at 1/210, no verdict; prereg locked). Restart on GS11: `mkdir -p /SSD/dl_imp_vla/rt/g379; rm -f /SSD/dl_imp_vla/rt/g379.done; bash /SSD/dl_imp_vla/rt/g379.sh` (one board job at a time). Then the queue below.
 - Open decisions: Q-001 budget/continuation, Q-002 E-0005/E-0009 audited?, Q-003 publish kit/engine code in the public repo, Q-004 confirm theses + CHARTER §2b/Contributions.
 

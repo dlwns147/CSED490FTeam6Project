@@ -1,0 +1,9 @@
+{
+  "description": "Three independent board evaluation seeds for E-0025, fixed BEFORE any fresh board outcome was observed (prereg: 'Three independent evaluation seeds fixed before execution, each applied to both panels'). Frozen during audit-fix round 1 while the Pi is reserved for E-0029; no board episode has run. Each seed is applied to BOTH the Language and Robot-init 30-cell panels; within each seed the two families are run interleaved in a randomized order derived from the seed, one board job at a time.",
+  "frozen_before_any_board_outcome": true,
+  "original_panel_seed_in_filenames": 5000,
+  "fresh_evaluation_seeds": [5101, 5207, 5349],
+  "applies_to_families": ["Language", "Robot-init"],
+  "cells_per_family": 30,
+  "total_planned_episodes": 180
+}

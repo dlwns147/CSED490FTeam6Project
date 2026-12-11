@@ -21,6 +21,9 @@
   - PI reading: nothing runs (no experiments, engine, cron) until the user says resume.
 - D-009 · 2026-12-07 · PI · "템플릿 업데이트 하고 다른 세션에서 진행하게 정리해봐 한번"
   - PI reading: migrate to kit 563c2e4 and leave records a fresh session resumes from; do not restart work.
+- D-010 · 2026-12-11 · PI · "cluster 에서 진행하게 좀 정리해봐 github 에도 업데이트 하고"
+  - PI reading: Slurm GPU cluster; kit comes from the private template clone (not committed); push to GitHub; work stays stopped (D-008).
+
 
 ## Retired
 - 2026-12-02 · "adopt the ai-research-loop-template (claims ledger, graveyard, hash-locked preregs, independent → blind review → synthesis → votes)" — superseded by D-009 (kit replaces the engine; ledger and preregs kept).

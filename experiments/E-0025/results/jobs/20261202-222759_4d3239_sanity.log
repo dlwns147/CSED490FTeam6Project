@@ -1,0 +1,13 @@
+[PASS] duplicate_zero_reversals: 30-cell files loaded; reversals=0 (exp 0), placement_change=0 (exp 0)
+[PASS] single_flip_one_reversal: reversals=1 (exp 1), placement_change=-1 (exp -1)
+[PASS] reject_missing_cell: 29-cell panel rejected
+[PASS] reject_empty_panel: empty panel rejected
+[PASS] reject_substituted_cell: panel with an unexpected cell id (7777) rejected
+[PASS] reject_duplicate_cell_id: two files parsing to the same task id rejected
+[PASS] reject_two_episode_cell: cell with two episode rows rejected
+[PASS] reject_non_boolean_ok: non-boolean 'ok' ('false' string) rejected, not coerced to success
+[PASS] reject_rate_ok_mismatch: cell with rate=0.0 but ok=True rejected
+[PASS] provenance_cells_and_hashes_verified: cells match frozen list: True; t2_ours_dagger3bcall_q39_pi_full.pt: local sha256 match; x4dn3.hef: local sha256 match; Language 22/30, Robot-init 20/30, gap=2
+[PASS] g339_loader_reproduces_original_counts: g339 Language 22/30 (exp 22), Robot-init 20/30 (exp 20), gap=2 (exp +2)
+
+SANITY PASSED (11/11) -> experiments/E-0025/results/sanity/sanity_result.json

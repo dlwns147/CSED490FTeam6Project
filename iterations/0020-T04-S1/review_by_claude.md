@@ -1,0 +1,77 @@
+I now have everything needed. Let me compose the cross-review.
+
+---
+
+# Cross-Review — Thread T04, Iteration 20, Stage S1 (Diagnose), Phase B
+
+## Summary
+
+This review covers the other model's Stage S1 answer for thread T04, which owns C-0043 (the hypothesis that the π0.5 teacher used to generate BCall's distillation training targets is itself brittle to robot-pose perturbation, so BCall's Robot-init failures reflect inherited behaviour rather than a student-specific gap). BCall scores 20 of 30 on the Robot-init perturbation family of the LIBERO-Plus Spatial benchmark; the teacher's behaviour on those same cells is currently unknown. The candidate proposes two targeted improvements to the already-queued experiments E-0027 (teacher failure overlap and paired nominal-start rollouts) and E-0028 (open-loop first-chunk command comparison) rather than proposing new experiments. I found two fatal flaws: a complete omission of three required targets (C-0045, C-0046, C-0047), and an unresolved design gap from the previous iteration that the candidate's known-answer fix does not fully close. The candidate's core contributions — an enrichment metric for E-0027 and an edge-case characterization for E-0028 — are correct and should survive into the synthesis.
+
+---
+
+## 1. Fatal Flaws
+
+### Fatal 1 — C-0045, C-0046, and C-0047 entirely unaddressed
+
+The Run info lists three targets: C-0045 (destination-directed transport stall after lift — BCall lifts the object but commands hold or return it off-goal instead of transporting it to the placement site), C-0046 (grasp slip during carry — BCall lifts the intended object but loses mechanical purchase during carry while the gripper command is still closed), and C-0047 (premature release outside valid region — BCall carries the object but opens its gripper before reaching the valid placement region). The common rules require handling all listed targets; "a target with nothing new gets one line saying so" is the stated minimum.
+
+The candidate produces no content whatsoever for C-0045, C-0046, or C-0047 — not a proposal, not a one-line note, not even an acknowledgement that they were listed. This is not a minor omission. These three hypotheses were created in iteration 18 (from T01-S3 results showing that at least five of the ten Robot-init board failures occurred after a lift, so the post-lift modes carry the majority of the board deficit — from C-0027's ledger notes). They have distinct empirical predictions from one another: a stall predicts the object is held off-goal with no transport progress; a grasp slip predicts the object separates from the gripper while the closure command is still active; a premature release predicts an executed open command while the object is still outside the validated placement region. A trace-based reading experiment using the existing saved episode records from the 10 Robot-init board failures would discriminate among all three at essentially zero GPU-cost. Without any proposal here, the synthesis has nothing to work from for C-0045/C-0046/C-0047 and this iteration cannot advance those targets at all, in direct violation of the multi-target rule.
+
+### Fatal 2 — E-0028 primary decision rule is not updated, leaving the unresolved fatal from iteration 14 open
+
+The previous iteration 14 decision (prev/decision.yaml, Codex round-2 unresolved_fatals) stated: "E-0028, the opening-command comparison, can declare shared under-correction without a meaningful student error, and its scorer checks assume the teacher behaves as predicted." The locked prereg (experiment/prereg.md, registered as E-0046) specifies `teacher_student_heading_sign_agreement_rate > 0.6` as the primary C-0043 decision criterion. This criterion is satisfied whenever teacher and student heading errors point in the same direction on more than 60% of cells — even if BCall's error is near zero. For example, if the teacher emits +0.15 rad and BCall emits +0.001 rad on all 30 cells, sign agreement is 100%, the threshold is passed, and C-0043 is declared supported, despite BCall showing no detectable under-correction. This outcome supports C-0043 (teacher-inherited behaviour) only in a trivially weak sense: shared behaviour cannot be claimed if one party's behaviour is indistinguishable from zero.
+
+The candidate's proposal introduces a useful known-answer check for E-0028: "With perturbed errors set to +0.20 radians for the teacher and +0.001 radians for BCall on every cell, sign agreement must be 100% and the fraction with material shared error must be zero." This check verifies a new implicit metric ("fraction of cells where both models exceed 0.1 rad") and would correctly detect the pathological near-zero-student case in validation. However, neither this known-answer check nor the new "fraction with material shared error" reporting metric is proposed as a revision to the locked prereg's primary decision criterion. The rule `teacher_student_heading_sign_agreement_rate > 0.6` appears unchanged in the locked prereg and is not superseded by anything in the candidate's proposal. If E-0028 executes under its current locked rule, a result with near-zero BCall error can still declare C-0043 supported. The iteration-14 unresolved fatal is not resolved.
+
+---
+
+## 2. Evidence Problems
+
+None detected. All cited files (`knowledge/claims.jsonl` [OBS:knowledge/claims.jsonl], `prev/synthesis.md` [OBS:prev/synthesis.md], `context/selection_line_queue.md` [OBS:context/selection_line_queue.md], `experiment/prereg.md` [OBS:experiment/prereg.md]) exist and the cited content matches the files. The `[OBS]` tags are applied to file-backed observations and `[INFER]` to reasoned statements; no citations appear fabricated.
+
+---
+
+## 3. Fixable Weaknesses
+
+**W1 — No threshold or decision boundary for the new enrichment metric.** The candidate proposes replacing the binary teacher-overlap count with the difference in teacher failure rates between board-failure cells and board-success cells (enrichment = rate_on_10_failures − rate_on_20_successes). This is correct in design but the proposal does not state at what enrichment level C-0043 is supported or refuted, and does not specify the interval requirement. A result of +20 pp with a 95% interval of [−5, +45] pp is descriptively consistent with C-0043 but provides no basis for a status change without a pre-specified threshold. The synthesis must add an explicit decision rule (e.g., enrichment lower confidence bound above zero, minimum absolute enrichment ≥ X pp) before E-0027 can produce a verdict. [INFER]
+
+**W2 — "First five planned actions" deviates from the locked prereg without acknowledgement.** The candidate scores "the first five planned actions of both policies, the common prefix through the teacher's native replanning point." The locked prereg (E-0046) specifies "first 8-action chunks." Five actions corresponds to one teacher replanning window (native timing: 5 actions per decision), which is a defensible choice for making the comparison window symmetrical to the teacher's output granularity. However, BCall's native chunk size is 8 actions, and the locked prereg was written around 8. This is a protocol deviation from the locked prereg that is not flagged or proposed as an amendment. The synthesis must decide whether to revise the locked prereg before execution or leave the measurement at 8 actions as originally specified. [OBS:experiment/prereg.md]
+
+**W3 — E-0024 dependency not characterized for the fallback case.** The candidate says "Obtain the student pairs from E-0024 (the parent thread's within-scene BCall start comparison), conditional on compatible records." E-0024 is listed as "queued" in STATE.yaml and has not yet run. The candidate acknowledges this conditionality ("leave the pose attribution open") but provides no decision rule for what claim-status change follows if E-0024 is unavailable. Without the student pose penalty (nominal success rate minus perturbed success rate per cell), the teacher-student pose-penalty correlation cannot be computed, which removes one of E-0027's three primary metrics. The synthesis needs an explicit fallback outcome mapping: what does it mean for C-0043 if the correlation metric is permanently deferred? [INFER]
+
+**W4 — E-0028 sanity check issue identified but not fixed.** The candidate correctly notes that the locked prereg's injected-offset sanity check ("inject +0.1 m x-axis on a held-out nominal cell; signed heading error must be positive") would falsely void a correctly-oriented run if the teacher is competent and compensates exactly. The candidate's formulation says "although a competent teacher could compensate exactly" but proposes no alternative. A concrete fix would be to run this sign check on BCall (not the teacher) for the injected cell — BCall has demonstrated sub-optimal performance on perturbed starts, so it is more likely to show the expected signed error — or to use an offset large enough that exact compensation in a single chunk is mechanically implausible. The candidate names the problem without resolving it. [INFER]
+
+---
+
+## 4. Unique Value
+
+**U1 — Enrichment metric for E-0027 (closes iteration 14 fatal #1).** The central contribution: replace `teacher_failure_rate_on_board_failures > 0.5` with the difference in teacher failure rates between board-failure cells and board-success cells. This directly addresses the previously unresolved fatal — a teacher that fails 60% of board failures but also fails 60% of board successes provides no selective evidence for C-0043 and would have passed the original rule, but would correctly return 0 pp enrichment under the new metric. The enrichment design correctly uses all 30 cells so the comparison group is well-defined. [INFER]
+
+**U2 — Known-answer synthetic panel for the enrichment scorer.** The specific test cases are well-constructed: 6/10 board-failure cells and 12/20 board-success cells both give 60% failure rate, so enrichment = 0 despite visible co-failure; zeroing all 12 teacher failures in the success group gives enrichment = +60 pp. These two cases directly test that the scorer returns zero for uniform failure and returns a large positive value only for selective failure. The duplicate-reset-key invalidation test is also correctly included. [INFER]
+
+**U3 — Near-zero planar command and purely longitudinal offset edge case.** The locked prereg does not handle cells where the first-chunk planar command magnitude is near zero (no dominant heading direction) or where the offset is purely longitudinal (no lateral component, so no lateral heading-sign is defined). The candidate correctly identifies these as degenerate inputs that cannot receive a reliable heading score and must be counted separately rather than included in the mean. This protects the primary metrics from undefined or misleading values. [INFER]
+
+**U4 — Opposite-sided offset reporting separately.** Reporting cells with opposite-sided starting offsets separately and checking that signed heading errors reverse direction provides a bidirectional test of the C-0037/C-0043 under-correction hypothesis. A systematic positive error on positive-offset starts and negative error on negative-offset starts is much stronger evidence than a uniformly positive mean that could be signed by convention. This strengthens the evidential interpretation of E-0028 results. [INFER]
+
+**U5 — "Fraction of cells where both models exceed threshold" as a secondary shared-material-error criterion.** Reporting the fraction of cells where both models' heading errors exceed 0.1 rad (not just sign agreement) captures the case where sign agreement is high but one model's error is negligible. This is not proposed as a primary decision criterion (which remains a weakness, see Fatal 2), but as a secondary metric it correctly captures the shared-magnitude component that sign agreement alone does not. [INFER]
+
+---
+
+## 5. Clarity
+
+**CL1 — E-0024 introduced without explanation.** "Obtain the student pairs from E-0024 (the parent thread's within-scene BCall start comparison)" — an outsider reader does not know that E-0024 is a queued experiment in thread T01 (Robot-init is the weakest observed board family, scope C-0027), not yet run, targeting C-0027/C-0037/C-0038/C-0040. The first use should read: "E-0024 (thread T01's queued paired nominal-vs-perturbed BCall start comparison for the 30 Robot-init cells, targeting C-0027)."
+
+**CL2 — Board run not identified by name.** "Keep the original single board run as the deployment reference" and "board outcomes" refer to run g339 — the 30-cell Robot-init single-episode evaluation producing 20 successes and 10 failures — but this is not stated. An outsider familiar with the project knows several board runs exist; without g339 specified, the reference is ambiguous.
+
+**CL3 — Native replanning frequency not defined.** "The first five planned actions of both policies, the common prefix through the teacher's native replanning point" — the reason five actions is "native" for the teacher (5 actions per decision in the native timing configuration) needs to be stated for an outsider to understand why five is the natural window size and why it differs from BCall's 8-action chunk.
+
+**CL4 — g360 and g338 identifiers left unexplained.** "g360 (the planned native-timing teacher simulation)" and "g338" are used as bare run identifiers. For an outsider: g360 is the planned π0.5 teacher simulation over all 210 LIBERO-Plus Spatial cells at native timing (5 actions per decision, no simulated delay); g338 is the existing float BCall simulation with a fixed two-step execution delay. Both should be defined on first use.
+
+---
+
+```verdict
+fatal: ["C-0045, C-0046, and C-0047 entirely omitted — three listed targets (destination-directed transport stall after lift, grasp slip during carry, premature release outside valid region) have no proposals, not even a one-line note, violating the multi-target rule; synthesis cannot advance these targets from this answer alone", "E-0028 primary decision rule (teacher_student_heading_sign_agreement_rate > 0.6) is unchanged in the locked prereg — the known-answer check implicitly introduces a 'material shared error' criterion but does not revise the decision rule, so the unresolved fatal from iteration 14 (can declare shared under-correction without meaningful student error) remains open"]
+fabrication_suspected: []
+unique_value: ["enrichment metric (teacher failure rate on board-failure cells minus rate on board-success cells) for E-0027 — directly closes iteration-14 fatal #1 by requiring selective enrichment rather than absolute overlap", "known-answer synthetic panel for enrichment scorer: 6/10 failures and 12/20 successes yields 0 pp enrichment; zeroing success-group failures yields +60 pp", "near-zero planar command and purely longitudinal offset edge case — cells with undefined lateral heading scores must be counted separately rather than included in the primary mean", "opposite-sided offset reporting separately — tests bidirectional heading-error reversal as a stronger signature than a uniformly positive mean", "fraction of cells where both models exceed 0.1 rad as a secondary shared-material-error criterion — addresses the sign-agreement-with-negligible-student-error scenario"]
+```
