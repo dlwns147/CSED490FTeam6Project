@@ -44,3 +44,8 @@ None new. The unit for the paired rows is the task (10 tasks), as the prereg's w
 
 ## Cleanup
 Deleted: scratch partial-coverage test copy (scratchpad `pt/`, ~4 MB). Left on purpose: `results/ref_g363/` (3.8 MB, the audit needs it).
+
+## PI close (2026-12-12)
+- Verdict: PROMOTE (audit_2 pass; audit_1 failed for missing BCall reference rows, recovered by exec_a1). Scope (audit_2): pi0.5 higher named-first-lift and named-placement than frozen BCall on the equally weighted pair of crossed layouts, 10 LIBERO-Object tasks, 5 pinned resets, one rollout seed; neither layout alone clears zero; BC-TurboVLA no positive advantage; retention and grounding attribution open for both.
+- Audit 1 finding 1: rerun (reference rows recovered, scorer rejects partial coverage, same intervals). Audit 2 finding 1: caveat — retention gates unmet for both (lower bounds -6, -10 pp); the competence figure is not regenerated and must not be cited as showing retention.
+- Against published work: not comparable (LeRobot pi0.5 Object 99.0 vs ours 98.0; TurboVLA 99.8 vs 96.0; different execution / delay / reset panels).

@@ -12,7 +12,7 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
   - E-0028 ABANDONED 12-12 (review_1: open-loop first-chunk heading has no target-independent reference; question kept by E-0027). gs09 6-7 freed -> E-0027 full run.
 - Idle by choice (12-12 08:35): gs09 0-3 and Slurm have no gated work; filler is not run (E-0027 kept on its checked GPUs 6-7).
 - Setup done 12-12 07:06: gs09 and Slurm both hold the same assets (core, pi0.5 weights, baselines, huggingface/local, LIBERO env assets); stage tars deleted; gs11 fat image actquant:261212 removed (slim 261212slim + /NAS/SJ/actquant_261212.tar kept). turbo_ft (118 GB) not staged.
-- Records owed: E-0021 ran on gs11 (pi0.5 named first lift 0.22 vs BCall 0.05): audit_1 FAILED (BCall reference rows g363 not retained -> unscorable) -> exec_a1 recovered g363 (150/150 keys matched; same intervals pi0.5 +17 [+4,+33] lift, +10 [+2,+19] place; retention gate unmet for both) -> audit_2 running. E-0025 blocked -> board after E-0029. Kit 39a5eb1 applied 12-12 06:25 (slots cap 16/8 per project, cost.py, method-contest gate rules); Codex window 75% of 7 d, +0.5%/h -> full in ~45 h, resets 12-16 04:30: ration Codex to launch checks and audits of running work; no new scout batch until E-0029 ends (its baseline is the batch's new input).
+- Records owed: E-0025 blocked -> board after E-0029. Kit 39a5eb1 applied 12-12 06:25 (slots cap 16/8 per project, cost.py, method-contest gate rules); Codex window 75% of 7 d, +0.5%/h -> full in ~45 h, resets 12-16 04:30: ration Codex to launch checks and audits of running work; no new scout batch until E-0029 ends (its baseline is the batch's new input).
 - Open decisions: Q-002 E-0005/E-0009 audited?, Q-003 publish kit code in the public repo, Q-004 confirm theses + CHARTER 2b / Contributions.
 
 ## Standing
@@ -36,6 +36,7 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 6. E-0023 selector-score reconstruction (audit failed); E-0022 cancelled.
 
 ## Recent
+- 2026-12-12 E-0021 PROMOTE (audit_2 pass): crossed Object, pi0.5 vs BCall named first lift +17 pp [+4,+33], placement +10 [+2,+19]; TurboVLA -5 [-15,0]; C-0026 observed. Name grounding is a real student gap vs the teacher, not a teacher-inherited one.
 - 2026-12-12 E-0024 HOLD (audit pass): sim Robot-init pose penalty 0.00 pp [-10.26, +8.70], 28 cells, 8 vs 8 rescues; mechanism unqualified. E-0028 abandoned (no target-independent heading reference).
 - 2026-12-12 D-011: PI moved from GS11 to the cluster login node; GPUs gs09 + Slurm RTX3090 (<= 8); kit 563c2e4 -> 11ecda5.
 - 2026-12-07 migrated rloop engine -> kit 563c2e4 (engine in reference/engine/, history in archive/engine/).

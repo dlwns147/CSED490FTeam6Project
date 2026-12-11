@@ -1,13 +1,14 @@
 # project — history
 
-Updated 2026-12-12 08:10 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-12 08:53 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 30 · closed 2 (abandoned 1, hold 1) · running jobs 13 · measured GPU-h 29.3 · claims 52 · graveyard 14 · open decisions 4
+Experiments 30 · closed 3 (abandoned 1, hold 1, promote 1) · running jobs 12 · measured GPU-h 29.3 · claims 52 · graveyard 14 · open decisions 4
 
 ## Decisions (newest first)
 
 | Date | Experiment | Outcome | Computed / auditor | Note |
 |---|---|---|---|---|
+| 2026-12-12T08:53 | [E-0021](experiments/E-0021/) | **promote** | none / promote | pi0.5 named first lift +17 [+4,+33], placement +10 [+2,+19] vs BCall (paired, task bootstrap); TurboVLA -5 [-15,0]; BCall's 5/100 all from one task; 5 tasks 0 … |
 | 2026-12-12T08:10 | [E-0024](experiments/E-0024/) | **hold** | none / hold | sim pose penalty 0.00 pp [-10.26, +8.70] on 28 Robot-init cells, 8 vs 8 discordances; no row qualifies; mechanism counts unqualified (one-task bound); shared d… |
 | 2026-12-12T06:16 | [E-0028](experiments/E-0028/) | **abandoned** |  /  | open-loop first-chunk heading has no target-independent reference: geometric target voids on curved approaches (smoke teacher nominal 0.31 rad); own-endpoint r… |
 
@@ -23,12 +24,11 @@ Experiments 30 · closed 2 (abandoned 1, hold 1) · running jobs 13 · measured 
 |---|---|---|---|---|---|---|---|---|---|
 | [E-0030](experiments/E-0030/) | Preregistration — Blinded human text-only command recovery | (question) On held-out paraphrases, can blinded human reade… |  | – | ✓ | – | – | – | 0 |
 | [E-0029](experiments/E-0029/) | Preregistration — E-0029: does the paraphrase-trained head (E-0019) k… |  |  | – | ✓ | – | – | – | 2 (1 running) |
-| [E-0027](experiments/E-0027/) | Preregistration — E-0045: Teacher behavioral overlap and nominal-star… | (metrics) teacher_failure_rate_on_board_failures, teacher_v… |  | – | ✓ | ready | – | – | 11 (5 running) |
+| [E-0027](experiments/E-0027/) | Preregistration — E-0045: Teacher behavioral overlap and nominal-star… | (metrics) teacher_failure_rate_on_board_failures, teacher_v… |  | – | ✓ | ready | – | – | 13 (4 running) |
 | [E-0026](experiments/E-0026/) | Preregistration — Image-assisted reader panel on ambiguous subset (E-… | (metrics) delta_U_image_minus_U_fresh_text, fraction_resolv… |  | – | ✓ | – | – | – | 0 |
 | [E-0025](experiments/E-0025/) | Preregistration — Repeat Robot-init and Language on the Pi | (question) Does Robot-init reproducibly finish below Langua… |  | – | ✓ | – | – | ? | 3 |
 | [E-0023](experiments/E-0023/) | Preregistration — Reconstruct historical selector scores | (question) Did a traceable mismatch in the source command, … |  | – | ✓ | – | – | ? | 9 |
 | [E-0022](experiments/E-0022/) | Preregistration — Does student steering weaken away from expert examp… | (question) At matched approach geometry and history, does s… |  | – | ✓ | – | – | ? | 0 |
-| [E-0021](experiments/E-0021/) | Preregistration — Which policies lift and place the named object? | (question) Which tested policies show a named-first-lift or… |  | – | ✓ | – | – | – | 4 |
 | [E-0020](experiments/E-0020/) | Preregistration — Does the object name steer the first moving command? | (question) At the first eligible moving replan, how often d… |  | – | ✓ | ready | – | – | 15 (6 running) |
 | [E-0019](experiments/E-0019/) | Preregistration — E-0019: policy-side paraphrase training on Spatial … |  |  | – | ✓ | – | – | – | 4 |
 | [E-0018](experiments/E-0018/) | Preregistration — E-0018: which off-board instruction canonicalizer i… |  |  | – | ✓ | – | – | – | 3 |
@@ -80,7 +80,6 @@ Experiments 30 · closed 2 (abandoned 1, hold 1) · running jobs 13 · measured 
 | C-0029 | problem | observed | not gated | Is the paraphrase command identifiable from text alone |
 | C-0028 | question | open | not gated | Do board and sim disagree reproducibly per cell |
 | C-0027 | problem | observed | not gated | Robot-init is the weakest observed board family |
-| C-0026 | question | open | not gated | Teacher and 216M baseline on crossed cells unmeasured |
 | C-0025 | question | open | not gated | Does the name still steer after motion starts |
 | C-0024 | problem | observed | not gated | Reset-plan gate can pass with closed-loop failure |
 | C-0023 | solution | hypothesized | not gated | Collect one DAgger round of student trajectories and relabel the first eligible pre-close replan with the dec… |
@@ -100,9 +99,9 @@ Graveyard entries with a revive condition (check whether it is now met): G-0001 
 
 **hypothesized** (33): C-0019 Factorize each pre-close reach: supervise its planar heading (target …; C-0021 A specified slot-position penalty may improve behavioral prompt-direc…; C-0023 Collect one DAgger round of student trajectories and relabel the firs…; C-0031 Scene facts resolve ambiguous references; C-0032 Similarity scoring misses encoded command distinctions; C-0033 Equivalent object descriptions disrupt command selection; C-0034 Selectors confuse spatial relational roles; C-0035 Paraphrases omit a distinguishing scene detail; C-0036 Record mismatches inflate command-selection errors; C-0037 Opening-command error from unfamiliar start; C-0038 Arm-posture kinematic execution limit; C-0039 Training-init coverage gap (OOD start); C-0040 Shared base-task difficulty confound; C-0041 Episode-horizon exhaustion (eval artifact); C-0042 Single-run family-ranking variance; C-0043 Teacher-inherited behaviour under init shift; C-0044 12M capacity or int8 precision limit; C-0045 Destination-directed transport stall after lift; C-0046 Grasp slip during carry; C-0047 Premature release outside valid region; C-0048 Wrong-object lift miscounted as post-lift failure; C-0049 Success-detector false negative on valid placement; C-0050 Run variation explains Spatial disagreements; C-0051 Execution timing changes Spatial outcomes; C-0052 Deployed inference changes consequential commands
 
-**observed** (6): C-0002 The deployed Object heads do not follow the object name when names an…; C-0010 Harness bug (fixed 2026-12-02): SAME_STEP auto-reset advanced LiberoE…; C-0018 With episode-correct history, the motor-retaining mixture (25% decorr…; C-0024 Reset-plan gate can pass with closed-loop failure; C-0027 Robot-init is the weakest observed board family; C-0029 Is the paraphrase command identifiable from text alone
+**observed** (7): C-0002 The deployed Object heads do not follow the object name when names an…; C-0010 Harness bug (fixed 2026-12-02): SAME_STEP auto-reset advanced LiberoE…; C-0018 With episode-correct history, the motor-retaining mixture (25% decorr…; C-0024 Reset-plan gate can pass with closed-loop failure; C-0026 Teacher and 216M baseline on crossed cells unmeasured; C-0027 Robot-init is the weakest observed board family; C-0029 Is the paraphrase command identifiable from text alone
 
-**open** (7): C-0008 Does BC-adapted TurboVLA (216M, Pi CPU, deployment timing) beat or ma…; C-0020 On common held-out pre-close states, does the decorrelated donor supp…; C-0022 At fixed reset mass and total expert share, how does redistributing l…; C-0025 Does the name still steer after motion starts; C-0026 Teacher and 216M baseline on crossed cells unmeasured; C-0028 Do board and sim disagree reproducibly per cell; C-0030 Why the 2-step belt delay costs 9-11 points
+**open** (6): C-0008 Does BC-adapted TurboVLA (216M, Pi CPU, deployment timing) beat or ma…; C-0020 On common held-out pre-close states, does the decorrelated donor supp…; C-0022 At fixed reset mass and total expert share, how does redistributing l…; C-0025 Does the name still steer after motion starts; C-0028 Do board and sim disagree reproducibly per cell; C-0030 Why the 2-step belt delay costs 9-11 points
 
 ## Scout batches and the value gate
 
@@ -137,7 +136,7 @@ Last 30 batches: 1 gate verdicts, 0 PASS, 0 candidates the two gates split on, 0
 | [E-0024](experiments/E-0024/) | Preregistration — Paired nominal and perturbed starts | hold | none | pass (hold) | 6.60 |
 | [E-0023](experiments/E-0023/) | Preregistration — Reconstruct historical selector scores | – | – | ? | 0.00 |
 | [E-0022](experiments/E-0022/) | Preregistration — Does student steering weaken away from expert examples? | – | – | ? | 0.00 |
-| [E-0021](experiments/E-0021/) | Preregistration — Which policies lift and place the named object? | – | – | – | 2.27 |
+| [E-0021](experiments/E-0021/) | Preregistration — Which policies lift and place the named object? | promote | – | pass (promote) | 2.27 |
 | [E-0020](experiments/E-0020/) | Preregistration — Does the object name steer the first moving command? | – | – | – | 0.52 |
 | [E-0019](experiments/E-0019/) | Preregistration — E-0019: policy-side paraphrase training on Spatial (Codex rou… | – | – | – | 3.06 |
 | [E-0018](experiments/E-0018/) | Preregistration — E-0018: which off-board instruction canonicalizer is accurate… | – | – | – | 0.02 |

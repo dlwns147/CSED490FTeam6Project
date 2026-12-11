@@ -25,7 +25,7 @@
 - C-0023 · hypothesized ·  · 
 - C-0024 · observed ·  · 
 - C-0025 · open ·  · 
-- C-0026 · open ·  · 
+- C-0026 · observed ·  · 
 - C-0027 · observed ·  · 
 - C-0028 · open ·  · 
 - C-0029 · observed ·  · 
