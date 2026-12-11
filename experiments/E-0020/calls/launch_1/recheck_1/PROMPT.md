@@ -1,0 +1,3 @@
+# Recheck 1 of the E-0020 pre-launch check
+exec_3 applied issues 2-8 of your check (launch_1.md); issue 1 (prereg marker) is overridden by the PI (decisions.jsonl D-PI-261212-1): do not raise it. Changed: recheck_1/code.diff; packet code/ and results/smoke/ updated (3-episode smoke on both layouts; 27 planted tests; finalize.sh exits 2 by design on the 3-episode smoke because the panel check requires 100). New hash b71e0e96b2b2aa4836a7e990bd8fe4e8662ea29ef8597eef04d975b4f03290e5.
+Check each raised issue and every changed function; do not re-trace unchanged code. Same launch block with ok_to_launch and the hash.

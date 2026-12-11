@@ -5,6 +5,12 @@
       "n_episodes": 50,
       "n_eligible_record_ok": 50,
       "n_tasks": 10,
+      "panel": {
+        "ok": true,
+        "duplicates": [],
+        "missing": [],
+        "extra": []
+      },
       "excl_no_moving_replan": 0,
       "excl_moving_but_bearing_lt15": 0,
       "excl_record_failed": 0,
@@ -36,6 +42,14 @@
         8,
         9
       ],
+      "closure_truncated_moving": [
+        0.0,
+        [
+          0.0,
+          0.0
+        ],
+        10
+      ],
       "episodes_per_task": {
         "0": 5,
         "1": 5,
@@ -48,8 +62,58 @@
         "8": 5,
         "9": 5
       },
+      "reset_pairs_failed": [],
+      "paired_comparison_open": false,
+      "reset_switch_1act": [
+        1.0,
+        [
+          1.0,
+          1.0
+        ],
+        10
+      ],
+      "reset_switch_8act": [
+        1.0,
+        [
+          1.0,
+          1.0
+        ],
+        10
+      ],
+      "moving_minus_reset_1act": [
+        0.0,
+        [
+          0.0,
+          0.0
+        ],
+        10
+      ],
+      "moving_minus_reset_8act": [
+        0.0,
+        [
+          0.0,
+          0.0
+        ],
+        10
+      ],
+      "reset_closure_truncated": [
+        0.0,
+        [
+          0.0,
+          0.0
+        ],
+        10
+      ],
       "n_last_record_ok": 50,
       "last_switch_1act": [
+        1.0,
+        [
+          1.0,
+          1.0
+        ],
+        10
+      ],
+      "last_switch_8act": [
         1.0,
         [
           1.0,
@@ -96,6 +160,13 @@
       "decisions_per_episode": {
         "1": 50
       },
+      "per_decision_index": {
+        "1": {
+          "n_episodes": 50,
+          "n_tasks": 10,
+          "mean_switch": 1.0
+        }
+      },
       "horizon_trend_by_J": {},
       "complete_panel": true
     },
@@ -104,12 +175,320 @@
       "n_episodes": 0,
       "n_eligible_record_ok": 0,
       "n_tasks": 0,
+      "panel": {
+        "ok": false,
+        "duplicates": [],
+        "missing": [
+          [
+            "s1A",
+            0,
+            60,
+            9500
+          ],
+          [
+            "s1A",
+            0,
+            61,
+            9500
+          ],
+          [
+            "s1A",
+            0,
+            62,
+            9500
+          ],
+          [
+            "s1A",
+            0,
+            63,
+            9500
+          ],
+          [
+            "s1A",
+            0,
+            64,
+            9500
+          ],
+          [
+            "s1A",
+            1,
+            60,
+            9500
+          ],
+          [
+            "s1A",
+            1,
+            61,
+            9500
+          ],
+          [
+            "s1A",
+            1,
+            62,
+            9500
+          ],
+          [
+            "s1A",
+            1,
+            63,
+            9500
+          ],
+          [
+            "s1A",
+            1,
+            64,
+            9500
+          ],
+          [
+            "s1A",
+            2,
+            60,
+            9500
+          ],
+          [
+            "s1A",
+            2,
+            61,
+            9500
+          ],
+          [
+            "s1A",
+            2,
+            62,
+            9500
+          ],
+          [
+            "s1A",
+            2,
+            63,
+            9500
+          ],
+          [
+            "s1A",
+            2,
+            64,
+            9500
+          ],
+          [
+            "s1A",
+            3,
+            60,
+            9500
+          ],
+          [
+            "s1A",
+            3,
+            61,
+            9500
+          ],
+          [
+            "s1A",
+            3,
+            62,
+            9500
+          ],
+          [
+            "s1A",
+            3,
+            63,
+            9500
+          ],
+          [
+            "s1A",
+            3,
+            64,
+            9500
+          ],
+          [
+            "s1A",
+            4,
+            60,
+            9500
+          ],
+          [
+            "s1A",
+            4,
+            61,
+            9500
+          ],
+          [
+            "s1A",
+            4,
+            62,
+            9500
+          ],
+          [
+            "s1A",
+            4,
+            63,
+            9500
+          ],
+          [
+            "s1A",
+            4,
+            64,
+            9500
+          ],
+          [
+            "s1A",
+            5,
+            60,
+            9500
+          ],
+          [
+            "s1A",
+            5,
+            61,
+            9500
+          ],
+          [
+            "s1A",
+            5,
+            62,
+            9500
+          ],
+          [
+            "s1A",
+            5,
+            63,
+            9500
+          ],
+          [
+            "s1A",
+            5,
+            64,
+            9500
+          ],
+          [
+            "s1A",
+            6,
+            60,
+            9500
+          ],
+          [
+            "s1A",
+            6,
+            61,
+            9500
+          ],
+          [
+            "s1A",
+            6,
+            62,
+            9500
+          ],
+          [
+            "s1A",
+            6,
+            63,
+            9500
+          ],
+          [
+            "s1A",
+            6,
+            64,
+            9500
+          ],
+          [
+            "s1A",
+            7,
+            60,
+            9500
+          ],
+          [
+            "s1A",
+            7,
+            61,
+            9500
+          ],
+          [
+            "s1A",
+            7,
+            62,
+            9500
+          ],
+          [
+            "s1A",
+            7,
+            63,
+            9500
+          ],
+          [
+            "s1A",
+            7,
+            64,
+            9500
+          ],
+          [
+            "s1A",
+            8,
+            60,
+            9500
+          ],
+          [
+            "s1A",
+            8,
+            61,
+            9500
+          ],
+          [
+            "s1A",
+            8,
+            62,
+            9500
+          ],
+          [
+            "s1A",
+            8,
+            63,
+            9500
+          ],
+          [
+            "s1A",
+            8,
+            64,
+            9500
+          ],
+          [
+            "s1A",
+            9,
+            60,
+            9500
+          ],
+          [
+            "s1A",
+            9,
+            61,
+            9500
+          ],
+          [
+            "s1A",
+            9,
+            62,
+            9500
+          ],
+          [
+            "s1A",
+            9,
+            63,
+            9500
+          ],
+          [
+            "s1A",
+            9,
+            64,
+            9500
+          ]
+        ],
+        "extra": []
+      },
       "excl_no_moving_replan": 0,
       "excl_moving_but_bearing_lt15": 0,
       "excl_record_failed": 0,
       "switch_1act": null,
       "switch_8act": null,
       "tasks_with_eligible": [],
+      "closure_truncated_moving": null,
       "episodes_per_task": {
         "0": 0,
         "1": 0,
@@ -122,13 +501,28 @@
         "8": 0,
         "9": 0
       },
+      "reset_pairs_failed": [],
+      "paired_comparison_open": false,
+      "reset_switch_1act": null,
+      "reset_switch_8act": null,
+      "moving_minus_reset_1act": null,
+      "moving_minus_reset_8act": null,
+      "reset_closure_truncated": null,
       "n_last_record_ok": 0,
       "last_switch_1act": null,
+      "last_switch_8act": null,
       "last_minus_first": null,
       "last_minus_reset": null,
       "first_equals_last": null,
       "last_horizon_tasks": [],
       "decisions_per_episode": {},
+      "per_decision_index": {
+        "1": {
+          "n_episodes": 0,
+          "n_tasks": 0,
+          "mean_switch": null
+        }
+      },
       "horizon_trend_by_J": {},
       "complete_panel": false
     }
@@ -145,6 +539,49 @@
       ],
       "expert_qualifies": true,
       "action": "above 0.50: record majority steering (C-0025)",
+      "interval_8act": [
+        1.0,
+        [
+          1.0,
+          1.0
+        ],
+        10
+      ],
+      "expert_qualifies_8act": true,
+      "action_8act": "above 0.50: record majority steering",
+      "reset_interval_1act": [
+        1.0,
+        [
+          1.0,
+          1.0
+        ],
+        10
+      ],
+      "reset_interval_8act": [
+        1.0,
+        [
+          1.0,
+          1.0
+        ],
+        10
+      ],
+      "moving_minus_reset_1act": [
+        0.0,
+        [
+          0.0,
+          0.0
+        ],
+        10
+      ],
+      "moving_minus_reset_8act": [
+        0.0,
+        [
+          0.0,
+          0.0
+        ],
+        10
+      ],
+      "paired_comparison_open": false,
       "last_interval": [
         1.0,
         [
@@ -154,16 +591,41 @@
         10
       ],
       "last_expert_qualifies": true,
-      "last_action": "above 0.50: majority steering at the last pre-close decision"
+      "last_action": "above 0.50: record majority steering at the last pre-close decision",
+      "last_interval_8act": [
+        1.0,
+        [
+          1.0,
+          1.0
+        ],
+        10
+      ],
+      "last_expert_qualifies_8act": true,
+      "last_action_8act": "above 0.50: record majority steering at the last pre-close decision"
     },
     "decorrelated_layout1": {
       "interval": null,
-      "expert_qualifies": true,
+      "expert_qualifies": null,
       "action": "open: no eligible record",
+      "interval_8act": null,
+      "expert_qualifies_8act": null,
+      "action_8act": "open: no eligible 8-action record",
+      "reset_interval_1act": null,
+      "reset_interval_8act": null,
+      "moving_minus_reset_1act": null,
+      "moving_minus_reset_8act": null,
+      "paired_comparison_open": false,
       "last_interval": null,
-      "last_expert_qualifies": true,
-      "last_action": "open: no eligible last-decision record"
+      "last_expert_qualifies": null,
+      "last_action": "open: no eligible last-decision record",
+      "last_interval_8act": null,
+      "last_expert_qualifies_8act": null,
+      "last_action_8act": "open: no eligible last-decision 8-action record"
     }
   },
-  "problems": []
+  "problems": [
+    "decorrelated_layout1: panel key set invalid: duplicates [] missing 50 extra 0",
+    "decorrelated_layout1: expert gate (np) was not run on exactly the learner's restored decisions (expert 50 states, learner 0; only in expert [('s1A', 0, 0), ('s1A', 0, 1), ('s1A', 0, 2)], only in learner [])",
+    "decorrelated_layout1: expert gate (nl) was not run on exactly the learner's restored decisions (expert 50 states, learner 0; only in expert [('s1A', 0, 0), ('s1A', 0, 1), ('s1A', 0, 2)], only in learner [])"
+  ]
 }

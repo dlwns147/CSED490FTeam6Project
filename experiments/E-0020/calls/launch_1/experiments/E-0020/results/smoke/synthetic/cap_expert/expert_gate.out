@@ -1,0 +1,5 @@
+sidecar states: 16
+decorrelated_layout0 (s0B): expert single-prompt hit H=[1.0, [1.0, 1.0], 8]  paired switch=[1.0, [1.0, 1.0], 8]  (8-act H=[1.0, [1.0, 1.0], 8] switch=[1.0, [1.0, 1.0], 8])  tasks=8  QUALIFIES=True (8-act True)
+decorrelated_layout1 (s1A): expert single-prompt hit H=[1.0, [1.0, 1.0], 8]  paired switch=[1.0, [1.0, 1.0], 8]  (8-act H=[1.0, [1.0, 1.0], 8] switch=[1.0, [1.0, 1.0], 8])  tasks=8  QUALIFIES=True (8-act True)
+EXPERT HORIZON QUALIFIES (both layouts): True
+wrote experiments/E-0020/results/smoke/synthetic/cap_expert/expert_gate.json

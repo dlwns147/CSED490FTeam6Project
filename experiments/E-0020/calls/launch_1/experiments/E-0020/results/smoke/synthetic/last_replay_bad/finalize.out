@@ -5,6 +5,12 @@
    "n_episodes": 50,
    "n_eligible_record_ok": 50,
    "n_tasks": 10,
+   "panel": {
+    "ok": true,
+    "duplicates": [],
+    "missing": [],
+    "extra": []
+   },
    "excl_no_moving_replan": 0,
    "excl_moving_but_bearing_lt15": 0,
    "excl_record_failed": 0,
@@ -36,6 +42,14 @@
     8,
     9
    ],
+   "closure_truncated_moving": [
+    0.0,
+    [
+     0.0,
+     0.0
+    ],
+    10
+   ],
    "episodes_per_task": {
     "0": 5,
     "1": 5,
@@ -48,14 +62,64 @@
     "8": 5,
     "9": 5
    },
+   "reset_pairs_failed": [],
+   "paired_comparison_open": false,
+   "reset_switch_1act": [
+    1.0,
+    [
+     1.0,
+     1.0
+    ],
+    10
+   ],
+   "reset_switch_8act": [
+    1.0,
+    [
+     1.0,
+     1.0
+    ],
+    10
+   ],
+   "moving_minus_reset_1act": [
+    0.0,
+    [
+     0.0,
+     0.0
+    ],
+    10
+   ],
+   "moving_minus_reset_8act": [
+    0.0,
+    [
+     0.0,
+     0.0
+    ],
+    10
+   ],
+   "reset_closure_truncated": [
+    0.0,
+    [
+     0.0,
+     0.0
+    ],
+    10
+   ],
    "n_last_record_ok": 0,
    "last_switch_1act": null,
+   "last_switch_8act": null,
    "last_minus_first": null,
    "last_minus_reset": null,
    "first_equals_last": null,
    "last_horizon_tasks": [],
    "decisions_per_episode": {
     "1": 50
+   },
+   "per_decision_index": {
+    "1": {
+     "n_episodes": 50,
+     "n_tasks": 10,
+     "mean_switch": 1.0
+    }
    },
    "horizon_trend_by_J": {},
    "complete_panel": true
@@ -65,6 +129,12 @@
    "n_episodes": 50,
    "n_eligible_record_ok": 50,
    "n_tasks": 10,
+   "panel": {
+    "ok": true,
+    "duplicates": [],
+    "missing": [],
+    "extra": []
+   },
    "excl_no_moving_replan": 0,
    "excl_moving_but_bearing_lt15": 0,
    "excl_record_failed": 0,
@@ -96,6 +166,14 @@
     8,
     9
    ],
+   "closure_truncated_moving": [
+    0.0,
+    [
+     0.0,
+     0.0
+    ],
+    10
+   ],
    "episodes_per_task": {
     "0": 5,
     "1": 5,
@@ -108,8 +186,58 @@
     "8": 5,
     "9": 5
    },
+   "reset_pairs_failed": [],
+   "paired_comparison_open": false,
+   "reset_switch_1act": [
+    1.0,
+    [
+     1.0,
+     1.0
+    ],
+    10
+   ],
+   "reset_switch_8act": [
+    1.0,
+    [
+     1.0,
+     1.0
+    ],
+    10
+   ],
+   "moving_minus_reset_1act": [
+    0.0,
+    [
+     0.0,
+     0.0
+    ],
+    10
+   ],
+   "moving_minus_reset_8act": [
+    0.0,
+    [
+     0.0,
+     0.0
+    ],
+    10
+   ],
+   "reset_closure_truncated": [
+    0.0,
+    [
+     0.0,
+     0.0
+    ],
+    10
+   ],
    "n_last_record_ok": 50,
    "last_switch_1act": [
+    1.0,
+    [
+     1.0,
+     1.0
+    ],
+    10
+   ],
+   "last_switch_8act": [
     1.0,
     [
      1.0,
@@ -156,6 +284,13 @@
    "decisions_per_episode": {
     "1": 50
    },
+   "per_decision_index": {
+    "1": {
+     "n_episodes": 50,
+     "n_tasks": 10,
+     "mean_switch": 1.0
+    }
+   },
    "horizon_trend_by_J": {},
    "complete_panel": true
   }
@@ -172,9 +307,55 @@
    ],
    "expert_qualifies": true,
    "action": "above 0.50: record majority steering (C-0025)",
+   "interval_8act": [
+    1.0,
+    [
+     1.0,
+     1.0
+    ],
+    10
+   ],
+   "expert_qualifies_8act": true,
+   "action_8act": "above 0.50: record majority steering",
+   "reset_interval_1act": [
+    1.0,
+    [
+     1.0,
+     1.0
+    ],
+    10
+   ],
+   "reset_interval_8act": [
+    1.0,
+    [
+     1.0,
+     1.0
+    ],
+    10
+   ],
+   "moving_minus_reset_1act": [
+    0.0,
+    [
+     0.0,
+     0.0
+    ],
+    10
+   ],
+   "moving_minus_reset_8act": [
+    0.0,
+    [
+     0.0,
+     0.0
+    ],
+    10
+   ],
+   "paired_comparison_open": false,
    "last_interval": null,
-   "last_expert_qualifies": true,
-   "last_action": "open: no eligible last-decision record"
+   "last_expert_qualifies": null,
+   "last_action": "open: no eligible last-decision record",
+   "last_interval_8act": null,
+   "last_expert_qualifies_8act": null,
+   "last_action_8act": "open: no eligible last-decision 8-action record"
   },
   "decorrelated_layout1": {
    "interval": [
@@ -187,6 +368,49 @@
    ],
    "expert_qualifies": true,
    "action": "above 0.50: record majority steering (C-0025)",
+   "interval_8act": [
+    1.0,
+    [
+     1.0,
+     1.0
+    ],
+    10
+   ],
+   "expert_qualifies_8act": true,
+   "action_8act": "above 0.50: record majority steering",
+   "reset_interval_1act": [
+    1.0,
+    [
+     1.0,
+     1.0
+    ],
+    10
+   ],
+   "reset_interval_8act": [
+    1.0,
+    [
+     1.0,
+     1.0
+    ],
+    10
+   ],
+   "moving_minus_reset_1act": [
+    0.0,
+    [
+     0.0,
+     0.0
+    ],
+    10
+   ],
+   "moving_minus_reset_8act": [
+    0.0,
+    [
+     0.0,
+     0.0
+    ],
+    10
+   ],
+   "paired_comparison_open": false,
    "last_interval": [
     1.0,
     [
@@ -196,60 +420,71 @@
     10
    ],
    "last_expert_qualifies": true,
-   "last_action": "above 0.50: majority steering at the last pre-close decision"
+   "last_action": "above 0.50: record majority steering at the last pre-close decision",
+   "last_interval_8act": [
+    1.0,
+    [
+     1.0,
+     1.0
+    ],
+    10
+   ],
+   "last_expert_qualifies_8act": true,
+   "last_action_8act": "above 0.50: record majority steering at the last pre-close decision"
   }
  },
  "problems": [
-  "decorrelated_layout0 task 0 ep 0: LAST-decision record check failed {'cell': 's0B', 'task': 0, 'ep': 0, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm': 0.0009999999999998899, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'sidecar_ok': True, 'record_ok': False}",
-  "decorrelated_layout0 task 0 ep 1: LAST-decision record check failed {'cell': 's0B', 'task': 0, 'ep': 1, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm': 0.0009999999999998899, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'sidecar_ok': True, 'record_ok': False}",
-  "decorrelated_layout0 task 0 ep 2: LAST-decision record check failed {'cell': 's0B', 'task': 0, 'ep': 2, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm': 0.0009999999999998899, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'sidecar_ok': True, 'record_ok': False}",
-  "decorrelated_layout0 task 0 ep 3: LAST-decision record check failed {'cell': 's0B', 'task': 0, 'ep': 3, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm': 0.0009999999999998899, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'sidecar_ok': True, 'record_ok': False}",
-  "decorrelated_layout0 task 0 ep 4: LAST-decision record check failed {'cell': 's0B', 'task': 0, 'ep': 4, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm': 0.0009999999999998899, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'sidecar_ok': True, 'record_ok': False}",
-  "decorrelated_layout0 task 1 ep 0: LAST-decision record check failed {'cell': 's0B', 'task': 1, 'ep': 0, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm': 0.0009999999999998899, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'sidecar_ok': True, 'record_ok': False}",
-  "decorrelated_layout0 task 1 ep 1: LAST-decision record check failed {'cell': 's0B', 'task': 1, 'ep': 1, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm': 0.0009999999999998899, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'sidecar_ok': True, 'record_ok': False}",
-  "decorrelated_layout0 task 1 ep 2: LAST-decision record check failed {'cell': 's0B', 'task': 1, 'ep': 2, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm': 0.0009999999999998899, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'sidecar_ok': True, 'record_ok': False}",
-  "decorrelated_layout0 task 1 ep 3: LAST-decision record check failed {'cell': 's0B', 'task': 1, 'ep': 3, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm': 0.0009999999999998899, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'sidecar_ok': True, 'record_ok': False}",
-  "decorrelated_layout0 task 1 ep 4: LAST-decision record check failed {'cell': 's0B', 'task': 1, 'ep': 4, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm': 0.0009999999999998899, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'sidecar_ok': True, 'record_ok': False}",
-  "decorrelated_layout0 task 2 ep 0: LAST-decision record check failed {'cell': 's0B', 'task': 2, 'ep': 0, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm': 0.0009999999999998899, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'sidecar_ok': True, 'record_ok': False}",
-  "decorrelated_layout0 task 2 ep 1: LAST-decision record check failed {'cell': 's0B', 'task': 2, 'ep': 1, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm': 0.0009999999999998899, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'sidecar_ok': True, 'record_ok': False}",
-  "decorrelated_layout0 task 2 ep 2: LAST-decision record check failed {'cell': 's0B', 'task': 2, 'ep': 2, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm': 0.0009999999999998899, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'sidecar_ok': True, 'record_ok': False}",
-  "decorrelated_layout0 task 2 ep 3: LAST-decision record check failed {'cell': 's0B', 'task': 2, 'ep': 3, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm': 0.0009999999999998899, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'sidecar_ok': True, 'record_ok': False}",
-  "decorrelated_layout0 task 2 ep 4: LAST-decision record check failed {'cell': 's0B', 'task': 2, 'ep': 4, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm': 0.0009999999999998899, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'sidecar_ok': True, 'record_ok': False}",
-  "decorrelated_layout0 task 3 ep 0: LAST-decision record check failed {'cell': 's0B', 'task': 3, 'ep': 0, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm': 0.0009999999999998899, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'sidecar_ok': True, 'record_ok': False}",
-  "decorrelated_layout0 task 3 ep 1: LAST-decision record check failed {'cell': 's0B', 'task': 3, 'ep': 1, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm': 0.0009999999999998899, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'sidecar_ok': True, 'record_ok': False}",
-  "decorrelated_layout0 task 3 ep 2: LAST-decision record check failed {'cell': 's0B', 'task': 3, 'ep': 2, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm': 0.0009999999999998899, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'sidecar_ok': True, 'record_ok': False}",
-  "decorrelated_layout0 task 3 ep 3: LAST-decision record check failed {'cell': 's0B', 'task': 3, 'ep': 3, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm': 0.0009999999999998899, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'sidecar_ok': True, 'record_ok': False}",
-  "decorrelated_layout0 task 3 ep 4: LAST-decision record check failed {'cell': 's0B', 'task': 3, 'ep': 4, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm': 0.0009999999999998899, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'sidecar_ok': True, 'record_ok': False}",
-  "decorrelated_layout0 task 4 ep 0: LAST-decision record check failed {'cell': 's0B', 'task': 4, 'ep': 0, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm': 0.0009999999999998899, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'sidecar_ok': True, 'record_ok': False}",
-  "decorrelated_layout0 task 4 ep 1: LAST-decision record check failed {'cell': 's0B', 'task': 4, 'ep': 1, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm': 0.0009999999999998899, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'sidecar_ok': True, 'record_ok': False}",
-  "decorrelated_layout0 task 4 ep 2: LAST-decision record check failed {'cell': 's0B', 'task': 4, 'ep': 2, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm': 0.0009999999999998899, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'sidecar_ok': True, 'record_ok': False}",
-  "decorrelated_layout0 task 4 ep 3: LAST-decision record check failed {'cell': 's0B', 'task': 4, 'ep': 3, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm': 0.0009999999999998899, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'sidecar_ok': True, 'record_ok': False}",
-  "decorrelated_layout0 task 4 ep 4: LAST-decision record check failed {'cell': 's0B', 'task': 4, 'ep': 4, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm': 0.0009999999999998899, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'sidecar_ok': True, 'record_ok': False}",
-  "decorrelated_layout0 task 5 ep 0: LAST-decision record check failed {'cell': 's0B', 'task': 5, 'ep': 0, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm': 0.0009999999999998899, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'sidecar_ok': True, 'record_ok': False}",
-  "decorrelated_layout0 task 5 ep 1: LAST-decision record check failed {'cell': 's0B', 'task': 5, 'ep': 1, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm': 0.0009999999999998899, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'sidecar_ok': True, 'record_ok': False}",
-  "decorrelated_layout0 task 5 ep 2: LAST-decision record check failed {'cell': 's0B', 'task': 5, 'ep': 2, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm': 0.0009999999999998899, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'sidecar_ok': True, 'record_ok': False}",
-  "decorrelated_layout0 task 5 ep 3: LAST-decision record check failed {'cell': 's0B', 'task': 5, 'ep': 3, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm': 0.0009999999999998899, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'sidecar_ok': True, 'record_ok': False}",
-  "decorrelated_layout0 task 5 ep 4: LAST-decision record check failed {'cell': 's0B', 'task': 5, 'ep': 4, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm': 0.0009999999999998899, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'sidecar_ok': True, 'record_ok': False}",
-  "decorrelated_layout0 task 6 ep 0: LAST-decision record check failed {'cell': 's0B', 'task': 6, 'ep': 0, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm': 0.0009999999999998899, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'sidecar_ok': True, 'record_ok': False}",
-  "decorrelated_layout0 task 6 ep 1: LAST-decision record check failed {'cell': 's0B', 'task': 6, 'ep': 1, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm': 0.0009999999999998899, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'sidecar_ok': True, 'record_ok': False}",
-  "decorrelated_layout0 task 6 ep 2: LAST-decision record check failed {'cell': 's0B', 'task': 6, 'ep': 2, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm': 0.0009999999999998899, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'sidecar_ok': True, 'record_ok': False}",
-  "decorrelated_layout0 task 6 ep 3: LAST-decision record check failed {'cell': 's0B', 'task': 6, 'ep': 3, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm': 0.0009999999999998899, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'sidecar_ok': True, 'record_ok': False}",
-  "decorrelated_layout0 task 6 ep 4: LAST-decision record check failed {'cell': 's0B', 'task': 6, 'ep': 4, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm': 0.0009999999999998899, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'sidecar_ok': True, 'record_ok': False}",
-  "decorrelated_layout0 task 7 ep 0: LAST-decision record check failed {'cell': 's0B', 'task': 7, 'ep': 0, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm': 0.0009999999999998899, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'sidecar_ok': True, 'record_ok': False}",
-  "decorrelated_layout0 task 7 ep 1: LAST-decision record check failed {'cell': 's0B', 'task': 7, 'ep': 1, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm': 0.0009999999999998899, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'sidecar_ok': True, 'record_ok': False}",
-  "decorrelated_layout0 task 7 ep 2: LAST-decision record check failed {'cell': 's0B', 'task': 7, 'ep': 2, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm': 0.0009999999999998899, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'sidecar_ok': True, 'record_ok': False}",
-  "decorrelated_layout0 task 7 ep 3: LAST-decision record check failed {'cell': 's0B', 'task': 7, 'ep': 3, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm': 0.0009999999999998899, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'sidecar_ok': True, 'record_ok': False}",
-  "decorrelated_layout0 task 7 ep 4: LAST-decision record check failed {'cell': 's0B', 'task': 7, 'ep': 4, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm': 0.0009999999999998899, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'sidecar_ok': True, 'record_ok': False}",
-  "decorrelated_layout0 task 8 ep 0: LAST-decision record check failed {'cell': 's0B', 'task': 8, 'ep': 0, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm': 0.0009999999999998899, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'sidecar_ok': True, 'record_ok': False}",
-  "decorrelated_layout0 task 8 ep 1: LAST-decision record check failed {'cell': 's0B', 'task': 8, 'ep': 1, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm': 0.0009999999999998899, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'sidecar_ok': True, 'record_ok': False}",
-  "decorrelated_layout0 task 8 ep 2: LAST-decision record check failed {'cell': 's0B', 'task': 8, 'ep': 2, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm': 0.0009999999999998899, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'sidecar_ok': True, 'record_ok': False}",
-  "decorrelated_layout0 task 8 ep 3: LAST-decision record check failed {'cell': 's0B', 'task': 8, 'ep': 3, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm': 0.0009999999999998899, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'sidecar_ok': True, 'record_ok': False}",
-  "decorrelated_layout0 task 8 ep 4: LAST-decision record check failed {'cell': 's0B', 'task': 8, 'ep': 4, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm': 0.0009999999999998899, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'sidecar_ok': True, 'record_ok': False}",
-  "decorrelated_layout0 task 9 ep 0: LAST-decision record check failed {'cell': 's0B', 'task': 9, 'ep': 0, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm': 0.0009999999999998899, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'sidecar_ok': True, 'record_ok': False}",
-  "decorrelated_layout0 task 9 ep 1: LAST-decision record check failed {'cell': 's0B', 'task': 9, 'ep': 1, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm': 0.0009999999999998899, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'sidecar_ok': True, 'record_ok': False}",
-  "decorrelated_layout0 task 9 ep 2: LAST-decision record check failed {'cell': 's0B', 'task': 9, 'ep': 2, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm': 0.0009999999999998899, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'sidecar_ok': True, 'record_ok': False}",
-  "decorrelated_layout0 task 9 ep 3: LAST-decision record check failed {'cell': 's0B', 'task': 9, 'ep': 3, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm': 0.0009999999999998899, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'sidecar_ok': True, 'record_ok': False}",
-  "decorrelated_layout0 task 9 ep 4: LAST-decision record check failed {'cell': 's0B', 'task': 9, 'ep': 4, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm': 0.0009999999999998899, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'sidecar_ok': True, 'record_ok': False}"
+  "decorrelated_layout0 task 0 ep 0: LAST-decision record check failed {'cell': 's0B', 'task': 0, 'ep': 0, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm_7comp': 0.006120218595182192, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'prefix_vs_executed_maxabs': 0.0, 'sidecar_ok': True, 'record_ok': False}",
+  "decorrelated_layout0 task 0 ep 1: LAST-decision record check failed {'cell': 's0B', 'task': 0, 'ep': 1, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm_7comp': 0.006120218595182192, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'prefix_vs_executed_maxabs': 0.0, 'sidecar_ok': True, 'record_ok': False}",
+  "decorrelated_layout0 task 0 ep 2: LAST-decision record check failed {'cell': 's0B', 'task': 0, 'ep': 2, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm_7comp': 0.006120218595182192, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'prefix_vs_executed_maxabs': 0.0, 'sidecar_ok': True, 'record_ok': False}",
+  "decorrelated_layout0 task 0 ep 3: LAST-decision record check failed {'cell': 's0B', 'task': 0, 'ep': 3, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm_7comp': 0.006120218595182192, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'prefix_vs_executed_maxabs': 0.0, 'sidecar_ok': True, 'record_ok': False}",
+  "decorrelated_layout0 task 0 ep 4: LAST-decision record check failed {'cell': 's0B', 'task': 0, 'ep': 4, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm_7comp': 0.006120218595182192, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'prefix_vs_executed_maxabs': 0.0, 'sidecar_ok': True, 'record_ok': False}",
+  "decorrelated_layout0 task 1 ep 0: LAST-decision record check failed {'cell': 's0B', 'task': 1, 'ep': 0, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm_7comp': 0.006120218595182192, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'prefix_vs_executed_maxabs': 0.0, 'sidecar_ok': True, 'record_ok': False}",
+  "decorrelated_layout0 task 1 ep 1: LAST-decision record check failed {'cell': 's0B', 'task': 1, 'ep': 1, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm_7comp': 0.006120218595182192, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'prefix_vs_executed_maxabs': 0.0, 'sidecar_ok': True, 'record_ok': False}",
+  "decorrelated_layout0 task 1 ep 2: LAST-decision record check failed {'cell': 's0B', 'task': 1, 'ep': 2, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm_7comp': 0.006120218595182192, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'prefix_vs_executed_maxabs': 0.0, 'sidecar_ok': True, 'record_ok': False}",
+  "decorrelated_layout0 task 1 ep 3: LAST-decision record check failed {'cell': 's0B', 'task': 1, 'ep': 3, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm_7comp': 0.006120218595182192, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'prefix_vs_executed_maxabs': 0.0, 'sidecar_ok': True, 'record_ok': False}",
+  "decorrelated_layout0 task 1 ep 4: LAST-decision record check failed {'cell': 's0B', 'task': 1, 'ep': 4, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm_7comp': 0.006120218595182192, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'prefix_vs_executed_maxabs': 0.0, 'sidecar_ok': True, 'record_ok': False}",
+  "decorrelated_layout0 task 2 ep 0: LAST-decision record check failed {'cell': 's0B', 'task': 2, 'ep': 0, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm_7comp': 0.006120218595182192, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'prefix_vs_executed_maxabs': 0.0, 'sidecar_ok': True, 'record_ok': False}",
+  "decorrelated_layout0 task 2 ep 1: LAST-decision record check failed {'cell': 's0B', 'task': 2, 'ep': 1, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm_7comp': 0.006120218595182192, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'prefix_vs_executed_maxabs': 0.0, 'sidecar_ok': True, 'record_ok': False}",
+  "decorrelated_layout0 task 2 ep 2: LAST-decision record check failed {'cell': 's0B', 'task': 2, 'ep': 2, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm_7comp': 0.006120218595182192, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'prefix_vs_executed_maxabs': 0.0, 'sidecar_ok': True, 'record_ok': False}",
+  "decorrelated_layout0 task 2 ep 3: LAST-decision record check failed {'cell': 's0B', 'task': 2, 'ep': 3, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm_7comp': 0.006120218595182192, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'prefix_vs_executed_maxabs': 0.0, 'sidecar_ok': True, 'record_ok': False}",
+  "decorrelated_layout0 task 2 ep 4: LAST-decision record check failed {'cell': 's0B', 'task': 2, 'ep': 4, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm_7comp': 0.006120218595182192, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'prefix_vs_executed_maxabs': 0.0, 'sidecar_ok': True, 'record_ok': False}",
+  "decorrelated_layout0 task 3 ep 0: LAST-decision record check failed {'cell': 's0B', 'task': 3, 'ep': 0, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm_7comp': 0.006120218595182192, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'prefix_vs_executed_maxabs': 0.0, 'sidecar_ok': True, 'record_ok': False}",
+  "decorrelated_layout0 task 3 ep 1: LAST-decision record check failed {'cell': 's0B', 'task': 3, 'ep': 1, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm_7comp': 0.006120218595182192, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'prefix_vs_executed_maxabs': 0.0, 'sidecar_ok': True, 'record_ok': False}",
+  "decorrelated_layout0 task 3 ep 2: LAST-decision record check failed {'cell': 's0B', 'task': 3, 'ep': 2, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm_7comp': 0.006120218595182192, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'prefix_vs_executed_maxabs': 0.0, 'sidecar_ok': True, 'record_ok': False}",
+  "decorrelated_layout0 task 3 ep 3: LAST-decision record check failed {'cell': 's0B', 'task': 3, 'ep': 3, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm_7comp': 0.006120218595182192, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'prefix_vs_executed_maxabs': 0.0, 'sidecar_ok': True, 'record_ok': False}",
+  "decorrelated_layout0 task 3 ep 4: LAST-decision record check failed {'cell': 's0B', 'task': 3, 'ep': 4, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm_7comp': 0.006120218595182192, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'prefix_vs_executed_maxabs': 0.0, 'sidecar_ok': True, 'record_ok': False}",
+  "decorrelated_layout0 task 4 ep 0: LAST-decision record check failed {'cell': 's0B', 'task': 4, 'ep': 0, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm_7comp': 0.006120218595182192, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'prefix_vs_executed_maxabs': 0.0, 'sidecar_ok': True, 'record_ok': False}",
+  "decorrelated_layout0 task 4 ep 1: LAST-decision record check failed {'cell': 's0B', 'task': 4, 'ep': 1, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm_7comp': 0.006120218595182192, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'prefix_vs_executed_maxabs': 0.0, 'sidecar_ok': True, 'record_ok': False}",
+  "decorrelated_layout0 task 4 ep 2: LAST-decision record check failed {'cell': 's0B', 'task': 4, 'ep': 2, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm_7comp': 0.006120218595182192, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'prefix_vs_executed_maxabs': 0.0, 'sidecar_ok': True, 'record_ok': False}",
+  "decorrelated_layout0 task 4 ep 3: LAST-decision record check failed {'cell': 's0B', 'task': 4, 'ep': 3, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm_7comp': 0.006120218595182192, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'prefix_vs_executed_maxabs': 0.0, 'sidecar_ok': True, 'record_ok': False}",
+  "decorrelated_layout0 task 4 ep 4: LAST-decision record check failed {'cell': 's0B', 'task': 4, 'ep': 4, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm_7comp': 0.006120218595182192, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'prefix_vs_executed_maxabs': 0.0, 'sidecar_ok': True, 'record_ok': False}",
+  "decorrelated_layout0 task 5 ep 0: LAST-decision record check failed {'cell': 's0B', 'task': 5, 'ep': 0, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm_7comp': 0.006120218595182192, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'prefix_vs_executed_maxabs': 0.0, 'sidecar_ok': True, 'record_ok': False}",
+  "decorrelated_layout0 task 5 ep 1: LAST-decision record check failed {'cell': 's0B', 'task': 5, 'ep': 1, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm_7comp': 0.006120218595182192, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'prefix_vs_executed_maxabs': 0.0, 'sidecar_ok': True, 'record_ok': False}",
+  "decorrelated_layout0 task 5 ep 2: LAST-decision record check failed {'cell': 's0B', 'task': 5, 'ep': 2, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm_7comp': 0.006120218595182192, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'prefix_vs_executed_maxabs': 0.0, 'sidecar_ok': True, 'record_ok': False}",
+  "decorrelated_layout0 task 5 ep 3: LAST-decision record check failed {'cell': 's0B', 'task': 5, 'ep': 3, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm_7comp': 0.006120218595182192, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'prefix_vs_executed_maxabs': 0.0, 'sidecar_ok': True, 'record_ok': False}",
+  "decorrelated_layout0 task 5 ep 4: LAST-decision record check failed {'cell': 's0B', 'task': 5, 'ep': 4, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm_7comp': 0.006120218595182192, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'prefix_vs_executed_maxabs': 0.0, 'sidecar_ok': True, 'record_ok': False}",
+  "decorrelated_layout0 task 6 ep 0: LAST-decision record check failed {'cell': 's0B', 'task': 6, 'ep': 0, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm_7comp': 0.006120218595182192, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'prefix_vs_executed_maxabs': 0.0, 'sidecar_ok': True, 'record_ok': False}",
+  "decorrelated_layout0 task 6 ep 1: LAST-decision record check failed {'cell': 's0B', 'task': 6, 'ep': 1, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm_7comp': 0.006120218595182192, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'prefix_vs_executed_maxabs': 0.0, 'sidecar_ok': True, 'record_ok': False}",
+  "decorrelated_layout0 task 6 ep 2: LAST-decision record check failed {'cell': 's0B', 'task': 6, 'ep': 2, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm_7comp': 0.006120218595182192, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'prefix_vs_executed_maxabs': 0.0, 'sidecar_ok': True, 'record_ok': False}",
+  "decorrelated_layout0 task 6 ep 3: LAST-decision record check failed {'cell': 's0B', 'task': 6, 'ep': 3, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm_7comp': 0.006120218595182192, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'prefix_vs_executed_maxabs': 0.0, 'sidecar_ok': True, 'record_ok': False}",
+  "decorrelated_layout0 task 6 ep 4: LAST-decision record check failed {'cell': 's0B', 'task': 6, 'ep': 4, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm_7comp': 0.006120218595182192, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'prefix_vs_executed_maxabs': 0.0, 'sidecar_ok': True, 'record_ok': False}",
+  "decorrelated_layout0 task 7 ep 0: LAST-decision record check failed {'cell': 's0B', 'task': 7, 'ep': 0, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm_7comp': 0.006120218595182192, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'prefix_vs_executed_maxabs': 0.0, 'sidecar_ok': True, 'record_ok': False}",
+  "decorrelated_layout0 task 7 ep 1: LAST-decision record check failed {'cell': 's0B', 'task': 7, 'ep': 1, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm_7comp': 0.006120218595182192, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'prefix_vs_executed_maxabs': 0.0, 'sidecar_ok': True, 'record_ok': False}",
+  "decorrelated_layout0 task 7 ep 2: LAST-decision record check failed {'cell': 's0B', 'task': 7, 'ep': 2, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm_7comp': 0.006120218595182192, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'prefix_vs_executed_maxabs': 0.0, 'sidecar_ok': True, 'record_ok': False}",
+  "decorrelated_layout0 task 7 ep 3: LAST-decision record check failed {'cell': 's0B', 'task': 7, 'ep': 3, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm_7comp': 0.006120218595182192, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'prefix_vs_executed_maxabs': 0.0, 'sidecar_ok': True, 'record_ok': False}",
+  "decorrelated_layout0 task 7 ep 4: LAST-decision record check failed {'cell': 's0B', 'task': 7, 'ep': 4, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm_7comp': 0.006120218595182192, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'prefix_vs_executed_maxabs': 0.0, 'sidecar_ok': True, 'record_ok': False}",
+  "decorrelated_layout0 task 8 ep 0: LAST-decision record check failed {'cell': 's0B', 'task': 8, 'ep': 0, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm_7comp': 0.006120218595182192, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'prefix_vs_executed_maxabs': 0.0, 'sidecar_ok': True, 'record_ok': False}",
+  "decorrelated_layout0 task 8 ep 1: LAST-decision record check failed {'cell': 's0B', 'task': 8, 'ep': 1, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm_7comp': 0.006120218595182192, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'prefix_vs_executed_maxabs': 0.0, 'sidecar_ok': True, 'record_ok': False}",
+  "decorrelated_layout0 task 8 ep 2: LAST-decision record check failed {'cell': 's0B', 'task': 8, 'ep': 2, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm_7comp': 0.006120218595182192, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'prefix_vs_executed_maxabs': 0.0, 'sidecar_ok': True, 'record_ok': False}",
+  "decorrelated_layout0 task 8 ep 3: LAST-decision record check failed {'cell': 's0B', 'task': 8, 'ep': 3, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm_7comp': 0.006120218595182192, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'prefix_vs_executed_maxabs': 0.0, 'sidecar_ok': True, 'record_ok': False}",
+  "decorrelated_layout0 task 8 ep 4: LAST-decision record check failed {'cell': 's0B', 'task': 8, 'ep': 4, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm_7comp': 0.006120218595182192, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'prefix_vs_executed_maxabs': 0.0, 'sidecar_ok': True, 'record_ok': False}",
+  "decorrelated_layout0 task 9 ep 0: LAST-decision record check failed {'cell': 's0B', 'task': 9, 'ep': 0, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm_7comp': 0.006120218595182192, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'prefix_vs_executed_maxabs': 0.0, 'sidecar_ok': True, 'record_ok': False}",
+  "decorrelated_layout0 task 9 ep 1: LAST-decision record check failed {'cell': 's0B', 'task': 9, 'ep': 1, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm_7comp': 0.006120218595182192, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'prefix_vs_executed_maxabs': 0.0, 'sidecar_ok': True, 'record_ok': False}",
+  "decorrelated_layout0 task 9 ep 2: LAST-decision record check failed {'cell': 's0B', 'task': 9, 'ep': 2, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm_7comp': 0.006120218595182192, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'prefix_vs_executed_maxabs': 0.0, 'sidecar_ok': True, 'record_ok': False}",
+  "decorrelated_layout0 task 9 ep 3: LAST-decision record check failed {'cell': 's0B', 'task': 9, 'ep': 3, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm_7comp': 0.006120218595182192, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'prefix_vs_executed_maxabs': 0.0, 'sidecar_ok': True, 'record_ok': False}",
+  "decorrelated_layout0 task 9 ep 4: LAST-decision record check failed {'cell': 's0B', 'task': 9, 'ep': 4, 'kind': 'nl', 'k': 8, 'replay_maxabs_norm_7comp': 0.006120218595182192, 'tol': 1e-05, 'index_ok': True, 'prefix_ok': True, 'prefix_vs_executed_maxabs': 0.0, 'sidecar_ok': True, 'record_ok': False}",
+  "decorrelated_layout0: expert gate (nl) was not run on exactly the learner's restored decisions (expert 50 states, learner 0; only in expert [('s0B', 0, 0), ('s0B', 0, 1), ('s0B', 0, 2)], only in learner [])"
  ]
 }
 COMPLETE False
