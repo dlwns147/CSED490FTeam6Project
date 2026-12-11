@@ -1,0 +1,33 @@
+{
+  "problems": [],
+  "keycheck": {
+    "keys_compared_per_policy": 150,
+    "registered_keys": [
+      "task",
+      "cell",
+      "ep"
+    ],
+    "fields": [
+      "A",
+      "B",
+      "swap",
+      "instr",
+      "target",
+      "z0",
+      "step0_target_xyz_eef_xyz",
+      "args.suite",
+      "args.E",
+      "args.d",
+      "args.mode",
+      "args.nfe",
+      "args.seed",
+      "args.init0",
+      "args.v",
+      "args.eps",
+      "args.xinst",
+      "args.task",
+      "desc"
+    ],
+    "mismatches": {}
+  }
+}

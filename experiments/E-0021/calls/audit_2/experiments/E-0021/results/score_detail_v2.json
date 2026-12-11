@@ -1,0 +1,294 @@
+{
+  "bcall": {
+    "crossed_named_first_lift": [
+      0.0,
+      0.5,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "crossed_named_placement": [
+      0.0,
+      0.5,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "control_successes": 50,
+    "per_layout_counts": {
+      "s0B": {
+        "named_first_lift": 5,
+        "named_placement": 5
+      },
+      "s1A": {
+        "named_first_lift": 0,
+        "named_placement": 0
+      }
+    }
+  },
+  "arms": {
+    "pi05": {
+      "crossed_named_first_lift": {
+        "diff": 0.17,
+        "ci": [
+          0.04,
+          0.33
+        ],
+        "policy_rate": 0.22,
+        "bcall_rate": 0.05
+      },
+      "crossed_named_first_lift_s0B": {
+        "diff": 0.12,
+        "ci": [
+          0.0,
+          0.26
+        ],
+        "policy_rate": 0.22,
+        "bcall_rate": 0.1
+      },
+      "crossed_named_first_lift_s1A": {
+        "diff": 0.22,
+        "ci": [
+          0.0,
+          0.5
+        ],
+        "policy_rate": 0.22,
+        "bcall_rate": 0.0
+      },
+      "crossed_named_placement": {
+        "diff": 0.1,
+        "ci": [
+          0.02,
+          0.19
+        ],
+        "policy_rate": 0.15,
+        "bcall_rate": 0.05
+      },
+      "crossed_named_placement_s0B": {
+        "diff": 0.04,
+        "ci": [
+          0.0,
+          0.12
+        ],
+        "policy_rate": 0.14,
+        "bcall_rate": 0.1
+      },
+      "crossed_named_placement_s1A": {
+        "diff": 0.16,
+        "ci": [
+          0.0,
+          0.34
+        ],
+        "policy_rate": 0.16,
+        "bcall_rate": 0.0
+      },
+      "control": {
+        "policy_successes": 49,
+        "n": 50,
+        "bcall_successes": 50,
+        "diff": -0.02,
+        "ci": [
+          -0.06,
+          0.0
+        ],
+        "retention_gate_lower_gt_-0.05": false
+      },
+      "per_task": {
+        "crossed_named_first_lift": {
+          "policy": [
+            0.1,
+            1.0,
+            0.0,
+            0.0,
+            0.1,
+            0.0,
+            0.0,
+            0.0,
+            0.3,
+            0.7
+          ],
+          "bcall": [
+            0.0,
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "crossed_named_placement": {
+          "policy": [
+            0.1,
+            0.8,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.2,
+            0.4
+          ],
+          "bcall": [
+            0.0,
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "first_lift_x_named_placement": {
+        "named|placed=0": 7,
+        "named|placed=1": 15,
+        "none|placed=0": 8,
+        "other|placed=0": 15,
+        "slot|placed=0": 55
+      }
+    },
+    "turbo": {
+      "crossed_named_first_lift": {
+        "diff": -0.05,
+        "ci": [
+          -0.15,
+          0.0
+        ],
+        "policy_rate": 0.0,
+        "bcall_rate": 0.05
+      },
+      "crossed_named_first_lift_s0B": {
+        "diff": -0.1,
+        "ci": [
+          -0.3,
+          0.0
+        ],
+        "policy_rate": 0.0,
+        "bcall_rate": 0.1
+      },
+      "crossed_named_first_lift_s1A": {
+        "diff": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "policy_rate": 0.0,
+        "bcall_rate": 0.0
+      },
+      "crossed_named_placement": {
+        "diff": -0.05,
+        "ci": [
+          -0.15,
+          0.0
+        ],
+        "policy_rate": 0.0,
+        "bcall_rate": 0.05
+      },
+      "crossed_named_placement_s0B": {
+        "diff": -0.1,
+        "ci": [
+          -0.3,
+          0.0
+        ],
+        "policy_rate": 0.0,
+        "bcall_rate": 0.1
+      },
+      "crossed_named_placement_s1A": {
+        "diff": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "policy_rate": 0.0,
+        "bcall_rate": 0.0
+      },
+      "control": {
+        "policy_successes": 48,
+        "n": 50,
+        "bcall_successes": 50,
+        "diff": -0.04,
+        "ci": [
+          -0.1,
+          0.0
+        ],
+        "retention_gate_lower_gt_-0.05": false
+      },
+      "per_task": {
+        "crossed_named_first_lift": {
+          "policy": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bcall": [
+            0.0,
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "crossed_named_placement": {
+          "policy": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bcall": [
+            0.0,
+            0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "first_lift_x_named_placement": {
+        "none|placed=0": 10,
+        "slot|placed=0": 90
+      }
+    }
+  }
+}
