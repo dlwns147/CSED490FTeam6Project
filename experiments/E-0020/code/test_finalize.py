@@ -11,7 +11,7 @@ def act(xy,g=-1.0): return [float(xy[0]),float(xy[1]),0.0,0.0,0.0,0.0,g]
 def chunk(prefix_xy,post_xy,n=50,g=-1.0,post_g=None): return [act(prefix_xy,g) for _ in range(2)]+[act(post_xy,g if post_g is None else post_g) for _ in range(n-2)]
 def cid(t_req): return NW.capture_id(sidecar(t_req))
 def sidecar(t_req):
-    return dict(rgb=np.zeros((2,2,3),np.uint8),rgb2=np.zeros((2,2,3),np.uint8),rgb_prev=np.zeros((2,2,3),np.uint8),rgb2_prev=np.zeros((2,2,3),np.uint8),state=np.zeros(8,np.float32),state_prev=np.zeros(8,np.float32),rng_cpu=np.zeros(4,np.uint8),rng_cuda=np.zeros(0,np.uint8),t_req=t_req,i=2)
+    return dict(rgb=np.zeros((2,2,3),np.uint8),rgb2=np.zeros((2,2,3),np.uint8),rgb_prev=np.zeros((2,2,3),np.uint8),rgb2_prev=np.zeros((2,2,3),np.uint8),state=np.zeros(8,np.float32),state_prev=np.zeros(8,np.float32),rng_cpu=np.zeros(4,np.uint8),rng_cuda=np.zeros(0,np.uint8),t_req=t_req,i=2,A='a_1',B='b_1',ee=np.zeros(2),posA=np.array([0.2,0.0]),posB=np.array([0.0,0.2]))
 def rec(kind,t_req=8):
     # kind: 'switch' | 'dup' | 'below' | 'wrong_window' | 'closure'. Every chunk carries a SLOTWARD queued prefix (chunk indices 0,1: A-query prefix toward B, B-query prefix toward A) and the
     # executable commands after it; the window is selected with the production namewin.select_window at i = t_arr - t_req = 2.
@@ -49,7 +49,7 @@ def mk(d,cell,kinds,eps=5,tasks=range(10),replay_err=0.0,lastkinds=None,midkinds
                 ser.append(dict(k=2,t_req=16,t_arr=18,ang=90.0,disp_mm=60.0,eligible=not skip,first=False,rec=None if skip else rec(mk_,t_req=16)))
                 ser.append(dict(k=3,t_req=24,t_arr=26,ang=90.0,disp_mm=70.0,eligible=True,first=False,rec=rl))
             rows.append(dict(ep=e,ok=True,xinst=dict(swap=cell[1],instr=cell[2],first_lift=None),np=r,nr=nr,nl=rl,ser=ser,npx=dict(seen=3,max_ang=90.0)))
-            for pf,tq in (('expL',rl['t_req']),('exp',r['t_req'])): np.savez(f'{d}/{pf}_{cell}_t{t}_ep{e}.npz',ee=0,posA=0,posB=0,np_seeds=np.array([7000,7001,7002,7003]),cap_id=cid(tq),t_arr=tq+2,**sidecar(tq))
+            for pf,tq in (('expL',rl['t_req']),('exp',r['t_req'])): np.savez(f'{d}/{pf}_{cell}_t{t}_ep{e}.npz',np_seeds=np.array([7000,7001,7002,7003]),cap_id=cid(tq),t_arr=tq+2,**sidecar(tq))
         json.dump(dict(args=dict(task=t,seed=9500,init0=60),rows=rows),open(f'{d}/hmu_{cell}_t{t}.json','w'))
 def expert(path,q0,q1,q80=None,q81=None,drop=None,cap=None,mut=None):
     L=lambda q,q8:dict(qualifies=q,qualifies_8act=(q if q8 is None else q8),n_tasks=10,single_prompt_hit_H=[1.0,[1,1],10],paired_switch=[1.0,[1,1],10])
@@ -191,7 +191,7 @@ def fake_server(port,log):
     th=threading.Thread(target=loop,daemon=True); th.start(); return srv,th
 c18=f'{OUT}/cap_expert'; mk(c18,'s0B',lambda t,e:'switch',tasks=range(8),eps=1); mk(c18,'s1A',lambda t,e:'switch',tasks=range(8),eps=1)
 for cell_ in ('s0B','s1A'):
-    for t_ in range(8): np.savez(f'{c18}/exp_{cell_}_t{t_}_ep0.npz',A='a_1',B='b_1',ee=np.zeros(2),posA=np.array([0.2,0.0]),posB=np.array([0.0,0.2]),np_seeds=np.array([7000,7001,7002,7003]),cap_id=cid(8),t_arr=10,**sidecar(8))
+    for t_ in range(8): np.savez(f'{c18}/exp_{cell_}_t{t_}_ep0.npz',np_seeds=np.array([7000,7001,7002,7003]),cap_id=cid(8),t_arr=10,**sidecar(8))
 log=[]; srv,th=fake_server(10377,log); p=_sp.run(['python3',f'{HERE}/expert_gate.py',c18,c18,'10377','exp'],capture_output=True,text=True); srv.close(); open(f'{c18}/expert_gate.out','w').write(p.stdout+p.stderr)
 g=json.load(open(f'{c18}/expert_gate.json'))['res']['layouts']['decorrelated_layout0']; pairs=[(log[j],log[j+1]) for j in range(0,len(log),2)]
 shared=all(a[1]==b[1] and ' the a and ' in a[0] and ' the b and ' in b[0] for a,b in pairs) and len(log)==2*4*16
@@ -232,6 +232,11 @@ c23=f'{OUT}/cap_sidecar'; mk(c23,'s0B',lambda t,e:'switch'); mk(c23,'s1A',lambda
 for e_ in range(5): z_=dict(np.load(f'{c23}/exp_s0B_t0_ep{e_}.npz',allow_pickle=True)); z_['rgb']=np.ones((2,2,3),np.uint8); np.savez(f'{c23}/exp_s0B_t0_ep{e_}.npz',**z_)
 rc,done,s=run('sidecar_bad',c23,f'{c22}/expert.json'); L0=s['layouts']['decorrelated_layout0']
 check('(2) sidecar of task 0 (layout0) holds other restored inputs than its record (capture id recomputed)','task 0 records rejected (45 of 50 eligible), no finalize.done',L0['n_eligible_record_ok']==45 and not done,f"eligible={L0['n_eligible_record_ok']} done={done}")
+# swap only posA/posB in the sidecar (capture id kept): the learner record and the expert bearings would disagree -> record rejected, gate stays open
+c25=f'{OUT}/cap_posswap'; mk(c25,'s0B',lambda t,e:'switch'); mk(c25,'s1A',lambda t,e:'switch')
+for e_ in range(5): z_=dict(np.load(f'{c25}/exp_s0B_t0_ep{e_}.npz',allow_pickle=True)); z_['posA'],z_['posB']=z_['posB'],z_['posA']; np.savez(f'{c25}/exp_s0B_t0_ep{e_}.npz',**z_)
+rc,done,s=run('posswap',c25,f'{c22}/expert.json'); L0=s['layouts']['decorrelated_layout0']; a0=s['decision']['decorrelated_layout0']['action']
+check('(2) sidecar of task 0 (layout0) with only posA/posB swapped (capture id and arrays otherwise unchanged)','task 0 records rejected (45 of 50 eligible), layout0 action pending (gate open), no finalize.done',L0['n_eligible_record_ok']==45 and a0.startswith('pending') and not done,f"eligible={L0['n_eligible_record_ok']} action={a0} done={done}")
 # (5) trend loss denominator: one captured episode with NO eligible decision (empty index map)
 c24=f'{OUT}/cap_trend_empty'; mk(c24,'s0B',lambda t,e:'switch',lastkinds=lambda t,e:'dup'); mk(c24,'s1A',lambda t,e:'switch')
 fj=f'{c24}/hmu_s0B_t9.json'; d_=json.load(open(fj)); r_=d_['rows'][4]; r_.update(np=None,nl=None,npx=dict(seen=0,max_ang=0.0),ser=[dict(k=0,t_req=0,t_arr=2,ang=0.0,disp_mm=0.0,eligible=False,first=False,rec=None)]); json.dump(d_,open(fj,'w'))

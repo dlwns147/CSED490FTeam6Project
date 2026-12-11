@@ -30,3 +30,8 @@ experiments/E-0020/code/{rt_eval_probe2.py, namewin.py, serve_pi05_e20.py, exper
 - First-action score: score_nameprobe.py `disp1` (first returned action, no cutoff); `disp8` keeps `cut_at_closure`.
 - Expert rows: expert_gate.py rows carry horizon, t_req, cap_id (recomputed from the sidecar by namewin.py `capture_id`), index i, seeds; duplicates rejected; finalize.py `load_exp` matches (cell, task, ep, horizon) -> (t_req, cap_id, i, seeds) with the learner records.
 - Panel gate: finalize.py `verdict(..., panel)` gives "open: panel ..." for all four horizon actions of a layout whose `complete_panel` is false. Trend denominator: finalize.py `ne` = distinct captured panel episodes.
+
+## Call 5 additions (hash 975f589828af3b50e2a9ab3bcf33aaf8c71181946ec961a2f64766b92e8d3b59)
+- capture id: code/namewin.py:26 `capture_id` (names, ee, posA, posB, images, states, RNG state, t_req, i); written in rt_eval_probe2.py (`_sc['cap_id']=NW.capture_id(_sc)`, sidecar and record).
+- record check: code/finalize.py:15 `check_rec` (id recomputed from the sidecar; sidecar A, B, ee, posA, posB equal the learner record); expert rows: code/expert_gate.py recomputes the id with the same fields.
+- planted case: code/test_finalize.py (posswap, row after the sidecar case); results/smoke/test_finalize.out, 40 PASS. Smoke job E-0020-smoke7, same commands (code/smoke_run.sh), no config files changed.

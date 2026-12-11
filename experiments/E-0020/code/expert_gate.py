@@ -47,7 +47,7 @@ def main():
         i=int(z['i']); seeds=[int(x) for x in z['np_seeds']]
         t_req=int(z['t_req']); cap_id=str(z['cap_id'])
         assert i==int(z['t_arr'])-t_req, f'{f}: executable index {i} != t_arr-t_req'
-        zz={k:z[k] for k in ('rgb','rgb2','rgb_prev','rgb2_prev','state','state_prev','rng_cpu','rng_cuda')}; zz.update(t_req=t_req,i=i)
+        zz={k:z[k] for k in ('rgb','rgb2','rgb_prev','rgb2_prev','state','state_prev','rng_cpu','rng_cuda','A','B','ee','posA','posB')}; zz.update(t_req=t_req,i=i)
         assert NW.capture_id(zz)==cap_id, f'{f}: capture id does not match the restored inputs in the sidecar'   # recorded executable index (chunk index after the common queued prefix) and the learner's four noise draws
         sw1=[];sw8=[];hA1=[];hB1=[];hA8=[];hB8=[];dmm=[];ntr=[]
         for sd in seeds:   # both names are queried with the SAME seed (shared sampled noise); only the prompt changes

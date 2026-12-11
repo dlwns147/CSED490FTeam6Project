@@ -37,5 +37,6 @@
 | (2) expert rows recorded with other noise seeds than the learner draws (layout1 first horizon) | layout1 action pending; layout0 above | pending: expert gate (first decision) not run or not on the same restored decisions | PASS |
 | (2) expert rows scored at executable index 0 instead of the recorded 2 (layout1 first horizon) | layout1 action pending | pending: expert gate (first decision) not run or not on the same restored decisions | PASS |
 | (2) sidecar of task 0 (layout0) holds other restored inputs than its record (capture id recomputed) | task 0 records rejected (45 of 50 eligible), no finalize.done | eligible=45 done=False | PASS |
+| (2) sidecar of task 0 (layout0) with only posA/posB swapped (capture id and arrays otherwise unchanged) | task 0 records rejected (45 of 50 eligible), layout0 action pending (gate open), no finalize.done | eligible=45 action=pending: expert gate (first decision) not run or not on the same restored decisions done=False | PASS |
 | (5) 50 captured episodes, one entirely ineligible (no index map), 49 complete series | J=2 and J=3: 49 kept, 1 lost (denominator = 50 captured episodes) | {'2': (49, 1), '3': (49, 1)} | PASS |
 ALL PASS: True

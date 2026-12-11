@@ -31,10 +31,11 @@ def check_rec(e,kind):
     if kind in ('np','nl'):
         side_ok=os.path.exists(side)
         if side_ok:
-            z=np.load(side,allow_pickle=True); side_ok=all(k in z.files for k in ('rgb','rgb2','rgb_prev','rgb2_prev','state','state_prev','ee','posA','posB','rng_cpu','rng_cuda','i','np_seeds','t_req','cap_id'))
+            z=np.load(side,allow_pickle=True); side_ok=all(k in z.files for k in ('rgb','rgb2','rgb_prev','rgb2_prev','state','state_prev','A','B','ee','posA','posB','rng_cpu','rng_cuda','i','np_seeds','t_req','cap_id'))
             if side_ok:   # the sidecar must hold exactly this record's restored inputs: its capture id is recomputed from the arrays and must equal the record's
-                zz={k:z[k] for k in ('rgb','rgb2','rgb_prev','rgb2_prev','state','state_prev','rng_cpu','rng_cuda','t_req','i')}
-                side_ok=bool(NW.capture_id(zz)==str(z['cap_id'])==r.get('cap_id') and int(z['t_req'])==r['t_req'] and int(z['i'])==r['i'] and [int(x) for x in z['np_seeds']]==list(r['np_seeds']))
+                zz={k:z[k] for k in ('rgb','rgb2','rgb_prev','rgb2_prev','state','state_prev','rng_cpu','rng_cuda','t_req','i','A','B','ee','posA','posB')}
+                side_ok=bool(NW.capture_id(zz)==str(z['cap_id'])==r.get('cap_id') and int(z['t_req'])==r['t_req'] and int(z['i'])==r['i'] and [int(x) for x in z['np_seeds']]==list(r['np_seeds'])
+                              and str(z['A'])==str(r['A']) and str(z['B'])==str(r['B']) and all(np.shape(z[k])==(2,) and np.allclose(np.asarray(z[k],float),np.asarray(r[k],float),rtol=0,atol=1e-9) for k in ('ee','posA','posB')))
     ok=bool(d is not None and d<=TOL and ok_idx and ok_pre and ok_pc and (side_ok in (None,True)))
     return dict(cell=e['cell'],task=e['task'],ep=e['ep'],kind=kind,k=(None if not isinstance(r,dict) else r.get('t_req')),replay_maxabs_norm_7comp=d,tol=TOL,index_ok=bool(ok_idx),pre_close_ok=bool(ok_pc),prefix_ok=bool(ok_pre),prefix_vs_executed_maxabs=pre_err,sidecar_ok=side_ok,record_ok=ok)
 res={}

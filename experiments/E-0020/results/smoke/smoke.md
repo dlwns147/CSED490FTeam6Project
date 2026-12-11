@@ -1,4 +1,10 @@
-# E-0020 smoke (call 4, fix round 2 after launch_2; supersedes the call-3 text below where it differs)
+# Call 5 re-smoke note
+## Call 5 (fix round 3, launch_3 issue; code hash 975f589828af3b50e2a9ab3bcf33aaf8c71181946ec961a2f64766b92e8d3b59)
+Fix: `code/namewin.py:26 capture_id` now hashes both object names (A, B), ee, posA, posB (planar float64) together with the images, states, RNG state, t_req and i. `code/finalize.py:15 check_rec` recomputes the id from those fields and also requires sidecar A, B, ee, posA, posB to equal the learner record (atol 1e-9); `code/expert_gate.py` recomputes the id with the same fields before scoring (assert). `code/rt_eval_probe2.py` unchanged (its sidecar already held the fields; the id is computed by `capture_id`).
+- Planted case added (test_finalize.py): sidecar of task 0 (layout0) with only posA/posB swapped, capture id stored unchanged: records of task 0 rejected (45 of 50 eligible), layout0 action pending (gate open), no finalize.done. test_finalize.out: 40 rows, ALL PASS (the swapped-pose row included).
+- The id changed what the capture writes, so the 3-episode GPU smoke was re-run on gs09 GPUs 4, 5 (job E-0020-smoke7 = smoke_run.sh; capture EXIT 0, expert gate EXIT 0). record_check.jsonl: 22 of 22 records valid; 6 of 6 np/nl sidecars pass the recomputed id plus name/pose equality. Launch-free finalize on the smoke: rc 2, no finalize.done by design (smoke panel has 1 task); score.py: no problems.
+
+# (superseded header) E-0020 smoke (call 4, fix round 2 after launch_2; supersedes the call-3 text below where it differs)
 
 ## Call 4 re-smoke (code hash 9807b7ae44760d0558c4e30b0ad4fa69c8fd2dc492a4fdc6b97efc6c8f3d6ead)
 Capture code changed (pre-close eligibility from the factual first executable action; capture id and request time in every sidecar and record), so the 3-episode GPU smoke was re-run on gs09 GPUs 4, 5 (jobs E-0020-smoke6 = smoke_run.sh; its step lines are logged as E-0020-smoke5 / -expert): capture rc 0, expert gate rc 0, smoke finalize + score.py: problems only the by-design incomplete layout1 panel (1 of 2 episodes), score.py problems [], checks [] / verdict none (prereg rows carry no role; unchanged).

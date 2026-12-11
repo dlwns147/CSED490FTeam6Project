@@ -24,9 +24,11 @@ def first_action_closes(a):
     """a factual executable action commands closure (env gripper channel > 0). Pre-close eligibility of a decision is decided from this FACTUAL action before either name query."""
     return float(a[6])>0
 def capture_id(sc):
-    """sha256 over the restored inputs of one decision (both views now / previous, states, pre-plan RNG state, request time, executable index); stored in the record, the sidecar and every expert row."""
+    """sha256 over the restored inputs of one decision (both views now / previous, states, pre-plan RNG state, request time, executable index, both names, ee and both object positions); stored in the record, the sidecar and every expert row."""
     import hashlib
     h=hashlib.sha256()
+    for k in ('A','B'): h.update(k.encode()); h.update(str(sc[k]).encode())   # both object names of the decision
+    for k in ('ee','posA','posB'): v=np.ascontiguousarray(np.asarray(sc[k],np.float64).reshape(-1)[:2]); h.update(k.encode()); h.update(v.tobytes())   # end-effector and both object positions (planar) at execution
     for k in ('rgb','rgb2','rgb_prev','rgb2_prev','state','state_prev','rng_cpu','rng_cuda','t_req','i'):
         v=np.ascontiguousarray(np.asarray(sc[k])); h.update(k.encode()); h.update(str(v.dtype).encode()); h.update(str(v.shape).encode()); h.update(v.tobytes())
     return h.hexdigest()

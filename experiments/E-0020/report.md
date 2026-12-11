@@ -1,7 +1,7 @@
 status: ready        # running | smoke_pending | ready | done | failed | infeasible | blocked
 
 # Report E-0020 (executor call 4: fix round 2 after launch_2; earlier calls below as written)
-Code hash (experiments/E-0020): `9807b7ae44760d0558c4e30b0ad4fa69c8fd2dc492a4fdc6b97efc6c8f3d6ead`. Smoke passed on this code (results/smoke/smoke.md, manifest.md); no full run launched. Launch: `bash experiments/E-0020/code/launch.sh`, then `bash experiments/E-0020/code/finalize.sh`.
+Code hash (experiments/E-0020): `975f589828af3b50e2a9ab3bcf33aaf8c71181946ec961a2f64766b92e8d3b59`. Smoke passed on this code (results/smoke/smoke.md, manifest.md); no full run launched. Launch: `bash experiments/E-0020/code/launch.sh`, then `bash experiments/E-0020/code/finalize.sh`.
 
 ## Call 4 (fix round 2, launch_2 issues 1-5)
 Code hash `%s` (was `%s`). Planted tests 38 of 38 PASS (results/smoke/test_finalize.out); capture changed, so a 3-episode GPU re-smoke ran (gs09 GPUs 4, 5, about 0.07 GPU-h x 2, jobs E-0020-smoke6; step ids in jobs.jsonl are E-0020-smoke5 / -expert): 22 of 22 records valid, replay max abs 0.0, sidecar capture ids verified; score.py problems [], checks [] / verdict none (prereg rows carry no role, unchanged). Smoke finalize exits 2 by design (incomplete smoke panel).
@@ -11,6 +11,11 @@ Code hash `%s` (was `%s`). Planted tests 38 of 38 PASS (results/smoke/test_final
 4. Replay identity compared in namewin.py `controller_input` (clip [-1,1], all 7 components); planted 0.95 vs 0.99 (above the production training bound 0.9375) rejected, 1.2 vs 1.5 (both execute as 1.0) accepted.
 5. Trend loss denominator = distinct captured panel episodes (including empty index maps); planted all-ineligible episode: 49 kept, 1 lost.
 Launch: `bash experiments/E-0020/code/launch.sh` (unchanged), then `bash experiments/E-0020/code/finalize.sh`. Full-run estimate unchanged (about 2.3 GPU-h, cap 3; spent about 1.1).
+
+## Call 5 (fix round 3, launch_3 issue; code hash 975f589828af3b50e2a9ab3bcf33aaf8c71181946ec961a2f64766b92e8d3b59)
+Fix: `code/namewin.py:26 capture_id` now hashes both object names (A, B), ee, posA, posB (planar float64) together with the images, states, RNG state, t_req and i. `code/finalize.py:15 check_rec` recomputes the id from those fields and also requires sidecar A, B, ee, posA, posB to equal the learner record (atol 1e-9); `code/expert_gate.py` recomputes the id with the same fields before scoring (assert). `code/rt_eval_probe2.py` unchanged (its sidecar already held the fields; the id is computed by `capture_id`).
+- Planted case added (test_finalize.py): sidecar of task 0 (layout0) with only posA/posB swapped, capture id stored unchanged: records of task 0 rejected (45 of 50 eligible), layout0 action pending (gate open), no finalize.done. test_finalize.out: 40 rows, ALL PASS (the swapped-pose row included).
+- The id changed what the capture writes, so the 3-episode GPU smoke was re-run on gs09 GPUs 4, 5 (job E-0020-smoke7 = smoke_run.sh; capture EXIT 0, expert gate EXIT 0). record_check.jsonl: 22 of 22 records valid; 6 of 6 np/nl sidecars pass the recomputed id plus name/pose equality. Launch-free finalize on the smoke: rc 2, no finalize.done by design (smoke panel has 1 task); score.py: no problems.
 
 ## Milestones
 - [x] code written: code/rt_eval_probe2.py (copy of rt_eval_probe.py + factual-noise / prefix / replay records), serve_pi05_e20.py, finalize.py, test_finalize.py, smoke_cap.sh, cap_worker.sh, expert_driver.sh, expert_run.sh, launch.sh, finalize.sh, sync_gs09.sh, pull_gs09.sh, code/full/*.jobs
@@ -53,6 +58,7 @@ Smoke facts (3 episodes, not a result): all 23 records valid (replay max abs 0.0
 Launch: `bash experiments/E-0020/code/launch.sh` (unchanged), then `bash experiments/E-0020/code/finalize.sh`. Full-run estimate about 2.3 GPU-h (expert gate now 4 draws x 2 names per state: more pi0.5 queries, still under the cap 3 with ~0.95 spent; if the expert driver's 90 min timeout is a concern the PI should know the pi0.5 compile takes ~10 min).
 
 ## Calls
+- 2026-12-12 call 5 (exec_5): launch_3 fix: capture id binds names + poses, check_rec compares them; planted pos-swap case; re-smoke smoke7. Changed: code/namewin.py, code/finalize.py, code/expert_gate.py, code/test_finalize.py, results/smoke/*, jobs.jsonl, report.md.
 - 2026-12-12 · call 1: record check of results/cap; wrote the code above; smoke on gs09 GPUs 4, 5 (capture, expert, finalize, synthetic decision cases); wrote launch.sh / finalize.sh. Files changed in experiments/E-0020/: code/* (new files; edited in place before any launch: score_nameprobe.py `load()` globs hmu_*.json only; expert_gate.py nested defaultdict fix, it raised IndexError in the smoke), results/smoke/*, jobs.jsonl, report.md. Outside: none. gs09 run checkout got code/ and results/smoke by sync.
 
 - 2026-12-12 · call 2: added last-decision / series capture, finalize + expert-gate extension, extended planted tests, re-smoke (3 episodes). Changed in experiments/E-0020/: code/rt_eval_probe2.py, finalize.py, score_nameprobe.py, expert_gate.py, expert_run.sh, finalize.sh, test_finalize.py; results/smoke/* (cap regenerated, expert_gate*.json, per_unit/outputs/series, smoke.md, manifest.md, test_finalize.out), jobs.jsonl, report.md. Outside: none.
@@ -84,3 +90,6 @@ Deleted: results/smoke/cap (old, regenerated), results/smoke/synthetic old cases
 
 ## Cleanup (call 4)
 Deleted: results/smoke/cap and expert_gate*.json (old, regenerated, here and on gs09), code/__pycache__, scratchpad temp files. Left on purpose: results/smoke/cap_v1_unreplayed, results/smoke/synthetic (decision cases), gs09 copies of code/ and results/smoke (the full run uses them). No background process of mine is running.
+
+## Cleanup (call 5)
+Removed the stale call-4 smoke outputs on gs09 and re-created them (results/smoke/cap, nameprobe, expert_gate*.json, logs); local copies overwritten by the pull. Left on purpose: results/smoke/synthetic and logs (audit).

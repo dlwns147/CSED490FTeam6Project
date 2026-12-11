@@ -16,3 +16,20 @@
 {"run_id": "E-0020-smoke5", "status": "done", "rc": 0, "start": 1797027314, "end": 1797027518, "note": "from log stamps (gs09 job)"}
 {"run_id": "E-0020-smoke5-expert", "status": "done", "rc": 0, "start": 1797027518, "end": 1797027624, "note": "from log stamps (gs09 job)"}
 {"run_id": "E-0020-smoke6", "where": "gs09 dlimp", "gpus": 2, "gpu_ids": [4,5], "gpu_type": "RTX3090", "log": "experiments/E-0020/results/smoke/logs/smoke_cap.log", "cmd": "bash experiments/E-0020/code/smoke_run.sh (capture then expert gate; step ids E-0020-smoke5/-expert are written by the script)", "code_rev": "8ff02b4+uncommitted", "status": "running", "host": "gs09"}
+{"run_id": "E-0020-smoke7", "where": "gs09 dlimp", "gpus": 2, "gpu_ids": [4,5], "gpu_type": "RTX3090", "log": "experiments/E-0020/results/smoke/logs/smoke_cap.log", "cmd": "bash experiments/E-0020/code/smoke_run.sh (capture then expert gate; step ids E-0020-smoke5/-expert written by the script) after capture-id fix", "code_rev": "b39fcb1+wt", "host": "gs09", "status": "running"}
+{"run_id": "E-0020-smoke7", "event": "submitted", "pid": 69491, "host": "gs09"}
+{"run_id": "E-0020-smoke7", "event": "end", "status": "done", "t": "2026-12-12T07:54", "note": "end per exec_5 report (capture + expert gate exit 0); end line filled by PI"}
+{"run_id": "E-0020-cap-s0B-even", "where": "gs09 dlimp", "gpus": 1, "gpu_ids": [4], "gpu_type": "RTX3090", "log": "experiments/E-0020/results/logs/E-0020-cap-s0B-even.log", "cmd": "experiments/E-0020/code/cap_worker.sh E-0020-cap-s0B-even experiments/E-0020/code/full/cap_s0B_even.jobs 4", "code_rev": "b39fcb1+uncommitted", "status": "running", "host": "gs09"}
+{"run_id": "E-0020-cap-s0B-even", "event": "submitted", "pid": 74048, "host": "gs09"}
+{"run_id": "E-0020-cap-s0B-odd", "where": "gs09 dlimp", "gpus": 1, "gpu_ids": [4], "gpu_type": "RTX3090", "log": "experiments/E-0020/results/logs/E-0020-cap-s0B-odd.log", "cmd": "experiments/E-0020/code/cap_worker.sh E-0020-cap-s0B-odd experiments/E-0020/code/full/cap_s0B_odd.jobs 4", "code_rev": "b39fcb1+uncommitted", "status": "running", "host": "gs09"}
+{"run_id": "E-0020-cap-s0B-odd", "event": "submitted", "pid": 74071, "host": "gs09"}
+{"run_id": "E-0020-cap-s1A-even", "where": "gs09 dlimp", "gpus": 1, "gpu_ids": [5], "gpu_type": "RTX3090", "log": "experiments/E-0020/results/logs/E-0020-cap-s1A-even.log", "cmd": "experiments/E-0020/code/cap_worker.sh E-0020-cap-s1A-even experiments/E-0020/code/full/cap_s1A_even.jobs 5", "code_rev": "b39fcb1+uncommitted", "status": "running", "host": "gs09"}
+{"run_id": "E-0020-cap-s1A-even", "event": "submitted", "pid": 74129, "host": "gs09"}
+{"run_id": "E-0020-cap-s1A-odd", "where": "gs09 dlimp", "gpus": 1, "gpu_ids": [5], "gpu_type": "RTX3090", "log": "experiments/E-0020/results/logs/E-0020-cap-s1A-odd.log", "cmd": "experiments/E-0020/code/cap_worker.sh E-0020-cap-s1A-odd experiments/E-0020/code/full/cap_s1A_odd.jobs 5", "code_rev": "b39fcb1+uncommitted", "status": "running", "host": "gs09"}
+{"run_id": "E-0020-cap-s1A-odd", "event": "submitted", "pid": 74223, "host": "gs09"}
+{"run_id": "E-0020-expert", "where": "gs09 dlimp", "gpus": 1, "gpu_ids": [4], "gpu_type": "RTX3090", "log": "experiments/E-0020/results/logs/E-0020-expert.log", "cmd": "experiments/E-0020/code/expert_driver.sh", "code_rev": "b39fcb1+uncommitted", "status": "running", "host": "gs09"}
+{"run_id": "E-0020-expert", "event": "submitted", "pid": 74349, "host": "gs09"}
+{"run_id": "E-0020-cap-s0B-even", "event": "note", "done_file": "gs09:/NAS/SJ/POSTECH/dl_imp/project/experiments/E-0020/results/cap/done_E-0020-cap-s0B-even"}
+{"run_id": "E-0020-cap-s0B-odd", "event": "note", "done_file": "gs09:/NAS/SJ/POSTECH/dl_imp/project/experiments/E-0020/results/cap/done_E-0020-cap-s0B-odd"}
+{"run_id": "E-0020-cap-s1A-even", "event": "note", "done_file": "gs09:/NAS/SJ/POSTECH/dl_imp/project/experiments/E-0020/results/cap/done_E-0020-cap-s1A-even"}
+{"run_id": "E-0020-cap-s1A-odd", "event": "note", "done_file": "gs09:/NAS/SJ/POSTECH/dl_imp/project/experiments/E-0020/results/cap/done_E-0020-cap-s1A-odd"}
