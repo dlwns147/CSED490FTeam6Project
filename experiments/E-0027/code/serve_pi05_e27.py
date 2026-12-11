@@ -47,8 +47,10 @@ while True:
             b['observation.state']=torch.from_numpy(m['state'])[None]; b['task']=[m['task']]
             with torch.no_grad():
                 b=pre(b); pol.reset()
-                # E-0027: policy noise is a pure function of the request's (seed, step), from its own generator, so request order across the clients sharing this server cannot change it
-                g=torch.Generator(device='cpu'); g.manual_seed(int(m['seed'])*100003+int(m['step'])); nz=torch.randn((1,pol.config.chunk_size,pol.config.max_action_dim),generator=g,dtype=torch.float32).to(DEV)
-                ch=pol.predict_action_chunk(b,noise=nz); acts=post(ch).float().cpu().numpy()[0]
+                # E-0027: the policy's flow noise (torch.normal on the CUDA default generator inside sample_actions) is re-seeded from the request's (seed, step) before every chunk;
+                # requests are served one at a time, so the noise is a pure function of (seed, step) and the order of the clients sharing this server cannot change it.
+                # (Passing noise= explicitly instead would change the torch.compile'd graph and recompile.)
+                torch.manual_seed(int(m['seed'])*100003+int(m['step']))
+                ch=pol.predict_action_chunk(b); acts=post(ch).float().cpu().numpy()[0]
             out=dict(chunk=acts,ms=1e3*(time.perf_counter()-t0),seed=m['seed'],step=m['step'])
         b_=pickle.dumps(out); c.sendall(struct.pack('!I',len(b_))+b_)

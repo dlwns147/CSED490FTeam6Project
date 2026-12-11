@@ -33,3 +33,8 @@
 {"run_id": "E-0020-cap-s0B-odd", "event": "note", "done_file": "gs09:/NAS/SJ/POSTECH/dl_imp/project/experiments/E-0020/results/cap/done_E-0020-cap-s0B-odd"}
 {"run_id": "E-0020-cap-s1A-even", "event": "note", "done_file": "gs09:/NAS/SJ/POSTECH/dl_imp/project/experiments/E-0020/results/cap/done_E-0020-cap-s1A-even"}
 {"run_id": "E-0020-cap-s1A-odd", "event": "note", "done_file": "gs09:/NAS/SJ/POSTECH/dl_imp/project/experiments/E-0020/results/cap/done_E-0020-cap-s1A-odd"}
+{"run_id": "E-0020-cap-s0B-even", "event": "note", "where": "ssh:gs02-gs09"}
+{"run_id": "E-0020-cap-s0B-odd", "event": "note", "where": "ssh:gs02-gs09"}
+{"run_id": "E-0020-cap-s1A-even", "event": "note", "where": "ssh:gs02-gs09"}
+{"run_id": "E-0020-cap-s1A-odd", "event": "note", "where": "ssh:gs02-gs09"}
+{"run_id": "E-0020-expert", "event": "note", "where": "ssh:gs02-gs09"}
