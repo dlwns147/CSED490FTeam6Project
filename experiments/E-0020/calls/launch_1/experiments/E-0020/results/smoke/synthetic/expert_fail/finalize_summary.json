@@ -1,0 +1,249 @@
+{
+  "layouts": {
+    "decorrelated_layout0": {
+      "cell": "s0B",
+      "n_episodes": 50,
+      "n_eligible_record_ok": 50,
+      "n_tasks": 10,
+      "excl_no_moving_replan": 0,
+      "excl_moving_but_bearing_lt15": 0,
+      "excl_record_failed": 0,
+      "switch_1act": [
+        1.0,
+        [
+          1.0,
+          1.0
+        ],
+        10
+      ],
+      "switch_8act": [
+        1.0,
+        [
+          1.0,
+          1.0
+        ],
+        10
+      ],
+      "tasks_with_eligible": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "episodes_per_task": {
+        "0": 5,
+        "1": 5,
+        "2": 5,
+        "3": 5,
+        "4": 5,
+        "5": 5,
+        "6": 5,
+        "7": 5,
+        "8": 5,
+        "9": 5
+      },
+      "n_last_record_ok": 50,
+      "last_switch_1act": [
+        1.0,
+        [
+          1.0,
+          1.0
+        ],
+        10
+      ],
+      "last_minus_first": [
+        0.0,
+        [
+          0.0,
+          0.0
+        ],
+        10
+      ],
+      "last_minus_reset": [
+        0.0,
+        [
+          0.0,
+          0.0
+        ],
+        10
+      ],
+      "first_equals_last": [
+        1.0,
+        [
+          1.0,
+          1.0
+        ],
+        10
+      ],
+      "last_horizon_tasks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "decisions_per_episode": {
+        "1": 50
+      },
+      "horizon_trend_by_J": {},
+      "complete_panel": true
+    },
+    "decorrelated_layout1": {
+      "cell": "s1A",
+      "n_episodes": 50,
+      "n_eligible_record_ok": 50,
+      "n_tasks": 10,
+      "excl_no_moving_replan": 0,
+      "excl_moving_but_bearing_lt15": 0,
+      "excl_record_failed": 0,
+      "switch_1act": [
+        0.0,
+        [
+          0.0,
+          0.0
+        ],
+        10
+      ],
+      "switch_8act": [
+        0.0,
+        [
+          0.0,
+          0.0
+        ],
+        10
+      ],
+      "tasks_with_eligible": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "episodes_per_task": {
+        "0": 5,
+        "1": 5,
+        "2": 5,
+        "3": 5,
+        "4": 5,
+        "5": 5,
+        "6": 5,
+        "7": 5,
+        "8": 5,
+        "9": 5
+      },
+      "n_last_record_ok": 50,
+      "last_switch_1act": [
+        0.0,
+        [
+          0.0,
+          0.0
+        ],
+        10
+      ],
+      "last_minus_first": [
+        0.0,
+        [
+          0.0,
+          0.0
+        ],
+        10
+      ],
+      "last_minus_reset": [
+        0.0,
+        [
+          0.0,
+          0.0
+        ],
+        10
+      ],
+      "first_equals_last": [
+        1.0,
+        [
+          1.0,
+          1.0
+        ],
+        10
+      ],
+      "last_horizon_tasks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "decisions_per_episode": {
+        "1": 50
+      },
+      "horizon_trend_by_J": {},
+      "complete_panel": true
+    }
+  },
+  "decision": {
+    "decorrelated_layout0": {
+      "interval": [
+        1.0,
+        [
+          1.0,
+          1.0
+        ],
+        10
+      ],
+      "expert_qualifies": null,
+      "action": "pending: expert gate not run",
+      "last_interval": [
+        1.0,
+        [
+          1.0,
+          1.0
+        ],
+        10
+      ],
+      "last_expert_qualifies": null,
+      "last_action": "pending: expert gate (last decision) not run"
+    },
+    "decorrelated_layout1": {
+      "interval": [
+        0.0,
+        [
+          0.0,
+          0.0
+        ],
+        10
+      ],
+      "expert_qualifies": null,
+      "action": "pending: expert gate not run",
+      "last_interval": [
+        0.0,
+        [
+          0.0,
+          0.0
+        ],
+        10
+      ],
+      "last_expert_qualifies": null,
+      "last_action": "pending: expert gate (last decision) not run"
+    }
+  },
+  "problems": []
+}

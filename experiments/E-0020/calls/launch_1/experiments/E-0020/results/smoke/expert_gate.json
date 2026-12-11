@@ -1,0 +1,150 @@
+{
+  "res": {
+    "port": 10321,
+    "n_states": 3,
+    "layouts": {
+      "decorrelated_layout0": {
+        "cell": "s0B",
+        "single_prompt_hit_H": [
+          0.5,
+          [
+            0.5,
+            0.5
+          ],
+          1
+        ],
+        "paired_switch": [
+          0.0,
+          [
+            0.0,
+            0.0
+          ],
+          1
+        ],
+        "hitA": [
+          1.0,
+          [
+            1.0,
+            1.0
+          ],
+          1
+        ],
+        "hitB": [
+          0.0,
+          [
+            0.0,
+            0.0
+          ],
+          1
+        ],
+        "H_8act": [
+          0.5,
+          [
+            0.5,
+            0.5
+          ],
+          1
+        ],
+        "switch_8act": [
+          0.0,
+          [
+            0.0,
+            0.0
+          ],
+          1
+        ],
+        "n_tasks": 1,
+        "qualifies": false
+      },
+      "decorrelated_layout1": {
+        "cell": "s1A",
+        "single_prompt_hit_H": [
+          0.5,
+          [
+            0.5,
+            0.5
+          ],
+          1
+        ],
+        "paired_switch": [
+          0.0,
+          [
+            0.0,
+            0.0
+          ],
+          1
+        ],
+        "hitA": [
+          0.0,
+          [
+            0.0,
+            0.0
+          ],
+          1
+        ],
+        "hitB": [
+          1.0,
+          [
+            1.0,
+            1.0
+          ],
+          1
+        ],
+        "H_8act": [
+          1.0,
+          [
+            1.0,
+            1.0
+          ],
+          1
+        ],
+        "switch_8act": [
+          1.0,
+          [
+            1.0,
+            1.0
+          ],
+          1
+        ],
+        "n_tasks": 1,
+        "qualifies": false
+      }
+    },
+    "expert_horizon_qualifies": false
+  },
+  "rows": [
+    {
+      "f": "exp_s0B_t0_ep0.npz",
+      "lay": "decorrelated_layout0",
+      "task": 0,
+      "hA": 1.0,
+      "hB": 0.0,
+      "sw": 0.0,
+      "sw8": 0.0,
+      "dA_mm": 44.4,
+      "dB_mm": 22.0
+    },
+    {
+      "f": "exp_s0B_t0_ep1.npz",
+      "lay": "decorrelated_layout0",
+      "task": 0,
+      "hA": 1.0,
+      "hB": 0.0,
+      "sw": 0.0,
+      "sw8": 0.0,
+      "dA_mm": 43.6,
+      "dB_mm": 19.3
+    },
+    {
+      "f": "exp_s1A_t0_ep0.npz",
+      "lay": "decorrelated_layout1",
+      "task": 0,
+      "hA": 0.0,
+      "hB": 1.0,
+      "sw": 0.0,
+      "sw8": 1.0,
+      "dA_mm": 24.0,
+      "dB_mm": 41.6
+    }
+  ]
+}

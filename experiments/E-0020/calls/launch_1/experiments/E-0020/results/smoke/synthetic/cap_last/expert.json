@@ -1,0 +1,1 @@
+{"res": {"layouts": {"decorrelated_layout0": {"qualifies": true, "n_tasks": 10, "single_prompt_hit_H": [1.0, [1, 1], 10], "paired_switch": [1.0, [1, 1], 10]}, "decorrelated_layout1": {"qualifies": true, "n_tasks": 10, "single_prompt_hit_H": [1.0, [1, 1], 10], "paired_switch": [1.0, [1, 1], 10]}}}}

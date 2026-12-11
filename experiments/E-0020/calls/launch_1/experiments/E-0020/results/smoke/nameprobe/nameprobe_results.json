@@ -1,0 +1,138 @@
+{
+  "controls": {
+    "pass": true,
+    "detail": [
+      [
+        "opposed_directed->switch",
+        1.0,
+        1.0,
+        1.0,
+        true
+      ],
+      [
+        "duplicate_command->zero",
+        1.0,
+        0.0,
+        0.0,
+        true
+      ],
+      [
+        "subfloor->non-hit",
+        0.0,
+        null,
+        0.0,
+        true
+      ]
+    ]
+  },
+  "layouts": {
+    "decorrelated_layout0": {
+      "cell": "s0B",
+      "n_episodes": 2,
+      "n_eligible": 2,
+      "n_tasks": 1,
+      "excl_no_moving_replan": 0,
+      "excl_moving_but_bearing_lt15": 0,
+      "switch_fraction_1act": [
+        0.0,
+        [
+          0.0,
+          0.0
+        ],
+        1
+      ],
+      "switch_fraction_8act": [
+        0.0,
+        [
+          0.0,
+          0.0
+        ],
+        1
+      ],
+      "hitA": 1.0,
+      "hitB": 0.0,
+      "moving_minus_reset_switch": [
+        -1.0,
+        [
+          -1.0,
+          -1.0
+        ],
+        1
+      ],
+      "mean_commanded_mm": 42.67,
+      "mean_bearing_deg": 86.1,
+      "per_noise_seed_switch": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "decorrelated_layout1": {
+      "cell": "s1A",
+      "n_episodes": 1,
+      "n_eligible": 1,
+      "n_tasks": 1,
+      "excl_no_moving_replan": 0,
+      "excl_moving_but_bearing_lt15": 0,
+      "switch_fraction_1act": [
+        0.0,
+        [
+          0.0,
+          0.0
+        ],
+        1
+      ],
+      "switch_fraction_8act": [
+        0.0,
+        [
+          0.0,
+          0.0
+        ],
+        1
+      ],
+      "hitA": 0.0,
+      "hitB": 1.0,
+      "moving_minus_reset_switch": [
+        -1.0,
+        [
+          -1.0,
+          -1.0
+        ],
+        1
+      ],
+      "mean_commanded_mm": 36.13,
+      "mean_bearing_deg": 59.1,
+      "per_noise_seed_switch": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "metrics": {
+    "first_action_switch_fraction": {
+      "decorrelated_layout0": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "decorrelated_layout1": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "first_action_switch_fraction_8act": {
+      "decorrelated_layout0": [
+        0.0
+      ],
+      "decorrelated_layout1": [
+        0.0
+      ]
+    }
+  }
+}
