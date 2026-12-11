@@ -23,7 +23,8 @@ other files. Public repository: no addresses, user names, ports or keys here (ss
 
 ## gs09-dlimp  dlimp
 - Runs only (no PI session here); started from the login node by ssh.
-- Project root (run checkout): /NAS/SJ/POSTECH/dl_imp/project (`git pull` before a run; pi.env there, untracked)
+- Project root (run checkout): /NAS/SJ/POSTECH/dl_imp/project (pi.env there, untracked). Update before a run: `ssh gs02-gs11 docker exec actquant git -C /NAS/SJ/POSTECH/dl_imp/project pull --ff-only` (dlimp has no GitHub key).
+- Smoke 2026-12-12: torch 2.5.1 sees the 3090; env / env_pro / env_plus (with the MAGICK_* vars of rt_run_plus.sh) import LIBERO; a LIBERO-Plus env resets and steps with EGL rendering. Python envs are venvs inside the assets (/SSD/dl_imp_vla/env*/bin/python), not the image's /opt/conda.
 - Compute: local GPUs 0-7 (CUDA_VISIBLE_DEVICES); no Slurm here
 - Container: docker run -d --name dlimp --gpus all --ipc=host --shm-size=64g --init --security-opt seccomp=unconfined --security-opt apparmor=unconfined -e IS_SANDBOX=1 -v /NAS:/NAS -v /SSD/sj_dl_imp/dl_imp_vla:/SSD/dl_imp_vla -v /SSD/sj_dl_imp/huggingface:/SSD/huggingface actquant:261212slim sleep infinity
 - Assets: gs09 local /SSD/sj_dl_imp/{dl_imp_vla,huggingface} (~110 GB), mounted at /SSD/dl_imp_vla and /SSD/huggingface inside the container (same paths as on gs11, so board chains and scripts/renv.sh run unchanged). Not on the NAS: CIFS cannot hold the 1,861 symlinks (HF cache) and 950k files are too slow there.
