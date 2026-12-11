@@ -1,0 +1,35 @@
+# Sites
+<!-- One block per machine or container the project runs on (PROCESS.md, "Moving to another site"). The hook prints
+the block of the machine the session runs on (scripts/sites.py). Only machine facts here; research state stays in the
+other files. Public repository: no addresses, user names, ports or keys here (ssh aliases only). -->
+
+## gsai-login-2  gsai-login-2.gsai
+- Session opened at: /login2-data/leesangjun/SJ/POSTECH/dl_imp/project (PI since 2026-12-12, D-011)
+- Project root: /login2-data/leesangjun/SJ/POSTECH/dl_imp/project
+- Claude binary: auto
+- Compute: dedicated: gs09 GPUs 0-7 (RTX 3090 24 GB) via ssh alias `gs02-gs09`, inside the container `dlimp` (image
+  actquant:261212), used first; a GPU another user holds at launch is not ours that time. Shared: Slurm partition
+  RTX3090 (24 GB), image /data-store1/leesangjun/dl_imp_vla/img/actquant_261212.sif (Singularity). Never another
+  GPU or partition.
+- Shared queue: RTX3090 at most 8 GPUs of this project queued or running at once (D-011; jobs named `pi_*`)
+- Board: Pi 5 + Hailo-8L, reachable from this node, gs09 and Slurm RTX3090 nodes (checked 2026-12-12); access
+  values in the untracked pi.env of each checkout; one board job at a time (D-006).
+- Assets: /data-store1/leesangjun/dl_imp_vla/ssd/dl_imp_vla (cluster copy; that ssd/ folder is bound to /SSD inside the image, HF cache in ssd/huggingface); gs09 copy at
+  gs09:/SSD/dl_imp_vla; full set (305 GB) stays on gs11:/SSD/dl_imp_vla until no longer needed. Never > 1 GB under
+  the project root (/login2-data quota 500 GB, file-count quota already over its soft limit).
+- Template clone: /login2-data/leesangjun/SJ/ai-research-loop-template
+- Site notes: process/site_notes.md "## gsai-login-2"
+- Probe: process/site_status.gsai-login-2.sh
+
+## gs09-dlimp  dlimp
+- Runs only (no PI session here); started from the login node by ssh.
+- Project root (run checkout): /NAS/SJ/POSTECH/dl_imp/project (`git pull` before a run; pi.env there, untracked)
+- Compute: local GPUs 0-7 (CUDA_VISIBLE_DEVICES); no Slurm here
+- Container: docker run -d --name dlimp --gpus all --ipc=host --shm-size=64g --init --security-opt seccomp=unconfined --security-opt apparmor=unconfined -e IS_SANDBOX=1 -v /NAS:/NAS -v /SSD:/SSD actquant:261212 sleep infinity
+- Assets: /SSD/dl_imp_vla (same paths as on gs11, so board chains and scripts/renv.sh run unchanged)
+- Site notes: process/site_notes.md "## gs09-dlimp"
+
+## gs11-actquant  actquant
+- Retired 2026-12-12 (D-011): PI and runs moved to gsai-login-2 / gs09 / Slurm. Old checkout /NAS/SJ/POSTECH/dl_imp/project
+  (now the gs09 run checkout); full assets gs11:/SSD/dl_imp_vla. The container lacked --init and the security
+  options (Codex ran through scripts/agents/codex_ro.sh there).

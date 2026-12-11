@@ -1,0 +1,8 @@
+# Project memory
+<!-- The project's own memory: travels with git (templates/memory.md). One line per item, newest last, <= 3 KB. -->
+
+- (2026-12-07) lesson: the user stopped all work twice (12-06); nothing restarts without the user's explicit go (D-008).
+- (2026-12-07) pointer: engine-era history in archive/engine/; main results page docs/PI_RESULTS.md; claims knowledge/claims.jsonl.
+- (2026-12-12) pointer: same asset paths everywhere (/SSD/dl_imp_vla inside every container / image), so board chains (rt/g3xx.sh) and scripts/renv.sh need no per-site edits.
+- (2026-12-12) lesson: the gs11 container held a 62 GB delta (pip installs, HF cache) on top of actquant:260804; the old tar lacks the LIBERO env, so actquant:261212 was committed from the live container.
+- (2026-12-12) preference: the user wants an hourly progress report and kit update (D-011); replies in Korean, files in English.

@@ -32,3 +32,28 @@ scripts/packet.py
 scripts/score.py
 scripts/watch.py
 reference/engine/
+scripts/candidates.py
+scripts/frontier_check.py
+scripts/scout_batch.sh
+scripts/sites.py
+scripts/slots.py
+scripts/wake.py
+scripts/__pycache__/
+# --- machine state (kit templates/gitignore) ---
+process/calls_running.txt
+process/helpers.txt
+process/helpers/
+process/*.lock
+.claude/settings.local.json
+# --- large raw artifacts (kit templates/gitignore) ---
+experiments/*/results/checkpoints/
+experiments/*/results/**/*.pt
+experiments/*/results/**/*.ckpt
+experiments/*/results/**/*.safetensors
+experiments/*/results/**/*.bin
+experiments/*/calls/*.err
+context/papers/*.pdf
+wandb/
+.venv/
+venv/
+.pytest_cache/

@@ -1,7 +1,19 @@
 # Site notes (for executor briefs; no secrets here)
-- GS11: 4 GPUs, ours; free them after jobs. Conda/renv: scripts/renv.sh. Large assets: /SSD/dl_imp_vla (board chains in /SSD/dl_imp_vla/rt/g3xx.sh).
-- Pi 5 + Hailo-8L: access values only in untracked pi.env (never print/commit). One board job at a time. No installs on the Pi.
-- Codex: bwrap sandbox fails on GS11 -> use `cx` from scripts/kit.sh (site override -> scripts/agents/codex_ro.sh, secret-scanned stdin pack). Re-apply the override after kit updates.
+
+## all sites
+- Pi 5 + Hailo-8L: access values only in untracked pi.env (never print / commit). One board job at a time. No installs on the Pi (D-006).
 - Never use pgrep/pkill -f patterns that match your own shell; kill by PID. No `cd /SSD.. &&` compound commands.
 - Stats: task/family-cluster bootstrap, 20k draws, seed 20261201; preregs sha256-locked (prereg.lock).
 - Commits: as dlwns147 only, no AI co-author trailers. Repo is PUBLIC.
+- Environment: everything runs inside the actquant image (python /opt/conda/bin/python, torch 2.5.1+cu121, LIBERO / -Plus / -PRO, MuJoCo EGL); `source scripts/renv.sh` sets EGL / MuJoCo / HF paths under /SSD/dl_imp_vla, which every site provides at that same path.
+- Per-experiment working files go under /SSD/dl_imp_vla/work/<E>/ (inside every image / container); process/site_cleanup.sh removes them once the experiment is closed.
+
+## gsai-login-2
+- Login node: no GPU, no heavy CPU / disk work here (use a Slurm job or gs09). Codex read-only sandbox works here (plain kit `cx`).
+- Slurm: `sbatch -p RTX3090 --gres=gpu:N -J pi_<E>-<run> cluster/job.sbatch <cmd...>` runs <cmd> inside the Singularity image with /data-store1/leesangjun/dl_imp_vla/ssd bound to /SSD and this checkout bound to /NAS/SJ/POSTECH/dl_imp/project; node scratch /local-data; max 3 days per job; this project's RTX3090 GPUs <= 8 in total.
+- gs09: `ssh gs02-gs09 docker exec -e IS_SANDBOX=1 dlimp bash -lc '<cmd>'`; check the GPU is free (nvidia-smi) before using it: other users share gs09.
+- /login2-data quota: 500 GB and a 200k soft file limit (already exceeded): assets and caches go to /data-store1/leesangjun.
+
+## gs09-dlimp
+- Run checkout /NAS/SJ/POSTECH/dl_imp/project (network disk, CIFS): code and small results only; large or many-file outputs go to /SSD/dl_imp_vla/<E>/ and are copied home at close.
+- gs09 root disk and /SSD are ~80% full and shared: delete task-only files at close.

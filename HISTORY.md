@@ -1,6 +1,6 @@
 # project — history
 
-Updated 2026-12-07 12:32 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-12 03:31 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
 Experiments 30 · closed 0 (none) · running jobs 0 · measured GPU-h 21.6 · claims 52 · graveyard 14 · open decisions 4
 

@@ -1,15 +1,16 @@
 # RESEARCH.md — Pi 5 + Hailo-8L robot policy (PI state page; rewritten, not appended; <= 5 KB)
 
-Updated: 2026-12-07 12:35 (migrated from the rloop engine to kit 563c2e4; engine-era page: archive/engine/RESEARCH_engine.md)
+Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archive/engine/RESEARCH_engine.md)
 
 ## Now
 - Method in use: BCall (9.5M int8 x4dn3 encoder on Hailo-8L + 12M FiLM flow head on Pi CPU); candidate = paraphrase-trained head t2_ours_para_t (E-0019).
-- Running: NOTHING. User stopped all work twice (last 2026-12-06); engine, cron, GPUs, Pi all idle and clean. Do not restart without a user instruction.
-- Just finished / reply owed: kit migration (this page). Owed to user: answers in decisions.jsonl Q-001..Q-004.
-- Armed wait: none (stopped).
-- Cluster: setup for a Slurm cluster in cluster/README.md (bootstrap.sh, job.sbatch); board jobs stay one-at-a-time from a host that reaches the Pi.
-- Next (when the user says resume): E-0029 = paraphrase head on all 210 fresh LIBERO-Plus cells on the board (stopped at 1/210, no verdict; prereg locked). Restart on GS11: `mkdir -p /SSD/dl_imp_vla/rt/g379; rm -f /SSD/dl_imp_vla/rt/g379.done; bash /SSD/dl_imp_vla/rt/g379.sh` (one board job at a time). Then the queue below.
-- Open decisions: Q-001 budget/continuation, Q-002 E-0005/E-0009 audited?, Q-003 publish kit/engine code in the public repo, Q-004 confirm theses + CHARTER §2b/Contributions.
+- Running: no experiment (D-008 stop holds until the user says go). Setup jobs (not experiments, D-011): gs11 `docker commit actquant -> actquant:261212` then `docker save -> /NAS/SJ/actquant_261212.tar` (log gs11 ~/dl_imp_migrate/image.log); asset staging gs11:/SSD -> /NAS/SJ/dl_imp_vla_stage/{hf,dl_imp_vla_core}.tar (excl. turbo_ft, si, feat, baselines; log ~/dl_imp_migrate/stage.log).
+- Site: PI moved to gsai-login-2 (D-011, 2026-12-12); GS11 retired. GPUs: gs09 0-7 (container dlimp) + Slurm RTX3090 <= 8 (Singularity image); Pi reachable from login, gs09, RTX3090 nodes. Facts: process/sites.md.
+- Just finished: kit 563c2e4 -> 11ecda5 applied (kit files, CLAUDE.md rebuilt, CHARTER restructured + goal_sources, sites / memory / probe / cleanup, settings.json). Reply owed: readiness report to the user (Korean).
+- Armed wait: none while stopped; cron wake (scripts/wake.py) gives the hourly check (progress + kit pull) when the session is idle.
+- Next (setup, no decision needed): when image.log ends -> on gs09 `docker load -i /NAS/SJ/actquant_261212.tar`, create `dlimp` (sites.md Container line), untar stage/*.tar into gs09:/SSD; a Slurm CPU job copies the stage tars to /data-store1/leesangjun/dl_imp_vla/ssd and builds img/actquant_261212.sif; smoke both (python import libero/torch on GPU, one sim episode via scripts/renv.sh). Edit rt chains only if a path differs.
+- Next (after the user says go): E-0029 board chain from gs09 (`bash /SSD/dl_imp_vla/rt/g379.sh` inside dlimp, one board job). Kit once-items before new scouting: process/frontier.md (two frontier readers), methods.md for supported claims, fix check for unlocked preregs, preregs reported final without audit relabelled (Q-002).
+- Open decisions: Q-001 resume (now: D-011 prepares; go pending), Q-002 E-0005/E-0009 audited?, Q-003 publish kit code in the public repo, Q-004 confirm theses + CHARTER 2b / Contributions.
 
 ## Standing
 - Goal: novel, principled improvements to a distilled robot policy on Pi 5 + Hailo-8L, board-measured, on harder benchmarks, vs π0.5 / TurboVLA at deployment timing -> CHARTER.md
@@ -31,6 +32,7 @@ Updated: 2026-12-07 12:35 (migrated from the rloop engine to kit 563c2e4; engine
 6. E-0023 selector-score reconstruction (audit failed); E-0022 cancelled.
 
 ## Recent
+- 2026-12-12 D-011: PI moved from GS11 to the cluster login node; GPUs gs09 + Slurm RTX3090 (<= 8); kit 563c2e4 -> 11ecda5.
 - 2026-12-07 migrated rloop engine -> kit 563c2e4 (engine in reference/engine/, history in archive/engine/).
 - 2026-12-06 user: stop the progress for now; all jobs stopped (E-0029 at 1/210).
 - 2026-12-02 engine spend $147.28 of $200 cap.
