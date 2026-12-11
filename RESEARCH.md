@@ -4,13 +4,12 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 
 ## Now
 - Method in use: BCall (9.5M int8 x4dn3 encoder on Hailo-8L + 12M FiLM flow head on Pi CPU); candidate = paraphrase-trained head t2_ours_para_t (E-0019).
-- Running: no experiment (D-008). gs09 ready (container dlimp, assets /SSD/sj_dl_imp, smoke passed 2026-12-12). Slurm setup jobs 1755925 (assets -> /data-store1) and 1756029 (SIF build) running; Slurm smoke after both end.
-- Site: PI moved to gsai-login-2 (D-011, 2026-12-12); GS11 retired. GPUs: gs09 0-7 (container dlimp) + Slurm RTX3090 <= 8 (Singularity image); Pi reachable from login, gs09, RTX3090 nodes. Facts: process/sites.md.
-- Just finished: kit 563c2e4 -> 11ecda5 applied (kit files, CLAUDE.md rebuilt, CHARTER restructured + goal_sources, sites / memory / probe / cleanup, settings.json). Reply owed: readiness report to the user (Korean).
-- Armed wait: none while stopped; cron wake (scripts/wake.py) gives the hourly check (progress + kit pull) when the session is idle.
-- Next (setup, no decision needed): when both logs end -> extract the stage tars into /NAS/SJ/dl_imp_vla_data (gs09 mounts it, no local copy); `sbatch cluster/fetch_assets.sbatch` (assets -> /data-store1/.../ssd, SIF build); on gs09 `docker load` + create dlimp (sites.md Container line); smoke both (torch on GPU, import libero, one sim episode via scripts/renv.sh); then delete the stage tars.
-- Next (after the user says go): E-0029 board chain from gs09 (`bash /SSD/dl_imp_vla/rt/g379.sh` inside dlimp, one board job). Kit once-items before new scouting: process/frontier.md (two frontier readers), methods.md for supported claims, fix check for unlocked preregs, preregs reported final without audit relabelled (Q-002).
-- Open decisions: Q-001 resume (now: D-011 prepares; go pending), Q-002 E-0005/E-0009 audited?, Q-003 publish kit code in the public repo, Q-004 confirm theses + CHARTER 2b / Contributions.
+- Running (user go 12-12, D-013..15: gs09 first, Slurm RTX3090+A5000 <= 4): E-0029 board chain on gs09 (pid 933, done file rt/g379.done; probe prints "end"). Executors exec_1 (sonnet, $10 each): E-0024 resume (gs09 0-3), E-0020 capture (gs09 4-5), E-0028 first-chunk (gs09 6-7), E-0027 teacher arms (Slurm <= 2). G-4 batch 2 scouts/261212-0600-G4b2 (rows A, B, C).
+- Setup in flight: Slurm jobs 1755925 (assets -> /data-store1) + 1756029 (SIF). gs11 tar /NAS/SJ/dl_imp_vla_stage/extra.tar (pi0.5 weights huggingface/lerobot/pi05_libero_finetuned + baselines/ + turbo_official; log gs11 ~/dl_imp_migrate/extra_tar.log).
+- Next: extra.tar done -> extract on gs09 /SSD/sj_dl_imp (docker run --rm with /NAS and /SSD mounts) and into /data-store1 (fetch job); both Slurm jobs done -> Slurm smoke via cluster/job.sbatch, then delete the stage tars. Each executor ends -> cresult, read report.md; status ready -> launch check (PROCESS step 5). Batch 2 done -> gates.
+- Not staged: /SSD/dl_imp_vla/turbo_ft (118 GB, TurboVLA FT ckpts + DAgger data) — gs09 /SSD has ~190 GB free; stage only the subdirs an executor names.
+- Records owed: E-0021 has exec_report.md + metrics.json (ran on gs11, pi0.5 named first lift 0.22 vs BCall 0.05) but was never audited/closed -> audit (step 7) next free PI slot. E-0025 status blocked (exec_report.md) -> board, after E-0029. experiments/index.md shows "ESTIMAND MISSING" for every prereg (index format gap) -> issue report.
+- Open decisions: Q-002 E-0005/E-0009 audited?, Q-003 publish kit code in the public repo, Q-004 confirm theses + CHARTER 2b / Contributions. (Q-001 closed: user go 12-12.)
 
 ## Standing
 - Goal: novel, principled improvements to a distilled robot policy on Pi 5 + Hailo-8L, board-measured, on harder benchmarks, vs π0.5 / TurboVLA at deployment timing -> CHARTER.md
