@@ -8,3 +8,4 @@
 - G-1 2026-12-01 (was D-001): "suggest and test novel ideas for the Pi deployment; keep testing harder benchmarks on the board; primarily focus on board results." -> CHARTER 1.1, 1.3
 - G-2 2026-12-01 (was D-002): "check recent research for novelty and proper baselines; compare against them; be constructively critical; no heuristic / easy / incremental proposals." -> CHARTER 1.4
 - G-3 2026-12-11 (kit 099c50c, the user's words to the template session): no total GPU-hour or $ budget; the per-experiment cap stays -> CHARTER 4 (D-007 retired)
+- G-4 2026-12-12: "codex 랑 함께 프로젝트와 최신 연구들을 분석해서 gap 이 뭔지 파악하고 뭘할지 제안해" -> RESEARCH.md Queue `R: G-4` (frontier refresh by Codex + Claude readers, then the next ordinary scout batch through both gates; scope: adds a request, suspends nothing)
