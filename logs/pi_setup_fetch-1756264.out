@@ -1,2 +1,5 @@
 slurmstepd-n1: error: Unable to create TMPDIR [/login-scratch]: Permission denied
 slurmstepd-n1: error: Setting TMPDIR to /tmp
+EXIT 0 Sat Dec 12 06:55:33 KST 2026
+7.0G	/data-store1/leesangjun/dl_imp_vla/ssd/huggingface/lerobot/pi05_libero_finetuned
+15G	/data-store1/leesangjun/dl_imp_vla/ssd/dl_imp_vla/baselines

@@ -67,7 +67,7 @@ def main():
     A = ap.parse_args()
     tasks = [int(t) for t in A.tasks.split(',') if t] or ROBOT_IDS
     os.makedirs(A.out, exist_ok=True)
-    R, missing, outs = {}, [], []
+    R, missing, outs, outs_pair = {}, [], [], []
     for t in tasks:
         d, r = ref('g360', 'pi05Sp_Robot_sc5000', t)
         if r is None: missing.append(('pert', t, 0))
@@ -83,6 +83,20 @@ def main():
     complete = not missing
     # cells with all draws of both arms
     cells = [t for t in tasks if all((t, 'pert', n) in R for n in PERT_DRAWS) and all((t, 'nom', n) in R for n in NOM_DRAWS)]
+    # (e) pair check: same scene (target object position tr[0][1:4], z0, target) and the pose intervention present (arm columns tr[0][4:7] differ)
+    pairs = {}
+    for t in cells:
+        ok, det = True, []
+        for np_ in PERT_DRAWS:
+            for nn in NOM_DRAWS:
+                p, q = R[(t, 'pert', np_)][1], R[(t, 'nom', nn)][1]
+                same = p['tr'][0][1:4] == q['tr'][0][1:4] and p['z0'] == q['z0'] and p['target'] == q['target']
+                diff = max(abs(x - y) for x, y in zip(p['tr'][0][4:7], q['tr'][0][4:7])) > 1e-3
+                ok = ok and same and diff; det.append(dict(pert=np_, nom=nn, scene_same=bool(same), pose_differs=bool(diff)))
+        pairs[t] = ok
+        outs_pair.append(dict(cell=t, verified=ok, detail=det))
+    unver = [t for t in cells if not pairs[t]]
+    cells = [t for t in cells if pairs[t]]
     g339 = {t: ref('g339', 'pibcallSp_Robot_sc5000', t)[1] for t in tasks}
     g338 = {t: ref('g338', 'simbcallSp_Robot_sc5000', t)[1] for t in tasks}
     bf339 = [t for t in cells if g339[t] and not g339[t]['ok']]
@@ -106,7 +120,7 @@ def main():
         if t in bf339:
             pu.append(dict(metric='teacher_failure_rate_on_board_failures', group='teacher_perturbed', unit=str(t), value=info['pert']['maj_fail'], by=by))
     # metrics
-    M = dict(n_cells=len(cells), complete=complete, missing=[list(m) for m in missing])
+    M = dict(n_cells=len(cells), unverified_pairs=unver, complete=complete, missing=[list(m) for m in missing])
     tn = [per[t]['nom']['maj_fail'] for t in cells]
     M['teacher_nominal_failure_rate'] = dict(value=sum(tn) / len(tn) if tn else None, n=len(tn),
                                              ci95_task_clustered=boot_ci(tn, [base_task(R[(t, 'pert', 0)][0]) for t in cells]))
@@ -139,9 +153,11 @@ def main():
         for x in pu: f.write(json.dumps(x) + '\n')
     with open(f'{A.out}/outputs.jsonl', 'w') as f:
         for x in outs: f.write(json.dumps(x) + '\n')
+    with open(f'{A.out}/pair_check.jsonl', 'w') as f:
+        for x in outs_pair: f.write(json.dumps(x) + '\n')
     json.dump(M, open(f'{A.out}/metrics.json', 'w'), indent=1)
     print(json.dumps({k: v for k, v in M.items() if k not in ('per_cell',)}, indent=1))
-    if complete and len(cells) == len(tasks):
+    if complete and len(cells) == len(tasks) and not unver:
         done = os.path.join(A.out, 'finalize.done') if A.out.rstrip('/').endswith('smoke') else os.path.join(os.path.dirname(A.out.rstrip('/')), 'results', 'finalize.done')
         done = os.path.join(A.out, 'finalize.done')
         open(done, 'w').write(json.dumps(dict(run_ids=sorted(set(r['run_id'] for r in map(json.loads, open(f'{EXP}/jobs.jsonl')) if r.get('event') == 'launch' and 'full' in r['run_id'])), cells=len(cells))) + '\n')

@@ -1,2 +1,4 @@
 slurmstepd-n1: error: Unable to create TMPDIR [/login-scratch]: Permission denied
 slurmstepd-n1: error: Setting TMPDIR to /tmp
+EXIT 0
+407M	/data-store1/leesangjun/dl_imp_vla/ssd/dl_imp_vla/env/lib/python3.11/site-packages/libero/libero/assets

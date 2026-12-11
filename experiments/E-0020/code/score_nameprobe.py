@@ -6,40 +6,60 @@
 # Each record stores the head's first executable action (chunk index i = async delay d, the action after the common queued prefix) under
 # name A and name B at 4 fixed flow-noise seeds, plus the factual chunk and geometry (ee, posA, posB, amin, amax).
 #
-# Scoring (P-REACH convention, rt_gate/analysis/p_reach.py): map the head's env-unit action back to its normalised [-1,1] output, clip, and
-# scale 1 unit = 5 cm. A HIT for a name = commanded planar |d| >= 2 mm, cos(d, u_named) > 0 and cos(d, u_named) - cos(d, u_other) > 0, with
-# u_named / u_other = reset->object bearings at the restored pose. A SWITCH (first_action_switch) = both names hit their own object on the
+# Scoring (E-0020 prereg): the commanded planar displacement is computed on the executable ENV actions with the runner's controller clip [-1,1] and scale 0.05 m
+# (code/namewin.py), the executable window truncated at the first gripper-close command. A HIT for a name = commanded planar |d| >= 2 mm, cos(d, u_named) > 0 and
+# cos(d, u_named) - cos(d, u_other) > 0, u = ee -> object bearings at the restored pose. A SWITCH (first_action_switch) = both names hit their own object on the
 # same noise draw. first_action_switch_fraction = task-weighted mean over eligible episodes, per layout (s0B = layout 0, s1A = layout 1).
 #
 # usage: python score_nameprobe.py <capdir> <outdir>
 import sys,os,json,glob,numpy as np,collections
 CAP=sys.argv[1] if len(sys.argv)>1 else 'experiments/E-0020/results/cap'
 OUT=sys.argv[2] if len(sys.argv)>2 else 'experiments/E-0020/results'
+HERE_=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE_); import namewin as NW
 norm=np.linalg.norm
 def cos(u,v): return float(u@v/(norm(u)*norm(v)+1e-12))
-def to_norm_xy(a7,amin2,amax2): return 2*(np.asarray(a7,float)[:2]-amin2)/(amax2-amin2)-1   # invert P.plan's (pl+1)/2*(amax-amin)+amin on the xy dims -> raw policy output
-def disp1(a7,amin2,amax2): return np.clip(to_norm_xy(a7,amin2,amax2),-1,1)*0.05             # first-action commanded planar displacement (m)
-def disp8(win,amin2,amax2): return np.clip(np.array([to_norm_xy(a,amin2,amax2) for a in win]),-1,1).sum(0)*0.05  # 8-action-sum (historical floor)
+# Commanded planar displacement is computed on the executable ENV actions (P.plan already returns env units) with the runner's controller clip
+# [-1,1] and scale 0.05 m (namewin.commanded_xy); no checkpoint (amin/amax) inversion. The window is truncated at the first gripper-close command
+# (closure cutoff) for reset and moving records alike.
+def exec_win(win): return NW.cut_at_closure(win)
+def disp1(win):  # first executable action; a window whose first action already closes the gripper has no executable motion (zero)
+    w=exec_win(win)[:1]; return NW.commanded_xy(w).sum(0) if len(w) else np.zeros(2)
+def disp8(win):  # sum over the (closure-truncated) 8-action window
+    w=exec_win(win); return NW.commanded_xy(w).sum(0) if len(w) else np.zeros(2)
 def hit(d,un,uo): return float(norm(d)>=0.002 and cos(d,un)>0 and cos(d,un)-cos(d,uo)>0)
 
 # ---------------- KNOWN-ANSWER CONTROLS (run first; validate the scoring function) ----------------
+# production checkpoint action bounds (t2_obj_hmix_unp.pt; from the smoke record): they do NOT map env units to [-1,1], which the old synthetic bounds hid
+PROD_AMIN=[-0.8839285969734192,-0.9375,-0.9375,-0.15000000596046448,-0.29035714268684387,-0.32892856001853943,-1.0]
+PROD_AMAX=[0.9375,0.8919642567634583,0.9375,0.17678570747375488,0.35035714507102966,0.1810714304447174,1.0]
+def _env_act(xy,g=-1.0): return [float(xy[0]),float(xy[1]),0.0,0.0,0.0,0.0,g]
+def _chunk(prefix_xy,post_xy,n=50,g=-1.0): return [_env_act(prefix_xy,g) for _ in range(2)]+[_env_act(post_xy,g) for _ in range(n-2)]
 def controls():
     out=[]; ok=True
-    # geometry: two objects 90 deg apart, 20 cm away
     uA=np.array([0.20,0.0]); uB=np.array([0.0,0.20])
-    # amin/amax typical for OSC delta (symmetric ~[-1,1]); use [-1,1] so env units == normalised units for the synthetic test
-    amin=np.array([-1.0,-1.0]); amax=np.array([1.0,1.0])
-    def env(xy):  # build a 7-vec whose normalised xy equals the wanted [-1,1] value (identity mapping with these amin/amax)
-        return [float(xy[0]),float(xy[1]),0.0,0.0,0.0,0.0,-1.0]
-    # Control 1: opposed directed commands (A-query points at A, B-query points at B) -> MUST switch
-    dA=env([0.6,0.0]); dB=env([0.0,0.6])
-    hA=hit(disp1(dA,amin,amax),uA,uB); hB=hit(disp1(dB,amin,amax),uB,uA); sw=hA*hB
-    out.append(('opposed_directed->switch',hA,hB,sw,sw==1.0)); ok&= (sw==1.0)
-    # Control 2: duplicate the SAME command under both prompts -> MUST score zero (can't point more at A than B and more at B than A at once)
-    d=env([0.5,0.3]); hA=hit(disp1(d,amin,amax),uA,uB); hB=hit(disp1(d,amin,amax),uB,uA); sw=hA*hB
-    out.append(('duplicate_command->zero',hA,hB,sw,sw==0.0)); ok&= (sw==0.0)
-    # Control 3: below-floor command (< 2 mm) -> non-switch (sub-floor counts as non-switch)
-    d=env([0.001,0.0]); hA=hit(disp1(d,amin,amax),uA,uB); out.append(('subfloor->non-hit',hA,None,hA,hA==0.0)); ok&=(hA==0.0)
+    def sw(cA,cB,i=2):  # production path: window selection from the full chunk at executable index i, then the production hit rule
+        wA=NW.select_window(cA,i); wB=NW.select_window(cB,i)
+        a=hit(disp1(wA),uA,uB); b=hit(disp1(wB),uB,uA); a8=hit(disp8(wA),uA,uB); b8=hit(disp8(wB),uB,uA); return a,b,a*b,a8*b8
+    # Control 1 (planted slotward prefix + opposed post-prefix commands): the queued prefix (chunk indices 0,1) points at the OTHER object for each name,
+    # the executable commands (index >= 2) are opposed and directed -> MUST switch (1 action and 8 actions); scoring the queued actions would reverse it.
+    cA=_chunk([0.0,0.6],[0.6,0.0]); cB=_chunk([0.6,0.0],[0.0,0.6])
+    a,b,s_,s8=sw(cA,cB); out.append(('prefix_conflict+opposed_post_prefix->switch',a,b,s_,s_==1.0 and s8==1.0)); ok&=(s_==1.0 and s8==1.0)
+    # Control 1b: the same chunks scored from index 0 (a runner that scores a queued action) -> must NOT switch (shows the control is sensitive to the selection)
+    a,b,s_,s8=sw(cA,cB,i=0); out.append(('queued_action_scored->no_switch (sensitivity)',a,b,s_,s_==0.0)); ok&=(s_==0.0)
+    # Control 2: the SAME command under both prompts -> MUST score zero
+    c=_chunk([0.0,0.0],[0.5,0.3]); a,b,s_,s8=sw(c,c); out.append(('duplicate_command->zero',a,b,s_,s_==0.0 and s8==0.0)); ok&=(s_==0.0 and s8==0.0)
+    # Control 3: below-floor command (< 2 mm after clip and 0.05 scale: 0.03 units = 1.5 mm) -> non-hit
+    c=_chunk([0.0,0.0],[0.03,0.0]); a=hit(disp1(NW.select_window(c,2)),uA,uB); out.append(('subfloor->non-hit',a,None,a,a==0.0)); ok&=(a==0.0)
+    # Control 4 (production bounds / controller clip): an env action of 1.7 is clipped to 1.0 by the controller -> 50 mm, not 85 mm; a checkpoint-bound inversion would give another value
+    d=disp1([_env_act([1.7,0.0])]); c4=abs(norm(d)-0.05)<1e-12; out.append(('controller_clip_scale_env_units(1.7->50mm)',float(norm(d))*1000,None,float(c4),c4)); ok&=c4
+    # Control 5: closure cutoff: a window whose actions 3.. command closure scores only the 3 pre-closure actions
+    w=[_env_act([0.2,0.0]) for _ in range(3)]+[_env_act([0.2,0.0],1.0) for _ in range(5)]; d=disp8(w); c5=abs(norm(d)-0.03)<1e-12
+    out.append(('closure_cutoff(3 of 8 actions)',float(norm(d))*1000,None,float(c5),c5)); ok&=c5
+    # Control 6 (production bounds): the superseded transform (invert the checkpoint normalisation with the production bounds, clip, scale) moves an env action of
+    # 0.6 in x by a different amount than the executable env action does (0.6*50 = 30 mm); the registered rule is the env-action one.
+    amin=np.array(PROD_AMIN)[:2]; amax=np.array(PROD_AMAX)[:2]; legacy=np.clip(2*(np.array([0.6,0.0])-amin)/(amax-amin)-1,-1,1)*0.05
+    new=disp1([_env_act([0.6,0.0])]); c6=abs(norm(new)-0.03)<1e-12 and abs(norm(legacy)-0.03)>1e-3
+    out.append(('production_bounds: env 0.6 -> %.1f mm (legacy transform %.1f mm)'%(1000*norm(new),1000*norm(legacy)),float(norm(new))*1000,float(norm(legacy))*1000,float(c6),c6)); ok&=c6
     return ok,out
 
 # ---------------- load capture ----------------
@@ -49,24 +69,26 @@ def load():
         d=json.load(open(f));
         for r in d['rows']:
             cell='s%s%s'%(r.get('xinst',{}).get('swap','?'),r.get('xinst',{}).get('instr','?'))
-            eps.append(dict(f=os.path.basename(f),task=d['args']['task'],ep=r['ep'],cell=cell,
+            eps.append(dict(f=os.path.basename(f),task=d['args']['task'],ep=r['ep'],cell=cell,seed=d['args'].get('seed'),reset=d['args'].get('init0',0)+r['ep'],
                             first_lift=r.get('xinst',{}).get('first_lift'),ok=r.get('ok'),
                             np=r.get('np'),nr=r.get('nr'),npx=r.get('npx'),nl=r.get('nl'),ser=r.get('ser')))
     return eps
 
-def score_rec(rec):  # returns dict with per-seed and mean hitA,hitB,switch (one-action) + 8-action-sum switch + continuous margins
-    amin=np.array(rec['amin'])[:2]; amax=np.array(rec['amax'])[:2]
+def score_rec(rec):  # per-draw and mean hitA,hitB,switch (one-action) + 8-action-sum switch + continuous margins + closure cutoff counts
     ee=np.array(rec['ee']); uA=np.array(rec['posA'])-ee; uB=np.array(rec['posB'])-ee
-    S=len(rec['qA']); hA=[];hB=[];sw=[];hA8=[];hB8=[];sw8=[];mA=[];mB=[];dmm=[]
+    S=len(rec['qA']); hA=[];hB=[];sw=[];hA8=[];hB8=[];sw8=[];mA=[];mB=[];dmm=[];n8=[];first_close=[]
     for s in range(S):
-        dA=disp1(rec['qA'][s][0],amin,amax); dB=disp1(rec['qB'][s][0],amin,amax)
+        wa,wb=rec['qA'][s],rec['qB'][s]
+        dA=disp1(wa); dB=disp1(wb)
         a=hit(dA,uA,uB); b=hit(dB,uB,uA); hA.append(a);hB.append(b);sw.append(a*b)
         mA.append(cos(dA,uA)-cos(dA,uB)); mB.append(cos(dB,uB)-cos(dB,uA)); dmm.append(1000*0.5*(norm(dA)+norm(dB)))
-        DA=disp8(rec['qA'][s],amin,amax); DB=disp8(rec['qB'][s],amin,amax)
+        DA=disp8(wa); DB=disp8(wb)
         a8=hit(DA,uA,uB); b8=hit(DB,uB,uA); hA8.append(a8);hB8.append(b8);sw8.append(a8*b8)
+        n8.append(0.5*(len(exec_win(wa))+len(exec_win(wb)))); first_close.append(float(len(exec_win(wa))<len(wa) or len(exec_win(wb))<len(wb)))
     return dict(hitA=np.mean(hA),hitB=np.mean(hB),switch=np.mean(sw),sw_seeds=sw,
-                hitA8=np.mean(hA8),hitB8=np.mean(hB8),switch8=np.mean(sw8),
-                marginA=np.mean(mA),marginB=np.mean(mB),dmm=np.mean(dmm),ang=rec['ang'],disp_mm=rec['disp_mm'])
+                hitA8=np.mean(hA8),hitB8=np.mean(hB8),switch8=np.mean(sw8),sw8_seeds=sw8,
+                marginA=np.mean(mA),marginB=np.mean(mB),dmm=np.mean(dmm),ang=rec['ang'],disp_mm=rec['disp_mm'],
+                n_exec_8=float(np.mean(n8)),closure_truncated=float(np.mean(first_close)))
 
 # ---------------- bootstrap (task-cluster, resets within task then tasks; 20k, seed 20261201) ----------------
 def agg(by_task):  # by_task: {task:[per-episode values]} -> point estimate (mean of task means)

@@ -1,1 +1,14 @@
-server failed, see /NAS/SJ/POSTECH/dl_imp/project/experiments/E-0027/results/smoke/logs/serve_10737.log
+START 1797024522 GPUS=7
+[21:29:54] server ready port 10737 cuda:7 (71s)
+[21:42:26]   pert t412 n1: ok 753s
+[21:44:46]   nom t412 n0: ok 892s
+[21:45:57]   pert t412 n2: ok 964s
+[21:48:16]   nom t412 n1: ok 350s
+[21:50:38]   nom t412 n2: ok 352s
+[21:51:54]   pert t270 n1: ok 356s
+[21:53:34]   pert t270 n2: ok 318s
+[21:55:50]   nom t270 n0: ok 312s
+[21:57:54]   nom t270 n1: ok 360s
+[22:00:01]   nom t270 n2: ok 387s
+[22:00:02] done 10 jobs, 0 failed []
+EXIT 0 1797026402

@@ -14,13 +14,10 @@ OUT=sys.argv[2] if len(sys.argv)>2 else 'experiments/E-0020/results'
 PORT=int(sys.argv[3]) if len(sys.argv)>3 else 10321
 PREFIX=sys.argv[4] if len(sys.argv)>4 else 'exp'   # 'exp' = first eligible moving decision sidecars, 'expL' = last eligible pre-close decision sidecars
 OUTNAME='expert_gate.json' if PREFIX=='exp' else 'expert_gate_last.json'
+HERE_=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE_)
+import namewin as NW, score_nameprobe as SN   # same window selection, closure cutoff, controller clip / scale and hit rule as the learner's scorer
 norm=np.linalg.norm
-def cos(u,v): return float(u@v/(norm(u)*norm(v)+1e-12))
 def prompt(key): return 'pick up the '+str(key).rsplit('_',1)[0].replace('_',' ')+' and place it in the basket'
-def disp1(ch): return np.clip(np.asarray(ch[0][:2],float),-1,1)*0.05           # teacher chunk is already env-OSC [-1,1] units
-def disp8(ch): return np.clip(np.asarray(ch,float)[:8,:2],-1,1).sum(0)*0.05
-def hit(d,un,uo): return float(norm(d)>=0.002 and cos(d,un)>0 and cos(d,un)-cos(d,uo)>0)
-
 class Cli:
     def __init__(s,port): s.c=socket.create_connection(('127.0.0.1',port)); s.c.setsockopt(socket.IPPROTO_TCP,socket.TCP_NODELAY,1)
     def _rd(s,n):
@@ -30,8 +27,8 @@ class Cli:
             if not d: raise IOError('closed')
             b+=d
         return bytes(b)
-    def chunk(s,rgb,rgb2,state,task):
-        m=dict(images={'observation.images.image':rgb,'observation.images.image2':rgb2},state=state.astype(np.float32),task=task)
+    def chunk(s,rgb,rgb2,state,task,seed=None):
+        m=dict(images={'observation.images.image':rgb,'observation.images.image2':rgb2},state=state.astype(np.float32),task=task,seed=seed)
         b=pickle.dumps(m); s.c.sendall(struct.pack('!I',len(b))+b); n=struct.unpack('!I',s._rd(4))[0]; return pickle.loads(s._rd(n))['chunk']
 
 def main():
@@ -46,13 +43,20 @@ def main():
         task=int(os.path.basename(f).split('_t')[1].split('_')[0])
         A=str(z['A']); B=str(z['B']); ee=np.array(z['ee'],float); uA=np.array(z['posA'],float)-ee; uB=np.array(z['posB'],float)-ee
         rgb=z['rgb']; rgb2=z['rgb2']; st=np.array(z['state'],float)
-        chA=cli.chunk(rgb,rgb2,st,prompt(A)); chB=cli.chunk(rgb,rgb2,st,prompt(B))
-        hA=hit(disp1(chA),uA,uB); hB=hit(disp1(chB),uB,uA); sw=hA*hB
-        hA8=hit(disp8(chA),uA,uB); hB8=hit(disp8(chB),uB,uA); sw8=hA8*hB8
+        i=int(z['i']); seeds=[int(x) for x in z['np_seeds']]   # recorded executable index (chunk index after the common queued prefix) and the learner's four noise draws
+        sw1=[];sw8=[];hA1=[];hB1=[];hA8=[];hB8=[];dmm=[];ntr=[]
+        for sd in seeds:   # both names are queried with the SAME seed (shared sampled noise); only the prompt changes
+            chA=cli.chunk(rgb,rgb2,st,prompt(A),sd); chB=cli.chunk(rgb,rgb2,st,prompt(B),sd)
+            wA=NW.select_window(chA,i,8,len(chA)); wB=NW.select_window(chB,i,8,len(chB))   # same executable window as the learner
+            a=SN.hit(SN.disp1(wA),uA,uB); b=SN.hit(SN.disp1(wB),uB,uA); a8=SN.hit(SN.disp8(wA),uA,uB); b8=SN.hit(SN.disp8(wB),uB,uA)
+            hA1.append(a);hB1.append(b);sw1.append(a*b);hA8.append(a8);hB8.append(b8);sw8.append(a8*b8)
+            dmm.append(1000*0.5*(norm(SN.disp1(wA))+norm(SN.disp1(wB)))); ntr.append(0.5*(len(SN.exec_win(wA))+len(SN.exec_win(wB))))
+        hA=float(np.mean(hA1)); hB=float(np.mean(hB1)); sw=float(np.mean(sw1)); hA8=float(np.mean(hA8)); hB8=float(np.mean(hB8)); sw8=float(np.mean(sw8))
+        ep=int(os.path.basename(f).split('_ep')[1].split('.')[0])
         by[lay]['hA'][task].append(hA); by[lay]['hB'][task].append(hB); by[lay]['sw'][task].append(sw)
         by[lay]['H'][task].append(0.5*(hA+hB)); by[lay]['sw8'][task].append(sw8); by[lay]['H8'][task].append(0.5*(hA8+hB8))
-        rowlog.append(dict(f=os.path.basename(f),lay=lay,task=task,hA=hA,hB=hB,sw=sw,sw8=sw8,
-                           dA_mm=round(1000*norm(disp1(chA)),1),dB_mm=round(1000*norm(disp1(chB)),1)))
+        rowlog.append(dict(f=os.path.basename(f),cell=cell,lay=lay,task=task,ep=ep,i=i,seeds=seeds,hA=hA,hB=hB,sw=sw,hA8=hA8,hB8=hB8,sw8=sw8,sw_per_draw=sw1,
+                           cmd_mm=round(float(np.mean(dmm)),1),n_exec_8=round(float(np.mean(ntr)),2)))
     rng=np.random.default_rng(20261201)
     def ci(bt):
         ks=sorted(bt);
@@ -65,11 +69,12 @@ def main():
     for cell,lay in LAY.items():
         H=ci(by[lay]['H']); sw=ci(by[lay]['sw']); hA=ci(by[lay]['hA']); hB=ci(by[lay]['hB']); H8=ci(by[lay]['H8']); sw8=ci(by[lay]['sw8'])
         q=bool(H and sw and H[0]>=0.75 and sw[0]>=0.60 and H[2]>=8)
+        q8=bool(H8 and sw8 and H8[0]>=0.75 and sw8[0]>=0.60 and H8[2]>=8)   # the eight-action fallback is gated on its own horizon
         qual_all&=q
         res['layouts'][lay]=dict(cell=cell,single_prompt_hit_H=H,paired_switch=sw,hitA=hA,hitB=hB,H_8act=H8,switch_8act=sw8,
-                                 n_tasks=(H[2] if H else 0),qualifies=q)
-        print('%s (%s): expert single-prompt hit H=%s  paired switch=%s  (8-act H=%s switch=%s)  tasks=%s  QUALIFIES=%s'%(
-              lay,cell,H,sw,H8,sw8,(H[2] if H else 0),q))
+                                 n_tasks=(H[2] if H else 0),qualifies=q,qualifies_8act=q8,i_values=sorted({r['i'] for r in rowlog if r['lay']==lay}),n_states=sum(1 for r in rowlog if r['lay']==lay))
+        print('%s (%s): expert single-prompt hit H=%s  paired switch=%s  (8-act H=%s switch=%s)  tasks=%s  QUALIFIES=%s (8-act %s)'%(
+              lay,cell,H,sw,H8,sw8,(H[2] if H else 0),q,q8))
     res['expert_horizon_qualifies']=bool(qual_all); print('EXPERT HORIZON QUALIFIES (both layouts):',qual_all)
     json.dump(dict(res=res,rows=rowlog),open(f'{OUT}/{OUTNAME}','w'),indent=2); print('wrote',f'{OUT}/{OUTNAME}')
 
