@@ -45,7 +45,7 @@ def controls():
 # ---------------- load capture ----------------
 def load():
     eps=[]
-    for f in sorted(glob.glob(f'{CAP}/*.json')):
+    for f in sorted(glob.glob(f'{CAP}/hmu_*.json')):
         d=json.load(open(f));
         for r in d['rows']:
             cell='s%s%s'%(r.get('xinst',{}).get('swap','?'),r.get('xinst',{}).get('instr','?'))

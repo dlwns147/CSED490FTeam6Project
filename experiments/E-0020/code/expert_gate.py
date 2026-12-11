@@ -34,7 +34,7 @@ class Cli:
 
 def main():
     cli=Cli(PORT); LAY={'s0B':'decorrelated_layout0','s1A':'decorrelated_layout1'}
-    by=collections.defaultdict(lambda:collections.defaultdict(list))  # (layout) -> {metric: {task:[vals]}}
+    by=collections.defaultdict(lambda:collections.defaultdict(lambda:collections.defaultdict(list)))  # (layout) -> {metric: {task:[vals]}}
     files=sorted(glob.glob(f'{CAP}/exp_s*_t*_ep*.npz')); print('sidecar states:',len(files),flush=True)
     rowlog=[]
     for f in files:

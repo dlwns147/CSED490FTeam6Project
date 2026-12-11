@@ -1,0 +1,105 @@
+{
+ "n_cells_expected": 2,
+ "n_verified": 2,
+ "missing": [],
+ "excluded": [],
+ "underpowered": true,
+ "teacher_signed_heading_error_perturbed": {
+  "mean": -0.30045640213879843,
+  "ci95": [
+   -0.49836199485023663,
+   -0.10255080942736017
+  ],
+  "n": 2,
+  "per_seed_pos_frac": 0.0
+ },
+ "teacher_signed_heading_error_nominal": {
+  "mean": -0.289837372091899,
+  "ci95": [
+   -0.6019294496342665,
+   0.02225470545046848
+  ]
+ },
+ "teacher_mean_abs_nominal": 0.3120920775423675,
+ "teacher_sat_rate": {
+  "perturbed": 0.0,
+  "nominal": 0.0
+ },
+ "teacher_signed_perturbed_delayed_window": -0.2978409037717857,
+ "bcall_signed_heading_error_perturbed": {
+  "mean": -0.26022823147899615,
+  "ci95": [
+   -0.6149539735999748,
+   0.09449751064198253
+  ],
+  "n": 2,
+  "per_seed_pos_frac": 0.5
+ },
+ "bcall_signed_heading_error_nominal": {
+  "mean": -0.3375526179669993,
+  "ci95": [
+   -0.7295703994979262,
+   0.054465163563927575
+  ]
+ },
+ "bcall_mean_abs_nominal": 0.3920177815309269,
+ "bcall_sat_rate": {
+  "perturbed": 0.0,
+  "nominal": 0.0
+ },
+ "bcall_signed_perturbed_delayed_window": -0.24742549285096746,
+ "teacher_student_heading_sign_agreement_rate": {
+  "mean": 0.5,
+  "ci95": [
+   0.0,
+   1.0
+  ],
+  "n": 2
+ },
+ "divergence": {
+  "perturbed": 0.5790924515164977,
+  "nominal": 0.4998278595454271
+ },
+ "void": true
+}
+sanity: {
+ "replay": {
+  "n": 14,
+  "gs09_max": 4.681835174558113e-05,
+  "gs11_max": 0.00016583290100102843,
+  "tol": 5e-05,
+  "cells_with_record": [
+   270,
+   291
+  ]
+ },
+ "b_teacher_nominal": {
+  "mean_abs_signed": 0.3120920775423675,
+  "sat_rate": 0.0,
+  "expected": "< 0.05 rad and < 0.10",
+  "passed": false
+ },
+ "c_synthetic_offset": {
+  "offset": [
+   0.13124638215461826,
+   5.236979228757238e-05
+  ],
+  "teacher_signed": [
+   0.6539549857486122,
+   0.6336443282844084,
+   0.653422650333312
+  ],
+  "student_signed": [
+   0.6497272945184482,
+   0.6547314240743498,
+   0.5915960945615173
+  ],
+  "expected": "teacher mean > 0",
+  "passed": true
+ },
+ "d_isolation": {
+  "excluded": [],
+  "max_obj_shift": 5.762057497804562e-14
+ }
+}
+NOT FINAL: missing=[] n_verified=2 partial_ok=True

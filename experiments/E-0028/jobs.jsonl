@@ -10,3 +10,4 @@
 {"run_id": "E-0028-smoke", "event": "submitted", "host": "gs09", "pid": 12207}
 {"run_id": "E-0028-smoke2", "exp": "E-0028", "event": "launch", "where": "ssh:gs09", "host": "gs09", "gpus": 1, "gpu_ids": "7", "gpu_type": "RTX3090", "log": "experiments/E-0028/results/smoke/logs/E-0028-smoke2.log", "cmd": "bash experiments/E-0028/code/smoke.sh (teacher server E-0028-teacher-server3 on 10460)", "code_rev": "51ecad40ab97", "status": "running"}
 {"run_id": "E-0028-smoke2", "event": "submitted", "host": "gs09", "pid": 20785}
+{"run_id": "E-0028-teacher-server3", "status": "done", "rc": 0, "note": "killed by executor after smoke"}

@@ -1,0 +1,7 @@
+START 1797022836 46b9340cfd1f GPUS=6,7
+[21:01:06] t291 rc=0 ok=True 30s
+[21:01:09] t270 rc=0 ok=True 32s
+DONE failed: []
+[21:01:48] t271 rc=0 ok=True 39s
+DONE failed: []
+EXIT 0 1797022908
