@@ -1,6 +1,6 @@
-START 1797019880 46b9340cfd1f GPUS=0,1,2
-[20:11:20] 2 rollouts: 1 cells x 2 arms x 1 noise seeds; gpus=['0', '1']
-[20:12:34]   nom t270 n0 cuda1: ok 74s
-[20:12:37]   pert t270 n0 cuda0: ok 76s
-[20:12:37] DONE 2/2 rollouts ok
-EXIT 0 1797019957
+START 1797021904
+[20:45:04] 2 rollouts: 1 cells x 2 arms x 1 noise seeds; gpus=['0', '3']
+[20:46:17]   pert t270 n0 cuda0: ok 73s
+[20:46:18]   nom t270 n0 cuda3: ok 73s
+[20:46:18] DONE 2/2 rollouts ok
+EXIT 0 1797021981

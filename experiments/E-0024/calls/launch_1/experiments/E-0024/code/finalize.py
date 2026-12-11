@@ -10,6 +10,7 @@ import argparse, json, os, sys, glob, collections
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import score as S
+import run_panel as RP
 
 ROBOT_IDS = [270, 291, 297, 303, 312, 315, 367, 372, 397, 407, 411, 412, 415, 417, 423,
              431, 432, 461, 463, 464, 479, 481, 495, 525, 531, 539, 551, 556, 557, 562]
@@ -17,14 +18,32 @@ JNT_LIMIT_RAD = 0.05      # joint-limit margin below which the opening counts as
 RATIO_SHORT = 0.6         # pert command < 0.6 x nominal command = deficient opening command
 
 
-def load(p):
+def load(p, t=None, arm=None, n=None):
+    """Strict: the saved args must match the requested task / pose arm / noise draw / registered configuration and the
+    aligned opening trace must be complete (run_panel.out_ok); otherwise the file counts as missing."""
     try:
-        d = json.load(open(p)); r = d['rows']
-        if len(r) == 1 and 'ok' in r[0] and 'tr' in r[0] and 'tr2' in r[0]:
-            return d, r[0]
+        if not RP.out_ok(p, t, arm, n):
+            return None, None
+        d = json.load(open(p))
+        return d, d['rows'][0]
     except Exception:
-        pass
-    return None, None
+        return None, None
+
+
+def pair_check(R, t, nss):
+    """Eligibility of one cell's matched pose pair (nominal vs perturbed), checked before placement outcomes are used:
+    identical settled non-robot scene state and the pose intervention present (arm joints differ), nominal arm = canonical home."""
+    out = []
+    for n in nss:
+        a, b = R[(t, 'nom', n)][1], R[(t, 'pert', n)][1]
+        sa, sb = a['scene0'], b['scene0']
+        same_scene = sa['nonrobot_bodies_sha'] == sb['nonrobot_bodies_sha'] and sa['nonrobot_qpos_sha'] == sb['nonrobot_qpos_sha']
+        bd = max((float(np.abs(np.array(sa['bodies'][k]) - np.array(sb['bodies'][k])).max()) for k in sa['bodies']), default=0.0) if set(sa['bodies']) == set(sb['bodies']) else 9.0
+        dq = float(np.abs(np.array(sa['arm_qpos']) - np.array(sb['arm_qpos'])).max())
+        out.append(dict(task=t, noise=n, same_nonrobot_scene=bool(same_scene), nonrobot_body_maxdiff=bd, arm_qpos_max_diff_rad=dq,
+                        pose_differs=bool(dq > 1e-3), obs0_sha_nom=sa['obs0_sha'], obs0_sha_pert=sb['obs0_sha'],
+                        eligible=bool(same_scene and dq > 1e-3)))
+    return out
 
 
 def main():
@@ -42,11 +61,14 @@ def main():
         for arm in ('nom', 'pert'):
             for n in nss:
                 p = f'{A.rollouts}/{arm}_t{t}_n{n}.json'
-                d, r = load(p)
+                d, r = load(p, t, arm, n)
                 if r is None: missing.append(f'{arm}_t{t}_n{n}'); continue
                 R[(t, arm, n)] = (d, r); used.append(os.path.basename(p))
     # a cell is usable only with both arms and all draws
-    cells = [t for t in tasks if all((t, a, n) in R for a in ('nom', 'pert') for n in nss)]
+    cells_all = [t for t in tasks if all((t, a, n) in R for a in ('nom', 'pert') for n in nss)]
+    pc = [x for t in cells_all for x in pair_check(R, t, nss)]
+    inelig = sorted({x['task'] for x in pc if not x['eligible']})
+    cells = [t for t in cells_all if t not in inelig]       # placement / mechanism rows use eligible pairs only
     pu, outs = [], []
     cellinfo = {}
     for t in cells:
@@ -92,9 +114,14 @@ def main():
                        value=float(bool(tc) and both_sides), by=by))
         pu.append(dict(metric='replicated_posture_signature_tasks', group='qualified_benchmark_pairs', unit=b,
                        value=float(bool(tp)), by=by))
+    nomd = {(t, n): bool(R[(t, 'nom', n)][1]['ok']) for t in cells for n in nss}
+    pertd = {(t, n): bool(R[(t, 'pert', n)][1]['ok']) for t in cells for n in nss}
+    disc = S.discordance(nomd, pertd, {t: cellinfo[t]['base'] for t in cells})
     pairs = [dict(base=i['base'], nom_ok=i['ok']['nom'], pert_ok=i['ok']['pert']) for i in cellinfo.values()]
     boot = S.paired_placement_bootstrap(pairs) if pairs else None
-    metrics = dict(n_cells=len(cells), cells_missing=[t for t in tasks if t not in cells], missing_rollouts=missing,
+    metrics = dict(n_cells=len(cells), cells_ineligible=inelig, discordance_by_base_task=disc,
+                   discordance_unit='matched (cell, noise-seed) pairs; nom_only = nominal ok & perturbed not (rescue); pert_only = reverse',
+                   n_pairs_checked=len(pc),  cells_missing=[t for t in tasks if t not in cells], missing_rollouts=missing,
                    placement_pair=boot, qualified_cells=sorted(qual), command_signature_cells=cmd_cells,
                    command_both_sides=both_sides, posture_signature_cells=pos_cells,
                    command_signature_tasks=len({cellinfo[t]['base'] for t in cmd_cells}) if both_sides else 0,
@@ -102,11 +129,11 @@ def main():
                    reference_qualified=False,
                    note='calibration-trace reference qualification not implemented: mechanism rows are screening only')
     w = lambda n, rows: open(f'{A.out}/{n}', 'w').write(''.join(json.dumps(r) + '\n' for r in rows))
-    w('per_unit.jsonl', pu); w('outputs.jsonl', outs)
+    w('per_unit.jsonl', pu); w('outputs.jsonl', outs); w('pair_check.jsonl', pc)
     json.dump(metrics, open(f'{A.out}/metrics.json', 'w'), indent=1)
     complete = not missing
     print(f'cells={len(cells)}/{len(tasks)} missing_rollouts={len(missing)} complete={complete}')
-    print(json.dumps({k: metrics[k] for k in ('placement_pair', 'qualified_cells', 'command_signature_tasks',
+    print(json.dumps({k: metrics[k] for k in ('placement_pair', 'cells_ineligible',  'qualified_cells', 'command_signature_tasks',
                                                 'posture_signature_tasks')}))
     if complete and not A.no_done:
         open(f'{A.out}/finalize.done', 'w').write('\n'.join(sorted(used)) + '\n')

@@ -13,7 +13,7 @@ Outputs: results/rollouts/{pert|nom}_t{task}_n{ns}.json  (--trace 1 --rtraj 1).
 import argparse, os, subprocess, sys, threading, time, json, queue
 
 REPO = '/NAS/SJ/POSTECH/dl_imp/project'
-RT = '/SSD/dl_imp_vla/rt_run_plus.sh'
+RT = REPO + '/experiments/E-0024/code/rt_run_e24.sh'   # fix round 2: E-0024 copy of rt_eval_exp.py with the extra --rtraj logging
 CKPT = 't2_ours_dagger3bcall.pt'
 ROBOT_IDS = [270, 291, 297, 303, 312, 315, 367, 372, 397, 407, 411, 412, 415, 417, 423,
              431, 432, 461, 463, 464, 479, 481, 495, 525, 531, 539, 551, 556, 557, 562]
@@ -23,10 +23,31 @@ ARMS = {'pert': [], 'nom': ['--armnom', '1']}
 def log(m): print(f'[{time.strftime("%H:%M:%S")}] {m}', flush=True)
 
 
-def out_ok(p):
+EXPECT = dict(policy='sp', suite='libero_spatial', eps=1, seed=5000, init0=0, E=8, d=2, mode='async', nfe=4,
+              ckpt=CKPT, trace=1, rtraj=1)
+
+
+def out_ok(p, task=None, arm=None, ns=None, nopen=8):
+    """Valid only if the saved args match the requested job (task, pose arm, noise seed, registered configuration) and
+    the aligned opening trace (tr3: >= nopen executed steps with goal / contacts) and tr / tr2 are non-empty."""
     try:
-        d = json.load(open(p)); r = d['rows']
-        return len(r) == 1 and 'ok' in r[0] and 'tr' in r[0] and 'tr2' in r[0]
+        d = json.load(open(p)); r = d['rows']; a = d['args']
+        if not (len(r) == 1 and 'ok' in r[0] and r[0].get('tr') and r[0].get('tr2') and r[0].get('tr3')
+                and r[0].get('scene0') and r[0].get('ctrl')):
+            return False
+        if any(a.get(k) != v for k, v in EXPECT.items()):
+            return False
+        if task is not None and (a.get('task') != task or a.get('armnom') != (1 if arm == 'nom' else 0)
+                                 or a.get('noise_seed') != ns):
+            return False
+        t3 = r[0]['tr3']; ex = [e for e in t3 if 'goal_pos' in e]
+        if len(ex) < len(t3) or not (len(r[0]['tr']) == len(r[0]['tr2'])):
+            return False
+        n_exec = 0; prev = 0
+        for e in t3:
+            if e['acts'] > prev: n_exec += 1
+            prev = e['acts']
+        return n_exec >= nopen or len(r[0]['tr']) < 40
     except Exception:
         return False
 
@@ -63,14 +84,14 @@ def main():
             except queue.Empty: return
             out = f'{A.outdir}/{arm}_t{t}_n{ns}.json'
             jl = f'{A.logdir}/{arm}_t{t}_n{ns}.log'
-            if out_ok(out):
+            if out_ok(out, t, arm, ns):
                 with lock: res[(t, arm, ns)] = 'skip'
                 q.task_done(); continue
             t0 = time.time()
             with open(jl, 'w') as fh:
                 rc = subprocess.run(cmd(t, arm, ns, dev, out), cwd=REPO, stdout=fh,
                                     stderr=subprocess.STDOUT).returncode
-            ok = out_ok(out)
+            ok = out_ok(out, t, arm, ns)
             with lock:
                 res[(t, arm, ns)] = 'ok' if ok else f'FAIL rc={rc}'
                 log(f'  {arm} t{t} n{ns} cuda{dev}: {res[(t,arm,ns)]} {time.time()-t0:.0f}s')
@@ -81,7 +102,7 @@ def main():
     for th in ths: th.join()
 
     # one rerun pass for any missing
-    miss = [j for j in jobs if not out_ok(f'{A.outdir}/{j[1]}_t{j[0]}_n{j[2]}.json')]
+    miss = [j for j in jobs if not out_ok(f'{A.outdir}/{j[1]}_t{j[0]}_n{j[2]}.json', j[0], j[1], j[2])]
     if miss:
         log(f'rerun pass: {len(miss)} missing')
         for j in miss: q.put(j)
@@ -89,11 +110,11 @@ def main():
         for th in ths: th.start()
         for th in ths: th.join()
 
-    done = sum(1 for j in jobs if out_ok(f'{A.outdir}/{j[1]}_t{j[0]}_n{j[2]}.json'))
+    done = sum(1 for j in jobs if out_ok(f'{A.outdir}/{j[1]}_t{j[0]}_n{j[2]}.json', j[0], j[1], j[2]))
     log(f'DONE {done}/{len(jobs)} rollouts ok')
     if done < len(jobs):
         log('MISSING: ' + ', '.join(f'{a}_t{t}_n{n}' for (t, a, n) in jobs
-            if not out_ok(f'{A.outdir}/{a}_t{t}_n{n}.json')))
+            if not out_ok(f'{A.outdir}/{a}_t{t}_n{n}.json', t, a, n)))
     sys.exit(0 if done == len(jobs) else 1)
 
 
