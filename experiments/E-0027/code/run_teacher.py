@@ -2,7 +2,7 @@
 """E-0027 teacher rollouts (pi0.5 remote, native E5, zero delay, sync) on the 30 Robot-init cells.
 
 Arms (same args as g360 apart from --armnom / --noise_seed):
-  pert: official perturbed Robot-init start. Draw 0 is g360 (already on disk, read by finalize); this script runs draws 1,2.
+  pert: official perturbed Robot-init start. Draws 0,1,2 are all run here with --rtraj 1 (scene0 recorded); g360 is no longer used as draw 0.
   nom : same scene, arm joints set to the canonical Panda home (--armnom 1, E-0024 mechanism). Draws 0,1,2.
 One pi0.5 server is started in this process on --port / cuda:--gpu (skipped with --noserve); --par client rollouts share it.
 Output: OUT/{pert|nom}_t{task}_n{ns}.json. Existing valid outputs are skipped (resume).
@@ -11,10 +11,10 @@ usage: run_teacher.py --gpu 0 --port 10730 --out DIR --logdir DIR [--tasks ..] [
 import argparse, json, os, queue, subprocess, threading, time
 
 REPO = '/NAS/SJ/POSTECH/dl_imp/project'
-RT = '/SSD/dl_imp_vla/rt_run_plus.sh'
+RT = REPO + '/experiments/E-0027/code/rt_run_e27.sh'  # copy of rt_run_plus.sh -> rt_eval_e27.py (= E-0024's rt_eval_e24.py: --rtraj records scene0)
 ROBOT_IDS = [270, 291, 297, 303, 312, 315, 367, 372, 397, 407, 411, 412, 415, 417, 423,
              431, 432, 461, 463, 464, 479, 481, 495, 525, 531, 539, 551, 556, 557, 562]
-PLAN = [('pert', 1), ('pert', 2), ('nom', 0), ('nom', 1), ('nom', 2)]
+PLAN = [('pert', 0), ('pert', 1), ('pert', 2), ('nom', 0), ('nom', 1), ('nom', 2)]
 
 
 def log(m): print(f'[{time.strftime("%H:%M:%S")}] {m}', flush=True)
@@ -31,7 +31,7 @@ def out_ok(p):
 def cmd(task, arm, ns, port, out):
     c = ['bash', RT, '--policy', 'remote', '--rport', str(port), '--suite', 'libero_spatial', '--v', '0', '--E', '5',
          '--d', '0', '--mode', 'sync', '--task', str(task), '--eps', '1', '--seed', '5000', '--init0', '0',
-         '--noise_seed', str(ns), '--trace', '1']
+         '--noise_seed', str(ns), '--trace', '1', '--rtraj', '1']
     if arm == 'nom': c += ['--armnom', '1']
     return c + ['--out', out]
 

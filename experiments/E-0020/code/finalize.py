@@ -159,8 +159,8 @@ def verdict(c,q,what):
     if c is None: return f'open: no eligible {what}record'
     if q is False: return f'open: expert gate ({what.strip() or "first decision"}) failed or not qualified'
     if q is None: return f'pending: expert gate ({what.strip() or "first decision"}) not run or not on the same restored decisions'
-    if c[1][0]>0.5: return 'above 0.50: record majority steering'+(' at the last pre-close decision' if what else ' (C-0025)')
-    if c[1][1]<0.5: return 'below 0.50: record infrequent switching'+(' at the last pre-close decision' if what else '')
+    if c[1][0]>0.5: return 'above 0.50: record majority steering'+(' at the last pre-close decision' if what.startswith('last') else (' (C-0025)' if not what else ''))
+    if c[1][1]<0.5: return 'below 0.50: record infrequent switching'+(' at the last pre-close decision' if what.startswith('last') else '')
     return 'interval spans 0.50: unresolved'
 dec={}
 for lay,r in res.items():

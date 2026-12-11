@@ -140,7 +140,7 @@ class GlobalP:
         f=[s.feat(o1),s.feat(o0)]; st=[(o['observation.state']-s.sm)/s.ss for o in (o1,o0)]
         pl=s.p.act(torch.stack(f,1),torch.stack(st,1),s.txt,steps=A.nfe)
         return ((pl[0]+1)/2*(s.amax-s.amin)+s.amin).numpy()
-sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import camframe as CF
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import camframe as CF; import namewin as NW   # E-0020: shared executable-window selection
 ROLEZ0=[0.0]  # P-ROLE: the target body's z at the start of the episode
 ROLERUN=[0]  # P-ROLE: consecutive steps the carry condition has held
 DID={}  # P-DID probe state (per episode)
@@ -360,7 +360,7 @@ def _np_txt(key):  # normalised RN50 text embedding of 'pick up the <obj> and pl
         with torch.no_grad(): _np_txt_cache[key]=torch.nn.functional.normalize(P.m.encode_text(_ocnp.get_tokenizer('RN50')([_s]).to(dev)).float(),dim=-1)
     return _np_txt_cache[key]
 def _np_query(o1,o0,i,nameA,nameB):  # returns {'qA':[win per seed],'qB':[...]}, win = env-unit chunk actions from index i (first executable) for up to 8 steps
-    _win=lambda ch:[[round(float(ch[j][k]),6) for k in range(7)] for j in range(i,min(i+8,P.H))]
+    _win=lambda ch:NW.select_window(ch,i,8,P.H)
     _r0=torch.get_rng_state(); _c0=torch.cuda.get_rng_state(dev) if str(dev).startswith('cuda') else None; _t0=P.txt; out={}
     for tag,key in (('qA',nameA),('qB',nameB)):
         P.txt=_np_txt(key); qs=[]
@@ -598,6 +598,7 @@ for ep in range(A.eps):
         _s=R_.robots[0].eef_site_id; _s=_s['right'] if isinstance(_s,dict) else _s
         return float(np.linalg.norm(R_.sim.data.site_xpos[_s][:2]-R_.sim.data.body_xpos[bid_][:2]))>cm/100
     STG['n']=0; STG['g']=-1.0
+    EXE={}  # E-0020: executed env action (7-D, as passed to env.step) per step t of this episode
     prev=obs; plan=None; t_plan=0; pend=None; nxt=0; t=0; acts=0; ok=False; t_ok=None; t_lift=None; grip=-1.0; ninf=0; holds=0; dmin=9.0; TK=None
     NL=None; SER=[]; NP=None; NR=None; NPx=dict(seen=0,max_ang=0.0); ee0=R.sim.data.site_xpos[R.robots[0].eef_site_id][:2].copy()  # E-0020: reset end-effector xy; probe records (moving-replan NP, reset-decision NR)
     done=False; FC={}; OB={}; PL=[]; DD.clear()
@@ -722,12 +723,13 @@ for ep in range(A.eps):
                         _ang=float(np.degrees(np.arccos(np.clip(_uA@_uB/(_nA*_nB+1e-12),-1,1)))) if min(_nA,_nB)>1e-6 else 0.0
                         _disp=float(np.linalg.norm(_ee-ee0))
                         def _mk():
-                            _w=lambda ch:[[round(float(ch[j][k]),6) for k in range(7)] for j in range(_i,min(_i+8,P.H))]
+                            _w=lambda ch:NW.select_window(ch,_i,8,P.H)
                             r=dict(ang=_ang,disp_mm=1000.0*_disp,t_req=int(pend[0]),t_arr=int(t),i=int(_i),A=name,B=XB,instr=XIN,swap=XSW,
                                    ee=[float(_ee[0]),float(_ee[1])],posA=[float(_pA[0]),float(_pA[1])],posB=[float(_pB[0]),float(_pB[1])],
                                    amin=[float(x) for x in P.amin.numpy()],amax=[float(x) for x in P.amax.numpy()],fact=_w(plan))
                             r['prefix']=[[round(float(x),6) for x in _PRE[q][:7]] for q in range(int(pend[0])-_TPO,int(t)-_TPO)] if (_PRE is not None and int(pend[0])>=_TPO) else []
                             r['t_plan_prev']=int(_TPO); r['t_plan']=int(pend[0])
+                            r['executed']=[EXE[q] for q in range(int(pend[0]),int(t))]   # what env.step actually received at the prefix steps (t_plan .. t_arr-1)
                             _c1=torch.get_rng_state(); _g1=torch.cuda.get_rng_state(dev) if str(dev).startswith('cuda') else None
                             torch.set_rng_state(_RS0[0])
                             if _RS0[1] is not None: torch.cuda.set_rng_state(_RS0[1],dev)
@@ -1046,6 +1048,7 @@ for ep in range(A.eps):
                     if hasattr(env,'_autoreset_envs'): env._autoreset_envs[:]=False
                     if not os.environ.get('DIDC_CONTINUE'): acts=maxs  # DIDC_CONTINUE=1: diagnostic, the episode continues from the restored snapshot
         if A.mblur_ms>0: q0_=R.sim.data.qpos.copy()
+        EXE[t]=[round(float(x),6) for x in act[:7]]
         prev=obs; obs,r,term,trunc,info=env.step(act[None]); t+=1
         if A.mblur_ms>0:
             # --mblur_ms T (physical motion blur, 2026-11-24): the camera integrates light over an exposure of T ms ending at capture.

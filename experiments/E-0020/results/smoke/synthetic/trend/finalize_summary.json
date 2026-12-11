@@ -1,0 +1,553 @@
+{
+  "layouts": {
+    "decorrelated_layout0": {
+      "cell": "s0B",
+      "n_episodes": 50,
+      "n_eligible_record_ok": 50,
+      "n_tasks": 10,
+      "panel": {
+        "ok": true,
+        "duplicates": [],
+        "missing": [],
+        "extra": []
+      },
+      "excl_no_moving_replan": 0,
+      "excl_moving_but_bearing_lt15": 0,
+      "excl_record_failed": 0,
+      "switch_1act": [
+        1.0,
+        [
+          1.0,
+          1.0
+        ],
+        10
+      ],
+      "switch_8act": [
+        1.0,
+        [
+          1.0,
+          1.0
+        ],
+        10
+      ],
+      "tasks_with_eligible": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "closure_truncated_moving": [
+        0.0,
+        [
+          0.0,
+          0.0
+        ],
+        10
+      ],
+      "episodes_per_task": {
+        "0": 5,
+        "1": 5,
+        "2": 5,
+        "3": 5,
+        "4": 5,
+        "5": 5,
+        "6": 5,
+        "7": 5,
+        "8": 5,
+        "9": 5
+      },
+      "reset_pairs_failed": [],
+      "paired_comparison_open": false,
+      "reset_switch_1act": [
+        1.0,
+        [
+          1.0,
+          1.0
+        ],
+        10
+      ],
+      "reset_switch_8act": [
+        1.0,
+        [
+          1.0,
+          1.0
+        ],
+        10
+      ],
+      "moving_minus_reset_1act": [
+        0.0,
+        [
+          0.0,
+          0.0
+        ],
+        10
+      ],
+      "moving_minus_reset_8act": [
+        0.0,
+        [
+          0.0,
+          0.0
+        ],
+        10
+      ],
+      "reset_closure_truncated": [
+        0.0,
+        [
+          0.0,
+          0.0
+        ],
+        10
+      ],
+      "n_last_record_ok": 50,
+      "last_switch_1act": [
+        0.0,
+        [
+          0.0,
+          0.0
+        ],
+        10
+      ],
+      "last_switch_8act": [
+        0.0,
+        [
+          0.0,
+          0.0
+        ],
+        10
+      ],
+      "last_minus_first": [
+        -1.0,
+        [
+          -1.0,
+          -1.0
+        ],
+        10
+      ],
+      "last_minus_reset": [
+        -1.0,
+        [
+          -1.0,
+          -1.0
+        ],
+        10
+      ],
+      "first_equals_last": [
+        0.0,
+        [
+          0.0,
+          0.0
+        ],
+        10
+      ],
+      "last_horizon_tasks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "decisions_per_episode": {
+        "2": 10,
+        "3": 40
+      },
+      "per_decision_index": {
+        "1": {
+          "n_episodes": 50,
+          "n_tasks": 10,
+          "mean_switch": 1.0
+        },
+        "2": {
+          "n_episodes": 40,
+          "n_tasks": 8,
+          "mean_switch": 0.0
+        },
+        "3": {
+          "n_episodes": 50,
+          "n_tasks": 10,
+          "mean_switch": 0.0
+        }
+      },
+      "horizon_trend_by_J": {
+        "2": {
+          "indices": [
+            1,
+            2
+          ],
+          "n_episodes": 40,
+          "n_lost": 10,
+          "n_tasks": 8,
+          "mean_switch_by_index": [
+            1.0,
+            0.0
+          ],
+          "slope_per_decision": [
+            -1.0,
+            [
+              -1.0,
+              -1.0
+            ],
+            8
+          ]
+        },
+        "3": {
+          "indices": [
+            1,
+            2,
+            3
+          ],
+          "n_episodes": 40,
+          "n_lost": 10,
+          "n_tasks": 8,
+          "mean_switch_by_index": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "slope_per_decision": [
+            -0.5,
+            [
+              -0.5,
+              -0.5
+            ],
+            8
+          ]
+        }
+      },
+      "complete_panel": true
+    },
+    "decorrelated_layout1": {
+      "cell": "s1A",
+      "n_episodes": 50,
+      "n_eligible_record_ok": 50,
+      "n_tasks": 10,
+      "panel": {
+        "ok": true,
+        "duplicates": [],
+        "missing": [],
+        "extra": []
+      },
+      "excl_no_moving_replan": 0,
+      "excl_moving_but_bearing_lt15": 0,
+      "excl_record_failed": 0,
+      "switch_1act": [
+        1.0,
+        [
+          1.0,
+          1.0
+        ],
+        10
+      ],
+      "switch_8act": [
+        1.0,
+        [
+          1.0,
+          1.0
+        ],
+        10
+      ],
+      "tasks_with_eligible": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "closure_truncated_moving": [
+        0.0,
+        [
+          0.0,
+          0.0
+        ],
+        10
+      ],
+      "episodes_per_task": {
+        "0": 5,
+        "1": 5,
+        "2": 5,
+        "3": 5,
+        "4": 5,
+        "5": 5,
+        "6": 5,
+        "7": 5,
+        "8": 5,
+        "9": 5
+      },
+      "reset_pairs_failed": [],
+      "paired_comparison_open": false,
+      "reset_switch_1act": [
+        1.0,
+        [
+          1.0,
+          1.0
+        ],
+        10
+      ],
+      "reset_switch_8act": [
+        1.0,
+        [
+          1.0,
+          1.0
+        ],
+        10
+      ],
+      "moving_minus_reset_1act": [
+        0.0,
+        [
+          0.0,
+          0.0
+        ],
+        10
+      ],
+      "moving_minus_reset_8act": [
+        0.0,
+        [
+          0.0,
+          0.0
+        ],
+        10
+      ],
+      "reset_closure_truncated": [
+        0.0,
+        [
+          0.0,
+          0.0
+        ],
+        10
+      ],
+      "n_last_record_ok": 50,
+      "last_switch_1act": [
+        1.0,
+        [
+          1.0,
+          1.0
+        ],
+        10
+      ],
+      "last_switch_8act": [
+        1.0,
+        [
+          1.0,
+          1.0
+        ],
+        10
+      ],
+      "last_minus_first": [
+        0.0,
+        [
+          0.0,
+          0.0
+        ],
+        10
+      ],
+      "last_minus_reset": [
+        0.0,
+        [
+          0.0,
+          0.0
+        ],
+        10
+      ],
+      "first_equals_last": [
+        1.0,
+        [
+          1.0,
+          1.0
+        ],
+        10
+      ],
+      "last_horizon_tasks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "decisions_per_episode": {
+        "1": 50
+      },
+      "per_decision_index": {
+        "1": {
+          "n_episodes": 50,
+          "n_tasks": 10,
+          "mean_switch": 1.0
+        }
+      },
+      "horizon_trend_by_J": {},
+      "complete_panel": true
+    }
+  },
+  "decision": {
+    "decorrelated_layout0": {
+      "interval": [
+        1.0,
+        [
+          1.0,
+          1.0
+        ],
+        10
+      ],
+      "expert_qualifies": true,
+      "action": "above 0.50: record majority steering (C-0025)",
+      "interval_8act": [
+        1.0,
+        [
+          1.0,
+          1.0
+        ],
+        10
+      ],
+      "expert_qualifies_8act": true,
+      "action_8act": "above 0.50: record majority steering",
+      "reset_interval_1act": [
+        1.0,
+        [
+          1.0,
+          1.0
+        ],
+        10
+      ],
+      "reset_interval_8act": [
+        1.0,
+        [
+          1.0,
+          1.0
+        ],
+        10
+      ],
+      "moving_minus_reset_1act": [
+        0.0,
+        [
+          0.0,
+          0.0
+        ],
+        10
+      ],
+      "moving_minus_reset_8act": [
+        0.0,
+        [
+          0.0,
+          0.0
+        ],
+        10
+      ],
+      "paired_comparison_open": false,
+      "last_interval": [
+        0.0,
+        [
+          0.0,
+          0.0
+        ],
+        10
+      ],
+      "last_expert_qualifies": true,
+      "last_action": "below 0.50: record infrequent switching at the last pre-close decision",
+      "last_interval_8act": [
+        0.0,
+        [
+          0.0,
+          0.0
+        ],
+        10
+      ],
+      "last_expert_qualifies_8act": true,
+      "last_action_8act": "below 0.50: record infrequent switching at the last pre-close decision"
+    },
+    "decorrelated_layout1": {
+      "interval": [
+        1.0,
+        [
+          1.0,
+          1.0
+        ],
+        10
+      ],
+      "expert_qualifies": true,
+      "action": "above 0.50: record majority steering (C-0025)",
+      "interval_8act": [
+        1.0,
+        [
+          1.0,
+          1.0
+        ],
+        10
+      ],
+      "expert_qualifies_8act": true,
+      "action_8act": "above 0.50: record majority steering",
+      "reset_interval_1act": [
+        1.0,
+        [
+          1.0,
+          1.0
+        ],
+        10
+      ],
+      "reset_interval_8act": [
+        1.0,
+        [
+          1.0,
+          1.0
+        ],
+        10
+      ],
+      "moving_minus_reset_1act": [
+        0.0,
+        [
+          0.0,
+          0.0
+        ],
+        10
+      ],
+      "moving_minus_reset_8act": [
+        0.0,
+        [
+          0.0,
+          0.0
+        ],
+        10
+      ],
+      "paired_comparison_open": false,
+      "last_interval": [
+        1.0,
+        [
+          1.0,
+          1.0
+        ],
+        10
+      ],
+      "last_expert_qualifies": true,
+      "last_action": "above 0.50: record majority steering at the last pre-close decision",
+      "last_interval_8act": [
+        1.0,
+        [
+          1.0,
+          1.0
+        ],
+        10
+      ],
+      "last_expert_qualifies_8act": true,
+      "last_action_8act": "above 0.50: record majority steering at the last pre-close decision"
+    }
+  },
+  "problems": []
+}

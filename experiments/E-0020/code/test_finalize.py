@@ -122,7 +122,7 @@ check('(5) closure at action 3 of 8 (post-closure commands opposed): both horizo
 # (5) 8-action fallback gated per layout: expert 1-action qualifies, 8-action does not in layout1
 expert(f'{c}/expert_q8.json',True,True,True,False); rc,done,s=run('q8',c,f'{c}/expert_q8.json'); d_=s['decision']
 check('(5) eight-action horizon not qualified in layout1 only','layout1 action_8act = open (not qualified), layout0 action_8act reported; 1-action actions unaffected',
-      d_['decorrelated_layout1']['action_8act'].startswith('open: expert') and d_['decorrelated_layout0']['action_8act'].startswith('above') and d_['decorrelated_layout1']['action'].startswith('below') is False,f"{d_['decorrelated_layout0']['action_8act']} | {d_['decorrelated_layout1']['action_8act']} | {d_['decorrelated_layout1']['action']}")
+      d_['decorrelated_layout1']['action_8act'].startswith('open: expert') and d_['decorrelated_layout0']['action_8act'].startswith('above') and d_['decorrelated_layout1']['action'].startswith('below'),f"{d_['decorrelated_layout0']['action_8act']} | {d_['decorrelated_layout1']['action_8act']} | {d_['decorrelated_layout1']['action']}")
 # expert run on different decisions than the learner (a missing state) -> not counted
 expert(f'{c}/expert_missing_state.json',True,True,drop=('s1A',3,2)); rc,done,s=run('expert_states',c,f'{c}/expert_missing_state.json')
 check('(4) expert states differ from the learner\'s restored decisions (one s1A state missing)','layout1 gate not counted: action pending, problem recorded, no finalize.done; layout0 unaffected',

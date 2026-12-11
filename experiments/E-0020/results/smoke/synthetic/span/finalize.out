@@ -437,7 +437,7 @@
     10
    ],
    "expert_qualifies_8act": true,
-   "action_8act": "above 0.50: record majority steering at the last pre-close decision",
+   "action_8act": "above 0.50: record majority steering",
    "reset_interval_1act": [
     1.0,
     [

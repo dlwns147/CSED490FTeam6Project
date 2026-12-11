@@ -24,18 +24,17 @@ def write(path, r, ns, nom, desc='task A view 0 0 100 0 0 initstate 1'):
     json.dump(dict(args=dict(noise_seed=ns, armnom=1 if nom else 0, seed=5000, task=0, suite='s', init0=0), desc=desc, rows=[r]), open(path, 'w'))
 
 
-def build(root, pert_ok, nom_ok, drop=None, breakpair=None, nom_kw=None, nom_desc=None):
-    """pert_ok / nom_ok: {cell: bool}; draws all equal. Writes new-run rollouts under root/rollouts and g360 draw 0 under EXP-like ref."""
+def build(root, pert_ok, nom_ok, drop=None, breakpair=None, nom_kw=None, nom_desc=None, pert_kw=None):
+    """pert_ok / nom_ok: {cell: bool}; draws all equal. Writes all new-run rollouts (pert draws 0-2, nom draws 0-2) under root/rollouts; P0 = pert draw-0 outcome."""
     for t in cells:
-        for n in (1, 2):
-            if (t, 'pert', n) != drop: write(f'{root}/rollouts/pert_t{t}_n{n}.json', row(pert_ok[t], t, False), n, False)
+        for n in (0, 1, 2):
+            if (t, 'pert', n) != drop: write(f'{root}/rollouts/pert_t{t}_n{n}.json', row(P0[t] if n == 0 else pert_ok[t], t, False, **(pert_kw or {})), n, False)
         for n in (0, 1, 2):
             if (t, 'nom', n) != drop: write(f'{root}/rollouts/nom_t{t}_n{n}.json', row(nom_ok[t], t, True, 0.5 if breakpair == t else 0.0, **(nom_kw or {})), n, True, **({'desc': nom_desc[t]} if nom_desc and t in nom_desc else {}))
 
 
 def run(root, outdir, refroot):
     F.EXP = refroot
-    for t in cells: write(f'{refroot}/results/ref/g360/pi05Sp_Robot_sc5000_t{t}.json', row(P0[t], t, False), 0, False)
     sys.argv = ['f', '--rollouts', f'{root}/rollouts', '--out', outdir, '--partial-ok']
     import io, contextlib
     with contextlib.redirect_stdout(io.StringIO()): F.main()
@@ -93,7 +92,6 @@ def scen(tag, pert_ok, nom_ok, fails, P0_, bn=None, drop_board=None, **bk):
     P0 = P0_
     root = f'{tmp}/{tag}'; rr = f'{root}/ref'; os.makedirs(f'{rr}/code', exist_ok=True); open(f'{rr}/jobs.jsonl', 'w').close()
     bcall_ref(rr, fails)
-    for t in cells: write(f'{rr}/results/ref/g360/pi05Sp_Robot_sc5000_t{t}.json', row(P0[t], t, False), 0, False)
     if drop_board:
         for g, pfx, t in drop_board: os.remove(f'{rr}/results/ref/{g}/{pfx}_t{t}.json')
     build(root, pert_ok, nom_ok, **bk)
@@ -111,6 +109,13 @@ allok = T(True)
 rc, M, od = scen('f', allok, allok, set(), allok, nom_kw=dict(no_scene0=True))
 res.append(('f scene state unrecorded -> all cells unverified, exit 1, no done', '30 unverified, 0 cells, rc 1', f'{len(M["unverified_pairs"])} unverified, {M["n_cells"]} cells, rc {rc}',
             len(M['unverified_pairs']) == 30 and M['n_cells'] == 0 and rc == 1 and not os.path.exists(f'{od}/finalize.done')))
+# (f2) scene0 missing on the perturbed rows only (old g360-style rows): every cell unverified
+rc, M, od = scen('f2', allok, allok, set(), allok, pert_kw=dict(no_scene0=True))
+res.append(('f2 scene0 missing on pert rows -> all cells unverified, exit 1, no done', '30 unverified, rc 1', f'{len(M["unverified_pairs"])} unverified, rc {rc}',
+            len(M['unverified_pairs']) == 30 and rc == 1 and not os.path.exists(f'{od}/finalize.done')))
+# (f3) all scene0 present and equal, full panel -> complete, finalize.done written
+rc, M, od = scen('f3', allok, allok, set(), allok)
+res.append(('f3 full verified panel -> 30 cells, rc 0, finalize.done', '30 cells, rc 0, done', f'{M["n_cells"]} cells, rc {rc}', M['n_cells'] == 30 and rc == 0 and os.path.exists(f'{od}/finalize.done')))
 # (g) non-robot scene state differs (scene0 sha) on one cell only -> that cell excluded; instruction differs on another -> excluded
 nd = {F.ROBOT_IDS[3]: 'task B view 0 0 100 0 0 initstate 1'}
 rc, M, od = scen('g', allok, allok, set(), allok, nom_desc=nd)

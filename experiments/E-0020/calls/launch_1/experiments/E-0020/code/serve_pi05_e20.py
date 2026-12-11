@@ -36,6 +36,7 @@ while True:
             b={k:torch.from_numpy(v).permute(2,0,1)[None].float().div(255) for k,v in m['images'].items()}
             b['observation.state']=torch.from_numpy(m['state'])[None]; b['task']=[m['task']]
             with torch.no_grad():
+                if m.get('seed') is not None: torch.manual_seed(int(m['seed']))  # E-0020: identical sampled flow noise for the two name queries of one draw
                 b=pre(b); pol.reset(); ch=pol.predict_action_chunk(b); acts=post(ch).float().cpu().numpy()[0]
             out=dict(chunk=acts,ms=1e3*(time.perf_counter()-t0))
         b_=pickle.dumps(out); c.sendall(struct.pack('!I',len(b_))+b_)

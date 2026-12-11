@@ -3,17 +3,28 @@
 | contrast: layout0 opposed-directed vs layout1 duplicate | layout0=1.0, layout1=0.0, difference=+1.0 (per_unit) | layout0=1.0, layout1=0.0, diff=1.0 | PASS |
 | contrast: decisions | layout0 above 0.50; layout1 below 0.50; finalize.done written | above 0.50: record majority steering (C-0025) | below 0.50: record infrequent switching | done=True | PASS |
 | interval spans 0.50 (5 of 10 tasks switch) | unresolved; layout1 above | interval spans 0.50: unresolved | PASS |
-| expert gate not run | pending; no finalize.done (require_expert) | pending: expert gate not run | done=False | PASS |
-| expert fails in layout1 | layout1 action = open (horizon left open); layout0 unaffected | open: expert gate failed (horizon left open; qualified 8-action result reported separately) | PASS |
+| expert gate not run | pending; no finalize.done (require_expert) | pending: expert gate (first decision) not run or not on the same restored decisions | done=False | PASS |
+| expert fails in layout1 | layout1 action = open (horizon left open); layout0 unaffected | open: expert gate (first decision) failed or not qualified | PASS |
 | layout1 arm missing entirely | no finalize.done (rc 2); layout1 action = open: no eligible record | rc=2, done=False, open: no eligible record | PASS |
 | layout1 only 7 of 10 tasks captured | no finalize.done (rc 2) | rc=2, done=False, complete_panel=False | PASS |
-| factual replay differs by 1e-3 in layout0 (> 1e-5 tolerance) | records rejected: layout0 eligible=0, no finalize.done | eligible=0, problems=150, done=False | PASS |
+| factual replay differs by 1e-3 in layout0 (> 1e-5 tolerance) | records rejected: layout0 eligible=0, no finalize.done | eligible=0, problems=152, done=False | PASS |
 | all first actions below 2 mm floor | switch=0 (sub-floor counts as non-switch) -> below 0.50 | below 0.50: record infrequent switching | PASS |
 | last-decision contrast layout0 (first switch=1, last duplicate=0) | last=0.0, last_minus_first=-1.0, first_equals_last=0.0; layout1 last=1.0, first_equals_last=1.0 | L0 last=0.0 diff=-1.0 same=0.0; L1 last=1.0 same=1.0; done=True | PASS |
-| horizon trend (layout0 series = 1,0,0 over three eligible ordinals) | J=3: 5x10=50 episodes kept, 0 lost, mean by ordinal [1,0,0]; J=2 [1,0], lost 0; layout1 single decision: no J>=2 | {'2': (50, 0, [1.0, 0.0]), '3': (50, 0, [1.0, 0.0, 0.0])} | PASS |
-| last-horizon decision (layout0 last=0) | last_action below 0.50; layout1 above | below 0.50: infrequent switching at the last pre-close decision | PASS |
-| last-decision expert fails in layout1 | layout1 last_action open; first-horizon action unaffected | open: expert gate (last decision) failed | PASS |
-| last-decision expert gate not run | pending; no finalize.done | pending: expert gate (last decision) not run done=False | PASS |
+| horizon trend (layout0 series = 1,0,0 over captured decision indices 1,2,3) | J=3 (k=1,2,3): 50 episodes kept, 0 lost, mean by index [1,0,0]; J=2 [1,0]; layout1 single decision: no J>=2 | {'2': (50, 0, [1.0, 0.0]), '3': (50, 0, [1.0, 0.0, 0.0])} | PASS |
+| last-horizon decision (layout0 last=0) | last_action below 0.50; layout1 above | below 0.50: record infrequent switching at the last pre-close decision | PASS |
+| last-decision expert fails in layout1 | layout1 last_action open; first-horizon action unaffected | open: expert gate (last-decision) failed or not qualified | PASS |
+| last-decision expert gate not run | pending; no finalize.done | pending: expert gate (last-decision) not run or not on the same restored decisions done=False | PASS |
 | layout1 last records missing entirely | layout1 last_action open: no eligible last-decision record; first horizon unaffected; layout0 fine | open: no eligible last-decision record | PASS |
-| last-decision factual replay off by 1e-3 in layout0 | last records rejected (n_last_record_ok=0), problems>0, no finalize.done | n_last_ok=0, problems=50, done=False | PASS |
+| last-decision factual replay off by 1e-3 in layout0 | last records rejected (n_last_record_ok=0), problems>0, no finalize.done | n_last_ok=0, problems=51, done=False | PASS |
+| (7) slotward queued prefix + opposed post-prefix commands, production window (layout0) vs the queued actions scored (layout1) | layout0 switch 1.0 (executable window); layout1 0.0 (queued action scored: reversed); difference +1.0 | layout0=1.0, layout1=0.0 | PASS |
+| (5) closure at action 3 of 8 (post-closure commands opposed): both horizons score the pre-closure actions only | switch_1act 1.0, switch_8act 1.0 (without cutoff the 8-action sum would be reversed); closure_truncated 1.0; matched reset 8-action result emitted (1.0), moving-minus-reset 0.0 | 1act=1.0 8act=1.0 trunc=1.0 reset8=1.0 diff8=0.0 done=True | PASS |
+| (5) eight-action horizon not qualified in layout1 only | layout1 action_8act = open (not qualified), layout0 action_8act reported; 1-action actions unaffected | above 0.50: record majority steering | open: expert gate (8-action) failed or not qualified | below 0.50: record infrequent switching | PASS |
+| (4) expert states differ from the learner's restored decisions (one s1A state missing) | layout1 gate not counted: action pending, problem recorded, no finalize.done; layout0 unaffected | pending: expert gate (first decision) not run or not on the same restored decisions done=False | PASS |
+| (3) replay differs only in the gripper component (dim 6) by 1e-3 in layout0 | records rejected (eligible 0), no finalize.done | eligible=0 done=False | PASS |
+| (3) queued prefix has the right length but differs from the actually executed commands (layout0) | records rejected (eligible 0), no finalize.done | eligible=0 done=False | PASS |
+| (3) one reset replay invalid in layout0 (task 2, ep 1) | layout0 moving-minus-reset left open (None, no reset rows in per_unit), first-action interval still reported; layout1 paired interval reported | L0 diff=None open=True pairs_failed=[[2, 1]]; L1 diff=[0.0, [0.0, 0.0], 10] | PASS |
+| (8) layout0 task 9 replaced by a copy of task 8 (50 episode rows, wrong key set) | complete_panel False, duplicates reported, no finalize.done | complete=False dup=5 missing=5 done=False | PASS |
+| (8) layout1 task 0 captured at resets 61-65 instead of 60-64 | key set invalid (reset 60 missing, reset 65 extra: 1 missing, 1 extra), no finalize.done | missing=1 extra=1 done=False | PASS |
+| (6) episodes eligible at k=1 and k=3 but not k=2 (10 of 50) | J=3 (k=1,2,3): 40 kept, 10 lost, mean by index [1,0,0] (k=3 never enters as second observation); J=2 (k=1,2): 40 kept, 10 lost | {'2': ([1, 2], 40, 10, [1.0, 0.0]), '3': ([1, 2, 3], 40, 10, [1.0, 0.0, 0.0])} | PASS |
+| (4) ExpertP gate through a fake pi0.5 server (slotward prefix at chunk indices 0,1; directed commands from index 2) | 4 shared-noise draws per state, A and B queried with the same seed; scored from recorded index 2: single-prompt hit 1.0, switch 1.0, qualifies (8 tasks), 8-action qualifies; chunk index 0 would give 0 | rc=0 shared_noise=True calls=128 H=[1.0, [1.0, 1.0], 8] sw=[1.0, [1.0, 1.0], 8] q=True q8=True i=[2] | PASS |
 ALL PASS: True

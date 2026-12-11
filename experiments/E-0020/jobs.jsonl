@@ -10,3 +10,8 @@
 {"run_id": "E-0020-smoke4", "status": "done", "rc": 0, "start": 1797024820, "end": 1797025040, "note": "from log stamps (gs09 job; the smoke whose output is results/smoke/cap)"}
 {"run_id": "E-0020-smoke4-expert", "where": "gs09 dlimp", "gpus": 1, "gpu_ids": [4], "gpu_type": "RTX3090", "log": "experiments/E-0020/results/smoke/logs/expert_run.log", "cmd": "bash experiments/E-0020/code/expert_run.sh results/smoke 4", "code_rev": "0573670+uncommitted", "status": "running", "host": "gs09"}
 {"run_id": "E-0020-smoke4-expert", "status": "done", "rc": 0, "note": "from log stamps (gs09 job)"}
+{"run_id": "E-0020-smoke5", "where": "gs09 dlimp", "gpus": 2, "gpu_ids": [4,5], "gpu_type": "RTX3090", "log": "experiments/E-0020/results/smoke/logs/smoke_cap.log", "cmd": "bash experiments/E-0020/code/smoke_run.sh (capture)", "code_rev": "f2510d3+uncommitted", "status": "running", "host": "gs09"}
+{"run_id": "E-0020-smoke5-expert", "where": "gs09 dlimp", "gpus": 1, "gpu_ids": [4], "gpu_type": "RTX3090", "log": "experiments/E-0020/results/smoke/logs/expert_run.log", "cmd": "bash experiments/E-0020/code/smoke_run.sh (expert, after capture)", "code_rev": "f2510d3+uncommitted", "status": "running", "host": "gs09"}
+{"run_id": "E-0020-smoke5", "event": "submitted", "pid": 52716, "host": "gs09"}
+{"run_id": "E-0020-smoke5", "status": "done", "rc": 0, "start": 1797027314, "end": 1797027518, "note": "from log stamps (gs09 job)"}
+{"run_id": "E-0020-smoke5-expert", "status": "done", "rc": 0, "start": 1797027518, "end": 1797027624, "note": "from log stamps (gs09 job)"}

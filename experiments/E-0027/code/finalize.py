@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""E-0027 finalize: rollouts (pert n1,n2; nom n0,n1,n2) + g360 draw 0 + g339/g338 references -> per_unit.jsonl,
+"""E-0027 finalize: rollouts (pert n0,n1,n2; nom n0,n1,n2, all with scene0) + g339/g338 references -> per_unit.jsonl,
 outputs.jsonl, metrics.json (+ finalize.done when the registered panel is complete).
 
 usage: finalize.py --rollouts DIR --out RESULTS_DIR [--tasks 270,412] [--ref DIR] [--bcall-nom FILE] [--partial-ok]
-Complete = every (task, arm, draw) of the registered panel is present and valid. Pert draw 0 = g360 (results/ref/g360).
+Complete = every (task, arm, draw) of the registered panel is present and valid. Pert draw 0 is a new rollout (g360 is not used).
 Majority failure = failed in >= 2 of 3 draws. Python stdlib + numpy-free.
 """
 import argparse, glob, json, math, os, random, sys
@@ -70,10 +70,7 @@ def main():
     os.makedirs(A.out, exist_ok=True)
     R, missing, outs, outs_pair = {}, [], [], []
     for t in tasks:
-        d, r = ref('g360', 'pi05Sp_Robot_sc5000', t)
-        if r is None: missing.append(('pert', t, 0))
-        else: R[(t, 'pert', 0)] = (d, r)
-        for arm, draws in (('pert', (1, 2)), ('nom', NOM_DRAWS)):
+        for arm, draws in (('pert', PERT_DRAWS), ('nom', NOM_DRAWS)):
             for n in draws:
                 d, r = rd(f'{A.rollouts}/{arm}_t{t}_n{n}.json')
                 if r is None: missing.append((arm, t, n))
@@ -130,7 +127,7 @@ def main():
                 r = R[(t, arm, n)][1]
                 outs.append(dict(cell=t, arm=arm, draw=n, ok=bool(r['ok']), t_steps=r.get('t'), t_lift=r.get('t_lift'),
                                  t_ok=r.get('t_ok'), stage=stage(r), n_actions=r.get('acts'), dmin=r.get('dmin'),
-                                 target=r.get('target'), source='g360' if (arm == 'pert' and n == 0) else 'new'))
+                                 target=r.get('target'), source='new'))
         per[t] = info
         by = dict(task=base_task(d0), cell=str(t), board_g339='missing' if g339[t] is None else ('fail' if not g339[t]['ok'] else 'success'))
         pu.append(dict(metric='teacher_nominal_failure_rate', group='teacher_nominal', unit=str(t), value=info['nom']['maj_fail'], by=by))

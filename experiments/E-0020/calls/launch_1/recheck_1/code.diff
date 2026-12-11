@@ -1,0 +1,738 @@
+diff -ruN experiments/E-0020/calls/launch_1/experiments/E-0020/code/expert_gate.py experiments/E-0020/code/expert_gate.py
+--- experiments/E-0020/calls/launch_1/experiments/E-0020/code/expert_gate.py	2026-12-12 06:17:15.677694618 +0900
++++ experiments/E-0020/code/expert_gate.py	2026-12-12 07:09:42.075830707 +0900
+@@ -14,13 +14,10 @@
+ PORT=int(sys.argv[3]) if len(sys.argv)>3 else 10321
+ PREFIX=sys.argv[4] if len(sys.argv)>4 else 'exp'   # 'exp' = first eligible moving decision sidecars, 'expL' = last eligible pre-close decision sidecars
+ OUTNAME='expert_gate.json' if PREFIX=='exp' else 'expert_gate_last.json'
++HERE_=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE_)
++import namewin as NW, score_nameprobe as SN   # same window selection, closure cutoff, controller clip / scale and hit rule as the learner's scorer
+ norm=np.linalg.norm
+-def cos(u,v): return float(u@v/(norm(u)*norm(v)+1e-12))
+ def prompt(key): return 'pick up the '+str(key).rsplit('_',1)[0].replace('_',' ')+' and place it in the basket'
+-def disp1(ch): return np.clip(np.asarray(ch[0][:2],float),-1,1)*0.05           # teacher chunk is already env-OSC [-1,1] units
+-def disp8(ch): return np.clip(np.asarray(ch,float)[:8,:2],-1,1).sum(0)*0.05
+-def hit(d,un,uo): return float(norm(d)>=0.002 and cos(d,un)>0 and cos(d,un)-cos(d,uo)>0)
+-
+ class Cli:
+     def __init__(s,port): s.c=socket.create_connection(('127.0.0.1',port)); s.c.setsockopt(socket.IPPROTO_TCP,socket.TCP_NODELAY,1)
+     def _rd(s,n):
+@@ -30,8 +27,8 @@
+             if not d: raise IOError('closed')
+             b+=d
+         return bytes(b)
+-    def chunk(s,rgb,rgb2,state,task):
+-        m=dict(images={'observation.images.image':rgb,'observation.images.image2':rgb2},state=state.astype(np.float32),task=task)
++    def chunk(s,rgb,rgb2,state,task,seed=None):
++        m=dict(images={'observation.images.image':rgb,'observation.images.image2':rgb2},state=state.astype(np.float32),task=task,seed=seed)
+         b=pickle.dumps(m); s.c.sendall(struct.pack('!I',len(b))+b); n=struct.unpack('!I',s._rd(4))[0]; return pickle.loads(s._rd(n))['chunk']
+ 
+ def main():
+@@ -46,30 +43,38 @@
+         task=int(os.path.basename(f).split('_t')[1].split('_')[0])
+         A=str(z['A']); B=str(z['B']); ee=np.array(z['ee'],float); uA=np.array(z['posA'],float)-ee; uB=np.array(z['posB'],float)-ee
+         rgb=z['rgb']; rgb2=z['rgb2']; st=np.array(z['state'],float)
+-        chA=cli.chunk(rgb,rgb2,st,prompt(A)); chB=cli.chunk(rgb,rgb2,st,prompt(B))
+-        hA=hit(disp1(chA),uA,uB); hB=hit(disp1(chB),uB,uA); sw=hA*hB
+-        hA8=hit(disp8(chA),uA,uB); hB8=hit(disp8(chB),uB,uA); sw8=hA8*hB8
++        i=int(z['i']); seeds=[int(x) for x in z['np_seeds']]   # recorded executable index (chunk index after the common queued prefix) and the learner's four noise draws
++        sw1=[];sw8=[];hA1=[];hB1=[];hA8=[];hB8=[];dmm=[];ntr=[]
++        for sd in seeds:   # both names are queried with the SAME seed (shared sampled noise); only the prompt changes
++            chA=cli.chunk(rgb,rgb2,st,prompt(A),sd); chB=cli.chunk(rgb,rgb2,st,prompt(B),sd)
++            wA=NW.select_window(chA,i,8,len(chA)); wB=NW.select_window(chB,i,8,len(chB))   # same executable window as the learner
++            a=SN.hit(SN.disp1(wA),uA,uB); b=SN.hit(SN.disp1(wB),uB,uA); a8=SN.hit(SN.disp8(wA),uA,uB); b8=SN.hit(SN.disp8(wB),uB,uA)
++            hA1.append(a);hB1.append(b);sw1.append(a*b);hA8.append(a8);hB8.append(b8);sw8.append(a8*b8)
++            dmm.append(1000*0.5*(norm(SN.disp1(wA))+norm(SN.disp1(wB)))); ntr.append(0.5*(len(SN.exec_win(wA))+len(SN.exec_win(wB))))
++        hA=float(np.mean(hA1)); hB=float(np.mean(hB1)); sw=float(np.mean(sw1)); hA8=float(np.mean(hA8)); hB8=float(np.mean(hB8)); sw8=float(np.mean(sw8))
++        ep=int(os.path.basename(f).split('_ep')[1].split('.')[0])
+         by[lay]['hA'][task].append(hA); by[lay]['hB'][task].append(hB); by[lay]['sw'][task].append(sw)
+         by[lay]['H'][task].append(0.5*(hA+hB)); by[lay]['sw8'][task].append(sw8); by[lay]['H8'][task].append(0.5*(hA8+hB8))
+-        rowlog.append(dict(f=os.path.basename(f),lay=lay,task=task,hA=hA,hB=hB,sw=sw,sw8=sw8,
+-                           dA_mm=round(1000*norm(disp1(chA)),1),dB_mm=round(1000*norm(disp1(chB)),1)))
++        rowlog.append(dict(f=os.path.basename(f),cell=cell,lay=lay,task=task,ep=ep,i=i,seeds=seeds,hA=hA,hB=hB,sw=sw,hA8=hA8,hB8=hB8,sw8=sw8,sw_per_draw=sw1,
++                           cmd_mm=round(float(np.mean(dmm)),1),n_exec_8=round(float(np.mean(ntr)),2)))
+     rng=np.random.default_rng(20261201)
+     def ci(bt):
+         ks=sorted(bt);
+         if not ks: return None
+         tm=np.array([np.mean(bt[t]) for t in ks]); f=lambda idx:float(np.mean(tm[idx]))
+-        bs=[f(rng.integers(0,len(ks),len(ks))) for _ in range(20000)]
++        bs=tm[rng.integers(0,len(ks),(20000,len(ks)))].mean(1)
+         return [round(float(tm.mean()),4),[round(float(np.percentile(bs,2.5)),4),round(float(np.percentile(bs,97.5)),4)],len(ks)]
+     res={'port':PORT,'n_states':len(files),'layouts':{}}
+     qual_all=True
+     for cell,lay in LAY.items():
+         H=ci(by[lay]['H']); sw=ci(by[lay]['sw']); hA=ci(by[lay]['hA']); hB=ci(by[lay]['hB']); H8=ci(by[lay]['H8']); sw8=ci(by[lay]['sw8'])
+         q=bool(H and sw and H[0]>=0.75 and sw[0]>=0.60 and H[2]>=8)
++        q8=bool(H8 and sw8 and H8[0]>=0.75 and sw8[0]>=0.60 and H8[2]>=8)   # the eight-action fallback is gated on its own horizon
+         qual_all&=q
+         res['layouts'][lay]=dict(cell=cell,single_prompt_hit_H=H,paired_switch=sw,hitA=hA,hitB=hB,H_8act=H8,switch_8act=sw8,
+-                                 n_tasks=(H[2] if H else 0),qualifies=q)
+-        print('%s (%s): expert single-prompt hit H=%s  paired switch=%s  (8-act H=%s switch=%s)  tasks=%s  QUALIFIES=%s'%(
+-              lay,cell,H,sw,H8,sw8,(H[2] if H else 0),q))
++                                 n_tasks=(H[2] if H else 0),qualifies=q,qualifies_8act=q8,i_values=sorted({r['i'] for r in rowlog if r['lay']==lay}),n_states=sum(1 for r in rowlog if r['lay']==lay))
++        print('%s (%s): expert single-prompt hit H=%s  paired switch=%s  (8-act H=%s switch=%s)  tasks=%s  QUALIFIES=%s (8-act %s)'%(
++              lay,cell,H,sw,H8,sw8,(H[2] if H else 0),q,q8))
+     res['expert_horizon_qualifies']=bool(qual_all); print('EXPERT HORIZON QUALIFIES (both layouts):',qual_all)
+     json.dump(dict(res=res,rows=rowlog),open(f'{OUT}/{OUTNAME}','w'),indent=2); print('wrote',f'{OUT}/{OUTNAME}')
+ 
+diff -ruN experiments/E-0020/calls/launch_1/experiments/E-0020/code/finalize.py experiments/E-0020/code/finalize.py
+--- experiments/E-0020/calls/launch_1/experiments/E-0020/code/finalize.py	2026-12-12 06:17:58.020852699 +0900
++++ experiments/E-0020/code/finalize.py	2026-12-12 07:13:59.940881297 +0900
+@@ -4,128 +4,175 @@
+ import sys,os,json,glob,argparse,collections,numpy as np
+ ap=argparse.ArgumentParser(); ap.add_argument('--cap',required=True); ap.add_argument('--out',required=True); ap.add_argument('--expert',default='')
+ ap.add_argument('--tasks',type=int,default=10); ap.add_argument('--eps',type=int,default=5); ap.add_argument('--cells',default='s0B,s1A'); ap.add_argument('--done',default=''); ap.add_argument('--runs',default='')
+-ap.add_argument('--require_expert',type=int,default=0); ap.add_argument('--expert_last',default='')
++ap.add_argument('--reset0',type=int,default=60); ap.add_argument('--seed',type=int,default=9500); ap.add_argument('--k0',type=int,default=1); ap.add_argument('--require_expert',type=int,default=0); ap.add_argument('--expert_last',default='')
+ A=ap.parse_args()
+ HERE=os.path.dirname(os.path.abspath(__file__)); sys.argv=[sys.argv[0],A.cap,A.out]
+ sys.path.insert(0,HERE); import score_nameprobe as S   # reuse the registered scoring functions (hit, disp1, disp8, cos, score_rec, ci)
+ LAY={'s0B':'decorrelated_layout0','s1A':'decorrelated_layout1'}; TOL=1e-5; D=2
+ eps=S.load(); raw={}
+ for f in sorted(glob.glob(f'{A.cap}/hmu_*.json')): raw[os.path.basename(f)]=json.load(open(f))
+-def to_norm(win,amin,amax): return np.clip(2*(np.asarray(win,float)[:,:2]-amin)/(amax-amin)-1,-1,1)   # clipped normalised planar command, per action
++def to_norm(win,amin,amax):   # clipped normalised command, ALL 7 components, per action (checkpoint normalisation; used only for the replay-identity check)
++    rg=np.where(np.abs(amax-amin)>1e-9,amax-amin,1.0)
++    return np.clip(2*(np.asarray(win,float)[:,:7]-amin)/rg-1,-1,1)
+ problems=[]; rec_rows=[]; per_unit=[]; outputs=[]; series_rows=[]
+ def check_rec(e,kind):
+     r=e[kind] if isinstance(kind,str) else kind[1]
+     if isinstance(kind,tuple): kind=kind[0]
+     if not r: return None
+-    amin=np.array(r['amin'])[:2]; amax=np.array(r['amax'])[:2]
+-    d=float(np.abs(to_norm(r['replay'],amin,amax)-to_norm(r['fact'],amin,amax)).max()) if 'replay' in r else None
++    amin=np.array(r['amin'],float)[:7]; amax=np.array(r['amax'],float)[:7]
++    d=None
++    if 'replay' in r and np.shape(r['replay'])==np.shape(r['fact']) and np.ndim(r['fact'])==2 and np.shape(r['fact'])[1]>=7:
++        d=float(np.abs(to_norm(r['replay'],amin,amax)-to_norm(r['fact'],amin,amax)).max())   # all 7 clipped components of every action of the window
+     ok_idx=(r['i']==r['t_arr']-r['t_req']==D)
+-    ok_pre=(len(r.get('prefix',[]))==D) if kind in ('np','nl','ser') else True
++    pre_err=None; ok_pre=True
++    if kind in ('np','nl','ser'):   # the queued prefix must equal what env.step actually received at those steps
++        pf=np.asarray(r.get('prefix',[]),float); ex=np.asarray(r.get('executed',[]),float)
++        ok_pre=bool(len(pf)==D and len(ex)==D and pf.shape==ex.shape and pf.ndim==2 and pf.shape[1]>=7)
++        if ok_pre: pre_err=float(np.abs(pf[:,:7]-ex[:,:7]).max()); ok_pre=bool(pre_err<=TOL)
+     side=f"{A.cap}/{'expL' if kind=='nl' else 'exp'}_{e['cell']}_t{e['task']}_ep{e['ep']}.npz"; side_ok=None
+     if kind in ('np','nl'):
+         side_ok=os.path.exists(side)
+         if side_ok:
+-            z=np.load(side,allow_pickle=True); side_ok=all(k in z.files for k in ('rgb','rgb2','rgb_prev','rgb2_prev','state','state_prev','ee','posA','posB','rng_cpu','rng_cuda'))
++            z=np.load(side,allow_pickle=True); side_ok=all(k in z.files for k in ('rgb','rgb2','rgb_prev','rgb2_prev','state','state_prev','ee','posA','posB','rng_cpu','rng_cuda','i','np_seeds'))
+     ok=bool(d is not None and d<=TOL and ok_idx and ok_pre and (side_ok in (None,True)))
+-    return dict(cell=e['cell'],task=e['task'],ep=e['ep'],kind=kind,k=(None if not isinstance(r,dict) else r.get('t_req')),replay_maxabs_norm=d,tol=TOL,index_ok=bool(ok_idx),prefix_ok=bool(ok_pre),sidecar_ok=side_ok,record_ok=ok)
++    return dict(cell=e['cell'],task=e['task'],ep=e['ep'],kind=kind,k=(None if not isinstance(r,dict) else r.get('t_req')),replay_maxabs_norm_7comp=d,tol=TOL,index_ok=bool(ok_idx),prefix_ok=bool(ok_pre),prefix_vs_executed_maxabs=pre_err,sidecar_ok=side_ok,record_ok=ok)
+ res={}
++# ---- panel validation: the exact (layout, task, reset, seed) key set of the registered panel; duplicates / missing / extra keys reject the panel
++def panel_check(es,cell):
++    exp_keys={(cell,t,A.reset0+k,A.seed) for t in range(A.tasks) for k in range(A.eps)}
++    got=collections.Counter((e['cell'],e['task'],e['reset'],e['seed']) for e in es)
++    dup=sorted(k for k,c in got.items() if c>1); miss=sorted(exp_keys-set(got)); extra=sorted(set(got)-exp_keys)
++    return dict(ok=bool(not dup and not miss and not extra),duplicates=dup,missing=miss,extra=extra)
+ for cell,lay in LAY.items():
+     if cell not in A.cells.split(','): continue
+     es=[e for e in eps if e['cell']==cell]; tasks=collections.defaultdict(list)
++    pc=panel_check(es,cell)
++    if not pc['ok']: problems.append(f"{lay}: panel key set invalid: duplicates {pc['duplicates'][:5]} missing {len(pc['missing'])} extra {len(pc['extra'])}")
++    pairs_failed=[]
+     for e in es:
+         cm=[check_rec(e,'np'),check_rec(e,'nr')]; rec_rows+= [c for c in cm if c]
++        e['nr_ok']=bool(cm[1] and cm[1]['record_ok'])
+         e['nl_ok']=False; e['ser_ok']=[]
+         if e['nl']:
+             cl=check_rec(e,'nl'); rec_rows.append(cl); e['nl_ok']=cl['record_ok']
+             if not cl['record_ok']: problems.append(f"{lay} task {e['task']} ep {e['ep']}: LAST-decision record check failed {cl}")
+         for d_ in (e['ser'] or []):
++            d_['ok']=False
+             if d_['rec']:
+-                cs=check_rec(e,('ser',d_['rec'])); cs['k']=d_['k']; rec_rows.append(cs); d_['ok']=bool(cs['replay_maxabs_norm'] is not None and cs['replay_maxabs_norm']<=TOL and cs['index_ok'] and cs['prefix_ok'])
++                cs=check_rec(e,('ser',d_['rec'])); cs['k']=d_['k']; rec_rows.append(cs); d_['ok']=bool(cs['record_ok'])
+                 if not d_['ok']: problems.append(f"{lay} task {e['task']} ep {e['ep']} decision {d_['k']}: series record check failed {cs}")
+         if e['np']:
+             c=cm[0]
+             if not c['record_ok']: problems.append(f"{lay} task {e['task']} ep {e['ep']}: record check failed {c}"); continue
+-            sc=S.score_rec(e['np']); sr=S.score_rec(e['nr']) if e['nr'] else None
++            if not e['nr_ok']: pairs_failed.append((e['task'],e['ep']))   # reset replay missing / invalid: this reset pair is not usable
++            sc=S.score_rec(e['np']); sr=S.score_rec(e['nr']) if e['nr_ok'] else None
+             tasks[e['task']].append((e,sc,sr))
+-            outputs.append(dict(layout=lay,task=e['task'],ep=e['ep'],t_req=e['np']['t_req'],t_arr=e['np']['t_arr'],i=e['np']['i'],bearing_deg=e['np']['ang'],disp_mm=e['np']['disp_mm'],
++            outputs.append(dict(layout=lay,task=e['task'],ep=e['ep'],reset=e['reset'],t_req=e['np']['t_req'],t_arr=e['np']['t_arr'],i=e['np']['i'],bearing_deg=e['np']['ang'],disp_mm=e['np']['disp_mm'],
+                 nameA=e['np']['A'],nameB=e['np']['B'],factual_instr=e['np']['instr'],first_action_qA=[q[0] for q in e['np']['qA']],first_action_qB=[q[0] for q in e['np']['qB']],
+                 n_tokens=None,hitA=sc['hitA'],hitB=sc['hitB'],switch=sc['switch'],switch_per_draw=sc['sw_seeds'],margin_A=sc['marginA'],margin_B=sc['marginB'],commanded_mm=sc['dmm'],
+-                switch8=sc['switch8'],reset_switch=(sr['switch'] if sr else None),first_lift=e['first_lift'],ok=e['ok'],
++                switch8=sc['switch8'],n_exec_8=sc['n_exec_8'],closure_truncated=sc['closure_truncated'],
++                reset_switch=(sr['switch'] if sr else None),reset_switch8=(sr['switch8'] if sr else None),reset_n_exec_8=(sr['n_exec_8'] if sr else None),reset_closure_truncated=(sr['closure_truncated'] if sr else None),reset_record_ok=e['nr_ok'],
++                first_lift=e['first_lift'],ok=e['ok'],
+                 last_t_req=(e['nl']['t_req'] if e['nl_ok'] else None),first_equals_last=(bool(e['nl']['t_req']==e['np']['t_req']) if e['nl_ok'] else None),
+                 last_first_action_qA=([q[0] for q in e['nl']['qA']] if e['nl_ok'] else None),last_first_action_qB=([q[0] for q in e['nl']['qB']] if e['nl_ok'] else None),
+-                last_switch=(S.score_rec(e['nl'])['switch'] if e['nl_ok'] else None),last_margin_A=(S.score_rec(e['nl'])['marginA'] if e['nl_ok'] else None),last_margin_B=(S.score_rec(e['nl'])['marginB'] if e['nl_ok'] else None),last_commanded_mm=(S.score_rec(e['nl'])['dmm'] if e['nl_ok'] else None),n_decisions_eligible=sum(1 for d in (e['ser'] or []) if d['eligible'])))
++                last_switch=(S.score_rec(e['nl'])['switch'] if e['nl_ok'] else None),last_switch8=(S.score_rec(e['nl'])['switch8'] if e['nl_ok'] else None),last_margin_A=(S.score_rec(e['nl'])['marginA'] if e['nl_ok'] else None),last_margin_B=(S.score_rec(e['nl'])['marginB'] if e['nl_ok'] else None),last_commanded_mm=(S.score_rec(e['nl'])['dmm'] if e['nl_ok'] else None),n_decisions_eligible=sum(1 for d in (e['ser'] or []) if d['eligible'])))
++    pairs_open=bool(pairs_failed)   # a failed reset replay leaves the moving-minus-reset comparison open for the layout
+     for t in range(A.tasks):
+         L=tasks.get(t,[])
+         if not L: continue
+         def row(metric,vals): per_unit.append(dict(metric=metric,group=lay,unit=f't{t}',value=float(np.mean(vals)),by=dict(task=t,layout=lay,n_eps=len(L))))
+         row('first_action_switch_fraction',[x[1]['switch'] for x in L]); row('first_action_switch_fraction_8act',[x[1]['switch8'] for x in L])
+         row('first_action_hit_name_to_object',[0.5*(x[1]['hitA']+x[1]['hitB']) for x in L])
+-        row('commanded_mm_one_action',[x[1]['dmm'] for x in L])
++        row('commanded_mm_one_action',[x[1]['dmm'] for x in L]); row('closure_truncated_fraction',[x[1]['closure_truncated'] for x in L]); row('n_exec_actions_of_8',[x[1]['n_exec_8'] for x in L])
+         LL=[x for x in L if x[0]['nl'] and x[0]['nl_ok']]
+         if LL:
+             lsc={id(x):S.score_rec(x[0]['nl']) for x in LL}
+             row_l=lambda metric,vals: per_unit.append(dict(metric=metric,group=lay,unit=f't{t}',value=float(np.mean(vals)),by=dict(task=t,layout=lay,n_eps=len(LL))))
+-            row_l('last_first_action_switch_fraction',[lsc[id(x)]['switch'] for x in LL]); row_l('last_minus_first_switch',[lsc[id(x)]['switch']-x[1]['switch'] for x in LL])
++            row_l('last_first_action_switch_fraction',[lsc[id(x)]['switch'] for x in LL]); row_l('last_first_action_switch_fraction_8act',[lsc[id(x)]['switch8'] for x in LL]); row_l('last_minus_first_switch',[lsc[id(x)]['switch']-x[1]['switch'] for x in LL])
+             row_l('first_equals_last_fraction',[float(x[0]['nl']['t_req']==x[0]['np']['t_req']) for x in LL])
+             prl=[x for x in LL if x[2]]
+-            if prl: row_l('last_minus_reset_switch',[lsc[id(x)]['switch']-x[2]['switch'] for x in prl])
++            if prl and not pairs_open: row_l('last_minus_reset_switch',[lsc[id(x)]['switch']-x[2]['switch'] for x in prl])
+         pr=[x for x in L if x[2]]
+-        if pr: row('reset_first_action_switch_fraction',[x[2]['switch'] for x in pr]); row('moving_minus_reset_switch',[x[1]['switch']-x[2]['switch'] for x in pr])
++        if pr and not pairs_open:
++            row('reset_first_action_switch_fraction',[x[2]['switch'] for x in pr]); row('moving_minus_reset_switch',[x[1]['switch']-x[2]['switch'] for x in pr])
++            row('reset_first_action_switch_fraction_8act',[x[2]['switch8'] for x in pr]); row('moving_minus_reset_switch_8act',[x[1]['switch8']-x[2]['switch8'] for x in pr]); row('reset_closure_truncated_fraction',[x[2]['closure_truncated'] for x in pr])
+     bt={t:[x[1]['switch'] for x in L] for t,L in tasks.items()}; bt8={t:[x[1]['switch8'] for x in L] for t,L in tasks.items()}
+     nes=len(es); nel=sum(len(L) for L in tasks.values())
+-    res[lay]=dict(cell=cell,n_episodes=nes,n_eligible_record_ok=nel,n_tasks=len(tasks),
++    res[lay]=dict(cell=cell,n_episodes=nes,n_eligible_record_ok=nel,n_tasks=len(tasks),panel=pc,
+         excl_no_moving_replan=sum(1 for e in es if (e['npx'] or {}).get('seen',0)==0),
+         excl_moving_but_bearing_lt15=sum(1 for e in es if (e['npx'] or {}).get('seen',0)>0 and not e['np']),
+         excl_record_failed=sum(1 for e in es if e['np'])-nel,
+         switch_1act=S.ci(bt),switch_8act=S.ci(bt8),tasks_with_eligible=sorted(tasks),
++        closure_truncated_moving=S.ci({t:[x[1]['closure_truncated'] for x in L] for t,L in tasks.items()}),
+         episodes_per_task={t:len([e for e in es if e['task']==t]) for t in range(A.tasks)})
+-    lt=collections.defaultdict(list); ltd=collections.defaultdict(list); lf=collections.defaultdict(list); lr=collections.defaultdict(list)
++    # matched reset decisions (same episodes, same one-action / eight-action metrics, same closure cutoff); open when any reset replay failed
++    rt1={t:[x[2]['switch'] for x in L if x[2]] for t,L in tasks.items()}; rt8={t:[x[2]['switch8'] for x in L if x[2]] for t,L in tasks.items()}
++    d1={t:[x[1]['switch']-x[2]['switch'] for x in L if x[2]] for t,L in tasks.items()}; d8={t:[x[1]['switch8']-x[2]['switch8'] for x in L if x[2]] for t,L in tasks.items()}
++    rcl={t:[x[2]['closure_truncated'] for x in L if x[2]] for t,L in tasks.items()}
++    rt1,rt8,d1,d8,rcl=[{t:v for t,v in d.items() if v} for d in (rt1,rt8,d1,d8,rcl)]
++    res[lay].update(reset_pairs_failed=pairs_failed,paired_comparison_open=pairs_open,
++        reset_switch_1act=(None if pairs_open else S.ci(rt1)),reset_switch_8act=(None if pairs_open else S.ci(rt8)),
++        moving_minus_reset_1act=(None if pairs_open else S.ci(d1)),moving_minus_reset_8act=(None if pairs_open else S.ci(d8)),reset_closure_truncated=(None if pairs_open else S.ci(rcl)))
++    lt=collections.defaultdict(list); lt8=collections.defaultdict(list); ltd=collections.defaultdict(list); lf=collections.defaultdict(list); lr=collections.defaultdict(list)
+     for t,L in tasks.items():
+         for x in L:
+             if x[0]['nl'] and x[0]['nl_ok']:
+-                sl=S.score_rec(x[0]['nl'])['switch']; lt[t].append(sl); ltd[t].append(sl-x[1]['switch']); lf[t].append(float(x[0]['nl']['t_req']==x[0]['np']['t_req']))
+-                if x[2]: lr[t].append(sl-x[2]['switch'])
+-    res[lay].update(n_last_record_ok=sum(len(v) for v in lt.values()),last_switch_1act=S.ci(lt),last_minus_first=S.ci(ltd),last_minus_reset=S.ci(lr),first_equals_last=S.ci(lf),
++                sc_l=S.score_rec(x[0]['nl']); sl=sc_l['switch']; lt[t].append(sl); lt8[t].append(sc_l['switch8']); ltd[t].append(sl-x[1]['switch']); lf[t].append(float(x[0]['nl']['t_req']==x[0]['np']['t_req']))
++                if x[2] and not pairs_open: lr[t].append(sl-x[2]['switch'])
++    res[lay].update(n_last_record_ok=sum(len(v) for v in lt.values()),last_switch_1act=S.ci(lt),last_switch_8act=S.ci(lt8),last_minus_first=S.ci(ltd),last_minus_reset=S.ci(lr),first_equals_last=S.ci(lf),
+         last_horizon_tasks=sorted(lt))
+-    # per-decision series (horizon trend): j-th eligible decision of an episode (ordinal 0 = first eligible moving decision); episodes eligible at every compared ordinal only
+-    sers={}
++    # per-decision series (horizon trend), keyed by the CAPTURED decision index k (k=0 is the reset arrival). The compared index set for J is k0..k0+J-1;
++    # only episodes with a valid eligible record at EVERY requested index are kept; the others are reported as lost.
++    obs_k={}
+     for e in es:
+-        el=[d for d in (e['ser'] or []) if d['eligible'] and d.get('ok')]
+-        if el: sers[(e['task'],e['ep'])]=[S.score_rec(d['rec'])['switch'] for d in el]
+-        for d in (e['ser'] or []): 
+-            if d['rec'] and d.get('ok'): sc_=S.score_rec(d['rec']); series_rows.append(dict(layout=lay,task=e['task'],ep=e['ep'],decision=d['k'],t_req=d['t_req'],t_arr=d['t_arr'],bearing_deg=d['ang'],disp_mm=d['disp_mm'],switch=sc_['switch'],hitA=sc_['hitA'],hitB=sc_['hitB'],commanded_mm=sc_['dmm'],margin_A=sc_['marginA'],margin_B=sc_['marginB']))
+-    ne=len(sers); tr={}
+-    for J in range(2,max([len(v) for v in sers.values()]+[1])+1):
+-        keep=[k for k,v in sers.items() if len(v)>=J]
+-        if not keep: break
+-        bt=collections.defaultdict(list)
+-        for k in keep: bt[k[0]].append(np.polyfit(np.arange(J),np.array(sers[k][:J],float),1)[0])
+-        tr[J]=dict(n_episodes=len(keep),n_lost=ne-len(keep),n_tasks=len({k[0] for k in keep}),mean_switch_by_ordinal=[round(float(np.mean([sers[k][j] for k in keep])),4) for j in range(J)],slope_per_decision=S.ci(bt))
+-    res[lay]['decisions_per_episode']=collections.Counter(len(v) for v in sers.values()); res[lay]['horizon_trend_by_J']=tr
+-    res[lay]['complete_panel']=bool(nes==A.tasks*A.eps)
+-exp=None
+-if A.expert and os.path.exists(A.expert): exp=json.load(open(A.expert))['res']
+-expL=None
+-if A.expert_last and os.path.exists(A.expert_last): expL=json.load(open(A.expert_last))['res']
++        o={d['k']:S.score_rec(d['rec'])['switch'] for d in (e['ser'] or []) if d['eligible'] and d.get('ok') and d['k']>=A.k0}
++        if o: obs_k[(e['task'],e['ep'])]=o
++        for d in (e['ser'] or []):
++            if d['rec'] and d.get('ok'): sc_=S.score_rec(d['rec']); series_rows.append(dict(layout=lay,task=e['task'],ep=e['ep'],decision=d['k'],t_req=d['t_req'],t_arr=d['t_arr'],bearing_deg=d['ang'],disp_mm=d['disp_mm'],switch=sc_['switch'],switch8=sc_['switch8'],hitA=sc_['hitA'],hitB=sc_['hitB'],commanded_mm=sc_['dmm'],margin_A=sc_['marginA'],margin_B=sc_['marginB'],closure_truncated=sc_['closure_truncated']))
++    ne=len(obs_k); tr={}; kmax=max([max(o) for o in obs_k.values()]+[A.k0])
++    per_k={k:dict(n_episodes=sum(1 for o in obs_k.values() if k in o),n_tasks=len({kk[0] for kk,o in obs_k.items() if k in o}),mean_switch=(round(float(np.mean([o[k] for o in obs_k.values() if k in o])),4) if any(k in o for o in obs_k.values()) else None)) for k in range(A.k0,kmax+1)}
++    for J in range(2,kmax-A.k0+2):
++        ks=list(range(A.k0,A.k0+J)); keep=[kk for kk,o in obs_k.items() if all(k in o for k in ks)]
++        if not keep: tr[J]=dict(indices=ks,n_episodes=0,n_lost=ne,n_tasks=0); break
++        bt_=collections.defaultdict(list)
++        for kk in keep: bt_[kk[0]].append(np.polyfit(np.arange(J),np.array([obs_k[kk][k] for k in ks],float),1)[0])
++        tr[J]=dict(indices=ks,n_episodes=len(keep),n_lost=ne-len(keep),n_tasks=len({kk[0] for kk in keep}),mean_switch_by_index=[round(float(np.mean([obs_k[kk][k] for kk in keep])),4) for k in ks],slope_per_decision=S.ci(bt_))
++    res[lay]['decisions_per_episode']=collections.Counter(len(v) for v in obs_k.values()); res[lay]['per_decision_index']=per_k; res[lay]['horizon_trend_by_J']=tr
++    res[lay]['complete_panel']=bool(pc['ok'] and nes==A.tasks*A.eps)
++# ---- expert gates: loaded with their state lists; a gate only counts when it was run on exactly the restored decisions the learner is scored on
++def load_exp(path,key):
++    if not path or not os.path.exists(path): return None
++    j=json.load(open(path)); r=j['res']; rows=j.get('rows',[])
++    for lay,r_ in res.items():
++        got={(x['cell'],x['task'],x['ep']) for x in rows if x['lay']==lay}
++        want={(e['cell'],e['task'],e['ep']) for e in eps if e['cell']==r_['cell'] and e[key] and (e['np_ok'] if key=='np' else e['nl_ok'])}
++        rl=r['layouts'].get(lay)
++        if rl is not None:
++            rl['states_match']=bool(got==want); rl['n_states_expert']=len(got); rl['n_states_student']=len(want)
++            if got!=want:
++                rl['qualifies']=None; rl['qualifies_8act']=None
++                problems.append(f"{lay}: expert gate ({key}) was not run on exactly the learner's restored decisions (expert {len(got)} states, learner {len(want)}; only in expert {sorted(got-want)[:3]}, only in learner {sorted(want-got)[:3]})")
++    return r
++for e in eps: e['np_ok']=bool(e['np'] and any(c['record_ok'] for c in rec_rows if (c['cell'],c['task'],c['ep'],c['kind'])==(e['cell'],e['task'],e['ep'],'np')))
++exp=load_exp(A.expert,'np'); expL=load_exp(A.expert_last,'nl')
++def verdict(c,q,what):
++    if c is None: return f'open: no eligible {what}record'
++    if q is False: return f'open: expert gate ({what.strip() or "first decision"}) failed or not qualified'
++    if q is None: return f'pending: expert gate ({what.strip() or "first decision"}) not run or not on the same restored decisions'
++    if c[1][0]>0.5: return 'above 0.50: record majority steering'+(' at the last pre-close decision' if what.startswith('last') else (' (C-0025)' if not what else ''))
++    if c[1][1]<0.5: return 'below 0.50: record infrequent switching'+(' at the last pre-close decision' if what.startswith('last') else '')
++    return 'interval spans 0.50: unresolved'
+ dec={}
+ for lay,r in res.items():
+-    c=r['switch_1act']; q=(exp['layouts'][lay]['qualifies'] if exp and lay in exp['layouts'] else None)
+-    if c is None: a='open: no eligible record'
+-    elif q is False: a='open: expert gate failed (horizon left open; qualified 8-action result reported separately)'
+-    elif q is None: a='pending: expert gate not run'
+-    elif c[1][0]>0.5: a='above 0.50: record majority steering (C-0025)'
+-    elif c[1][1]<0.5: a='below 0.50: record infrequent switching'
+-    else: a='interval spans 0.50: unresolved'
+-    cl=r.get('last_switch_1act'); ql=(expL['layouts'][lay]['qualifies'] if expL and lay in expL['layouts'] else None)
+-    if cl is None: al='open: no eligible last-decision record'
+-    elif ql is False: al='open: expert gate (last decision) failed'
+-    elif ql is None: al='pending: expert gate (last decision) not run'
+-    elif cl[1][0]>0.5: al='above 0.50: majority steering at the last pre-close decision'
+-    elif cl[1][1]<0.5: al='below 0.50: infrequent switching at the last pre-close decision'
+-    else: al='interval spans 0.50: unresolved'
+-    dec[lay]=dict(interval=c,expert_qualifies=q,action=a,last_interval=cl,last_expert_qualifies=ql,last_action=al)
++    q=(exp['layouts'][lay]['qualifies'] if exp and lay in exp['layouts'] else None); q8=(exp['layouts'][lay].get('qualifies_8act') if exp and lay in exp['layouts'] else None)
++    ql=(expL['layouts'][lay]['qualifies'] if expL and lay in expL['layouts'] else None); ql8=(expL['layouts'][lay].get('qualifies_8act') if expL and lay in expL['layouts'] else None)
++    dec[lay]=dict(interval=r['switch_1act'],expert_qualifies=q,action=verdict(r['switch_1act'],q,''),
++                  interval_8act=r['switch_8act'],expert_qualifies_8act=q8,action_8act=verdict(r['switch_8act'],q8,'8-action '),   # the eight-action fallback is reported only where that horizon qualifies
++                  reset_interval_1act=r['reset_switch_1act'],reset_interval_8act=r['reset_switch_8act'],moving_minus_reset_1act=r['moving_minus_reset_1act'],moving_minus_reset_8act=r['moving_minus_reset_8act'],paired_comparison_open=r['paired_comparison_open'],
++                  last_interval=r['last_switch_1act'],last_expert_qualifies=ql,last_action=verdict(r['last_switch_1act'],ql,'last-decision '),
++                  last_interval_8act=r['last_switch_8act'],last_expert_qualifies_8act=ql8,last_action_8act=verdict(r['last_switch_8act'],ql8,'last-decision 8-action '))
+ os.makedirs(A.out,exist_ok=True)
+-w=lambda n,rows:open(f'{A.out}/{n}','w').write(''.join(json.dumps(x)+'\n' for x in rows))
++w=lambda n,rows:open(f'{A.out}/{n}','w').write(''.join(json.dumps(x,default=str)+'\n' for x in rows))
+ w('per_unit.jsonl',per_unit); w('series.jsonl',series_rows); w('outputs.jsonl',outputs); w('record_check.jsonl',rec_rows)
+ json.dump({'first_action_switch_fraction':{l:[round(float(np.mean([u['value'] for u in per_unit if u['metric']=='first_action_switch_fraction' and u['group']==l])),4)] for l in res if any(u['group']==l and u['metric']=='first_action_switch_fraction' for u in per_unit)}},open(f'{A.out}/metrics.json','w'),indent=2)
+ json.dump(dict(layouts=res,decision=dec,problems=problems),open(f'{A.out}/finalize_summary.json','w'),indent=2,default=str)
+diff -ruN experiments/E-0020/calls/launch_1/experiments/E-0020/code/finalize.sh experiments/E-0020/code/finalize.sh
+--- experiments/E-0020/calls/launch_1/experiments/E-0020/code/finalize.sh	2026-12-12 06:17:58.021852727 +0900
++++ experiments/E-0020/code/finalize.sh	2026-12-12 07:20:44.119925876 +0900
+@@ -1,12 +1,17 @@
+ #!/bin/bash
+-# E-0020 finalize (login node, light CPU): pull capture + expert outputs from gs09, then finalize.py -> per_unit.jsonl, metrics.json, outputs.jsonl, decision; writes results/finalize.done only when
+-# all 4 capture workers and the expert gate ended rc 0 and the 2 x 10 x 5 panel is complete. Then scripts/score.py.
++# E-0020 finalize (login node, light CPU): pull capture + expert outputs from gs09, then finalize.py -> per_unit.jsonl, metrics.json, outputs.jsonl, decision; writes <SUB>/finalize.done only when
++# all 4 capture workers and the expert gate ended rc 0, the expert gates ran on exactly the restored decisions, every record check passed and the exact 2 x 10 x 5 (layout, task, reset, seed) key set is present. Then scripts/score.py.
++# Full run: bash experiments/E-0020/code/finalize.sh      Smoke (same code path, no launch): SUB=results/smoke TASKS=1 EPS=2 bash experiments/E-0020/code/finalize.sh
+ set -e
+ cd /login2-data/leesangjun/SJ/POSTECH/dl_imp/project; E=experiments/E-0020
+-for r in cap logs expert_gate.json expert_gate_last.json; do bash $E/code/pull_gs09.sh results/$r; done
+-RUNS=$(ls $E/results/cap/done_E-0020-cap-* | sed 's#.*/done_##' | tr '\n' ',')E-0020-expert
+-bad=$(cat $E/results/cap/done_E-0020-cap-* | grep -vc '^0$' || true)
+-[ "$bad" = 0 ] || { echo "a capture worker failed"; exit 3; }
+-rm -f $E/results/finalize.done
+-python3 $E/code/finalize.py --cap $E/results/cap --out $E/results --expert $E/results/expert_gate.json --expert_last $E/results/expert_gate_last.json --tasks 10 --eps 5 --require_expert 1 --done $E/results/finalize.done --runs "$RUNS" > $E/results/finalize.out || { cat $E/results/finalize.out | tail -5; exit 2; }
+-python3 scripts/score.py $E --out $E/verdict.json > $E/results/score.out
++SUB=${SUB:-results}; TASKS=${TASKS:-10}; EPS=${EPS:-5}
++for r in $SUB/cap $SUB/logs $SUB/expert_gate.json $SUB/expert_gate_last.json; do bash $E/code/pull_gs09.sh $r; done
++if [ "$SUB" = results ]; then
++  RUNS=$(ls $E/results/cap/done_E-0020-cap-* | sed 's#.*/done_##' | tr '\n' ',')E-0020-expert
++  bad=$(cat $E/results/cap/done_E-0020-cap-* | grep -vc '^0$' || true)
++  [ "$bad" = 0 ] || { echo "a capture worker failed"; exit 3; }
++else RUNS=E-0020-smoke5,E-0020-smoke5-expert; fi
++rm -f $E/$SUB/finalize.done
++python3 $E/code/finalize.py --cap $E/$SUB/cap --out $E/$SUB --expert $E/$SUB/expert_gate.json --expert_last $E/$SUB/expert_gate_last.json --tasks $TASKS --eps $EPS --require_expert 1 --done $E/$SUB/finalize.done --runs "$RUNS" > $E/$SUB/finalize.out || { tail -5 $E/$SUB/finalize.out; exit 2; }
++if [ "$SUB" = results ]; then python3 scripts/score.py $E --out $E/verdict.json > $E/results/score.out
++else python3 scripts/score.py $E --results $SUB > $E/$SUB/score.out; fi
+diff -ruN experiments/E-0020/calls/launch_1/experiments/E-0020/code/namewin.py experiments/E-0020/code/namewin.py
+--- experiments/E-0020/calls/launch_1/experiments/E-0020/code/namewin.py	1970-01-01 09:00:00.000000000 +0900
++++ experiments/E-0020/code/namewin.py	2026-12-12 06:45:47.615651230 +0900
+@@ -0,0 +1,18 @@
++# E-0020 shared window / command rules (imported by rt_eval_probe2.py at capture and by score_nameprobe.py / finalize.py / tests at scoring,
++# so the production window selection and the controller transform exist once).
++import numpy as np
++HEXEC=8            # executable horizon (actions)
++SCALE=0.05         # controller: 1 unit of a clipped planar action = 5 cm (robosuite OSC delta, output_max 0.05)
++def select_window(chunk,i,H=HEXEC,Hmax=None):
++    """env-unit actions of the executable window: chunk[i : i+H], i = t_arrival - t_request (the actions before i are the common queued prefix)."""
++    n=len(chunk) if Hmax is None else min(len(chunk),Hmax)
++    return [[round(float(chunk[j][k]),6) for k in range(7)] for j in range(int(i),min(int(i)+H,n))]
++def cut_at_closure(win):
++    """truncate at the first gripper-close command (env gripper channel > 0): only actions strictly before closure count."""
++    for j,a in enumerate(win):
++        if float(a[6])>0: return list(win[:j])
++    return list(win)
++def commanded_xy(win):
++    """planar displacement (m) commanded per action after the runner's controller clipping ([-1,1]) and scale: executable ENV actions, no checkpoint normalisation."""
++    w=np.asarray(win,float).reshape(-1,np.asarray(win,float).shape[-1]) if len(win) else np.zeros((0,7))
++    return np.clip(w[:,:2],-1,1)*SCALE
+diff -ruN experiments/E-0020/calls/launch_1/experiments/E-0020/code/rt_eval_probe2.py experiments/E-0020/code/rt_eval_probe2.py
+--- experiments/E-0020/calls/launch_1/experiments/E-0020/code/rt_eval_probe2.py	2026-12-12 06:16:57.330192815 +0900
++++ experiments/E-0020/code/rt_eval_probe2.py	2026-12-12 06:45:47.625651503 +0900
+@@ -140,7 +140,7 @@
+         f=[s.feat(o1),s.feat(o0)]; st=[(o['observation.state']-s.sm)/s.ss for o in (o1,o0)]
+         pl=s.p.act(torch.stack(f,1),torch.stack(st,1),s.txt,steps=A.nfe)
+         return ((pl[0]+1)/2*(s.amax-s.amin)+s.amin).numpy()
+-sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import camframe as CF
++sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import camframe as CF; import namewin as NW   # E-0020: shared executable-window selection
+ ROLEZ0=[0.0]  # P-ROLE: the target body's z at the start of the episode
+ ROLERUN=[0]  # P-ROLE: consecutive steps the carry condition has held
+ DID={}  # P-DID probe state (per episode)
+@@ -360,7 +360,7 @@
+         with torch.no_grad(): _np_txt_cache[key]=torch.nn.functional.normalize(P.m.encode_text(_ocnp.get_tokenizer('RN50')([_s]).to(dev)).float(),dim=-1)
+     return _np_txt_cache[key]
+ def _np_query(o1,o0,i,nameA,nameB):  # returns {'qA':[win per seed],'qB':[...]}, win = env-unit chunk actions from index i (first executable) for up to 8 steps
+-    _win=lambda ch:[[round(float(ch[j][k]),6) for k in range(7)] for j in range(i,min(i+8,P.H))]
++    _win=lambda ch:NW.select_window(ch,i,8,P.H)
+     _r0=torch.get_rng_state(); _c0=torch.cuda.get_rng_state(dev) if str(dev).startswith('cuda') else None; _t0=P.txt; out={}
+     for tag,key in (('qA',nameA),('qB',nameB)):
+         P.txt=_np_txt(key); qs=[]
+@@ -598,6 +598,7 @@
+         _s=R_.robots[0].eef_site_id; _s=_s['right'] if isinstance(_s,dict) else _s
+         return float(np.linalg.norm(R_.sim.data.site_xpos[_s][:2]-R_.sim.data.body_xpos[bid_][:2]))>cm/100
+     STG['n']=0; STG['g']=-1.0
++    EXE={}  # E-0020: executed env action (7-D, as passed to env.step) per step t of this episode
+     prev=obs; plan=None; t_plan=0; pend=None; nxt=0; t=0; acts=0; ok=False; t_ok=None; t_lift=None; grip=-1.0; ninf=0; holds=0; dmin=9.0; TK=None
+     NL=None; SER=[]; NP=None; NR=None; NPx=dict(seen=0,max_ang=0.0); ee0=R.sim.data.site_xpos[R.robots[0].eef_site_id][:2].copy()  # E-0020: reset end-effector xy; probe records (moving-replan NP, reset-decision NR)
+     done=False; FC={}; OB={}; PL=[]; DD.clear()
+@@ -722,12 +723,13 @@
+                         _ang=float(np.degrees(np.arccos(np.clip(_uA@_uB/(_nA*_nB+1e-12),-1,1)))) if min(_nA,_nB)>1e-6 else 0.0
+                         _disp=float(np.linalg.norm(_ee-ee0))
+                         def _mk():
+-                            _w=lambda ch:[[round(float(ch[j][k]),6) for k in range(7)] for j in range(_i,min(_i+8,P.H))]
++                            _w=lambda ch:NW.select_window(ch,_i,8,P.H)
+                             r=dict(ang=_ang,disp_mm=1000.0*_disp,t_req=int(pend[0]),t_arr=int(t),i=int(_i),A=name,B=XB,instr=XIN,swap=XSW,
+                                    ee=[float(_ee[0]),float(_ee[1])],posA=[float(_pA[0]),float(_pA[1])],posB=[float(_pB[0]),float(_pB[1])],
+                                    amin=[float(x) for x in P.amin.numpy()],amax=[float(x) for x in P.amax.numpy()],fact=_w(plan))
+                             r['prefix']=[[round(float(x),6) for x in _PRE[q][:7]] for q in range(int(pend[0])-_TPO,int(t)-_TPO)] if (_PRE is not None and int(pend[0])>=_TPO) else []
+                             r['t_plan_prev']=int(_TPO); r['t_plan']=int(pend[0])
++                            r['executed']=[EXE[q] for q in range(int(pend[0]),int(t))]   # what env.step actually received at the prefix steps (t_plan .. t_arr-1)
+                             _c1=torch.get_rng_state(); _g1=torch.cuda.get_rng_state(dev) if str(dev).startswith('cuda') else None
+                             torch.set_rng_state(_RS0[0])
+                             if _RS0[1] is not None: torch.cuda.set_rng_state(_RS0[1],dev)
+@@ -1046,6 +1048,7 @@
+                     if hasattr(env,'_autoreset_envs'): env._autoreset_envs[:]=False
+                     if not os.environ.get('DIDC_CONTINUE'): acts=maxs  # DIDC_CONTINUE=1: diagnostic, the episode continues from the restored snapshot
+         if A.mblur_ms>0: q0_=R.sim.data.qpos.copy()
++        EXE[t]=[round(float(x),6) for x in act[:7]]
+         prev=obs; obs,r,term,trunc,info=env.step(act[None]); t+=1
+         if A.mblur_ms>0:
+             # --mblur_ms T (physical motion blur, 2026-11-24): the camera integrates light over an exposure of T ms ending at capture.
+diff -ruN experiments/E-0020/calls/launch_1/experiments/E-0020/code/score_nameprobe.py experiments/E-0020/code/score_nameprobe.py
+--- experiments/E-0020/calls/launch_1/experiments/E-0020/code/score_nameprobe.py	2026-12-12 06:17:34.783217152 +0900
++++ experiments/E-0020/code/score_nameprobe.py	2026-12-12 07:09:41.971827864 +0900
+@@ -6,40 +6,60 @@
+ # Each record stores the head's first executable action (chunk index i = async delay d, the action after the common queued prefix) under
+ # name A and name B at 4 fixed flow-noise seeds, plus the factual chunk and geometry (ee, posA, posB, amin, amax).
+ #
+-# Scoring (P-REACH convention, rt_gate/analysis/p_reach.py): map the head's env-unit action back to its normalised [-1,1] output, clip, and
+-# scale 1 unit = 5 cm. A HIT for a name = commanded planar |d| >= 2 mm, cos(d, u_named) > 0 and cos(d, u_named) - cos(d, u_other) > 0, with
+-# u_named / u_other = reset->object bearings at the restored pose. A SWITCH (first_action_switch) = both names hit their own object on the
++# Scoring (E-0020 prereg): the commanded planar displacement is computed on the executable ENV actions with the runner's controller clip [-1,1] and scale 0.05 m
++# (code/namewin.py), the executable window truncated at the first gripper-close command. A HIT for a name = commanded planar |d| >= 2 mm, cos(d, u_named) > 0 and
++# cos(d, u_named) - cos(d, u_other) > 0, u = ee -> object bearings at the restored pose. A SWITCH (first_action_switch) = both names hit their own object on the
+ # same noise draw. first_action_switch_fraction = task-weighted mean over eligible episodes, per layout (s0B = layout 0, s1A = layout 1).
+ #
+ # usage: python score_nameprobe.py <capdir> <outdir>
+ import sys,os,json,glob,numpy as np,collections
+ CAP=sys.argv[1] if len(sys.argv)>1 else 'experiments/E-0020/results/cap'
+ OUT=sys.argv[2] if len(sys.argv)>2 else 'experiments/E-0020/results'
++HERE_=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE_); import namewin as NW
+ norm=np.linalg.norm
+ def cos(u,v): return float(u@v/(norm(u)*norm(v)+1e-12))
+-def to_norm_xy(a7,amin2,amax2): return 2*(np.asarray(a7,float)[:2]-amin2)/(amax2-amin2)-1   # invert P.plan's (pl+1)/2*(amax-amin)+amin on the xy dims -> raw policy output
+-def disp1(a7,amin2,amax2): return np.clip(to_norm_xy(a7,amin2,amax2),-1,1)*0.05             # first-action commanded planar displacement (m)
+-def disp8(win,amin2,amax2): return np.clip(np.array([to_norm_xy(a,amin2,amax2) for a in win]),-1,1).sum(0)*0.05  # 8-action-sum (historical floor)
++# Commanded planar displacement is computed on the executable ENV actions (P.plan already returns env units) with the runner's controller clip
++# [-1,1] and scale 0.05 m (namewin.commanded_xy); no checkpoint (amin/amax) inversion. The window is truncated at the first gripper-close command
++# (closure cutoff) for reset and moving records alike.
++def exec_win(win): return NW.cut_at_closure(win)
++def disp1(win):  # first executable action; a window whose first action already closes the gripper has no executable motion (zero)
++    w=exec_win(win)[:1]; return NW.commanded_xy(w).sum(0) if len(w) else np.zeros(2)
++def disp8(win):  # sum over the (closure-truncated) 8-action window
++    w=exec_win(win); return NW.commanded_xy(w).sum(0) if len(w) else np.zeros(2)
+ def hit(d,un,uo): return float(norm(d)>=0.002 and cos(d,un)>0 and cos(d,un)-cos(d,uo)>0)
+ 
+ # ---------------- KNOWN-ANSWER CONTROLS (run first; validate the scoring function) ----------------
++# production checkpoint action bounds (t2_obj_hmix_unp.pt; from the smoke record): they do NOT map env units to [-1,1], which the old synthetic bounds hid
++PROD_AMIN=[-0.8839285969734192,-0.9375,-0.9375,-0.15000000596046448,-0.29035714268684387,-0.32892856001853943,-1.0]
++PROD_AMAX=[0.9375,0.8919642567634583,0.9375,0.17678570747375488,0.35035714507102966,0.1810714304447174,1.0]
++def _env_act(xy,g=-1.0): return [float(xy[0]),float(xy[1]),0.0,0.0,0.0,0.0,g]
++def _chunk(prefix_xy,post_xy,n=50,g=-1.0): return [_env_act(prefix_xy,g) for _ in range(2)]+[_env_act(post_xy,g) for _ in range(n-2)]
+ def controls():
+     out=[]; ok=True
+-    # geometry: two objects 90 deg apart, 20 cm away
+     uA=np.array([0.20,0.0]); uB=np.array([0.0,0.20])
+-    # amin/amax typical for OSC delta (symmetric ~[-1,1]); use [-1,1] so env units == normalised units for the synthetic test
+-    amin=np.array([-1.0,-1.0]); amax=np.array([1.0,1.0])
+-    def env(xy):  # build a 7-vec whose normalised xy equals the wanted [-1,1] value (identity mapping with these amin/amax)
+-        return [float(xy[0]),float(xy[1]),0.0,0.0,0.0,0.0,-1.0]
+-    # Control 1: opposed directed commands (A-query points at A, B-query points at B) -> MUST switch
+-    dA=env([0.6,0.0]); dB=env([0.0,0.6])
+-    hA=hit(disp1(dA,amin,amax),uA,uB); hB=hit(disp1(dB,amin,amax),uB,uA); sw=hA*hB
+-    out.append(('opposed_directed->switch',hA,hB,sw,sw==1.0)); ok&= (sw==1.0)
+-    # Control 2: duplicate the SAME command under both prompts -> MUST score zero (can't point more at A than B and more at B than A at once)
+-    d=env([0.5,0.3]); hA=hit(disp1(d,amin,amax),uA,uB); hB=hit(disp1(d,amin,amax),uB,uA); sw=hA*hB
+-    out.append(('duplicate_command->zero',hA,hB,sw,sw==0.0)); ok&= (sw==0.0)
+-    # Control 3: below-floor command (< 2 mm) -> non-switch (sub-floor counts as non-switch)
+-    d=env([0.001,0.0]); hA=hit(disp1(d,amin,amax),uA,uB); out.append(('subfloor->non-hit',hA,None,hA,hA==0.0)); ok&=(hA==0.0)
++    def sw(cA,cB,i=2):  # production path: window selection from the full chunk at executable index i, then the production hit rule
++        wA=NW.select_window(cA,i); wB=NW.select_window(cB,i)
++        a=hit(disp1(wA),uA,uB); b=hit(disp1(wB),uB,uA); a8=hit(disp8(wA),uA,uB); b8=hit(disp8(wB),uB,uA); return a,b,a*b,a8*b8
++    # Control 1 (planted slotward prefix + opposed post-prefix commands): the queued prefix (chunk indices 0,1) points at the OTHER object for each name,
++    # the executable commands (index >= 2) are opposed and directed -> MUST switch (1 action and 8 actions); scoring the queued actions would reverse it.
++    cA=_chunk([0.0,0.6],[0.6,0.0]); cB=_chunk([0.6,0.0],[0.0,0.6])
++    a,b,s_,s8=sw(cA,cB); out.append(('prefix_conflict+opposed_post_prefix->switch',a,b,s_,s_==1.0 and s8==1.0)); ok&=(s_==1.0 and s8==1.0)
++    # Control 1b: the same chunks scored from index 0 (a runner that scores a queued action) -> must NOT switch (shows the control is sensitive to the selection)
++    a,b,s_,s8=sw(cA,cB,i=0); out.append(('queued_action_scored->no_switch (sensitivity)',a,b,s_,s_==0.0)); ok&=(s_==0.0)
++    # Control 2: the SAME command under both prompts -> MUST score zero
++    c=_chunk([0.0,0.0],[0.5,0.3]); a,b,s_,s8=sw(c,c); out.append(('duplicate_command->zero',a,b,s_,s_==0.0 and s8==0.0)); ok&=(s_==0.0 and s8==0.0)
++    # Control 3: below-floor command (< 2 mm after clip and 0.05 scale: 0.03 units = 1.5 mm) -> non-hit
++    c=_chunk([0.0,0.0],[0.03,0.0]); a=hit(disp1(NW.select_window(c,2)),uA,uB); out.append(('subfloor->non-hit',a,None,a,a==0.0)); ok&=(a==0.0)
++    # Control 4 (production bounds / controller clip): an env action of 1.7 is clipped to 1.0 by the controller -> 50 mm, not 85 mm; a checkpoint-bound inversion would give another value
++    d=disp1([_env_act([1.7,0.0])]); c4=abs(norm(d)-0.05)<1e-12; out.append(('controller_clip_scale_env_units(1.7->50mm)',float(norm(d))*1000,None,float(c4),c4)); ok&=c4
++    # Control 5: closure cutoff: a window whose actions 3.. command closure scores only the 3 pre-closure actions
++    w=[_env_act([0.2,0.0]) for _ in range(3)]+[_env_act([0.2,0.0],1.0) for _ in range(5)]; d=disp8(w); c5=abs(norm(d)-0.03)<1e-12
++    out.append(('closure_cutoff(3 of 8 actions)',float(norm(d))*1000,None,float(c5),c5)); ok&=c5
++    # Control 6 (production bounds): the superseded transform (invert the checkpoint normalisation with the production bounds, clip, scale) moves an env action of
++    # 0.6 in x by a different amount than the executable env action does (0.6*50 = 30 mm); the registered rule is the env-action one.
++    amin=np.array(PROD_AMIN)[:2]; amax=np.array(PROD_AMAX)[:2]; legacy=np.clip(2*(np.array([0.6,0.0])-amin)/(amax-amin)-1,-1,1)*0.05
++    new=disp1([_env_act([0.6,0.0])]); c6=abs(norm(new)-0.03)<1e-12 and abs(norm(legacy)-0.03)>1e-3
++    out.append(('production_bounds: env 0.6 -> %.1f mm (legacy transform %.1f mm)'%(1000*norm(new),1000*norm(legacy)),float(norm(new))*1000,float(norm(legacy))*1000,float(c6),c6)); ok&=c6
+     return ok,out
+ 
+ # ---------------- load capture ----------------
+@@ -49,37 +69,38 @@
+         d=json.load(open(f));
+         for r in d['rows']:
+             cell='s%s%s'%(r.get('xinst',{}).get('swap','?'),r.get('xinst',{}).get('instr','?'))
+-            eps.append(dict(f=os.path.basename(f),task=d['args']['task'],ep=r['ep'],cell=cell,
++            eps.append(dict(f=os.path.basename(f),task=d['args']['task'],ep=r['ep'],cell=cell,seed=d['args'].get('seed'),reset=d['args'].get('init0',0)+r['ep'],
+                             first_lift=r.get('xinst',{}).get('first_lift'),ok=r.get('ok'),
+                             np=r.get('np'),nr=r.get('nr'),npx=r.get('npx'),nl=r.get('nl'),ser=r.get('ser')))
+     return eps
+ 
+-def score_rec(rec):  # returns dict with per-seed and mean hitA,hitB,switch (one-action) + 8-action-sum switch + continuous margins
+-    amin=np.array(rec['amin'])[:2]; amax=np.array(rec['amax'])[:2]
++def score_rec(rec):  # per-draw and mean hitA,hitB,switch (one-action) + 8-action-sum switch + continuous margins + closure cutoff counts
+     ee=np.array(rec['ee']); uA=np.array(rec['posA'])-ee; uB=np.array(rec['posB'])-ee
+-    S=len(rec['qA']); hA=[];hB=[];sw=[];hA8=[];hB8=[];sw8=[];mA=[];mB=[];dmm=[]
++    S=len(rec['qA']); hA=[];hB=[];sw=[];hA8=[];hB8=[];sw8=[];mA=[];mB=[];dmm=[];n8=[];first_close=[]
+     for s in range(S):
+-        dA=disp1(rec['qA'][s][0],amin,amax); dB=disp1(rec['qB'][s][0],amin,amax)
++        wa,wb=rec['qA'][s],rec['qB'][s]
++        dA=disp1(wa); dB=disp1(wb)
+         a=hit(dA,uA,uB); b=hit(dB,uB,uA); hA.append(a);hB.append(b);sw.append(a*b)
+         mA.append(cos(dA,uA)-cos(dA,uB)); mB.append(cos(dB,uB)-cos(dB,uA)); dmm.append(1000*0.5*(norm(dA)+norm(dB)))
+-        DA=disp8(rec['qA'][s],amin,amax); DB=disp8(rec['qB'][s],amin,amax)
++        DA=disp8(wa); DB=disp8(wb)
+         a8=hit(DA,uA,uB); b8=hit(DB,uB,uA); hA8.append(a8);hB8.append(b8);sw8.append(a8*b8)
++        n8.append(0.5*(len(exec_win(wa))+len(exec_win(wb)))); first_close.append(float(len(exec_win(wa))<len(wa) or len(exec_win(wb))<len(wb)))
+     return dict(hitA=np.mean(hA),hitB=np.mean(hB),switch=np.mean(sw),sw_seeds=sw,
+-                hitA8=np.mean(hA8),hitB8=np.mean(hB8),switch8=np.mean(sw8),
+-                marginA=np.mean(mA),marginB=np.mean(mB),dmm=np.mean(dmm),ang=rec['ang'],disp_mm=rec['disp_mm'])
++                hitA8=np.mean(hA8),hitB8=np.mean(hB8),switch8=np.mean(sw8),sw8_seeds=sw8,
++                marginA=np.mean(mA),marginB=np.mean(mB),dmm=np.mean(dmm),ang=rec['ang'],disp_mm=rec['disp_mm'],
++                n_exec_8=float(np.mean(n8)),closure_truncated=float(np.mean(first_close)))
+ 
+ # ---------------- bootstrap (task-cluster, resets within task then tasks; 20k, seed 20261201) ----------------
+ def agg(by_task):  # by_task: {task:[per-episode values]} -> point estimate (mean of task means)
+     ks=sorted(by_task);
+     if not ks: return None
+     tm=np.array([np.mean(by_task[t]) for t in ks]); return float(tm.mean())
+-def ci(by_task,ref=None):
++def ci(by_task,ref=None):  # task-cluster bootstrap (20,000 resamples of whole tasks, seed 20261201); vectorised, same draw order as one integers() call per resample
+     ks=sorted(set(by_task)&(set(ref) if ref is not None else set(by_task)))
+     if not ks: return None
+-    rng=np.random.default_rng(20261201)
+-    f=lambda idx:np.mean([np.mean(by_task[ks[i]])-(np.mean(ref[ks[i]]) if ref is not None else 0) for i in idx])
+-    pt=f(range(len(ks))); bs=[f(rng.integers(0,len(ks),len(ks))) for _ in range(20000)]
+-    return [round(float(pt),4),[round(float(np.percentile(bs,2.5)),4),round(float(np.percentile(bs,97.5)),4)],len(ks)]
++    tm=np.array([np.mean(by_task[k])-(np.mean(ref[k]) if ref is not None else 0) for k in ks])
++    rng=np.random.default_rng(20261201); idx=rng.integers(0,len(ks),(20000,len(ks))); bs=tm[idx].mean(1)
++    return [round(float(tm.mean()),4),[round(float(np.percentile(bs,2.5)),4),round(float(np.percentile(bs,97.5)),4)],len(ks)]
+ 
+ def main():
+     ctrl_ok,ctrl=controls()
+diff -ruN experiments/E-0020/calls/launch_1/experiments/E-0020/code/serve_pi05_e20.py experiments/E-0020/code/serve_pi05_e20.py
+--- experiments/E-0020/calls/launch_1/experiments/E-0020/code/serve_pi05_e20.py	2026-12-12 05:33:04.758474096 +0900
++++ experiments/E-0020/code/serve_pi05_e20.py	2026-12-12 06:46:37.393009886 +0900
+@@ -36,6 +36,7 @@
+             b={k:torch.from_numpy(v).permute(2,0,1)[None].float().div(255) for k,v in m['images'].items()}
+             b['observation.state']=torch.from_numpy(m['state'])[None]; b['task']=[m['task']]
+             with torch.no_grad():
++                if m.get('seed') is not None: torch.manual_seed(int(m['seed']))  # E-0020: identical sampled flow noise for the two name queries of one draw
+                 b=pre(b); pol.reset(); ch=pol.predict_action_chunk(b); acts=post(ch).float().cpu().numpy()[0]
+             out=dict(chunk=acts,ms=1e3*(time.perf_counter()-t0))
+         b_=pickle.dumps(out); c.sendall(struct.pack('!I',len(b_))+b_)
+diff -ruN experiments/E-0020/calls/launch_1/experiments/E-0020/code/smoke_run.sh experiments/E-0020/code/smoke_run.sh
+--- experiments/E-0020/calls/launch_1/experiments/E-0020/code/smoke_run.sh	1970-01-01 09:00:00.000000000 +0900
++++ experiments/E-0020/code/smoke_run.sh	2026-12-12 07:15:14.237912740 +0900
+@@ -0,0 +1,6 @@
++#!/bin/bash
++# E-0020 smoke chain (inside dlimp on gs09, GPUs 4, 5): capture (smoke_cap.sh) then the ExpertP gate on the smoke sidecars. Each step records its own end (rule 6).
++ROOT=/NAS/SJ/POSTECH/dl_imp/project; E=$ROOT/experiments/E-0020; cd $ROOT; mkdir -p $E/results/smoke/logs
++step() { rid=$1; shift; s=$(date +%s); echo "START $s $(hostname) GPUS=4,5"; "$@"; rc=$?; e=$(date +%s); echo "EXIT $rc $e"
++  echo "{\"run_id\": \"$rid\", \"status\": \"$([ $rc = 0 ] && echo done || echo failed)\", \"rc\": $rc, \"start\": $s, \"end\": $e}" >> $E/jobs.jsonl; return $rc; }
++step E-0020-smoke5 bash $E/code/smoke_cap.sh > $E/results/smoke/logs/smoke_cap.log 2>&1 && step E-0020-smoke5-expert bash $E/code/expert_run.sh results/smoke 4 10321 > $E/results/smoke/logs/expert_run.log 2>&1
+diff -ruN experiments/E-0020/calls/launch_1/experiments/E-0020/code/test_finalize.py experiments/E-0020/code/test_finalize.py
+--- experiments/E-0020/calls/launch_1/experiments/E-0020/code/test_finalize.py	2026-12-12 06:29:46.811270413 +0900
++++ experiments/E-0020/code/test_finalize.py	2026-12-12 07:13:59.953881653 +0900
+@@ -3,35 +3,50 @@
+ import sys,os,json,subprocess,shutil,numpy as np
+ OUT=sys.argv[1]; shutil.rmtree(OUT,ignore_errors=True); os.makedirs(OUT)
+ HERE=os.path.dirname(os.path.abspath(__file__)); FIN=f'{HERE}/finalize.py'
+-def win(a): return [list(map(float,a))+[0.0]*5+[-1.0] if len(a)==2 else list(a) for _ in range(8)]
+-def rec(kind,t_req=8):  # kind: 'switch' (opposed directed) | 'dup' (same command under both names) | 'below' (sub-floor)
+-    amin=[-1.0]*7; amax=[1.0]*7
+-    if kind=='switch': A,B=[0.6,0.0],[0.0,0.6]
+-    elif kind=='dup': A,B=[0.5,0.3],[0.5,0.3]
+-    else: A,B=[0.001,0.0],[0.0,0.001]
+-    wa=win(A); wb=win(B); f=win(B)
+-    return dict(ang=90.0,disp_mm=50.0,t_req=t_req,t_arr=t_req+2,i=2,A='a_1',B='b_1',instr='B',swap='0',ee=[0.0,0.0],posA=[0.2,0.0],posB=[0.0,0.2],amin=amin,amax=amax,
+-                fact=f,replay=f,prefix=[[0.0]*7,[0.0]*7],t_plan_prev=0,t_plan=t_req,np_seeds=[7000,7001,7002,7003],qA=[wa]*4,qB=[wb]*4)
+-def mk(d,cell,kinds,eps=5,tasks=range(10),replay_err=0.0,lastkinds=None):
++import socket,struct,pickle,threading,subprocess as _sp
++sys.path.insert(0,HERE); import namewin as NW
++PA=[-0.8839285969734192,-0.9375,-0.9375,-0.15000000596046448,-0.29035714268684387,-0.32892856001853943,-1.0]   # production checkpoint action bounds
++PB=[0.9375,0.8919642567634583,0.9375,0.17678570747375488,0.35035714507102966,0.1810714304447174,1.0]
++def act(xy,g=-1.0): return [float(xy[0]),float(xy[1]),0.0,0.0,0.0,0.0,g]
++def chunk(prefix_xy,post_xy,n=50,g=-1.0,post_g=None): return [act(prefix_xy,g) for _ in range(2)]+[act(post_xy,g if post_g is None else post_g) for _ in range(n-2)]
++def rec(kind,t_req=8):
++    # kind: 'switch' | 'dup' | 'below' | 'wrong_window' | 'closure'. Every chunk carries a SLOTWARD queued prefix (chunk indices 0,1: A-query prefix toward B, B-query prefix toward A) and the
++    # executable commands after it; the window is selected with the production namewin.select_window at i = t_arr - t_req = 2.
++    uA,uB=[0.6,0.0],[0.0,0.6]; i=2; pre=[act([0.1,0.2]),act([0.1,0.1])]
++    if kind in ('switch','wrong_window'): cA=chunk(uB,uA); cB=chunk(uA,uB)
++    elif kind=='dup': cA=chunk(uB,[0.5,0.3]); cB=chunk(uA,[0.5,0.3])
++    elif kind=='below': cA=chunk(uB,[0.001,0.0]); cB=chunk(uA,[0.0,0.001])
++    elif kind=='closure':   # 3 directed pre-closure actions, then closure, then large OPPOSED commands that would flip the 8-action sum if they were counted
++        cA=[act(uB)]*2+[act([0.2,0.0])]*3+[act([-1.0,0.0],1.0)]*45; cB=[act(uA)]*2+[act([0.0,0.2])]*3+[act([0.0,-1.0],1.0)]*45
++    ii=0 if kind=='wrong_window' else i   # wrong_window = a runner that scores the queued actions
++    wa=NW.select_window(cA,ii,8,50); wb=NW.select_window(cB,ii,8,50); f=NW.select_window(cB,i,8,50)
++    return dict(ang=90.0,disp_mm=50.0,t_req=t_req,t_arr=t_req+2,i=2,A='a_1',B='b_1',instr='B',swap='0',ee=[0.0,0.0],posA=[0.2,0.0],posB=[0.0,0.2],amin=PA,amax=PB,
++                fact=f,replay=f,prefix=pre,executed=pre,t_plan_prev=0,t_plan=t_req,np_seeds=[7000,7001,7002,7003],qA=[wa]*4,qB=[wb]*4)
++def mk(d,cell,kinds,eps=5,tasks=range(10),replay_err=0.0,lastkinds=None,midkinds=None,drop2=None,nr_bad=None,pre_bad=None,replay_dim=0):
+     os.makedirs(d,exist_ok=True)
+     for t in tasks:
+         rows=[]
+         for e in range(eps):
+             k=kinds(t,e); r=rec(k)
+-            if replay_err: r['replay']=[[x+replay_err for x in row] for row in r['fact']]
++            if replay_err: r['replay']=[[x+(replay_err if j==replay_dim else 0.0) for j,x in enumerate(row)] for row in r['fact']]
++            if pre_bad: r['executed']=[[x+0.2 for x in row] for row in r['prefix']]   # same queue length, DIFFERENT commands actually executed
+             lk=(lastkinds or kinds)(t,e); rl=rec(lk,t_req=(8 if lastkinds is None else 24))
+-            if replay_err: rl['replay']=[[x+replay_err for x in row] for row in rl['fact']]
+-            # series: ordinals 0..2 eligible; the last (ordinal 2) is nl. If lastkinds is None the series is a single decision (first == last).
++            if replay_err: rl['replay']=[[x+(replay_err if j==replay_dim else 0.0) for j,x in enumerate(row)] for row in rl['fact']]
++            mk_=(midkinds or lastkinds or kinds)(t,e)
++            nr=rec(k); nr['prefix']=[]; nr['executed']=[]; nr['t_req']=0; nr['t_arr']=2; nr['t_plan']=0
++            if nr_bad and nr_bad(t,e): nr['replay']=[[x+1e-3 for x in row] for row in nr['fact']]
+             ser=[dict(k=0,t_req=0,t_arr=2,ang=90.0,disp_mm=0.0,eligible=False,first=False,rec=None),dict(k=1,t_req=8,t_arr=10,ang=90.0,disp_mm=50.0,eligible=True,first=True,rec=r)]
+-            if lastkinds is not None: ser.append(dict(k=2,t_req=16,t_arr=18,ang=90.0,disp_mm=60.0,eligible=True,first=False,rec=rec(lk,t_req=16)));
+-            if lastkinds is not None: ser.append(dict(k=3,t_req=24,t_arr=26,ang=90.0,disp_mm=70.0,eligible=True,first=False,rec=rl))
+-            rows.append(dict(ep=e,ok=True,xinst=dict(swap=cell[1],instr=cell[2],first_lift=None),np=r,nr=rec(k),nl=rl,ser=ser,npx=dict(seen=3,max_ang=90.0)))
+-            np.savez(f'{d}/expL_{cell}_t{t}_ep{e}.npz',rgb=0,rgb2=0,rgb_prev=0,rgb2_prev=0,state=0,state_prev=0,ee=0,posA=0,posB=0,rng_cpu=0,rng_cuda=0)
+-            np.savez(f'{d}/exp_{cell}_t{t}_ep{e}.npz',rgb=0,rgb2=0,rgb_prev=0,rgb2_prev=0,state=0,state_prev=0,ee=0,posA=0,posB=0,rng_cpu=0,rng_cuda=0)
+-        json.dump(dict(args=dict(task=t),rows=rows),open(f'{d}/hmu_{cell}_t{t}.json','w'))
+-def expert(path,q0,q1):
+-    L=lambda q:dict(qualifies=q,n_tasks=10,single_prompt_hit_H=[1.0,[1,1],10],paired_switch=[1.0,[1,1],10])
+-    json.dump(dict(res=dict(layouts=dict(decorrelated_layout0=L(q0),decorrelated_layout1=L(q1)))),open(path,'w'))
++            if lastkinds is not None:
++                skip=bool(drop2 and drop2(t,e))
++                ser.append(dict(k=2,t_req=16,t_arr=18,ang=90.0,disp_mm=60.0,eligible=not skip,first=False,rec=None if skip else rec(mk_,t_req=16)))
++                ser.append(dict(k=3,t_req=24,t_arr=26,ang=90.0,disp_mm=70.0,eligible=True,first=False,rec=rl))
++            rows.append(dict(ep=e,ok=True,xinst=dict(swap=cell[1],instr=cell[2],first_lift=None),np=r,nr=nr,nl=rl,ser=ser,npx=dict(seen=3,max_ang=90.0)))
++            for pf in ('expL','exp'): np.savez(f'{d}/{pf}_{cell}_t{t}_ep{e}.npz',rgb=0,rgb2=0,rgb_prev=0,rgb2_prev=0,state=0,state_prev=0,ee=0,posA=0,posB=0,rng_cpu=0,rng_cuda=0,i=2,np_seeds=np.array([7000,7001,7002,7003]))
++        json.dump(dict(args=dict(task=t,seed=9500,init0=60),rows=rows),open(f'{d}/hmu_{cell}_t{t}.json','w'))
++def expert(path,q0,q1,q80=None,q81=None,drop=None):
++    L=lambda q,q8:dict(qualifies=q,qualifies_8act=(q if q8 is None else q8),n_tasks=10,single_prompt_hit_H=[1.0,[1,1],10],paired_switch=[1.0,[1,1],10])
++    rows=[dict(cell=c,lay=l,task=t,ep=e) for c,l in (('s0B','decorrelated_layout0'),('s1A','decorrelated_layout1')) for t in range(10) for e in range(5) if not (drop and drop==(c,t,e))]
++    json.dump(dict(res=dict(layouts=dict(decorrelated_layout0=L(q0,q80),decorrelated_layout1=L(q1,q81))),rows=rows),open(path,'w'))
+ def run(name,cap,exp=None,done=True,expl='same'):
+     o=f'{OUT}/{name}'; os.makedirs(o,exist_ok=True); cmd=['python3',FIN,'--cap',cap,'--out',o,'--done',f'{o}/finalize.done','--runs','synthetic','--require_expert','1']
+     if exp: cmd+=['--expert',exp]
+@@ -72,8 +87,8 @@
+ check('last-decision contrast layout0 (first switch=1, last duplicate=0)','last=0.0, last_minus_first=-1.0, first_equals_last=0.0; layout1 last=1.0, first_equals_last=1.0',
+       L0['last_switch_1act'][0]==0.0 and L0['last_minus_first'][0]==-1.0 and L0['first_equals_last'][0]==0.0 and L1['last_switch_1act'][0]==1.0 and L1['first_equals_last'][0]==1.0 and done,
+       f"L0 last={L0['last_switch_1act'][0]} diff={L0['last_minus_first'][0]} same={L0['first_equals_last'][0]}; L1 last={L1['last_switch_1act'][0]} same={L1['first_equals_last'][0]}; done={done}")
+-tr=L0['horizon_trend_by_J']; check('horizon trend (layout0 series = 1,0,0 over three eligible ordinals)','J=3: 5x10=50 episodes kept, 0 lost, mean by ordinal [1,0,0]; J=2 [1,0], lost 0; layout1 single decision: no J>=2',
+-      tr['3']['n_lost']==0 and tr['3']['n_episodes']==50 and tr['3']['mean_switch_by_ordinal']==[1.0,0.0,0.0] and tr['2']['mean_switch_by_ordinal']==[1.0,0.0] and not L1['horizon_trend_by_J'],str({k:(v['n_episodes'],v['n_lost'],v['mean_switch_by_ordinal']) for k,v in tr.items()}))
++tr=L0['horizon_trend_by_J']; check('horizon trend (layout0 series = 1,0,0 over captured decision indices 1,2,3)','J=3 (k=1,2,3): 50 episodes kept, 0 lost, mean by index [1,0,0]; J=2 [1,0]; layout1 single decision: no J>=2',
++      tr['3']['n_lost']==0 and tr['3']['n_episodes']==50 and tr['3']['mean_switch_by_index']==[1.0,0.0,0.0] and tr['2']['mean_switch_by_index']==[1.0,0.0] and not L1['horizon_trend_by_J'],str({k:(v['n_episodes'],v['n_lost'],v['mean_switch_by_index']) for k,v in tr.items()}))
+ a=s['decision']['decorrelated_layout0']; check('last-horizon decision (layout0 last=0)','last_action below 0.50; layout1 above',a['last_action'].startswith('below') and s['decision']['decorrelated_layout1']['last_action'].startswith('above'),a['last_action'])
+ expert(f'{c7}/expert_last_fail.json',True,False); rc,done,s=run('last_expert_fail',c7,f'{c7}/expert.json',expl=f'{c7}/expert_last_fail.json')
+ check('last-decision expert fails in layout1','layout1 last_action open; first-horizon action unaffected',s['decision']['decorrelated_layout1']['last_action'].startswith('open: expert') and s['decision']['decorrelated_layout1']['action'].startswith('above'),s['decision']['decorrelated_layout1']['last_action'])
+@@ -93,6 +108,76 @@
+     json.dump(d_,open(fjs,'w'))
+ rc,done,s=run('last_replay_bad',c9,f'{c7}/expert.json')
+ check('last-decision factual replay off by 1e-3 in layout0','last records rejected (n_last_record_ok=0), problems>0, no finalize.done',s['layouts']['decorrelated_layout0']['n_last_record_ok']==0 and len(s['problems'])>0 and not done,f"n_last_ok={s['layouts']['decorrelated_layout0']['n_last_record_ok']}, problems={len(s['problems'])}, done={done}")
++# --- fix-round tests (launch_1 issues 2-8)
++# (7) planted slotward prefix + opposed post-prefix commands through production window selection + finalize: switch 1; the same chunks scored from the queued index (wrong_window) -> 0
++c10=f'{OUT}/cap_prefix'; mk(c10,'s0B',lambda t,e:'switch'); mk(c10,'s1A',lambda t,e:'wrong_window'); expert(f'{c10}/expert.json',True,True)
++rc,done,s=run('prefix',c10,f'{c10}/expert.json'); v0=s['layouts']['decorrelated_layout0']['switch_1act'][0]; v1=s['layouts']['decorrelated_layout1']['switch_1act'][0]
++check('(7) slotward queued prefix + opposed post-prefix commands, production window (layout0) vs the queued actions scored (layout1)','layout0 switch 1.0 (executable window); layout1 0.0 (queued action scored: reversed); difference +1.0',v0==1.0 and v1==0.0,f'layout0={v0}, layout1={v1}')
++# (5) closure cutoff on the matched windows (moving AND reset), reset 8-action result emitted
++c11=f'{OUT}/cap_closure'; mk(c11,'s0B',lambda t,e:'closure'); mk(c11,'s1A',lambda t,e:'closure'); expert(f'{c11}/expert.json',True,True)
++rc,done,s=run('closure',c11,f'{c11}/expert.json'); L0=s['layouts']['decorrelated_layout0']
++check('(5) closure at action 3 of 8 (post-closure commands opposed): both horizons score the pre-closure actions only','switch_1act 1.0, switch_8act 1.0 (without cutoff the 8-action sum would be reversed); closure_truncated 1.0; matched reset 8-action result emitted (1.0), moving-minus-reset 0.0',
++      L0['switch_1act'][0]==1.0 and L0['switch_8act'][0]==1.0 and L0['closure_truncated_moving'][0]==1.0 and L0['reset_switch_8act'][0]==1.0 and L0['moving_minus_reset_8act'][0]==0.0 and done,
++      f"1act={L0['switch_1act'][0]} 8act={L0['switch_8act'][0]} trunc={L0['closure_truncated_moving'][0]} reset8={L0['reset_switch_8act'][0]} diff8={L0['moving_minus_reset_8act'][0]} done={done}")
++# (5) 8-action fallback gated per layout: expert 1-action qualifies, 8-action does not in layout1
++expert(f'{c}/expert_q8.json',True,True,True,False); rc,done,s=run('q8',c,f'{c}/expert_q8.json'); d_=s['decision']
++check('(5) eight-action horizon not qualified in layout1 only','layout1 action_8act = open (not qualified), layout0 action_8act reported; 1-action actions unaffected',
++      d_['decorrelated_layout1']['action_8act'].startswith('open: expert') and d_['decorrelated_layout0']['action_8act'].startswith('above') and d_['decorrelated_layout1']['action'].startswith('below'),f"{d_['decorrelated_layout0']['action_8act']} | {d_['decorrelated_layout1']['action_8act']} | {d_['decorrelated_layout1']['action']}")
++# expert run on different decisions than the learner (a missing state) -> not counted
++expert(f'{c}/expert_missing_state.json',True,True,drop=('s1A',3,2)); rc,done,s=run('expert_states',c,f'{c}/expert_missing_state.json')
++check('(4) expert states differ from the learner\'s restored decisions (one s1A state missing)','layout1 gate not counted: action pending, problem recorded, no finalize.done; layout0 unaffected',
++      s['decision']['decorrelated_layout1']['action'].startswith('pending') and s['decision']['decorrelated_layout0']['action'].startswith('above') and not done,f"{s['decision']['decorrelated_layout1']['action']} done={done}")
++# (3) replay check on all seven components: a gripper-channel replay error of 1e-3 (dim 6) and a prefix whose executed commands differ from the queue
++c12=f'{OUT}/cap_replay_grip'; mk(c12,'s0B',lambda t,e:'switch',replay_err=1e-3,replay_dim=6); mk(c12,'s1A',lambda t,e:'switch'); rc,done,s=run('replay_grip',c12,f'{c}/expert.json')
++check('(3) replay differs only in the gripper component (dim 6) by 1e-3 in layout0','records rejected (eligible 0), no finalize.done',(not done) and s['layouts']['decorrelated_layout0']['n_eligible_record_ok']==0,f"eligible={s['layouts']['decorrelated_layout0']['n_eligible_record_ok']} done={done}")
++c13=f'{OUT}/cap_prefix_bad'; mk(c13,'s0B',lambda t,e:'switch',pre_bad=True); mk(c13,'s1A',lambda t,e:'switch'); rc,done,s=run('prefix_bad',c13,f'{c}/expert.json')
++check('(3) queued prefix has the right length but differs from the actually executed commands (layout0)','records rejected (eligible 0), no finalize.done',(not done) and s['layouts']['decorrelated_layout0']['n_eligible_record_ok']==0,f"eligible={s['layouts']['decorrelated_layout0']['n_eligible_record_ok']} done={done}")
++c14=f'{OUT}/cap_reset_bad'; mk(c14,'s0B',lambda t,e:'switch',nr_bad=lambda t,e:(t==2 and e==1)); mk(c14,'s1A',lambda t,e:'switch'); rc,done,s=run('reset_bad',c14,f'{c}/expert.json')
++pu14=[json.loads(l) for l in open(f'{OUT}/reset_bad/per_unit.jsonl')]; L0=s['layouts']['decorrelated_layout0']; L1=s['layouts']['decorrelated_layout1']
++check('(3) one reset replay invalid in layout0 (task 2, ep 1)','layout0 moving-minus-reset left open (None, no reset rows in per_unit), first-action interval still reported; layout1 paired interval reported',
++      L0['moving_minus_reset_1act'] is None and L0['paired_comparison_open'] and L0['switch_1act'][0]==1.0 and not any(u['metric']=='moving_minus_reset_switch' and u['group']=='decorrelated_layout0' for u in pu14) and L1['moving_minus_reset_1act'] is not None,
++      f"L0 diff={L0['moving_minus_reset_1act']} open={L0['paired_comparison_open']} pairs_failed={L0['reset_pairs_failed']}; L1 diff={L1['moving_minus_reset_1act']}")
++# (8) panel key set: a duplicate of task 8 replaces task 9 (50 rows per layout, but the key set is wrong)
++c15=f'{OUT}/cap_dup'; mk(c15,'s0B',lambda t,e:'switch'); mk(c15,'s1A',lambda t,e:'switch'); shutil.copy(f'{c15}/hmu_s0B_t8.json',f'{c15}/hmu_s0B_t9.json'); rc,done,s=run('dup_panel',c15,f'{c}/expert.json')
++check('(8) layout0 task 9 replaced by a copy of task 8 (50 episode rows, wrong key set)','complete_panel False, duplicates reported, no finalize.done',(not done) and not s['layouts']['decorrelated_layout0']['complete_panel'] and len(s['layouts']['decorrelated_layout0']['panel']['duplicates'])==5,f"complete={s['layouts']['decorrelated_layout0']['complete_panel']} dup={len(s['layouts']['decorrelated_layout0']['panel']['duplicates'])} missing={len(s['layouts']['decorrelated_layout0']['panel']['missing'])} done={done}")
++c16=f'{OUT}/cap_seed'; mk(c16,'s0B',lambda t,e:'switch'); mk(c16,'s1A',lambda t,e:'switch')
++for fjs in _g.glob(f'{c16}/hmu_s1A_t0.json'): d_=json.load(open(fjs)); d_['args']['init0']=61; json.dump(d_,open(fjs,'w'))
++rc,done,s=run('wrong_reset',c16,f'{c}/expert.json')
++check('(8) layout1 task 0 captured at resets 61-65 instead of 60-64','key set invalid (reset 60 missing, reset 65 extra: 1 missing, 1 extra), no finalize.done',(not done) and len(s['layouts']['decorrelated_layout1']['panel']['missing'])==1 and len(s['layouts']['decorrelated_layout1']['panel']['extra'])==1,f"missing={len(s['layouts']['decorrelated_layout1']['panel']['missing'])} extra={len(s['layouts']['decorrelated_layout1']['panel']['extra'])} done={done}")
++# (6) horizon trend keyed by decision index: tasks 0,1 have no eligible record at k=2 (but do at k=1 and 3)
++c17=f'{OUT}/cap_trend'; mk(c17,'s0B',lambda t,e:'switch',lastkinds=lambda t,e:'dup',drop2=lambda t,e:t<2); mk(c17,'s1A',lambda t,e:'switch'); expert(f'{c17}/expert.json',True,True)
++rc,done,s=run('trend',c17,f'{c17}/expert.json'); tr=s['layouts']['decorrelated_layout0']['horizon_trend_by_J']
++check('(6) episodes eligible at k=1 and k=3 but not k=2 (10 of 50)','J=3 (k=1,2,3): 40 kept, 10 lost, mean by index [1,0,0] (k=3 never enters as second observation); J=2 (k=1,2): 40 kept, 10 lost',
++      tr['3']['n_episodes']==40 and tr['3']['n_lost']==10 and tr['3']['mean_switch_by_index']==[1.0,0.0,0.0] and tr['2']['n_episodes']==40 and tr['2']['n_lost']==10 and tr['2']['indices']==[1,2],
++      str({k:(v['indices'],v['n_episodes'],v['n_lost'],v.get('mean_switch_by_index')) for k,v in tr.items()}))
++# (4) ExpertP gate against a fake pi0.5 server: shared noise across the two names, scoring from the recorded executable index, same 8-action window as the learner
++def fake_server(port,log):
++    srv=socket.socket(); srv.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1); srv.bind(('127.0.0.1',port)); srv.listen(4)
++    def rd(c,n):
++        b=bytearray()
++        while len(b)<n:
++            d=c.recv(n-len(b))
++            if not d: return None
++            b+=d
++        return bytes(b)
++    def loop():
++        c,_=srv.accept()
++        while True:
++            h=rd(c,4)
++            if h is None: break
++            m=pickle.loads(rd(c,struct.unpack('!I',h)[0])); isA=' the a and ' in m['task']; log.append((m['task'],m['seed']))
++            nz=0.01*np.random.default_rng(m['seed']).standard_normal(2)   # sampled noise: a function of the seed only, identical for the two names of one draw
++            ch=np.array(chunk([0.0,0.6],[0.6,0.0]) if isA else chunk([0.6,0.0],[0.0,0.6]),float); ch[:,:2]+=nz   # slotward prefix at chunk indices 0,1, directed commands after it
++            b=pickle.dumps(dict(chunk=ch)); c.sendall(struct.pack('!I',len(b))+b)
++    th=threading.Thread(target=loop,daemon=True); th.start(); return srv,th
++c18=f'{OUT}/cap_expert'; mk(c18,'s0B',lambda t,e:'switch',tasks=range(8),eps=1); mk(c18,'s1A',lambda t,e:'switch',tasks=range(8),eps=1)
++for cell_ in ('s0B','s1A'):
++    for t_ in range(8): np.savez(f'{c18}/exp_{cell_}_t{t_}_ep0.npz',rgb=np.zeros((4,4,3),np.uint8),rgb2=np.zeros((4,4,3),np.uint8),state=np.zeros(8),A='a_1',B='b_1',ee=np.zeros(2),posA=np.array([0.2,0.0]),posB=np.array([0.0,0.2]),i=2,np_seeds=np.array([7000,7001,7002,7003]))
++log=[]; srv,th=fake_server(10377,log); p=_sp.run(['python3',f'{HERE}/expert_gate.py',c18,c18,'10377','exp'],capture_output=True,text=True); srv.close(); open(f'{c18}/expert_gate.out','w').write(p.stdout+p.stderr)
++g=json.load(open(f'{c18}/expert_gate.json'))['res']['layouts']['decorrelated_layout0']; pairs=[(log[j],log[j+1]) for j in range(0,len(log),2)]
++shared=all(a[1]==b[1] and ' the a and ' in a[0] and ' the b and ' in b[0] for a,b in pairs) and len(log)==2*4*16
++check('(4) ExpertP gate through a fake pi0.5 server (slotward prefix at chunk indices 0,1; directed commands from index 2)','4 shared-noise draws per state, A and B queried with the same seed; scored from recorded index 2: single-prompt hit 1.0, switch 1.0, qualifies (8 tasks), 8-action qualifies; chunk index 0 would give 0',
++      p.returncode==0 and shared and g['single_prompt_hit_H'][0]==1.0 and g['paired_switch'][0]==1.0 and g['qualifies'] and g['qualifies_8act'] and g['i_values']==[2],f"rc={p.returncode} shared_noise={shared} calls={len(log)} H={g['single_prompt_hit_H']} sw={g['paired_switch']} q={g['qualifies']} q8={g['qualifies_8act']} i={g['i_values']}")
+ # --- score.py on the contrast per_unit
+ p=subprocess.run(['python3','scripts/score.py','experiments/E-0020','--results',os.path.relpath(f'{OUT}/contrast','experiments/E-0020')],capture_output=True,text=True); open(f'{OUT}/contrast/score.out','w').write(p.stdout+p.stderr)
+ print('| case | expected | actual | result |\n|---|---|---|---|'); print('\n'.join(lines)); print('ALL PASS:',ok_all); sys.exit(0 if ok_all else 1)

@@ -1,7 +1,7 @@
 status: ready        # running | smoke_pending | ready | done | failed | infeasible | blocked
 
-# Report E-0020 (executor call 2: fix round; call 1 below as written)
-Code hash (experiments/E-0020): `817aad63ecce32fbd349fcfbe785da9f83ecb843070e609acfafbe99ecd3e923`. Smoke passed on this code; no full run launched. Launch: `bash experiments/E-0020/code/launch.sh`, then `bash experiments/E-0020/code/finalize.sh`.
+# Report E-0020 (executor call 3: fix round after launch_1; calls 1-2 below as written)
+Code hash (experiments/E-0020): `b71e0e96b2b2aa4836a7e990bd8fe4e8662ea29ef8597eef04d975b4f03290e5`. Smoke passed on this code (results/smoke/smoke.md, manifest.md); no full run launched. Launch: `bash experiments/E-0020/code/launch.sh`, then `bash experiments/E-0020/code/finalize.sh`.
 
 ## Milestones
 - [x] code written: code/rt_eval_probe2.py (copy of rt_eval_probe.py + factual-noise / prefix / replay records), serve_pi05_e20.py, finalize.py, test_finalize.py, smoke_cap.sh, cap_worker.sh, expert_driver.sh, expert_run.sh, launch.sh, finalize.sh, sync_gs09.sh, pull_gs09.sh, code/full/*.jobs
@@ -30,6 +30,19 @@ n/a (diagnostic).
 - Smoke (3 episodes, both layouts, GPUs 4, 5): factual replay exact (max abs 0.0) at all 23 records incl. every captured decision; rollout identical to the previous smoke code; decisions per episode 4 / 4 / 6, last t_req 32 / 32 / 48; planted-control test 17 of 17 PASS (results/smoke/test_finalize.out). Details results/smoke/smoke.md, manifest.md. Budget: about 0.2 GPU-h this call (total ~0.8 of cap 3; the full-run estimate rises to ~2.3 GPU-h with the extra queries, still below the cap).
 - Still true: prereg predictions have no `role`, so score.py gives checks [] and verdict none; the decision comes from finalize_summary.json.
 
+## Call 3 (fix round after launch_1): issues 2-8 (issue 1, the prereg marker, is the PI's: ignored)
+Code hash b71e0e96b2b2aa4836a7e990bd8fe4e8662ea29ef8597eef04d975b4f03290e5; GPU use this call about 0.14 GPU-h (smoke jobs E-0020-smoke5 204 s on GPUs 4+5, E-0020-smoke5-expert 106 s on GPU 4); total about 0.95 of cap 3.
+2. Displacement on executable env actions: code/namewin.py `commanded_xy` = controller clip [-1,1] x 0.05 m; the checkpoint-normalisation inversion is gone from score_nameprobe.py (`disp1`, `disp8`) and expert_gate.py (same functions imported). Controls use env actions; a control with the production bounds shows the superseded transform gives 31.5 mm where the executable action gives 30.0 mm.
+3. Replay check over all seven clipped components of the 8-action window (finalize.py `check_rec`), and the queued prefix is compared with the commands env.step actually received (new `EXE` log and `executed` field in rt_eval_probe2.py). A reset pair is used only when its own record is valid; otherwise the layout's moving-minus-reset comparison is left open (None, no reset rows).
+4. ExpertP: expert_gate.py scores the recorded executable index `i` (not chunk 0) with the learner's four noise draws; both names are queried with the same seed (serve_pi05_e20.py accepts `seed`); same 8-action window and scorer as the learner; the gate counts only when its state set equals the learner's record-ok set (mismatch is a problem, no finalize.done).
+5. Closure cutoff (`cut_at_closure`, first gripper command > 0) is applied to reset and moving windows alike; `closure_truncated` and `n_exec_8` recorded. finalize.py emits the matched reset 8-action result and moving-minus-reset 8-action; ExpertP has `qualifies` (1-action) and `qualifies_8act`; the decision block has a separate `action_8act` per layout (open unless that horizon qualifies).
+6. Horizon trend keyed by captured decision index k: compared set k0..k0+J-1 (k0=1), only episodes with valid records at every index kept, lost count reported; per-index table `per_decision_index`.
+7. Planted slotward prefix + opposed post-prefix commands go through namewin.select_window (the function rt_eval_probe2.py now calls) and the production scorer, both in score_nameprobe.py `controls` and in test_finalize.py through finalize.py; a runner scoring the queued action reverses the switch (0 vs 1), shown as a sensitivity control.
+8. `panel_check`: exact (layout, task, reset, seed) key set (reset = init0 + ep, seed 9500), duplicates / missing / extra reject the panel (no finalize.done).
+Also: bootstrap vectorised (same seed, one `integers` draw per resample; 25 s -> 1 s per finalize run). finalize.sh takes `SUB=results/smoke TASKS=1 EPS=2` for a launch-free smoke run.
+Smoke facts (3 episodes, not a result): all 23 records valid (replay max abs 0.0, prefix vs executed 0.0), rollout identical to the previous smoke; moving switch 0 in all 3 (1- and 8-action); matched reset switch 1.0 (1-action), 0.5 (8-action); no closure truncation; real-pi0.5 gate (1 task) does not qualify, as expected. Planted tests: 27 of 27 PASS (results/smoke/test_finalize.out). score.py: problems [], checks [] / verdict none (prereg rows carry no role; unchanged). Launch-free finalize.sh on the smoke exits 2 by design (smoke panel incomplete).
+Launch: `bash experiments/E-0020/code/launch.sh` (unchanged), then `bash experiments/E-0020/code/finalize.sh`. Full-run estimate about 2.3 GPU-h (expert gate now 4 draws x 2 names per state: more pi0.5 queries, still under the cap 3 with ~0.95 spent; if the expert driver's 90 min timeout is a concern the PI should know the pi0.5 compile takes ~10 min).
+
 ## Calls
 - 2026-12-12 · call 1: record check of results/cap; wrote the code above; smoke on gs09 GPUs 4, 5 (capture, expert, finalize, synthetic decision cases); wrote launch.sh / finalize.sh. Files changed in experiments/E-0020/: code/* (new files; edited in place before any launch: score_nameprobe.py `load()` globs hmu_*.json only; expert_gate.py nested defaultdict fix, it raised IndexError in the smoke), results/smoke/*, jobs.jsonl, report.md. Outside: none. gs09 run checkout got code/ and results/smoke by sync.
 
@@ -52,3 +65,8 @@ Smoke only: see results/smoke/outputs.jsonl (per-draw first actions under both n
 
 ## Cleanup
 Call 2 deleted: old results/smoke/cap (replaced by the regenerated smoke cap), code/__pycache__, gs09 smoke leftovers none. Call 1 deleted: results/smoke/cap_v2_s0B_only (superseded smoke), code/__pycache__. Left on purpose: results/smoke/cap_v1_unreplayed (evidence for the rollout-identity check, ~3 MB), results/smoke/synthetic (decision cases), gs09 checkout copies of code/ and results/smoke (small; the full run uses them). No background processes running (pi0.5 server stopped by expert_run.sh; verified no E-0020 process on gs09).
+
+- 2026-12-12 · call 3: fix round (launch_1 issues 2-8). Changed in experiments/E-0020/: code/namewin.py (new), code/score_nameprobe.py, code/finalize.py, code/finalize.sh, code/expert_gate.py, code/serve_pi05_e20.py, code/rt_eval_probe2.py (EXE log, executed prefix, shared window selection; rollout unchanged), code/test_finalize.py, code/smoke_run.sh (new); results/smoke/* (regenerated cap, expert_gate*.json, finalize outputs, smoke.md, manifest.md, test_finalize.out, test_scorer.out, logs), jobs.jsonl, report.md. Outside: none. gs09 checkout got code/ by sync and results/smoke/cap.
+
+## Cleanup (call 3)
+Deleted: results/smoke/cap (old, regenerated), results/smoke/synthetic old cases (regenerated by the test), code/__pycache__, scratchpad temp files. Left on purpose: results/smoke/cap_v1_unreplayed (rollout-identity evidence), results/smoke/synthetic (decision cases, planted captures; the smoke folder is 53 MB), gs09 checkout copies of code/ and results/smoke (the full run uses them). No background process of mine is running (smoke pi0.5 server stopped by expert_run.sh).

@@ -1,37 +1,62 @@
-# E-0020 smoke
+# E-0020 smoke (call 3, fix round after launch_1)
 
-Code hash (`find code -type f | sort | xargs sha256sum | sha256sum`, run in experiments/E-0020): 817aad63ecce32fbd349fcfbe785da9f83ecb843070e609acfafbe99ecd3e923
-(the launch / finalize shell wrappers were written after the smoke and are not exercised by it except `bash -n`; rt_eval_probe2.py, finalize.py, expert_gate.py, score_nameprobe.py, test_finalize.py are the smoked code.)
+Code hash (`find code -type f | sort | xargs sha256sum | sha256sum`, run in experiments/E-0020): b71e0e96b2b2aa4836a7e990bd8fe4e8662ea29ef8597eef04d975b4f03290e5
+Smoked code: rt_eval_probe2.py, namewin.py, score_nameprobe.py, finalize.py, expert_gate.py, serve_pi05_e20.py, finalize.sh (smoke mode), test_finalize.py. launch.sh / cap_worker.sh / expert_driver.sh / expert_run.sh unchanged from call 2 (launch.sh not executed in the smoke).
 
-## Sanity test (planted controls, code/score_nameprobe.py:26; output results/smoke/test_scorer.out)
+## Sanity test (planted controls, score_nameprobe.py:37; results/smoke/test_scorer.out)
 | control | expected | actual | tolerance |
 |---|---|---|---|
-| opposed directed commands (A->0.6x, B->0.6y) | switch = 1 | 1.0 | exact |
-| same command under both names | switch = 0 | 0.0 | exact |
-| sub-floor command (1 mm) | non-hit = 0 | 0.0 | exact |
+| slotward queued prefix (chunk idx 0,1) + opposed directed post-prefix commands, through namewin.select_window at i=2 | switch 1 (1 and 8 actions) | 1.0 | exact |
+| same chunks scored from index 0 (a runner that scores a queued action) | switch 0 (sensitivity) | 0.0 | exact |
+| same command under both names | 0 | 0.0 | exact |
+| 1.5 mm command | non-hit | 0.0 | exact |
+| env action 1.7 (controller clip) | 50 mm | 50.0 mm | 1e-12 |
+| closure at action 3 of 8 | 30 mm | 30.0 mm | 1e-12 |
+| production bounds: env 0.6 | 30 mm (superseded checkpoint-inversion transform: 31.5 mm) | 30.0 / 31.5 | 1e-3 apart |
 
-## Production units (gs09, GPUs 4, 5; resets 60, 61 layout s0B task 0; reset 60 layout s1A task 0)
-- Capture log results/smoke/logs/smoke_cap.log (EXIT 0). Both layouts yielded an eligible moving replan in every episode (3/3): t_req 8, t_arr 10, i = 2 = the async delay; prefix length 2.
-- Record check (results/smoke/record_check.jsonl, tolerance 1e-5 in clipped normalised units): the factual chunk re-queried from the saved pre-plan flow-noise state matches the recorded factual chunk with max abs difference 0.0 in all 6 records (3 moving, 3 reset); index check, prefix check and sidecar contents (both views, previous frames, states, ee / object poses, RNG states) pass for the 3 moving records.
-- Probe does not perturb the rollout: v1 capture (original code, results/smoke/cap_v1_unreplayed) vs final capture, same ep: t_ok, t_lift, qA / qB / fact of the moving and reset records identical (2 of 2 episodes, s0B).
-- Production scorer path: finalize.py -> per_unit.jsonl (12 rows), metrics.json, outputs.jsonl (3 rows). `python scripts/score.py experiments/E-0020 --results results/smoke` (results/smoke/score.out): problems [], lock_ok true, **checks [] and verdict "none"**, because the locked prereg's two prediction rows have no `role: win|kill`; the values are in per_unit.jsonl / metrics.json: first_action_switch_fraction = 0.0 (layout0, 1 task, 2 episodes), 0.0 (layout1, 1 task, 1 episode). Smoke only; no result.
-- ExpertP smoke (results/smoke/expert_gate.json, 3 states, cap 1 task per layout): pipeline runs end to end; qualification false (needs >= 8 tasks), by construction not a finding. First pi0.5 query compiles for ~10 min; a later call took ~100 s total.
+## Production units (gs09 GPUs 4, 5; jobs E-0020-smoke5 and E-0020-smoke5-expert, both EXIT 0)
+- s0B task 0 resets 60, 61; s1A task 0 reset 60 (same flags as the full capture). Logs results/smoke/logs/smoke_cap.log, expert_run.log.
+- Record check (record_check.jsonl, 23 records: 3 np, 3 nr, 3 nl, 14 series): all record_ok. Factual replay vs recorded chunk over all seven clipped components of the 8-action window: max abs 0.0 (tol 1e-5). Queued prefix vs the commands env.step actually received at those steps (new EXE log): max abs 0.0, length 2 = d. Index i = t_arr - t_req = 2 everywhere. Sidecars carry both views, previous views, states, poses, RNG states, i, noise seeds.
+- Rollout unchanged by the new capture code: vs results/smoke/cap_v1_unreplayed, ok / t_ok / t_lift / np qA, qB, fact / nr qA identical in 2 of 2 s0B episodes.
+- Scorer values (smoke, not a result): moving switch 1-action 0 / 0 / 0 (layout0 two episodes, layout1 one), 8-action 0 / 0 / 0; matched reset switch 1.0 (1-action) and 0.5 (8-action) in all 3; closure truncation 0 of 8-action windows (n_exec 8.0); last decision 1-action 0, 8-action 0 / 0.25 / 0. Commanded planar 35-44 mm, bearing 59-110 deg.
+- Horizon trend keyed by decision index k = 1..4 (layout0, 2 episodes kept of 2, 0 lost) and k = 1..6 (layout1, 1 of 1).
+- ExpertP (fake-server test aside) smoke on the real pi0.5, shared seeds 7000-7003, scored from i = 2: first decision layout0 single-prompt hit 0.5, paired switch 0.0, 8-action hit 1.0, switch 1.0; layout1 0.625 / 0.25 / 1.0 / 1.0; last decision layout0 0.25 / 0.125; layout1 0 / 0. qualifies false in all (1 task, needs 8): by construction not a finding.
+- Launch-free finalize on the smoke: `SUB=results/smoke TASKS=1 EPS=2 bash code/finalize.sh` ran pull -> finalize.py -> score.py, rc 2 and no finalize.done by design (smoke panel: layout0 2 of 10 key rows, layout1 1; problem recorded "panel key set invalid ... missing 1" for layout1 at eps 2). `python scripts/score.py experiments/E-0020 --results results/smoke` (results/smoke/score.out): problems [], lock_ok true, checks [] and verdict none (the locked prereg rows have no `role`; values in per_unit.jsonl / metrics.json).
 
-## Known-answer contrast (results/smoke/test_finalize.out, synthetic captures through the same finalize.py and score.py)
-Layout0 = all tasks opposed-directed commands, layout1 = all tasks one command duplicated under both names. Predicted by the formula: switch fractions 1.0 and 0.0, difference +1.0. Actual: 1.0 and 0.0, difference 1.0 (PASS). Decisions: above 0.50 / below 0.50 with finalize.done written.
+## Known-answer contrast (test_finalize.out, synthetic captures through finalize.py and score.py)
+- Layout0 opposed-directed (with a conflicting slotward prefix) vs layout1 duplicate command: predicted switch fractions 1.0 and 0.0, difference +1.0; actual 1.0, 0.0, +1.0 (PASS).
+- Production window vs queued-action scoring, same chunks: layout0 (executable window) 1.0, layout1 (window taken from index 0) 0.0, difference +1.0 (PASS).
+- Closure at action 3 with opposed post-closure commands: 1- and 8-action switch 1.0 for moving and reset; moving-minus-reset 0.0 (PASS).
 
-## Decision cases (same finalize.py + --done; 9 rows, all PASS)
-Interval spanning 0.50 -> unresolved; expert not run -> pending, no finalize.done; expert fails in layout1 -> open for layout1, layout0 unaffected; layout1 arm missing -> rc 2, no finalize.done, action "open: no eligible record"; layout1 7 of 10 tasks -> rc 2, no finalize.done; factual replay off by 1e-3 -> records rejected, no finalize.done; all first actions sub-floor -> switch 0, below 0.50. Table in results/smoke/test_finalize.out.
+## Decision cases (same finalize.py + --done; 27 rows, ALL PASS; includes missing / partial arm, duplicate panel rows, wrong reset, invalid reset replay, gripper-only replay error, prefix mismatch, expert on different states, 8-action not qualified, trend with a hole at k=2, ExpertP through a fake server)
+| case | expected | actual | result |
+|---|---|---|---|
+| contrast: layout0 opposed-directed vs layout1 duplicate | layout0=1.0, layout1=0.0, difference=+1.0 (per_unit) | layout0=1.0, layout1=0.0, diff=1.0 | PASS |
+| contrast: decisions | layout0 above 0.50; layout1 below 0.50; finalize.done written | above 0.50: record majority steering (C-0025) | below 0.50: record infrequent switching | done=True | PASS |
+| interval spans 0.50 (5 of 10 tasks switch) | unresolved; layout1 above | interval spans 0.50: unresolved | PASS |
+| expert gate not run | pending; no finalize.done (require_expert) | pending: expert gate (first decision) not run or not on the same restored decisions | done=False | PASS |
+| expert fails in layout1 | layout1 action = open (horizon left open); layout0 unaffected | open: expert gate (first decision) failed or not qualified | PASS |
+| layout1 arm missing entirely | no finalize.done (rc 2); layout1 action = open: no eligible record | rc=2, done=False, open: no eligible record | PASS |
+| layout1 only 7 of 10 tasks captured | no finalize.done (rc 2) | rc=2, done=False, complete_panel=False | PASS |
+| factual replay differs by 1e-3 in layout0 (> 1e-5 tolerance) | records rejected: layout0 eligible=0, no finalize.done | eligible=0, problems=152, done=False | PASS |
+| all first actions below 2 mm floor | switch=0 (sub-floor counts as non-switch) -> below 0.50 | below 0.50: record infrequent switching | PASS |
+| last-decision contrast layout0 (first switch=1, last duplicate=0) | last=0.0, last_minus_first=-1.0, first_equals_last=0.0; layout1 last=1.0, first_equals_last=1.0 | L0 last=0.0 diff=-1.0 same=0.0; L1 last=1.0 same=1.0; done=True | PASS |
+| horizon trend (layout0 series = 1,0,0 over captured decision indices 1,2,3) | J=3 (k=1,2,3): 50 episodes kept, 0 lost, mean by index [1,0,0]; J=2 [1,0]; layout1 single decision: no J>=2 | {'2': (50, 0, [1.0, 0.0]), '3': (50, 0, [1.0, 0.0, 0.0])} | PASS |
+| last-horizon decision (layout0 last=0) | last_action below 0.50; layout1 above | below 0.50: record infrequent switching at the last pre-close decision | PASS |
+| last-decision expert fails in layout1 | layout1 last_action open; first-horizon action unaffected | open: expert gate (last-decision) failed or not qualified | PASS |
+| last-decision expert gate not run | pending; no finalize.done | pending: expert gate (last-decision) not run or not on the same restored decisions done=False | PASS |
+| layout1 last records missing entirely | layout1 last_action open: no eligible last-decision record; first horizon unaffected; layout0 fine | open: no eligible last-decision record | PASS |
+| last-decision factual replay off by 1e-3 in layout0 | last records rejected (n_last_record_ok=0), problems>0, no finalize.done | n_last_ok=0, problems=51, done=False | PASS |
+| (7) slotward queued prefix + opposed post-prefix commands, production window (layout0) vs the queued actions scored (layout1) | layout0 switch 1.0 (executable window); layout1 0.0 (queued action scored: reversed); difference +1.0 | layout0=1.0, layout1=0.0 | PASS |
+| (5) closure at action 3 of 8 (post-closure commands opposed): both horizons score the pre-closure actions only | switch_1act 1.0, switch_8act 1.0 (without cutoff the 8-action sum would be reversed); closure_truncated 1.0; matched reset 8-action result emitted (1.0), moving-minus-reset 0.0 | 1act=1.0 8act=1.0 trunc=1.0 reset8=1.0 diff8=0.0 done=True | PASS |
+| (5) eight-action horizon not qualified in layout1 only | layout1 action_8act = open (not qualified), layout0 action_8act reported; 1-action actions unaffected | above 0.50: record majority steering | open: expert gate (8-action) failed or not qualified | below 0.50: record infrequent switching | PASS |
+| (4) expert states differ from the learner's restored decisions (one s1A state missing) | layout1 gate not counted: action pending, problem recorded, no finalize.done; layout0 unaffected | pending: expert gate (first decision) not run or not on the same restored decisions done=False | PASS |
+| (3) replay differs only in the gripper component (dim 6) by 1e-3 in layout0 | records rejected (eligible 0), no finalize.done | eligible=0 done=False | PASS |
+| (3) queued prefix has the right length but differs from the actually executed commands (layout0) | records rejected (eligible 0), no finalize.done | eligible=0 done=False | PASS |
+| (3) one reset replay invalid in layout0 (task 2, ep 1) | layout0 moving-minus-reset left open (None, no reset rows in per_unit), first-action interval still reported; layout1 paired interval reported | L0 diff=None open=True pairs_failed=[[2, 1]]; L1 diff=[0.0, [0.0, 0.0], 10] | PASS |
+| (8) layout0 task 9 replaced by a copy of task 8 (50 episode rows, wrong key set) | complete_panel False, duplicates reported, no finalize.done | complete=False dup=5 missing=5 done=False | PASS |
+| (8) layout1 task 0 captured at resets 61-65 instead of 60-64 | key set invalid (reset 60 missing, reset 65 extra: 1 missing, 1 extra), no finalize.done | missing=1 extra=1 done=False | PASS |
+| (6) episodes eligible at k=1 and k=3 but not k=2 (10 of 50) | J=3 (k=1,2,3): 40 kept, 10 lost, mean by index [1,0,0] (k=3 never enters as second observation); J=2 (k=1,2): 40 kept, 10 lost | {'2': ([1, 2], 40, 10, [1.0, 0.0]), '3': ([1, 2, 3], 40, 10, [1.0, 0.0, 0.0])} | PASS |
+| (4) ExpertP gate through a fake pi0.5 server (slotward prefix at chunk indices 0,1; directed commands from index 2) | 4 shared-noise draws per state, A and B queried with the same seed; scored from recorded index 2: single-prompt hit 1.0, switch 1.0, qualifies (8 tasks), 8-action qualifies; chunk index 0 would give 0 | rc=0 shared_noise=True calls=128 H=[1.0, [1.0, 1.0], 8] sw=[1.0, [1.0, 1.0], 8] q=True q8=True i=[2] | PASS |
+ALL PASS: True
 
-
-## Call 2 (fix round): last eligible pre-close decision + per-decision series
-Code hash after this call: `817aad63ecce32fbd349fcfbe785da9f83ecb843070e609acfafbe99ecd3e923`. Smoke re-run on this code (jobs E-0020-smoke4 capture GPUs 4, 5; E-0020-smoke4-expert GPU 4), 3 episodes (s0B task 0 resets 60, 61; s1A task 0 reset 60).
-- Capture (rt_eval_probe2.py:602, :739-757): every plan arrival before first closure and before lift is a decision; eligible = >= 2 mm from reset and object bearings >= 15 deg (same rule as the first moving decision). Each eligible decision gets the full dual-name record (`_mk`: factual chunk, factual replay from the saved pre-plan noise state, queued prefix, qA / qB at 4 noise draws); the last one is kept as `nl` (sidecar `expL_*.npz`, overwritten at each later eligible decision); all decisions go to `ser` (ordinal, t_req, bearing, displacement, eligible flag, record).
-- Eligible decisions per episode: s0B ep0 4, s0B ep1 4, s1A ep0 6 (decisions t_req 8, 16, 24, 32 [, 40, 48]); last = t_req 32 / 32 / 48. First == last in 0 of 3.
-- Factual replay exact at every captured decision: record_check.jsonl, max abs diff 0.0 (tolerance 1e-5) in all 23 records (np, nr, nl, 15 series); queue index i = t_arr - t_req = 2 and prefix length 2 at all.
-- Rollout identical to the previous smoke code (cap_v1_unreplayed): ok, first_lift, np / nr qA, qB, fact equal in 2 of 2 s0B episodes. The new `_mk` calls at later decisions restore the RNG, so they do not perturb it.
-- finalize.py on smoke: problems [], new metrics in per_unit.jsonl: last_first_action_switch_fraction, last_minus_first_switch, last_minus_reset_switch, first_equals_last_fraction; series in results/smoke/series.jsonl; trend table `horizon_trend_by_J` in finalize_summary.json (episodes kept / lost per J). score.py: problems [], checks [] (prereg rows have no role; unchanged).
-- ExpertP smoke on both sidecar sets (expert_gate.json = first decision, expert_gate_last.json = last decision): runs end to end; not a qualification (1 task).
-- Known-answer contrast for the last decision (test_finalize.out): layout0 first decision switch (1.0), last duplicated command (0.0): last 0.0, last_minus_first -1.0, first_equals_last 0.0; layout1 single decision: last 1.0, first_equals_last 1.0 (PASS). Horizon trend of the planted 1,0,0 series: J=3 50 of 50 episodes kept, mean by ordinal [1,0,0] (PASS).
-- Decision cases for the last horizon (PASS): last expert gate fails in layout1 -> last action open, first-horizon action unaffected; last expert gate not run -> pending, no finalize.done; layout1 last records missing -> last action "open: no eligible last-decision record", first horizon unaffected; factual replay off by 1e-3 at the last decision -> records rejected (n_last_record_ok 0), no finalize.done. Test total: 17 rows ALL PASS.
-- Not exercised by the smoke: launch.sh / finalize.sh shell wrappers (only the new pull of expert_gate_last.json and `--expert_last` flag were added to finalize.sh); `bash -n` checked.
