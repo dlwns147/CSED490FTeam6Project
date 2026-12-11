@@ -9,7 +9,7 @@ record the first 8 actions. Heading convention (frozen here, see manifest.md):
   signed err  = s * e   (positive = chunk rotated toward the start-offset side = under-correction)
 --synth 1: held-out nominal cell; after the nominal render the hand is driven +0.1 m in x with OSC and the chunk re-queried.
 """
-import json, math, os, numpy as np, torch
+import json, math, os, numpy as np
 
 
 def wrap(a): return (a + math.pi) % (2 * math.pi) - math.pi
@@ -26,7 +26,7 @@ def heading_rec(chunk8, hand, tgt, d, un):
 
 def run(g):
     A, R, w, P, pre, ppo, obs, ep, desc, bid, name = (g[k] for k in ('A', 'R', 'w', 'P', 'pre', 'preprocess_observation', 'obs', 'ep', 'desc', 'bid', 'name'))
-    import socket, pickle, struct
+    import socket, pickle, struct, torch
     site = R.robots[0].eef_site_id
     hand = lambda: R.sim.data.site_xpos[site].copy()
     tgt = R.sim.data.body_xpos[bid].copy()

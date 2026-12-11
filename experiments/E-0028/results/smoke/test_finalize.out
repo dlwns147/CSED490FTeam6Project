@@ -1,0 +1,14 @@
+== known-answer contrast: teacher +0.3 rad on all 20 cells; student +0.3 on 12, -0.2 on 8; nominal exact 0
+PASS teacher_signed_heading_error_perturbed: expected 0.3 actual 0.2999999999999998
+PASS bcall_signed_heading_error_perturbed: expected 0.1 actual 0.09999999999999983
+PASS teacher_student_heading_sign_agreement_rate: expected 0.6 actual 0.6
+PASS teacher nominal mean |err| (sanity b passes): expected 0.0 actual 0.0
+PASS void: expected False actual False
+PASS finalize exit/done: expected (0, True) actual (0, True)
+== decision cases
+PASS missing cell: exit 1, no finalize.done: expected (1, False) actual (1, False)
+PASS missing listed: expected [1020] actual [1020]
+PASS isolation failure: cell excluded, 19 verified, underpowered, no finalize.done: expected (1, False, 19, True) actual (1, False, 19, True)
+PASS --partial-ok: exit 1, no finalize.done: expected (1, False) actual (1, False)
+PASS teacher nominal off-target (0.4 rad): void flag, still complete: expected (True, True) actual (True, True)
+ALL PASS

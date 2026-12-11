@@ -12,6 +12,7 @@
 #SBATCH --time=12:00:00
 #SBATCH --output=logs/%x-%j.out
 set +e
+# scripts/renv.sh replaces LD_LIBRARY_PATH (docker finds libcuda via ldconfig); Singularity --nv puts it in /.singularity.d/libs, re-added below.
 SIF=${SIF:-/data-store1/leesangjun/dl_imp_vla/img/actquant_261212.sif}
 SSD_HOST=${SSD_HOST:-/data-store1/leesangjun/dl_imp_vla/ssd}
 ROOT_IN=/NAS/SJ/POSTECH/dl_imp/project
@@ -22,6 +23,6 @@ export SINGULARITYENV_TMPDIR=$T
 singularity exec --nv --cleanenv \
   -B "$SSD_HOST":/SSD -B "$SLURM_SUBMIT_DIR":"$ROOT_IN" -B "$T" \
   --pwd "$ROOT_IN" "$SIF" \
-  bash -c '[ -f scripts/renv.sh ] && . scripts/renv.sh; "$@"' _ "$@"
+  bash -c '[ -f scripts/renv.sh ] && . scripts/renv.sh; export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/.singularity.d/libs; "$@"' _ "$@"
 rc=$?
 echo "end $(date -Is)"; echo "EXIT $rc $(date +%s)"; exit $rc

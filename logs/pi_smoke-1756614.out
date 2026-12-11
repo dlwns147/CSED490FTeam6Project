@@ -1,0 +1,6 @@
+slurmstepd-n56: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n56: error: Setting TMPDIR to /tmp
+host n56 gpus 0 start 2026-12-12T06:00:34+09:00
+cuda True NVIDIA GeForce RTX 3090
+end 2026-12-12T06:00:37+09:00
+EXIT 0 1797022837
