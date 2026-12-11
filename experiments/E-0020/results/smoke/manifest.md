@@ -1,4 +1,4 @@
-# E-0020 smoke manifest (call 3, fix round; code hash b71e0e96b2b2aa4836a7e990bd8fe4e8662ea29ef8597eef04d975b4f03290e5)
+# E-0020 smoke manifest (call 3, fix round; code hash 9807b7ae44760d0558c4e30b0ad4fa69c8fd2dc492a4fdc6b97efc6c8f3d6ead)
 
 Checkpoint: `t2_obj_hmix_unp.pt` (md5 613b5355e0d6dc9b4c057a93f49f2e01 on the gs09 copy /SSD/sj_dl_imp/dl_imp_vla/ckpt and the cluster copy; the gs11 original had no md5 recorded in the prereg or code, so identity with the gs11 run is by the same file name plus the bit-identical rollouts below).
 
@@ -15,7 +15,7 @@ Checkpoint: `t2_obj_hmix_unp.pt` (md5 613b5355e0d6dc9b4c057a93f49f2e01 on the gs
 | last eligible pre-close decision + horizon trend keyed by captured decision index k (episodes valid at every requested index, lost count) | rt_eval_probe2.py:742-758 (`NL`, `SER`); finalize.py:126-139 | finalize.py | per episode | series.jsonl, finalize_summary.json `horizon_trend_by_J`, `per_decision_index` |
 | panel key set: exact (layout, task, reset, seed), duplicates rejected | finalize.py:41 `panel_check` | finalize.py (done marker) | per layout | finalize_summary.json `panel` |
 | planted controls (prefix + opposed post-prefix -> switch; queued action scored -> no switch; duplicate -> 0; sub-floor; controller clip; closure cutoff; production bounds) | score_nameprobe.py:37 `controls` | itself | synthetic | results/smoke/test_scorer.out |
-| decision cases and known-answer contrasts | test_finalize.py -> finalize.py + score.py | same scripts as the full run | synthetic captures | results/smoke/test_finalize.out (27 rows) |
+| decision cases and known-answer contrasts | test_finalize.py -> finalize.py + score.py | same scripts as the full run | synthetic captures | results/smoke/test_finalize.out (38 rows after call 4) |
 
 ## Launch commands
 - Smoke chain (gs09 dlimp, GPUs 4, 5): `bash code/smoke_run.sh` = `code/smoke_cap.sh` (capture, jobs E-0020-smoke5) then `code/expert_run.sh results/smoke 4 10321` (E-0020-smoke5-expert); synced with `code/sync_gs09.sh`.
@@ -24,3 +24,9 @@ Checkpoint: `t2_obj_hmix_unp.pt` (md5 613b5355e0d6dc9b4c057a93f49f2e01 on the gs
 
 ## Loaded files
 experiments/E-0020/code/{rt_eval_probe2.py, namewin.py, serve_pi05_e20.py, expert_gate.py, score_nameprobe.py, finalize.py}; /SSD/dl_imp_vla/renv.sh, /SSD/dl_imp_vla/env/bin/python, ckpt t2_obj_hmix_unp.pt, camframe.py (rt_gate), pi0.5 lerobot/pi05_libero_finetuned (served), open_clip RN50.
+
+## Call 4 additions (hash 9807b7ae44760d0558c4e30b0ad4fa69c8fd2dc492a4fdc6b97efc6c8f3d6ead)
+- Replay identity: finalize.py `check_rec` compares namewin.py `controller_input` (all 7 components clipped to [-1,1]) of replay and fact; pre-close eligibility: rt_eval_probe2.py `_el` (`NW.first_action_closes(plan[_i])`, decided before the name queries) and finalize.py `check_rec` `pre_close_ok`.
+- First-action score: score_nameprobe.py `disp1` (first returned action, no cutoff); `disp8` keeps `cut_at_closure`.
+- Expert rows: expert_gate.py rows carry horizon, t_req, cap_id (recomputed from the sidecar by namewin.py `capture_id`), index i, seeds; duplicates rejected; finalize.py `load_exp` matches (cell, task, ep, horizon) -> (t_req, cap_id, i, seeds) with the learner records.
+- Panel gate: finalize.py `verdict(..., panel)` gives "open: panel ..." for all four horizon actions of a layout whose `complete_panel` is false. Trend denominator: finalize.py `ne` = distinct captured panel episodes.

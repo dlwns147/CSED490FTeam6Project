@@ -7,23 +7,21 @@ ap.add_argument('--tasks',type=int,default=10); ap.add_argument('--eps',type=int
 ap.add_argument('--reset0',type=int,default=60); ap.add_argument('--seed',type=int,default=9500); ap.add_argument('--k0',type=int,default=1); ap.add_argument('--require_expert',type=int,default=0); ap.add_argument('--expert_last',default='')
 A=ap.parse_args()
 HERE=os.path.dirname(os.path.abspath(__file__)); sys.argv=[sys.argv[0],A.cap,A.out]
-sys.path.insert(0,HERE); import score_nameprobe as S   # reuse the registered scoring functions (hit, disp1, disp8, cos, score_rec, ci)
+sys.path.insert(0,HERE); import namewin as NW, score_nameprobe as S   # reuse the registered scoring functions (hit, disp1, disp8, cos, score_rec, ci)
 LAY={'s0B':'decorrelated_layout0','s1A':'decorrelated_layout1'}; TOL=1e-5; D=2
 eps=S.load(); raw={}
 for f in sorted(glob.glob(f'{A.cap}/hmu_*.json')): raw[os.path.basename(f)]=json.load(open(f))
-def to_norm(win,amin,amax):   # clipped normalised command, ALL 7 components, per action (checkpoint normalisation; used only for the replay-identity check)
-    rg=np.where(np.abs(amax-amin)>1e-9,amax-amin,1.0)
-    return np.clip(2*(np.asarray(win,float)[:,:7]-amin)/rg-1,-1,1)
 problems=[]; rec_rows=[]; per_unit=[]; outputs=[]; series_rows=[]
 def check_rec(e,kind):
     r=e[kind] if isinstance(kind,str) else kind[1]
     if isinstance(kind,tuple): kind=kind[0]
     if not r: return None
-    amin=np.array(r['amin'],float)[:7]; amax=np.array(r['amax'],float)[:7]
     d=None
     if 'replay' in r and np.shape(r['replay'])==np.shape(r['fact']) and np.ndim(r['fact'])==2 and np.shape(r['fact'])[1]>=7:
-        d=float(np.abs(to_norm(r['replay'],amin,amax)-to_norm(r['fact'],amin,amax)).max())   # all 7 clipped components of every action of the window
+        d=float(np.abs(NW.controller_input(r['replay'])-NW.controller_input(r['fact'])).max())   # all 7 components of every action, in the runner's clipped controller-input space ([-1,1])
     ok_idx=(r['i']==r['t_arr']-r['t_req']==D)
+    ok_pc=True
+    if kind in ('np','nl','ser'): ok_pc=bool(np.ndim(r['fact'])==2 and len(r['fact'])>0 and not NW.first_action_closes(r['fact'][0]))   # eligible = the FACTUAL first executable action is pre-close
     pre_err=None; ok_pre=True
     if kind in ('np','nl','ser'):   # the queued prefix must equal what env.step actually received at those steps
         pf=np.asarray(r.get('prefix',[]),float); ex=np.asarray(r.get('executed',[]),float)
@@ -33,9 +31,12 @@ def check_rec(e,kind):
     if kind in ('np','nl'):
         side_ok=os.path.exists(side)
         if side_ok:
-            z=np.load(side,allow_pickle=True); side_ok=all(k in z.files for k in ('rgb','rgb2','rgb_prev','rgb2_prev','state','state_prev','ee','posA','posB','rng_cpu','rng_cuda','i','np_seeds'))
-    ok=bool(d is not None and d<=TOL and ok_idx and ok_pre and (side_ok in (None,True)))
-    return dict(cell=e['cell'],task=e['task'],ep=e['ep'],kind=kind,k=(None if not isinstance(r,dict) else r.get('t_req')),replay_maxabs_norm_7comp=d,tol=TOL,index_ok=bool(ok_idx),prefix_ok=bool(ok_pre),prefix_vs_executed_maxabs=pre_err,sidecar_ok=side_ok,record_ok=ok)
+            z=np.load(side,allow_pickle=True); side_ok=all(k in z.files for k in ('rgb','rgb2','rgb_prev','rgb2_prev','state','state_prev','ee','posA','posB','rng_cpu','rng_cuda','i','np_seeds','t_req','cap_id'))
+            if side_ok:   # the sidecar must hold exactly this record's restored inputs: its capture id is recomputed from the arrays and must equal the record's
+                zz={k:z[k] for k in ('rgb','rgb2','rgb_prev','rgb2_prev','state','state_prev','rng_cpu','rng_cuda','t_req','i')}
+                side_ok=bool(NW.capture_id(zz)==str(z['cap_id'])==r.get('cap_id') and int(z['t_req'])==r['t_req'] and int(z['i'])==r['i'] and [int(x) for x in z['np_seeds']]==list(r['np_seeds']))
+    ok=bool(d is not None and d<=TOL and ok_idx and ok_pre and ok_pc and (side_ok in (None,True)))
+    return dict(cell=e['cell'],task=e['task'],ep=e['ep'],kind=kind,k=(None if not isinstance(r,dict) else r.get('t_req')),replay_maxabs_norm_7comp=d,tol=TOL,index_ok=bool(ok_idx),pre_close_ok=bool(ok_pc),prefix_ok=bool(ok_pre),prefix_vs_executed_maxabs=pre_err,sidecar_ok=side_ok,record_ok=ok)
 res={}
 # ---- panel validation: the exact (layout, task, reset, seed) key set of the registered panel; duplicates / missing / extra keys reject the panel
 def panel_check(es,cell):
@@ -129,7 +130,7 @@ for cell,lay in LAY.items():
         if o: obs_k[(e['task'],e['ep'])]=o
         for d in (e['ser'] or []):
             if d['rec'] and d.get('ok'): sc_=S.score_rec(d['rec']); series_rows.append(dict(layout=lay,task=e['task'],ep=e['ep'],decision=d['k'],t_req=d['t_req'],t_arr=d['t_arr'],bearing_deg=d['ang'],disp_mm=d['disp_mm'],switch=sc_['switch'],switch8=sc_['switch8'],hitA=sc_['hitA'],hitB=sc_['hitB'],commanded_mm=sc_['dmm'],margin_A=sc_['marginA'],margin_B=sc_['marginB'],closure_truncated=sc_['closure_truncated']))
-    ne=len(obs_k); tr={}; kmax=max([max(o) for o in obs_k.values()]+[A.k0])
+    ne=len({(e['task'],e['ep']) for e in es}); tr={}; kmax=max([max(o) for o in obs_k.values()]+[A.k0])   # loss denominator ne = distinct captured panel episodes of the layout, including episodes with an empty index map
     per_k={k:dict(n_episodes=sum(1 for o in obs_k.values() if k in o),n_tasks=len({kk[0] for kk,o in obs_k.items() if k in o}),mean_switch=(round(float(np.mean([o[k] for o in obs_k.values() if k in o])),4) if any(k in o for o in obs_k.values()) else None)) for k in range(A.k0,kmax+1)}
     for J in range(2,kmax-A.k0+2):
         ks=list(range(A.k0,A.k0+J)); keep=[kk for kk,o in obs_k.items() if all(k in o for k in ks)]
@@ -141,21 +142,28 @@ for cell,lay in LAY.items():
     res[lay]['complete_panel']=bool(pc['ok'] and nes==A.tasks*A.eps)
 # ---- expert gates: loaded with their state lists; a gate only counts when it was run on exactly the restored decisions the learner is scored on
 def load_exp(path,key):
+    """One expert row per learner decision, keyed (cell, task, ep, horizon) and tied to the learner's record by request time, capture id, executable index and noise seeds.
+    Duplicates and any key / value difference make the layout's gate unusable (qualifies None) before any rate is read."""
     if not path or not os.path.exists(path): return None
-    j=json.load(open(path)); r=j['res']; rows=j.get('rows',[])
+    j=json.load(open(path)); r=j['res']; rows=j.get('rows',[]); hz='first' if key=='np' else 'last'
     for lay,r_ in res.items():
-        got={(x['cell'],x['task'],x['ep']) for x in rows if x['lay']==lay}
-        want={(e['cell'],e['task'],e['ep']) for e in eps if e['cell']==r_['cell'] and e[key] and (e['np_ok'] if key=='np' else e['nl_ok'])}
+        mine=[x for x in rows if x.get('lay')==lay and x.get('horizon')==hz]
+        cnt=collections.Counter((x['cell'],x['task'],x['ep'],x.get('horizon')) for x in mine); dup=sorted(k for k,c in cnt.items() if c>1)
+        got={(x['cell'],x['task'],x['ep'],x.get('horizon')):(x.get('t_req'),x.get('cap_id'),x.get('i'),tuple(x.get('seeds',[]))) for x in mine}
+        want={(e['cell'],e['task'],e['ep'],hz):(e[key]['t_req'],e[key].get('cap_id'),e[key]['i'],tuple(e[key]['np_seeds'])) for e in eps if e['cell']==r_['cell'] and e[key] and (e['np_ok'] if key=='np' else e['nl_ok'])}
         rl=r['layouts'].get(lay)
         if rl is not None:
-            rl['states_match']=bool(got==want); rl['n_states_expert']=len(got); rl['n_states_student']=len(want)
-            if got!=want:
+            match=bool(not dup and got==want)
+            rl['states_match']=match; rl['n_states_expert']=len(got); rl['n_states_student']=len(want)
+            if not match:
                 rl['qualifies']=None; rl['qualifies_8act']=None
-                problems.append(f"{lay}: expert gate ({key}) was not run on exactly the learner's restored decisions (expert {len(got)} states, learner {len(want)}; only in expert {sorted(got-want)[:3]}, only in learner {sorted(want-got)[:3]})")
+                bad=sorted(k for k in set(got)&set(want) if got[k]!=want[k])
+                problems.append(f"{lay}: expert gate ({key}) was not run on exactly the learner's restored decisions (expert {len(got)} rows, learner {len(want)}; duplicates {dup[:3]}; only in expert {sorted(set(got)-set(want))[:3]}, only in learner {sorted(set(want)-set(got))[:3]}; request time / capture id / index / seeds differ {bad[:3]})")
     return r
 for e in eps: e['np_ok']=bool(e['np'] and any(c['record_ok'] for c in rec_rows if (c['cell'],c['task'],c['ep'],c['kind'])==(e['cell'],e['task'],e['ep'],'np')))
 exp=load_exp(A.expert,'np'); expL=load_exp(A.expert_last,'nl')
-def verdict(c,q,what):
+def verdict(c,q,what,panel=True):
+    if not panel: return 'open: panel incomplete or invalid (wrong or missing task / reset / seed keys); estimates descriptive only'
     if c is None: return f'open: no eligible {what}record'
     if q is False: return f'open: expert gate ({what.strip() or "first decision"}) failed or not qualified'
     if q is None: return f'pending: expert gate ({what.strip() or "first decision"}) not run or not on the same restored decisions'
@@ -166,11 +174,12 @@ dec={}
 for lay,r in res.items():
     q=(exp['layouts'][lay]['qualifies'] if exp and lay in exp['layouts'] else None); q8=(exp['layouts'][lay].get('qualifies_8act') if exp and lay in exp['layouts'] else None)
     ql=(expL['layouts'][lay]['qualifies'] if expL and lay in expL['layouts'] else None); ql8=(expL['layouts'][lay].get('qualifies_8act') if expL and lay in expL['layouts'] else None)
-    dec[lay]=dict(interval=r['switch_1act'],expert_qualifies=q,action=verdict(r['switch_1act'],q,''),
-                  interval_8act=r['switch_8act'],expert_qualifies_8act=q8,action_8act=verdict(r['switch_8act'],q8,'8-action '),   # the eight-action fallback is reported only where that horizon qualifies
+    pn=bool(r['complete_panel'])
+    dec[lay]=dict(panel_complete=pn,interval=r['switch_1act'],expert_qualifies=q,action=verdict(r['switch_1act'],q,'',pn),
+                  interval_8act=r['switch_8act'],expert_qualifies_8act=q8,action_8act=verdict(r['switch_8act'],q8,'8-action ',pn),   # the eight-action fallback is reported only where that horizon qualifies
                   reset_interval_1act=r['reset_switch_1act'],reset_interval_8act=r['reset_switch_8act'],moving_minus_reset_1act=r['moving_minus_reset_1act'],moving_minus_reset_8act=r['moving_minus_reset_8act'],paired_comparison_open=r['paired_comparison_open'],
-                  last_interval=r['last_switch_1act'],last_expert_qualifies=ql,last_action=verdict(r['last_switch_1act'],ql,'last-decision '),
-                  last_interval_8act=r['last_switch_8act'],last_expert_qualifies_8act=ql8,last_action_8act=verdict(r['last_switch_8act'],ql8,'last-decision 8-action '))
+                  last_interval=r['last_switch_1act'],last_expert_qualifies=ql,last_action=verdict(r['last_switch_1act'],ql,'last-decision ',pn),
+                  last_interval_8act=r['last_switch_8act'],last_expert_qualifies_8act=ql8,last_action_8act=verdict(r['last_switch_8act'],ql8,'last-decision 8-action ',pn))
 os.makedirs(A.out,exist_ok=True)
 w=lambda n,rows:open(f'{A.out}/{n}','w').write(''.join(json.dumps(x,default=str)+'\n' for x in rows))
 w('per_unit.jsonl',per_unit); w('series.jsonl',series_rows); w('outputs.jsonl',outputs); w('record_check.jsonl',rec_rows)

@@ -1,6 +1,14 @@
-# E-0020 smoke (call 3, fix round after launch_1)
+# E-0020 smoke (call 4, fix round 2 after launch_2; supersedes the call-3 text below where it differs)
 
-Code hash (`find code -type f | sort | xargs sha256sum | sha256sum`, run in experiments/E-0020): b71e0e96b2b2aa4836a7e990bd8fe4e8662ea29ef8597eef04d975b4f03290e5
+## Call 4 re-smoke (code hash 9807b7ae44760d0558c4e30b0ad4fa69c8fd2dc492a4fdc6b97efc6c8f3d6ead)
+Capture code changed (pre-close eligibility from the factual first executable action; capture id and request time in every sidecar and record), so the 3-episode GPU smoke was re-run on gs09 GPUs 4, 5 (jobs E-0020-smoke6 = smoke_run.sh; its step lines are logged as E-0020-smoke5 / -expert): capture rc 0, expert gate rc 0, smoke finalize + score.py: problems only the by-design incomplete layout1 panel (1 of 2 episodes), score.py problems [], checks [] / verdict none (prereg rows carry no role; unchanged).
+- record_check.jsonl: 22 of 22 records valid (replay max abs difference in the controller-input space 0.0, tolerance 1e-5; pre_close_ok all True; sidecar capture id recomputed = record id, request time, index and seeds equal, 6 of 6 np/nl sidecars).
+- Eligible decisions per episode in the re-smoke: 3 and 4 (layout0, 2 episodes), 6 (layout1, 1 episode); call-3 smoke had 4 / 4 / 6 under the old eligibility.
+- Known-answer contrast and decision cases, planted: results/smoke/test_finalize.out, 38 rows, 38 PASS, 0 FAIL, incl. the five launch_2 fixes: (1) wrong-reset panel: all four layout1 actions "open: panel ..." and layout0 above 0.50; (2) matched expert rows, first-decision gate supplied as last gate, duplicate row, other seeds, index 0, sidecar with other restored inputs; (3) closure on the first returned action (disp1 switch 1.0, chunk-sum switch 0.0, expected from the formula), factual first action closing -> record rejected; (4) replay pair 0.95 vs 0.99 above the production training bound 0.9375 -> rejected, 1.2 vs 1.5 (both execute as 1.0) -> accepted; (5) 50 captured episodes with one all-ineligible: 49 kept, 1 lost. Controls in score_nameprobe.py (test_scorer.out) 9 of 9.
+
+# (call 3 text follows)
+
+Code hash (`find code -type f | sort | xargs sha256sum | sha256sum`, run in experiments/E-0020): 9807b7ae44760d0558c4e30b0ad4fa69c8fd2dc492a4fdc6b97efc6c8f3d6ead
 Smoked code: rt_eval_probe2.py, namewin.py, score_nameprobe.py, finalize.py, expert_gate.py, serve_pi05_e20.py, finalize.sh (smoke mode), test_finalize.py. launch.sh / cap_worker.sh / expert_driver.sh / expert_run.sh unchanged from call 2 (launch.sh not executed in the smoke).
 
 ## Sanity test (planted controls, score_nameprobe.py:37; results/smoke/test_scorer.out)

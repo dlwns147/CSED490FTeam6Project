@@ -16,3 +16,17 @@ def commanded_xy(win):
     """planar displacement (m) commanded per action after the runner's controller clipping ([-1,1]) and scale: executable ENV actions, no checkpoint normalisation."""
     w=np.asarray(win,float).reshape(-1,np.asarray(win,float).shape[-1]) if len(win) else np.zeros((0,7))
     return np.clip(w[:,:2],-1,1)*SCALE
+def controller_input(win):
+    """7-component command as the controller receives it: every component clipped to [-1,1] (the runner's clip). Replay identity is compared in this space."""
+    w=np.asarray(win,float)
+    return np.clip(w.reshape(-1,w.shape[-1])[:,:7],-1,1) if w.size else np.zeros((0,7))
+def first_action_closes(a):
+    """a factual executable action commands closure (env gripper channel > 0). Pre-close eligibility of a decision is decided from this FACTUAL action before either name query."""
+    return float(a[6])>0
+def capture_id(sc):
+    """sha256 over the restored inputs of one decision (both views now / previous, states, pre-plan RNG state, request time, executable index); stored in the record, the sidecar and every expert row."""
+    import hashlib
+    h=hashlib.sha256()
+    for k in ('rgb','rgb2','rgb_prev','rgb2_prev','state','state_prev','rng_cpu','rng_cuda','t_req','i'):
+        v=np.ascontiguousarray(np.asarray(sc[k])); h.update(k.encode()); h.update(str(v.dtype).encode()); h.update(str(v.shape).encode()); h.update(v.tobytes())
+    return h.hexdigest()

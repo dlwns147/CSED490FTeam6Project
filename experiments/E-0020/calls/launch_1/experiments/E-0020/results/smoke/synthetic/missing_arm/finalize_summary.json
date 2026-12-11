@@ -529,6 +529,7 @@
   },
   "decision": {
     "decorrelated_layout0": {
+      "panel_complete": true,
       "interval": [
         1.0,
         [
@@ -604,12 +605,13 @@
       "last_action_8act": "above 0.50: record majority steering at the last pre-close decision"
     },
     "decorrelated_layout1": {
+      "panel_complete": false,
       "interval": null,
       "expert_qualifies": null,
-      "action": "open: no eligible record",
+      "action": "open: panel incomplete or invalid (wrong or missing task / reset / seed keys); estimates descriptive only",
       "interval_8act": null,
       "expert_qualifies_8act": null,
-      "action_8act": "open: no eligible 8-action record",
+      "action_8act": "open: panel incomplete or invalid (wrong or missing task / reset / seed keys); estimates descriptive only",
       "reset_interval_1act": null,
       "reset_interval_8act": null,
       "moving_minus_reset_1act": null,
@@ -617,15 +619,15 @@
       "paired_comparison_open": false,
       "last_interval": null,
       "last_expert_qualifies": null,
-      "last_action": "open: no eligible last-decision record",
+      "last_action": "open: panel incomplete or invalid (wrong or missing task / reset / seed keys); estimates descriptive only",
       "last_interval_8act": null,
       "last_expert_qualifies_8act": null,
-      "last_action_8act": "open: no eligible last-decision 8-action record"
+      "last_action_8act": "open: panel incomplete or invalid (wrong or missing task / reset / seed keys); estimates descriptive only"
     }
   },
   "problems": [
     "decorrelated_layout1: panel key set invalid: duplicates [] missing 50 extra 0",
-    "decorrelated_layout1: expert gate (np) was not run on exactly the learner's restored decisions (expert 50 states, learner 0; only in expert [('s1A', 0, 0), ('s1A', 0, 1), ('s1A', 0, 2)], only in learner [])",
-    "decorrelated_layout1: expert gate (nl) was not run on exactly the learner's restored decisions (expert 50 states, learner 0; only in expert [('s1A', 0, 0), ('s1A', 0, 1), ('s1A', 0, 2)], only in learner [])"
+    "decorrelated_layout1: expert gate (np) was not run on exactly the learner's restored decisions (expert 50 rows, learner 0; duplicates []; only in expert [('s1A', 0, 0, 'first'), ('s1A', 0, 1, 'first'), ('s1A', 0, 2, 'first')], only in learner []; request time / capture id / index / seeds differ [])",
+    "decorrelated_layout1: expert gate (nl) was not run on exactly the learner's restored decisions (expert 50 rows, learner 0; duplicates []; only in expert [('s1A', 0, 0, 'last'), ('s1A', 0, 1, 'last'), ('s1A', 0, 2, 'last')], only in learner []; request time / capture id / index / seeds differ [])"
   ]
 }

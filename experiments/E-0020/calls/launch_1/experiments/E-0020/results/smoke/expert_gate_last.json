@@ -6,10 +6,10 @@
       "decorrelated_layout0": {
         "cell": "s0B",
         "single_prompt_hit_H": [
-          0.25,
+          0.5625,
           [
-            0.25,
-            0.25
+            0.5625,
+            0.5625
           ],
           1
         ],
@@ -30,18 +30,18 @@
           1
         ],
         "hitB": [
-          0.375,
+          1.0,
           [
-            0.375,
-            0.375
+            1.0,
+            1.0
           ],
           1
         ],
         "H_8act": [
-          0.25,
+          0.5,
           [
-            0.25,
-            0.25
+            0.5,
+            0.5
           ],
           1
         ],
@@ -125,6 +125,9 @@
   "rows": [
     {
       "f": "expL_s0B_t0_ep0.npz",
+      "horizon": "last",
+      "t_req": 24,
+      "cap_id": "206906ef895f30baef993a7da6885e220616f7207a6a33f2aa934bcf4971d9d4",
       "cell": "s0B",
       "lay": "decorrelated_layout0",
       "task": 0,
@@ -137,10 +140,10 @@
         7003
       ],
       "hA": 0.0,
-      "hB": 0.0,
+      "hB": 1.0,
       "sw": 0.0,
       "hA8": 0.0,
-      "hB8": 0.0,
+      "hB8": 1.0,
       "sw8": 0.0,
       "sw_per_draw": [
         0.0,
@@ -148,11 +151,14 @@
         0.0,
         0.0
       ],
-      "cmd_mm": 0.0,
-      "n_exec_8": 0.0
+      "cmd_mm": 24.5,
+      "n_exec_8": 1.38
     },
     {
       "f": "expL_s0B_t0_ep1.npz",
+      "horizon": "last",
+      "t_req": 32,
+      "cap_id": "c44e10b958819fa16eff1dc5abebe48c8b4b006f3623c52fe9b0181463fdb143",
       "cell": "s0B",
       "lay": "decorrelated_layout0",
       "task": 0,
@@ -165,7 +171,7 @@
         7003
       ],
       "hA": 0.25,
-      "hB": 0.75,
+      "hB": 1.0,
       "sw": 0.25,
       "hA8": 0.25,
       "hB8": 0.75,
@@ -176,11 +182,14 @@
         0.0,
         0.0
       ],
-      "cmd_mm": 21.6,
+      "cmd_mm": 25.2,
       "n_exec_8": 0.88
     },
     {
       "f": "expL_s1A_t0_ep0.npz",
+      "horizon": "last",
+      "t_req": 48,
+      "cap_id": "29cc58837775a53ff2ea40f7abc05f2d1fc7a17decc5d4162db87f84fe29c5e2",
       "cell": "s1A",
       "lay": "decorrelated_layout1",
       "task": 0,
@@ -204,7 +213,7 @@
         0.0,
         0.0
       ],
-      "cmd_mm": 5.6,
+      "cmd_mm": 25.0,
       "n_exec_8": 0.25
     }
   ]

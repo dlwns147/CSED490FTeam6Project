@@ -125,6 +125,9 @@
   "rows": [
     {
       "f": "exp_s0B_t0_ep0.npz",
+      "horizon": "first",
+      "t_req": 8,
+      "cap_id": "0e01ca7a3914b44149690935b10d35be155ef08ff59ad3b20ce8d38eeb8cfe3f",
       "cell": "s0B",
       "lay": "decorrelated_layout0",
       "task": 0,
@@ -153,6 +156,9 @@
     },
     {
       "f": "exp_s0B_t0_ep1.npz",
+      "horizon": "first",
+      "t_req": 8,
+      "cap_id": "a7d2c86ab9af6c38b36ed08ed83caa0c534dc0e4a18c0e7c94e6479fcf514ed8",
       "cell": "s0B",
       "lay": "decorrelated_layout0",
       "task": 0,
@@ -181,6 +187,9 @@
     },
     {
       "f": "exp_s1A_t0_ep0.npz",
+      "horizon": "first",
+      "t_req": 8,
+      "cap_id": "b82769256bedd90aa002d1f4fb3c85d10d18f8d85666ad67fa48f92e7ea0fe04",
       "cell": "s1A",
       "lay": "decorrelated_layout1",
       "task": 0,
@@ -204,7 +213,7 @@
         1.0,
         0.0
       ],
-      "cmd_mm": 30.4,
+      "cmd_mm": 30.5,
       "n_exec_8": 8.0
     }
   ]

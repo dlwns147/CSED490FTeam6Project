@@ -11,11 +11,11 @@ bc_fail = set(F.ROBOT_IDS[:10])                     # synthetic BCall failures (
 tmp = tempfile.mkdtemp(); out = {}
 
 
-def row(ok, t, nom, scene=0.0, sha='A', lift=True, no_scene0=False):
+def row(ok, t, nom, scene=0.0, sha='A', lift=True, no_scene0=False, lsha='L', no_lsha=False):
     tr0 = [0, 0.1, 0.2, 0.9, (0.0 if nom else -0.2), 0.0, 1.2] + [0] * 8
     tr0[1] += scene
     r = dict(ok=ok, tr=[tr0], t=100, t_lift=(50 if lift else None) if not ok else 50, acts=100, z0=0.9, target='x', t_ok=100 if ok else None, dmin=0.1, poi={})
-    if not no_scene0: r['scene0'] = dict(nonrobot_bodies_sha=sha, nonrobot_qpos_sha='Q')
+    if not no_scene0: r['scene0'] = dict(nonrobot_bodies_sha=sha, nonrobot_qpos_sha='Q', **({} if no_lsha else dict(light_sha=lsha)))
     return r
 
 
@@ -124,6 +124,12 @@ rc, M, od = scen('g2', allok, allok, set(), allok, nom_desc={F.ROBOT_IDS[4]: 'ta
 res.append(('g2 lighting/view/initstate text differs -> excluded', f'[{F.ROBOT_IDS[4]}]', str(M['unverified_pairs']), M['unverified_pairs'] == [F.ROBOT_IDS[4]]))
 rc, M, od = scen('g3', allok, allok, set(), allok, nom_kw=dict(sha='Z'))
 res.append(('g3 non-robot scene sha differs on every cell -> all excluded', '30 unverified', f'{len(M["unverified_pairs"])}', len(M['unverified_pairs']) == 30))
+# (g4) lighting-only mismatch, identical descriptions (light_sha differs, all else equal) -> all cells excluded
+rc, M, od = scen('g4', allok, allok, set(), allok, nom_kw=dict(lsha='M'))
+res.append(('g4 lighting-only mismatch, same description -> all excluded', '30 unverified', f'{len(M["unverified_pairs"])}', len(M['unverified_pairs']) == 30 and rc == 1))
+# (g5) lighting digest missing on both sides (other scene0 data present, absent == absent) -> all excluded
+rc, M, od = scen('g5', allok, allok, set(), allok, nom_kw=dict(no_lsha=True), pert_kw=dict(no_lsha=True))
+res.append(('g5 light digest missing on both sides -> all excluded', '30 unverified', f'{len(M["unverified_pairs"])}', len(M['unverified_pairs']) == 30 and rc == 1))
 # (h) a missing g339 record on an included cell: explicit 'missing', not a success, no finalize.done, same for g338
 fl = set(F.ROBOT_IDS[:10]); P = {t: t not in fl for t in cells}
 rc, M, od = scen('h', P, allok, fl, P, drop_board=[('g339', 'pibcallSp_Robot_sc5000', F.ROBOT_IDS[0])])

@@ -125,6 +125,9 @@
   "rows": [
     {
       "f": "exp_s0B_t0_ep0.npz",
+      "horizon": "first",
+      "t_req": 8,
+      "cap_id": "d3145c15420cb0fcbe9a761ba06afffc998ed772408c4e754f50237339bca465",
       "cell": "s0B",
       "lay": "decorrelated_layout0",
       "task": 0,
@@ -153,6 +156,9 @@
     },
     {
       "f": "exp_s0B_t1_ep0.npz",
+      "horizon": "first",
+      "t_req": 8,
+      "cap_id": "d3145c15420cb0fcbe9a761ba06afffc998ed772408c4e754f50237339bca465",
       "cell": "s0B",
       "lay": "decorrelated_layout0",
       "task": 1,
@@ -181,6 +187,9 @@
     },
     {
       "f": "exp_s0B_t2_ep0.npz",
+      "horizon": "first",
+      "t_req": 8,
+      "cap_id": "d3145c15420cb0fcbe9a761ba06afffc998ed772408c4e754f50237339bca465",
       "cell": "s0B",
       "lay": "decorrelated_layout0",
       "task": 2,
@@ -209,6 +218,9 @@
     },
     {
       "f": "exp_s0B_t3_ep0.npz",
+      "horizon": "first",
+      "t_req": 8,
+      "cap_id": "d3145c15420cb0fcbe9a761ba06afffc998ed772408c4e754f50237339bca465",
       "cell": "s0B",
       "lay": "decorrelated_layout0",
       "task": 3,
@@ -237,6 +249,9 @@
     },
     {
       "f": "exp_s0B_t4_ep0.npz",
+      "horizon": "first",
+      "t_req": 8,
+      "cap_id": "d3145c15420cb0fcbe9a761ba06afffc998ed772408c4e754f50237339bca465",
       "cell": "s0B",
       "lay": "decorrelated_layout0",
       "task": 4,
@@ -265,6 +280,9 @@
     },
     {
       "f": "exp_s0B_t5_ep0.npz",
+      "horizon": "first",
+      "t_req": 8,
+      "cap_id": "d3145c15420cb0fcbe9a761ba06afffc998ed772408c4e754f50237339bca465",
       "cell": "s0B",
       "lay": "decorrelated_layout0",
       "task": 5,
@@ -293,6 +311,9 @@
     },
     {
       "f": "exp_s0B_t6_ep0.npz",
+      "horizon": "first",
+      "t_req": 8,
+      "cap_id": "d3145c15420cb0fcbe9a761ba06afffc998ed772408c4e754f50237339bca465",
       "cell": "s0B",
       "lay": "decorrelated_layout0",
       "task": 6,
@@ -321,6 +342,9 @@
     },
     {
       "f": "exp_s0B_t7_ep0.npz",
+      "horizon": "first",
+      "t_req": 8,
+      "cap_id": "d3145c15420cb0fcbe9a761ba06afffc998ed772408c4e754f50237339bca465",
       "cell": "s0B",
       "lay": "decorrelated_layout0",
       "task": 7,
@@ -349,6 +373,9 @@
     },
     {
       "f": "exp_s1A_t0_ep0.npz",
+      "horizon": "first",
+      "t_req": 8,
+      "cap_id": "d3145c15420cb0fcbe9a761ba06afffc998ed772408c4e754f50237339bca465",
       "cell": "s1A",
       "lay": "decorrelated_layout1",
       "task": 0,
@@ -377,6 +404,9 @@
     },
     {
       "f": "exp_s1A_t1_ep0.npz",
+      "horizon": "first",
+      "t_req": 8,
+      "cap_id": "d3145c15420cb0fcbe9a761ba06afffc998ed772408c4e754f50237339bca465",
       "cell": "s1A",
       "lay": "decorrelated_layout1",
       "task": 1,
@@ -405,6 +435,9 @@
     },
     {
       "f": "exp_s1A_t2_ep0.npz",
+      "horizon": "first",
+      "t_req": 8,
+      "cap_id": "d3145c15420cb0fcbe9a761ba06afffc998ed772408c4e754f50237339bca465",
       "cell": "s1A",
       "lay": "decorrelated_layout1",
       "task": 2,
@@ -433,6 +466,9 @@
     },
     {
       "f": "exp_s1A_t3_ep0.npz",
+      "horizon": "first",
+      "t_req": 8,
+      "cap_id": "d3145c15420cb0fcbe9a761ba06afffc998ed772408c4e754f50237339bca465",
       "cell": "s1A",
       "lay": "decorrelated_layout1",
       "task": 3,
@@ -461,6 +497,9 @@
     },
     {
       "f": "exp_s1A_t4_ep0.npz",
+      "horizon": "first",
+      "t_req": 8,
+      "cap_id": "d3145c15420cb0fcbe9a761ba06afffc998ed772408c4e754f50237339bca465",
       "cell": "s1A",
       "lay": "decorrelated_layout1",
       "task": 4,
@@ -489,6 +528,9 @@
     },
     {
       "f": "exp_s1A_t5_ep0.npz",
+      "horizon": "first",
+      "t_req": 8,
+      "cap_id": "d3145c15420cb0fcbe9a761ba06afffc998ed772408c4e754f50237339bca465",
       "cell": "s1A",
       "lay": "decorrelated_layout1",
       "task": 5,
@@ -517,6 +559,9 @@
     },
     {
       "f": "exp_s1A_t6_ep0.npz",
+      "horizon": "first",
+      "t_req": 8,
+      "cap_id": "d3145c15420cb0fcbe9a761ba06afffc998ed772408c4e754f50237339bca465",
       "cell": "s1A",
       "lay": "decorrelated_layout1",
       "task": 6,
@@ -545,6 +590,9 @@
     },
     {
       "f": "exp_s1A_t7_ep0.npz",
+      "horizon": "first",
+      "t_req": 8,
+      "cap_id": "d3145c15420cb0fcbe9a761ba06afffc998ed772408c4e754f50237339bca465",
       "cell": "s1A",
       "lay": "decorrelated_layout1",
       "task": 7,

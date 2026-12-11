@@ -9,26 +9,34 @@ PA=[-0.8839285969734192,-0.9375,-0.9375,-0.15000000596046448,-0.2903571426868438
 PB=[0.9375,0.8919642567634583,0.9375,0.17678570747375488,0.35035714507102966,0.1810714304447174,1.0]
 def act(xy,g=-1.0): return [float(xy[0]),float(xy[1]),0.0,0.0,0.0,0.0,g]
 def chunk(prefix_xy,post_xy,n=50,g=-1.0,post_g=None): return [act(prefix_xy,g) for _ in range(2)]+[act(post_xy,g if post_g is None else post_g) for _ in range(n-2)]
+def cid(t_req): return NW.capture_id(sidecar(t_req))
+def sidecar(t_req):
+    return dict(rgb=np.zeros((2,2,3),np.uint8),rgb2=np.zeros((2,2,3),np.uint8),rgb_prev=np.zeros((2,2,3),np.uint8),rgb2_prev=np.zeros((2,2,3),np.uint8),state=np.zeros(8,np.float32),state_prev=np.zeros(8,np.float32),rng_cpu=np.zeros(4,np.uint8),rng_cuda=np.zeros(0,np.uint8),t_req=t_req,i=2)
 def rec(kind,t_req=8):
     # kind: 'switch' | 'dup' | 'below' | 'wrong_window' | 'closure'. Every chunk carries a SLOTWARD queued prefix (chunk indices 0,1: A-query prefix toward B, B-query prefix toward A) and the
     # executable commands after it; the window is selected with the production namewin.select_window at i = t_arr - t_req = 2.
     uA,uB=[0.6,0.0],[0.0,0.6]; i=2; pre=[act([0.1,0.2]),act([0.1,0.1])]
-    if kind in ('switch','wrong_window'): cA=chunk(uB,uA); cB=chunk(uA,uB)
+    if kind in ('switch','wrong_window','fact_closes'): cA=chunk(uB,uA); cB=chunk(uA,uB)
     elif kind=='dup': cA=chunk(uB,[0.5,0.3]); cB=chunk(uA,[0.5,0.3])
     elif kind=='below': cA=chunk(uB,[0.001,0.0]); cB=chunk(uA,[0.0,0.001])
     elif kind=='closure':   # 3 directed pre-closure actions, then closure, then large OPPOSED commands that would flip the 8-action sum if they were counted
         cA=[act(uB)]*2+[act([0.2,0.0])]*3+[act([-1.0,0.0],1.0)]*45; cB=[act(uA)]*2+[act([0.0,0.2])]*3+[act([0.0,-1.0],1.0)]*45
+    if kind=='closefirst':   # both names command 0.6 planar toward their object AND closure from the first returned action; the FACTUAL action is pre-close (eligible)
+        cA=[act(uB)]*2+[act(uA,1.0)]*48; cB=[act(uA)]*2+[act(uB,1.0)]*48
     ii=0 if kind=='wrong_window' else i   # wrong_window = a runner that scores the queued actions
     wa=NW.select_window(cA,ii,8,50); wb=NW.select_window(cB,ii,8,50); f=NW.select_window(cB,i,8,50)
-    return dict(ang=90.0,disp_mm=50.0,t_req=t_req,t_arr=t_req+2,i=2,A='a_1',B='b_1',instr='B',swap='0',ee=[0.0,0.0],posA=[0.2,0.0],posB=[0.0,0.2],amin=PA,amax=PB,
+    if kind=='closefirst': f=NW.select_window(chunk(uA,uB),i,8,50)   # factual window: pre-close
+    if kind=='fact_closes': f=NW.select_window(chunk(uA,uB,post_g=1.0),i,8,50)   # the factual first executable action closes: not an eligible decision
+    return dict(ang=90.0,disp_mm=50.0,t_req=t_req,t_arr=t_req+2,i=2,A='a_1',B='b_1',instr='B',swap='0',ee=[0.0,0.0],posA=[0.2,0.0],posB=[0.0,0.2],amin=PA,amax=PB,cap_id=cid(t_req),
                 fact=f,replay=f,prefix=pre,executed=pre,t_plan_prev=0,t_plan=t_req,np_seeds=[7000,7001,7002,7003],qA=[wa]*4,qB=[wb]*4)
-def mk(d,cell,kinds,eps=5,tasks=range(10),replay_err=0.0,lastkinds=None,midkinds=None,drop2=None,nr_bad=None,pre_bad=None,replay_dim=0):
+def mk(d,cell,kinds,eps=5,tasks=range(10),replay_err=0.0,lastkinds=None,midkinds=None,drop2=None,nr_bad=None,pre_bad=None,replay_dim=0,replay_x=None):
     os.makedirs(d,exist_ok=True)
     for t in tasks:
         rows=[]
         for e in range(eps):
             k=kinds(t,e); r=rec(k)
             if replay_err: r['replay']=[[x+(replay_err if j==replay_dim else 0.0) for j,x in enumerate(row)] for row in r['fact']]
+            if replay_x: r['fact']=[list(row) for row in r['fact']]; r['fact'][0][0]=replay_x[0]; r['replay']=[list(row) for row in r['fact']]; r['replay'][0][0]=replay_x[1]   # same chunk, first x differs between factual and replay
             if pre_bad: r['executed']=[[x+0.2 for x in row] for row in r['prefix']]   # same queue length, DIFFERENT commands actually executed
             lk=(lastkinds or kinds)(t,e); rl=rec(lk,t_req=(8 if lastkinds is None else 24))
             if replay_err: rl['replay']=[[x+(replay_err if j==replay_dim else 0.0) for j,x in enumerate(row)] for row in rl['fact']]
@@ -41,11 +49,19 @@ def mk(d,cell,kinds,eps=5,tasks=range(10),replay_err=0.0,lastkinds=None,midkinds
                 ser.append(dict(k=2,t_req=16,t_arr=18,ang=90.0,disp_mm=60.0,eligible=not skip,first=False,rec=None if skip else rec(mk_,t_req=16)))
                 ser.append(dict(k=3,t_req=24,t_arr=26,ang=90.0,disp_mm=70.0,eligible=True,first=False,rec=rl))
             rows.append(dict(ep=e,ok=True,xinst=dict(swap=cell[1],instr=cell[2],first_lift=None),np=r,nr=nr,nl=rl,ser=ser,npx=dict(seen=3,max_ang=90.0)))
-            for pf in ('expL','exp'): np.savez(f'{d}/{pf}_{cell}_t{t}_ep{e}.npz',rgb=0,rgb2=0,rgb_prev=0,rgb2_prev=0,state=0,state_prev=0,ee=0,posA=0,posB=0,rng_cpu=0,rng_cuda=0,i=2,np_seeds=np.array([7000,7001,7002,7003]))
+            for pf,tq in (('expL',rl['t_req']),('exp',r['t_req'])): np.savez(f'{d}/{pf}_{cell}_t{t}_ep{e}.npz',ee=0,posA=0,posB=0,np_seeds=np.array([7000,7001,7002,7003]),cap_id=cid(tq),t_arr=tq+2,**sidecar(tq))
         json.dump(dict(args=dict(task=t,seed=9500,init0=60),rows=rows),open(f'{d}/hmu_{cell}_t{t}.json','w'))
-def expert(path,q0,q1,q80=None,q81=None,drop=None):
+def expert(path,q0,q1,q80=None,q81=None,drop=None,cap=None,mut=None):
     L=lambda q,q8:dict(qualifies=q,qualifies_8act=(q if q8 is None else q8),n_tasks=10,single_prompt_hit_H=[1.0,[1,1],10],paired_switch=[1.0,[1,1],10])
-    rows=[dict(cell=c,lay=l,task=t,ep=e) for c,l in (('s0B','decorrelated_layout0'),('s1A','decorrelated_layout1')) for t in range(10) for e in range(5) if not (drop and drop==(c,t,e))]
+    cap=cap or os.path.dirname(path); rows=[]
+    for c,l in (('s0B','decorrelated_layout0'),('s1A','decorrelated_layout1')):
+        for t in range(10):
+            fj=f'{cap}/hmu_{c}_t{t}.json'
+            if not os.path.exists(fj): continue
+            for rw in json.load(open(fj))['rows']:
+                for hz,k in (('first','np'),('last','nl')):
+                    if rw.get(k) and not (drop and drop==(c,t,rw['ep'])): rows.append(dict(cell=c,lay=l,task=t,ep=rw['ep'],horizon=hz,t_req=rw[k]['t_req'],cap_id=rw[k].get('cap_id'),i=rw[k]['i'],seeds=rw[k]['np_seeds']))
+    if mut: rows=mut(rows)
     json.dump(dict(res=dict(layouts=dict(decorrelated_layout0=L(q0,q80),decorrelated_layout1=L(q1,q81))),rows=rows),open(path,'w'))
 def run(name,cap,exp=None,done=True,expl='same'):
     o=f'{OUT}/{name}'; os.makedirs(o,exist_ok=True); cmd=['python3',FIN,'--cap',cap,'--out',o,'--done',f'{o}/finalize.done','--runs','synthetic','--require_expert','1']
@@ -74,7 +90,7 @@ check('expert gate not run','pending; no finalize.done (require_expert)',a.start
 expert(f'{c}/expert_fail.json',True,False); rc,done,s=run('expert_fail2',c,f'{c}/expert_fail.json')
 check('expert fails in layout1','layout1 action = open (horizon left open); layout0 unaffected',s['decision']['decorrelated_layout1']['action'].startswith('open: expert') and s['decision']['decorrelated_layout0']['action'].startswith('above'),s['decision']['decorrelated_layout1']['action'])
 c3=f'{OUT}/cap_missing_arm'; mk(c3,'s0B',lambda t,e:'switch'); rc,done,s=run('missing_arm',c3,f'{c}/expert.json')
-check('layout1 arm missing entirely','no finalize.done (rc 2); layout1 action = open: no eligible record',(not done) and rc==2 and s['decision']['decorrelated_layout1']['action'].startswith('open: no eligible'),f'rc={rc}, done={done}, {s["decision"]["decorrelated_layout1"]["action"]}')
+check('layout1 arm missing entirely','no finalize.done (rc 2); layout1 action = open (panel incomplete)',(not done) and rc==2 and s['decision']['decorrelated_layout1']['action'].startswith('open'),f'rc={rc}, done={done}, {s["decision"]["decorrelated_layout1"]["action"]}')
 c4=f'{OUT}/cap_partial'; mk(c4,'s0B',lambda t,e:'switch'); mk(c4,'s1A',lambda t,e:'switch',tasks=range(7)); rc,done,s=run('partial_arm',c4,f'{c}/expert.json')
 check('layout1 only 7 of 10 tasks captured','no finalize.done (rc 2)',(not done) and rc==2,f'rc={rc}, done={done}, complete_panel={s["layouts"]["decorrelated_layout1"]["complete_panel"]}')
 c5=f'{OUT}/cap_replay_bad'; mk(c5,'s0B',lambda t,e:'switch',replay_err=1e-3); mk(c5,'s1A',lambda t,e:'switch'); rc,done,s=run('replay_bad',c5,f'{c}/expert.json')
@@ -143,6 +159,9 @@ check('(8) layout0 task 9 replaced by a copy of task 8 (50 episode rows, wrong k
 c16=f'{OUT}/cap_seed'; mk(c16,'s0B',lambda t,e:'switch'); mk(c16,'s1A',lambda t,e:'switch')
 for fjs in _g.glob(f'{c16}/hmu_s1A_t0.json'): d_=json.load(open(fjs)); d_['args']['init0']=61; json.dump(d_,open(fjs,'w'))
 rc,done,s=run('wrong_reset',c16,f'{c}/expert.json')
+D1=s['decision']['decorrelated_layout1']; D0=s['decision']['decorrelated_layout0']
+check('(1) wrong-reset panel: every layout1 horizon verdict is open; layout0 verdict unaffected','layout1 action / action_8act / last_action / last_action_8act all start with "open: panel", estimate still reported; layout0 action above 0.50',
+      all(D1[k].startswith('open: panel') for k in ('action','action_8act','last_action','last_action_8act')) and D1['interval'] is not None and D0['action'].startswith('above'),f"{D1['action']} | {D0['action']}")
 check('(8) layout1 task 0 captured at resets 61-65 instead of 60-64','key set invalid (reset 60 missing, reset 65 extra: 1 missing, 1 extra), no finalize.done',(not done) and len(s['layouts']['decorrelated_layout1']['panel']['missing'])==1 and len(s['layouts']['decorrelated_layout1']['panel']['extra'])==1,f"missing={len(s['layouts']['decorrelated_layout1']['panel']['missing'])} extra={len(s['layouts']['decorrelated_layout1']['panel']['extra'])} done={done}")
 # (6) horizon trend keyed by decision index: tasks 0,1 have no eligible record at k=2 (but do at k=1 and 3)
 c17=f'{OUT}/cap_trend'; mk(c17,'s0B',lambda t,e:'switch',lastkinds=lambda t,e:'dup',drop2=lambda t,e:t<2); mk(c17,'s1A',lambda t,e:'switch'); expert(f'{c17}/expert.json',True,True)
@@ -172,12 +191,52 @@ def fake_server(port,log):
     th=threading.Thread(target=loop,daemon=True); th.start(); return srv,th
 c18=f'{OUT}/cap_expert'; mk(c18,'s0B',lambda t,e:'switch',tasks=range(8),eps=1); mk(c18,'s1A',lambda t,e:'switch',tasks=range(8),eps=1)
 for cell_ in ('s0B','s1A'):
-    for t_ in range(8): np.savez(f'{c18}/exp_{cell_}_t{t_}_ep0.npz',rgb=np.zeros((4,4,3),np.uint8),rgb2=np.zeros((4,4,3),np.uint8),state=np.zeros(8),A='a_1',B='b_1',ee=np.zeros(2),posA=np.array([0.2,0.0]),posB=np.array([0.0,0.2]),i=2,np_seeds=np.array([7000,7001,7002,7003]))
+    for t_ in range(8): np.savez(f'{c18}/exp_{cell_}_t{t_}_ep0.npz',A='a_1',B='b_1',ee=np.zeros(2),posA=np.array([0.2,0.0]),posB=np.array([0.0,0.2]),np_seeds=np.array([7000,7001,7002,7003]),cap_id=cid(8),t_arr=10,**sidecar(8))
 log=[]; srv,th=fake_server(10377,log); p=_sp.run(['python3',f'{HERE}/expert_gate.py',c18,c18,'10377','exp'],capture_output=True,text=True); srv.close(); open(f'{c18}/expert_gate.out','w').write(p.stdout+p.stderr)
 g=json.load(open(f'{c18}/expert_gate.json'))['res']['layouts']['decorrelated_layout0']; pairs=[(log[j],log[j+1]) for j in range(0,len(log),2)]
 shared=all(a[1]==b[1] and ' the a and ' in a[0] and ' the b and ' in b[0] for a,b in pairs) and len(log)==2*4*16
 check('(4) ExpertP gate through a fake pi0.5 server (slotward prefix at chunk indices 0,1; directed commands from index 2)','4 shared-noise draws per state, A and B queried with the same seed; scored from recorded index 2: single-prompt hit 1.0, switch 1.0, qualifies (8 tasks), 8-action qualifies; chunk index 0 would give 0',
       p.returncode==0 and shared and g['single_prompt_hit_H'][0]==1.0 and g['paired_switch'][0]==1.0 and g['qualifies'] and g['qualifies_8act'] and g['i_values']==[2],f"rc={p.returncode} shared_noise={shared} calls={len(log)} H={g['single_prompt_hit_H']} sw={g['paired_switch']} q={g['qualifies']} q8={g['qualifies_8act']} i={g['i_values']}")
+
+# --- fix round 4 (launch_2 issues 1-5)
+# (3) closure on the FIRST returned action: both names command 0.6 planar toward their object and closure; the first action is scored directly (switch 1), the chunk sum cut at closure is empty (switch 0)
+c19=f'{OUT}/cap_closefirst'; mk(c19,'s0B',lambda t,e:'closefirst'); mk(c19,'s1A',lambda t,e:'closefirst'); expert(f'{c19}/expert.json',True,True)
+rc,done,s=run('closefirst',c19,f'{c19}/expert.json'); L0=s['layouts']['decorrelated_layout0']
+check('(3) closure on the first returned action, 0.6 planar toward each named object (30 mm)','disp1 scores it directly: switch_1act 1.0; chunk sum cut at closure is empty: switch_8act 0.0; closure_truncated 1.0; no problems',
+      L0['switch_1act'][0]==1.0 and L0['switch_8act'][0]==0.0 and L0['closure_truncated_moving'][0]==1.0 and not s['problems'],f"1act={L0['switch_1act'][0]} 8act={L0['switch_8act'][0]} trunc={L0['closure_truncated_moving'][0]} problems={len(s['problems'])}")
+c20=f'{OUT}/cap_factclose'; mk(c20,'s0B',lambda t,e:'fact_closes'); mk(c20,'s1A',lambda t,e:'switch'); rc,done,s=run('factclose',c20,f'{c19}/expert.json')
+check('(3) factual first executable action closes the gripper (pre-close eligibility from the factual trajectory)','layout0 records rejected (eligible 0), no finalize.done',(not done) and s['layouts']['decorrelated_layout0']['n_eligible_record_ok']==0 and len(s['problems'])>0,f"eligible={s['layouts']['decorrelated_layout0']['n_eligible_record_ok']} done={done}")
+# (4) replay comparison in the controller-input space: production x bound 0.9375; factual 0.95 vs replay 0.99 are different controller commands (both clip to 1.0 only in the training-bound space)
+c21=f'{OUT}/cap_ctrlspace'; mk(c21,'s0B',lambda t,e:'switch',replay_x=(0.95,0.99)); mk(c21,'s1A',lambda t,e:'switch',replay_x=(1.2,1.5)); rc,done,s=run('ctrlspace',c21,f'{c}/expert.json')
+check('(4) replay pair above the training bound 0.9375 but inside the controller range (0.95 vs 0.99) in layout0; a pair above the controller clip (1.2 vs 1.5, both execute as 1.0) in layout1','layout0 records rejected (eligible 0, 4e-2 difference); layout1 accepted (all 50 eligible)',
+      s['layouts']['decorrelated_layout0']['n_eligible_record_ok']==0 and s['layouts']['decorrelated_layout1']['n_eligible_record_ok']==50 and not done,f"L0 eligible={s['layouts']['decorrelated_layout0']['n_eligible_record_ok']} L1 eligible={s['layouts']['decorrelated_layout1']['n_eligible_record_ok']}")
+# (2) expert rows tied to the learner decisions
+c22=f'{OUT}/cap_expmatch'; mk(c22,'s0B',lambda t,e:'switch',lastkinds=lambda t,e:'dup'); mk(c22,'s1A',lambda t,e:'switch'); expert(f'{c22}/expert.json',True,True)
+rc,done,s=run('expmatch_ok',c22,f'{c22}/expert.json'); okd=s['decision']['decorrelated_layout0']
+check('(2) matched expert rows (both horizons)','layout0 action above 0.50 and last_action below 0.50 (gates qualify); finalize.done',okd['action'].startswith('above') and okd['last_action'].startswith('below') and done,f"{okd['action']} | {okd['last_action']} done={done}")
+expert(f'{c22}/expert_firstasl.json',True,True,cap=c22,mut=lambda rows:[dict(x,t_req=8,cap_id=cid(8)) if x['horizon']=='last' else x for x in rows])
+rc,done,s=run('exp_first_as_last',c22,f'{c22}/expert.json',expl=f'{c22}/expert_firstasl.json'); d0=s['decision']['decorrelated_layout0']
+check('(2) first-decision expert gate (request time 8, its capture id) supplied as the last-horizon gate in layout0 (last decision at request time 24)','layout0 last_action pending (gate not counted), problem recorded, no finalize.done; first-horizon action unaffected; layout1 (first == last) unaffected',
+      d0['last_action'].startswith('pending') and d0['action'].startswith('above') and s['decision']['decorrelated_layout1']['last_action'].startswith('above') and not done,f"{d0['last_action']} | {d0['action']} done={done}")
+expert(f'{c22}/expert_dup.json',True,True,cap=c22,mut=lambda rows:rows+[dict(rows[0],hA=0)])
+rc,done,s=run('exp_dup',c22,f'{c22}/expert_dup.json',expl=f'{c22}/expert.json'); d0=s['decision']['decorrelated_layout0']
+check('(2) duplicate expert row for one layout0 first decision (rows 51 vs 50 decisions)','layout0 gate rejected: action pending, problem names the duplicate, no finalize.done',d0['action'].startswith('pending') and any('duplicates' in x and "'first'" in x for x in s['problems']) and not done,f"{d0['action']} done={done}")
+expert(f'{c22}/expert_seed.json',True,True,cap=c22,mut=lambda rows:[dict(x,seeds=[1,2,3,4]) if (x['cell']=='s1A' and x['horizon']=='first') else x for x in rows])
+rc,done,s=run('exp_seed',c22,f'{c22}/expert_seed.json',expl=f'{c22}/expert.json'); d1=s['decision']['decorrelated_layout1']
+check('(2) expert rows recorded with other noise seeds than the learner draws (layout1 first horizon)','layout1 action pending; layout0 above',d1['action'].startswith('pending') and s['decision']['decorrelated_layout0']['action'].startswith('above'),f"{d1['action']}")
+expert(f'{c22}/expert_idx.json',True,True,cap=c22,mut=lambda rows:[dict(x,i=0) if (x['cell']=='s1A' and x['horizon']=='first') else x for x in rows])
+rc,done,s=run('exp_idx',c22,f'{c22}/expert_idx.json',expl=f'{c22}/expert.json'); d1=s['decision']['decorrelated_layout1']
+check('(2) expert rows scored at executable index 0 instead of the recorded 2 (layout1 first horizon)','layout1 action pending',d1['action'].startswith('pending'),f"{d1['action']}")
+# a sidecar whose restored inputs differ from the record (capture id mismatch) rejects the record
+c23=f'{OUT}/cap_sidecar'; mk(c23,'s0B',lambda t,e:'switch'); mk(c23,'s1A',lambda t,e:'switch')
+for e_ in range(5): z_=dict(np.load(f'{c23}/exp_s0B_t0_ep{e_}.npz',allow_pickle=True)); z_['rgb']=np.ones((2,2,3),np.uint8); np.savez(f'{c23}/exp_s0B_t0_ep{e_}.npz',**z_)
+rc,done,s=run('sidecar_bad',c23,f'{c22}/expert.json'); L0=s['layouts']['decorrelated_layout0']
+check('(2) sidecar of task 0 (layout0) holds other restored inputs than its record (capture id recomputed)','task 0 records rejected (45 of 50 eligible), no finalize.done',L0['n_eligible_record_ok']==45 and not done,f"eligible={L0['n_eligible_record_ok']} done={done}")
+# (5) trend loss denominator: one captured episode with NO eligible decision (empty index map)
+c24=f'{OUT}/cap_trend_empty'; mk(c24,'s0B',lambda t,e:'switch',lastkinds=lambda t,e:'dup'); mk(c24,'s1A',lambda t,e:'switch')
+fj=f'{c24}/hmu_s0B_t9.json'; d_=json.load(open(fj)); r_=d_['rows'][4]; r_.update(np=None,nl=None,npx=dict(seen=0,max_ang=0.0),ser=[dict(k=0,t_req=0,t_arr=2,ang=0.0,disp_mm=0.0,eligible=False,first=False,rec=None)]); json.dump(d_,open(fj,'w'))
+rc,done,s=run('trend_empty',c24,f'{c22}/expert.json'); tr=s['layouts']['decorrelated_layout0']['horizon_trend_by_J']
+check('(5) 50 captured episodes, one entirely ineligible (no index map), 49 complete series','J=2 and J=3: 49 kept, 1 lost (denominator = 50 captured episodes)',tr['3']['n_episodes']==49 and tr['3']['n_lost']==1 and tr['2']['n_episodes']==49 and tr['2']['n_lost']==1,str({k:(v['n_episodes'],v['n_lost']) for k,v in tr.items()}))
 # --- score.py on the contrast per_unit
 p=subprocess.run(['python3','scripts/score.py','experiments/E-0020','--results',os.path.relpath(f'{OUT}/contrast','experiments/E-0020')],capture_output=True,text=True); open(f'{OUT}/contrast/score.out','w').write(p.stdout+p.stderr)
 print('| case | expected | actual | result |\n|---|---|---|---|'); print('\n'.join(lines)); print('ALL PASS:',ok_all); sys.exit(0 if ok_all else 1)

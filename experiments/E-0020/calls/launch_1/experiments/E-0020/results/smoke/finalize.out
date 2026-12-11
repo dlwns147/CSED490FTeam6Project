@@ -131,7 +131,8 @@
     0
    ],
    "decisions_per_episode": {
-    "4": 2
+    "3": 1,
+    "4": 1
    },
    "per_decision_index": {
     "1": {
@@ -150,7 +151,7 @@
      "mean_switch": 0.0
     },
     "4": {
-     "n_episodes": 2,
+     "n_episodes": 1,
      "n_tasks": 1,
      "mean_switch": 0.0
     }
@@ -207,8 +208,8 @@
       3,
       4
      ],
-     "n_episodes": 2,
-     "n_lost": 0,
+     "n_episodes": 1,
+     "n_lost": 1,
      "n_tasks": 1,
      "mean_switch_by_index": [
       0.0,
@@ -532,6 +533,7 @@
  },
  "decision": {
   "decorrelated_layout0": {
+   "panel_complete": true,
    "interval": [
     0.0,
     [
@@ -607,6 +609,7 @@
    "last_action_8act": "open: expert gate (last-decision 8-action) failed or not qualified"
   },
   "decorrelated_layout1": {
+   "panel_complete": false,
    "interval": [
     0.0,
     [
@@ -616,7 +619,7 @@
     1
    ],
    "expert_qualifies": false,
-   "action": "open: expert gate (first decision) failed or not qualified",
+   "action": "open: panel incomplete or invalid (wrong or missing task / reset / seed keys); estimates descriptive only",
    "interval_8act": [
     0.0,
     [
@@ -626,7 +629,7 @@
     1
    ],
    "expert_qualifies_8act": false,
-   "action_8act": "open: expert gate (8-action) failed or not qualified",
+   "action_8act": "open: panel incomplete or invalid (wrong or missing task / reset / seed keys); estimates descriptive only",
    "reset_interval_1act": [
     1.0,
     [
@@ -669,7 +672,7 @@
     1
    ],
    "last_expert_qualifies": false,
-   "last_action": "open: expert gate (last-decision) failed or not qualified",
+   "last_action": "open: panel incomplete or invalid (wrong or missing task / reset / seed keys); estimates descriptive only",
    "last_interval_8act": [
     0.0,
     [
@@ -679,7 +682,7 @@
     1
    ],
    "last_expert_qualifies_8act": false,
-   "last_action_8act": "open: expert gate (last-decision 8-action) failed or not qualified"
+   "last_action_8act": "open: panel incomplete or invalid (wrong or missing task / reset / seed keys); estimates descriptive only"
   }
  },
  "problems": [

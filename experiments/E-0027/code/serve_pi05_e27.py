@@ -36,7 +36,7 @@ while True:
         h=rd(c,4)
         if h is None: c.close(); break
         m=pickle.loads(rd(c,struct.unpack('!I',h)[0]))
-        if m.get('reset'): pol.reset(); out=dict(ok=True)
+        if m.get('reset'): pol.reset(); out=dict(ok=True,seed=m.get('seed'))
         elif m.get('feat'): out=dict(feat=pi05_feat(np.stack([m['images']['observation.images.image'],m['images']['observation.images.image2']])))
         # P-V2 (2026-11-26): velocity-level teacher queries (pi05_vel.py) and the action normalisation that defines their space
         elif m.get('vel'): t0=time.perf_counter(); out=teacher_vel(pol,pre,post,m,DEV); out['ms']=1e3*(time.perf_counter()-t0)
@@ -46,6 +46,9 @@ while True:
             b={k:torch.from_numpy(v).permute(2,0,1)[None].float().div(255) for k,v in m['images'].items()}
             b['observation.state']=torch.from_numpy(m['state'])[None]; b['task']=[m['task']]
             with torch.no_grad():
-                b=pre(b); pol.reset(); ch=pol.predict_action_chunk(b); acts=post(ch).float().cpu().numpy()[0]
-            out=dict(chunk=acts,ms=1e3*(time.perf_counter()-t0))
+                b=pre(b); pol.reset()
+                # E-0027: policy noise is a pure function of the request's (seed, step), from its own generator, so request order across the clients sharing this server cannot change it
+                g=torch.Generator(device='cpu'); g.manual_seed(int(m['seed'])*100003+int(m['step'])); nz=torch.randn((1,pol.config.chunk_size,pol.config.max_action_dim),generator=g,dtype=torch.float32).to(DEV)
+                ch=pol.predict_action_chunk(b,noise=nz); acts=post(ch).float().cpu().numpy()[0]
+            out=dict(chunk=acts,ms=1e3*(time.perf_counter()-t0),seed=m['seed'],step=m['step'])
         b_=pickle.dumps(out); c.sendall(struct.pack('!I',len(b_))+b_)

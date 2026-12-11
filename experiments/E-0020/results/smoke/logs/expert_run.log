@@ -1,12 +1,12 @@
-START 1797027518 46b9340cfd1f GPUS=4,5
+START 1797028404 46b9340cfd1f GPUS=4,5
 sidecar states: 3
 decorrelated_layout0 (s0B): expert single-prompt hit H=[0.5, [0.5, 0.5], 1]  paired switch=[0.0, [0.0, 0.0], 1]  (8-act H=[1.0, [1.0, 1.0], 1] switch=[1.0, [1.0, 1.0], 1])  tasks=1  QUALIFIES=False (8-act False)
 decorrelated_layout1 (s1A): expert single-prompt hit H=[0.625, [0.625, 0.625], 1]  paired switch=[0.25, [0.25, 0.25], 1]  (8-act H=[1.0, [1.0, 1.0], 1] switch=[1.0, [1.0, 1.0], 1])  tasks=1  QUALIFIES=False (8-act False)
 EXPERT HORIZON QUALIFIES (both layouts): False
 wrote experiments/E-0020/results/smoke/expert_gate.json
 sidecar states: 3
-decorrelated_layout0 (s0B): expert single-prompt hit H=[0.25, [0.25, 0.25], 1]  paired switch=[0.125, [0.125, 0.125], 1]  (8-act H=[0.25, [0.25, 0.25], 1] switch=[0.125, [0.125, 0.125], 1])  tasks=1  QUALIFIES=False (8-act False)
+decorrelated_layout0 (s0B): expert single-prompt hit H=[0.5625, [0.5625, 0.5625], 1]  paired switch=[0.125, [0.125, 0.125], 1]  (8-act H=[0.5, [0.5, 0.5], 1] switch=[0.125, [0.125, 0.125], 1])  tasks=1  QUALIFIES=False (8-act False)
 decorrelated_layout1 (s1A): expert single-prompt hit H=[0.0, [0.0, 0.0], 1]  paired switch=[0.0, [0.0, 0.0], 1]  (8-act H=[0.0, [0.0, 0.0], 1] switch=[0.0, [0.0, 0.0], 1])  tasks=1  QUALIFIES=False (8-act False)
 EXPERT HORIZON QUALIFIES (both layouts): False
 wrote experiments/E-0020/results/smoke/expert_gate_last.json
-EXIT 0 1797027624
+EXIT 0 1797028517

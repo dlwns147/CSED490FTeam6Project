@@ -357,6 +357,7 @@
  },
  "decision": {
   "decorrelated_layout0": {
+   "panel_complete": true,
    "interval": [
     1.0,
     [
@@ -432,6 +433,7 @@
    "last_action_8act": "above 0.50: record majority steering at the last pre-close decision"
   },
   "decorrelated_layout1": {
+   "panel_complete": false,
    "interval": [
     1.0,
     [
@@ -441,7 +443,7 @@
     10
    ],
    "expert_qualifies": true,
-   "action": "above 0.50: record majority steering (C-0025)",
+   "action": "open: panel incomplete or invalid (wrong or missing task / reset / seed keys); estimates descriptive only",
    "interval_8act": [
     1.0,
     [
@@ -451,7 +453,7 @@
     10
    ],
    "expert_qualifies_8act": true,
-   "action_8act": "above 0.50: record majority steering",
+   "action_8act": "open: panel incomplete or invalid (wrong or missing task / reset / seed keys); estimates descriptive only",
    "reset_interval_1act": [
     1.0,
     [
@@ -494,7 +496,7 @@
     10
    ],
    "last_expert_qualifies": true,
-   "last_action": "above 0.50: record majority steering at the last pre-close decision",
+   "last_action": "open: panel incomplete or invalid (wrong or missing task / reset / seed keys); estimates descriptive only",
    "last_interval_8act": [
     1.0,
     [
@@ -504,7 +506,7 @@
     10
    ],
    "last_expert_qualifies_8act": true,
-   "last_action_8act": "above 0.50: record majority steering at the last pre-close decision"
+   "last_action_8act": "open: panel incomplete or invalid (wrong or missing task / reset / seed keys); estimates descriptive only"
   }
  },
  "problems": [

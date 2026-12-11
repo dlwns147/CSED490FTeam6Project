@@ -97,7 +97,11 @@ def main():
                 tgt = p['tr'][0][1:4] == q['tr'][0][1:4] and p['z0'] == q['z0'] and p['target'] == q['target']
                 diff = max(abs(x - y) for x, y in zip(p['tr'][0][4:7], q['tr'][0][4:7])) > 1e-3
                 sp, sq = p.get('scene0'), q.get('scene0')
-                if sp and sq: scene = 'equal' if sp.get('nonrobot_bodies_sha') == sq.get('nonrobot_bodies_sha') and sp.get('nonrobot_qpos_sha') == sq.get('nonrobot_qpos_sha') else 'differs'
+                # every digest (non-robot bodies, non-robot qpos, effective lighting + camera config read from the sim model at reset) must be present
+                # (a non-empty string) on BOTH sides; equal absent values never count as equal
+                DIG = ('nonrobot_bodies_sha', 'nonrobot_qpos_sha', 'light_sha')
+                have = lambda d: bool(d) and all(isinstance(d.get(k), str) and d.get(k) for k in DIG)
+                if have(sp) and have(sq): scene = 'equal' if all(sp[k] == sq[k] for k in DIG) else 'differs'
                 else: scene = 'unrecorded'
                 good = instr and argsame and tgt and diff and scene == 'equal'
                 ok = ok and good

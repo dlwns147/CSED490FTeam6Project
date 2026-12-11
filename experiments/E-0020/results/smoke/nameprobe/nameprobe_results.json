@@ -3,10 +3,17 @@
     "pass": true,
     "detail": [
       [
-        "opposed_directed->switch",
+        "prefix_conflict+opposed_post_prefix->switch",
         1.0,
         1.0,
         1.0,
+        true
+      ],
+      [
+        "queued_action_scored->no_switch (sensitivity)",
+        0.0,
+        0.0,
+        0.0,
         true
       ],
       [
@@ -21,6 +28,34 @@
         0.0,
         null,
         0.0,
+        true
+      ],
+      [
+        "controller_clip_scale_env_units(1.7->50mm)",
+        50.0,
+        null,
+        1.0,
+        true
+      ],
+      [
+        "closure_cutoff(3 of 8 actions)",
+        30.000000000000007,
+        null,
+        1.0,
+        true
+      ],
+      [
+        "closure_on_first_action: disp1 scores it (switch 1), chunk sum cut at closure (0)",
+        1.0,
+        1.0,
+        1.0,
+        true
+      ],
+      [
+        "production_bounds: env 0.6 -> 30.0 mm (legacy transform 31.5 mm)",
+        30.0,
+        31.495186079586116,
+        1.0,
         true
       ]
     ]
@@ -59,7 +94,7 @@
         ],
         1
       ],
-      "mean_commanded_mm": 42.67,
+      "mean_commanded_mm": 40.71,
       "mean_bearing_deg": 86.1,
       "per_noise_seed_switch": [
         0.0,
@@ -101,7 +136,7 @@
         ],
         1
       ],
-      "mean_commanded_mm": 36.13,
+      "mean_commanded_mm": 34.59,
       "mean_bearing_deg": 59.1,
       "per_noise_seed_switch": [
         0.0,
