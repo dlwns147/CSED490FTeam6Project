@@ -7,3 +7,4 @@
 {"run_id": "E-0027-smoke4", "event": "end", "status": "done", "rc": 0, "start": 1797024522, "end": 1797026402, "from": "log"}
 {"run_id": "E-0027-smoke-repro", "exp": "E-0027", "event": "launch", "launched": "2026-12-12T07:00:06+09:00", "where": "ssh:gs02-gs09", "host": "gs09", "gpus": 1, "gpu_ids": "7", "gpu_type": "RTX3090", "log": "experiments/E-0027/results/smoke/repro.log", "cmd": "bash experiments/E-0027/code/repro_run.sh", "code_rev": "exec_2c", "status": "running"}
 {"run_id": "E-0027-smoke-repro", "event": "submitted", "pid": 47535, "host": "gs09"}
+{"run_id": "E-0027-smoke-repro", "event": "end", "status": "done", "rc": 0, "start": 1797026409, "end": 1797026785, "from": "log"}

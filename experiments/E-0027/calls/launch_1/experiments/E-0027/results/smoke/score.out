@@ -1,0 +1,11 @@
+{
+ "verdict": "none",
+ "problems": [],
+ "notes": [],
+ "units_short": {},
+ "units_required": 0,
+ "checks": [],
+ "prereg_sha256": "2405203d2effa45d99d352354ec4d26dafab4807bddd983304bebfcac8920851",
+ "lock_ok": true,
+ "source": "results/smoke/per_unit.jsonl"
+}

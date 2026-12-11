@@ -1,0 +1,8 @@
+PASS a planted discordant cells | expected 5 | actual 5
+PASS a teacher_failure_rate_on_board_failures | expected 0.5 | actual 0.5
+PASS a teacher_nominal_failure_rate | expected 0.0 | actual 0.0
+PASS b permuted outcome: rate shifts by -1/10 (a failing BCall cell now succeeds) | expected 0.4 | actual 0.4
+PASS c missing nom draw: exit code 1, no finalize.done | expected 1, absent | actual 1, absent
+PASS d complete panel: exit 0, finalize.done present | expected 0, present | actual 0, present
+PASS e broken pair excluded | expected [412], 29 cells, no done | actual [412], 29 cells
+ALL PASS

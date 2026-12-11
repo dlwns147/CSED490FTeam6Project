@@ -1,1 +1,6 @@
 START 1797026409 GPUS=7
+[22:01:22] server ready port 10738 cuda:7 (71s)
+[22:03:58]   pert t270 n0: ok 156s
+[22:06:24]   pert t412 n0: ok 302s
+[22:06:24] done 2 jobs, 0 failed []
+EXIT 0 1797026785

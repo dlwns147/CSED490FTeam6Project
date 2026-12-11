@@ -1,27 +1,31 @@
-status: blocked        # running | smoke_pending | ready | done | failed | infeasible | blocked
+status: ready        # code hash c6a5180a5b9e303b6c190df1e8719246ed5b3950b0ee46b5ea9ae7cd5ba230d1
 
 # Report E-0027
 <!-- Created at the start of the executor call and updated at every milestone; the PI reads only this page. -->
 
 ## Milestones
-- [x] code written (code/run_teacher.py, sync_gs09.sh, pull_gs09.sh, smoke_run.sh); launch.sh / finalize.* / manifest not written (blocked)
-- [ ] sanity test (result)
-- [ ] smoke through the production scorer (1-2 units; per_unit.jsonl written; score.py runs)
+- [x] code written (run_teacher.py, serve_pi05_e27.py, finalize.py/.sh, launch.sh, test_finalize.py, repro_*, sync/pull)
+- [x] sanity tests (smoke.md)
+- [x] smoke through finalize.sh + score.py (per_unit.jsonl written; score.py runs, no problems)
 - [ ] full run launched (run ids in jobs.jsonl)
-- [ ] done (results/per_unit.jsonl complete; `python scripts/score.py` output saved as verdict.json)
+- [ ] done
 
 ## Against published work
 <!-- PI, at close, from the audit's `published` lines: published vs our value, difference and tolerance,
 reproduction status; for settings that cannot be compared, the difference and the claim still open -->
 
-## Status: blocked before smoke
-- **g360 is complete**: 210/210 rollouts + `g360.done` (2026-12-02 04:07 UTC) under /SSD/dl_imp_vla/rt/g360 on gs09; 1 draw per cell (seed 5000, init0 0, E5 d0 sync), not 3. Robot-init subset copied to results/ref/g360 (30/30 valid). Teacher fails 5/30 perturbed cells (412,431,432,551,562); 4 of the 10 g339 board failures (412,431,432,562) in that single draw. Perturbed arm therefore needs draws 1,2 (new); nominal arm 3 draws (new): 150 rollouts planned, code written for exactly these.
-- **Failing step**: smoke on gs09 GPU 7 (cells 412, 270): `serve_pi05.py` dies at start, `ValueError ... tokenizer_processor ... Repo id must be in the form ...` (evidence: results/smoke/logs/serve_10737.log, results/smoke/smoke.log). Cause: the tokenizer dir `/SSD/huggingface/local/paligemma-tokenizer` (hard-coded in baselines/serve_pi05.py) does not exist on gs09; `/SSD/huggingface/local` is absent. pi0.5 weights themselves are staged (/SSD/huggingface/lerobot/pi05_libero_finetuned). The Hub copy google/paligemma-3b-pt-224 is gated (HTTP 401 from gs09, no token).
-- **What unblocks**: copy `paligemma-tokenizer` (from gs11 /SSD/huggingface/local/ or wherever it was staged; same for the Slurm asset copy under /data-store1/leesangjun/dl_imp_vla/ssd/huggingface/local/) to gs09 /SSD/huggingface/local/paligemma-tokenizer. Then rerun: `bash experiments/E-0027/code/sync_gs09.sh; ssh gs02-gs09 'docker exec dlimp bash -lc "cd /NAS/SJ/POSTECH/dl_imp/project; bash experiments/E-0027/code/smoke_run.sh"'`.
-- Slurm: /data-store1/leesangjun/dl_imp_vla/img/ is empty (image not built yet), so launch.sh for Slurm cannot be tested either.
-- Also still to write after unblocking: finalize.py/sh (per_unit with majority-failure per cell, correlation from E-0024 BCall nominal+perturbed pairs, g338 cross-check), manifest.md, launch.sh (2 Slurm jobs, 1 GPU each, 15 cells each).
+## Status: ready (smoke passed; full run not launched)
+- Code hash c6a5180a5b9e303b6c190df1e8719246ed5b3950b0ee46b5ea9ae7cd5ba230d1. Smoke: results/smoke/smoke.md (sanity a, b, e PASS; known-answer contrast PASS; g360 reproduction: outcome identical on both cells, trace not bit-identical; c checkpoint hash recorded, no source record to compare with: NOT VERIFIED; score.py: verdict none, problems [] because the prereg rows have no `role`).
+- Full run = `bash experiments/E-0027/code/launch.sh` (2 detached jobs on gs09 GPUs 6, 7; 150 rollouts: pert draws 1,2 + nom draws 0,1,2 for 30 cells; draw 0 pert = g360), then `bash experiments/E-0027/code/finalize.sh` and `python scripts/score.py experiments/E-0027 --out experiments/E-0027/verdict.json`. Estimate: ~320-390 s per rollout at 3 clients per GPU -> ~75 rollouts/GPU ≈ 2.5-3 h wall per GPU (≈ 5-6 GPU-h of the 8 cap) plus ~10 min first-request compile. gs09 GPUs 6 and 7 were idle at the check (watch.py --lanes); recheck before launching. Slurm path not prepared (image absent).
+- Smoke facts: perturbed 412 (BCall failure) draws: g360 fail, n1 success, n2 success; 270 3/3 success. Nominal 412 0/3 (post_lift failures), 270 2/3. Outcomes of 412 differ by arm opposite to the C-0043 direction in this single cell (nominal worse than perturbed); 2 cells only, no inference.
+- Correlation metric (primary 2) is computed only with `finalize.py --bcall-nom FILE` ({cell: BCall nominal success rate}); E-0024 full panel is not available, so the full run records it as `deferred` (prereg decision row).
+- Findings during the call: serve_pi05.py needs /SSD/dl_imp_vla/turbo_ft/pi05feat_spatial.npz (absent on gs09, unused by the teacher): code/serve_pi05_e27.py is a copy that skips that load (the only difference).
+
+## Milestones (update)
+- [x] code, launch.sh, finalize.sh/.py, test_finalize.py, repro_*; [x] sanity tests; [x] smoke through finalize + score.py; [ ] full run; [ ] done
 
 ## Calls
+- 2026-12-12 · exec_2: smoke on gs09 GPU 7 (10 rollouts + g360 draw-0 repro), wrote finalize.py/.sh, launch.sh, test_finalize.py, repro_*.{py,sh}, serve_pi05_e27.py, manifest.md, smoke.md; status ready · experiments/E-0027/{report.md, jobs.jsonl, code/*, results/smoke/*}; nothing outside E-0027 changed (gs09 checkout /NAS/.../E-0027 synced)
 - 2026-12-12 · exec_1: read prereg, checked g360, wrote the runner, smoke failed on the missing tokenizer, no GPU job completed, nothing launched · experiments/E-0027/{report.md, code/*, results/ref/, results/smoke/}; no files outside E-0027 changed
 <!-- one line per executor call: date · what it did · files changed -->
 
@@ -35,5 +39,5 @@ arm (a win, a loss) with their signals -->
 ## Problems / what a fix round needs
 
 ## Cleanup
-- Left on purpose: results/ref (g339/g360/g338 Robot-init reference JSONs, small), results/smoke logs (failure evidence). Smoke server process exited on its own; no processes left on gs09. Background find task stopped.
+- Deleted: code/__pycache__. Smoke leftovers on gs09 under the checkout experiments/E-0027/results/smoke (same as local copy, a few MB). No E-0027 processes left on gs09 (pgrep empty). Left on purpose: results/ref (g339/g360/g338 Robot-init reference JSONs, small), results/smoke logs (failure evidence). Smoke server process exited on its own; no processes left on gs09. Background find task stopped.
 <!-- deleted (paths, size); left on purpose (path, why) -->
