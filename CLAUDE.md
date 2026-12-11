@@ -51,5 +51,5 @@ it is in every turn. State goes to RESEARCH.md, procedure to PROCESS.md. -->
 Hourly: pull the template clone; HEAD newer than `Kit:` -> follow the clone's UPGRADING.md, rebuild this file.
 <!-- project:kit -->
 - Kit: 563c2e4
-- Template clone: /NAS/SJ/ai-research-loop-kit
+- Template clone: /NAS/SJ/ai-research-loop-template
 <!-- /project:kit -->

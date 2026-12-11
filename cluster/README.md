@@ -6,8 +6,8 @@ State lives in `RESEARCH.md` (Now / Queue), `process/directives.md` and `decisio
 ## 1. Checkout + kit (once)
 ```bash
 git clone git@github.com:dlwns147/CSED490FTeam6Project.git project && cd project
-git clone git@github.com:dlwns147/ai-research-loop-template.git ../ai-research-loop-kit   # private
-bash cluster/bootstrap.sh ../ai-research-loop-kit     # copies kit (git-ignored), applies site override, installs hook
+git clone git@github.com:dlwns147/ai-research-loop-template.git ../ai-research-loop-template   # private
+bash cluster/bootstrap.sh ../ai-research-loop-template     # copies kit (git-ignored), applies site override, installs hook
 ```
 Then edit the `project:site` block of `CLAUDE.md`:
 - Project root
