@@ -1,4 +1,4 @@
-# E-0024 smoke manifest (code hash d416873aca3ebda4a6af939b9a76b7a2221ed8bf066785568e24de5a7da877d6)
+# E-0024 smoke manifest (code hash 62b6948daadd1244f9cc2f8e02fb7fbabd5f01c7d8714912d783d985038d3fad)
 Prereg has no `role: win|kill` rows (all four rows are claim predictions): score.py returns verdict "none", checks []. The registered quantities and where they are computed:
 | quantity (prereg) | computed at | scorer / units / split | smoke rows |
 |---|---|---|---|
@@ -12,3 +12,4 @@ Launch: code/launch.sh -> run_panel.py --gpus 0,1,2,3 on gs09 (code/rt_run_e24.s
 Fix round 2 additions: tr3 logging rt_eval_e24.py:489-500 (scene0/ctrl), :833-840 (per-step), :1031-1042 (post-step goal, contacts); strict validation run_panel.py:30; two-direction discordance score.py:196 -> metrics.json discordance_by_base_task; pair eligibility finalize.py:33 -> pair_check.jsonl; legacy comparison code/legacy_compare.py (run by finalize.sh) -> results/legacy_compare.json. Legacy gs11 rollouts (15 valid + 1 invalid) moved to results/legacy_gs11/rollouts.
 
 Fix round 3 (launch_2 issues): (1) run_panel.py:39 trace_status (timestamps, execution indices, required tr3 fields vs episode length; early termination valid, opening inconclusive via finalize.py opening branch); (2) smoke_check.py:12 window now includes the row after the 8th execution (its obs_sha is the post-step observation); (3) finalize.py:33/43 start_across_draws + pair_check; (4) finalize.sh (set -euo pipefail, separate commands; env overrides FIN_* used by the planted test and the smoke run). Smoke: code/smoke.sh (pair 270, draws 0,1). Finalize on smoke: FIN_SKIP_PULL=1 FIN_ROLL=results/smoke/rollouts FIN_OUT=results/smoke FIN_ARGS='--tasks 270 --ns 0,1' bash code/finalize.sh (finalize_sh.out).
+Fix round 4 (launch_3): run_panel.py:39 trace_status now checks r['t'] (tr, tr2 == t; tr3 == min(t, 40)); code hash 62b6948daadd1244f9cc2f8e02fb7fbabd5f01c7d8714912d783d985038d3fad.

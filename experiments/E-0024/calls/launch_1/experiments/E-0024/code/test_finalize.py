@@ -22,6 +22,7 @@ def mk(d, arm, t, n, ok, short, base='X', scene='s0', args_over=None, empty=Fals
     act = lambda t: a[t - 2][0] if 2 <= t < 2 + k else 0.0
     r['tr'] = [row[:] for row in r['tr'][:2]] + r['tr'][2:]
     r['tr'] = r['tr'][:nsteps]
+    r['t'] = len(r['tr'])   # recorded episode length = saved steps (trace_status checks it)
     r['tr2'] = [[t] + [0.0] * 7 + [0.5] * 7 + [80] + [act(t), 0, 0, 0, 0, 0, -1.0] for t in range(len(r['tr']))]
     r['tr3'] = [] if empty else [dict(t=t, t_plan=(None if t < 2 else 0), i=(None if t < 2 else t), acts=max(0, min(t - 1, k)), holds=min(t, 2),
                 raw=[act(t), 0, 0, 0, 0, 0, -1], clip=[act(t), 0, 0, 0, 0, 0, -1],
@@ -113,6 +114,8 @@ if __name__ == '__main__':
         def tr2ts(r): r['tr2'][3][0] = 7
         for nm, fn in (('timestamp', ts), ('no robot_contacts', nocon), ('no clip', noclip), ('bad ee_post', noee), ('acts jump', jump),
                        ('exec index', idx), ('tr3 shorter than episode', short3), ('tr2 timestamp', tr2ts)): bad(nm, fn)
+        def t80(r): r['t'] = 80
+        bad('recorded t=80 but 6 saved steps', t80, nsteps=6)                    # same traces, longer recorded episode: truncated rollout rejected
         mk(roll, 'pert', 2, 1, False, True, 'A', nsteps=6)                       # early termination: 6 valid steps, 4 executed < 8
         assert RP.out_ok(P, 2, 'pert', 1)
         rr = run(roll, f'{tmp}/oe', '1,2,3,4'); assert rr.returncode == 0, rr.stdout + rr.stderr
@@ -120,7 +123,7 @@ if __name__ == '__main__':
         x = [o for o in oo if o['task'] == 2 and o['arm'] == 'pert' and o['noise'] == 1][0]
         assert x['opening'].get('inconclusive') and x['ok'] is False
         assert any(json.loads(l)['unit'] == '2' and json.loads(l)['metric'] == 'placement_success' for l in open(f'{tmp}/oe/per_unit.jsonl'))
-        print('PLANTED (1): 8 corrupted traces (timestamp, missing robot_contacts / clip, bad ee_post, acts jump, exec index, short tr3, tr2 timestamp) -> out_ok False and finalize exit 1, no finalize.done; genuine early termination (6 steps) -> valid, placement kept, opening inconclusive (expected = actual)')
+        print('PLANTED (1): 8 corrupted traces (timestamp, missing robot_contacts / clip, bad ee_post, acts jump, exec index, short tr3, tr2 timestamp) -> out_ok False and finalize exit 1, no finalize.done; truncated rollout (6 saved steps, recorded t=80) -> out_ok False and finalize exit 1; genuine early termination (6 steps, t=6) -> valid, placement kept, opening inconclusive (expected = actual)')
         mk(roll, 'pert', 2, 1, False, True, 'A')
         # (3) a reset that changes between draws: pert arm in cell 2 draw 1 has another scene hash / other first observation
         mk(roll, 'pert', 2, 1, False, True, 'A', scene='s_drift')

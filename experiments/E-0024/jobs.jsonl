@@ -7,3 +7,6 @@
 {"run_id": "E-0024-smoke4", "status": "done", "rc": 0}
 {"run_id": "E-0024-smoke5", "exp": "E-0024", "event": "launch", "launched": "2026-12-12T06:21:04", "where": "ssh:gs09", "host": "gs09", "gpus": 3, "gpu_ids": "0,2,3", "gpu_type": "RTX3090", "log": "experiments/E-0024/results/smoke/smoke.log", "cmd": "bash experiments/E-0024/code/smoke.sh", "status": "running"}
 {"run_id": "E-0024-smoke5", "status": "done", "rc": 0, "start": 1797024064, "end": 1797024215}
+{"run_id": "E-0024-panel-gs09", "exp": "E-0024", "event": "launch", "launched": "2026-12-12T06:27:51", "where": "ssh:gs09", "host": "gs09", "gpus": 4, "gpu_ids": "0,1,2,3", "gpu_type": "RTX3090", "log": "experiments/E-0024/results/logs/E-0024-panel-gs09.log", "cmd": "python3 experiments/E-0024/code/run_panel.py --gpus 0,1,2,3", "code_rev": "62b6948daadd", "status": "running"}
+{"run_id": "E-0024-panel-gs09", "event": "submitted", "host": "gs09", "pid": 27155}
+{"run_id": "E-0024-panel-gs09", "event": "note", "done_file": "gs09:/NAS/SJ/POSTECH/dl_imp/project/experiments/E-0024/results/panel.done.*", "note": "end line is written to the gs09 run checkout jobs.jsonl; copy it here at the end"}
