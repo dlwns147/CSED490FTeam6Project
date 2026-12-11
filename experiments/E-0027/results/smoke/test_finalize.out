@@ -11,6 +11,8 @@ PASS f3 full verified panel -> 30 cells, rc 0, finalize.done | expected 30 cells
 PASS g instruction differs on one pair cell -> excluded | expected [303] | actual [303]
 PASS g2 lighting/view/initstate text differs -> excluded | expected [312] | actual [312]
 PASS g3 non-robot scene sha differs on every cell -> all excluded | expected 30 unverified | actual 30
+PASS g4 lighting-only mismatch, same description -> all excluded | expected 30 unverified | actual 30
+PASS g5 light digest missing on both sides -> all excluded | expected 30 unverified | actual 30
 PASS h missing g339 record: labelled missing, not success; incomplete, rc 1, no done | expected ['missing'], g339_missing [cell] | actual ['missing'], [270]
 PASS h2 missing g338 record: incomplete, rc 1, no done | expected g338_missing [cell] | actual [291]
 PASS i signed teacher penalty (nominal - perturbed) per cell: +1 on planted cells, 0 elsewhere | expected True | actual True

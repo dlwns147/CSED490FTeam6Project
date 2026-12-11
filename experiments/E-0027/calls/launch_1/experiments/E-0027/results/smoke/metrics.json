@@ -48,13 +48,13 @@
  "stage_counts": {
   "pert": {
    "none": 4,
-   "pre_lift": 2,
-   "post_lift": 0
+   "pre_lift": 1,
+   "post_lift": 1
   },
   "nom": {
-   "none": 3,
-   "pre_lift": 1,
-   "post_lift": 2
+   "none": 2,
+   "pre_lift": 0,
+   "post_lift": 4
   }
  },
  "per_cell": {
@@ -70,7 +70,7 @@
     "stages": [
      "none",
      "pre_lift",
-     "pre_lift"
+     "post_lift"
     ]
    },
    "nom": {
@@ -82,7 +82,7 @@
     "succ_rate": 0.0,
     "maj_fail": 1,
     "stages": [
-     "pre_lift",
+     "post_lift",
      "post_lift",
      "post_lift"
     ]
@@ -113,17 +113,17 @@
     "ok": [
      true,
      true,
-     true
+     false
     ],
-    "succ_rate": 1.0,
+    "succ_rate": 0.6666666666666666,
     "maj_fail": 0,
     "stages": [
      "none",
      "none",
-     "none"
+     "post_lift"
     ]
    },
-   "teacher_pose_penalty": 0.0,
+   "teacher_pose_penalty": -0.33333333333333337,
    "bcall_g339_ok": true,
    "bcall_g338_ok": true,
    "bcall_g339_stage": "none",

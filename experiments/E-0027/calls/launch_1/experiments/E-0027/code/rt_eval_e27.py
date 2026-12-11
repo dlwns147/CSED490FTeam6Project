@@ -342,7 +342,7 @@ class RemoteP:  # --policy remote: a baseline policy served from its own environ
     # receives an (H, 7) action chunk in the environment's action units. Each episode starts with a reset message.
     H=16
     def __init__(s):
-        import socket; s.c=socket.create_connection(('127.0.0.1',A.rport)); s.c.setsockopt(socket.IPPROTO_TCP,socket.TCP_NODELAY,1); s.ep=None
+        import socket; s.c=socket.create_connection(('127.0.0.1',A.rport)); s.c.setsockopt(socket.IPPROTO_TCP,socket.TCP_NODELAY,1); s.ep=None; s.n=0
     def _io(s,msg):
         import pickle,struct
         b=pickle.dumps(msg); s.c.sendall(struct.pack('!I',len(b))+b); n=struct.unpack('!I',s._rd(4))[0]; return pickle.loads(s._rd(n))
@@ -353,12 +353,13 @@ class RemoteP:  # --policy remote: a baseline policy served from its own environ
             if not d: raise ConnectionError('remote policy closed the connection')
             b+=d
         return bytes(b)
+    def _seed(s): return int(A.seed+ep+1000003*A.noise_seed)  # E-0027: rollout noise seed sent with every request; the server derives its noise from (seed, step)
     def plan(s,o1,o0,f=None,pre_a=None,ref=None):
-        if s.ep!=ep: s._io(dict(reset=True,task=desc)); s.ep=ep
+        if s.ep!=ep: s._io(dict(reset=True,task=desc,seed=s._seed(),step=-1)); s.ep=ep; s.n=0
         # --lab_camfx 1 (non-privileged teacher control, 2026-11-24): the labelling teacher sees the same camera-degraded frames as the student
         fx_=(lambda x:camfx(x.float())) if (getattr(s,'fx',False)) else (lambda x:x)
         img={k:(fx_(o1[k])[0].permute(1,2,0).numpy()*255).round().clip(0,255).astype(np.uint8) for k in ('observation.images.image','observation.images.image2')}
-        r=s._io(dict(images=img,state=o1['observation.state'][0].numpy().astype(np.float32),task=desc))
+        r=s._io(dict(images=img,state=o1['observation.state'][0].numpy().astype(np.float32),task=desc,seed=s._seed(),step=s.n)); s.n+=1
         # --dauto with a remote policy (Q-Pi9 hardware-in-the-loop baselines): the server reports its compute time in 'ms'
         s.last_ms=float(r.get('ms',0.0)); a=np.asarray(r['chunk'],dtype=np.float32); s.H=len(a); return a
     def vel(s,o1,xs,ts,seed):
@@ -491,9 +492,12 @@ for ep in range(A.eps):
         _nr=[i_ for i_,n_ in enumerate(_bn) if not _rb(n_) and n_ not in (None,'world')]
         _jn=[j_ for j_ in range(R.sim.model.njnt) if not _rb(R.sim.model.body_id2name(int(R.sim.model.jnt_bodyid[j_])))]
         _qa=np.concatenate([np.arange(R.sim.model.jnt_qposadr[j_],R.sim.model.jnt_qposadr[j_]+(7 if R.sim.model.jnt_type[j_]==0 else 1)) for j_ in _jn]) if _jn else np.zeros(0,dtype=int)
+        _m=R.sim.model; _LIGHT={k_:[round(float(x),6) for x in np.ravel(getattr(_m,k_))] for k_ in ('light_pos','light_dir','light_diffuse','light_ambient','light_specular','light_active','light_castshadow','light_directional','light_attenuation','light_cutoff','light_exponent') if hasattr(_m,k_)}
+        _LIGHT['agentview_cam']=[round(float(x),6) for x in list(_m.cam_pos[_m.camera_name2id('agentview')])+list(_m.cam_quat[_m.camera_name2id('agentview')])]
         SCENE0=dict(bodies={_bn[i_]:[round(float(x),6) for x in list(R.sim.data.body_xpos[i_])+list(R.sim.data.body_xquat[i_])] for i_ in _nr},
                     nonrobot_qpos_sha=hashlib.sha1(np.ascontiguousarray(np.round(R.sim.data.qpos[_qa],6)+0.0).tobytes()).hexdigest()[:16],
                     nonrobot_bodies_sha=hashlib.sha1(np.ascontiguousarray(np.round(np.concatenate([R.sim.data.body_xpos[_nr].ravel(),R.sim.data.body_xquat[_nr].ravel()]),6)+0.0).tobytes()).hexdigest()[:16],
+                    light=_LIGHT,light_sha=hashlib.sha1(json.dumps(_LIGHT,sort_keys=True).encode()).hexdigest()[:16],
                     obs0_sha=_hobs(obs),arm_qpos=[round(float(x),6) for x in R.sim.data.qpos[np.asarray(R.robots[0]._ref_joint_pos_indexes)]],
                     settle_steps=0,note='no physics step between env.reset and the first action; armnom replaces arm qpos then forward() only')
         _c=R.robots[0].controller; CTRL=dict(type=type(_c).__name__,output_max=[float(x) for x in np.atleast_1d(getattr(_c,'output_max',[]))],output_min=[float(x) for x in np.atleast_1d(getattr(_c,'output_min',[]))],input_max=[float(x) for x in np.atleast_1d(getattr(_c,'input_max',[]))],input_min=[float(x) for x in np.atleast_1d(getattr(_c,'input_min',[]))],control_freq=float(R.control_freq),position_limits=None if getattr(_c,'position_limits',None) is None else [list(map(float,x)) for x in _c.position_limits])

@@ -1,0 +1,3 @@
+{"type":"thread.started","thread_id":"01a26726-4a2f-7cb2-83ab-90cd812c8d55"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"I’ll read the second recheck instructions and verify the changes against the smoke evidence."}}

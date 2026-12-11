@@ -48,13 +48,13 @@
  "stage_counts": {
   "pert": {
    "none": 4,
-   "pre_lift": 2,
-   "post_lift": 0
+   "pre_lift": 1,
+   "post_lift": 1
   },
   "nom": {
-   "none": 3,
-   "pre_lift": 1,
-   "post_lift": 2
+   "none": 2,
+   "pre_lift": 0,
+   "post_lift": 4
   }
  },
  "bcall_stage_counts": {

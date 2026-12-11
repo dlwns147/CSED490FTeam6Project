@@ -1,0 +1,3 @@
+# Recheck 2 of the E-0027 pre-launch check
+exec_5 applied your 2 issues of recheck 1 (launch_2.md): rollout seed + per-request step sent to the pi0.5 server, which re-seeds its generator per chunk (order test: bit-identical chunks across two client orders); effective lighting + agentview pose recorded as light_sha, digests required present and equal on both sides (planted tests). New GPU smoke on cells 412 and 270 verified. Changed: recheck_2/code.diff; packet updated. New hash e3719f4a432d1eb6eb7dcca86dc97e5c992e61388d45e444a81d3bd804ea9774.
+Check each raised issue and every changed function only. Same launch block with ok_to_launch and the hash.

@@ -36,7 +36,7 @@ while True:
         h=rd(c,4)
         if h is None: c.close(); break
         m=pickle.loads(rd(c,struct.unpack('!I',h)[0]))
-        if m.get('reset'): pol.reset(); out=dict(ok=True)
+        if m.get('reset'): pol.reset(); out=dict(ok=True,seed=m.get('seed'))
         elif m.get('feat'): out=dict(feat=pi05_feat(np.stack([m['images']['observation.images.image'],m['images']['observation.images.image2']])))
         # P-V2 (2026-11-26): velocity-level teacher queries (pi05_vel.py) and the action normalisation that defines their space
         elif m.get('vel'): t0=time.perf_counter(); out=teacher_vel(pol,pre,post,m,DEV); out['ms']=1e3*(time.perf_counter()-t0)
@@ -46,6 +46,11 @@ while True:
             b={k:torch.from_numpy(v).permute(2,0,1)[None].float().div(255) for k,v in m['images'].items()}
             b['observation.state']=torch.from_numpy(m['state'])[None]; b['task']=[m['task']]
             with torch.no_grad():
-                b=pre(b); pol.reset(); ch=pol.predict_action_chunk(b); acts=post(ch).float().cpu().numpy()[0]
-            out=dict(chunk=acts,ms=1e3*(time.perf_counter()-t0))
+                b=pre(b); pol.reset()
+                # E-0027: the policy's flow noise (torch.normal on the CUDA default generator inside sample_actions) is re-seeded from the request's (seed, step) before every chunk;
+                # requests are served one at a time, so the noise is a pure function of (seed, step) and the order of the clients sharing this server cannot change it.
+                # (Passing noise= explicitly instead would change the torch.compile'd graph and recompile.)
+                torch.manual_seed(int(m['seed'])*100003+int(m['step']))
+                ch=pol.predict_action_chunk(b); acts=post(ch).float().cpu().numpy()[0]
+            out=dict(chunk=acts,ms=1e3*(time.perf_counter()-t0),seed=m['seed'],step=m['step'])
         b_=pickle.dumps(out); c.sendall(struct.pack('!I',len(b_))+b_)

@@ -1,0 +1,148 @@
+diff -ruN experiments/E-0027/calls/launch_1/experiments/E-0027/code/finalize.py experiments/E-0027/code/finalize.py
+--- experiments/E-0027/calls/launch_1/experiments/E-0027/code/finalize.py	2026-12-12 07:14:10.454168754 +0900
++++ experiments/E-0027/code/finalize.py	2026-12-12 07:39:01.166886217 +0900
+@@ -97,7 +97,11 @@
+                 tgt = p['tr'][0][1:4] == q['tr'][0][1:4] and p['z0'] == q['z0'] and p['target'] == q['target']
+                 diff = max(abs(x - y) for x, y in zip(p['tr'][0][4:7], q['tr'][0][4:7])) > 1e-3
+                 sp, sq = p.get('scene0'), q.get('scene0')
+-                if sp and sq: scene = 'equal' if sp.get('nonrobot_bodies_sha') == sq.get('nonrobot_bodies_sha') and sp.get('nonrobot_qpos_sha') == sq.get('nonrobot_qpos_sha') else 'differs'
++                # every digest (non-robot bodies, non-robot qpos, effective lighting + camera config read from the sim model at reset) must be present
++                # (a non-empty string) on BOTH sides; equal absent values never count as equal
++                DIG = ('nonrobot_bodies_sha', 'nonrobot_qpos_sha', 'light_sha')
++                have = lambda d: bool(d) and all(isinstance(d.get(k), str) and d.get(k) for k in DIG)
++                if have(sp) and have(sq): scene = 'equal' if all(sp[k] == sq[k] for k in DIG) else 'differs'
+                 else: scene = 'unrecorded'
+                 good = instr and argsame and tgt and diff and scene == 'equal'
+                 ok = ok and good
+diff -ruN experiments/E-0027/calls/launch_1/experiments/E-0027/code/order_test.py experiments/E-0027/code/order_test.py
+--- experiments/E-0027/calls/launch_1/experiments/E-0027/code/order_test.py	1970-01-01 09:00:00.000000000 +0900
++++ experiments/E-0027/code/order_test.py	2026-12-12 07:39:10.921152674 +0900
+@@ -0,0 +1,21 @@
++# E-0027 order-invariance test: 2 draws (seeds sA,sB), 2 steps each, sent to one server in two different client orders (interleaved vs sequential,
++# reversed); the chunk for each (seed, step) must be bit-identical across orders, and differ between seeds.
++import socket,struct,pickle,sys,json,numpy as np
++PORT=int(sys.argv[1]); rng=np.random.RandomState(0)
++imgs={k:rng.randint(0,255,(256,256,3),dtype=np.uint8) for k in ('observation.images.image','observation.images.image2')}
++st=rng.randn(8).astype(np.float32)
++c=socket.create_connection(('127.0.0.1',PORT))
++def io(m):
++    b=pickle.dumps(m); c.sendall(struct.pack('!I',len(b))+b); n=struct.unpack('!I',c.recv(4))[0]; d=bytearray()
++    while len(d)<n: d+=c.recv(n-len(d))
++    return pickle.loads(bytes(d))
++def req(seed,step): return io(dict(images=imgs,state=st,task='pick up the black bowl',seed=seed,step=step))['chunk']
++SA,SB=5000,5000+1000003
++orders={'interleaved':[(SA,0),(SB,0),(SA,1),(SB,1)],'sequential_rev':[(SB,0),(SB,1),(SA,0),(SA,1)]}
++res={}
++for name,o in orders.items():
++    io(dict(reset=True,seed=0,step=-1)); res[name]={f'{s}_{t}':req(s,t) for s,t in o}
++ident=all(np.array_equal(res['interleaved'][k],res['sequential_rev'][k]) for k in res['interleaved'])
++diff=not np.array_equal(res['interleaved'][f'{SA}_0'],res['interleaved'][f'{SB}_0'])
++out=dict(identical_across_orders=bool(ident),max_abs_diff=max(float(np.abs(res['interleaved'][k]-res['sequential_rev'][k]).max()) for k in res['interleaved']),seeds_differ=bool(diff),keys=list(res['interleaved']))
++print(json.dumps(out)); sys.exit(0 if ident and diff else 1)
+diff -ruN experiments/E-0027/calls/launch_1/experiments/E-0027/code/rt_eval_e27.py experiments/E-0027/code/rt_eval_e27.py
+--- experiments/E-0027/calls/launch_1/experiments/E-0027/code/rt_eval_e27.py	2026-12-12 07:14:10.404167387 +0900
++++ experiments/E-0027/code/rt_eval_e27.py	2026-12-12 07:38:52.435647705 +0900
+@@ -342,7 +342,7 @@
+     # receives an (H, 7) action chunk in the environment's action units. Each episode starts with a reset message.
+     H=16
+     def __init__(s):
+-        import socket; s.c=socket.create_connection(('127.0.0.1',A.rport)); s.c.setsockopt(socket.IPPROTO_TCP,socket.TCP_NODELAY,1); s.ep=None
++        import socket; s.c=socket.create_connection(('127.0.0.1',A.rport)); s.c.setsockopt(socket.IPPROTO_TCP,socket.TCP_NODELAY,1); s.ep=None; s.n=0
+     def _io(s,msg):
+         import pickle,struct
+         b=pickle.dumps(msg); s.c.sendall(struct.pack('!I',len(b))+b); n=struct.unpack('!I',s._rd(4))[0]; return pickle.loads(s._rd(n))
+@@ -353,12 +353,13 @@
+             if not d: raise ConnectionError('remote policy closed the connection')
+             b+=d
+         return bytes(b)
++    def _seed(s): return int(A.seed+ep+1000003*A.noise_seed)  # E-0027: rollout noise seed sent with every request; the server derives its noise from (seed, step)
+     def plan(s,o1,o0,f=None,pre_a=None,ref=None):
+-        if s.ep!=ep: s._io(dict(reset=True,task=desc)); s.ep=ep
++        if s.ep!=ep: s._io(dict(reset=True,task=desc,seed=s._seed(),step=-1)); s.ep=ep; s.n=0
+         # --lab_camfx 1 (non-privileged teacher control, 2026-11-24): the labelling teacher sees the same camera-degraded frames as the student
+         fx_=(lambda x:camfx(x.float())) if (getattr(s,'fx',False)) else (lambda x:x)
+         img={k:(fx_(o1[k])[0].permute(1,2,0).numpy()*255).round().clip(0,255).astype(np.uint8) for k in ('observation.images.image','observation.images.image2')}
+-        r=s._io(dict(images=img,state=o1['observation.state'][0].numpy().astype(np.float32),task=desc))
++        r=s._io(dict(images=img,state=o1['observation.state'][0].numpy().astype(np.float32),task=desc,seed=s._seed(),step=s.n)); s.n+=1
+         # --dauto with a remote policy (Q-Pi9 hardware-in-the-loop baselines): the server reports its compute time in 'ms'
+         s.last_ms=float(r.get('ms',0.0)); a=np.asarray(r['chunk'],dtype=np.float32); s.H=len(a); return a
+     def vel(s,o1,xs,ts,seed):
+@@ -491,9 +492,12 @@
+         _nr=[i_ for i_,n_ in enumerate(_bn) if not _rb(n_) and n_ not in (None,'world')]
+         _jn=[j_ for j_ in range(R.sim.model.njnt) if not _rb(R.sim.model.body_id2name(int(R.sim.model.jnt_bodyid[j_])))]
+         _qa=np.concatenate([np.arange(R.sim.model.jnt_qposadr[j_],R.sim.model.jnt_qposadr[j_]+(7 if R.sim.model.jnt_type[j_]==0 else 1)) for j_ in _jn]) if _jn else np.zeros(0,dtype=int)
++        _m=R.sim.model; _LIGHT={k_:[round(float(x),6) for x in np.ravel(getattr(_m,k_))] for k_ in ('light_pos','light_dir','light_diffuse','light_ambient','light_specular','light_active','light_castshadow','light_directional','light_attenuation','light_cutoff','light_exponent') if hasattr(_m,k_)}
++        _LIGHT['agentview_cam']=[round(float(x),6) for x in list(_m.cam_pos[_m.camera_name2id('agentview')])+list(_m.cam_quat[_m.camera_name2id('agentview')])]
+         SCENE0=dict(bodies={_bn[i_]:[round(float(x),6) for x in list(R.sim.data.body_xpos[i_])+list(R.sim.data.body_xquat[i_])] for i_ in _nr},
+                     nonrobot_qpos_sha=hashlib.sha1(np.ascontiguousarray(np.round(R.sim.data.qpos[_qa],6)+0.0).tobytes()).hexdigest()[:16],
+                     nonrobot_bodies_sha=hashlib.sha1(np.ascontiguousarray(np.round(np.concatenate([R.sim.data.body_xpos[_nr].ravel(),R.sim.data.body_xquat[_nr].ravel()]),6)+0.0).tobytes()).hexdigest()[:16],
++                    light=_LIGHT,light_sha=hashlib.sha1(json.dumps(_LIGHT,sort_keys=True).encode()).hexdigest()[:16],
+                     obs0_sha=_hobs(obs),arm_qpos=[round(float(x),6) for x in R.sim.data.qpos[np.asarray(R.robots[0]._ref_joint_pos_indexes)]],
+                     settle_steps=0,note='no physics step between env.reset and the first action; armnom replaces arm qpos then forward() only')
+         _c=R.robots[0].controller; CTRL=dict(type=type(_c).__name__,output_max=[float(x) for x in np.atleast_1d(getattr(_c,'output_max',[]))],output_min=[float(x) for x in np.atleast_1d(getattr(_c,'output_min',[]))],input_max=[float(x) for x in np.atleast_1d(getattr(_c,'input_max',[]))],input_min=[float(x) for x in np.atleast_1d(getattr(_c,'input_min',[]))],control_freq=float(R.control_freq),position_limits=None if getattr(_c,'position_limits',None) is None else [list(map(float,x)) for x in _c.position_limits])
+diff -ruN experiments/E-0027/calls/launch_1/experiments/E-0027/code/serve_pi05_e27.py experiments/E-0027/code/serve_pi05_e27.py
+--- experiments/E-0027/calls/launch_1/experiments/E-0027/code/serve_pi05_e27.py	2026-12-12 06:28:41.380471833 +0900
++++ experiments/E-0027/code/serve_pi05_e27.py	2026-12-12 07:55:36.837087278 +0900
+@@ -36,7 +36,7 @@
+         h=rd(c,4)
+         if h is None: c.close(); break
+         m=pickle.loads(rd(c,struct.unpack('!I',h)[0]))
+-        if m.get('reset'): pol.reset(); out=dict(ok=True)
++        if m.get('reset'): pol.reset(); out=dict(ok=True,seed=m.get('seed'))
+         elif m.get('feat'): out=dict(feat=pi05_feat(np.stack([m['images']['observation.images.image'],m['images']['observation.images.image2']])))
+         # P-V2 (2026-11-26): velocity-level teacher queries (pi05_vel.py) and the action normalisation that defines their space
+         elif m.get('vel'): t0=time.perf_counter(); out=teacher_vel(pol,pre,post,m,DEV); out['ms']=1e3*(time.perf_counter()-t0)
+@@ -46,6 +46,11 @@
+             b={k:torch.from_numpy(v).permute(2,0,1)[None].float().div(255) for k,v in m['images'].items()}
+             b['observation.state']=torch.from_numpy(m['state'])[None]; b['task']=[m['task']]
+             with torch.no_grad():
+-                b=pre(b); pol.reset(); ch=pol.predict_action_chunk(b); acts=post(ch).float().cpu().numpy()[0]
+-            out=dict(chunk=acts,ms=1e3*(time.perf_counter()-t0))
++                b=pre(b); pol.reset()
++                # E-0027: the policy's flow noise (torch.normal on the CUDA default generator inside sample_actions) is re-seeded from the request's (seed, step) before every chunk;
++                # requests are served one at a time, so the noise is a pure function of (seed, step) and the order of the clients sharing this server cannot change it.
++                # (Passing noise= explicitly instead would change the torch.compile'd graph and recompile.)
++                torch.manual_seed(int(m['seed'])*100003+int(m['step']))
++                ch=pol.predict_action_chunk(b); acts=post(ch).float().cpu().numpy()[0]
++            out=dict(chunk=acts,ms=1e3*(time.perf_counter()-t0),seed=m['seed'],step=m['step'])
+         b_=pickle.dumps(out); c.sendall(struct.pack('!I',len(b_))+b_)
+diff -ruN experiments/E-0027/calls/launch_1/experiments/E-0027/code/smoke_run_r.sh experiments/E-0027/code/smoke_run_r.sh
+--- experiments/E-0027/calls/launch_1/experiments/E-0027/code/smoke_run_r.sh	1970-01-01 09:00:00.000000000 +0900
++++ experiments/E-0027/code/smoke_run_r.sh	2026-12-12 07:57:43.210540711 +0900
+@@ -0,0 +1,6 @@
++#!/bin/bash
++# E-0027 smoke rerun: same as smoke_run.sh but a separate output dir (reproducibility check of one cell). usage: smoke_run_r.sh GPU PORT CELL
++cd /NAS/SJ/POSTECH/dl_imp/project
++O=experiments/E-0027/results/smoke/rerun
++mkdir -p $O/rollouts $O/logs
++python3 experiments/E-0027/code/run_teacher.py --gpu $1 --port $2 --tasks $3 --par 6 --out $PWD/$O/rollouts --logdir $PWD/$O/logs/c$3
+diff -ruN experiments/E-0027/calls/launch_1/experiments/E-0027/code/test_finalize.py experiments/E-0027/code/test_finalize.py
+--- experiments/E-0027/calls/launch_1/experiments/E-0027/code/test_finalize.py	2026-12-12 07:14:19.112405489 +0900
++++ experiments/E-0027/code/test_finalize.py	2026-12-12 07:39:01.185886736 +0900
+@@ -11,11 +11,11 @@
+ tmp = tempfile.mkdtemp(); out = {}
+ 
+ 
+-def row(ok, t, nom, scene=0.0, sha='A', lift=True, no_scene0=False):
++def row(ok, t, nom, scene=0.0, sha='A', lift=True, no_scene0=False, lsha='L', no_lsha=False):
+     tr0 = [0, 0.1, 0.2, 0.9, (0.0 if nom else -0.2), 0.0, 1.2] + [0] * 8
+     tr0[1] += scene
+     r = dict(ok=ok, tr=[tr0], t=100, t_lift=(50 if lift else None) if not ok else 50, acts=100, z0=0.9, target='x', t_ok=100 if ok else None, dmin=0.1, poi={})
+-    if not no_scene0: r['scene0'] = dict(nonrobot_bodies_sha=sha, nonrobot_qpos_sha='Q')
++    if not no_scene0: r['scene0'] = dict(nonrobot_bodies_sha=sha, nonrobot_qpos_sha='Q', **({} if no_lsha else dict(light_sha=lsha)))
+     return r
+ 
+ 
+@@ -124,6 +124,12 @@
+ res.append(('g2 lighting/view/initstate text differs -> excluded', f'[{F.ROBOT_IDS[4]}]', str(M['unverified_pairs']), M['unverified_pairs'] == [F.ROBOT_IDS[4]]))
+ rc, M, od = scen('g3', allok, allok, set(), allok, nom_kw=dict(sha='Z'))
+ res.append(('g3 non-robot scene sha differs on every cell -> all excluded', '30 unverified', f'{len(M["unverified_pairs"])}', len(M['unverified_pairs']) == 30))
++# (g4) lighting-only mismatch, identical descriptions (light_sha differs, all else equal) -> all cells excluded
++rc, M, od = scen('g4', allok, allok, set(), allok, nom_kw=dict(lsha='M'))
++res.append(('g4 lighting-only mismatch, same description -> all excluded', '30 unverified', f'{len(M["unverified_pairs"])}', len(M['unverified_pairs']) == 30 and rc == 1))
++# (g5) lighting digest missing on both sides (other scene0 data present, absent == absent) -> all excluded
++rc, M, od = scen('g5', allok, allok, set(), allok, nom_kw=dict(no_lsha=True), pert_kw=dict(no_lsha=True))
++res.append(('g5 light digest missing on both sides -> all excluded', '30 unverified', f'{len(M["unverified_pairs"])}', len(M['unverified_pairs']) == 30 and rc == 1))
+ # (h) a missing g339 record on an included cell: explicit 'missing', not a success, no finalize.done, same for g338
+ fl = set(F.ROBOT_IDS[:10]); P = {t: t not in fl for t in cells}
+ rc, M, od = scen('h', P, allok, fl, P, drop_board=[('g339', 'pibcallSp_Robot_sc5000', F.ROBOT_IDS[0])])
