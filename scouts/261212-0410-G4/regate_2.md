@@ -1,0 +1,62 @@
+**K1 — PARK, strong.** The revision answers the main scientific objection. The board comparison can now decide where to spend the teacher-query budget. A short throughput measurement determines whether the three-arm test fits the charter.
+
+**K2 — REJECT, strong.** Reversing the training assignment makes the grasp-bias question worth testing. But the cited ECT paper already reports virtually no benefit from pairing on the relevant Object swap endpoint. Its own instruction-retrieval account therefore predicts a result K2 treats as evidence for the visual account.
+
+### K1
+
+The earlier objection was that “the early stop suppresses the deployment comparison.” The revision answers it directly: “No handover or flip result can stop it or override it.” Removing handovers also resolves the impossible book-in-caddy denominator. All ten tasks remain eligible for board success, the predicate vector permits either valid object order, and the proposal no longer depends on adding LIBERO-90 tasks or reviving G-0001. The common FastOPD loss and the explicit choice of teacher-visited versus student-visited **robot** states preserve the distinction that motivated the question. [FastOPD, Algorithm 1](https://arxiv.org/html/2610.02832) · [LIBERO book-in-caddy goal](https://raw.githubusercontent.com/Lifelong-Robot-Learning/LIBERO/master/libero/libero/bddl_files/libero_10/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy.bddl)
+
+The second objection was that “the flip shows the head reads ĉ but not its contribution to ordinary success.” The revision adds an arm “identical to S_in except that ĉ is not routed to the head.” Its board contrast estimates the benefit of **training and deploying with the input connection**. A successful flip separately demonstrates functional use, as G-0014 requires. Joint training can also change the encoder through that connection, so the six-point contrast measures the value of the whole routing choice. That is sufficient for the practical decision. The revised claim also accommodates a student that uses completion to recover *after* drift. [ProgVLA, Table 2 and Appendix B.4](https://arxiv.org/html/2605.28231)
+
+One inference rule still needs a correction before scoring. Suppose R scores 60, S_in scores 69, and S_aux scores 59. An imprecise S_in−S_aux interval can include zero. The proposed “encoder route” branch would allow deployment of the faster S_aux and credit encoder supervision with beating R, although S_aux scored below R. Claim an auxiliary-recipe win from **S_aux−R directly**. Claim that auxiliary supervision is practically as good as routing only if the paired interval rules out a deployment-relevant advantage for routing. Even then, S_aux−R compares two complete recipes because their action-label distributions differ. This correction uses the three registered arms.
+
+**The missing fact is end-to-end GPU time.** Step 1 allocates three GPU-hours to 60,000 teacher chunk queries across the two distinct state distributions. That requires at least **5.56 completed queries per GPU-second**, before allowing time for rollout work in those hours. The proposed Step 0 can settle this by timing a representative rollout-and-label batch plus the fine-tuning step and extrapolating the complete schedule. The listed stages total 11 GPU-hours, so a fine-tune just over two hours does not by itself breach the cap. Use the measured *total*. The precision check now uses the correct paired contrast. Its 11.2-point SD threshold applies to an observed eight-point primary effect under the stated approximation. The corresponding threshold for a six-point routing effect is about **8.4 points**. Simulation can forecast both, while the board intervals decide what was resolved.
+
+### K2
+
+The earlier objections were that “conditioning separately on each policy’s reaches selects different arrival poses” and that the competing slot direction “does not exist” at an exact swap. The revision specifies “identical handoffs,” reverses the training assignment, and selects displaced positions “where every direction is defined.” Those changes remove the selection problem and the zero-length direction. Independent variation across cells still determines coefficient precision, but the comparison no longer depends on guessing how many original episodes reached the target. Official task completion resolves the earlier lift-versus-completion mismatch. Running the board comparison whatever the handoff result also preserves the possibility that a grounding intervention helps after a successful reach. [Handoff study, §6.3](https://arxiv.org/html/2612.03777) · [Seeing Is Not Reaching, §5.2 and Appendix C](https://arxiv.org/html/2611.32206)
+
+The earlier comparator objection was that “the named grounding comparator and the implemented comparator make different predictions.” Dropping null-instruction guidance answers it. Given the stated student architecture, PSG’s image-to-name attention cut has no faithful counterpart. ECT is a pertinent training comparator with unchanged inference cost. Its implementation matters: the published pair has the **same instruction**, distinguishable scenes, and different valid actions. The two examples enter the same optimizer update and share flow noise and time. A comparison with independently sampled examples should preserve those details and the examples per update. [PSG, Eqs. 2–4](https://arxiv.org/html/2611.32206) · [ECT, §5 and Appendices F–G](https://arxiv.org/html/2609.39971v1)
+
+**The decisive evidence is the ECT ablation on Object swaps.** The cited 36%→59% combines new data and pairing across suites. On Object, standard training scored **38.3%**, counterfactual data with ordinary sampling scored **71.1%**, and adding paired updates scored **70.8%**. Thus the authors’ instruction-retrieval account is already compatible with a **−0.3-point** pairing effect on precisely the benchmark family used to motivate K2’s “≤3 points” visual prediction. The small board student remains an open deployment comparison. Assigning the noun rival a prediction of at least eight points has no support from this ablation. [ECT, Table 4 and Appendix G.3](https://arxiv.org/html/2609.39971v1)
+
+The text substitution does not rescue the mechanism claim. The revision says, “Only X is near the handoff, and Y is removed from the scene.” Consider a policy that retrieves a noun-keyed trajectory when the named object is present, then uses visual feedback for the final approach. When asked for an absent Y beside a graspable X, it falls back to X. Its close point can follow X, reverse with X’s training assignment, and show little sensitivity to pairing once re-layout has broken the original correlation. That satisfies the proposed visual pattern while noun retrieval still governs valid requests. The reversal establishes a learned assignment effect. To distinguish its carrier, hold both referents available and independently vary the valid request and the training assignment at identical physical states. Keep the measured ECT increment as a deployment result in either direction. [ECT, §§3–5 and Appendix G.3](https://arxiv.org/html/2609.39971v1)
+
+```gate
+gate:
+  - id: K1
+    verdict: PARK
+    class: strong
+    pattern: ""
+    parent: ""
+    missing: "End-to-end GPU-hours for the registered three-arm comparison. Time one representative rollout-and-label batch and a fine-tuning segment on the target 3090, then extrapolate all listed stages. At or below 12 GPU-hours, advance the comparison. Above 12, hold the full run pending approval or a costed design that preserves the three contrasts."
+    searched: "2026-12-12. Reused the LIBERO-10 stage-boundary and robot-state-correction searches, and the progress-conditioned action / ProgVLA search. The new S_aux arm instantiates the auxiliary-only control already examined."
+    nearest: "ProgVLA, arXiv:2605.28231, Table 2 and Appendix B.4. FastOPD, arXiv:2610.02832, Algorithm 1. MAP-VLA §IV-E and NS-VLA Appendix A.1 cover stage-conditioned policies. Internally E-0014/G-0014 retired the privileged auxiliary target after a +0.02 closed-loop switch increment [−0.03, +0.08]."
+    shown: "Auxiliary progress supervision alone improved ProgVLA Long by 3.5 points. FastOPD queried denoising states with dataset observations. G-0014 concerned a different supervised variable and had no matched board comparison of these recipes."
+    open: "At the same teacher-query and deployment budget, which recipe wins on LIBERO-10 board success, and what is the board benefit of routing the predicted predicate vector when training labels are held fixed?"
+    reason: "The board comparison now runs unconditionally. S_in versus S_aux isolates the routing choice at fixed supervision, and the flip checks functional use. The remaining execution decision turns on measured cost."
+    contribution: "A resolved result selects teacher queries on recovery states or the completion-supervised recipe. The routing contrast determines whether the deployed head benefits from receiving the completion estimate."
+    repair: "Resolve the timing fact. Score S_aux against R directly before claiming an auxiliary-recipe win. Require a paired bound on the routing advantage before treating the auxiliary arm as equally effective. Make resolved claims from the board intervals."
+  - id: K2
+    verdict: REJECT
+    class: strong
+    pattern: strawman-rival
+    parent: ""
+    missing: ""
+    searched: "2026-12-12. Reused prior matched-handoff, slot-reversal, PSG and RageVLA searches. New query: 'When Instructions Retrieve Trajectories equivariant counterfactual training equation swapped instructions loss LIBERO code teacher relabel trajectories'. Checked Eq. 7, Table 4 and Appendix G.3."
+    nearest: "When Instructions Retrieve Trajectories, arXiv:2609.39971, §5, Table 4 and Appendix G.3. Internally T-1 proposed, E-0004 pass on factorial-mixture plan and closed-loop behavior, E-0010 tested episode-correct history."
+    shown: "On π0.5 Object swaps, valid counterfactual data raised success from 38.3 to 71.1. Adding paired updates yielded 70.8. The internal heading and lift results did not reverse learned assignments or compare the two training recipes."
+    open: "Does a learned slot bias follow the request or the visible object's identity on valid, independently crossed trials? Does paired ECT add a deployment-relevant completion gain over the identical re-layout data on the board student?"
+    reason: "Noun retrieval on valid requests, visual fallback when the named object is absent, and ordinary re-layout breaking the shortcut can satisfy the visual WIN together. The noun rival's proposed eight-point pairing advantage conflicts with the closest paper's own Object ablation."
+    contribution: "A valid identity-by-request intervention would locate the learned grasp bias. The independent board comparison would establish whether paired updates earn their training cost on this student."
+    repair: "Keep both requested referents available while changing the valid instruction and reversing the learned assignment at fixed physical handoffs. Judge the ECT increment against a prespecified practical margin independently of the causal account. Use the published pair construction at matched training exposure."
+```
+
+```searches
+searches:
+  - {date: "2026-12-12", query: "When Instructions Retrieve Trajectories equivariant counterfactual training equation swapped instructions loss LIBERO code teacher relabel trajectories", where: "Primary arXiv method, Eq. 7, Table 4 and Appendices F–G", found: ["arXiv:2609.39971"], conclusion: "The data-only arm already matches paired ECT on π0.5 Object swaps. A small pairing increment cannot distinguish noun retrieval from visual grasp memory."}
+refs:
+  - {id: "arXiv:2609.39971", title: "When Instructions Retrieve Trajectories: Diagnosing and Mitigating Generalization Failures in VLA Models", url: "https://arxiv.org/html/2609.39971v1", verified: true, checked_at: "2026-12-12"}
+papers:
+  - {id: "arXiv:2609.39971", passage: "§5 Eq. 7, Table 4, Appendix G.3", result: "Matched π0.5 Object swap success was 38.3% standard, 71.1% with ECT data, and 70.8% with ECT data plus paired updates. The paired arm uses 32 counterpart pairs per update against 64 independent examples.", open: "The incremental value of pairing for this board student and the carrier of its close-point bias under valid crossed requests."}
+```

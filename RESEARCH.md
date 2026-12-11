@@ -24,7 +24,7 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 
 ## Queue
 (best first; preregs exist and are locked unless noted)
-0. R: G-4 find the gaps (project + latest work, with Codex) and propose what to do -> frontier refresh scouts/frontier-261212, then the next scout batch; closes when every gap is tested or finally not adopted.
+0. R: G-4 -> batch 1 scouts/261212-0410-G4 done: 0 adopted (K1 stage-cue vs DAgger, K2 grasp tied to training slot: both rejected after two repairs; see dispositions.md). Uncovered frontier rows: A board Plus/PRO + robot-init, B object synonyms w/o LM, C variable delay. Next: batch 2 on A/B/C when the user agrees.
 1. E-0029 paraphrase head, all 7 families x 210 cells, board (retention without losses).
 2. E-0025 Robot-init vs Language repeats on the Pi (repeatability of C-0028 disagreements); audited by Codex.
 3. E-0024 paired nominal/perturbed starts (C-0027; interrupted).
