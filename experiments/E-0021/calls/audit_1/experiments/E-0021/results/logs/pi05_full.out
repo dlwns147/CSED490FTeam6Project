@@ -1,0 +1,48 @@
+[20:24:11] starting 6 pi05 server(s) on gpus ['0', '2', '3'] (x2)
+[20:24:11]   launched serve pi05 port 10300 dev cuda:0 pid 2769355
+[20:24:12]   launched serve pi05 port 10301 dev cuda:2 pid 2769360
+[20:24:13]   launched serve pi05 port 10302 dev cuda:3 pid 2769380
+[20:24:14]   launched serve pi05 port 10303 dev cuda:0 pid 2769386
+[20:24:15]   launched serve pi05 port 10304 dev cuda:2 pid 2769394
+[20:24:16]   launched serve pi05 port 10305 dev cuda:3 pid 2769402
+[20:25:10]   ready: port 10300
+[20:25:10]   ready: port 10301
+[20:25:14]   ready: port 10302
+[20:25:14]   ready: port 10303
+[20:25:14]   ready: port 10304
+[20:25:15]   ready: port 10305
+[20:25:15] 6/6 servers ready
+[20:25:15] 30 cells to run (cells=['s0A', 's0B', 's1A'] tasks=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9] eps=5)
+[20:28:45]   pi05 s0A t2 port10302 cuda3: ok 209s
+[20:28:55]   pi05 s0A t4 port10304 cuda2: ok 219s
+[20:28:55]   pi05 s0A t1 port10301 cuda2: ok 220s
+[20:29:06]   pi05 s0A t5 port10305 cuda3: ok 230s
+[20:29:06]   pi05 s0A t0 port10300 cuda0: ok 230s
+[20:29:19]   pi05 s0A t3 port10303 cuda0: ok 243s
+[20:31:53]   pi05 s0A t7 port10304 cuda2: ok 178s
+[20:31:56]   pi05 s0A t9 port10305 cuda3: ok 170s
+[20:32:04]   pi05 s0A t8 port10301 cuda2: ok 188s
+[20:32:05]   pi05 s0A t6 port10302 cuda3: ok 200s
+[20:32:13]   pi05 s0B t0 port10300 cuda0: ok 187s
+[20:34:38]   pi05 s0B t1 port10303 cuda0: ok 319s
+[20:35:07]   pi05 s0B t5 port10302 cuda3: ok 182s
+[20:35:22]   pi05 s0B t4 port10301 cuda2: ok 199s
+[20:36:50]   pi05 s0B t3 port10305 cuda3: ok 294s
+[20:37:07]   pi05 s0B t2 port10304 cuda2: ok 313s
+[20:37:32]   pi05 s0B t6 port10300 cuda0: ok 319s
+[20:38:34]   pi05 s0B t7 port10303 cuda0: ok 236s
+[20:39:33]   pi05 s0B t9 port10301 cuda2: ok 251s
+[20:39:39]   pi05 s0B t8 port10302 cuda3: ok 272s
+[20:41:24]   pi05 s1A t1 port10304 cuda2: ok 257s
+[20:41:34]   pi05 s1A t0 port10305 cuda3: ok 284s
+[20:42:38]   pi05 s1A t2 port10300 cuda0: ok 306s
+[20:43:30]   pi05 s1A t3 port10303 cuda0: ok 296s
+[20:44:31]   pi05 s1A t4 port10301 cuda2: ok 297s
+[20:44:53]   pi05 s1A t5 port10302 cuda3: ok 314s
+[20:46:47]   pi05 s1A t6 port10304 cuda2: ok 320s
+[20:46:49]   pi05 s1A t7 port10305 cuda3: ok 315s
+[20:47:36]   pi05 s1A t8 port10300 cuda0: ok 298s
+[20:47:57]   pi05 s1A t9 port10303 cuda0: ok 267s
+[20:48:05] DONE pi05: 30/30 cells ok; per-cell(eps=5) median 257s
+[20:48:05] killing servers
+[rloop 20:48:08] job 20261202-202411_222ce1_pi05_full: rc=0 1436.8s gpus=3 gpu_h=1.197296
