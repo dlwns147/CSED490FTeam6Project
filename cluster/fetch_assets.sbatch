@@ -5,8 +5,8 @@
 #SBATCH --job-name=pi_setup_fetch
 #SBATCH --partition=cpu-max10
 #SBATCH --qos=nogpu
-#SBATCH --cpus-per-task=16
-#SBATCH --mem=64G
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=32G
 #SBATCH --time=1-00:00:00
 #SBATCH --output=logs/%x-%j.out
 set -euo pipefail

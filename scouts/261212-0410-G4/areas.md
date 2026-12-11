@@ -1,0 +1,5 @@
+Request: R: G-4 (user 2026-12-12: find the gaps from the project and the latest work, with Codex, and propose what to do). Areas from process/frontier.md open points:
+- A1 · Goal A, row 1-2 (our BCall; RageVLA arXiv:2611.23517) · open: no LIBERO-Plus / PRO success measured on CPU / NPU boards; Robot-initial-state robustness ≤ ~62 for every model, perturbed training included.
+- A2 · Goal A2, row 1 (FastOPD arXiv:2610.02832 / velocity OPD arXiv:2610.21522) · open: on-policy correction on the student's own robot states for a ≤20M int8-NPU student; whether a distilled student inherits the teacher's per-family robustness.
+- B · Goal B, rows 1-3 (LIBERO-Para arXiv:2603.28301; RageVLA pose shuffle; Anchor-Align) · open: object-synonym and counterfactual / crossed-position grounding in a ≤0.3B on-device policy without an LM at inference.
+- C · Goal C, rows 1-2 (our board−sim per-cell flips; A2C2 / LIBERO-Dynamic) · open: paired sim-vs-hardware gap under real, variable (jittered) delay; delay methods assume a fixed integer delay.

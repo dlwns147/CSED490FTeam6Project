@@ -4,7 +4,7 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 
 ## Now
 - Method in use: BCall (9.5M int8 x4dn3 encoder on Hailo-8L + 12M FiLM flow head on Pi CPU); candidate = paraphrase-trained head t2_ours_para_t (E-0019).
-- Running: no experiment (D-008 holds until the user says go). Setup (D-011/D-012): gs11 builds the slim image actquant:261212slim and saves it to /NAS/SJ/actquant_261212.tar (log gs11 ~/dl_imp_migrate/slim.log); asset staging gs11:/SSD -> /NAS/SJ/dl_imp_vla_stage/{hf,dl_imp_vla_core}.tar (excl. turbo_ft, si, feat, baselines; log ~/dl_imp_migrate/stage.log).
+- Running: no experiment (D-008). G-4 analysis: frontier refreshed (process/frontier.md, 2026-12-12, two readers merged); scout batch scouts/261212-0410-G4 running (scout_batch.sh; then gates, repair, dispositions, report to the user). Setup: slim image saved (/NAS/SJ/actquant_261212.tar, 19.4 GB); gs09 docker load (~/dl_imp_setup/load.log) + NAS extract (extract.log); Slurm 1755925 assets, 1755939 image -> SIF.
 - Site: PI moved to gsai-login-2 (D-011, 2026-12-12); GS11 retired. GPUs: gs09 0-7 (container dlimp) + Slurm RTX3090 <= 8 (Singularity image); Pi reachable from login, gs09, RTX3090 nodes. Facts: process/sites.md.
 - Just finished: kit 563c2e4 -> 11ecda5 applied (kit files, CLAUDE.md rebuilt, CHARTER restructured + goal_sources, sites / memory / probe / cleanup, settings.json). Reply owed: readiness report to the user (Korean).
 - Armed wait: none while stopped; cron wake (scripts/wake.py) gives the hourly check (progress + kit pull) when the session is idle.
