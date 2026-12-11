@@ -24,7 +24,7 @@ if [ "$what" = assets ] || [ "$what" = all ]; then
   du -sh "$BASE/ssd"/* 
 fi
 if [ "$what" = image ] || [ "$what" = all ]; then
-  T=/local-data/${USER}_tmp/sif; mkdir -p "$T"
+  T=$BASE/tmp/sif; mkdir -p "$T"
   $SSHC gs02-gs09 "cat $TARIMG" > "$T/actquant_261212.tar"; echo "image tar copied $(date -Is)"
   SINGULARITY_TMPDIR=$T SINGULARITY_CACHEDIR=$T singularity build --force "$BASE/img/actquant_261212.sif" "docker-archive://$T/actquant_261212.tar"
   rm -rf "$T"; ls -la "$BASE/img"

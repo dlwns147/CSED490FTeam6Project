@@ -1,1 +1,6 @@
 LIBERO-Plus, LIBERO-PRO, distill, paraphrase, ground, latency, delay, edge, Pi 5, chunk, robust: 33 papers, newest 2026-12, 22 searches -> scouts/261212-0410-G4/literature.md
+searches +4, refs 3, papers 2 -> map 47 rows
+searches +2, refs 3, papers 2 -> map 49 rows
+searches +8, refs 7, papers 6 -> map 53 rows
+searches +2, refs 7, papers 4 -> map 57 rows
+ended 04:04: codex ok, claude ok; next: python3 scripts/candidates.py scouts/261212-0410-G4

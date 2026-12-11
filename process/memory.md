@@ -6,3 +6,4 @@
 - (2026-12-12) pointer: same asset paths everywhere (/SSD/dl_imp_vla inside every container / image), so board chains (rt/g3xx.sh) and scripts/renv.sh need no per-site edits.
 - (2026-12-12) lesson: the gs11 container held a 62 GB delta (pip installs, HF cache) on top of actquant:260804; the old tar lacks the LIBERO env, so actquant:261212 was committed from the live container, then slimmed (actquant:261212slim, /NAS/SJ/actquant_261212.tar): pip / HF / IDE caches (other projects' data) and credentials removed. Images carry only the environment; data is mounted (user 12-12).
 - (2026-12-12) preference: the user wants an hourly progress report and kit update (D-011); replies in Korean, files in English.
+- (2026-12-12) lesson: /NAS (CIFS, nounix) cannot store symlinks (HF cache) and is slow for many small files: never mount assets from it; use local disk (gs09) or /data-store1 (Slurm).

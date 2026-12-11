@@ -1,0 +1,205 @@
+# Literature map: LIBERO-Plus, LIBERO-PRO, distill, paraphrase, ground, latency, delay, edge, Pi 5, chunk, robust
+
+33 papers (newest 2026-12); showing 33. Ids listed here need not be searched again.
+
+- arXiv:2612.08663 (2026-12) One Look Is All You Need: Robot Manipulation Without Memorization, 93.8% on LIBERO-PRO
+  - result: 93.80% on 10,000 episodes
+  - assumption: Precomputed plans, calibrated RGB-D, verified skills
+  - endpoint: Full PRO success
+  - open: Prior stopped-run exposure, added depth, no Pi energy
+- release:Ash (2026-12) Ash: a leading Physical AI model built for the edge
+  - result: 58.1% vs 53.7%; 221 ms on Jetson
+  - assumption: Separately timed Ash-Libero checkpoint
+  - endpoint: Full PRO %, ms/decision
+  - open: Pi measurement belongs to Ash-Droid
+  - contradicts: Compression alone accounts for the gain; compression and healing yielded 53.9%.
+- arXiv:2611.23517 (2026-11) RageVLA
+  - result: LIBERO-PRO total 0.72/0.73 (0.21B/0.27B) vs π0.5 0.53; Pos+Task 0.55 vs ≤0.11
+  - assumption: augmentation families match the test perturbations; single seed
+  - endpoint: LIBERO-PRO success fraction, 12,000 episodes
+  - open: sim only; no latency; ≥28 cm displacement halves success; shuffled positions 0.965→0.215
+  - contradicts: LIBERO-PRO claim that small models collapse
+- hf:GensPI/Motubrain2.0-LIBERO-Plus (2026-11) Motubrain 2.0 · LIBERO-Plus
+  - result: 9,538/10,030 = 95.1%
+  - assumption: Two camera histories, four denoising steps, 12 executed actions
+  - endpoint: Pooled Plus success
+  - open: No edge latency or energy
+- arXiv:2611.03103 (2026-11) VLALagBench: Understanding When and Why VLA Inference Latency Matters
+  - result: 4.2-point RMS error on 133 held-out set-down measurements
+  - assumption: Calibration by target speed, mode and discretized delay
+  - endpoint: Success under delay
+  - open: Synchronous wins on some fastest targets contrary to fitted ranking
+  - contradicts: Universal advantage for continuous asynchronous execution.
+- arXiv:2611.20314 (2026-11) NF-VLA
+  - result: LIBERO-Plus 72.6 zero-shot; Robot 53.8; LIBERO 98.4; 74.1 ms on 4080S
+  - assumption: SmolVLM backbone
+  - endpoint: %
+  - open: Language 64.8 weak; no limitations section
+- arXiv:2611.32206 (2026-11) Seeing Is Not Reaching
+  - result: PSG: reach 22.0→52.6%, success 16.6→40.8% on LIBERO-PRO Object Position
+  - assumption: pathway masking isolates the shortcut
+  - endpoint: reach %, success %
+  - open: abstract only
+  - contradicts: the pure visual-memorisation account of LIBERO-PRO failure
+- arXiv:2610.34717 (2026-10) VLA-HWBench: Where the Time Goes When VLA Models Run on Edge Hardware
+  - result: 10/19 Jetson and 9/19 AMD reference configurations sustain control rate
+  - assumption: Released models, native chunk sizes, specified backends
+  - endpoint: Observation-to-action latency and action supply
+  - open: No Pi/Hailo hardware
+- arXiv:2610.02832 (2026-10) FastOPD: On-Policy Distillation for Lightweight VLA Deployment
+  - result: 81.8% two-step vs 71.4% base student
+  - assumption: Frozen backbone and teacher flow access
+  - endpoint: Four-suite clean LIBERO success
+  - open: 59.6% Long; no board robustness
+- OpenHorizon:async-chunking-edge-cpus (2026-10) When Does Asynchronous Action Chunking Help? Latency, Precision and Stalls for VLAs on Edge CPUs
+  - result: At 0.64 chunk delay, 4/30 async vs 14/30 sync
+  - assumption: Delay injected in task experiment
+  - endpoint: Paired Spatial task success and stall fraction
+  - open: Task success measured separately from Pi timing
+  - contradicts: Fewer stalls imply higher success.
+- arXiv:2610.21522 (2026-10) Multi-Teacher On-Policy Distillation for Flow VLAs
+  - result: velocity OPD +22.55 on LIBERO-40; +6.4–9.5 over teacher-rollout SFT
+  - assumption: student rollouts in sim
+  - endpoint: %
+  - open: student size unverified
+  - contradicts: offline BC on teacher rollouts as sufficient
+- arXiv:2610.14885 (2026-10) Verify, Act, Distill
+  - result: LIBERO-Plus +3.9 ± 1.4 on 35 tasks
+  - assumption: success filter
+  - endpoint: pp
+  - open: gain vanishes without the filter
+- arXiv:2611.01011 (2026-10) Leap-VLA
+  - result: LIBERO 95.2 at 1 s cache refresh; 97.1 with soft-nudge
+  - assumption: cache age as input
+  - endpoint: %
+  - open: no hardware or LIBERO-Plus
+- arXiv:2610.10270 (2026-10) Video Prediction Policy 2
+  - result: LIBERO-Pro 45.0 vs π0.5 11.0
+  - assumption: own aggregation
+  - endpoint: %
+  - open: protocol unverified
+- arXiv:2609.24274 (2026-09) vla.simd: Efficient CPU Inference for Language-Conditioned Manipulation
+  - result: IMPACT 81.2 int8 actions/s after soak; TurboVLA 1.28 s nominal fp32 query
+  - assumption: Chunk horizon and thermal state specified
+  - endpoint: Pi 5 action supply and query latency
+  - open: Clean LIBERO success measured on GPU
+  - contradicts: Action supply equals feedback frequency.
+- arXiv:2609.25562 (2026-09) IndustrialVLA-Bench
+  - result: Clean→Para drop π0.5 25.19 pp; Plus-language rank ≠ Para rank
+  - endpoint: pp
+  - open: unverified beyond snippet
+  - contradicts: using LIBERO-Plus Language as a paraphrase measure
+- arXiv:2609.03715 (2026-09) MINERVA
+  - result: 0.54M parameters: LIBERO 95.1; LIBERO-Plus 46–56; 5–9 ms on CPU
+  - endpoint: %
+  - open: photometric robustness ≈0; task-ID permutation → chance
+  - contradicts: parameter count as the driver of LIBERO success
+- arXiv:2609.29166 (2026-09) HarnessPAI
+  - result: LIBERO-PRO 96.5%
+  - assumption: off-board agent
+  - endpoint: %
+  - open: out of scope
+- arXiv:2607.27205 (2026-07) TurboVLA
+  - result: LIBERO 97.6 at 31.2 ms, 0.9 GiB, 0.2B (RTX 4090); task-ID 96.6 vs language 97.6
+  - assumption: desktop GPU
+  - endpoint: LIBERO success %, ms per chunk
+  - open: no LIBERO-Plus/PRO; open-ended commands
+- arXiv:2607.25487 (2026-07) CoTinyVLA
+  - result: LIBERO-Plus suite totals 90.8/87.3/86.6/80.7; 1.37 s per step on L40S
+  - assumption: trained on all LIBERO-Plus suites; 35B teacher labels
+  - endpoint: %
+  - open: no held-out split; single seed; sim only
+- arXiv:2605.16241 (2026-05) VLA-AD
+  - result: 158M student 94.5 vs π0.5 teacher 90.5 (3 suites); 13.2 Hz on 4090
+  - assumption: VLM labels offline
+  - endpoint: %
+  - open: no OOD; single seed; no edge latency
+- arXiv:2605.08168 (2026-05) Async delay methods compared
+  - result: A2C2 leads by about 10 pp at d≥4 on LIBERO with SmolVLA; IT-RTC best at d=0
+  - assumption: fixed integer delay
+  - endpoint: success %, FLOPs, ms
+  - open: sim only
+  - contradicts: RTC as sufficient under large delay
+- Princeton:4602f31b (2026-04) Distillation of Vision Language Action Models for Robust Robotic Manipulation
+  - result: 51.8→63.9% BC Transformer; 84.25→86.5% SmolVLA
+  - assumption: Equal training dataset sizes
+  - endpoint: LIBERO mean task success
+  - open: Tenfold data increase gives inconsistent gains
+  - contradicts: Volume alone explains the distillation benefit.
+- princeton-thesis-2026 (2026-04) Princeton thesis on π0.5 distillation
+  - result: BC-T 51.8→63.9, SmolVLA 84.25→86.5 with teacher rollouts
+  - assumption: equal data
+  - endpoint: %
+  - open: unverified
+- arXiv:2603.28301 (2026-03) LIBERO-Para
+  - result: π0.5 97.6→71.4; VLA-Adapter 98.2→46.3; object paraphrase costs 19.8–51.0 pp; 79.5–95.5% of failures are planning-level
+  - assumption: LIBERO-Goal shared initial state
+  - endpoint: SR %, PRIDE
+  - open: sim only; one axis at a time; no model <0.6B
+- arXiv:2603.19199 (2026-03) FASTER
+  - result: horizon-aware schedule, about 10× time-to-first-action compression
+  - assumption: constant latency
+  - endpoint: reaction time
+  - open: numbers not read
+- arXiv:2512.05964 (2025-12) Training-Time RTC
+  - result: beats IT-RTC at delay ≥2 (Kinetix); parity on π0.6 real
+  - assumption: fixed d_max
+  - endpoint: solve rate
+  - open: variable delay
+- arXiv:2511.15605 (2025-11) SRPO
+  - result: LIBERO-Plus 82.1 (perturbed RL) from 30.7; zero-shot block 59.6
+  - assumption: online RL in perturbed simulators
+  - endpoint: LIBERO-Plus %
+  - open: perturbation source unspecified; 7B
+- arXiv:2510.13626 (2025-10) LIBERO-Plus
+  - result: OFT 69.6 zero-shot, OFT+ 79.5; models largely ignore language
+  - assumption: 1 trial per cell
+  - endpoint: success % across 7 dimensions
+  - open: π0.5 absent; file-name instructions
+- arXiv:2510.03827 (2025-10) LIBERO-PRO: Towards Robust and Fair Evaluation of Vision-Language-Action Models Beyond Memorization
+  - result: Official π0.5 total 53%, with near-zero Task cells
+  - assumption: Four suites across five perturbation types
+  - endpoint: PRO success
+  - open: Instruction source can change Task results
+- hf:Ngseo/microvla-seqgru-libero () MicroVLA — seqGRU (12.4M)
+  - result: 90.45% clean LIBERO at 12.37M; swapped-role action cosine 0.14
+  - assumption: Specified crop, frozen token embeddings, 16 executed actions
+  - endpoint: Success and first-output sensitivity
+  - open: Restricted vocabulary and no closed-loop role-swap score verified
+  - contradicts: High clean success establishes argument-role grounding.
+- github:PrahladhRaja/vla-liberoplus () vla-liberoplus
+  - result: TurboVLA LIBERO-Plus 45.5 → 68.9 after fine-tuning; about 82.1 with clean instructions; 2.56 ms on A30
+  - assumption: 1 trial per task; fixed order; McNemar tests
+  - endpoint: LIBERO-Plus %
+  - open: not peer-reviewed
+  - contradicts: reading LIBERO-Plus Language scores as instruction-insensitivity
+- NeurIPS2026:152584 () Counterfactual Instruction Grounding for VLA Models
+  - result: LIBERO-Plus 86.3; RoboCasa 71.3
+  - assumption: imitation optimum is language-invariant
+  - endpoint: %
+  - open: base model and protocol unverified
+
+## Searches already made
+
+- Raspberry Pi 5 Hailo 8L LIBERO pi0.5 distilled board latency LIBERO Plus; December 2026 small VLA distillation Raspberry Pi edge -> No external Hailo-8L outcome at the target decision and energy budget located.
+- TurboVLA edge distilled pi0.5 Jetson; VLA-HWBench edge latency -> Fresh-query latency, action supply and success use different measurements.
+- VLA distillation large teacher compact student pi0.5 edge; Princeton distillation teacher rollout SmolVLA BC Transformer -> Clean-suite gains lack paired Plus/PRO deployment results.
+- LIBERO-Plus leaderboard December 2026; InteractVLA 99.4; Motubrain 2.0 LIBERO Plus model card; official OpenVLA-OFT+ leaderboard -> Agent practice, pooled success and seven-family means differ.
+- LIBERO-PRO leaderboard position task December 2026; RageVLA 73%; HexaShell Universal LIBERO-PRO Table 8 -> Full protocol, partial state sets, depth, planning and instruction source affect comparability.
+- LIBERO small policies paraphrases counterfactual grounding paired language intervention; Anchor-Align Spatial position swap; MicroVLA seqGRU role-swapped instructions -> Order sensitivity, target grounding and closed-loop completion are distinct endpoints.
+- real time moving target LIBERO latency simulation hardware real validated dynamic benchmark; asynchronous chunking edge CPUs Raspberry Pi 5 -> Target speed, horizon and queue underflow can reverse the preferred execution mode.
+- LIBERO-Plus leaderboard robustness VLA 2026 -> π0.5 not in the official table; 1 trial per cell
+- LIBERO-PRO benchmark results VLA 2026 state of the art -> no live ranked leaderboard found
+- TurboVLA edge vision-language-action -> no LIBERO-Plus/PRO in paper
+- distilling vision-language-action model into small student policy arXiv 2026 LIBERO -> no OOD tests of students
+- VLA leaderboard LIBERO-Plus pi0.5 total success 2026 robust fine-tuning -> π0.5 LIBERO-Plus total not found
+- LIBERO-Plus state-of-the-art robustness VLA total arXiv 2026 -> StarVLA-α table not parsed
+- SRPO VLA LIBERO-Plus 82.1 -> perturbation source unspecified
+- LIBERO-PRO pi0.5 results method improves LIBERO-PRO 2026 -> protocols differ (Task instruction source)
+- real-time chunking action chunk delay flow policy 2026 -> constant-latency assumption
+- training-time action conditioning real-time chunking -> fixed delay; sim only
+- paraphrase robustness VLA LIBERO 2026 -> no ≤0.3B model tested
+- VLA language grounding counterfactual swapped objects LIBERO 2026 -> large VLAs only
+- lightweight VLA under 300M LIBERO-Plus November 2026 -> file-name instruction artifact
+- robot policy NPU int8 Hailo / edge TPU / Rockchip sim-to-hardware gap 2026 -> no Hailo result; no paired gap
+- distilled student robustness LIBERO-Plus / LIBERO-PRO 2026 -> inheritance of teacher robustness untested

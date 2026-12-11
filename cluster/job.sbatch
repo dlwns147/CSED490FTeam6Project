@@ -17,9 +17,10 @@ SSD_HOST=${SSD_HOST:-/data-store1/leesangjun/dl_imp_vla/ssd}
 ROOT_IN=/NAS/SJ/POSTECH/dl_imp/project
 mkdir -p "$SLURM_SUBMIT_DIR/logs"
 echo "host $(hostname) gpus $CUDA_VISIBLE_DEVICES start $(date -Is)"
-export SINGULARITYENV_TMPDIR=/local-data/${USER}_tmp; mkdir -p /local-data/${USER}_tmp 2>/dev/null || true
+T=/local-data/${USER}_tmp; mkdir -p "$T" 2>/dev/null || T=/tmp/${USER}_tmp; mkdir -p "$T"
+export SINGULARITYENV_TMPDIR=$T
 singularity exec --nv --cleanenv \
-  -B "$SSD_HOST":/SSD -B "$SLURM_SUBMIT_DIR":"$ROOT_IN" -B /local-data \
+  -B "$SSD_HOST":/SSD -B "$SLURM_SUBMIT_DIR":"$ROOT_IN" -B "$T" \
   --pwd "$ROOT_IN" "$SIF" \
   bash -c '[ -f scripts/renv.sh ] && . scripts/renv.sh; "$@"' _ "$@"
 rc=$?

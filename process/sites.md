@@ -14,8 +14,8 @@ other files. Public repository: no addresses, user names, ports or keys here (ss
 - Shared queue: RTX3090 at most 8 GPUs of this project queued or running at once (D-011; jobs named `pi_*`)
 - Board: Pi 5 + Hailo-8L, reachable from this node, gs09 and Slurm RTX3090 nodes (checked 2026-12-12); access
   values in the untracked pi.env of each checkout; one board job at a time (D-006).
-- Assets: /data-store1/leesangjun/dl_imp_vla/ssd/dl_imp_vla (cluster copy; that ssd/ folder is bound to /SSD inside the image, HF cache in ssd/huggingface); gs09 mounts
-  /NAS/SJ/dl_imp_vla_data; full set (305 GB) stays on gs11:/SSD/dl_imp_vla until no longer needed. Never > 1 GB under
+- Assets: /data-store1/leesangjun/dl_imp_vla/ssd/dl_imp_vla (cluster copy; that ssd/ folder is bound to /SSD inside the image, HF cache in ssd/huggingface); gs09 copy at
+  gs09:/SSD/sj_dl_imp; full set (305 GB) stays on gs11:/SSD/dl_imp_vla until no longer needed. Never > 1 GB under
   the project root (/login2-data quota 500 GB, file-count quota already over its soft limit).
 - Template clone: /login2-data/leesangjun/SJ/ai-research-loop-template
 - Site notes: process/site_notes.md "## gsai-login-2"
@@ -25,8 +25,8 @@ other files. Public repository: no addresses, user names, ports or keys here (ss
 - Runs only (no PI session here); started from the login node by ssh.
 - Project root (run checkout): /NAS/SJ/POSTECH/dl_imp/project (`git pull` before a run; pi.env there, untracked)
 - Compute: local GPUs 0-7 (CUDA_VISIBLE_DEVICES); no Slurm here
-- Container: docker run -d --name dlimp --gpus all --ipc=host --shm-size=64g --init --security-opt seccomp=unconfined --security-opt apparmor=unconfined -e IS_SANDBOX=1 -v /NAS:/NAS -v /NAS/SJ/dl_imp_vla_data/dl_imp_vla:/SSD/dl_imp_vla -v /NAS/SJ/dl_imp_vla_data/huggingface:/SSD/huggingface actquant:261212slim sleep infinity
-- Assets: not copied to gs09: /NAS/SJ/dl_imp_vla_data is mounted at /SSD/dl_imp_vla and /SSD/huggingface inside the container (same paths as on gs11, so board chains and scripts/renv.sh run unchanged). Copy a hot folder to gs09 local disk only if NAS reads prove too slow.
+- Container: docker run -d --name dlimp --gpus all --ipc=host --shm-size=64g --init --security-opt seccomp=unconfined --security-opt apparmor=unconfined -e IS_SANDBOX=1 -v /NAS:/NAS -v /SSD/sj_dl_imp/dl_imp_vla:/SSD/dl_imp_vla -v /SSD/sj_dl_imp/huggingface:/SSD/huggingface actquant:261212slim sleep infinity
+- Assets: gs09 local /SSD/sj_dl_imp/{dl_imp_vla,huggingface} (~110 GB), mounted at /SSD/dl_imp_vla and /SSD/huggingface inside the container (same paths as on gs11, so board chains and scripts/renv.sh run unchanged). Not on the NAS: CIFS cannot hold the 1,861 symlinks (HF cache) and 950k files are too slow there.
 - Site notes: process/site_notes.md "## gs09-dlimp"
 
 ## gs11-actquant  actquant
