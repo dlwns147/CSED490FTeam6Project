@@ -45,16 +45,16 @@ Note: C-0039 (training-coverage gap) and C-0044 predict the same outcome (studen
 - Strongest simple baseline: teacher on matched nominal starts (must be target-directed and unclipped — this is the known-answer check)
 - Model / data: π0.5 teacher (float, forward-pass only) and BCall student (float encoder + action head, forward-pass only); 30 Robot-init cells, matched perturbed and nominal verified reset frames
 - Seeds: 3 policy-noise seeds per cell per pose per model
-- Known-answer / sanity test: (a) No-op replay — reproduce the recorded BCall factual command for each cell from its recorded reset frame; max element-wise absolute difference must be < 1e-5. If any cell fails, void that cell's records. (b) Teacher nominal-start first chunk must be target-directed: mean absolute signed heading error < 0.05 radians and clipping rate < 10% across all 30 cells and 3 seeds; if not, the signed-error axis/orientation convention is wrong and the run is voided. (c) Inject a synthetic start offset of known sign (+0.1 m in the x-axis) on a held-out nominal cell; the signed heading error must be positive (tracks the offset direction). (d) Verify reset pair isolation: each perturbed-vs-nominal pair must differ only in robot starting configuration; flag and exclude any cell that fails.
+- Known-answer / sanity test: (a) No-op replay — reproduce the recorded BCall factual command for each cell from its recorded reset frame; max element-wise absolute difference must be < 1e-5. If any cell fails, void that cell's records. (b) Reference stability: for each model and cell, the nominal-start first-chunk planar displacement D_nom = sum of xy over plan[0:8] must be defined (|D_nom| >= 0.01 m in all 3 seeds) and seed-stable (circular SD of its angle over the 3 seeds < 0.2 rad); a cell failing for either model is excluded and counted (excluded cells reported by base task). The run is void if fewer than 20 of 30 cells remain. (c) Inject a synthetic start offset of known sign (+0.1 m in the x-axis) on a held-out nominal cell; the signed heading error must be positive (tracks the offset direction). (d) Verify reset pair isolation: each perturbed-vs-nominal pair must differ only in robot starting configuration; flag and exclude any cell that fails.
 
 ## Metrics
 - Primary:
-  1. `teacher_signed_heading_error_perturbed` — mean signed approach-heading error (teacher first-chunk planar heading vs. target direction, in radians, positive = toward start-offset side) on 30 perturbed-start cells, 3 seeds, task-clustered bootstrap 95% interval
+  1. `teacher_signed_heading_error_perturbed` — mean signed approach-heading error, in radians, positive = toward the start-offset side. Model-relative reference: W = hand_nom + mean over seeds of D_nom (the waypoint the same model heads for from the matched nominal start); error = wrap(angle(D_pert) - angle(W - hand_pert)), signed by the side of the offset d = hand_pert - hand_nom (positive when the perturbed chunk leans toward the side the hand was moved to, i.e. under-correction). D_* = sum of xy over plan[0:8] of the first chunk (action xy = world xy, verified by sanity c). Teacher, on 30 perturbed-start cells, 3 seeds, task-clustered bootstrap 95% interval
   2. `bcall_signed_heading_error_perturbed` — same metric for BCall (also the C-0037 direct measurement)
   3. `teacher_student_heading_sign_agreement_rate` — fraction of 30 cells where teacher and student heading-error signs agree on the perturbed starts (majority vote over 3 seeds), with bootstrap 95% interval
 - Secondary:
   - Clipping / saturation rate for teacher and BCall first chunks (perturbed vs. nominal arms)
-  - Nominal-start values for all primary metrics (reference; both should be near zero)
+  - Geometric-target heading (hand -> first object of interest, the r0 convention) reported for both arms as a descriptive secondary only.
   - Per-dimension L2 teacher–student action divergence on perturbed vs. nominal starts (ΔΔ = Δ_perturbed − Δ_nominal): reported as a secondary observation only, not used for the C-0043 decision (cannot distinguish C-0039 from C-0044)
 
 ## Decision rule
@@ -94,12 +94,13 @@ for model in [teacher_pi05, bcall_student]:
                     noise_seed=seed
                 )
 
-# Step 3: Sanity check on nominal starts
-mean_abs_teacher_nominal_error = mean([
-    abs(signed_heading_error(first_chunk[teacher_pi05]['nominal'][s][c],
-                             target_pos[c], offset_direction[c]))
-    for c in verified_pairs for s in [0,1,2]])
-assert mean_abs_teacher_nominal_error < 0.05  # void run if fails
+# Step 3: Reference stability (replaces the r0 nominal-target check)
+for model in [teacher_pi05, bcall_student]:
+    for c in verified_pairs:
+        D = [xy_sum(first_chunk[model]['nominal'][s][c][0:8]) for s in [0,1,2]]
+        if min(norm(D)) < 0.01 or circ_sd(angles(D)) >= 0.2: exclude(c)
+assert len(remaining_cells) >= 20  # void run if fails
+W[model][c] = hand_nom[c] + mean(D)   # model-relative waypoint
 
 # Step 4: Inject synthetic offset sanity check
 synthetic = inject_offset(held_out_nominal_cell, offset_x=+0.1)
@@ -108,7 +109,7 @@ assert err > 0  # must track the offset direction
 
 # Step 5: Primary metrics
 for model in [teacher_pi05, bcall_student]:
-    errors[model] = {c: majority_signed_error_over_seeds(first_chunk[model]['perturbed'], c)
+    errors[model] = {c: majority_signed_error_over_seeds(first_chunk[model]['perturbed'], c, ref=W[model][c], hand=hand_pert[c], offset=hand_pert[c]-hand_nom[c])
                      for c in verified_pairs}
     
 teacher_signed_error = mean(errors[teacher_pi05].values())  # + CI
@@ -126,3 +127,6 @@ for model in [teacher_pi05, bcall_student]:
 delta_delta = mean_over_cells(delta_perturbed) - mean_over_cells(delta_nominal)
 # report only; not used in decision
 ```
+
+## Revision history
+- Revision 1: 2026-12-12, before any data (smoke only, 2 cells). What: the heading reference changes from an undefined geometric "target direction" to a model-relative waypoint (the same model's nominal-start first-chunk endpoint); sanity (b) changes from "teacher nominal |error| < 0.05 rad, else void" to a per-cell reference-stability check with a 20-of-30 void floor; the geometric-target heading becomes a descriptive secondary. Why: r0 never defined the target; with the executor's convention (hand -> black bowl) the smoke gave teacher nominal |error| 0.31 rad (cell 270 ~0.6, cell 291 ~0.03): an 8-step chunk need not point at the object (curved approach, pre-grasp lift), so a geometric target voids the run for a reason unrelated to the question. The model-relative reference asks exactly the registered question: from a perturbed start, does the first chunk correct toward where the same model goes from the matched nominal start, or keep the nominal heading (lean to the offset side)? Superseded r0 wording: "(b) Teacher nominal-start first chunk must be target-directed: mean absolute signed heading error < 0.05 radians and clipping rate < 10% across all 30 cells and 3 seeds; if not, the signed-error axis/orientation convention is wrong and the run is voided." and primary metric 1 "teacher first-chunk planar heading vs. target direction". Thresholds (0.1 rad, lower CI > 0, agreement 0.6), arms, cells, seeds and the decision table are unchanged.

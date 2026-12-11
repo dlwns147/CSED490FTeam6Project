@@ -1,0 +1,146 @@
+# Literature map: teacher, distill, robust, init, LIBERO-Plus
+
+24 papers (newest 2026-11); showing 24. Ids listed here need not be searched again.
+
+- hf:GensPI/Motubrain2.0-LIBERO-Plus (2026-11) Motubrain 2.0 · LIBERO-Plus
+  - result: 9,538/10,030 = 95.1%
+  - assumption: Two camera histories, four denoising steps, 12 executed actions
+  - endpoint: Pooled Plus success
+  - open: No edge latency or energy
+- arXiv:2611.20314 (2026-11) NF-VLA
+  - result: LIBERO-Plus 72.6 zero-shot; Robot 53.8; LIBERO 98.4; 74.1 ms on 4080S
+  - assumption: SmolVLM backbone
+  - endpoint: %
+  - open: Language 64.8 weak; no limitations section
+- arXiv:2611.37109 (2026-11) TEEM
+  - result: gains on Long-10 from keeping target-region evidence as the subtask changes (numbers not read)
+  - assumption: subtask ambiguity limits memoryless policies
+  - endpoint: LIBERO-Long success
+  - open: small / distilled students
+- arXiv:2610.02832 (2026-10) FastOPD: On-Policy Distillation for Lightweight VLA Deployment
+  - result: 81.8% two-step vs 71.4% base student
+  - assumption: Frozen backbone and teacher flow access
+  - endpoint: Four-suite clean LIBERO success
+  - open: 59.6% Long; no board robustness
+- arXiv:2610.21522 (2026-10) Multi-Teacher On-Policy Distillation for Flow VLAs
+  - result: velocity OPD +22.55 on LIBERO-40; +6.4–9.5 over teacher-rollout SFT
+  - assumption: student rollouts in sim
+  - endpoint: %
+  - open: student size unverified
+  - contradicts: offline BC on teacher rollouts as sufficient
+- arXiv:2610.14885 (2026-10) Verify, Act, Distill
+  - result: LIBERO-Plus +3.9 ± 1.4 on 35 tasks
+  - assumption: success filter
+  - endpoint: pp
+  - open: gain vanishes without the filter
+- arXiv:2611.01011 (2026-10) Leap-VLA
+  - result: LIBERO 95.2 at 1 s cache refresh; 97.1 with soft-nudge
+  - assumption: cache age as input
+  - endpoint: %
+  - open: no hardware or LIBERO-Plus
+- arXiv:2609.25562 (2026-09) IndustrialVLA-Bench
+  - result: Clean→Para drop π0.5 25.19 pp; Plus-language rank ≠ Para rank
+  - endpoint: pp
+  - open: unverified beyond snippet
+  - contradicts: using LIBERO-Plus Language as a paraphrase measure
+- arXiv:2609.03715 (2026-09) MINERVA
+  - result: 0.54M parameters: LIBERO 95.1; LIBERO-Plus 46–56; 5–9 ms on CPU
+  - endpoint: %
+  - open: photometric robustness ≈0; task-ID permutation → chance
+  - contradicts: parameter count as the driver of LIBERO success
+- arXiv:2607.27205 (2026-07) TurboVLA
+  - result: LIBERO 97.6 at 31.2 ms, 0.9 GiB, 0.2B (RTX 4090); task-ID 96.6 vs language 97.6
+  - assumption: desktop GPU
+  - endpoint: LIBERO success %, ms per chunk
+  - open: no LIBERO-Plus/PRO; open-ended commands
+- arXiv:2607.25487 (2026-07) CoTinyVLA
+  - result: 0.9B student on LIBERO-Plus; removing paraphrase augmentation costs 12.3 pts on the Language axis only
+  - assumption: language robustness comes from augmentation, not the teacher
+  - endpoint: LIBERO-Plus per-axis success
+  - open: inheritance of teacher robustness
+- arXiv:2605.16241 (2026-05) VLA-AD
+  - result: 158M student 94.5 vs π0.5 teacher 90.5 (3 suites); 13.2 Hz on 4090
+  - assumption: VLM labels offline
+  - endpoint: %
+  - open: no OOD; single seed; no edge latency
+- Princeton:4602f31b (2026-04) Distillation of Vision Language Action Models for Robust Robotic Manipulation
+  - result: 51.8→63.9% BC Transformer; 84.25→86.5% SmolVLA
+  - assumption: Equal training dataset sizes
+  - endpoint: LIBERO mean task success
+  - open: Tenfold data increase gives inconsistent gains
+  - contradicts: Volume alone explains the distillation benefit.
+- princeton-thesis-2026 (2026-04) Princeton thesis on π0.5 distillation
+  - result: BC-T 51.8→63.9, SmolVLA 84.25→86.5 with teacher rollouts
+  - assumption: equal data
+  - endpoint: %
+  - open: unverified
+- arXiv:2603.28301 (2026-03) LIBERO-Para
+  - result: π0.5 97.6→71.4; VLA-Adapter 98.2→46.3; object paraphrase costs 19.8–51.0 pp; 79.5–95.5% of failures are planning-level
+  - assumption: LIBERO-Goal shared initial state
+  - endpoint: SR %, PRIDE
+  - open: sim only; one axis at a time; no model <0.6B
+- arXiv:2603.12480 (2026-03) One-Step Flow Policy
+  - result: consistency-style distillation averages modes, score distillation collapses modes; one-step OFP beats the 10-step policy on RoboTwin 2.0
+  - assumption: teacher-free self-distillation
+  - endpoint: RoboTwin success
+  - open: long-horizon, state-dependent multimodality
+- arXiv:2603.09415 (2026-03) IMLE single-step flow policy distillation
+  - result: naive single-step truncation and consistency distillation collapse modes; Chamfer objective restores coverage
+  - assumption: multimodal teacher
+  - endpoint: success
+  - open: where in a task multimodality matters
+- arXiv:2602.24143 (2026-02) Robust Skills, Brittle Grounding
+  - result: for SmolVLA and π0.5, executing the primitive is much more reliable than instruction-conditioned success at held-out object-position pairs (abstract)
+  - assumption: execution transfers across layouts; the failure is in grounding
+  - endpoint: decomposed execution vs instruction success, multi-object picking
+  - open: execution given a correct target at unseen pairs
+  - contradicts: our E-0004/E-0010
+- arXiv:2511.15605 (2025-11) SRPO
+  - result: LIBERO-Plus 82.1 (perturbed RL) from 30.7; zero-shot block 59.6
+  - assumption: online RL in perturbed simulators
+  - endpoint: LIBERO-Plus %
+  - open: perturbation source unspecified; 7B
+- arXiv:2510.13626 (2025-10) LIBERO-Plus
+  - result: OFT 69.6 zero-shot, OFT+ 79.5; models largely ignore language
+  - assumption: 1 trial per cell
+  - endpoint: success % across 7 dimensions
+  - open: π0.5 absent; file-name instructions
+- arXiv:2510.03827 (2025-10) LIBERO-PRO: Towards Robust and Fair Evaluation of Vision-Language-Action Models Beyond Memorization
+  - result: Official π0.5 total 53%, with near-zero Task cells
+  - assumption: Four suites across five perturbation types
+  - endpoint: PRO success
+  - open: Instruction source can change Task results
+- github:PrahladhRaja/vla-liberoplus () vla-liberoplus
+  - result: TurboVLA LIBERO-Plus 45.5 → 68.9 after fine-tuning; about 82.1 with clean instructions; 2.56 ms on A30
+  - assumption: 1 trial per task; fixed order; McNemar tests
+  - endpoint: LIBERO-Plus %
+  - open: not peer-reviewed
+  - contradicts: reading LIBERO-Plus Language scores as instruction-insensitivity
+- NeurIPS2026:152584 () Counterfactual Instruction Grounding for VLA Models
+  - result: LIBERO-Plus 86.3; RoboCasa 71.3
+  - assumption: imitation optimum is language-invariant
+  - endpoint: %
+  - open: base model and protocol unverified
+- NeurIPS2026-178329 () Same Scene, Different Answer
+  - result: fixed initial state leaves 61-84% of outcome variance; flow sampler 38.5% vs system nondeterminism 46.0%; 500-episode rerun band 2.2 pts; π0.5 1 Euler step ≈ 10 steps at horizon 10 (2.7× faster), π0 not
+  - assumption: variance partition generalises across policies
+  - endpoint: LIBERO success, per-episode outcomes
+  - open: per-episode cross-platform flips; why few-step tolerance is policy-specific
+
+## Searches already made
+
+- Raspberry Pi 5 Hailo 8L LIBERO pi0.5 distilled board latency LIBERO Plus; December 2026 small VLA distillation Raspberry Pi edge -> No external Hailo-8L outcome at the target decision and energy budget located.
+- TurboVLA edge distilled pi0.5 Jetson; VLA-HWBench edge latency -> Fresh-query latency, action supply and success use different measurements.
+- VLA distillation large teacher compact student pi0.5 edge; Princeton distillation teacher rollout SmolVLA BC Transformer -> Clean-suite gains lack paired Plus/PRO deployment results.
+- LIBERO-Plus leaderboard December 2026; InteractVLA 99.4; Motubrain 2.0 LIBERO Plus model card; official OpenVLA-OFT+ leaderboard -> Agent practice, pooled success and seven-family means differ.
+- LIBERO-Plus leaderboard robustness VLA 2026 -> π0.5 not in the official table; 1 trial per cell
+- distilling vision-language-action model into small student policy arXiv 2026 LIBERO -> no OOD tests of students
+- VLA leaderboard LIBERO-Plus pi0.5 total success 2026 robust fine-tuning -> π0.5 LIBERO-Plus total not found
+- LIBERO-Plus state-of-the-art robustness VLA total arXiv 2026 -> StarVLA-α table not parsed
+- SRPO VLA LIBERO-Plus 82.1 -> perturbation source unspecified
+- paraphrase robustness VLA LIBERO 2026 -> no ≤0.3B model tested
+- lightweight VLA under 300M LIBERO-Plus November 2026 -> file-name instruction artifact
+- distilled student robustness LIBERO-Plus / LIBERO-PRO 2026 -> inheritance of teacher robustness untested
+- variable inference latency jitter action chunking robot policy stochastic delay robustness 2026 arXiv -> no method tested on explicit delay distributions
+- VLA distillation small student instruction paraphrase robustness inherits teacher language generalization LIBERO-Plus December 2026 -> student vs teacher paraphrase inheritance untested
+- few-step flow matching policy one step fails multimodal states long-horizon distillation mode averaging robot 2026 -> whether 1-step cost concentrates at state-ambiguous (subtask boundary) states
