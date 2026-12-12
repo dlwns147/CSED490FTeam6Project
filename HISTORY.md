@@ -1,13 +1,14 @@
 # project — history
 
-Updated 2026-12-13 04:48 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-13 05:09 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 35 · closed 11 (abandoned 1, done 1, hold 7, promote 2) · running jobs 20 · measured GPU-h 64.7 · claims 54 · graveyard 14 · open decisions 5
+Experiments 36 · closed 12 (abandoned 2, done 1, hold 7, promote 2) · running jobs 22 · measured GPU-h 64.7 · claims 54 · graveyard 14 · open decisions 5
 
 ## Decisions (newest first)
 
 | Date | Experiment | Outcome | Computed / auditor | Note |
 |---|---|---|---|---|
+| 2026-12-13T05:15 | [E-0036](experiments/E-0036/) | **abandoned** |  /  | prereg dropped before lock: probe p1 (40 dev cells) shows releases are not postponed (16-18 releases/episode in both arms, ~1/3 within 8 cm); RC 0.475 vs E8 0.… |
 | 2026-12-13T04:55 | [E-0032](experiments/E-0032/) | **hold** | inconclus… / hold | sim 105 Plus L10 cells: base 58.1, C 60.0, R 58.1; R-C -1.9 [-10.7,+7.1]; recovery yield 48/119 accepted, 10375 frames, 14.5% of R draws; post-hoc R-C +12.5 on… |
 | 2026-12-13T01:20 | [E-0034](experiments/E-0034/) | **hold** | inconclus… /  | sim stage S: throughput OURS/TurboVLA F2 1.23 [0.82,1.76], F3 0.83 [0.48,1.49]; real TurboVLA finishes in 16-18 s median (not 30-40 s like our head in stop-and… |
 | 2026-12-13T00:35 | [E-0033](experiments/E-0033/) | **hold** | none /  | project track screen: without a deadline stop-and-think 1.2 s matches or beats our 50 ms on F2/F3 (F2 d8t L0-SAT -22 [-36,-8]); with a 20 s deadline ours leads… |
@@ -110,7 +111,24 @@ Graveyard entries with a revive condition (check whether it is now met): G-0001 
 
 | Batch (seats) | Codex | Claude | Gate (PASS / MERGE / PARK / REJECT) | Classes | Adopted |
 |---|---|---|---|---|---|
+| frontier-261213 | [0 gaps](scouts/frontier-261213/codex.md) | [0 gaps](scouts/frontier-261213/claude.md) | – | – | 0 |
 | frontier-261212 | [0 gaps](scouts/frontier-261212/codex.md) | [0 gaps](scouts/frontier-261212/claude.md) | – | – | 0 |
+| 261213-0505-G8b10 (codex=literature claude=observations | areas: moving, dynamic, conveyor, latency, asynchronous, delay, chunk, world model, event, on-policy distillation
+Request: R: G-8 (user 2026-12-13: "follow the process: bring the newest, best research relevant to us, and propose gaps and hypotheses from it"). Frontier refreshed 2026-12-13 (process/frontier.md, two blind readers merged). Batch 9 (release postponement) adopted nothing: do not re-propose release commitment / split-clock release (scouts/261213-0450-G7b9/dispositions.md). Deliverable components: D2 (dynamic head-to-head on the board), D3 (one principled idea), D1 (harder benchmark on the board).
+Wanted: gaps that start from what the best current methods cannot do (their stated limits), each with a mechanism, a rival account with an opposite prediction on our units, the strongest eligible comparator at matched Pi cost, and a cheap decisive first test (<= 12 GPU-h sim, readable within 4 h; board only for deployment quantities). Several candidates per area are welcome.
+
+Area 1 — Goal C / D2, rows WM4VLA (arXiv:2612.17132), event-triggered pi0.5 (arXiv:2609.22587), ABPolicy / reactivity study (arXiv:2611.15491), LIBERO-Dynamic (arXiv:2610.24579), ForeTime-VLA, AHEAD.
+Open point (from the rows): WM4VLA names "weak explicit velocity perception of independently moving objects from a single frame"; the reactivity study finds execution timing worth as much as training; no method reports dynamic success for a <=20M on-device policy.
+Measured baseline record (ours, sim, E-0034 stage S, LIBERO-Spatial tasks 0-9 x 10 inits, 60 s cap, one env clock; HOLD, not audited): F3 v10 (receptacle 10 cm/s, random reversal) ours 50%, pi0.5 at 120.7 ms 68% (1.61 successes/min), throughput ratio ours/TurboVLA 0.83 [0.48, 1.49]; 34 of 54 of our F3 failures are in the place phase and run to the cap; F2 d8t (target teleported 8 cm) ratio 1.23 [0.82, 1.76]. E-0033: our successes finish < 14 s. E-0036 smoke: in a failing F3 cell both E8 and execute-through-release made 28-35 release attempts. Being tested (do not re-propose): E-0035 DAgger on pi0.5 labels at our F2/F3 states; E-0036 VREgo execute-through-release transfer. Damaged units: experiments/E-0034/results/per_unit.jsonl (F3 place-phase failures).
+
+Area 2 — Goal C / T-3, rows LIBERO-Dynamic limitation ("does not yet cover deployment-time latency fluctuations"), VLALagBench (arXiv:2611.03103: schedule choice depends on task, speed and delay; predictor misses the fastest-target crossover), CauSyncVLA (arXiv:2611.25667), async energy (arXiv:2612.12567).
+Open point: no method handles or measures variable deployment delay on a target board; attribution of board-vs-sim flips to observed latency variation is missing.
+Measured baseline record (ours, board): E-0031 single-client chain one-step delay share 0.70 vs 0.93-0.98 with 8 parallel clients; Pi head 32 -> 27 ms between chains (cause unexplained); E-0025 (HOLD, audited): across three board repeats on frozen cells, Robot-init cells flipped 10-17% vs Language 3-10%; board - sim within +-6 pp on static tasks (CHARTER 3). Damaged units: experiments/E-0025/results, experiments/E-0031/report.md round 2.
+
+Area 3 — Goal A2 / D1, rows FastOPD (arXiv:2610.02832), multi-teacher velocity OPD (arXiv:2610.21522), KPE-AC (arXiv:2612.10401), GRACE-VLA (arXiv:2612.06802).
+Open point: no study separates how much closed-loop gain comes from student-visited-state correction, velocity supervision and execution timing at a <=20M board cost; whether a pi0.5-distilled student inherits robustness by perturbation family.
+Measured baseline record (ours, sim, audited): E-0032 (HOLD) LIBERO-Plus LIBERO-10 105 cells: base 58.1%, pi0.5-label fine-tune 60.0%, + teacher recovery segments 58.1%; recovery replays 48 of 119 accepted; per-task R - C from -23 to +29 pp. E-0029 (PROMOTE, board): paraphrase-trained head 187/210 vs 172/210 on Plus Spatial; failures moved post-lift 33 -> 15, pre-lift 5 -> 8; Robot-init hardest family. Damaged units: experiments/E-0032/results/analysis, experiments/E-0029/results.
+WARN: observations.md copied unordered (the PI did not prepare scouts/261213-0505-G8b10/observations.md)) | [0 gaps](scouts/261213-0505-G8b10/codex.md) | [1 gaps](scouts/261213-0505-G8b10/claude.md) (bridge 1) | [codex](scouts/261213-0505-G8b10/gate_codex.md): 0 / 0 / 0 / 0 | codex:  | 0 |
 | 261213-0450-G7b9 (claude=literature codex=observations | areas: moving, dynamic, delay, latency, asynchronous, chunk, on-policy distillation
 Request: G-7 (user 2026-12-12: focus on hard tasks where the on-board policy's advantage matters) -> deliverable components D2 (board head-to-head on dynamic tasks vs TurboVLA / pi0.5 at deployment timing) and D3 (one principled idea, research track). New input since batch 8: E-0033 and E-0034 results (process/observations.md, 2026-12-13 lines) and E-0031 round 2 (fast board chain).
 Frontier rows: Goal C row 2 (delay methods: A2C2 / VLASH / RTC, LIBERO-Dynamic arXiv:2610.24579) and row 3 (VLALagBench arXiv:2611.03103: +100 ms -> 71.5 -> 40.5 on a moving task); Goal A2 row 1 (on-policy distillation).
@@ -118,7 +136,7 @@ Open point: on moving-receptacle placing (F3) and mid-task target displacement (
 Measured baseline record (our units, sim, E-0034 stage S, LIBERO-Spatial tasks 0-9 x 10 inits, 60 s cap, one env clock): F3 v10 (receptacle 10 cm/s, random reversal): ours 50%, throughput ratio ours/TurboVLA 0.83 [0.48, 1.49], pi0.5 68% (best, 1.61 successes/min); 34 of 54 of our F3 failures are in the place phase and run to the cap. F2 d8t (target teleported 8 cm at tick 26): ratio 1.23 [0.82, 1.76]. Results: experiments/E-0034/results/stageS.md, pi_rescore/throughput.md. E-0033: our successes all finish < 14 s; stop-and-think policies need 30-40 s. Being tested now (do not re-propose): E-0035, DAgger fine-tuning of the head on pi0.5 labels at its own F2/F3 states (known method, project track).
 Deployment: Pi 5 CPU flow head (~27-32 ms) + Hailo-8L int8 encoder; async E8 loop at 50 ms; no off-board model at inference. Fast board chain 2.2-10.9 s/episode (E-0031). First test <= 12 GPU-h sim, readable within 4 h.
 Wanted: a mechanism (why the head fails to place on a moving receptacle or re-approach after displacement) and a fix that removes that cause, with a rival account and a decisive cheap first test; not tuning, not more data of the same kind.
-WARN: observations.md copied unordered (the PI did not prepare scouts/261213-0450-G7b9/observations.md)) | [1 gaps](scouts/261213-0450-G7b9/codex.md) | [1 gaps](scouts/261213-0450-G7b9/claude.md) (bridge 1) | – | – | 0 |
+WARN: observations.md copied unordered (the PI did not prepare scouts/261213-0450-G7b9/observations.md)) | [1 gaps](scouts/261213-0450-G7b9/codex.md) | [1 gaps](scouts/261213-0450-G7b9/claude.md) (bridge 1) | [codex](scouts/261213-0450-G7b9/gate_codex.md): 0 / 0 / 0 / 0 | codex:  | 0 |
 | 261212-1930-G4b8 (codex=literature claude=observations | areas: LIBERO-10, long-horizon, moving, dynamic, perturbation, LIBERO-PRO, chunk
 Request: R: G-4, batch 8 (user 2026-12-12; D-013..17; gs09 0-7 and Slurm 4 idle). Batches 1-7 adopted nothing (PROCESS "three dry batches": seats move to an authorized area not tried yet). Do not re-propose anything in scouts/261212-*/dispositions.md.
 Area this batch (CHARTER 1.2, untried by batches 1-7): harder benchmarks — long-horizon LIBERO-10 and moving / perturbed-dynamics tasks — for the deployed policy (method in use: paraphrase-trained head t2_ours_para_t on BCall's 9.5M int8 Hailo-8L encoder, E-0029).
@@ -182,6 +200,7 @@ Last 30 batches: 2 gate verdicts, 0 PASS, 0 candidates the two gates split on, 0
 
 | ID | Title | Outcome | Verdict | Audit | GPU-h |
 |---|---|---|---|---|---|
+| [E-0036](experiments/E-0036/) | E-0036 — Execute through a predicted release on moving-receptacle placing (VREg… | abandoned | – | – | 0.06 |
 | [E-0035](experiments/E-0035/) | E-0035 — Teach the on-board head dynamic placement: pi0.5 labels on moving-rece… | – | – | – | 7.90 |
 | [E-0034](experiments/E-0034/) | E-0034 — Deadline matchup on dynamic tasks: our on-board head vs TurboVLA and p… | hold | – | – | 2.95 |
 | [E-0033](experiments/E-0033/) | E-0033 — Which hard tasks make on-board speed count? (dynamic-task screen; proj… | hold | – | – | 3.28 |

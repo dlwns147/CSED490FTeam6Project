@@ -35,3 +35,4 @@
 - E-0033 · hold · E-0033 — Which hard tasks make on-board speed count? (dynamic-task screen; project track, G-7) · (question) on which dynamic task families does success fall steeply with decision latency, while our head at board late…
 - E-0034 · hold · E-0034 — Deadline matchup on dynamic tasks: our on-board head vs TurboVLA and pi0.5 at deployment t… · ESTIMAND MISSING
 - E-0035 · running · E-0035 — Teach the on-board head dynamic placement: pi0.5 labels on moving-receptacle and displaced… · ESTIMAND MISSING
+- E-0036 · abandoned · E-0036 — Execute through a predicted release on moving-receptacle placing (VREgo commitment rule, p… · paired difference in F3 v10 success at 60 s (one env clock), release-commit minus E8, same head, same cells.

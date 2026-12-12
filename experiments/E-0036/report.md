@@ -46,3 +46,6 @@ Observation about the signal (fact): in F3 t0 i1 many releases occur at plan ind
 - No background processes left (smoke ended with EXIT 0; no helpers started).
 
 - 2026-12-13 call p1 (probe): F3 v10 tasks 0-9 x inits 40-43, E8 vs RC, gs09 GPUs 0-3 (run E-0036-p1b; E-0036-p1 failed on an unsynced code dir). Result: results/probes/p1.md (E8 20/40, RC 19/40). Files added: code/gen_probe_p1.py, code/probe_p1.sh, code/probe_p1_analyze.py, results/probes/{p1.md,p1_tables.md,p1raw/,p1_build/}, jobs.jsonl lines. report.md status line not changed.
+
+## PI decision (2026-12-13 05:15): prereg dropped before lock
+Probe p1 (40 development cells, inits 40-43) removes the premise: E8 does not postpone releases into a stall; both arms release about 16-18 times per episode, and only about a third of releases land within 8 cm of the receptacle. RC fired 147 times in 32 episodes and changed success 0.500 -> 0.475 (discordance 0.075). Every failure is in the place phase with the object released off-target (RC releases: median |across| 3.6 cm, along offsets 5-15 cm with a per-task sign). A registered run would test a mechanism the probe already shows absent; the measured off-target release is the input for batch 10 K1 (tracking-lag account). No registered run; nothing scored; cleanup of gs09 work/E-0036 by the next E-0036-touching call or site cleanup.

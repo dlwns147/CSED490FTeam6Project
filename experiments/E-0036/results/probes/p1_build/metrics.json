@@ -1,0 +1,19 @@
+{
+ "n_units": 80,
+ "by_family_arm": {
+  "F3/E8": 40,
+  "F3/RC": 40,
+  "F2/E8": 0,
+  "F2/RC": 0,
+  "static/E8": 0,
+  "static/RC": 0
+ },
+ "success": {
+  "F3/E8": 0.5,
+  "F3/RC": 0.475,
+  "F2/E8": null,
+  "F2/RC": null,
+  "static/E8": null,
+  "static/RC": null
+ }
+}
