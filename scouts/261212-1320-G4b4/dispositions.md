@@ -1,1 +1,2 @@
 - 13:20 1 candidate (K1 student-in-the-loop labelling vs offline teacher coverage on LIBERO-10, claude #1); Codex scout gave leads only. Codex gate started.
+- 13:30 Codex gate: K1 REJECT strong (strawman-rival: one student size cannot estimate the capacity interaction; A2 velocity supervision rival; precision vs KILL) -> repair 1.
