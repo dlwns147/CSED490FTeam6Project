@@ -32,3 +32,7 @@
 {"run_id": "E-0031-r2-par1", "where": "ssh:gs02-gs09 (dlimp) + Pi", "gpus": 0, "gpu_ids": "none", "gpu_type": "gs09 CPU render + Pi5/Hailo", "log": "gs09:/SSD/dl_imp_vla/work/E-0031/par1.log", "cmd": "board_chain31.sh par1 panel30.jobs (fast chain, E31_PAR=1), runs after before2 in r2_step1.sh", "code_rev": "9ec31f9", "host": "gs09", "status": "running"}
 {"run_id":"E-0031-r2-before2","event":"submitted","host":"gs09","pid":236506}
 {"run_id":"E-0031-r2-par1","event":"submitted","host":"gs09","pid":236506}
+{"run_id": "E-0031-r2-simgl", "where": "ssh:gs02-gs09 (dlimp)", "gpus": 1, "gpu_ids": "0", "gpu_type": "gs09 GPU0 (EGL render only, <1 GB; shared with E-0032)", "log": "gs09:/SSD/dl_imp_vla/work/E-0031/r2_step2.log", "cmd": "code/imgdump.sh then code/sim_r2.sh 10 2 (fake NPU, 10 cells x cpu_sep/gpu_sep/gpu_multi)", "code_rev": "9ec31f9+r2 code", "host": "gs09", "status": "running"}
+{"run_id":"E-0031-r2-simgl","event":"submitted","host":"gs09","pid":254158}
+{"run_id": "E-0031-r2-gpumulti", "where": "ssh:gs02-gs09 (dlimp) + Pi", "gpus": 4, "gpu_ids": "0,1,2,3", "gpu_type": "gs09 GPU0-3 EGL render only (shared with E-0032) + Pi5/Hailo", "log": "gs09:/SSD/dl_imp_vla/work/E-0031/gpumulti.log", "cmd": "code/r2_step4.sh -> board_chain31b.sh gpumulti panel30.jobs (8 persistent workers, GPU EGL, lazy render); starts after step 1 and the sim check end", "code_rev": "9ec31f9+r2 code", "host": "gs09", "status": "running"}
+{"run_id":"E-0031-r2-gpumulti","event":"submitted","host":"gs09","pid":256531}

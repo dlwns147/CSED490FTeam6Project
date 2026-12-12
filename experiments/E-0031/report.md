@@ -1,4 +1,4 @@
-status: done        # infrastructure; steps 1-3 finished, A1 and A3 pass, A2 delay passes, A2 success is partly outside the registered band (see A2)
+status: running        # round 2 in progress (see Round 2); round-1 note:  infrastructure; steps 1-3 finished, A1 and A3 pass, A2 delay passes, A2 success is partly outside the registered band (see A2)
 
 # Report E-0031 — board throughput and seed determinism
 
@@ -87,3 +87,26 @@ Deleted: gs09 /SSD/dl_imp_vla/work/E-0031/out (20 MB: sim and board outputs, log
 ## PI close of round 1 (2026-12-12 21:00)
 - Kept: fast chain (rt_gate/rt_eval_exp31.py, pi_policy_server31.py, board_chain31.sh committed from code/). Any board comparison from now on runs every arm on the same chain; old board numbers (slow chain, 1-step delay share 0.70) are not directly comparable with fast-chain numbers (0.93).
 - Round 2 (exec_2): explain the head-time shift (re-run the before configuration), GPU EGL rendering instead of CPU software rendering, persistent env per job group; acceptance as the prereg.
+
+
+# Round 2 (exec_2, 2026-12-12)
+status: running (detached jobs; nothing in this section is a result yet except the facts marked "measured")
+
+## Facts measured so far
+- **GPU EGL works in the dlimp container.** The container has no NVIDIA EGL library (the NVIDIA runtime exposes compute only; /usr/share/glvnd is absent). I copied the host's 535.309.01 libs (libEGL_nvidia, libnvidia-eglcore / glcore / glsi / tls, libGLESv2_nvidia, libGLX_nvidia; driver version equals the kernel's, 93 MB tar) to /SSD/dl_imp_vla/work/E-0031/gl_nv/lib with a vendor json; `E31_GLGPU=<id>` in code/run_plus31b.sh unsets the software-render variables, points `__EGL_VENDOR_LIBRARY_DIRS` there and sets `MUJOCO_EGL_DEVICE_ID`. A mujoco.Renderer test renders on both paths (0.070 s CPU vs 0.030 s GPU for a trivial scene).
+- **GPU render is near-identical, not identical, to the CPU render** (results/r2_imgcmp.txt; 3 tasks 531 / 1208 / 463, reset seed 5000, zero actions, agentview `image` and wrist `image2` at steps 0, 5, 20): max abs pixel diff 74-111 (of 255), mean abs diff 0.71-1.02, 45-54% of pixels differ. The diff is the same at step 0 and 20, so it is the rasteriser (llvmpipe vs NVIDIA), not the dynamics. Whether chunks stay identical is decided by the sim run below (10 cells, fake NPU).
+- **Persistent env per job group: the panel gives no env reuse.** The 30 cells are 30 different tasks (LIBERO builds one env per task), so an env cannot be reused across cells; what a persistent process saves is python / torch / lerobot / robosuite import (~1.8 s per job) and the GL context. `code/rt_multi31.py` runs the lines of a jobs file in ONE process with runpy (the runner's own `env.reset(seed=reset_seed+ep)` is untouched, so `--reset-seed` semantics are the runner's; each cell closes its env). The identity check against separate processes is in the sim run below.
+- ssh to gs09 hung for ~10 min because the ControlMaster socket under ~/.ssh/cm was stale; all my later calls use `-o ControlPath=none -o ControlMaster=no` (the stale socket was left, not mine to delete).
+
+## Jobs (all detached on gs09; ids in jobs.jsonl; logs gs09:/SSD/dl_imp_vla/work/E-0031/)
+1. `E-0031-r2-before2` then `E-0031-r2-par1` (driver r2_step1.sh, pid 236506): step 1, original runner + deployed server (1 client) and fast chain with E31_PAR=1, 30-cell panel each; outputs out/before2, out/par1 (Pi cleans up its files at each chain end).
+2. `E-0031-r2-simgl` (driver pid 254158): imgdump (done) then sim_r2.sh: 10 cells, fake NPU, seed 5101, variants cpu_sep / gpu_sep / gpu_multi (GPU 0; renders only, < 1 GB), outputs out/sim/*; compare with `a1_compare.py` (action chunks) and wall.txt (s per episode).
+3. `E-0031-r2-gpumulti` (driver pid 256531, waits for 1 and 2 to end): step 4, board_chain31b.sh gpumulti: 8 persistent workers, EGL on GPUs 0-3 (two workers per GPU), lazy render, seeded Pi server; output out/gpumulti.
+Next call: `bash code/r2_pull.sh <dir>` then the a2_analyze.py / a1_compare.py commands in its comments, fill A2 / A3 and the delay-share tables per group, and clean up (gs09 work/E-0031/out, gl_nv, egltest files; Pi files are removed by each chain).
+GPU rendering competes with E-0032's processes on GPUs 0-3 for compute (the render needs < 1 GB; I did not touch others' processes). My sim runs and the board chain share gs09's CPU with each other (the box load is ~40 from other users), so the s/episode of simultaneous runs are not clean timings; the step-4 chain starts only after steps 1 and 2 have ended.
+
+## Calls (round 2)
+- 12-12 · exec_2 (call 1): launched the three jobs above; render check; changed only inside experiments/E-0031/ (new: code/run_plus31b.sh, rt_multi31.py, sim_variant2.sh, sim_r2.sh, imgdump.py / .sh, imgcmp.py, board_chain31b.sh, gpumulti.env, r2_step4.sh, r2_pull.sh; jobs.jsonl, report.md); on gs09 work/E-0031/{gl_nv, code additions, r2_step1.sh, par1.env, before2.env, egltest.*, out/*}. Files outside E-0031: none. Pi: no change this call.
+
+## Cleanup (call 1)
+Deleted: local scratchpad copies (nvgl.tar 93 MB, helper scripts). Left on purpose (running or needed by the next call): the three detached jobs above, gs09 work/E-0031/{out, gl_nv (93 MB), code, *.env}, the stale ssh ControlMaster socket (not mine). No Pi files from me remain between chains.

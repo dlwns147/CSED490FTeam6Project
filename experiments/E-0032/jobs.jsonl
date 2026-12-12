@@ -18,3 +18,7 @@
 {"run_id": "E-0032-pool-slurmb", "status": "failed", "rc": 1, "note": "scancelled: teacher server found no NVIDIA driver (renv.sh clobbers LD_LIBRARY_PATH in singularity); relaunched as -slurmc with /.singularity.d/libs"}
 {"run_id": "E-0032-pool-slurmc", "where": "slurm RTX3090,RTXA5000", "gpus": 4, "gpu_ids": [], "gpu_type": "RTX3090/RTXA5000", "log": "logs/pi_E-0032-pool-slurmc-1763312.out", "cmd": "pool.sh pool_slurm.jobs (collection, last 70 of 150 jobs)", "code_rev": "uncommitted", "status": "running"}
 {"run_id": "E-0032-pool-slurmc", "event": "submitted", "job_id": "1763312", "host": "gsai-login-2"}
+{"run_id": "E-0032-smoke1", "status": "done", "note": "smoke superseded by exec_2 report (PI 21:10)"}
+{"run_id": "E-0032-smoke1b", "status": "done", "note": "smoke superseded by exec_2 report (PI 21:10)"}
+{"run_id": "E-0032-smoke2", "status": "done", "note": "smoke superseded by exec_2 report (PI 21:10)"}
+{"run_id": "E-0032-pool-slurmc", "status": "failed", "rc": 3, "start": 1797076380, "end": 1797077280}
