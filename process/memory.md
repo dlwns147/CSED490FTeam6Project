@@ -18,3 +18,4 @@
 - (2026-12-13 01:00) kit 874281c -> b7d14ba: CHARTER 3b evaluation suite (Suite v1) cited by every prereg with deviations; smoke records a reference match per arm vs the released implementation; round-1 review tests setup representativeness; Codex top tier gpt-6.3-astra (codex-cli 0.177.3 here).
 - (2026-12-13) feedback: the user asked 'what are you waiting for' after I listed options with a recommendation. On the project track, start the recommended option at once and say so; ask only when options truly conflict.
 - (2026-12-13 01:55) kit b7d14ba -> 35dc8b6: Cycle 4 h (CHARTER Resources): every run returns a readable result within 4 h; longer studies staged with a decision per stage.
+- (2026-12-13 02:05) kit 35dc8b6 -> 59feda4: review loop: reject implausible bounds with a number, prefer deleting rules over adding; round cap 3, review 4 = single primary comparison, else drop.
