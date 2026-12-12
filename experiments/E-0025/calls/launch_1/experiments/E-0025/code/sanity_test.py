@@ -294,11 +294,23 @@ def main():
         P_[(s_, "Language")] = {t: 1 for t in range(10)}                       # Language places all 10 cells (one per base task)
         P_[(s_, "Robot-init")] = {t: (0 if t < 4 else 1) for t in range(10)}   # Robot-init misses base tasks 0-3
     base_of = {(f_, t): t for f_ in ("Language", "Robot-init") for t in range(10)}
-    ci = rs.clustered_gap_interval(P_, (1, 2, 3), base_of, draws=2000, rng_seed=1)
-    record("interval_known_answer", ci["mean_gap"] == 4.0 and ci["lo"] > 0 and ci["hi"] <= 10, f"mean gap {ci['mean_gap']} (exp 4.0), interval [{ci['lo']:.2f}, {ci['hi']:.2f}] (exp lo>0)")
-    zero = {k: dict(v) for k, v in P_.items()}
-    zero_ci = rs.clustered_gap_interval({(s_, "Language"): P_[(s_, "Language")] for s_ in (1, 2, 3)} | {(s_, "Robot-init"): P_[(s_, "Language")] for s_ in (1, 2, 3)}, (1, 2, 3), base_of, draws=500, rng_seed=1)
-    record("interval_zero_gap_is_zero", zero_ci["lo"] == 0 == zero_ci["hi"] == zero_ci["mean_gap"], f"identical panels -> [{zero_ci['lo']}, {zero_ci['hi']}] (exp [0, 0])")
+    # block gaps: Language 10 each; Robot-init places 6 of 10 -> gap 4 in every block (sd 0)
+    ci = rs.clustered_gap_interval(P_, (1, 2, 3))
+    record("interval_known_answer", ci["mean_gap"] == 4.0 and ci["lo"] == 4.0 and ci["hi"] == 4.0 and ci["df"] == 2, f"identical block gaps 4,4,4: mean {ci['mean_gap']}, [{ci['lo']}, {ci['hi']}] df {ci['df']} (exp 4, [4, 4], df 2)")
+    # (a) all 60 cells succeed in every block on the actual panel map -> [0, 0]
+    cells_ = json.load(open(os.path.join(os.path.dirname(FROZEN), "frozen_cells.json")))["cells"] if os.path.isfile(FROZEN) else None
+    if cells_ is not None:
+        allok = {(s_, f_): {t: 1 for t in cells_[f_]} for s_ in (1, 2, 3) for f_ in ("Language", "Robot-init")}
+        c0 = rs.clustered_gap_interval(allok, (1, 2, 3))
+        record("interval_all_success_actual_panels_zero", len(cells_["Language"]) == 30 == len(cells_["Robot-init"]) and c0["mean_gap"] == 0 and c0["lo"] == 0 == c0["hi"], f"all 60 cells succeed in 3 blocks: mean {c0['mean_gap']}, [{c0['lo']}, {c0['hi']}] (exp 0, [0, 0])")
+    # (b) block gaps 1, 3, 5 -> mean 3, sd 2, half-width 4.302652729911275*2/sqrt(3)
+    PV = {}
+    for s_, g_ in zip((1, 2, 3), (1, 3, 5)):
+        PV[(s_, "Language")] = {t: (1 if t < g_ else 0) for t in range(10)}
+        PV[(s_, "Robot-init")] = {t: 0 for t in range(10)}
+    cv = rs.clustered_gap_interval(PV, (1, 2, 3))
+    h_ = 4.302652729911275 * 2 / 3 ** 0.5
+    record("interval_varying_blocks_t_interval", cv["mean_gap"] == 3 and abs(cv["lo"] - (3 - h_)) < 1e-9 and abs(cv["hi"] - (3 + h_)) < 1e-9, f"gaps 1,3,5: mean {cv['mean_gap']}, [{cv['lo']:.4f}, {cv['hi']:.4f}] (exp 3, [{3-h_:.4f}, {3+h_:.4f}], df 2)")
     pa_, pb_ = {t: (1 if t < 20 else 0) for t in range(30)}, {t: (1 if t < 10 else 0) for t in range(30)}
     rr = rs.reversal_row(pa_, pb_)
     record("reversal_rate_count_denominator", rr == {"count": 10, "denominator": 30, "rate": 10 / 30}, f"{rr} (exp 10 of 30, rate 0.3333)")

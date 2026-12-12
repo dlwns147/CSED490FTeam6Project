@@ -1,0 +1,4 @@
+# Recheck 2 of the E-0025 pre-launch check
+
+Your recheck 1 (launch_2) left one issue: the mean-gap interval (code/reversal_scorer.py:clustered_gap_interval). The executor's notes: experiments/E-0025/results/smoke/smoke.md (= calls/prep_4.md); new code hash f761e572b3bf8a97773379f76a377540d8389502fd32f2e3909a19cc522f9178. The interval is now a t-interval across the 3 complete paired seed blocks (df 2), fixed 60-cell panels; known answers (all-success actual panels -> [0,0]; block gaps 1,3,5 -> [-1.9683, 7.9683]); sanity 28/28; planted smoke. Changed files here replace the copies: code/reversal_scorer.py, code/finalize_scores.py, code/sanity_test.py, results/sanity/sanity_result.json, results/smoke/smoke.md.
+Check that issue and the changed functions only. End with the same ```launch block (code_sha256 = the new hash).

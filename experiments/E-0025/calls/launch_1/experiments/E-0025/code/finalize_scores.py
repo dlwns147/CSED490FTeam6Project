@@ -26,10 +26,10 @@ pairs = list(itertools.combinations(seeds, 2))
 rev = {fam: {f"{a}-{b}": rs.reversals(P[(a, fam)], P[(b, fam)]) for a, b in pairs} for fam in rs.FAMILY_CODE}  # counts (kept)
 rev_rate = {fam: {f"{a}-{b}": rs.reversal_row(P[(a, fam)], P[(b, fam)]) for a, b in pairs} for fam in rs.FAMILY_CODE}  # count, denominator, rate
 pl = {f"{s}:{fam}": rs.placements(P[(s, fam)]) for (s, fam) in P}
-# (1) 95% interval for the mean fixed-panel gap, cluster bootstrap over base tasks (20k draws, seed 20261201)
+# (1) 95% t-interval (df = blocks-1) for the mean fixed-panel gap across the complete paired seed blocks; panels fixed
 bt = json.load(open(f"{E}/base_tasks.json"))["cell_base"]
 base_of = {(fam, t): bt[f"{fam}:{t}"] for fam in rs.FAMILY_CODE for t in cells[fam]}
-ci = rs.clustered_gap_interval(P, seeds, base_of, draws=20000, rng_seed=20261201)
+ci = rs.clustered_gap_interval(P, seeds)
 # (3) measured delay (steps of 50 ms, rows[0].dd from --dauto) by family within each seed block
 delay = {f"{s}:{fam}": rs.delay_summary(R[(s, fam)]) for (s, fam) in R}
 m = {"minimum_language_minus_robot_init_placements": {"fresh_board_repeats": [min(gaps.values())]},

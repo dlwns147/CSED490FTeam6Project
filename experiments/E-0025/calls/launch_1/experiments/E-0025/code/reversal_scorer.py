@@ -384,30 +384,37 @@ def delay_summary(records):
             "mean_steps": (sum(pool) / len(pool)) if pool else None}
 
 
-def clustered_gap_interval(P, seeds, base_of, draws=20000, rng_seed=20261201, level=95):
-    """Mean over seed blocks of (Language - Robot-init placements), with a cluster bootstrap over base tasks.
+# two-sided 95% Student-t critical values by df (pure python: no scipy on the login node)
+_T975 = {1: 12.706204736432095, 2: 4.302652729911275, 3: 3.182446305284263, 4: 2.776445105197793,
+         5: 2.570581835636314, 6: 2.446911848791681, 7: 2.364624251592785, 8: 2.306004135033371,
+         9: 2.262157162740992, 10: 2.228138851986274}
 
-    P[(seed, family)] = {task: 0/1}; base_of[(family, task)] = base-task id. One draw resamples the base
-    tasks with replacement and keeps, for each drawn base task, ALL its cells of BOTH families in ALL seed
-    blocks (so repeated cells, the shared base tasks and the seed blocks stay together). The statistic in a
-    draw is the mean over seeds of the Language-minus-Robot-init placement difference summed over the drawn
-    clusters (placement-count units, as the registered gap). python random.Random(rng_seed) (no numpy: runs on the login node); percentile interval (linear interpolation).
+
+def clustered_gap_interval(P, seeds, base_of=None, draws=None, rng_seed=None, level=95):
+    """Mean over complete paired seed blocks of (Language - Robot-init placements), with a t-interval across blocks.
+
+    P[(seed, family)] = {task: 0/1 or {"placement": 0/1}}. The two panels (all cells and their base-task
+    memberships) stay fixed: the only random unit is the seed block (a fresh board repeat), so the interval
+    measures board-repeat variation of the gap. With n blocks: mean +- t(0.975, n-1) * sd / sqrt(n); with the
+    registered 3 blocks df = 2 (t = 4.3027). base_of / draws / rng_seed are accepted for call compatibility
+    and unused (no resampling of tasks or cells). All-equal block gaps give sd 0 and a zero-width interval.
     """
-    import random
-    bases = sorted(set(base_of.values()))
-    idx = {b: i for i, b in enumerate(bases)}
-    # per base task and seed: language placements - robot placements
-    D = [[0] * len(bases) for _ in seeds]
-    for si, s in enumerate(seeds):
+    if level != 95:
+        raise ValueError("only the 95% level is tabulated")
+    seeds = list(seeds)
+    n = len(seeds)
+    if n not in _T975 and (n - 1) not in _T975:
+        raise ValueError("need 2..11 seed blocks")
+    gaps = []
+    for s in seeds:
+        g = 0
         for fam, sign in (("Language", 1), ("Robot-init", -1)):
-            for t, v in P[(s, fam)].items():
-                D[si][idx[base_of[(fam, t)]]] += sign * (v["placement"] if isinstance(v, dict) else v)
-    point = sum(sum(r) for r in D) / len(seeds)
-    per_base = [sum(D[si][j] for si in range(len(seeds))) / len(seeds) for j in range(len(bases))]  # mean over seeds is linear
-    rng = random.Random(rng_seed)
-    nb = len(bases)
-    stat = sorted(sum(per_base[rng.randrange(nb)] for _ in range(nb)) for _ in range(draws))
-    a = (100 - level) / 2
-    lo, hi = _pct(stat, a), _pct(stat, 100 - a)
-    return {"mean_gap": point, "lo": lo, "hi": hi, "level": level, "draws": draws, "rng_seed": rng_seed,
-            "n_base_tasks": len(bases), "scheme": "cluster bootstrap over base tasks; each drawn base task keeps all its cells of both families in all seed blocks; percentile interval"}
+            g += sign * sum((v["placement"] if isinstance(v, dict) else v) for v in P[(s, fam)].values())
+        gaps.append(g)
+    mean = sum(gaps) / n
+    sd = (sum((g - mean) ** 2 for g in gaps) / (n - 1)) ** 0.5
+    t = _T975[n - 1]
+    half = t * sd / n ** 0.5
+    return {"mean_gap": mean, "lo": mean - half, "hi": mean + half, "level": level, "df": n - 1, "t_crit": t,
+            "block_gaps": dict(zip(seeds, gaps)), "sd_between_blocks": sd, "n_blocks": n,
+            "scheme": "t-interval across the %d complete paired seed blocks (df %d); all 60 cells and their base-task memberships fixed; no cell or task resampling" % (n, n - 1)}

@@ -1,6 +1,6 @@
 {
   "all_passed": true,
-  "n_checks": 27,
+  "n_checks": 28,
   "checks": [
     {
       "name": "duplicate_zero_reversals",
@@ -105,12 +105,17 @@
     {
       "name": "interval_known_answer",
       "passed": true,
-      "detail": "mean gap 4.0 (exp 4.0), interval [1.00, 7.00] (exp lo>0)"
+      "detail": "identical block gaps 4,4,4: mean 4.0, [4.0, 4.0] df 2 (exp 4, [4, 4], df 2)"
     },
     {
-      "name": "interval_zero_gap_is_zero",
+      "name": "interval_all_success_actual_panels_zero",
       "passed": true,
-      "detail": "identical panels -> [0.0, 0.0] (exp [0, 0])"
+      "detail": "all 60 cells succeed in 3 blocks: mean 0.0, [0.0, 0.0] (exp 0, [0, 0])"
+    },
+    {
+      "name": "interval_varying_blocks_t_interval",
+      "passed": true,
+      "detail": "gaps 1,3,5: mean 3.0, [-1.9683, 7.9683] (exp 3, [-1.9683, 7.9683], df 2)"
     },
     {
       "name": "reversal_rate_count_denominator",
