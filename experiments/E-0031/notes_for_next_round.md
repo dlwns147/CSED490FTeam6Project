@@ -1,0 +1,1 @@
+- 2026-12-12 D-018: ad-hoc short board runs (profiling, timing probes, smoke episodes) are allowed between registered runs when they speed up iteration; one board job at a time; log each use in report.md. Carry this into exec_2's brief.

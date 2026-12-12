@@ -27,6 +27,9 @@
 - D-017 · 2026-12-12 · all · "보드 실행 자체를 빠르게 하는 걸 계속 시도하셈, 당연히 PI도 건드려도 되고, 시뮬레이션 위주로 해봐 일단"
   - PI reading: keep working on board throughput; the Pi may now be modified (server code, seed passing, settings; back up originals, log every change); D-006 is narrowed to: one board job at a time, never commit Pi access values. Answers Q-005: simulation-primary for now (decisive small-effect comparisons in sim, board for confirmation / deployment quantities). Answers the Pi-server seed question of D-016: go.
 
+- D-018 · 2026-12-12 · all · "중간중간 필요하면 PI 에서 돌려봐도 됨 실행을 빠르게 할 수 있다면"
+  - PI reading: the board (Pi 5 + Hailo-8L) may be used ad hoc between registered runs for short checks (profiling, timing probes, server tweaks, smoke episodes) whenever that speeds up iteration; still one board job at a time (never overlap a registered board run), originals backed up, each use logged in the experiment's report.
+
 ## Retired
 - D-008 · 2026-12-06 · PI · "stop the progress for now" — retired 2026-12-12: superseded by D-013 (resume)
 - D-001 · 2026-12-01 · all · "suggest and test novel ideas for the Pi deployment; keep testing harder benchmarks on the board; primarily focus on board results." — retired 2026-12-12: moved to CHARTER 1 (G-1, process/goal_sources.md)
