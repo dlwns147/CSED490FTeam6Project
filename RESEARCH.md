@@ -3,18 +3,15 @@
 Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archive/engine/RESEARCH_engine.md)
 
 ## Now
-- Method in use: paraphrase-trained head t2_ours_para_t on BCall's 9.5M int8 x4dn3 Hailo-8L encoder (E-0029 PROMOTE 12-12; board 187/210 vs BCall 172/210).
-- G-7 (22:30): priority = hard tasks where the on-board policy's speed / real timing matters (moving, perturbed, changing targets) vs pi0.5 / TurboVLA at deployment timing; E-0033 HOLD: speed advantage = time-to-completion (ours done < 14 s; stop-and-think needs 30-40 s); no deadline -> slow catches up. E-0034 HOLD (sim): throughput OURS/TurboVLA F2 1.23 [0.82,1.76], F3 0.83 [0.48,1.49]; real TurboVLA is fast enough (16-18 s); our head loses on failures and F3 placing. Speed alone does not win -> E-0035 (user go 01:45): head fine-tuned on pi0.5 labels in F2/F3 dynamic tasks; exec_1 + review_1 running; board if success +10 pp and throughput vs TV LB > 1. E-0032 continues but PI stops chain2 (helper pid in helpers.txt) before training if the recovery yield is low; report yield first.
-- Tracks (G-5/G-6, user 12-12 19:40): course project, aim = runs well on the board. Project track (known-method transfers, no novelty gate) gets GPUs first; research track (scout / gates) continues.
-- 05:05 Batch 9 K1 (release postponement): Codex gate REJECT moderate (rule already in VREgo; WIN does not separate gripper commitment from arm continuity) -> repair_1 by Claude scout (pid 789815) -> re-gate (last repair). Project-track transfer E-0036 (VREgo release-commit vs E8, F3 200 cells, gs09 0-3): review_1 (sol) + exec_1 build/smoke running in parallel; lock after review, then full run.
-- 03:05 E-0035 (rev 1, unreviewed; review 2 needs probe p1 = collection counts): exec_2 done: data copied, smoke ok (labels = decisions), chain E-0035-chain2 on gs09 GPU 4-7 (collect 400 student episodes w/ pi0.5 labels -> train N 8000 it -> N eval F3 inits 0-19, F2, static). Base eval: Slurm shards pi_E-0035-basefull-s0..11; exec_4 (pid 503255) moves pending shards to gs09 6-7. When chain2.log EXIT 0 and base complete -> new call runs code/finalize2.sh (analyze2.py). Base shards s4-11 run on gs09 6-7 alongside chain2 (load may shift wall-clock timing): finalize must report delay share and query timing per arm x host and flag a mismatch before any verdict. Deviations to put in review 2: dynamic-set weight 0.5, static scored at 220 steps from 1200-step runs.
-- 04:55 E-0032 CLOSED hold (audit_1 pass): base 58.1, C 60.0, R 58.1; R-C -1.9 [-10.7,+7.1]; C-0054 stays hypothesized; post-hoc R-C +12.5 on high-recovery tasks (not a claim).
-- Running (D-013..17):
-  - E-0031 round 1 done: board 97.8 -> 10.9 s/episode (8 parallel sim clients + lazy render + threaded Pi server, rt_gate/*31*), Pi noise seeded, sim determinism 20/20; Pi head 32 -> 27 ms unexplained (1-step delay share 0.70 -> 0.93): every board comparison runs all arms on one chain. Round 2 (exec_2): head-time cause, GPU EGL render, persistent env. Round 2 done 02:55: GPU render + persistent workers 2.2 s/ep (screening chain; chunks differ from CPU render), CPU 8-client 10.9 s/ep reference; timing claims on single-client chain (report.md PI decision).
-- Sim-first (D-017); ad-hoc short board checks allowed when they speed iteration (D-018). Scout batches 1-8 adopted nothing (Q-006 answered by G-5/G-6).
-- Kit 902554e (12-13 03:20; components D1-D3 in CHARTER 1.1; E-0032 -> D1 (a), E-0035 -> D2 (a), user go). Codex window resets 12-19.
-- Storage: /data-store1 user quota 1.89 of 2.0 TB (90%) at 13:30; ours 133 GB; rest other projects -> user decides.
-- Open decisions: Q-007 E-0032 GPU-h ~44 vs cap 12, Q-002 E-0005/E-0009 audited?, Q-003 publish kit code in the public repo, Q-004 confirm theses + CHARTER 2b / Contributions.
+- Method in use: paraphrase-trained head t2_ours_para_t on BCall's 9.5M int8 Hailo-8L encoder (E-0029 PROMOTE; board 187/210 vs 172/210).
+- Focus G-7 (D2): dynamic tasks vs pi0.5 / TurboVLA at deployment timing. E-0033/E-0034 HOLD: speed alone does not win; our head loses on F3 placing (34/54 failures in place phase). Tracks G-5/G-6: project track gets GPUs first.
+- 05:05 E-0035 (rev 1, unreviewed; DAgger pi0.5 labels on F2/F3): N trained + evaluated (gs09 chain2 EXIT 0); base shards on Slurm + gs09 6-7 finishing -> next call runs code/finalize2.sh (analyze2.py), must report delay share per arm x host first; then review 2 / audit. Deviations: dyn weight 0.5, static scored at 220 steps.
+- 05:05 E-0036 (project, VREgo release-commit vs E8, F3 200 cells, gs09 0-3): review_1 (sol, pid 790739) + exec_1 build/smoke (pid 794894) in parallel -> fix round, lock, full run.
+- 05:05 Batch 9 K1 (release postponement, research): Codex REJECT moderate -> repair_1 (Claude scout, pid 789815) -> re-gate (last repair).
+- 04:55 E-0032 CLOSED hold (audit pass): base 58.1, C 60.0, R 58.1; R-C -1.9 [-10.7,+7.1].
+- E-0031 round 2 done: screening chain GPU render + persistent workers 2.2 s/ep (chunks differ from CPU render); reference CPU 8-client 10.9 s/ep; timing claims on the single-client chain.
+- Kit 902554e (components D1-D3 in CHARTER 1.1). Codex window 33% of 7 d, full in ~41 h at this rate, resets 12-19 (told user 05:00).
+- Storage: /data-store1 quota 90% (ours 133 GB) -> user decides. Open decisions: Q-007 (moot: E-0032 closed), Q-002, Q-003, Q-004.
 
 ## Standing
 - Goal: novel, principled improvements to a distilled robot policy on Pi 5 + Hailo-8L, board-measured, on harder benchmarks, vs π0.5 / TurboVLA at deployment timing -> CHARTER.md
