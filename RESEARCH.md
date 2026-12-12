@@ -6,8 +6,8 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 - Method in use: paraphrase-trained head t2_ours_para_t on BCall's 9.5M int8 x4dn3 Hailo-8L encoder (E-0029 PROMOTE 12-12; board 187/210 vs BCall 172/210).
 - Running (user go 12-12, D-013..15: gs09 first, Slurm RTX3090+A5000 <= 4; machine call slots are shared and often full):
   - G-4 batches 3-5 closed 0 adopted (batch 5: K1 stopped on board precision, K2 dropped as RoG-DAgger transplant). Q-005 to the user: board precision cap (A raise cap, B sim-primary + board for >=15 pp, C Plus variants as clusters); PI default B+C.
-  - E-0025 board RUNNING since 13:10 on gs09 (chain rt/g380.sh, host pid 3025888, done file rt/g380.done; ~67 of 180 eps at 15:12, end ~18:30): end -> bash experiments/E-0025/code/finalize.sh, audit, close.
-- Idle by choice: gs09 0-7, Slurm 0/4. Batch 6 running: scouts/261212-1535-G4b6 (pid 2994303, batch.done) -> candidates.py -> gate.
+  - E-0025 board RUNNING since 13:10 on gs09 (chain rt/g380.sh, host pid 3025888, done file rt/g380.done; ~102 of 180 eps at 16:14, end ~19:30): end -> bash experiments/E-0025/code/finalize.sh, audit, close.
+- Idle by choice: gs09 0-7, Slurm 0/4. Batch 6 (scouts/261212-1535-G4b6): K1 board-sim flips = int8 artifact vs chaos; gate REJECT moderate -> repair 1 -> re-gate 1 running (helper G4b6/regate1).
 - Kit 39a5eb1 (12-12 06:25). Codex window reset 12-12 13:02 (0%, next reset 12-19).
 - Storage: /data-store1 user quota 1.89 of 2.0 TB (90%, account-wide incl. other projects) at 13:30; ours = dl_imp_vla 133 GB (ssd 125 + img 8.4); rest is other projects -> user decides.
 - Open decisions: Q-005 board precision cap, Q-002 E-0005/E-0009 audited?, Q-003 publish kit code in the public repo, Q-004 confirm theses + CHARTER 2b / Contributions.
