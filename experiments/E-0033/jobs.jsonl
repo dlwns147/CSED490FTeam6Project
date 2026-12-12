@@ -1,1 +1,5 @@
 {"run_id": "E-0033-setup", "note": "project track G-7; exec_1"}
+{"run_id": "E-0033-pi05lat", "where": "gs09 dlimp", "gpus": 1, "gpu_ids": "7", "gpu_type": "RTX 3090", "log": "experiments/E-0033/results/latency/pi05_latency.log", "cmd": "pi05_latency.py 7 (foreground)", "code_rev": "uncommitted", "status": "running", "host": "gs09"}
+{"run_id": "E-0033-pi05lat", "status": "done", "rc": 0}
+{"run_id": "E-0033-screen-first", "where": "gs09 dlimp", "gpus": 4, "gpu_ids": "4,5,6,7", "gpu_type": "RTX 3090", "log": "/SSD/dl_imp_vla/work/E-0033/out/full_first.log (gs09)", "cmd": "code/run_screen.sh full_first first", "code_rev": "bc07fb214ee2b036", "status": "running", "host": "gs09"}
+{"run_id": "E-0033-screen-first", "event": "submitted", "host": "gs09", "note": "detached docker exec in dlimp; pid not recorded, end = EXIT line in the log"}

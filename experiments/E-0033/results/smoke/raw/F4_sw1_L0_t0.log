@@ -1,0 +1,15 @@
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+WARNING:robosuite_logs:No private macro file found!
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+WARNING:robosuite_logs:It is recommended to use a private macro file
+[robosuite WARNING] To setup, run: python /SSD/dl_imp_vla/env/lib/python3.11/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)
+WARNING:robosuite_logs:To setup, run: python /SSD/dl_imp_vla/env/lib/python3.11/site-packages/robosuite/scripts/setup_macros.py
+Creating LIBERO envs | suites=['libero_object'] | n_envs(per task)=1 | init_states=True
+Restricting to task_ids=[0]
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+Built vec env | suite=libero_object | task_id=0 | n_envs=1
+F4 switch at 16 -> pick up the salad dressing and place it in the basket
+sp 0 0 {'e33': {'fired': None, 't_ev': None, 'f2_cm': 0.0, 't_arr0': 1, 'close_t': 72, 'sw_t': 16, 'sw_obj': 'salad_dressing_1', 'ok_new': False, 'geom_orig': False, 'zrise': 2.1775428682424547e-12, 'drmin': 0.5098052244978205, 'disp_tgt_mean': 5.099772249947852e-15, 'disp_rec_mean': 2.973811673103098e-19, 'disp_close': {'tgt': 0.0, 'rec': 0.0}, 'n_dec': 35, 'roff': 0.0, 'tfin': [-0.1191, -0.2398, 0.0384], 'rfin': [0.0148, 0.2521, -0.0046]}, 'takeover': None, 'retries': 0, 'ep': 0, 'v': 0.0, 'dd': [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2], 'clear': None, 'ok': False, 't_ok': None, 't_lift': None, 't': 281, 'acts': 280, 'holds': 1, 'ninf': 35, 'dmin': 0.07996185262659236, 'hyb': None, 'sel': None, 'camth': None} 7
+F4 switch at 30 -> pick up the milk and place it in the basket
+sp 0 1 {'e33': {'fired': None, 't_ev': None, 'f2_cm': 0.0, 't_arr0': 1, 'close_t': 49, 'sw_t': 30, 'sw_obj': 'milk_1', 'ok_new': False, 'geom_orig': False, 'zrise': 0.20375282602569653, 'drmin': 0.20479184046178345, 'disp_tgt_mean': 0.001340359331673144, 'disp_rec_mean': 1.9825411154020652e-19, 'disp_close': {'tgt': 0.0, 'rec': 0.0}, 'n_dec': 35, 'roff': 0.0, 'tfin': [-0.0099, 0.0515, 0.0384], 'rfin': [0.0145, 0.2572, -0.0046]}, 'takeover': None, 'retries': 0, 'ep': 1, 'v': 0.0, 'dd': [1, 1, 1, 1, 1, 1, 2, 1, 2, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], 'clear': None, 'ok': False, 't_ok': None, 't_lift': 196, 't': 281, 'acts': 280, 'holds': 1, 'ninf': 35, 'dmin': 0.016469747214522643, 'hyb': None, 'sel': None, 'camth': None} 14
+RATE 0.0

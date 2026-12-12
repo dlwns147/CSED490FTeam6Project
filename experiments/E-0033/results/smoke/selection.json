@@ -1,0 +1,163 @@
+{
+ "cells": [
+  {
+   "family": "F1",
+   "setting": "v15",
+   "n": {
+    "L0": 2,
+    "L1": 2,
+    "L2": 2,
+    "SAT": 2
+   },
+   "rate": {
+    "L0": 0.0,
+    "L1": 0.0,
+    "L2": 0.0,
+    "SAT": 0.5
+   },
+   "L0_minus_L2": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n_pairs": 2
+   },
+   "speed_sensitive": false,
+   "L0_minus_L1": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n_pairs": 2
+   },
+   "L0_minus_SAT": {
+    "diff": -0.5,
+    "lo": -0.5,
+    "hi": -0.5,
+    "n_pairs": 2
+   },
+   "pi05_ok": null
+  },
+  {
+   "family": "F2",
+   "setting": "d5-10",
+   "n": {
+    "L0": 2,
+    "L1": 2,
+    "L2": 2,
+    "SAT": 2
+   },
+   "rate": {
+    "L0": 0.5,
+    "L1": 0.0,
+    "L2": 0.0,
+    "SAT": 0.5
+   },
+   "L0_minus_L2": {
+    "diff": 0.5,
+    "lo": 0.5,
+    "hi": 0.5,
+    "n_pairs": 2
+   },
+   "speed_sensitive": true,
+   "L0_minus_L1": {
+    "diff": 0.5,
+    "lo": 0.5,
+    "hi": 0.5,
+    "n_pairs": 2
+   },
+   "L0_minus_SAT": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n_pairs": 2
+   },
+   "pi05_ok": null
+  },
+  {
+   "family": "F3",
+   "setting": "v10",
+   "n": {
+    "L0": 2,
+    "L1": 2,
+    "L2": 2,
+    "SAT": 2
+   },
+   "rate": {
+    "L0": 1.0,
+    "L1": 1.0,
+    "L2": 0.0,
+    "SAT": 0.5
+   },
+   "L0_minus_L2": {
+    "diff": 1.0,
+    "lo": 1.0,
+    "hi": 1.0,
+    "n_pairs": 2
+   },
+   "speed_sensitive": true,
+   "L0_minus_L1": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n_pairs": 2
+   },
+   "L0_minus_SAT": {
+    "diff": 0.5,
+    "lo": 0.5,
+    "hi": 0.5,
+    "n_pairs": 2
+   },
+   "pi05_ok": null
+  },
+  {
+   "family": "F4",
+   "setting": "sw1",
+   "n": {
+    "L0": 2,
+    "L1": 2,
+    "L2": 2,
+    "SAT": 2
+   },
+   "rate": {
+    "L0": 0.0,
+    "L1": 0.5,
+    "L2": 0.0,
+    "SAT": 0.0
+   },
+   "L0_minus_L2": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n_pairs": 2
+   },
+   "speed_sensitive": false,
+   "L0_minus_L1": {
+    "diff": -0.5,
+    "lo": -0.5,
+    "hi": -0.5,
+    "n_pairs": 2
+   },
+   "L0_minus_SAT": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n_pairs": 2
+   },
+   "pi05_ok": null
+  }
+ ],
+ "speed_sensitive": [
+  [
+   "F2",
+   "d5-10"
+  ],
+  [
+   "F3",
+   "v10"
+  ]
+ ],
+ "e0034": [
+  "F3",
+  "v10"
+ ],
+ "pi05_reference_available": false
+}

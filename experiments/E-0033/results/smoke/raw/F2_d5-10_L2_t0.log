@@ -1,0 +1,13 @@
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+WARNING:robosuite_logs:No private macro file found!
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+WARNING:robosuite_logs:It is recommended to use a private macro file
+[robosuite WARNING] To setup, run: python /SSD/dl_imp_vla/env/lib/python3.11/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)
+WARNING:robosuite_logs:To setup, run: python /SSD/dl_imp_vla/env/lib/python3.11/site-packages/robosuite/scripts/setup_macros.py
+Creating LIBERO envs | suites=['libero_spatial'] | n_envs(per task)=1 | init_states=True
+Restricting to task_ids=[0]
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+Built vec env | suite=libero_spatial | task_id=0 | n_envs=1
+sp 0 0 {'e33': {'fired': True, 't_ev': 39, 'f2_cm': 0.05657916021768782, 't_arr0': 24, 'close_t': 168, 'sw_t': None, 'sw_obj': None, 'ok_new': False, 'geom_orig': False, 'zrise': 0.00935924544017086, 'drmin': 0.11693424394333343, 'disp_tgt_mean': 0.0065053165043651336, 'disp_rec_mean': 0.0012224465869041332, 'disp_close': {'tgt': 0.0, 'rec': 0.0005394407610689945}, 'n_dec': 18, 'roff': 0.0, 'tfin': [-0.133, 0.1654, 0.8998], 'rfin': [0.032, 0.2064, 0.9025]}, 'takeover': None, 'retries': 0, 'ep': 0, 'v': 0.0, 'dd': None, 'clear': None, 'ok': False, 't_ok': None, 't_lift': 347, 't': 440, 'acts': 280, 'holds': 160, 'ninf': 18, 'dmin': 0.06210013398419371, 'hyb': None, 'sel': None, 'camth': None} 11
+sp 0 1 {'e33': {'fired': True, 't_ev': 53, 'f2_cm': 0.09545108096532628, 't_arr0': 24, 'close_t': 203, 'sw_t': None, 'sw_obj': None, 'ok_new': False, 'geom_orig': False, 'zrise': 0.05900895913021953, 'drmin': 0.08269674386595623, 'disp_tgt_mean': 0.01657595163096346, 'disp_rec_mean': 0.013698224241493494, 'disp_close': {'tgt': 0.0012262040326676516, 'rec': 2.6589673419504407e-06}, 'n_dec': 18, 'roff': 0.0, 'tfin': [0.0827, 0.2243, 0.9159], 'rfin': [0.1779, 0.245, 0.9025]}, 'takeover': None, 'retries': 0, 'ep': 1, 'v': 0.0, 'dd': None, 'clear': None, 'ok': False, 't_ok': None, 't_lift': 54, 't': 440, 'acts': 280, 'holds': 160, 'ninf': 18, 'dmin': 0.0014614279943901919, 'hyb': None, 'sel': None, 'camth': None} 27
+RATE 0.0
