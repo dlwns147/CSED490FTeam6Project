@@ -28,3 +28,7 @@
 {"run_id": "E-0031-board-after3", "where": "ssh:gs02-gs09 (dlimp) + Pi", "gpus": 0, "gpu_ids": "0", "gpu_type": "gs09 CPU render + Pi5/Hailo", "log": "gs09:/SSD/dl_imp_vla/work/E-0031/after3.log", "cmd": "board_chain31.sh after_k8b panel30.jobs (identical repeat of after2: board run-to-run variation)", "code_rev": "c90ff8d+E-0031 code", "host": "gs09", "status": "running"}
 {"run_id":"E-0031-board-after3","event":"submitted","host":"gs09","pid":3280726}
 {"run_id": "E-0031-board-after3", "status": "done", "rc": 0, "note": "chain wall 336.3 s"}
+{"run_id": "E-0031-r2-before2", "where": "ssh:gs02-gs09 (dlimp) + Pi", "gpus": 0, "gpu_ids": "none", "gpu_type": "gs09 CPU render + Pi5/Hailo", "log": "gs09:/SSD/dl_imp_vla/work/E-0031/before2.log", "cmd": "board_chain31.sh before2 panel30.jobs (original runner + deployed server, 1 client), via r2_step1.sh", "code_rev": "9ec31f9", "host": "gs09", "status": "running"}
+{"run_id": "E-0031-r2-par1", "where": "ssh:gs02-gs09 (dlimp) + Pi", "gpus": 0, "gpu_ids": "none", "gpu_type": "gs09 CPU render + Pi5/Hailo", "log": "gs09:/SSD/dl_imp_vla/work/E-0031/par1.log", "cmd": "board_chain31.sh par1 panel30.jobs (fast chain, E31_PAR=1), runs after before2 in r2_step1.sh", "code_rev": "9ec31f9", "host": "gs09", "status": "running"}
+{"run_id":"E-0031-r2-before2","event":"submitted","host":"gs09","pid":236506}
+{"run_id":"E-0031-r2-par1","event":"submitted","host":"gs09","pid":236506}
