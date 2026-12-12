@@ -9,7 +9,7 @@
   - PI reading: each verdict carries trajectory / timing / per-family splits, not only success rate.
 - D-004 · 2026-12-01 · all · "Codex and Claude work independently, review each other and the overall process; only Claude writes code and runs experiments; every idea as Observation → Research Gap → Hypothesis → Falsification → Minimal PoC."
   - PI reading: Codex = scout/reviewer/auditor through the kit's `cx` (read-only sandbox works on the login node; the GS11 stdin-pack adapter scripts/agents/codex_ro.sh is no longer needed), never runs code.
-- D-006 · 2026-12-02 · all · "Board steps must stay sequential (one Pi); never install anything on the Pi; never commit Pi access values." [narrowed 2026-12-12 by D-017: the Pi may be modified; one board job at a time and no Pi values in git still hold]
+- D-006 · 2026-12-02 · all · "Board steps must stay sequential (one Pi); never install anything on the Pi; never commit Pi access values." [no-install clause removed 2026-12-12 by D-017/D-019; what remains: one board job at a time (one physical Pi), never commit Pi access values (public repo)]
 - D-011 · 2026-12-12 · all · "gs11 actquant docker 에서 진행하던 pi project 를 여기서 진행할거임, GPU는 gs09 와 slurm RTX3090 (최대8개) 를 사용하고, docker 는 actquant를 사용 (/NAS/SJ 에 tar 가 있을 수 있음) , @/login2-data/leesangjun/SJ/ai-research-loop-template/ 도 반영할거고 1시간마다 진행상황 및 템플릿 업데이트 하도록, 진행할 준비를 해봐"
   - PI reading: the PI session now runs on the cluster login node (checkout /login2-data/leesangjun/SJ/POSTECH/dl_imp/project); GS11 is no longer used. GPU work goes to gs09 (dedicated, ssh) and Slurm partition RTX3090 (shared, at most 8 GPUs of ours at once), both inside the actquant image (docker on gs09, a Singularity image built from the same tar on Slurm). Apply the kit (563c2e4 -> template HEAD) now; the hourly check reports progress and applies kit updates (PROCESS.md hourly check, cron wake). "Get ready" = set up only; experiments start when the user says go (D-008 stays until then; lifted by D-013).
 - D-012 · 2026-12-12 · all · "cron 으로 해도되고 claude 로 직접해도 1시간 점검해도 됨, 굳이 docker 에 다 포함해야 하나? 큰 데이터는 여기서 물려서 하면 되지 않나?"
@@ -29,6 +29,9 @@
 
 - D-018 · 2026-12-12 · all · "중간중간 필요하면 PI 에서 돌려봐도 됨 실행을 빠르게 할 수 있다면"
   - PI reading: the board (Pi 5 + Hailo-8L) may be used ad hoc between registered runs for short checks (profiling, timing probes, server tweaks, smoke episodes) whenever that speeds up iteration; still one board job at a time (never overlap a registered board run), originals backed up, each use logged in the experiment's report.
+
+- D-019 · 2026-12-12 · all · "그런 규칙이 왜있지, 실험마다 Pi 와 서버에서 불필요한 파일들을 지워야 하는데, 그런 규칙 지워도 됨"
+  - PI reading: the "never install anything on the Pi" clause of D-006 is removed; Pi changes need no separate ask (still back up originals, log changes). New duty: every experiment that touches the Pi or a server (gs09, Slurm nodes) deletes its unneeded files there when it ends (temp files, copied checkpoints, logs already pulled back, old backups once no longer needed); the experiment report lists what was removed.
 
 ## Retired
 - D-008 · 2026-12-06 · PI · "stop the progress for now" — retired 2026-12-12: superseded by D-013 (resume)

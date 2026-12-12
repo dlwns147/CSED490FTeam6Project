@@ -1,1 +1,2 @@
 - 2026-12-12 D-018: ad-hoc short board runs (profiling, timing probes, smoke episodes) are allowed between registered runs when they speed up iteration; one board job at a time; log each use in report.md. Carry this into exec_2's brief.
+- 2026-12-12 D-019: no-install rule gone; at the end, delete unneeded files on the Pi and gs09 (temp, copies, pulled logs) and list them in report.md. Carry into exec_2's brief.
