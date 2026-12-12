@@ -1,0 +1,6 @@
+moving, dynamic, delay, latency, asynchronous, chunk, on-policy distillation: 36 papers, newest 2026-12, 36 searches -> scouts/261213-0450-G7b9/literature.md
+searches +10, refs 11, papers 7 -> map 104 rows
+searches +4, refs 4, papers 2 -> map 105 rows
+searches +3, refs 6, papers 3 -> map 107 rows
+searches +2, refs 5, papers 4 -> map 111 rows
+ended 04:47: codex ok, claude ok; next: python3 scripts/candidates.py scouts/261213-0450-G7b9
