@@ -41,3 +41,7 @@
 {"run_id": "E-0035-basefull-s10", "event": "submitted", "job_id": "1765511", "host": "gsai-login-2"}
 {"run_id": "E-0035-basefull-s11", "where": "slurm RTX3090,RTXA5000", "gpus": 1, "gpu_type": "RTX3090/A5000", "log": "logs/pi_E-0035-basefull-s11-<jobid>.out", "cmd": "code/slurm_base_run.sh /data-store1/leesangjun/dl_imp_vla/ssd/dl_imp_vla/work/E-0035/basefull/shard11.jobs", "status": "running", "host": "gsai-login-2"}
 {"run_id": "E-0035-basefull-s11", "event": "submitted", "job_id": "1765512", "host": "gsai-login-2"}
+{"run_id": "E-0035-smoke6", "where": "gs09 dlimp", "gpus": 4, "gpu_ids": "4,5,6,7", "gpu_type": "RTX 3090", "log": "/SSD/dl_imp_vla/work/E-0035/out/smoke3.log (gs09)", "cmd": "code/smoke2.sh (prereg rev 1: decision-point labels, masked training)", "status": "running", "host": "gs09"}
+{"run_id": "E-0035-smoke6", "event": "submitted", "host": "gs09"}
+{"run_id": "E-0035-smoke7", "where": "gs09 dlimp", "gpus": 4, "gpu_ids": "4,5,6,7", "gpu_type": "RTX 3090", "log": "/SSD/dl_imp_vla/work/E-0035/out/smoke3.log (gs09)", "cmd": "code/smoke2.sh (one label per decision)", "status": "running", "host": "gs09"}
+{"run_id": "E-0035-smoke7", "event": "submitted", "host": "gs09"}
