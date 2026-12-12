@@ -16,6 +16,16 @@ rep("pl_=P.plan(pre(preprocess_observation(obs)),pre(preprocess_observation(pend
 rep("json.dump(dict(args=vars(A),","PROF['t_end']=time.time()\nif os.environ.get('E31_ACTS')=='1' and getattr(P,'acts',None): np.save(A.out.replace('.json','.act.npy'),np.stack(P.acts))\njson.dump(dict(prof=PROF,prof_dec=getattr(P,'prof',None),args=vars(A),")
 rep("os.path.dirname(os.path.abspath(__file__))","'/NAS/SJ/POSTECH/dl_imp/project/rt_gate'",2)  # helpers (camframe, cf_query) live next to the original runner
 rep("os.path.dirname(__file__)","'/NAS/SJ/POSTECH/dl_imp/project/rt_gate'")
+rep("maxs=env.call('_max_episode_steps')[0]; w=env.envs[0]; R=w._env.env; R.horizon=10**8\n","maxs=env.call('_max_episode_steps')[0]; w=env.envs[0]; R=w._env.env; R.horizon=10**8\n"+'''LZ=os.environ.get('E31_LAZY','0'); NEED31=[True]; _lzc={}
+if LZ!='0':  # E31_LAZY=1: camera images are rendered only for the steps whose observation a decision can read (t+1 >= nxt-hgap-1, plus the first steps); other steps reuse the cache.
+    _r0=R.sim.render  # E31_LAZY=poison: skipped renders return a constant grey image (a trace equal to the non-lazy one proves skipped frames are never read)
+    def _lz(**kw):
+        k=repr(sorted(kw.items()))
+        if NEED31[0] or k not in _lzc: out=_r0(**kw); _lzc[k]=out; PROF['rend']=PROF.get('rend',0)+1; return out
+        PROF['rend_skip']=PROF.get('rend_skip',0)+1; return np.full_like(_lzc[k],127) if LZ=='poison' else _lzc[k]
+    R.sim.render=_lz
+''')
+rep("_ts=time.time(); obs,r,term,trunc,info=env.step(act[None]);","NEED31[0]=(t+1>=nxt-A.hgap-1) or t<4; _ts=time.time(); obs,r,term,trunc,info=env.step(act[None]);")
 # class pi policy
 rep("        s.tid=names.index(desc); s.ms=[]\n","        s.tid=names.index(desc); s.ms=[]; s.prof=[]; s.acts=[]; s.n=0; s.lastep=-1\n")
 old=src[src.index("    def plan(s,o1,o0,f=None,pre_a=None,ref=None):\n        import struct; ks=['observation.images.image'"):src.index("if A.gspeed!=1.0:")]
@@ -27,7 +37,7 @@ new='''    def plan(s,o1,o0,f=None,pre_a=None,ref=None):
             if ep!=s.lastep: s.lastep=ep; s.n=0
             msg=struct.pack('ii',s.tid,A.nfe|0x10000)+fr_+st_+struct.pack('<qq',A.seed*1000003+ep,s.n); s.n+=1; ext=True
         else: msg=struct.pack('ii',s.tid,A.nfe)+fr_+st_; ext=False
-        t0=time.time(); s.c.sendall(msg); n=16*7*4+3*4+(3*4 if ext else 0); b=bytearray()
+        t0=time.time(); s.c.sendall(msg); n=16*7*4+3*4+(4*4 if ext else 0); b=bytearray()
         # an empty recv means the Pi server closed the socket; raise instead of spinning forever (2026-11-23 Q-Pi1 incident)
         while len(b)<n:
             d_=s.c.recv(n-len(b))

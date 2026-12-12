@@ -4,7 +4,7 @@
 # In a live robot the previous frames are already encoded, so the board latency is encode-now + head.
 #   python pi_policy_server.py x4d_pi_full.pt   (port 9912, stops after PI_SERVER_HOURS, default 3)
 import sys,os,time,socket,struct,numpy as np,torch,torch.nn as nn
-sys.path.insert(0,os.path.expanduser('~/llm_cost/vla_rt')); from common import Block; from npu_client import NPU
+sys.path.insert(0,os.environ.get('E31_LIB',os.path.expanduser('~/llm_cost/vla_rt'))); from common import Block; from npu_client import NPU
 torch.set_num_threads(1); H,A=16,7
 class SpPolicy(nn.Module):
     def __init__(s,ch=64,kp=32,state=8,w=1024,blocks=4,tsa=0):
@@ -53,21 +53,29 @@ def rd(c,n):
     return bytes(b)
 srv=socket.socket(); srv.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1); srv.bind(('127.0.0.1',int(os.environ.get('E31_PORT','9912')))); srv.listen(8); srv.settimeout(30); print('ready',flush=True)
 end=time.time()+float(os.environ.get('PI_SERVER_HOURS','3'))*3600
-while time.time()<end:
-    try: c,_=srv.accept()
-    except socket.timeout: continue
+import threading
+LOCK=threading.Lock()
+def serve(c):
     c.setsockopt(socket.IPPROTO_TCP,socket.TCP_NODELAY,1)
     while True:
         m=rd(c,MSG)
         if m is None: c.close(); break
-        tm0=time.perf_counter(); tid,steps=struct.unpack('ii',m[:8]); ext=bool(steps&0x10000); steps&=0xFFFF; rng_=rng
-        if ext:
-            x=rd(c,16)
-            if x is None: c.close(); break
-            sd,ix=struct.unpack('<qq',x); rng_=np.random.default_rng([sd,ix])  # noise keyed by (client seed, decision)
-        fr4=[np.frombuffer(m[8+i*FR:8+(i+1)*FR],dtype=np.uint8).reshape(224,224,3) for i in range(4)]
-        st=np.frombuffer(m[8+4*FR:],dtype=np.float32).reshape(2,8)
-        t0=time.perf_counter(); now=[npu.embed(f).reshape(49,64) for f in fr4[:2]]; t1=time.perf_counter(); prev=[npu.embed(f).reshape(49,64) for f in fr4[2:]]; t2=time.perf_counter()
-        img=torch.from_numpy(np.stack([np.stack(now),np.stack(prev)])[None].astype(np.float32)/Is); stn=torch.from_numpy(((st-smean)/sstd)[None].astype(np.float32))
-        tp=time.perf_counter(); act=head(img,stn,tid,steps,rng_); t3=time.perf_counter()
-        c.sendall(act.astype(np.float32).tobytes()+np.array([1e3*(t1-t0),1e3*(t2-t1),1e3*(t3-t2)],dtype=np.float32).tobytes()+(np.array([1e3*(t0-tm0),1e3*(tp-t2),1e3*(time.perf_counter()-tm0)],dtype=np.float32).tobytes() if ext else b''))
+        tw=time.perf_counter(); LOCK.acquire()
+        try:
+            tm0=time.perf_counter(); wait_ms=1e3*(tm0-tw); tid,steps=struct.unpack('ii',m[:8]); ext=bool(steps&0x10000); steps&=0xFFFF; rng_=rng
+            if ext:
+                x=rd(c,16)
+                if x is None: c.close(); break
+                sd,ix=struct.unpack('<qq',x); rng_=np.random.default_rng([sd,ix])  # noise keyed by (client seed, decision)
+            fr4=[np.frombuffer(m[8+i*FR:8+(i+1)*FR],dtype=np.uint8).reshape(224,224,3) for i in range(4)]
+            st=np.frombuffer(m[8+4*FR:],dtype=np.float32).reshape(2,8)
+            t0=time.perf_counter(); now=[npu.embed(f).reshape(49,64) for f in fr4[:2]]; t1=time.perf_counter(); prev=[npu.embed(f).reshape(49,64) for f in fr4[2:]]; t2=time.perf_counter()
+            img=torch.from_numpy(np.stack([np.stack(now),np.stack(prev)])[None].astype(np.float32)/Is); stn=torch.from_numpy(((st-smean)/sstd)[None].astype(np.float32))
+            tp=time.perf_counter(); act=head(img,stn,tid,steps,rng_); t3=time.perf_counter()
+            rep_=act.astype(np.float32).tobytes()+np.array([1e3*(t1-t0),1e3*(t2-t1),1e3*(t3-t2)],dtype=np.float32).tobytes()+(np.array([1e3*(t0-tm0),1e3*(tp-t2),1e3*(time.perf_counter()-tm0),wait_ms],dtype=np.float32).tobytes() if ext else b'')
+        finally: LOCK.release()
+        c.sendall(rep_)
+while time.time()<end:
+    try: c,_=srv.accept()
+    except socket.timeout: continue
+    threading.Thread(target=serve,args=(c,),daemon=True).start()

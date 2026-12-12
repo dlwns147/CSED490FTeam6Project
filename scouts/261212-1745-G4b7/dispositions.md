@@ -2,3 +2,4 @@
 - 18:10 Codex gate: K1 REJECT strong (strawman-rival: learned destination selector satisfies WIN; precision vs -3 pp rule) -> repair 1 (clsr, Sonnet per kit e8b9708).
 - 18:30 repair 1: method contest A2 (projected BCall) vs A5 (paraphrase head), LCB >= -3 pp -> re-gate 1.
 - 18:33 re-gate 1: REJECT strong (sim tie adoption without board confirmation; raw BCall must be preferred when it qualifies) -> repair 2 (last).
+- K1 re-gate 2 (after last repair): Codex REJECT strong (sim ties retire recipes without board evidence; board -3 pp bound unresolvable; fresh-text Pi path unspecified; raw-head p95 over budget). Two repairs used -> not adopted. Batch 7 closed, 0 adopted (2026-12-12 19:05).

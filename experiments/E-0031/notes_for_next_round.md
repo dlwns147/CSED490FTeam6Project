@@ -1,3 +1,3 @@
 - 2026-12-12 D-018: ad-hoc short board runs (profiling, timing probes, smoke episodes) are allowed between registered runs when they speed up iteration; one board job at a time; log each use in report.md. Carry this into exec_2's brief.
 - 2026-12-12 D-019: no-install rule gone; at the end, delete unneeded files on the Pi and gs09 (temp, copies, pulled logs) and list them in report.md. Carry into exec_2's brief.
-- 2026-12-12 D-019/E-0025: A2's tolerance must not use E-0025 reversal rates (they were sim, npu=0). Use a short real board repeat on the panel for the tolerance, and make every board result record npu and host in its episode header and refuse scoring otherwise.
+- 2026-12-12 D-019/E-0025: (revised 19:15) E-0025 was a real board run after all (pi_ms present; npu is a client flag). A2 may use its reversal rates once its audit recheck passes. Still: board scoring should check pi_ms is non-empty.

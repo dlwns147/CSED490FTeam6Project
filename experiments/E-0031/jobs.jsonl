@@ -7,3 +7,8 @@
 {"run_id": "E-0031-prof5b", "status": "failed", "rc": 1, "note": "runner could not import camframe from work dir; patched"}
 {"run_id": "E-0031-prof5c", "where": "ssh:gs02-gs09 (dlimp) + Pi", "gpus": 1, "gpu_ids": "0", "gpu_type": "gs09 + Pi5/Hailo", "log": "gs09:/SSD/dl_imp_vla/work/E-0031/prof5.log", "cmd": "board_chain31.sh base prof5.jobs", "code_rev": "c90ff8d+E-0031 code", "host": "gs09", "status": "running"}
 {"run_id":"E-0031-prof5c","event":"submitted","host":"gs09","pid":3166526}
+{"run_id": "E-0031-prof5c", "status": "done", "rc": 0, "note": "5-cell profile, 407 s chain wall"}
+{"run_id": "E-0031-cprof1", "where": "ssh:gs02-gs09 (dlimp) + Pi", "gpus": 1, "gpu_ids": "0", "gpu_type": "gs09 + Pi5/Hailo", "log": "gs09:/SSD/dl_imp_vla/work/E-0031/cprof.log", "cmd": "board_chain31.sh cprof cprof1.jobs", "code_rev": "c90ff8d+E-0031 code", "host": "gs09", "status": "running"}
+{"run_id":"E-0031-cprof1","event":"submitted","host":"gs09","pid":3169119}
+{"run_id": "E-0031-sim-a1", "where": "ssh:gs02-gs09 (dlimp), CPU sim (software EGL), fake-NPU server", "gpus": 0, "gpu_ids": "", "gpu_type": "none (CPU render)", "log": "gs09:/SSD/dl_imp_vla/work/E-0031/sim_a1.log", "cmd": "sim_a1.sh 20 10", "code_rev": "c90ff8d+E-0031 code", "host": "gs09", "status": "running"}
+{"run_id":"E-0031-sim-a1","event":"submitted","host":"gs09","pid":3170865}
