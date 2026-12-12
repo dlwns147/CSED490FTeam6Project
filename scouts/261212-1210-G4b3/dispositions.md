@@ -1,2 +1,3 @@
 - 12:05 K2 = C-0026 method (methods.md) in scout form; K1 rivals carry separating arms (belt speed 0, RTC) so the pre-gate attack is folded into the gate to save Codex budget.
 - 12:10 Codex gate: K1 REJECT moderate (strawman-rival), K2 REJECT strong (strawman-rival); both to author repair 1 (claude scout, clr).
+- 12:40 repair 1: K2 dropped by its author (ECT replay dominates on coverage and cost; remainder is a model-size variant of arXiv:2609.39971) -> not adopted. K1 recast as method contest -> re-gate 1 (cxr gate_codex).

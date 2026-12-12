@@ -1,0 +1,6 @@
+```launch
+ok_to_launch: false
+code_sha256: c5d3b8a3b52e67f17218500eec87df4c45cf6957573a4803a82c800e46e1a4ca
+issues:
+- {where: "code/reversal_scorer.py:clustered_gap_interval", registered: "A 95% interval for the mean Language minus Robot-init placement gap on the two fixed 30-cell panels, preserving paired seed blocks and shared base tasks.", computed: "The point estimate is correct. The interval averages each base task over seeds before resampling base tasks. Because the two families have different cell counts per base task, a draw can change their relative panel sizes. Even if all 60 cells succeed on every seed, every observed gap is zero but the bootstrap produces nonzero gaps.", flip: "The interval can reflect changes in panel composition and miss variation across board repeats. Whether it excludes zero controls the reproducibility verdict.", fix: "Estimate uncertainty across complete paired seed blocks while keeping all 60 cells and their base-task memberships fixed. Add known-answer checks with all cells successful on the actual panel map and with a gap that varies across seed blocks."}
+```
