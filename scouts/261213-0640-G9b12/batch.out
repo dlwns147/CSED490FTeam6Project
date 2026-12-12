@@ -1,0 +1,6 @@
+edge, Raspberry Pi, NPU, quantization, int8, distillation, on-device, small policy, energy, latency: 69 papers, newest 2026-12, 40 searches -> scouts/261213-0640-G9b12/literature.md
+searches +3, refs 6, papers 6 -> map 166 rows
+searches +5, refs 4, papers 4 -> map 169 rows
+searches +6, refs 5, papers 3 -> map 170 rows
+searches +1, refs 2, papers 1 -> map 171 rows
+ended 06:41: codex ok, claude ok; next: python3 scripts/candidates.py scouts/261213-0640-G9b12
