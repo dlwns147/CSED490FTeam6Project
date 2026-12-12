@@ -1,7 +1,7 @@
 # Site notes (for executor briefs; no secrets here)
 
 ## all sites
-- Pi 5 + Hailo-8L: access values only in untracked pi.env (never print / commit). One board job at a time. No installs on the Pi (D-006).
+- Pi 5 + Hailo-8L: access values only in untracked pi.env (never print / commit). One board job at a time. Pi may be modified (D-017: back up originals, log each change in the experiment report); one board job at a time.
 - Never use pgrep/pkill -f patterns that match your own shell; kill by PID. No `cd /SSD.. &&` compound commands.
 - Stats: task/family-cluster bootstrap, 20k draws, seed 20261201; preregs sha256-locked (prereg.lock).
 - Commits: as dlwns147 only, no AI co-author trailers. Repo is PUBLIC.

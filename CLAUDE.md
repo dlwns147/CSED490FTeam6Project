@@ -6,8 +6,8 @@ it is in every turn. State goes to RESEARCH.md, procedure to PROCESS.md. -->
 <!-- project:scope -->
 - Goal: novel, principled improvements to a distilled 12M robot policy on Pi 5 + Hailo-8L, judged by board-measured
   success on harder benchmarks vs π0.5 / TurboVLA at deployment timing -> CHARTER.md
-- Directives: D-003 beyond accuracy · D-004 only Claude runs code · D-006 one board job, no Pi installs or Pi
-  values in git · D-011 gs09 + Slurm, actquant, hourly · D-013-15 gs09 first, Slurm 3090+A5000 <= 4 full -> process/directives.md
+- Directives: D-003 beyond accuracy · D-004 only Claude runs code · D-006 one board job, no Pi values in git ·
+  D-011/13-15 gs09 first, Slurm <= 4 · D-016/17 fix seeds, speed up the board, Pi editable, sim-first -> process/directives.md
 <!-- /project:scope -->
 
 ## You are the PI

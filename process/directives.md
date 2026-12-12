@@ -9,7 +9,7 @@
   - PI reading: each verdict carries trajectory / timing / per-family splits, not only success rate.
 - D-004 · 2026-12-01 · all · "Codex and Claude work independently, review each other and the overall process; only Claude writes code and runs experiments; every idea as Observation → Research Gap → Hypothesis → Falsification → Minimal PoC."
   - PI reading: Codex = scout/reviewer/auditor through the kit's `cx` (read-only sandbox works on the login node; the GS11 stdin-pack adapter scripts/agents/codex_ro.sh is no longer needed), never runs code.
-- D-006 · 2026-12-02 · all · "Board steps must stay sequential (one Pi); never install anything on the Pi; never commit Pi access values."
+- D-006 · 2026-12-02 · all · "Board steps must stay sequential (one Pi); never install anything on the Pi; never commit Pi access values." [narrowed 2026-12-12 by D-017: the Pi may be modified; one board job at a time and no Pi values in git still hold]
 - D-011 · 2026-12-12 · all · "gs11 actquant docker 에서 진행하던 pi project 를 여기서 진행할거임, GPU는 gs09 와 slurm RTX3090 (최대8개) 를 사용하고, docker 는 actquant를 사용 (/NAS/SJ 에 tar 가 있을 수 있음) , @/login2-data/leesangjun/SJ/ai-research-loop-template/ 도 반영할거고 1시간마다 진행상황 및 템플릿 업데이트 하도록, 진행할 준비를 해봐"
   - PI reading: the PI session now runs on the cluster login node (checkout /login2-data/leesangjun/SJ/POSTECH/dl_imp/project); GS11 is no longer used. GPU work goes to gs09 (dedicated, ssh) and Slurm partition RTX3090 (shared, at most 8 GPUs of ours at once), both inside the actquant image (docker on gs09, a Singularity image built from the same tar on Slurm). Apply the kit (563c2e4 -> template HEAD) now; the hourly check reports progress and applies kit updates (PROCESS.md hourly check, cron wake). "Get ready" = set up only; experiments start when the user says go (D-008 stays until then; lifted by D-013).
 - D-012 · 2026-12-12 · all · "cron 으로 해도되고 claude 로 직접해도 1시간 점검해도 됨, 굳이 docker 에 다 포함해야 하나? 큰 데이터는 여기서 물려서 하면 되지 않나?"
@@ -24,6 +24,8 @@
 - D-015 · 2026-12-12 · all · "GS09 GPU 를 우선적으로 사용하고 slurm gpu 도 최대한 사용"
   - PI reading: gs09 GPUs are filled first; the Slurm share (RTX3090 + RTXA5000, <= 4 GPUs, D-013/D-014) is kept filled in parallel with gated work (PROCESS.md: dedicated first, shared queue kept at its limit; never filler runs).
 - D-016 · 2026-12-12 · all · "일단 시드를 최대한 고정하고 실험을 반복하는게 맞긴한데 비용이 얼마나 되지? 실험을 빠르게 해야 진행이 빠르잖아" (fix seeds as far as possible and repeat runs; speed of iteration matters; PI answered with costs, Pi-server seed change awaits an explicit go under D-006)
+- D-017 · 2026-12-12 · all · "보드 실행 자체를 빠르게 하는 걸 계속 시도하셈, 당연히 PI도 건드려도 되고, 시뮬레이션 위주로 해봐 일단"
+  - PI reading: keep working on board throughput; the Pi may now be modified (server code, seed passing, settings; back up originals, log every change); D-006 is narrowed to: one board job at a time, never commit Pi access values. Answers Q-005: simulation-primary for now (decisive small-effect comparisons in sim, board for confirmation / deployment quantities). Answers the Pi-server seed question of D-016: go.
 
 ## Retired
 - D-008 · 2026-12-06 · PI · "stop the progress for now" — retired 2026-12-12: superseded by D-013 (resume)
