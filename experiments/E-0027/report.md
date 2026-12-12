@@ -1,4 +1,4 @@
-status: ready        # code hash 26732b1d2291f8813fc740c87c2ca3a83176fe36404d7ea410581090c4993add
+status: done         # code hash 26732b1d2291f8813fc740c87c2ca3a83176fe36404d7ea410581090c4993add
 
 # Report E-0027
 <!-- Created at the start of the executor call and updated at every milestone; the PI reads only this page. -->
@@ -67,3 +67,12 @@ arm (a win, a loss) with their signals -->
 
 ## Cleanup
 - Deleted: smoke6 rollouts/logs (local and gs09), code/__pycache__, gs09 /tmp/e27_* helper files, the order-test and debug servers (stopped by pid). No E-0027 processes left on gs09. Left on purpose: results/ref, results/smoke (evidence incl. rerun/ and order_test.json), gs09 checkout copy of E-0027 (launch syncs it again).
+
+## PI close (2026-12-12)
+- Verdict: HOLD (audit_1 pass: true, verdict hold, full run verified). Scope (audit): LIBERO-finetuned pi0.5 checkpoint on 28 verified Spatial Robot-init cells (8 g339 board failures), five actions per decision, zero delay; neither inherited pose sensitivity nor shared scene difficulty meets its registered rule.
+- Teacher majority-failure on BCall's g339 board failures 3/8 = 37.5% [25.0, 50.0] (promotion needs >50% with LB >30%; refutation needs <30% with UB <50%: neither). g338 cross-check 3/9 = 33.3% [25, 50], same three cells (297, 412, 562).
+- Teacher nominal-start failure 11/28 = 39.3% [14.3, 57.9]: above the 30% prediction, below the 40% decision threshold. Excluded cells 431/432 (unverified scene equality) were board failures and failed all six teacher draws; including them would give 13/30 = 43.3% (audit caveat: sensitivity to the denominator; registered 28-cell exclusion kept).
+- Discordance (g339): teacher succeeds where BCall fails on 312, 407, 411, 417, 556; teacher fails where BCall succeeds on 415, 551. Perturbed teacher success .75 on BCall-fail cells vs .88 on BCall-success cells. Stage counts: nominal failures mostly post-lift (19) vs pre-lift (11); perturbed failures pre 6 / post 7.
+- Correlation with BCall pose penalty: unscorable (paired coverage incomplete).
+- Caveat (audit): the evaluated checkpoint's identity with BCall's label source is unverified.
+- Against published work: Libra-VLA pi0.5* LIBERO-Plus Robot 41.7% vs our perturbed 84.5%: not comparable (different checkpoint and Robot-axis population).

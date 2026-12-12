@@ -1,13 +1,14 @@
 # project — history
 
-Updated 2026-12-12 09:17 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-12 11:28 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 30 · closed 4 (abandoned 1, hold 2, promote 1) · running jobs 6 · measured GPU-h 28.8 · claims 52 · graveyard 14 · open decisions 4
+Experiments 30 · closed 5 (abandoned 1, hold 3, promote 1) · running jobs 2 · measured GPU-h 33.6 · claims 52 · graveyard 14 · open decisions 4
 
 ## Decisions (newest first)
 
 | Date | Experiment | Outcome | Computed / auditor | Note |
 |---|---|---|---|---|
+| 2026-12-12T11:30 | [E-0027](experiments/E-0027/) | **hold** | none / hold | pi0.5 fails 3/8 of BCall's board Robot-init failures (37.5% [25,50]); nominal failure 11/28 = 39.3% [14,58] (13/30 if 431/432 included); 5 teacher-only success… |
 | 2026-12-12T09:20 | [E-0020](experiments/E-0020/) | **hold** | none / hold | sim name-switch score (one action) reset .75/.70 -> first moving replan .285/.155 -> last pre-close .105/.03; paired decrease CIs exclude 0 in both layouts; Ex… |
 | 2026-12-12T08:53 | [E-0021](experiments/E-0021/) | **promote** | none / promote | pi0.5 named first lift +17 [+4,+33], placement +10 [+2,+19] vs BCall (paired, task bootstrap); TurboVLA -5 [-15,0]; BCall's 5/100 all from one task; 5 tasks 0 … |
 | 2026-12-12T08:10 | [E-0024](experiments/E-0024/) | **hold** | none / hold | sim pose penalty 0.00 pp [-10.26, +8.70] on 28 Robot-init cells, 8 vs 8 discordances; no row qualifies; mechanism counts unqualified (one-task bound); shared d… |
@@ -25,7 +26,6 @@ Experiments 30 · closed 4 (abandoned 1, hold 2, promote 1) · running jobs 6 ·
 |---|---|---|---|---|---|---|---|---|---|
 | [E-0030](experiments/E-0030/) | Preregistration — Blinded human text-only command recovery | (question) On held-out paraphrases, can blinded human reade… |  | – | ✓ | – | – | – | 0 |
 | [E-0029](experiments/E-0029/) | Preregistration — E-0029: does the paraphrase-trained head (E-0019) k… |  |  | – | ✓ | – | – | – | 2 (1 running) |
-| [E-0027](experiments/E-0027/) | Preregistration — E-0045: Teacher behavioral overlap and nominal-star… | (metrics) teacher_failure_rate_on_board_failures, teacher_v… |  | – | ✓ | ready | – | – | 13 (4 running) |
 | [E-0026](experiments/E-0026/) | Preregistration — Image-assisted reader panel on ambiguous subset (E-… | (metrics) delta_U_image_minus_U_fresh_text, fraction_resolv… |  | – | ✓ | – | – | – | 0 |
 | [E-0025](experiments/E-0025/) | Preregistration — Repeat Robot-init and Language on the Pi | (question) Does Robot-init reproducibly finish below Langua… |  | – | ✓ | – | – | ? | 3 |
 | [E-0023](experiments/E-0023/) | Preregistration — Reconstruct historical selector scores | (question) Did a traceable mismatch in the source command, … |  | – | ✓ | – | – | ? | 9 |
@@ -63,10 +63,8 @@ Experiments 30 · closed 4 (abandoned 1, hold 2, promote 1) · running jobs 6 ·
 | C-0046 | hypothesis | hypothesized | not gated | Grasp slip during carry |
 | C-0045 | hypothesis | hypothesized | not gated | Destination-directed transport stall after lift |
 | C-0044 | hypothesis | hypothesized | not gated | 12M capacity or int8 precision limit |
-| C-0043 | hypothesis | hypothesized | not gated | Teacher-inherited behaviour under init shift |
 | C-0042 | hypothesis | hypothesized | not gated | Single-run family-ranking variance |
 | C-0041 | hypothesis | hypothesized | not gated | Episode-horizon exhaustion (eval artifact) |
-| C-0040 | hypothesis | hypothesized | not gated | Shared base-task difficulty confound |
 | C-0039 | hypothesis | hypothesized | not gated | Training-init coverage gap (OOD start) |
 | C-0038 | hypothesis | hypothesized | not gated | Arm-posture kinematic execution limit |
 | C-0037 | hypothesis | hypothesized | not gated | Opening-command error from unfamiliar start |
@@ -129,7 +127,7 @@ Last 30 batches: 1 gate verdicts, 0 PASS, 0 candidates the two gates split on, 0
 | [E-0030](experiments/E-0030/) | Preregistration — Blinded human text-only command recovery | – | – | – | 0.00 |
 | [E-0029](experiments/E-0029/) | Preregistration — E-0029: does the paraphrase-trained head (E-0019) keep its ga… | – | – | – | 0.01 |
 | [E-0028](experiments/E-0028/) | Preregistration — E-0046: Open-loop first-chunk command comparison on matched R… | abandoned | – | – | 0.00 |
-| [E-0027](experiments/E-0027/) | Preregistration — E-0045: Teacher behavioral overlap and nominal-start paired r… | – | – | – | 0.63 |
+| [E-0027](experiments/E-0027/) | Preregistration — E-0045: Teacher behavioral overlap and nominal-start paired r… | hold | – | pass (hold) | 5.47 |
 | [E-0026](experiments/E-0026/) | Preregistration — Image-assisted reader panel on ambiguous subset (E-0026) | – | – | – | 0.00 |
 | [E-0025](experiments/E-0025/) | Preregistration — Repeat Robot-init and Language on the Pi | – | – | ? | 0.00 |
 | [E-0024](experiments/E-0024/) | Preregistration — Paired nominal and perturbed starts | hold | none | pass (hold) | 6.60 |

@@ -7,7 +7,7 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 - Running (user go 12-12, D-013..15: gs09 first, Slurm RTX3090+A5000 <= 4; machine call slots are shared and often full):
   - E-0029 board chain on gs09 (pid 933, done file rt/g379.done; probe prints "end").
   - E-0020 CLOSED HOLD (see Recent). gs09 0-5 free.
-  - E-0027 RUN DONE 11:14 (both rc 0, 4.8 GPU-h; finalize ok, 28 cells, 431/432 unverified -> correlation deferred): teacher pi0.5 nominal failure rate .39 [.15,.58]; on BCall's 8 board failures .375 [.25,.50]; perturbed success .75 vs .88 by BCall status. audit_1 running (helper E-0027/audit1 -> audit_1.md); then close. gs09 0-7 free.
+  - E-0027 CLOSED HOLD (see Recent). gs09 0-7 free.
 - Idle by choice (12-12 09:10): gs09 0-5 and Slurm have no gated GPU work (E-0026/E-0030 are human panels); no filler; batch 3 waits for E-0029.
 - Setup done 12-12 07:06: gs09 and Slurm hold identical assets (process/sites.md); stage tars and gs11 fat image removed.
 - Records owed: E-0025 blocked -> board after E-0029. Kit 39a5eb1 applied 12-12 06:25 (slots cap 16/8 per project, cost.py, method-contest gate rules); Codex window 76% at 09:20, +2.5%/h -> full in ~10 h (Codex only for E-0027 audit until reset), resets 12-16 04:30: ration Codex to launch checks and audits of running work; no new scout batch until E-0029 ends (its baseline is the batch's new input).
@@ -34,6 +34,7 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 6. E-0023 selector-score reconstruction (audit failed); E-0022 cancelled.
 
 ## Recent
+- 2026-12-12 E-0027 HOLD (audit pass): pi0.5 fails 3/8 of BCall's board Robot-init failures, solves 5 (student-side gap); teacher nominal failure 39% [14,58]; no inheritance/difficulty rule met.
 - 2026-12-12 E-0020 HOLD (audit pass): sim name-switch score reset .75/.70 -> first moving replan .285/.155 -> last pre-close .105/.03; expert reference fails on moving states too, so decline vs state difficulty unresolved; all actions open.
 - 2026-12-12 E-0021 PROMOTE (audit_2 pass): crossed Object, pi0.5 vs BCall named first lift +17 pp [+4,+33], placement +10 [+2,+19]; TurboVLA -5 [-15,0]; C-0026 observed. Name grounding is a real student gap vs the teacher, not a teacher-inherited one.
 - 2026-12-12 E-0024 HOLD (audit pass): sim Robot-init pose penalty 0.00 pp [-10.26, +8.70], 28 cells, 8 vs 8 rescues; mechanism unqualified. E-0028 abandoned (no target-independent heading reference).
