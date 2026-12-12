@@ -12,6 +12,8 @@ evidence** (G-5: a course project; the aim is a policy that runs well on the boa
 improvement on a harder benchmark whose mechanism is supported by an audited experiment, or a board-measured
 head-to-head result against a proper baseline (π0.5, TurboVLA) at deployment timing.
 ### 1.2 Areas
+- Priority (G-7): hard tasks where the on-board policy's advantage matters — fast on-device decisions under real,
+  variable timing (moving / perturbed / changing targets) — compared with π0.5 and TurboVLA at their deployment timing.
 - Instruction grounding on the board: object names, crossed / swapped positions (G-1; thesis T-1).
 - Language robustness without an off-board language model: paraphrases (G-1; T-2).
 - Board-vs-sim deployment gap, repeatability and timing (G-1; T-3).

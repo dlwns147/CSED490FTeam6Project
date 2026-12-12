@@ -11,3 +11,4 @@
 - G-4 2026-12-12: "codex 랑 함께 프로젝트와 최신 연구들을 분석해서 gap 이 뭔지 파악하고 뭘할지 제안해" -> RESEARCH.md Queue `R: G-4` (frontier refresh by Codex + Claude readers, then the next ordinary scout batch through both gates; scope: adds a request, suspends nothing)
 - G-5 2026-12-12: "대학교 수업 프로젝트라서 살짝 느슨하게 봐도 됨 보드 단위에서 잘 돌아 가는 걸 목표로" (course project: novelty bar relaxed; the target is a policy that works well on the board) -> CHARTER 1.1, 1.3, 1.4; answers Q-006 (option C)
 - G-6 2026-12-12: "연구 트랙과 프로젝트 트랙 따로 하든지 해" (run the research track and the project track separately) -> CHARTER 1.4
+- G-7 2026-12-12: "해도되긴 하는데 phi의 이점을 살리는 어려운 task 에 집중하는게 낫지 않나?" (read: focus on hard tasks where the on-board policy's advantage counts — fast on-device decisions, real timing — rather than closing static-suite gaps; E-0032 may continue) -> CHARTER 1.2, 1.3

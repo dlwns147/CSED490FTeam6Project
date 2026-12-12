@@ -1,3 +1,4 @@
 - 2026-12-12 20:15 prereg rev 2 (after review_1): exec_3 must follow rev 2 — locked recovery trigger (first no-lift close, rewind 20 steps, accept only successful completion), matched allocation C vs R, Plus L10 105 cells primary, feasibility probes first.
 - 20:25 user wants GPUs busy: exec_3 runs base eval, collection and training spread over every free gs09 GPU (check nvidia-smi; E-0031 may hold one) plus Slurm 4 at once, not one GPU.
 - 20:35 prereg rev 3 locked (review 2 answered): lift = object +2 cm within 40 steps; rewind 20 steps (step 0 if earlier); single teacher-compute cap for C vs R; Plus 105 panel alone decides; board manifest frozen before stage-S scoring.
+- 2026-12-12 22:30 user: E-0032 may continue but priority is Pi-advantage hard tasks (G-7). Gate training on the recovery yield: report yield + retry-loop pattern before train / eval; drop the standard 200-cell panel from C/R evals if training goes ahead.
