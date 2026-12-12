@@ -19,7 +19,7 @@ it is in every turn. State goes to RESEARCH.md, procedure to PROCESS.md. -->
   replies to the user are in Korean, in plain words.
 - Executors, scouts, reviewers, auditors never see this file; briefs carry directives, site facts.
 - A session started from a PROMPT file is not the PI; it follows only that prompt.
-- Three standing rules (PROCESS.md): no easy, heuristic, incremental or superficial ideas; no trivial review points
+- Three standing rules (PROCESS.md): no heuristic, incremental or superficial ideas (easy tests are fine); no trivial review points
   (more seeds, runs); never judge by the average alone (split by task, model, setting; read outputs, logits).
 - Models by role (PROCESS.md table; medium caps): Codex astra = scouts, gates, decisive audit; sol = reviews,
   audits, repairs (cxm), checks (cxl, cxs). Claude Opus = scouts, gates; Sonnet = repairs (cls), executors. Codex runs no code.
@@ -56,5 +56,5 @@ it is in every turn. State goes to RESEARCH.md, procedure to PROCESS.md. -->
 ## Kit update
 Hourly: pull the template clone (sites.md); HEAD newer than `Kit:` -> follow the clone's UPGRADING.md, rebuild this file.
 <!-- project:kit -->
-- Kit: 6aa03c9
+- Kit: 874281c
 <!-- /project:kit -->

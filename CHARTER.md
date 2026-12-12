@@ -38,7 +38,7 @@ simulation) run in parallel on the GPU lanes.
   TurboVLA, SmolVLA, BC on teacher rollouts), theory behind each PoC.
 - Contributions: both explanations and methods; a method derived from a measured finding, tested on the board
   against the strongest baseline at matched on-board cost (latency, energy), counts (pending user confirmation, Q-004).
-- Out of scope (never propose): easy, heuristic, incremental or superficial ideas (PROCESS.md proposal rule);
+- Out of scope (never propose): heuristic, incremental or superficial ideas (PROCESS.md proposal rule);
   Pi ↔ server hybrid execution (closed by the PI); quantisation studies for their own sake; anything that needs
   installs on the Pi.
 
