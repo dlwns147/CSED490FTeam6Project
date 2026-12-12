@@ -13,7 +13,7 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 - Sim-first (D-017); ad-hoc short board checks allowed when they speed iteration (D-018). Idle by choice: gs09 0-7, Slurm 0/4. Batch 7 (scouts/261212-1745-G4b7, T-2): K1 projection vs paraphrase training: REJECT strong x2 -> re-gate 2 REJECT -> batch 7 closed, 0 adopted. Batch 8 (LIBERO-10 / moving) 0 candidates (TILDE answers on-policy distillation). Batches 1-8 dry -> Q-006 answered by G-5/G-6.
 - Kit 6aa03c9 (12-12 21:05). Codex window resets 12-19.
 - Storage: /data-store1 user quota 1.89 of 2.0 TB (90%) at 13:30; ours 133 GB; rest other projects -> user decides.
-- Open decisions: Q-002 E-0005/E-0009 audited?, Q-003 publish kit code in the public repo, Q-004 confirm theses + CHARTER 2b / Contributions.
+- Open decisions: Q-007 E-0032 GPU-h ~44 vs cap 12, Q-002 E-0005/E-0009 audited?, Q-003 publish kit code in the public repo, Q-004 confirm theses + CHARTER 2b / Contributions.
 
 ## Standing
 - Goal: novel, principled improvements to a distilled robot policy on Pi 5 + Hailo-8L, board-measured, on harder benchmarks, vs π0.5 / TurboVLA at deployment timing -> CHARTER.md

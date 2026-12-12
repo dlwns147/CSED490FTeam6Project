@@ -6,9 +6,9 @@ status: running
 - [x] step 1 pipeline: base eval jobs written (code/gen_jobs.py), smoke of eval path, collection and takeover replay done
 - [~] step 1 base eval on 105 plus cells + 10x20 std inits: RUNNING (run E-0032-base-eval, gs09 GPUs 4-7, 115 jobs, 16 parallel; started 2026-12-12 ~20:34 KST)
 - [~] step 2 data collection (common pool): RUNNING since ~20:44 KST: E-0032-pool-g09b (gs09 GPUs 0-3, 80 of 150 jobs) + E-0032-pool-slurmc (Slurm 4 GPUs, 70 jobs; -slurm and -slurmb failed at start: relative path, then no NVIDIA driver in singularity because renv.sh clobbers LD_LIBRARY_PATH; fixed by Slurm-only copies work/E-0032/pool.sh and rt_run_plus_sl.sh on the Slurm SSD; whether slurmc's teachers came up was not verified before this call ended). 150 jobs = 140 Plus training ids x 2 eps + 10 std tasks x 10 eps (inits 20-29), all disjoint from the 105 eval ids. First attempt (E-0032-pool-g09 / -slurm) failed at once (relative jobs path), nothing ran, relaunched.
-- [~] steps 3-4 (recovery, arm sets, train C/R, eval): chain driver code/chain.py running as kit helper `E-0032/chain` (process/helpers/E-0032-chain.log, time limit 10 h, ends 12-13 06:44). It waits for collection, then runs everything below and writes its own jobs.jsonl lines.
+- [~] steps 3-4 (recovery, arm sets, train C/R, eval): chain driver **code/chain2.py** running as kit helper `E-0032/chain2` (pid 4018031, log process/helpers/E-0032-chain2.log, limit 14 h, ends 12-13 12:08; started 22:08, state results/chain_state.json, failure results/chain_FAILED.md). chain.py is superseded (stopped in call 4; must not run). The old helper description below ("Chain" section) still applies in order, with the changes listed under Call 5.
 - [x] step 5 code/analyze.py (rev 3 decision rule, mechanism table) and results/board_manifest.json (100 cells, frozen before any stage-S scoring) written; analyze.py tested on synthetic jsons only.
-- Registered full smoke (rule 7: manifest.md, known-answer contrast on score.py, decision cases): NOT complete, see results/smoke/smoke.md.
+- Rule-7 smoke: analysis side done in call 5 (results/smoke/manifest.md, smoke_analyze.md 17/17 pass, smoke.md addendum); sim side (recover_plan on a real failure, build_sets, train) not smoked separately; launch.sh / finalize.sh not written (chain2 runs the stage directly, as the brief asked).
 
 ## What was found / built (facts)
 - Base checkpoint ckpt/t2_l10_dagger3bcall.pt (suite 'ten'); its training mix = turbo_ft/dagger_l10_[12] + dagger_bcall_L10 (train_t2.py --suite ten --tk_filter 0 --task_text_raw 1 --task_text bcall2_text.json, no --init_ckpt in the original; g301_chain.sh). Copied (npz only, 5.7 GB) from gs11 to gs09 /SSD/dl_imp_vla/work/E-0032/old/ plus pi05feat_spatial.npz (665 MB, needed by serve_pi05.py) to /SSD/dl_imp_vla/turbo_ft/ on gs09 (it was missing there).
@@ -75,3 +75,26 @@ Status stays `running` (collection in progress; smoke per rule 7 still incomplet
 
 ## Cleanup (call 4)
 Deleted: smoke output `work/E-0032/new/pool` of the aborted pools (small), `~/.triton/cache` (bad cache). Left on purpose: Slurm SSD `work/E-0032/` (running pool uses it), `feat/*.npz` (4 MB, needed), and `serve_*.log` for the running teachers. Remove at close: Slurm SSD work/E-0032, feat/, turbo_ft/pi05feat_spatial.npz.
+
+## Call 5 (2026-12-12 22:00-22:25): chain2 driver, analysis smoke, GPU-h projection
+Status stays `running`.
+
+**chain2.py (running, helper E-0032/chain2, started 22:08):** differences to chain.py: (1) every gs09 ssh uses `-o ControlPath=none` + ServerAlive + 5 retries (also pull_results.sh); (2) waits on the real end files `pool_g09b.end`, `base_eval.end` (chain.py looked for `E-0032-pool-g09b.end`, which never exists) and on the `E-0032-pool-slurmf` line in jobs.jsonl; (3) Slurm replays: `sbatch --exclude=n40 --mem=160G --cpus-per-task=16` running `pool_sl.sh` (not pool.sh), 4 GPUs, 8 clients; gs09 replays: 8 GPUs, 16 clients (<= 8 per 4 GPUs), one teacher per GPU; evals of C and R: 8 clients per 4 GPUs (was 16); (4) missing-cell re-run once per arm as before; (5) at the end `pull_results.sh` and `analyze.py results/eval` (output results/analyze.out). Steps: wait collection (needs >= 140 of 150 jsons) -> merge Slurm pool into gs09 -> recover_plan (rev 3 trigger; replay split 2/3 gs09 : 1/3 Slurm) -> replays -> build_sets (<5 tasks with an accepted segment -> chain_FAILED.md infeasible) -> train C (gs09 GPU 0), R (GPU 1) -> eval C (GPU 0-3), R (GPU 4-7) -> re-run -> pull -> analyze. Code was copied to gs09 work/E-0032/code with tar in the container (rsync to the host path is denied). Not checked: the Slurm-side files pool_sl.sh / rt_run_plus_sl.sh used for replays are the ones from call 4 (replay `--takeover` flag path through rt_run_plus_sl.sh not yet exercised on Slurm), Slurm needs nothing else for replays.
+
+**Collection state at 22:10:** gs09 pool-g09b 44 of 80 jsons (started ~20:44, 8 clients since 21:34 load cut); Slurm slurmf running on n31 since ~22:00, 8 clients, no end line yet. Base eval finished: 115 jobs, 1.40 h on 4 GPUs (rc 0). Ending in this call: nothing waited for; chain2 carries on.
+
+**Analysis smoke (results/smoke/smoke_analyze.md, code/smoke_analyze.py):** synthetic jsons on the 105 real Plus ids; known-answer contrast C = base + 30 gained cells: diff_C +28.571 pp (expected 30/105), diff_R 0, R-C -28.571, GO / C; FUTILE, INCONCLUSIVE (gains in one task: point 9.52 pp, lo 0), 5 missing R cells (100 used, 5 dropped), R absent (no decision), tie -> C: 17/17 PASS. Not covered: real-output parsing beyond the fields used (ok, t, tr), recover_plan / build_sets on real failures.
+
+**Stage-S GPU-h projection (from measured times, rough; every number below is a measurement or an extrapolation of one):**
+- base eval: measured 1.40 h x 4 GPUs = 5.6 GPU-h (115 jobs: 105 Plus + 10 std tasks x 20 eps), with gs09 load 20-40 on 64 cores.
+- collection gs09: 44 of 80 jobs in ~1.45 h on 4 GPUs -> ~2.7 h x 4 = ~10.8 GPU-h; Slurm 70 jobs, 8 clients on 4 GPUs: not measured yet, extrapolated from ~7 min per job: ~1.2 h x 4 = ~5 GPU-h. Collection total ~16 GPU-h.
+- recovery replays: ~7 min each; number of eligible failures unknown (if ~40% of ~380 episodes fail: ~150 replays -> ~17 client-hours; with 24 clients on 12 GPUs ~0.7 h x 12 = ~9 GPU-h).
+- training C and R: not measured (8000 iters each; assume ~1 GPU-h each = ~2).
+- eval C and R: each as base eval 5.6 -> 11.2 GPU-h.
+- **Projected stage S total ~44 GPU-h (base 5.6 + collection ~16 + recovery ~9 + train ~2 + eval ~11), against the 12 GPU-h cap: > 12 GPU-h.** Even the evals alone (3 x 5.6 = 16.8) exceed the cap. Per the brief the run continues; the PI must ask the user. Exact figure after the chain: sum of (end - start) x gpus over jobs.jsonl.
+
+## Calls (call 5)
+2026-12-12 call 5 · wrote code/chain2.py (+ started it), code/smoke_analyze.py, results/smoke/{manifest.md,smoke_analyze.md,smoke.md addendum}, edited code/pull_results.sh (ControlPath=none), report.md; copied code/ to gs09 work/E-0032/code. Nothing outside E-0032 changed except process/helpers/E-0032-chain2.log and process/helpers.txt (kit bg line).
+
+## Cleanup (call 5)
+Deleted: scratchpad dir sa (synthetic analyzer jsons, ~1 MB), code/__pycache__. Left on purpose: everything of call 4 (running pool jobs), gs09 work/E-0032/code (chain2 uses it), the helper chain2. Slurm SSD work/E-0032, feat/*.npz, turbo_ft/pi05feat_spatial.npz still to be removed at close.
