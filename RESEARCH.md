@@ -10,7 +10,7 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 - 05:15 E-0036 dropped before lock (probe p1: no release postponement; 16-18 off-target releases per episode; RC = E8). Fact -> observations, batch 10 K1.
 - 04:55 E-0032 CLOSED hold (audit pass): base 58.1, C 60.0, R 58.1; R-C -1.9 [-10.7,+7.1].
 - E-0031 round 2 done: screening chain GPU render + persistent workers 2.2 s/ep (chunks differ from CPU render); reference CPU 8-client 10.9 s/ep; timing claims on the single-client chain.
-- Kit 902554e (components D1-D3 in CHARTER 1.1). Codex window 33% of 7 d, full in ~41 h at this rate, resets 12-19 (told user 05:00).
+- Kit 463b2d9 (both models must propose: Codex stage 2 develops a lead; directives consolidated 2.3 KB; D-020 line reapplied in kit.sh). Codex window 33% of 7 d, full in ~41 h at this rate, resets 12-19 (told user 05:00).
 - Storage: /data-store1 quota 90% (ours 133 GB) -> user decides. Open decisions: Q-007 (moot: E-0032 closed), Q-002, Q-003, Q-004.
 
 ## Standing

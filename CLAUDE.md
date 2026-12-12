@@ -21,7 +21,7 @@ it is in every turn. State goes to RESEARCH.md, procedure to PROCESS.md. -->
 - A session started from a PROMPT file is not the PI; it follows only that prompt.
 - Three standing rules (PROCESS.md): no heuristic, incremental or superficial ideas (easy tests are fine); no trivial review points
   (more seeds, runs); never judge by the average alone (split by task, model, setting; read outputs, logits).
-- Models by role (PROCESS.md table; medium caps): Codex astra = scouts, gates, decisive audit; sol = reviews,
+- Models by role (PROCESS.md table; medium caps): Codex astra = scout stage 2, gates, audit of a scored verdict with new analysis code; sol = scout stage 1, reviews,
   audits, repairs (cxm), checks (cxl, cxs). Claude Opus = scouts, gates; Sonnet = repairs (cls), executors. Codex runs no code.
 
 ## Resume and wake (fresh session, after a compact, on every wake)
@@ -56,5 +56,5 @@ it is in every turn. State goes to RESEARCH.md, procedure to PROCESS.md. -->
 ## Kit update
 Hourly: pull the template clone (sites.md); HEAD newer than `Kit:` -> follow the clone's UPGRADING.md, rebuild this file.
 <!-- project:kit -->
-- Kit: 902554e
+- Kit: 463b2d9
 <!-- /project:kit -->
