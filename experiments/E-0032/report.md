@@ -1,6 +1,6 @@
 # Report E-0032
 
-status: running
+status: scored
 
 # Call 6 (2026-12-13): chain2 failure causes and chain3
 status: running (chain3 helper E-0032/chain3, log process/helpers/E-0032-chain3.log, state results/chain_state.json). Recovery yield table will be at results/recovery_yield.md when replays finish.
@@ -133,3 +133,118 @@ status: running (evals of C and R in progress on gs09; chain4 helper pid 446522 
 - Next: when chain4.log shows CHAIN DONE, results/analyze.out holds the decision; if it shows FAILED or no progress, run `bash experiments/E-0032/code/abort.sh "<reason>"`.
 Calls: 2026-12-13 call 8 · inspected state, wrote code/abort.sh, edited report.md. No other files changed.
 Cleanup (call 8): nothing created besides abort.sh; left on purpose: running evals, helper, gs09 work/E-0032, feat npz.
+
+
+# Call 9 (2026-12-13): final scoring, status scored
+## Result (registered rule, code/analyze.py rev 3; scripts/score.py has no predictions block, so no win/kill rows; verdict.json is score.py's empty-rows output, results/verdict.json holds the analyze.py decision)
+105/105 Plus L10 cells, no dropped cells. Success: base 58.1%, C 60.0%, R 58.1%.
+C - base +1.9 pp [-6.1, +10.0]; R - base 0.0 [-7.8, +8.9]; R - C -1.9 [-10.7, +7.1] (task-cluster bootstrap, 20k, seed 20261201). Decision: **INCONCLUSIVE** (neither arm reaches +8 pp with lower bound > 0; upper bounds 10.0 / 8.9 are not < +5, so not FUTILE). No board candidate. Secondary standard panel: base only (78.5%); C and R were not run on it (chain4 evaluated the 105 plus cells only), so it is not paired.
+
+## Breakdown and outputs (code/breakdown.py -> results/breakdown.md, results/breakdown.json; per-unit outputs: results/outputs.jsonl, results/per_unit.jsonl)
+cells 105
+
+## success % per arm x task (plus panel, paired cells)
+| task | n | base | C | R | base->C win/loss | C->R win/loss | base->R win/loss |
+|--|--|--|--|--|--|--|--|
+| 0 | 11 | 72.7 | 54.5 | 54.5 | 1/3 | 0/0 | 1/3 |
+| 1 | 13 | 69.2 | 76.9 | 53.8 | 2/1 | 0/3 | 0/2 |
+| 2 | 14 | 92.9 | 78.6 | 85.7 | 1/3 | 2/1 | 1/2 |
+| 3 | 7 | 14.3 | 0.0 | 28.6 | 0/1 | 2/0 | 1/0 |
+| 4 | 8 | 50.0 | 62.5 | 50.0 | 1/0 | 0/1 | 0/0 |
+| 5 | 9 | 77.8 | 88.9 | 66.7 | 1/0 | 0/2 | 0/1 |
+| 6 | 10 | 80.0 | 90.0 | 90.0 | 1/0 | 0/0 | 1/0 |
+| 7 | 7 | 14.3 | 42.9 | 42.9 | 2/0 | 1/1 | 2/0 |
+| 8 | 12 | 41.7 | 41.7 | 58.3 | 1/1 | 2/0 | 2/0 |
+| 9 | 14 | 35.7 | 42.9 | 35.7 | 2/1 | 1/2 | 2/2 |
+| all | 105 | 58.1 | 60.0 | 58.1 | 12/10 | 8/10 | 10/10 |
+
+## success % per arm x perturbation dimension (LIBERO-Plus family)
+| family | n | base | C | R | base->C w/l | C->R w/l |
+|--|--|--|--|--|--|--|
+| Background Textures | 15 | 46.7 | 46.7 | 53.3 | 2/2 | 2/1 |
+| Camera Viewpoints | 15 | 33.3 | 40.0 | 33.3 | 2/1 | 0/1 |
+| Language Instructions | 15 | 46.7 | 66.7 | 60.0 | 3/0 | 2/3 |
+| Light Conditions | 15 | 86.7 | 73.3 | 80.0 | 1/3 | 1/0 |
+| Objects Layout | 15 | 86.7 | 80.0 | 80.0 | 1/2 | 1/1 |
+| Robot Initial States | 15 | 46.7 | 53.3 | 53.3 | 2/1 | 1/1 |
+| Sensor Noise | 15 | 60.0 | 60.0 | 46.7 | 1/1 | 1/3 |
+
+## recovery data per LIBERO-10 task (accepted segments in R, files / frames; std-init segments are keyed by std task, plus-id segments by task_classification)
+| task | segments | frames |
+|--|--|--|
+| 0 | 3 | 585 |
+| 1 | 4 | 490 |
+| 2 | 6 | 1203 |
+| 3 | 7 | 2278 |
+| 4 | 1 | 225 |
+| 5 | 1 | 264 |
+| 6 | 3 | 625 |
+| 7 | 10 | 2089 |
+| 8 | 12 | 2463 |
+| 9 | 1 | 153 |
+
+## R - C by recovery group (cells; point estimate pp, paired; no CI, descriptive)
+- tasks WITH accepted recovery (tasks [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], 105 cells): base 58.1, C 60.0, R 58.1; R-C -1.9; R-base +0.0; C-base +1.9; C->R win/loss (8, 10)
+- R-C bootstrap 95% (with, 10 task clusters): [-10.9, 7.1]
+
+All 10 tasks have >= 1 accepted segment, so the registered with/without split is empty. Post-hoc descriptive split (not registered): HIGH = tasks with >= 1000 accepted recovery frames, LOW = fewer.
+- HIGH (tasks [2, 3, 7, 8], 40 cells, 8033 recovery frames): base 50.0, C 47.5, R 60.0; R-C +12.5 (boot95 [4.8,21.4]); R-base +10.0; C-base -2.5; C->R win/loss (7, 2)
+- LOW (tasks [0, 1, 4, 5, 6, 9], 65 cells, 2342 recovery frames): base 63.1, C 67.7, R 56.9; R-C -10.8 (boot95 [-18.6,-3.2]); R-base -6.2; C-base +4.6; C->R win/loss (1, 8)
+
+## failure types per arm (plus panel, all 105)
+| arm | fails | no_lift | lifted_not_completed | closes/ep | closes per no_lift fail | mean steps |
+|--|--|--|--|--|--|--|
+| base | 44 | 37 | 7 | 5.93 | 11.24 | 367 |
+| C | 42 | 27 | 15 | 5.30 | 10.48 | 362 |
+| R | 44 | 32 | 12 | 5.97 | 12.09 | 367 |
+
+## no-lift failures per arm x task (n of base/C/R)
+| task | base | C | R |
+|--|--|--|--|
+| 0 | 3 | 5 | 5 |
+| 1 | 0 | 0 | 0 |
+| 2 | 0 | 0 | 0 |
+| 3 | 5 | 4 | 5 |
+| 4 | 3 | 1 | 2 |
+| 5 | 2 | 1 | 2 |
+| 6 | 2 | 0 | 1 |
+| 7 | 6 | 4 | 4 |
+| 8 | 7 | 6 | 5 |
+| 9 | 9 | 6 | 8 |
+
+## outcome patterns (base,C,R) -> cells
+(False, False, False): 28; (False, False, True): 4; (False, True, False): 6; (False, True, True): 6; (True, False, False): 6; (True, False, True): 4; (True, True, False): 4; (True, True, True): 47
+
+## example cells (quoted from outputs.jsonl; task, family)
+- R win (base fail, R ok): p1266 (task 7, Language Instructions): base: ok=False t=522 closes=6 lifts=0 phase=no_lift | C: ok=True t=214 closes=2 lifts=0 phase=success | R: ok=True t=239 closes=3 lifts=0 phase=success
+- R win (base fail, R ok): p128 (task 3, Background Textures): base: ok=False t=522 closes=8 lifts=2 phase=lifted_not_completed | C: ok=False t=522 closes=12 lifts=2 phase=lifted_not_completed | R: ok=True t=394 closes=6 lifts=2 phase=success
+- R win (base fail, R ok): p1317 (task 9, Language Instructions): base: ok=False t=522 closes=12 lifts=0 phase=no_lift | C: ok=False t=522 closes=9 lifts=2 phase=lifted_not_completed | R: ok=True t=255 closes=2 lifts=1 phase=success
+- R loss (base ok, R fail): p1229 (task 1, Language Instructions): base: ok=True t=438 closes=3 lifts=2 phase=success | C: ok=True t=222 closes=1 lifts=1 phase=success | R: ok=False t=522 closes=4 lifts=1 phase=lifted_not_completed
+- R loss (base ok, R fail): p1519 (task 5, Sensor Noise): base: ok=True t=264 closes=4 lifts=1 phase=success | C: ok=True t=295 closes=6 lifts=2 phase=success | R: ok=False t=522 closes=15 lifts=4 phase=lifted_not_completed
+- R loss (base ok, R fail): p1734 (task 9, Sensor Noise): base: ok=True t=198 closes=2 lifts=2 phase=success | C: ok=True t=230 closes=2 lifts=2 phase=success | R: ok=False t=522 closes=6 lifts=4 phase=lifted_not_completed
+- C win: p1266 (task 7, Language Instructions): base: ok=False t=522 closes=6 lifts=0 phase=no_lift | C: ok=True t=214 closes=2 lifts=0 phase=success | R: ok=True t=239 closes=3 lifts=0 phase=success
+- C win: p1282 (task 7, Language Instructions): base: ok=False t=522 closes=2 lifts=0 phase=no_lift | C: ok=True t=218 closes=2 lifts=0 phase=success | R: ok=False t=522 closes=6 lifts=0 phase=no_lift
+- C loss: p100 (task 2, Background Textures): base: ok=True t=248 closes=2 lifts=1 phase=success | C: ok=False t=522 closes=3 lifts=1 phase=lifted_not_completed | R: ok=True t=242 closes=2 lifts=1 phase=success
+- C loss: p1907 (task 2, Sensor Noise): base: ok=True t=266 closes=3 lifts=2 phase=success | C: ok=False t=522 closes=2 lifts=2 phase=lifted_not_completed | R: ok=True t=235 closes=2 lifts=2 phase=success
+
+## Training logs
+Both trainings: 8000 iters, seed 0, ~188-211 s each, init from t2_l10_dagger3bcall.pt (logs on gs09 work/E-0032/E-0032-train-{C,R}.log).
+- C: train loss 0.0668 (iter 0) -> 0.0573 (iter 7999); val L1 0.1228 -> 0.1137. C group = 150 pool files, group weight 0.5 (total DAgger frames not logged for C).
+- R: train loss 0.0664 -> 0.0582; val L1 0.1231 -> 0.1133. DAgger frames 561,543; group = 165 files (117 pool, 48 recovery), group weight 0.5 total, file-balanced (train_t2.py:269-279), so each file gets 0.5/165 and **recovery files carry 48/165 x 0.5 = 14.5% of the DAgger draws** (computed from the weighting code, not logged; in terms of frames: 10,375 recovery frames of 96,701 group frames = 10.7% of group frames). The share of all batches also depends on the demo/DAgger mix in train_t2.py, not checked. Only the iter-0 and last-iter lines are logged (no loss curve).
+- Sets: C 129,398 labels, R 96,701 labels (common 86,326 + 10,375 accepted recovery frames); recovery 119 replay branches, 48 accepted (40%), 43,072 teacher queries. R's supervised frames are fewer than C's by design (matched teacher compute, rev 3).
+
+## Reading (facts only)
+- Overall: no difference between arms and base is distinguishable (all intervals contain 0, width ~15-17 pp). Discordant cells base vs C 12 gains / 10 losses; base vs R 10 / 10; C vs R 8 / 10.
+- Per task the signs are mixed (tasks 0,2 fall under both arms; 7 rises under both; 3, 8 rise only under R; 1, 5 fall under R only). Cell counts per task are 7-14, so per-task rates move by 7-14 pp per cell.
+- Registered with/without-recovery split is empty: all 10 tasks have accepted segments (counting standard-init segments). Post-hoc split (not registered, descriptive) by recovery frames: HIGH tasks 2,3,7,8 (>=1000 frames, 40 cells) R - C +12.5 pp (bootstrap over 4 task clusters [4.8, 21.4]); LOW tasks 0,1,4,5,6,9 (65 cells) R - C -10.8 pp ([-18.6, -3.2]). The two groups were chosen after seeing recovery counts, only 4 / 6 clusters, and the groups differ in base rate (50.0 vs 63.1); this is a pattern in the data, not a registered or powered result. Failure phases: no-lift failures base 37 / C 27 / R 32; lifted-not-completed 7 / 15 / 12 (both arms trade no-lift for lifted-but-not-completed failures); closes per no-lift failure 11.2 / 10.5 / 12.1.
+- Mapping caveat: recovery segments r_t<id>_i<init> with init >= 20 were assigned to standard task = id; others by task_classification (the analyze.py convention task_of[id]); not independently verified.
+
+## Deviations from the prereg (call 9 additions to the earlier list)
+- Standard secondary panel not run for C and R; base only.
+- Recovery implemented as fixed-step takeover replay (see earlier), not sim-state restore; rule-7 smoke / launch.sh / finalize.sh were never completed as the rule describes (chain4 drove the stage directly).
+- E-0032-train-C/-R "failed" lines at 02:40:57 in jobs.jsonl are spurious (chain4 read stale chain3 .end files, noted there); the real end lines are done rc 0.
+- Training hyperparameters (8000 iters, group weight 0.5, early_w 8,0.5) were assumed, not recovered from the original run (call 3 note).
+
+## Cleanup (call 9)
+Deleted: gs09 work/E-0032/{old (5.7 GB), arms (2.8 GB), smoke (18 MB)}; Slurm SSD work/E-0032 (1.2 GB: pool/rec copies of data already merged on gs09, logs, scripts). No teacher server, helper or job of E-0032 is running (checked ps on gs09, squeue shows only E-0035). Left on purpose: gs09 work/E-0032/{new (2.3 GB pool + recovery rollouts), eval (27 MB), code} as raw data for the audit; gs09 ckpt t2_E32_C.pt, t2_E32_R.pt (small); Slurm SSD turbo_ft/pi05feat_spatial.npz (635 MB, not deleted because another experiment may use it; PI decides); feat npz copied to gs09 in call 6 (shared). Local copies results/recovery_frames_by_file.json, results/breakdown.*.
+Calls: 2026-12-13 call 9 · scoring and breakdown, cleanup; files changed in experiments/E-0032: report.md, verdict.json, results/{verdict.json,per_unit.jsonl,outputs.jsonl,breakdown.md,breakdown.json,recovery_frames_by_file.json}, code/breakdown.py. Nothing outside E-0032 changed.
