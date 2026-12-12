@@ -1,1 +1,2 @@
 - 15:40 1 candidate (K1 board-sim cell flips: compiled int8 artifact calibration vs chaos; emulator sim primary, board check). Codex gate started.
+- 15:55 gate: K1 REJECT moderate (association-as-mechanism: A vs B can both fire WIN while A's flips are ordinary variation; primary contrast should be deployed A vs float on the original cells) -> repair 1.
