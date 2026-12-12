@@ -1,0 +1,124 @@
+{
+ "decision": "FUTILE",
+ "go_tasks": [],
+ "tasks": {
+  "F2_d8t": {
+   "rate": {
+    "OURS": {
+     "20s": 0.0,
+     "30s": 1.0,
+     "none": 1.0
+    },
+    "PI0": {
+     "20s": 1.0,
+     "30s": 1.0,
+     "none": 1.0
+    },
+    "TV": {
+     "20s": 1.0,
+     "30s": 1.0,
+     "none": 1.0
+    }
+   },
+   "n": {
+    "OURS": 1,
+    "PI0": 1,
+    "TV": 1
+   },
+   "dropped": {
+    "expected": 1,
+    "kept": 1,
+    "dropped_seeds": []
+   },
+   "OURS-TV_20s": {
+    "diff": -1.0,
+    "lo": -1.0,
+    "hi": -1.0,
+    "n_pairs": 1
+   },
+   "OURS-TV_30s": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n_pairs": 1
+   },
+   "OURS-TV_none": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n_pairs": 1
+   },
+   "OURS-PI0_20s": {
+    "diff": -1.0,
+    "lo": -1.0,
+    "hi": -1.0,
+    "n_pairs": 1
+   },
+   "OURS-PI0_none": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n_pairs": 1
+   }
+  },
+  "F3_v10": {
+   "rate": {
+    "OURS": {
+     "20s": 0.0,
+     "30s": 0.0,
+     "none": 0.0
+    },
+    "PI0": {
+     "20s": 0.0,
+     "30s": 1.0,
+     "none": 1.0
+    },
+    "TV": {
+     "20s": 1.0,
+     "30s": 1.0,
+     "none": 1.0
+    }
+   },
+   "n": {
+    "OURS": 1,
+    "PI0": 1,
+    "TV": 1
+   },
+   "dropped": {
+    "expected": 1,
+    "kept": 1,
+    "dropped_seeds": []
+   },
+   "OURS-TV_20s": {
+    "diff": -1.0,
+    "lo": -1.0,
+    "hi": -1.0,
+    "n_pairs": 1
+   },
+   "OURS-TV_30s": {
+    "diff": -1.0,
+    "lo": -1.0,
+    "hi": -1.0,
+    "n_pairs": 1
+   },
+   "OURS-TV_none": {
+    "diff": -1.0,
+    "lo": -1.0,
+    "hi": -1.0,
+    "n_pairs": 1
+   },
+   "OURS-PI0_20s": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n_pairs": 1
+   },
+   "OURS-PI0_none": {
+    "diff": -1.0,
+    "lo": -1.0,
+    "hi": -1.0,
+    "n_pairs": 1
+   }
+  }
+ }
+}

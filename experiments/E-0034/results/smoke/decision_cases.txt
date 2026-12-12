@@ -1,0 +1,9 @@
+go expected GO actual GO OK
+futile expected FUTILE actual FUTILE OK
+inconc expected INCONCLUSIVE actual INCONCLUSIVE OK
+deadline expected GO actual GO OK
+deadline known answer F2: 20s 1.0 30s 0.0 none 0.0 (expected 1.0 0.0 0.0)
+missing expected GO actual GO OK
+missing: F2 n per arm {'OURS': 99, 'PI0': 99, 'TV': 99} dropped [[0, 3]] (expected 99 each, [(0,3)])
+missing_arm expected INCOMPLETE actual INCOMPLETE (a task has no OURS/TV pairs; the rule would give GO) OK
+missing_arm decision INCOMPLETE (a task has no OURS/TV pairs; the rule would give GO) ['F3_v10']
