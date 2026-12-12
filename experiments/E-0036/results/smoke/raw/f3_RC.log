@@ -1,0 +1,13 @@
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+WARNING:robosuite_logs:No private macro file found!
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+WARNING:robosuite_logs:It is recommended to use a private macro file
+[robosuite WARNING] To setup, run: python /SSD/dl_imp_vla/env/lib/python3.11/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)
+WARNING:robosuite_logs:To setup, run: python /SSD/dl_imp_vla/env/lib/python3.11/site-packages/robosuite/scripts/setup_macros.py
+Creating LIBERO envs | suites=['libero_spatial'] | n_envs(per task)=1 | init_states=True
+Restricting to task_ids=[0]
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+Built vec env | suite=libero_spatial | task_id=0 | n_envs=1
+sp 0 0 {'e33': {'t_near15': 32, 'fired': None, 't_ev': None, 'f2_cm': 0.0, 't_arr0': 1, 'close_t': 40, 'sw_t': None, 'sw_obj': None, 'ok_new': False, 'geom_orig': False, 'zrise': 0.10252869454508706, 'drmin': 0.028783922260529816, 'disp_tgt_mean': 0.0014541837535234773, 'disp_rec_mean': 0.0025356138812576644, 'disp_close': {'tgt': 0.0, 'rec': 0.005526013274563836}, 'n_dec': 28, 'roff': 0.07000000000000003, 'tfin': [0.0468, 0.2738, 0.9189], 'rfin': [0.062, 0.2982, 0.9167]}, 'takeover': None, 'retries': 0, 'ep': 0, 'v': 0.0, 'dd': [1, 1, 2, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 2, 1, 2, 1, 1], 'clear': None, 'ok': True, 't_ok': 227, 't_lift': 51, 't': 227, 'acts': 226, 'holds': 1, 'ninf': 28, 'dmin': 0.005830584492972188, 'hyb': None, 'sel': None, 'camth': None} 9
+sp 0 1 {'e33': {'t_near15': 31, 'fired': None, 't_ev': None, 'f2_cm': 0.0, 't_arr0': 2, 'close_t': 37, 'sw_t': None, 'sw_obj': None, 'ok_new': False, 'geom_orig': False, 'zrise': 0.10495335971845277, 'drmin': 0.048646215931152426, 'disp_tgt_mean': 0.0009519018245518555, 'disp_rec_mean': 0.0006116928941191093, 'disp_close': {'tgt': 0.0, 'rec': 0.005525997698449489}, 'n_dec': 146, 'roff': 0.07000000000000003, 'tfin': [0.0951, 0.2495, 0.9068], 'rfin': [0.1189, 0.3346, 0.9025]}, 'takeover': None, 'retries': 0, 'ep': 1, 'v': 0.0, 'dd': [2, 1, 1, 1, 1, 1, 1, 2, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], 'clear': None, 'ok': False, 't_ok': None, 't_lift': 50, 't': 1200, 'acts': 1198, 'holds': 2, 'ninf': 146, 'dmin': 0.0015999128788313356, 'hyb': None, 'sel': None, 'camth': None} 40
+RATE 0.5

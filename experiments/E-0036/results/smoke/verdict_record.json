@@ -1,0 +1,46 @@
+{
+ "F3": {
+  "n_pairs": 2,
+  "n_expected": 200,
+  "n_E8": 2,
+  "n_RC": 2,
+  "E8": 0.5,
+  "RC": 0.5,
+  "diff": 0.0,
+  "lo": 0.0,
+  "hi": 0.0,
+  "task_diffs": {
+   "0": 0.0
+  },
+  "discordant": {
+   "rc_only": 0,
+   "e8_only": 0
+  }
+ },
+ "F2": null,
+ "static": {
+  "n_pairs": 5,
+  "n_expected": 100,
+  "n_E8": 5,
+  "n_RC": 5,
+  "E8": 1.0,
+  "RC": 1.0,
+  "diff": 0.0,
+  "lo": 0.0,
+  "hi": 0.0,
+  "task_diffs": {
+   "0": 0.0
+  },
+  "discordant": {
+   "rc_only": 0,
+   "e8_only": 0
+  }
+ },
+ "decision": "INCOMPLETE",
+ "action": "no decision: a registered arm or cell is missing (F3 needs 200 pairs, static 100); re-run the missing cells",
+ "rule": {
+  "win": "F3 diff>=+0.10 and lo>0 and static lo>-0.05",
+  "kill": "F3 hi<+0.10",
+  "test": "task-cluster bootstrap 20k seed 20261201, 95% percentile, strict bounds"
+ }
+}

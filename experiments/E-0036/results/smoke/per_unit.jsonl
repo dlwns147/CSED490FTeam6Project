@@ -1,0 +1,14 @@
+{"metric": "success_60s", "group": "E8", "unit": "F3_t0_i0", "value": 1.0, "by": {"task": "0", "init": "0", "family": "F3"}, "ran_on": "sim"}
+{"metric": "success_60s", "group": "E8", "unit": "F3_t0_i1", "value": 0.0, "by": {"task": "0", "init": "1", "family": "F3"}, "ran_on": "sim"}
+{"metric": "success_60s", "group": "RC", "unit": "F3_t0_i0", "value": 1.0, "by": {"task": "0", "init": "0", "family": "F3"}, "ran_on": "sim"}
+{"metric": "success_60s", "group": "RC", "unit": "F3_t0_i1", "value": 0.0, "by": {"task": "0", "init": "1", "family": "F3"}, "ran_on": "sim"}
+{"metric": "success_220steps_static", "group": "E8", "unit": "static_t0_i0", "value": 1.0, "by": {"task": "0", "init": "0", "family": "static"}, "ran_on": "sim"}
+{"metric": "success_220steps_static", "group": "E8", "unit": "static_t0_i1", "value": 1.0, "by": {"task": "0", "init": "1", "family": "static"}, "ran_on": "sim"}
+{"metric": "success_220steps_static", "group": "E8", "unit": "static_t0_i2", "value": 1.0, "by": {"task": "0", "init": "2", "family": "static"}, "ran_on": "sim"}
+{"metric": "success_220steps_static", "group": "E8", "unit": "static_t0_i3", "value": 1.0, "by": {"task": "0", "init": "3", "family": "static"}, "ran_on": "sim"}
+{"metric": "success_220steps_static", "group": "E8", "unit": "static_t0_i4", "value": 1.0, "by": {"task": "0", "init": "4", "family": "static"}, "ran_on": "sim"}
+{"metric": "success_220steps_static", "group": "RC", "unit": "static_t0_i0", "value": 1.0, "by": {"task": "0", "init": "0", "family": "static"}, "ran_on": "sim"}
+{"metric": "success_220steps_static", "group": "RC", "unit": "static_t0_i1", "value": 1.0, "by": {"task": "0", "init": "1", "family": "static"}, "ran_on": "sim"}
+{"metric": "success_220steps_static", "group": "RC", "unit": "static_t0_i2", "value": 1.0, "by": {"task": "0", "init": "2", "family": "static"}, "ran_on": "sim"}
+{"metric": "success_220steps_static", "group": "RC", "unit": "static_t0_i3", "value": 1.0, "by": {"task": "0", "init": "3", "family": "static"}, "ran_on": "sim"}
+{"metric": "success_220steps_static", "group": "RC", "unit": "static_t0_i4", "value": 1.0, "by": {"task": "0", "init": "4", "family": "static"}, "ran_on": "sim"}

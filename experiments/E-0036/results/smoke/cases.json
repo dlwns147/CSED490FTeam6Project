@@ -1,0 +1,118 @@
+[
+ {
+  "case": "known-answer: E8 0.50 -> RC 0.65 (+0.15), static equal",
+  "expected": "WIN",
+  "actual": "WIN",
+  "ok": true,
+  "F3": {
+   "n_pairs": 200,
+   "diff": 0.15,
+   "lo": 0.15,
+   "hi": 0.15
+  },
+  "static": {
+   "n_pairs": 100,
+   "diff": 0.0,
+   "lo": 0.0,
+   "hi": 0.0
+  }
+ },
+ {
+  "case": "KILL: RC = E8 (diff 0, hi<0.10)",
+  "expected": "KILL",
+  "actual": "KILL",
+  "ok": true,
+  "F3": {
+   "n_pairs": 200,
+   "diff": 0.0,
+   "lo": 0.0,
+   "hi": 0.0
+  },
+  "static": {
+   "n_pairs": 100,
+   "diff": 0.0,
+   "lo": 0.0,
+   "hi": 0.0
+  }
+ },
+ {
+  "case": "task-heterogeneous gain (+0.30 on 3 tasks, -0.05 on 7): point +0.055, CI straddles 0.10",
+  "expected": "INCONCLUSIVE",
+  "actual": "INCONCLUSIVE",
+  "ok": true,
+  "F3": {
+   "n_pairs": 200,
+   "diff": 0.055,
+   "lo": -0.05,
+   "hi": 0.16
+  },
+  "static": {
+   "n_pairs": 100,
+   "diff": 0.0,
+   "lo": 0.0,
+   "hi": 0.0
+  }
+ },
+ {
+  "case": "WIN blocked by static drop (RC static 0.5 vs 0.9)",
+  "expected": "INCONCLUSIVE",
+  "actual": "INCONCLUSIVE",
+  "ok": true,
+  "F3": {
+   "n_pairs": 200,
+   "diff": 0.15,
+   "lo": 0.15,
+   "hi": 0.15
+  },
+  "static": {
+   "n_pairs": 100,
+   "diff": -0.4,
+   "lo": -0.4,
+   "hi": -0.4
+  }
+ },
+ {
+  "case": "missing RC arm (F3 RC absent)",
+  "expected": "INCOMPLETE",
+  "actual": "INCOMPLETE",
+  "ok": true,
+  "F3": null,
+  "static": {
+   "n_pairs": 100,
+   "diff": 0.0,
+   "lo": 0.0,
+   "hi": 0.0
+  }
+ },
+ {
+  "case": "partial arm (RC task 9 absent)",
+  "expected": "INCOMPLETE",
+  "actual": "INCOMPLETE",
+  "ok": true,
+  "F3": {
+   "n_pairs": 180,
+   "diff": 0.15,
+   "lo": 0.15,
+   "hi": 0.15
+  },
+  "static": {
+   "n_pairs": 90,
+   "diff": 0.0,
+   "lo": 0.0,
+   "hi": 0.0
+  }
+ },
+ {
+  "case": "static arm missing",
+  "expected": "INCOMPLETE",
+  "actual": "INCOMPLETE",
+  "ok": true,
+  "F3": {
+   "n_pairs": 200,
+   "diff": 0.15,
+   "lo": 0.15,
+   "hi": 0.15
+  },
+  "static": null
+ }
+]
