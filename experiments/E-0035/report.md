@@ -36,3 +36,12 @@ arm (a win, a loss) with their signals -->
 
 ## Cleanup
 Nothing created apart from this report; nothing deleted; no processes started.
+
+## Call 3 (base eval, Slurm)
+- 2026-12-13 · call 3: BASE arm only (t2_ours_para_t.pt), 400 episodes on Slurm: F3 v10 tasks 0-9 x inits 0-19 (seed 8000+100*task, 20 eps per task), F2 d8t (init0 5, 10 eps/task, E-0034 stage-S seeds), static LIBERO-Spatial (init0 0, 10 eps/task). Flags identical to code/gen_jobs.py eval/reg (--d 2 --dauto 1 --dd_mix 0.07 --mode async --E 8 --nfe 4, wallcap 1200, trace 1). Smoke: results/smoke_base.md (F3 t0, 2 episodes, OK).
+- Launch: `code/slurm_base_launch.sh full <work dir>` → 12 one-GPU jobs E-0035-basefull-s0..s11 (Slurm 1765501-1765512), 4 lanes (job k starts after job k-4, so at most 4 GPUs), each ≤4 h, balanced by estimated time; each job records its start/end line in jobs.jsonl. Raw per (family, task) json + log: /SSD/dl_imp_vla/work/E-0035/basefull/ (login: /data-store1/leesangjun/dl_imp_vla/ssd/dl_imp_vla/work/E-0035/basefull/).
+- Status at the end of this call: wave 1 (s0-s3) running, s4-s11 pending on dependencies. Jobs skip a task whose json exists, so a timed-out job can be resubmitted from its shard file.
+- To finish (after all 12 end): `python3 experiments/E-0035/code/slurm_base_finalize.py <work dir>/basefull experiments/E-0035/results/base` → results/base/per_unit.jsonl + summary.md (missing cells listed).
+- Pairing note: base is run with --init0/--seed per whole task (20 eps in one process), so per-episode streams are seed+ep. N must be run with the same F3 call shape (task, eps 20, init0 0, seed 8000+100*task) to be paired exactly; call 2's gen_jobs.py eval mode (init0 5, 10 eps) differs from this for F3.
+- Files created: experiments/E-0035/code/slurm_base_gen.py, slurm_base_run.sh, slurm_base_launch.sh, slurm_base_finalize.py; results/smoke_base.md, results/smoke_base_F3_t0.log; jobs.jsonl lines; this section. Nothing outside experiments/E-0035 changed, call 2 files untouched.
+- Cleanup: deleted work/E-0035/basesmoke2 shards (smoke leftovers). Left: basefull work dir (jobs read/write it).

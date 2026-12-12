@@ -52,3 +52,19 @@
 {"run_id": "E-0032-train-R", "event": "submitted", "host": "gs09", "pid": 428235, "note": "8000 iters seed 0; end line in work/E-0032/E-0032-train-R.end on gs09"}
 {"run_id": "E-0032-train-C", "status": "failed", "rc": 1, "start": 1797092340, "end": 1797092348}
 {"run_id": "E-0032-train-R", "status": "failed", "rc": 1, "start": 1797092340, "end": 1797092348}
+{"run_id": "E-0032-rec-g09c", "where": "gs09 GPUs 0", "gpus": 1, "gpu_ids": [0], "gpu_type": "?", "log": "/SSD/dl_imp_vla/work/E-0032/E-0032-rec-g09c.log", "cmd": "bash /SSD/dl_imp_vla/work/E-0032/code/pool.sh /SSD/dl_imp_vla/work/E-0032/rec_miss.jobs 0 10950 1 1", "code_rev": "uncommitted", "status": "running"}
+{"run_id": "E-0032-rec-g09c", "event": "submitted", "host": "gs09", "pid": 432191, "note": "rerun of the replay that hit CUDA OOM; end line in work/E-0032/E-0032-rec-g09c.end on gs09"}
+{"run_id": "E-0032-rec-g09c", "status": "done", "rc": 0, "start": 1797096874, "end": 1797097174}
+{"run_id": "E-0032-trainsmoke-C", "where": "gs09 GPUs 0", "gpus": 1, "gpu_ids": [0], "gpu_type": "?", "log": "/SSD/dl_imp_vla/work/E-0032/E-0032-trainsmoke-C.log", "cmd": "bash /SSD/dl_imp_vla/work/E-0032/code/train_arm2.sh C 0 30 t2_E32_smoke_C.pt", "code_rev": "uncommitted", "status": "running"}
+{"run_id": "E-0032-trainsmoke-C", "event": "submitted", "host": "gs09", "pid": 434858, "note": "30-iter smoke; end line in work/E-0032/E-0032-trainsmoke-C.end on gs09"}
+{"run_id": "E-0032-trainsmoke-R", "where": "gs09 GPUs 1", "gpus": 1, "gpu_ids": [1], "gpu_type": "?", "log": "/SSD/dl_imp_vla/work/E-0032/E-0032-trainsmoke-R.log", "cmd": "bash /SSD/dl_imp_vla/work/E-0032/code/train_arm2.sh R 1 30 t2_E32_smoke_R.pt", "code_rev": "uncommitted", "status": "running"}
+{"run_id": "E-0032-trainsmoke-R", "event": "submitted", "host": "gs09", "pid": 434868, "note": "30-iter smoke; end line in work/E-0032/E-0032-trainsmoke-R.end on gs09"}
+{"run_id": "E-0032-trainsmoke-C", "status": "done", "rc": 0, "start": 1797097188, "end": 1797097217}
+{"run_id": "E-0032-trainsmoke-R", "status": "done", "rc": 0, "start": 1797097188, "end": 1797097217}
+{"run_id": "E-0032-train-C", "where": "gs09 GPUs 0", "gpus": 1, "gpu_ids": [0], "gpu_type": "?", "log": "/SSD/dl_imp_vla/work/E-0032/E-0032-train-C.log", "cmd": "bash /SSD/dl_imp_vla/work/E-0032/code/train_arm2.sh C 0", "code_rev": "uncommitted", "status": "running"}
+{"run_id": "E-0032-train-C", "event": "submitted", "host": "gs09", "pid": 435356, "note": "8000 iters seed 0; end line in work/E-0032/E-0032-train-C.end on gs09"}
+{"run_id": "E-0032-train-R", "where": "gs09 GPUs 1", "gpus": 1, "gpu_ids": [1], "gpu_type": "?", "log": "/SSD/dl_imp_vla/work/E-0032/E-0032-train-R.log", "cmd": "bash /SSD/dl_imp_vla/work/E-0032/code/train_arm2.sh R 1", "code_rev": "uncommitted", "status": "running"}
+{"run_id": "E-0032-train-R", "event": "submitted", "host": "gs09", "pid": 435430, "note": "8000 iters seed 0; end line in work/E-0032/E-0032-train-R.end on gs09"}
+{"run_id": "E-0032-train-C", "status": "failed", "rc": 1, "start": 1797096001, "end": 1797096023}
+{"run_id": "E-0032-train-R", "status": "failed", "rc": 1, "start": 1797096001, "end": 1797096023}
+{"note":"E-0032-train-C/-R failed lines at 02:40:57 are spurious: chain4 read stale chain3 .end files; the trainings (started 02:40) are running"}

@@ -1,85 +1,85 @@
 {
  "pool_frames": 129398,
  "pool_files": 150,
- "teacher_queries_recovery": 13837,
- "common_frames": 115561,
- "C_extra_frames": 13837,
+ "teacher_queries_recovery": 43072,
+ "common_frames": 86326,
+ "C_extra_frames": 43072,
  "C_total_labels": 129398,
- "R_total_labels": 119356,
- "R_recovery_frames_accepted": 3795,
- "recovery_attempts": 39,
- "recovery_successes": 17,
- "tasks_with_accepted": 15,
+ "R_total_labels": 96701,
+ "R_recovery_frames_accepted": 10375,
+ "recovery_attempts": 119,
+ "recovery_successes": 48,
+ "tasks_with_accepted": 29,
  "per_task": {
   "0": {
    "attempts": 0,
    "successes": 0,
    "rec_queries": 0,
    "rec_frames_kept": 0,
-   "common": 2262,
-   "C_extra": 0
+   "common": 0,
+   "C_extra": 2262
   },
   "1": {
-   "attempts": 0,
-   "successes": 0,
-   "rec_queries": 0,
-   "rec_frames_kept": 0,
-   "common": 2546,
-   "C_extra": 0
+   "attempts": 1,
+   "successes": 1,
+   "rec_queries": 213,
+   "rec_frames_kept": 213,
+   "common": 0,
+   "C_extra": 2546
   },
   "2": {
-   "attempts": 2,
-   "successes": 2,
-   "rec_queries": 395,
-   "rec_frames_kept": 395,
-   "common": 4085,
-   "C_extra": 0
+   "attempts": 6,
+   "successes": 6,
+   "rec_queries": 1203,
+   "rec_frames_kept": 1203,
+   "common": 0,
+   "C_extra": 4085
   },
   "3": {
    "attempts": 0,
    "successes": 0,
    "rec_queries": 0,
    "rec_frames_kept": 0,
-   "common": 2349,
-   "C_extra": 0
+   "common": 0,
+   "C_extra": 2349
   },
   "4": {
-   "attempts": 0,
-   "successes": 0,
-   "rec_queries": 0,
-   "rec_frames_kept": 0,
-   "common": 3131,
-   "C_extra": 0
+   "attempts": 1,
+   "successes": 1,
+   "rec_queries": 187,
+   "rec_frames_kept": 187,
+   "common": 769,
+   "C_extra": 2362
   },
   "5": {
    "attempts": 0,
    "successes": 0,
    "rec_queries": 0,
    "rec_frames_kept": 0,
-   "common": 1196,
-   "C_extra": 1181
+   "common": 0,
+   "C_extra": 2377
   },
   "6": {
-   "attempts": 1,
-   "successes": 1,
-   "rec_queries": 195,
-   "rec_frames_kept": 195,
+   "attempts": 2,
+   "successes": 2,
+   "rec_queries": 411,
+   "rec_frames_kept": 411,
    "common": 456,
    "C_extra": 2865
   },
   "7": {
-   "attempts": 1,
-   "successes": 1,
-   "rec_queries": 188,
-   "rec_frames_kept": 188,
+   "attempts": 4,
+   "successes": 4,
+   "rec_queries": 836,
+   "rec_frames_kept": 836,
    "common": 0,
    "C_extra": 3737
   },
   "8": {
-   "attempts": 2,
-   "successes": 2,
-   "rec_queries": 399,
-   "rec_frames_kept": 399,
+   "attempts": 5,
+   "successes": 5,
+   "rec_queries": 979,
+   "rec_frames_kept": 979,
    "common": 0,
    "C_extra": 3796
   },
@@ -108,10 +108,10 @@
    "C_extra": 0
   },
   "34": {
-   "attempts": 0,
-   "successes": 0,
-   "rec_queries": 0,
-   "rec_frames_kept": 0,
+   "attempts": 1,
+   "successes": 1,
+   "rec_queries": 79,
+   "rec_frames_kept": 79,
    "common": 727,
    "C_extra": 0
   },
@@ -132,10 +132,10 @@
    "C_extra": 0
   },
   "50": {
-   "attempts": 0,
-   "successes": 0,
-   "rec_queries": 0,
-   "rec_frames_kept": 0,
+   "attempts": 1,
+   "successes": 1,
+   "rec_queries": 75,
+   "rec_frames_kept": 75,
    "common": 732,
    "C_extra": 0
   },
@@ -220,42 +220,42 @@
    "C_extra": 0
   },
   "122": {
-   "attempts": 0,
+   "attempts": 1,
    "successes": 0,
-   "rec_queries": 0,
+   "rec_queries": 407,
    "rec_frames_kept": 0,
    "common": 977,
    "C_extra": 0
   },
   "124": {
-   "attempts": 1,
-   "successes": 1,
-   "rec_queries": 347,
-   "rec_frames_kept": 347,
+   "attempts": 2,
+   "successes": 2,
+   "rec_queries": 655,
+   "rec_frames_kept": 655,
    "common": 1044,
    "C_extra": 0
   },
   "126": {
-   "attempts": 1,
+   "attempts": 2,
    "successes": 1,
-   "rec_queries": 352,
+   "rec_queries": 791,
    "rec_frames_kept": 352,
    "common": 1044,
    "C_extra": 0
   },
   "132": {
-   "attempts": 0,
-   "successes": 0,
-   "rec_queries": 0,
-   "rec_frames_kept": 0,
+   "attempts": 1,
+   "successes": 1,
+   "rec_queries": 321,
+   "rec_frames_kept": 321,
    "common": 923,
    "C_extra": 0
   },
   "136": {
-   "attempts": 1,
-   "successes": 1,
-   "rec_queries": 282,
-   "rec_frames_kept": 282,
+   "attempts": 2,
+   "successes": 2,
+   "rec_queries": 685,
+   "rec_frames_kept": 685,
    "common": 1044,
    "C_extra": 0
   },
@@ -316,58 +316,58 @@
    "C_extra": 0
   },
   "200": {
-   "attempts": 1,
-   "successes": 1,
-   "rec_queries": 204,
-   "rec_frames_kept": 204,
+   "attempts": 2,
+   "successes": 2,
+   "rec_queries": 381,
+   "rec_frames_kept": 381,
    "common": 1044,
    "C_extra": 0
   },
   "210": {
-   "attempts": 0,
-   "successes": 0,
-   "rec_queries": 0,
-   "rec_frames_kept": 0,
+   "attempts": 1,
+   "successes": 1,
+   "rec_queries": 213,
+   "rec_frames_kept": 213,
    "common": 747,
    "C_extra": 0
   },
   "228": {
-   "attempts": 1,
-   "successes": 1,
-   "rec_queries": 217,
-   "rec_frames_kept": 217,
+   "attempts": 2,
+   "successes": 2,
+   "rec_queries": 416,
+   "rec_frames_kept": 416,
    "common": 1044,
    "C_extra": 0
   },
   "246": {
-   "attempts": 1,
-   "successes": 1,
-   "rec_queries": 253,
-   "rec_frames_kept": 253,
+   "attempts": 2,
+   "successes": 2,
+   "rec_queries": 453,
+   "rec_frames_kept": 453,
    "common": 1044,
    "C_extra": 0
   },
   "250": {
-   "attempts": 0,
-   "successes": 0,
-   "rec_queries": 0,
-   "rec_frames_kept": 0,
+   "attempts": 1,
+   "successes": 1,
+   "rec_queries": 185,
+   "rec_frames_kept": 185,
    "common": 747,
    "C_extra": 0
   },
   "256": {
-   "attempts": 0,
-   "successes": 0,
-   "rec_queries": 0,
-   "rec_frames_kept": 0,
+   "attempts": 1,
+   "successes": 1,
+   "rec_queries": 187,
+   "rec_frames_kept": 187,
    "common": 792,
    "C_extra": 0
   },
   "260": {
-   "attempts": 1,
-   "successes": 1,
-   "rec_queries": 182,
-   "rec_frames_kept": 182,
+   "attempts": 2,
+   "successes": 2,
+   "rec_queries": 364,
+   "rec_frames_kept": 364,
    "common": 1044,
    "C_extra": 0
   },
@@ -388,9 +388,9 @@
    "C_extra": 0
   },
   "284": {
-   "attempts": 0,
+   "attempts": 1,
    "successes": 0,
-   "rec_queries": 0,
+   "rec_queries": 471,
    "rec_frames_kept": 0,
    "common": 689,
    "C_extra": 0
@@ -412,26 +412,26 @@
    "C_extra": 0
   },
   "304": {
-   "attempts": 1,
+   "attempts": 2,
    "successes": 0,
-   "rec_queries": 471,
+   "rec_queries": 942,
    "rec_frames_kept": 0,
    "common": 1044,
    "C_extra": 0
   },
   "312": {
-   "attempts": 1,
+   "attempts": 2,
    "successes": 0,
-   "rec_queries": 439,
+   "rec_queries": 910,
    "rec_frames_kept": 0,
    "common": 1044,
    "C_extra": 0
   },
   "320": {
-   "attempts": 0,
-   "successes": 0,
-   "rec_queries": 0,
-   "rec_frames_kept": 0,
+   "attempts": 2,
+   "successes": 1,
+   "rec_queries": 711,
+   "rec_frames_kept": 264,
    "common": 1044,
    "C_extra": 0
   },
@@ -444,17 +444,17 @@
    "C_extra": 0
   },
   "340": {
-   "attempts": 1,
+   "attempts": 2,
    "successes": 0,
-   "rec_queries": 455,
+   "rec_queries": 918,
    "rec_frames_kept": 0,
    "common": 1044,
    "C_extra": 0
   },
   "350": {
-   "attempts": 1,
+   "attempts": 2,
    "successes": 0,
-   "rec_queries": 503,
+   "rec_queries": 1014,
    "rec_frames_kept": 0,
    "common": 1044,
    "C_extra": 0
@@ -508,9 +508,9 @@
    "C_extra": 0
   },
   "442": {
-   "attempts": 1,
+   "attempts": 2,
    "successes": 0,
-   "rec_queries": 143,
+   "rec_queries": 614,
    "rec_frames_kept": 0,
    "common": 1044,
    "C_extra": 0
@@ -572,9 +572,9 @@
    "C_extra": 0
   },
   "516": {
-   "attempts": 1,
+   "attempts": 2,
    "successes": 1,
-   "rec_queries": 153,
+   "rec_queries": 632,
    "rec_frames_kept": 153,
    "common": 1044,
    "C_extra": 0
@@ -588,9 +588,9 @@
    "C_extra": 0
   },
   "520": {
-   "attempts": 0,
+   "attempts": 1,
    "successes": 0,
-   "rec_queries": 0,
+   "rec_queries": 471,
    "rec_frames_kept": 0,
    "common": 1026,
    "C_extra": 0
@@ -612,9 +612,9 @@
    "C_extra": 0
   },
   "558": {
-   "attempts": 0,
+   "attempts": 1,
    "successes": 0,
-   "rec_queries": 0,
+   "rec_queries": 479,
    "rec_frames_kept": 0,
    "common": 974,
    "C_extra": 0
@@ -652,18 +652,18 @@
    "C_extra": 0
   },
   "612": {
-   "attempts": 1,
+   "attempts": 2,
    "successes": 0,
-   "rec_queries": 447,
+   "rec_queries": 822,
    "rec_frames_kept": 0,
    "common": 1044,
    "C_extra": 0
   },
   "614": {
-   "attempts": 0,
-   "successes": 0,
-   "rec_queries": 0,
-   "rec_frames_kept": 0,
+   "attempts": 1,
+   "successes": 1,
+   "rec_queries": 265,
+   "rec_frames_kept": 265,
    "common": 936,
    "C_extra": 0
   },
@@ -756,10 +756,10 @@
    "C_extra": 0
   },
   "732": {
-   "attempts": 0,
-   "successes": 0,
-   "rec_queries": 0,
-   "rec_frames_kept": 0,
+   "attempts": 1,
+   "successes": 1,
+   "rec_queries": 214,
+   "rec_frames_kept": 214,
    "common": 769,
    "C_extra": 0
   },
@@ -772,17 +772,17 @@
    "C_extra": 0
   },
   "776": {
-   "attempts": 1,
+   "attempts": 2,
    "successes": 0,
-   "rec_queries": 495,
+   "rec_queries": 990,
    "rec_frames_kept": 0,
    "common": 1044,
    "C_extra": 0
   },
   "778": {
-   "attempts": 0,
+   "attempts": 2,
    "successes": 0,
-   "rec_queries": 0,
+   "rec_queries": 990,
    "rec_frames_kept": 0,
    "common": 1044,
    "C_extra": 0
@@ -796,105 +796,105 @@
    "C_extra": 0
   },
   "820": {
-   "attempts": 1,
+   "attempts": 2,
    "successes": 0,
-   "rec_queries": 343,
+   "rec_queries": 814,
    "rec_frames_kept": 0,
    "common": 1044,
    "C_extra": 0
   },
   "826": {
-   "attempts": 0,
+   "attempts": 1,
    "successes": 0,
-   "rec_queries": 0,
+   "rec_queries": 71,
    "rec_frames_kept": 0,
    "common": 1044,
    "C_extra": 0
   },
   "840": {
-   "attempts": 0,
+   "attempts": 1,
    "successes": 0,
-   "rec_queries": 0,
+   "rec_queries": 495,
    "rec_frames_kept": 0,
    "common": 833,
    "C_extra": 0
   },
   "858": {
-   "attempts": 1,
+   "attempts": 2,
    "successes": 0,
-   "rec_queries": 503,
+   "rec_queries": 998,
    "rec_frames_kept": 0,
    "common": 1044,
    "C_extra": 0
   },
   "872": {
-   "attempts": 1,
+   "attempts": 2,
    "successes": 0,
-   "rec_queries": 495,
+   "rec_queries": 990,
    "rec_frames_kept": 0,
    "common": 1044,
    "C_extra": 0
   },
   "880": {
-   "attempts": 0,
+   "attempts": 2,
    "successes": 0,
-   "rec_queries": 0,
+   "rec_queries": 950,
    "rec_frames_kept": 0,
    "common": 1044,
    "C_extra": 0
   },
   "884": {
-   "attempts": 1,
+   "attempts": 2,
    "successes": 0,
-   "rec_queries": 479,
+   "rec_queries": 958,
    "rec_frames_kept": 0,
    "common": 1044,
    "C_extra": 0
   },
   "886": {
-   "attempts": 0,
+   "attempts": 1,
    "successes": 0,
-   "rec_queries": 0,
+   "rec_queries": 455,
    "rec_frames_kept": 0,
    "common": 687,
    "C_extra": 0
   },
   "906": {
-   "attempts": 1,
+   "attempts": 2,
    "successes": 0,
-   "rec_queries": 471,
+   "rec_queries": 934,
    "rec_frames_kept": 0,
    "common": 1044,
    "C_extra": 0
   },
   "908": {
-   "attempts": 0,
+   "attempts": 2,
    "successes": 0,
-   "rec_queries": 0,
+   "rec_queries": 886,
    "rec_frames_kept": 0,
    "common": 1044,
    "C_extra": 0
   },
   "910": {
-   "attempts": 1,
+   "attempts": 2,
    "successes": 0,
-   "rec_queries": 479,
+   "rec_queries": 942,
    "rec_frames_kept": 0,
    "common": 1044,
    "C_extra": 0
   },
   "914": {
-   "attempts": 1,
+   "attempts": 2,
    "successes": 0,
-   "rec_queries": 471,
+   "rec_queries": 942,
    "rec_frames_kept": 0,
    "common": 1044,
    "C_extra": 0
   },
   "916": {
-   "attempts": 0,
+   "attempts": 2,
    "successes": 0,
-   "rec_queries": 0,
+   "rec_queries": 958,
    "rec_frames_kept": 0,
    "common": 1044,
    "C_extra": 0
@@ -908,57 +908,57 @@
    "C_extra": 0
   },
   "940": {
-   "attempts": 1,
+   "attempts": 2,
    "successes": 0,
-   "rec_queries": 495,
+   "rec_queries": 998,
    "rec_frames_kept": 0,
    "common": 1044,
    "C_extra": 0
   },
   "944": {
-   "attempts": 1,
+   "attempts": 2,
    "successes": 0,
-   "rec_queries": 503,
+   "rec_queries": 998,
    "rec_frames_kept": 0,
    "common": 1044,
    "C_extra": 0
   },
   "948": {
-   "attempts": 0,
+   "attempts": 2,
    "successes": 0,
-   "rec_queries": 0,
+   "rec_queries": 998,
    "rec_frames_kept": 0,
    "common": 1044,
    "C_extra": 0
   },
   "952": {
-   "attempts": 1,
+   "attempts": 2,
    "successes": 0,
-   "rec_queries": 495,
+   "rec_queries": 990,
    "rec_frames_kept": 0,
    "common": 1044,
    "C_extra": 0
   },
   "954": {
-   "attempts": 1,
+   "attempts": 2,
    "successes": 0,
-   "rec_queries": 495,
+   "rec_queries": 990,
    "rec_frames_kept": 0,
    "common": 1044,
    "C_extra": 0
   },
   "960": {
-   "attempts": 0,
+   "attempts": 2,
    "successes": 0,
-   "rec_queries": 0,
+   "rec_queries": 990,
    "rec_frames_kept": 0,
    "common": 1044,
    "C_extra": 0
   },
   "962": {
-   "attempts": 1,
+   "attempts": 2,
    "successes": 0,
-   "rec_queries": 495,
+   "rec_queries": 990,
    "rec_frames_kept": 0,
    "common": 1044,
    "C_extra": 0
@@ -972,10 +972,10 @@
    "C_extra": 0
   },
   "988": {
-   "attempts": 0,
-   "successes": 0,
-   "rec_queries": 0,
-   "rec_frames_kept": 0,
+   "attempts": 1,
+   "successes": 1,
+   "rec_queries": 225,
+   "rec_frames_kept": 225,
    "common": 896,
    "C_extra": 0
   },
@@ -996,204 +996,204 @@
    "C_extra": 0
   },
   "1024": {
-   "attempts": 0,
+   "attempts": 2,
    "successes": 0,
-   "rec_queries": 0,
+   "rec_queries": 878,
    "rec_frames_kept": 0,
    "common": 1044,
    "C_extra": 0
   },
   "1040": {
-   "attempts": 1,
+   "attempts": 2,
    "successes": 0,
-   "rec_queries": 423,
+   "rec_queries": 862,
    "rec_frames_kept": 0,
-   "common": 1044,
-   "C_extra": 0
+   "common": 826,
+   "C_extra": 218
   },
   "1082": {
    "attempts": 0,
    "successes": 0,
    "rec_queries": 0,
    "rec_frames_kept": 0,
-   "common": 484,
-   "C_extra": 0
+   "common": 0,
+   "C_extra": 484
   },
   "1094": {
    "attempts": 0,
    "successes": 0,
    "rec_queries": 0,
    "rec_frames_kept": 0,
-   "common": 495,
-   "C_extra": 0
+   "common": 0,
+   "C_extra": 495
   },
   "1096": {
-   "attempts": 0,
+   "attempts": 1,
    "successes": 0,
-   "rec_queries": 0,
+   "rec_queries": 455,
    "rec_frames_kept": 0,
-   "common": 1044,
-   "C_extra": 0
+   "common": 0,
+   "C_extra": 1044
   },
   "1104": {
    "attempts": 0,
    "successes": 0,
    "rec_queries": 0,
    "rec_frames_kept": 0,
-   "common": 527,
-   "C_extra": 0
+   "common": 0,
+   "C_extra": 527
   },
   "1110": {
-   "attempts": 1,
+   "attempts": 2,
    "successes": 0,
-   "rec_queries": 471,
+   "rec_queries": 942,
    "rec_frames_kept": 0,
-   "common": 1044,
-   "C_extra": 0
+   "common": 0,
+   "C_extra": 1044
   },
   "1116": {
    "attempts": 0,
    "successes": 0,
    "rec_queries": 0,
    "rec_frames_kept": 0,
-   "common": 577,
-   "C_extra": 0
+   "common": 0,
+   "C_extra": 577
   },
   "1124": {
-   "attempts": 1,
+   "attempts": 2,
    "successes": 0,
-   "rec_queries": 471,
+   "rec_queries": 918,
    "rec_frames_kept": 0,
-   "common": 1044,
-   "C_extra": 0
+   "common": 0,
+   "C_extra": 1044
   },
   "1134": {
    "attempts": 0,
    "successes": 0,
    "rec_queries": 0,
    "rec_frames_kept": 0,
-   "common": 595,
-   "C_extra": 0
+   "common": 0,
+   "C_extra": 595
   },
   "1154": {
    "attempts": 0,
    "successes": 0,
    "rec_queries": 0,
    "rec_frames_kept": 0,
-   "common": 517,
-   "C_extra": 0
+   "common": 0,
+   "C_extra": 517
   },
   "1158": {
    "attempts": 0,
    "successes": 0,
    "rec_queries": 0,
    "rec_frames_kept": 0,
-   "common": 534,
-   "C_extra": 0
+   "common": 0,
+   "C_extra": 534
   },
   "1162": {
-   "attempts": 0,
+   "attempts": 2,
    "successes": 0,
-   "rec_queries": 0,
+   "rec_queries": 902,
    "rec_frames_kept": 0,
-   "common": 1044,
-   "C_extra": 0
+   "common": 0,
+   "C_extra": 1044
   },
   "1180": {
    "attempts": 0,
    "successes": 0,
    "rec_queries": 0,
    "rec_frames_kept": 0,
-   "common": 440,
-   "C_extra": 0
+   "common": 0,
+   "C_extra": 440
   },
   "1186": {
    "attempts": 1,
    "successes": 1,
    "rec_queries": 210,
    "rec_frames_kept": 210,
-   "common": 752,
-   "C_extra": 0
+   "common": 0,
+   "C_extra": 752
   },
   "1196": {
    "attempts": 0,
    "successes": 0,
    "rec_queries": 0,
    "rec_frames_kept": 0,
-   "common": 447,
-   "C_extra": 0
+   "common": 0,
+   "C_extra": 447
   },
   "1198": {
-   "attempts": 0,
-   "successes": 0,
-   "rec_queries": 0,
-   "rec_frames_kept": 0,
-   "common": 746,
-   "C_extra": 0
+   "attempts": 1,
+   "successes": 1,
+   "rec_queries": 188,
+   "rec_frames_kept": 188,
+   "common": 0,
+   "C_extra": 746
   },
   "1238": {
    "attempts": 0,
    "successes": 0,
    "rec_queries": 0,
    "rec_frames_kept": 0,
-   "common": 427,
-   "C_extra": 0
+   "common": 0,
+   "C_extra": 427
   },
   "1240": {
    "attempts": 0,
    "successes": 0,
    "rec_queries": 0,
    "rec_frames_kept": 0,
-   "common": 513,
-   "C_extra": 0
+   "common": 0,
+   "C_extra": 513
   },
   "1246": {
    "attempts": 0,
    "successes": 0,
    "rec_queries": 0,
    "rec_frames_kept": 0,
-   "common": 428,
-   "C_extra": 0
+   "common": 0,
+   "C_extra": 428
   },
   "1256": {
    "attempts": 0,
    "successes": 0,
    "rec_queries": 0,
    "rec_frames_kept": 0,
-   "common": 440,
-   "C_extra": 0
+   "common": 0,
+   "C_extra": 440
   },
   "1260": {
    "attempts": 0,
    "successes": 0,
    "rec_queries": 0,
    "rec_frames_kept": 0,
-   "common": 446,
-   "C_extra": 0
+   "common": 0,
+   "C_extra": 446
   },
   "1268": {
-   "attempts": 0,
-   "successes": 0,
-   "rec_queries": 0,
-   "rec_frames_kept": 0,
-   "common": 732,
-   "C_extra": 0
+   "attempts": 1,
+   "successes": 1,
+   "rec_queries": 243,
+   "rec_frames_kept": 243,
+   "common": 0,
+   "C_extra": 732
   },
   "1286": {
    "attempts": 0,
    "successes": 0,
    "rec_queries": 0,
    "rec_frames_kept": 0,
-   "common": 447,
-   "C_extra": 0
+   "common": 0,
+   "C_extra": 447
   },
   "1304": {
    "attempts": 0,
    "successes": 0,
    "rec_queries": 0,
    "rec_frames_kept": 0,
-   "common": 494,
-   "C_extra": 0
+   "common": 0,
+   "C_extra": 494
   }
  }
 }
