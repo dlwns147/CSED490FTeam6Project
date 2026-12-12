@@ -11,6 +11,10 @@ Suggest and test novel, principled research ideas for deploying a distilled robo
 evidence** (G-5: a course project; the aim is a policy that runs well on the board), on progressively harder benchmarks, against proper baselines (G-0, G-1). Success: a board-confirmed
 improvement on a harder benchmark whose mechanism is supported by an audited experiment, or a board-measured
 head-to-head result against a proper baseline (π0.5, TurboVLA) at deployment timing.
+**Deliverable components** (kit 616e7e0; status and evidence in RESEARCH.md Now):
+- D1 (G-5, G-1): a head that runs well on the Pi + Hailo on a harder benchmark than clean LIBERO-Spatial — acceptance: board-measured success above the incumbent (t2_ours_para_t, or t2_l10_dagger3bcall on LIBERO-10) with an audited sim screen — missing: any improvement on a harder benchmark (E-0032 LIBERO-10 recovery, E-0035 dynamic) — in progress.
+- D2 (G-7, G-0): a board-measured head-to-head on dynamic tasks against TurboVLA and pi0.5 at their deployment timing — acceptance: board throughput and success at 60 s with task-cluster intervals, all arms on one chain — missing: a head that leads in sim (E-0034 INCONCLUSIVE) and the board run — in progress.
+- D3 (G-1, G-2, G-6): research track: one novel, principled idea whose mechanism an audited experiment supports and the board confirms — missing: an adopted candidate (scout batches 1-8 adopted nothing) — open.
 ### 1.2 Areas
 - Priority (G-7): hard tasks where the on-board policy's advantage matters — fast on-device decisions under real,
   variable timing (moving / perturbed / changing targets) — compared with π0.5 and TurboVLA at their deployment timing.

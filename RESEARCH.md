@@ -11,7 +11,7 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 - Running (D-013..17):
   - E-0031 round 1 done: board 97.8 -> 10.9 s/episode (8 parallel sim clients + lazy render + threaded Pi server, rt_gate/*31*), Pi noise seeded, sim determinism 20/20; Pi head 32 -> 27 ms unexplained (1-step delay share 0.70 -> 0.93): every board comparison runs all arms on one chain. Round 2 (exec_2): head-time cause, GPU EGL render, persistent env. Round 2 done 02:55: GPU render + persistent workers 2.2 s/ep (screening chain; chunks differ from CPU render), CPU 8-client 10.9 s/ep reference; timing claims on single-client chain (report.md PI decision).
 - Sim-first (D-017); ad-hoc short board checks allowed when they speed iteration (D-018). Scout batches 1-8 adopted nothing (Q-006 answered by G-5/G-6).
-- Kit 0c8db77 (12-13 02:20). Codex window resets 12-19.
+- Kit 902554e (12-13 03:20; components D1-D3 in CHARTER 1.1; E-0032 -> D1 (a), E-0035 -> D2 (a), user go). Codex window resets 12-19.
 - Storage: /data-store1 user quota 1.89 of 2.0 TB (90%) at 13:30; ours 133 GB; rest other projects -> user decides.
 - Open decisions: Q-007 E-0032 GPU-h ~44 vs cap 12, Q-002 E-0005/E-0009 audited?, Q-003 publish kit code in the public repo, Q-004 confirm theses + CHARTER 2b / Contributions.
 
