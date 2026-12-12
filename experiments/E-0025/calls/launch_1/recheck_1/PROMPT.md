@@ -1,0 +1,5 @@
+# Recheck 1 of the E-0025 pre-launch check
+
+Your check (launch_1) raised 5 issues (ok_to_launch false). The executor's fix notes are in experiments/E-0025/results/smoke/smoke.md (= calls/prep_3.md): one section per issue, new code hash c5d3b8a3b52e67f17218500eec87df4c45cf6957573a4803a82c800e46e1a4ca, sanity 27/27, planted finalize smoke table incl. rejection cases. The changed files in this folder replace the earlier copies: code/{reversal_scorer.py, finalize_scores.py, sanity_test.py, plant_g380.py, reset_check.py, make_base_tasks.py, base_tasks.json}, experiments/E-0025/frozen_provenance.json (start hashes recomputed under the pre-action definition; stored start rows unchanged), results/sanity/*.
+Issue 5 (runner on gs09): deployed by the PI (commit 476ae3c pulled in the gs09 run checkout); the executor verified the gs09 file's sha256 equals the reviewed one and the reset expression.
+Check each raised issue and every changed function; do not re-trace unchanged code. End with the same ```launch block (code_sha256 = the new hash).

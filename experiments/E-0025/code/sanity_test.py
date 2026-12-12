@@ -270,6 +270,42 @@ def main():
     strict = rs.verify_panel_provenance(rs.load_panel_records(os.path.join(root, "prov_seedonly"), fam, [1000, 1001], seed=FIX_SEED), frozen_fps)
     record("strict_mode_still_flags_seed_difference", len(strict) == 2, f"issues={len(strict)} (exp 2)")
 
+    # --- Launch-check issue 4: the start fingerprint is pre-action simulator state only ---
+    full = [0.0, -0.0635, 0.202, 0.8984, -0.2112, -0.0111, 1.1742, -1.0, 0.0, 0.0, 0.0387, -0.0387, 0.0, 0.0, 0.0]  # 15-col board row
+    dpa = os.path.join(root, "prov_preaction_ref"); os.makedirs(dpa, exist_ok=True)
+    write_cell(dpa, fam, 1000, ok=True, desc=D0, start=full, args_extra=dict(base, seed=5000))
+    fp15 = [rs.cell_fingerprint(rs.load_panel_records(dpa, fam, [1000], seed=FIX_SEED)[1000])]
+    def pa_case(subdir, st):
+        dd_ = os.path.join(root, subdir); os.makedirs(dd_, exist_ok=True)
+        write_cell(dd_, fam, 1000, ok=False, desc=D0, start=st, args_extra=dict(base, seed=5101, reset_seed=5000))
+        return rs.verify_panel_provenance(rs.load_panel_records(dd_, fam, [1000], seed=FIX_SEED), fp15, seed_aware=True)
+    only_action = pa_case("prov_newaction", full[:12] + [0.37, -0.21, 0.05])
+    record("start_fingerprint_ignores_executed_action", only_action == [] and len(full) == rs.START_ROW_LEN,
+           f"same scene start, different executed xyz action (cols 12-14): issues={only_action} (exp [])")
+    new_state = pa_case("prov_newstate", full[:4] + [full[4] + 0.01] + full[5:])
+    record("start_fingerprint_flags_changed_initial_state", len(new_state) == 1 and "realized start differs" in new_state[0],
+           f"hand x +0.01 at the same action: issues={new_state} (exp 1 start mismatch)")
+    new_obj = pa_case("prov_newobj", full[:1] + [full[1] + 0.01] + full[2:])
+    record("start_fingerprint_flags_changed_object_position", len(new_obj) == 1, f"object x +0.01: issues={len(new_obj)} (exp 1)")
+
+    # --- finalize statistics (launch-check issues 1-3), known answers ---
+    P_ = {}; base_of = {}
+    for si, s_ in enumerate((1, 2, 3)):
+        P_[(s_, "Language")] = {t: 1 for t in range(10)}                       # Language places all 10 cells (one per base task)
+        P_[(s_, "Robot-init")] = {t: (0 if t < 4 else 1) for t in range(10)}   # Robot-init misses base tasks 0-3
+    base_of = {(f_, t): t for f_ in ("Language", "Robot-init") for t in range(10)}
+    ci = rs.clustered_gap_interval(P_, (1, 2, 3), base_of, draws=2000, rng_seed=1)
+    record("interval_known_answer", ci["mean_gap"] == 4.0 and ci["lo"] > 0 and ci["hi"] <= 10, f"mean gap {ci['mean_gap']} (exp 4.0), interval [{ci['lo']:.2f}, {ci['hi']:.2f}] (exp lo>0)")
+    zero = {k: dict(v) for k, v in P_.items()}
+    zero_ci = rs.clustered_gap_interval({(s_, "Language"): P_[(s_, "Language")] for s_ in (1, 2, 3)} | {(s_, "Robot-init"): P_[(s_, "Language")] for s_ in (1, 2, 3)}, (1, 2, 3), base_of, draws=500, rng_seed=1)
+    record("interval_zero_gap_is_zero", zero_ci["lo"] == 0 == zero_ci["hi"] == zero_ci["mean_gap"], f"identical panels -> [{zero_ci['lo']}, {zero_ci['hi']}] (exp [0, 0])")
+    pa_, pb_ = {t: (1 if t < 20 else 0) for t in range(30)}, {t: (1 if t < 10 else 0) for t in range(30)}
+    rr = rs.reversal_row(pa_, pb_)
+    record("reversal_rate_count_denominator", rr == {"count": 10, "denominator": 30, "rate": 10 / 30}, f"{rr} (exp 10 of 30, rate 0.3333)")
+    ds = rs.delay_summary({1: {"dd": [1.0, 2.0, 3.0, 4.0]}, 2: {"dd": [2.0]}, 3: {"dd": None}})
+    record("delay_summary_known_answer", ds["n_decisions"] == 5 and ds["median_steps"] == 2.0 and abs(ds["p95_steps"] - 3.8) < 1e-9 and ds["n_cells_with_delay"] == 2,
+           f"{ds} (exp n=5, median 2.0, p95 3.8, 2 of 3 cells with delay)")
+
     # --- Provenance: frozen cell ids + LOCAL deployment hashes (Pi asserted) ---
     prov_detail = "frozen_cells.json / g339 absent; provenance check skipped"
     prov_ok = os.path.isfile(FROZEN) and os.path.isdir(G339)

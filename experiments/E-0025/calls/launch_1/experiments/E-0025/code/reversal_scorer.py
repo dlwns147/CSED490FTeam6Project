@@ -139,8 +139,13 @@ def load_cell_record(path, check_task=True):
     knobs = {k: args.get(k) for k in COMMAND_KNOBS if k in args}
     if knobs.get("reset_seed") is None:
         knobs.pop("reset_seed", None)  # absent / None = the reset used --seed (all original g339 records)
+    dd = d["rows"][0].get("dd")  # --dauto: measured delay of each decision in control steps (50 ms); the board rows' own field
+    if isinstance(dd, list):
+        dd = [float(x) for x in dd]
+    else:
+        dd = None
     return {"task": fname_task, "placement": placement,
-            "desc": d.get("desc"), "start": start, "knobs": knobs}
+            "desc": d.get("desc"), "start": start, "knobs": knobs, "dd": dd, "pi_ms": d.get("pi_ms")}
 
 
 def load_cell_outcome(path, check_task=False):
@@ -211,9 +216,22 @@ def round_start(start, nd=4):
     return [round(float(x), nd) for x in start]
 
 
+START_ROW_LEN = 15   # rt_eval_exp tr row: t, obj xyz, hand xyz, grip cmd, belt v, held, 2 finger joints, executed xyz action
+ACTION_COLS = 3      # the last 3 columns are the policy's executed action (not simulator state)
+
+
+def pre_action_start(start):
+    """The start row without the executed action: the 15-column board row loses its last 3 columns
+    (the action is a function of the policy and its noise, not of the scene start). Other lengths
+    (synthetic fixtures) are kept whole."""
+    if start is None:
+        return None
+    return list(start)[:-ACTION_COLS] if len(start) == START_ROW_LEN else list(start)
+
+
 def start_sha256(start, nd=4):
-    """SHA-256 of the rounded realized-start row (None if no trajectory)."""
-    r = round_start(start, nd)
+    """SHA-256 of the rounded PRE-ACTION realized-start row (None if no trajectory)."""
+    r = round_start(pre_action_start(start), nd)
     if r is None:
         return None
     return hashlib.sha256(json.dumps(r, separators=(",", ":")).encode("utf-8")).hexdigest()
@@ -264,7 +282,8 @@ def verify_panel_provenance(records_by_task, frozen_cells, nd=4, seed_aware=Fals
             issues.append(
                 f"t{t}: instruction differs from the original "
                 f"(original {fc['instr']!r}, got {rec['desc']!r})")
-        fs = fc.get("start_sha256")
+        # the original's hash is recomputed from its stored start row so a stale stored hash cannot hide a mismatch
+        fs = start_sha256(fc["start"], nd) if fc.get("start") is not None else fc.get("start_sha256")
         gs = start_sha256(rec["start"], nd)
         if seed_aware and (fs is None or gs is None):
             issues.append(f"t{t}: realized start missing (original {fs}, got {gs}); required in the seed-aware check")
@@ -328,3 +347,67 @@ def within_cell_reversal_rate(panel_a, panel_b):
     """Fraction of cells that reverse between two repeats of the same panel."""
     # reversals() raises on empty or mismatched panels, so n is a safe divisor.
     return reversals(panel_a, panel_b) / len(panel_a)
+
+
+# ----------------------------------------------------------------------------
+# Finalize statistics (launch-check fix round): reversal rates, delay, clustered interval
+# ----------------------------------------------------------------------------
+
+def reversal_row(panel_a, panel_b):
+    """{count, denominator, rate} for one pair of repeats of one family."""
+    n = reversals(panel_a, panel_b)
+    return {"count": n, "denominator": len(panel_a), "rate": within_cell_reversal_rate(panel_a, panel_b)}
+
+
+def _pct(xs, q):
+    xs = sorted(xs)
+    if not xs:
+        return None
+    k = (len(xs) - 1) * q / 100.0
+    lo = int(k)
+    hi = min(lo + 1, len(xs) - 1)
+    return xs[lo] + (xs[hi] - xs[lo]) * (k - lo)
+
+
+def cell_delay(rec):
+    """(median, p95) of one cell's measured per-decision delay in steps, or (None, None)."""
+    dd = rec.get("dd")
+    return (_pct(dd, 50), _pct(dd, 95)) if dd else (None, None)
+
+
+def delay_summary(records):
+    """Pooled measured delay (steps) over every decision of every cell of one family/seed block."""
+    pool = [x for r in records.values() for x in (r.get("dd") or [])]
+    n_cells = sum(1 for r in records.values() if r.get("dd"))
+    return {"n_decisions": len(pool), "n_cells_with_delay": n_cells, "n_cells": len(records),
+            "median_steps": _pct(pool, 50), "p95_steps": _pct(pool, 95),
+            "mean_steps": (sum(pool) / len(pool)) if pool else None}
+
+
+def clustered_gap_interval(P, seeds, base_of, draws=20000, rng_seed=20261201, level=95):
+    """Mean over seed blocks of (Language - Robot-init placements), with a cluster bootstrap over base tasks.
+
+    P[(seed, family)] = {task: 0/1}; base_of[(family, task)] = base-task id. One draw resamples the base
+    tasks with replacement and keeps, for each drawn base task, ALL its cells of BOTH families in ALL seed
+    blocks (so repeated cells, the shared base tasks and the seed blocks stay together). The statistic in a
+    draw is the mean over seeds of the Language-minus-Robot-init placement difference summed over the drawn
+    clusters (placement-count units, as the registered gap). python random.Random(rng_seed) (no numpy: runs on the login node); percentile interval (linear interpolation).
+    """
+    import random
+    bases = sorted(set(base_of.values()))
+    idx = {b: i for i, b in enumerate(bases)}
+    # per base task and seed: language placements - robot placements
+    D = [[0] * len(bases) for _ in seeds]
+    for si, s in enumerate(seeds):
+        for fam, sign in (("Language", 1), ("Robot-init", -1)):
+            for t, v in P[(s, fam)].items():
+                D[si][idx[base_of[(fam, t)]]] += sign * (v["placement"] if isinstance(v, dict) else v)
+    point = sum(sum(r) for r in D) / len(seeds)
+    per_base = [sum(D[si][j] for si in range(len(seeds))) / len(seeds) for j in range(len(bases))]  # mean over seeds is linear
+    rng = random.Random(rng_seed)
+    nb = len(bases)
+    stat = sorted(sum(per_base[rng.randrange(nb)] for _ in range(nb)) for _ in range(draws))
+    a = (100 - level) / 2
+    lo, hi = _pct(stat, a), _pct(stat, 100 - a)
+    return {"mean_gap": point, "lo": lo, "hi": hi, "level": level, "draws": draws, "rng_seed": rng_seed,
+            "n_base_tasks": len(bases), "scheme": "cluster bootstrap over base tasks; each drawn base task keeps all its cells of both families in all seed blocks; percentile interval"}

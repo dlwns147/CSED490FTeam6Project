@@ -1,49 +1,45 @@
-# E-0025 prep_2 (2026-12-12) — fix round, board chain still NOT started
+# E-0025 prep_3 (2026-12-12) — launch-check fix round (launch_1.md, ok_to_launch false); board NOT started
 
-No Pi contact, no board job, no jobs.jsonl line. gs09 was used read-only for the chain files plus one CPU/EGL reset-only check in `dlimp` (GPUs idle, none selected).
-Code hash (`find code -type f | sort | xargs sha256sum | sha256sum`, in experiments/E-0025): `cb93e4ea2fb5f81f34076ba52db090867bf409874343497c9bd0a604fe2dae95`.
+No Pi contact, no board job, no jobs.jsonl line. gs09 used for the sanity test and the reset-only check (CPU/EGL, no GPU selected); its work dir /SSD/dl_imp_vla/work/E-0025 was deleted afterwards.
+Code hash (`find code -type f | sort | xargs sha256sum | sha256sum`, in experiments/E-0025): `c5d3b8a3b52e67f17218500eec87df4c45cf6957573a4803a82c800e46e1a4ca` (was cb93e4ea… in prep_2).
 
-## (1) --reset-seed
-- Changed **outside the experiment folder**: `rt_gate/rt_eval_exp.py` (login checkout, uncommitted): new arg `--reset-seed` (dest `reset_seed`, default None) and the reset line now reads `env.reset(seed=[(A.seed if A.reset_seed is None else A.reset_seed)+ep])`. `--seed` still drives torch/np/other client streams. With no flag nothing changes.
-- Which copy runs: rt_run_plus.sh (`/SSD/dl_imp_vla/rt_run_plus.sh` in dlimp) execs `/NAS/SJ/POSTECH/dl_imp/project/rt_gate/rt_eval_exp.py` = the **gs09 run checkout**, a separate copy (md5 14d04470…, no `reset_seed`). **The PI must commit and pull this file on gs09 before launch.** I did not touch that copy. `launch.sh` refuses (exit 3) and `g380.sh` aborts (exit 3, writes g380.fail) if that file lacks `A.reset_seed`; g380.sh also records its sha256 as `runner` in manifest.txt.
-- `code/make_jobs.py` now writes `--reset-seed 5000 --seed <fresh>`; `code/g380.jobs` regenerated: 180 lines, outputs and order identical to the frozen version (checked), only `--reset-seed 5000` added.
+## Issue 1 — 95% interval for the mean fixed-panel gap (finalize_scores.py, reversal_scorer.py:clustered_gap_interval, new base_tasks.json + code/make_base_tasks.py)
+- Statistic: mean over the 3 seed blocks of (Language − Robot-init placements). Scheme: cluster bootstrap over **base tasks** (10 LIBERO-Spatial base instructions); each drawn base task keeps all its cells of both families in all three seed blocks (so repeated cells, shared base tasks and seed blocks stay together); resampled gap is in placement-count units summed over the drawn clusters; 20,000 draws, `random.Random(20261201)`, percentile interval with linear interpolation (pure python: finalize runs with `python3 -I` on the login node, which has no numpy).
+- Base-task map `base_tasks.json`: Language cells from rt_gate/qpi39_lang_canonical.json (E-0017); Robot-init cells from their own instruction without the " view .. initstate N" suffix; all 60 cells match one of 10 bases (Language 2-5 cells per base, Robot-init 1-7).
+- Emitted in metrics.json: `mean_gap`, `mean_gap_ci95` [lo, hi], `mean_gap_ci_detail` (draws, seed, scheme).
+- Note: the decision rule's "interval excludes zero" must be read from `mean_gap_ci95`. With 10 clusters the interval is wide (planted example: mean −1.33, [−12.0, 7.33]).
 
-## (2) Reset-only check — `results/sanity/reset_check.txt` (code/reset_check.py, code/run_reset_check.sh, code/inner.sh)
-4 cells (Language t1002, t1009; Robot-init t270, t291), env_plus in dlimp on gs09, no policy/Pi, same env construction as rt_eval_exp (suite libero_spatial, init0 0, ep 0). Reset seeds 5000 (control), 5101, 5207, 5349, 5000 again.
-- Computed start_sha256 equals the g339 record in **20 of 20** resets (4 cells x 5 reset seeds), after the check's own rounding bug was fixed (first run double-rounded positions; fixed, rerun).
-- **Fact that changes prep_1 fact 2: the reset seed does not change the start at all.** 5101/5207/5349 give the same start as 5000 in every cell. The realized start is fixed by the init state (init0+ep), not by the reset seed. So the "5101 gives a different start" teeth check cannot be shown with the seed; `--reset-seed 5000` is harmless but also not what keeps the starts identical. Teeth instead: init_state_id 1 gives a different hash in 4 of 4 cells (that is the only change that moves the start).
-- Limits: the check recomputes the simulator-derived columns (obj xyz, eef xyz, finger joints) of tr[0]; columns 0, 7-9, 12-14 (t, gripper cmd, belt v, held, executed xyz action at t=0) are taken from the g339 record, not recomputed. It does not run the real runner file (no policy-free mode); it asserts the reset line text of the edited rt_eval_exp.py contains `A.reset_seed`.
-- Other consequence: since scene resets are seed-independent, the fresh seeds can differ only through the client torch/np seeds (which, with the Pi policy, reach nothing that drives the Pi head: see (5)) and the Pi server rng stream. Whether repeats will differ at all beyond the Pi noise/timing is open; this is a risk for the prereg's manipulated variable.
+## Issue 2 — within-cell reversal rate (finalize_scores.py, reversal_scorer.reversal_row)
+metrics.json `within_cell_reversal_rate_by_family_pair[family]["a-b"] = {count, denominator, rate}` for every family and seed pair (3 pairs × 2 families); the old counts key is kept. per_unit.jsonl gets `within_cell_reversal_rate` rows (value = rate, plus `count`, `denominator`, `by` family / seed_pair).
 
-## (3) Seed-aware provenance (`code/reversal_scorer.py`)
-- `COMMAND_KNOBS` gains `reset_seed` (dropped from the record when None/absent, so original g339 records and frozen_provenance.json are unchanged).
-- `verify_panel_provenance(..., seed_aware=False)`; default strict behaviour is unchanged. With `seed_aware=True`: realized start required and identical (missing start is an error), instruction identical, all knobs except `seed`/`reset_seed` identical, and the effective reset seed (`reset_seed` else `seed`) must equal the original cell's. Anything else is an issue.
-- `finalize_scores.py` now actually calls it (prep_1's finalize did not call provenance at all) for all 6 panels with `seed_aware=True`; any issue writes results/provenance_issues.txt and exits non-zero with no finalize.done.
-- `code/sanity_test.py` extended with planted cases: seed-only difference accepted; different start rejected; other knob (nfe) rejected; moved reset seed rejected; missing start rejected; strict mode still flags a seed difference. Run on gs09 (needs g339): **SANITY PASSED 20/20** (13 earlier checks + 7 new), result in results/sanity/sanity_result.json. New fixture dirs under results/sanity/fixtures/prov_*.
+## Issue 3 — measured delay (reversal_scorer.load_cell_record, delay_summary, cell_delay; finalize_scores.py)
+Field: `rows[0].dd`, the per-decision measured delay in control steps (50 ms) that the board runner records under `--dauto 1` (all 180 jobs use it). Carried into every cell record. metrics.json `measured_delay_steps_by_seed_family["<seed>:<family>"]` = {n_decisions, n_cells_with_delay, n_cells, median_steps, p95_steps, mean_steps} pooled over decisions; per_unit.jsonl has `delay_median_steps` / `delay_p95_steps` rows per cell (by family, seed). A missing `dd` yields null (n_cells_with_delay < 30 is visible in metrics). The server-side `pi_ms` is carried in the record but not summarized.
 
-## (4) Finalize smoke on planted g380-format files (temp dir, deleted)
-`code/plant_g380.py` builds 180 files from frozen_provenance.json (6 complete panels, seed-only differences, reset_seed 5000), `finalize_scores.py` run with `E25_DIR=<tmp>`:
-- complete planted: passes, writes finalize.done; gaps {5101: -1, 5207: -1, 5349: -2}, placements per panel 18-22, reversals 10-14 per pair (planted random outcomes, not data).
-- one Robot-init start changed: rejected ("realized start differs"), no finalize.done.
-- one Language cell missing (179 files): rejected by the loader (frozen cell set), no finalize.done.
-- reset_seed 5101 on one cell per family: rejected (2 issues), no finalize.done.
-- `python scripts/score.py experiments/E-0025 --results <tmp>/results` on the complete planted set: no problems (verdict none, 0 win/kill rows, lock ok).
-Not run end to end: the ssh/rsync/`g380.done` part of finalize.sh (needs a finished chain); `bash -n` passes. Temp dirs deleted.
+## Issue 4 — pre-action start fingerprint (reversal_scorer.py: pre_action_start, start_sha256, verify_panel_provenance; frozen_provenance.json; reset_check.py)
+- `start_sha256` hashes the board row without its last 3 columns (executed xyz action, cols 12-14) for 15-column rows; other lengths (synthetic fixtures) unchanged. Applies to original and fresh cells alike. The original's hash is recomputed from its stored full `start` row at check time.
+- frozen_provenance.json: all 60 `start_sha256` values rehashed under the new definition (stored `start` rows unchanged; file re-serialized with indent=1, so the git diff is large); `start_definition` note appended.
+- reset_check.py hashes the pre-action row too. Re-run on gs09 (results/sanity/reset_check.txt): the computed start equals g339 in 20 of 24 resets = all 4 cells × 5 resets with init_state_id 0 (seeds 5000/5101/5207/5349/5000), and init_state_id 1 differs in 4 of 4 cells (teeth).
+- sanity_test.py new checks (all pass): `start_fingerprint_ignores_executed_action` (same scene, different action → no issue), `start_fingerprint_flags_changed_initial_state` (hand x +0.01 → 1 issue), `start_fingerprint_flags_changed_object_position`, plus known answers `interval_known_answer` (mean gap 4.0, [1.00, 7.00]), `interval_zero_gap_is_zero`, `reversal_rate_count_denominator` (10 of 30 → rate 0.3333), `delay_summary_known_answer`. Full run on gs09 (with g339): **SANITY PASSED 27/27** (was 20/20), results/sanity/sanity_result.json.
 
-## (5) Deviation to carry into the report
-The Pi flow-head noise comes from the server's rng (`np.random.default_rng(0)` at server start, `rt_gate/pi_policy_server.py:43`), continuing over the chain; it is **not** driven by the evaluation seed. Repeats of a cell differ through that stream (a function of run order and call count) and through the client seeds, and through timing/measured delay. With (2), the evaluation seed does not move the scene either.
+## Planted finalize smoke (180 planted g380-format files incl. `dd`; temp dir, deleted)
+| planted case | expected | actual |
+|---|---|---|
+| complete, seed-only differences | finalize.done | passes; gaps {5101: −1, 5207: −1, 5349: −2}; mean −1.333, CI [−12.0, 7.33]; rates e.g. Language 5101-5207 14/30 = 0.467; delay median Language 2 / Robot-init 3 steps, p95 3 / 4 |
+| same scene start, new executed action in every cell (new_action) | passes | passes (identical metrics) |
+| one Robot-init initial state changed (hand x +0.01, new_state) | rejected | rejected: "t303 realized start differs", no finalize.done |
+| one Robot-init object x +0.01 (break_start) | rejected | rejected (same cell), no finalize.done |
+| one Language cell missing (drop_cell) | rejected | rejected by loader (missing t1041), no finalize.done |
+| reset_seed 5101 on one cell per family (break_reset) | rejected | rejected, 2 issues, no finalize.done |
+`python scripts/score.py experiments/E-0025 --results <planted>/results` on the complete planted set: `problems: []`, lock_ok true. The planted outcomes are random, not data. Not run: the ssh/rsync/g380.done part of finalize.sh (needs a finished chain).
 
-## (6) launch.sh
-Rewritten: starts the chain with `docker exec -d dlimp bash -c 'exec bash …/g380.sh > …/g380_launch.log …'`, then reads the **gs09 host pid** from `docker top dlimp` (pattern `[g]380.sh`), records `host` = `hostname -s` of gs09 and `pid_ns`. Exits 4 without a line if the chain is not found. The capture pattern was tested on a `sleep 77` started the same way (host pid returned, then killed by exact match); the chain itself was not started, so the `docker top` line for g380.sh is untested.
+## Issue 5 — runner on gs09 (verified, PI had deployed it)
+gs09 `/NAS/SJ/POSTECH/dl_imp/project/rt_gate/rt_eval_exp.py` sha256 `65599bd0ba0a82f3979869248da3490735200ccfea5c354c36e25f5a718ecaae` = the login checkout's file; reset expression `env.reset(seed=[(A.seed if A.reset_seed is None else A.reset_seed)+ep])`; `A.reset_seed` appears once (the guard string in launch.sh / g380.sh checks for it).
 
-## Remaining risks
-1. The runner change must be pulled on gs09 (guards in launch.sh / g380.sh).
-2. Seeds change neither scene nor Pi noise: fresh repeats may differ only via the server rng stream and timing. Report as deviation; the PI may want a different handle (e.g. a seed sent to the server) — not done, outside this brief.
-3. The start fingerprint covers only the t=0 row; planted checks cover it, real fresh files untested.
-4. Rest of g380.sh/finalize.sh not run end to end (no board).
+## Carried over (unchanged from prep_2)
+Fresh seeds move neither the scene (reset check) nor the Pi server's rng; repeats can differ only through server rng stream, timing and client seeds. Deviation to report.
 
 ## Files changed
-Outside the folder: `rt_gate/rt_eval_exp.py`. Inside: code/{make_jobs.py, g380.jobs, g380.sh, launch.sh, reversal_scorer.py, sanity_test.py, finalize_scores.py} (changed); code/{reset_check.py, run_reset_check.sh, inner.sh, plant_g380.py} (new); results/sanity/{reset_check.txt, sanity_result.json, fixtures/prov_*}.
+Inside experiments/E-0025: code/{reversal_scorer.py, finalize_scores.py, sanity_test.py, plant_g380.py, reset_check.py} (changed); code/make_base_tasks.py, base_tasks.json (new); frozen_provenance.json (start hashes); results/sanity/{reset_check.txt, sanity_result.json, fixtures/*}; results/smoke/smoke.md (copy of these notes); calls/prep_3.md. Outside: none.
 
 ## Cleanup
-Deleted: gs09 /SSD/dl_imp_vla/work/E-0025 (copies of code + test dir, <1 MB), scratchpad plant dirs / g339.jobs copy / old g380.jobs copy, __pycache__. Left: everything in code/ and results/sanity (cited above).
+Deleted: gs09 /SSD/dl_imp_vla/work/E-0025 (code copies, <1 MB), scratchpad plant dirs, __pycache__. Left: code/, results/sanity (cited above).

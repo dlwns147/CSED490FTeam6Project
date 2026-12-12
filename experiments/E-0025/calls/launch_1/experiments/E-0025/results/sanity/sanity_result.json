@@ -1,6 +1,6 @@
 {
   "all_passed": true,
-  "n_checks": 20,
+  "n_checks": 27,
   "checks": [
     {
       "name": "duplicate_zero_reversals",
@@ -86,6 +86,41 @@
       "name": "strict_mode_still_flags_seed_difference",
       "passed": true,
       "detail": "issues=2 (exp 2)"
+    },
+    {
+      "name": "start_fingerprint_ignores_executed_action",
+      "passed": true,
+      "detail": "same scene start, different executed xyz action (cols 12-14): issues=[] (exp [])"
+    },
+    {
+      "name": "start_fingerprint_flags_changed_initial_state",
+      "passed": true,
+      "detail": "hand x +0.01 at the same action: issues=['t1000: realized start differs from the original (start fingerprint mismatch)'] (exp 1 start mismatch)"
+    },
+    {
+      "name": "start_fingerprint_flags_changed_object_position",
+      "passed": true,
+      "detail": "object x +0.01: issues=1 (exp 1)"
+    },
+    {
+      "name": "interval_known_answer",
+      "passed": true,
+      "detail": "mean gap 4.0 (exp 4.0), interval [1.00, 7.00] (exp lo>0)"
+    },
+    {
+      "name": "interval_zero_gap_is_zero",
+      "passed": true,
+      "detail": "identical panels -> [0.0, 0.0] (exp [0, 0])"
+    },
+    {
+      "name": "reversal_rate_count_denominator",
+      "passed": true,
+      "detail": "{'count': 10, 'denominator': 30, 'rate': 0.3333333333333333} (exp 10 of 30, rate 0.3333)"
+    },
+    {
+      "name": "delay_summary_known_answer",
+      "passed": true,
+      "detail": "{'n_decisions': 5, 'n_cells_with_delay': 2, 'n_cells': 3, 'median_steps': 2.0, 'p95_steps': 3.8, 'mean_steps': 2.4} (exp n=5, median 2.0, p95 3.8, 2 of 3 cells with delay)"
     },
     {
       "name": "provenance_cells_and_local_hashes_verified",
