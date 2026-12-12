@@ -51,6 +51,21 @@ simulation) run in parallel on the GPU lanes.
 - Deployed BCall heads on the board: board − sim within ±6 points (Q-Pi19 / Q-Pi20 / Q-Pi39); LIBERO-Plus Spatial
   board 84.8 on 210 cells vs π0.5 89.5 (sim, same cells), TurboVLA 57.1. Details: docs/PI_RESULTS.md.
 
+## 3b. Evaluation suite (versioned: Suite v1, 2026-12-13)
+Every prereg cites `- Suite: v1` and lists only its deviations. A change bumps the version (## Changes).
+- Decisions and their tasks:
+  - D1 static robustness on the board: LIBERO-Plus Spatial 210 fresh cells (30 per family, Q-Pi39 panel), LIBERO-Plus LIBERO-10 105 cells (Q-Pi35), Object where named; why: the charter's harder benchmarks.
+  - D2 deployment advantage on dynamic tasks: E-0033 tasks F2 d8t (8 cm teleport at env tick 26) and F3 v10 (moving receptacle 10 cm/s, 2 s resting endpoint), F1 belt as the negative control; harness experiments/E-0033/code/rt_eval_e33b.py; why: the on-board speed advantage (G-7).
+- Harness: rt_gate/rt_eval_exp.py (slow chain) or rt_eval_exp31.py + board_chain31.sh (fast chain, E-0031; all arms of one comparison on the same chain); --reset-seed for fixed scenes; seeds keyed end to end (E31_SEED).
+- Unit: one episode per cell (task x init x seed), paired across arms by cell; task / family-cluster bootstrap, 20k draws, seed 20261201, two-sided 95%, inclusive bounds.
+- Our model: 9.5M int8 x4dn3 encoder (HEF on Hailo-8L) + 12M flow head on the Pi CPU, NFE 4, async E8, 50 ms control step; heads: t2_ours_para_t (Spatial, method in use), t2_l10_dagger3bcall (LIBERO-10), BCall heads per suite.
+- Baselines: pi0.5 (lerobot, baselines/serve_pi05.py; sim only; measured 120.7 ms per decision on one RTX 3090, async); TurboVLA official checkpoint with official normalization (baselines/serve_turbovla2.py, bf16 in sim; on the Pi 5 CPU ~1.2 s per decision, stop-and-think, 12-action chunk); parity check against its paper's clean Spatial number before a decision uses it.
+- Scorers: env success (static); dynamic tasks: throughput = successes per minute on one environment clock (holds included, 60 s episode cap) plus success at 60 s.
+- Resource unit and runtime: per-decision latency (median / p95) measured on the Pi; energy not measured (claims say "at measured latency"). Board = Pi 5 + Hailo-8L; sim = actquant image on gs09 / Slurm.
+- Proxy rows: any sim-only number for a board decision is marked sim.
+## Changes
+- v1 (2026-12-13): first version, from settings in use (kit 024e09b).
+
 ## 4. Resources
 - Compute: gs09 (8× RTX 3090, ssh, actquant container; dedicated) and Slurm partitions RTX3090 + RTXA5000 (shared, at
   most 4 GPUs of ours at once), per process/sites.md (D-011, D-013, D-014); one Raspberry Pi 5 + Hailo-8L, one board job at a time.
