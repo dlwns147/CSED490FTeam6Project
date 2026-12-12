@@ -10,7 +10,7 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
   - E-0031 round 1 done: board 97.8 -> 10.9 s/episode (8 parallel sim clients + lazy render + threaded Pi server, rt_gate/*31*), Pi noise seeded, sim determinism 20/20; Pi head 32 -> 27 ms unexplained (1-step delay share 0.70 -> 0.93): every board comparison runs all arms on one chain. Round 2 (exec_2): head-time cause, GPU EGL render, persistent env.
   - E-0032 (project track): LIBERO-10 BCall head (board 62.9, pi0.5 81.0) + pi0.5 labels + recovery segments; rev 1 after exec_1 caught a Spatial-head base; rev 3 locked (D-PI-261212-3). Base eval running gs09 4-7 (E-0032-base-eval); exec_3 collects pool + recovery (rev 3 trigger) on gs09 0-3 + Slurm 4, trains C/R, analyze.py.
 - Sim-first (D-017); ad-hoc short board checks allowed when they speed iteration (D-018). Idle by choice: gs09 0-7, Slurm 0/4. Batch 7 (scouts/261212-1745-G4b7, T-2): K1 projection vs paraphrase training: REJECT strong x2 -> re-gate 2 REJECT -> batch 7 closed, 0 adopted. Batch 8 (LIBERO-10 / moving) 0 candidates (TILDE answers on-policy distillation). Batches 1-8 dry -> Q-006 answered by G-5/G-6.
-- Kit fc5435a (12-12 19:25). Codex window resets 12-19.
+- Kit 6aa03c9 (12-12 21:05). Codex window resets 12-19.
 - Storage: /data-store1 user quota 1.89 of 2.0 TB (90%) at 13:30; ours 133 GB; rest other projects -> user decides.
 - Open decisions: Q-002 E-0005/E-0009 audited?, Q-003 publish kit code in the public repo, Q-004 confirm theses + CHARTER 2b / Contributions.
 
