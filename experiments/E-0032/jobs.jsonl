@@ -4,3 +4,5 @@
 {"run_id": "E-0032-smoke1b", "event": "submitted", "host": "gs09", "note": "relaunch of smoke1 after copying pi05feat_spatial.npz"}
 {"run_id": "E-0032-smoke2", "where": "gs09 GPU5", "gpus": 1, "gpu_ids": [5], "gpu_type": "?", "log": "/SSD/dl_imp_vla/work/E-0032/smoke2.log", "cmd": "pool.sh sm2.jobs 5 10950 1 1", "code_rev": "uncommitted", "status": "running"}
 {"run_id": "E-0032-smoke2", "event": "submitted", "host": "gs09"}
+{"run_id": "E-0032-base-eval", "where": "gs09 GPUs 4-7", "gpus": 4, "gpu_ids": [4,5,6,7], "gpu_type": "?", "log": "/SSD/dl_imp_vla/work/E-0032/base_eval.log", "cmd": "pool.sh base.jobs 4,5,6,7 10950 0 16", "code_rev": "uncommitted", "status": "running"}
+{"run_id": "E-0032-base-eval", "event": "submitted", "host": "gs09", "note": "end line written to work/E-0032/base_eval.end on gs09 (container cannot see project folder)"}
