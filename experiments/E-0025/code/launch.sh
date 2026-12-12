@@ -3,10 +3,9 @@
 # Needs the gs09 run checkout (/NAS/.../project) to contain rt_gate/rt_eval_exp.py with --reset-seed (the PI pulls it); refuses otherwise.
 set -e
 E=experiments/E-0025
-R=gs02-gs09:/SSD/sj_dl_imp/dl_imp_vla/rt
 ssh gs02-gs09 'grep -q "A.reset_seed" /NAS/SJ/POSTECH/dl_imp/project/rt_gate/rt_eval_exp.py' || { echo "gs09 rt_eval_exp.py has no --reset-seed; pull first"; exit 3; }
-ssh gs02-gs09 'test ! -e /SSD/sj_dl_imp/dl_imp_vla/rt/g380.done -a ! -e /SSD/sj_dl_imp/dl_imp_vla/rt/g380' || { echo "g380 already exists on gs09; refusing"; exit 2; }
-rsync -a $E/code/g380.sh $E/code/g380.jobs $R/
+ssh gs02-gs09 'docker exec dlimp test ! -e /SSD/dl_imp_vla/rt/g380.done -a ! -e /SSD/dl_imp_vla/rt/g380' || { echo "g380 already exists on gs09; refusing"; exit 2; }
+tar cf - -C $E/code g380.sh g380.jobs | ssh gs02-gs09 'docker exec -i dlimp tar xf - -C /SSD/dl_imp_vla/rt/'
 LAUNCHED=$(date +%Y-%m-%dT%H:%M:%S)
 # detached inside the dlimp container; the log is written from inside it
 ssh gs02-gs09 'docker exec -d dlimp bash -c "exec bash /SSD/dl_imp_vla/rt/g380.sh > /SSD/dl_imp_vla/rt/g380_launch.log 2>&1 < /dev/null"'

@@ -5,8 +5,8 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 ## Now
 - Method in use: paraphrase-trained head t2_ours_para_t on BCall's 9.5M int8 x4dn3 Hailo-8L encoder (E-0029 PROMOTE 12-12; board 187/210 vs BCall 172/210).
 - Running (user go 12-12, D-013..15: gs09 first, Slurm RTX3090+A5000 <= 4; machine call slots are shared and often full):
-  - G-4 batch 3: K2 dropped; K1 re-gate 1 REJECT (dispatch-rule gap) -> repair 2 (last; helper G4b3/repair2 -> repair_2_claude.md) -> re-gate 2.
-  - E-0025 board: prep_4 fixed the interval (t over 3 seed blocks, hash f761e572, sanity 28/28); recheck 2 running (helper E-0025/recheck2 -> launch_3.md); ok -> bash experiments/E-0025/code/launch.sh.
+  - G-4 batch 3: K2 dropped; K1 repair 2 (last) -> re-gate 2 running (helper G4b3/regate2 -> regate_2.md); REJECT -> batch closes with 0 adopted.
+  - E-0025 board: launch_3 ok (hash f761e572); launch.sh failed at rsync (gs09 rt/ is root-owned) -> exec_6 copies through docker exec -> prep_5.md -> run launch.sh (step change only; no recheck needed beyond the copy).
   - E-0020 CLOSED HOLD (see Recent). gs09 0-5 free.
   - E-0027 CLOSED HOLD (see Recent). gs09 0-7 free.
 - Idle by choice: gs09 0-7, Slurm 0/4 until batch 3 yields gated work.

@@ -1,0 +1,1 @@
+- 2026-12-12 exec_6: launch.sh rsync->tar via docker exec, guard via docker exec; code hash f2fc78db...1e66 (calls/prep_5.md)

@@ -2,3 +2,4 @@
 - 12:10 Codex gate: K1 REJECT moderate (strawman-rival), K2 REJECT strong (strawman-rival); both to author repair 1 (claude scout, clr).
 - 12:40 repair 1: K2 dropped by its author (ECT replay dominates on coverage and cost; remainder is a model-size variant of arXiv:2609.39971) -> not adopted. K1 recast as method contest -> re-gate 1 (cxr gate_codex).
 - 12:45 re-gate 1: K1 REJECT moderate (C lacks a dispatch-time prefix rule; uniform B under C's rule + FIT can tie) -> repair 2 (last).
+- 13:12 repair 2 of K1 (dispatch rule k*, B-Q and B-RM arms) -> re-gate 2.
