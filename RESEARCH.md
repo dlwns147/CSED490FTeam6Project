@@ -5,7 +5,7 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 ## Now
 - Method in use: BCall (9.5M int8 x4dn3 encoder on Hailo-8L + 12M FiLM flow head on Pi CPU); candidate = paraphrase-trained head t2_ours_para_t (E-0019).
 - Running (user go 12-12, D-013..15: gs09 first, Slurm RTX3090+A5000 <= 4; machine call slots are shared and often full):
-  - E-0029 board run DONE 11:27 (g379.done). exec_1 (sonnet, scoring per prereg rule; pull g379/g339/g378 rows) running -> report.md, metrics.json; then audit, close, then G-4 batch 3 (rows B, C).
+  - E-0029 board DONE 11:27, scored 11:29: new head 187/210 vs BCall g339 172/210, +7.14 pts [+2.86,+11.90], deployable + improved (computed); Language 29 vs 22; post-lift failures 33->15, pre-lift 5->8; latency p95 88 vs 123 ms. Caveat: g339 not contemporaneous. audit_1 running (helper E-0029/audit1); then close, then batch 3.
   - E-0025 board next: exec_2 (sonnet) preparing rt/g380.sh (BCall, 2x30 cells x 3 seeds, 180 episodes), no launch -> then launch check (cxl) -> launch.sh.
   - E-0020 CLOSED HOLD (see Recent). gs09 0-5 free.
   - E-0027 CLOSED HOLD (see Recent). gs09 0-7 free.
