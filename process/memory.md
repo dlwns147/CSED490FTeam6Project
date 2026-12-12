@@ -19,3 +19,4 @@
 - (2026-12-13) feedback: the user asked 'what are you waiting for' after I listed options with a recommendation. On the project track, start the recommended option at once and say so; ask only when options truly conflict.
 - (2026-12-13 01:55) kit b7d14ba -> 35dc8b6: Cycle 4 h (CHARTER Resources): every run returns a readable result within 4 h; longer studies staged with a decision per stage.
 - (2026-12-13 02:05) kit 35dc8b6 -> 59feda4: review loop: reject implausible bounds with a number, prefer deleting rules over adding; round cap 3, review 4 = single primary comparison, else drop.
+- (2026-12-13 02:20) kit 59feda4 -> 0c8db77: reviews count issues only if the procedure can reach the flip; rebuttals confirmed by the next review; a deletion counts only if the test still separates the rival; review 4 is the last design review; fix check verifies only asked-for edits.
