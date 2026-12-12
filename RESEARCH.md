@@ -5,11 +5,11 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 ## Now
 - Method in use: paraphrase-trained head t2_ours_para_t on BCall's 9.5M int8 x4dn3 Hailo-8L encoder (E-0029 PROMOTE 12-12; board 187/210 vs BCall 172/210).
 - Running (user go 12-12, D-013..15: gs09 first, Slurm RTX3090+A5000 <= 4; machine call slots are shared and often full):
-  - E-0029 CLOSED PROMOTE (see Recent). Next: G-4 batch 3 (rows B, C) with E-0029/E-0027 as input.
-  - E-0025 board next: prep_1 done (rt/g380.sh, 180 jobs, ~4-6 board-h). PI: fresh seed must not change reset (realized starts controlled) -> exec_3 adds --reset-seed 5000, reset-hash check, seed-aware provenance, finalize smoke -> prep_2.md; then launch check (cxl) -> launch.sh.
+  - E-0029 CLOSED PROMOTE. G-4 batch 3 running: scouts/261212-1210-G4b3 (pid 2587145; batch.done at end) -> PI gate -> preregs for the idle GPUs.
+  - E-0025 board: prep_2 done (180 jobs, ~4-6 board-h; seed deviation decided D-PI-261212-2; runner --reset-seed pulled on gs09 476ae3c). Launch check 1 (cxl, helper E-0025/launch1) -> launch_1.md; ok -> bash experiments/E-0025/code/launch.sh.
   - E-0020 CLOSED HOLD (see Recent). gs09 0-5 free.
   - E-0027 CLOSED HOLD (see Recent). gs09 0-7 free.
-- Idle by choice (12-12 09:10): gs09 0-5 and Slurm have no gated GPU work (E-0026/E-0030 are human panels); no filler; batch 3 waits for E-0029.
+- Idle by choice: gs09 0-7, Slurm 0/4 until batch 3 yields gated work.
 - Setup done 12-12 07:06: gs09 and Slurm hold identical assets (process/sites.md); stage tars and gs11 fat image removed.
 - Kit 39a5eb1 (12-12 06:25). Codex window 76% (11:30, flat), resets 12-16 04:30: Codex only for launch checks, audits and batch 3.
 - Open decisions: Q-002 E-0005/E-0009 audited?, Q-003 publish kit code in the public repo, Q-004 confirm theses + CHARTER 2b / Contributions.
