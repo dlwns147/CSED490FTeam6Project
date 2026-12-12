@@ -18,3 +18,6 @@
 {"run_id": "E-0031-sim-lazy", "status": "done", "rc": 0}
 {"run_id": "E-0031-board-before", "where": "ssh:gs02-gs09 (dlimp) + Pi", "gpus": 0, "gpu_ids": "0", "gpu_type": "gs09 CPU render + Pi5/Hailo", "log": "gs09:/SSD/dl_imp_vla/work/E-0031/before.log", "cmd": "board_chain31.sh before panel30.jobs (original runner, deployed server, 1 job at a time)", "code_rev": "c90ff8d", "host": "gs09", "status": "running"}
 {"run_id":"E-0031-board-before","event":"submitted","host":"gs09","pid":3191840}
+{"run_id": "E-0031-board-before", "status": "done", "rc": 0, "note": "chain wall 2932.5 s for 30 cells"}
+{"run_id": "E-0031-board-after", "where": "ssh:gs02-gs09 (dlimp) + Pi", "gpus": 0, "gpu_ids": "0", "gpu_type": "gs09 CPU render + Pi5/Hailo", "log": "gs09:/SSD/dl_imp_vla/work/E-0031/after.log", "cmd": "board_chain31.sh after_k8 panel30.jobs (seeded server, lazy render, 8 parallel clients)", "code_rev": "c90ff8d+E-0031 code", "host": "gs09", "status": "running"}
+{"run_id":"E-0031-board-after","event":"submitted","host":"gs09","pid":3234659}
