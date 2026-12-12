@@ -5,3 +5,4 @@
 - 16:54 repair 2: direct S(board-A, fp) decides; interaction reported -> re-gate 2.
 - 17:05 re-gate 2: PARK moderate (feasibility: can <=12 board-h give an upper endpoint < 0.03?) -> read-only sonnet screen (screen_k1/result.md).
 - 17:10 screen: feasible (k=1 fresh board pass + g339, >=8 sim draws/cell -> endpoint ~0.013; 4.7-6.9 board-h). PARK cleared -> Claude gate (blind to Codex) on the revised K1.
+- 17:26 Claude gate: K1 REJECT incremental (remeasure of C-0028; archived flips board-board 0.143 ~ sim-board 0.150 make KILL the expected outcome; repeats NeurIPS-WS-170031). Value split with Codex (moderate) -> both threads re-gate with the other's deciding text (revise_3).
