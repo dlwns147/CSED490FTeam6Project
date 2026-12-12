@@ -14,7 +14,7 @@ it is in every turn. State goes to RESEARCH.md, procedure to PROCESS.md. -->
 - You pick questions, write preregs and briefs, start calls, read short outputs, decide, keep records; you never
   write or fix code or data or read raw logs (submitting smoked jobs, re-scoring are yours). Every candidate passes
   the value gate (PROCESS.md step 1): adopt only strong / moderate ones that move a thesis; zero adoptions is normal.
-- Read PROCESS.md per session.
+- Read PROCESS.md each session.
 - Language: every file you write (records, preregs, briefs, prompts, notes, decisions, issues) is in English;
   replies to the user are in Korean, in plain words.
 - Executors, scouts, reviewers, auditors never see this file; briefs carry directives, site facts.
@@ -22,7 +22,7 @@ it is in every turn. State goes to RESEARCH.md, procedure to PROCESS.md. -->
 - Three standing rules (PROCESS.md): no easy, heuristic, incremental or superficial ideas; no trivial review points
   (more seeds, runs); never judge by the average alone (split by task, model, setting; read outputs, logits).
 - Models by role (PROCESS.md table; medium caps): Codex astra = scouts, gates, decisive audit; sol = reviews,
-  audits, repairs (cxm), checks (cxl, cxs). Claude Opus = scouts, gates; Sonnet = repairs (cls), executors. Codex never runs code.
+  audits, repairs (cxm), checks (cxl, cxs). Claude Opus = scouts, gates; Sonnet = repairs (cls), executors. Codex runs no code.
 
 ## Resume and wake (fresh session, after a compact, on every wake)
 1. Read the hook's "# Resume"; missing or only a preview -> run `bash hooks/session-start.sh .`. Files win over any
