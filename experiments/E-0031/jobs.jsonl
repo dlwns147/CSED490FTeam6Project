@@ -1,1 +1,9 @@
 {"run_id":"E-0031-setup","event":"note","note":"infra experiment opened 12-12 18:40 by user directive D-017"}
+{"run_id": "E-0031-prof5", "where": "ssh:gs02-gs09 (dlimp) + Pi", "gpus": 1, "gpu_ids": "0", "gpu_type": "gs09 + Pi5/Hailo", "log": "gs09:/SSD/dl_imp_vla/work/E-0031/prof5.log", "cmd": "board_chain31.sh base prof5.jobs", "code_rev": "c90ff8d+E-0031 code", "host": "gs09", "status": "running"}
+{"run_id":"E-0031-prof5","event":"submitted","host":"gs09","pid":3164190}
+{"run_id": "E-0031-prof5", "status": "failed", "rc": 1, "note": "first attempt: head ckpt not copied to Pi (script bug); relaunched as prof5b"}
+{"run_id": "E-0031-prof5b", "where": "ssh:gs02-gs09 (dlimp) + Pi", "gpus": 1, "gpu_ids": "0", "gpu_type": "gs09 + Pi5/Hailo", "log": "gs09:/SSD/dl_imp_vla/work/E-0031/prof5.log", "cmd": "board_chain31.sh base prof5.jobs", "code_rev": "c90ff8d+E-0031 code", "host": "gs09", "status": "running"}
+{"run_id":"E-0031-prof5b","event":"submitted","host":"gs09","pid":3165371}
+{"run_id": "E-0031-prof5b", "status": "failed", "rc": 1, "note": "runner could not import camframe from work dir; patched"}
+{"run_id": "E-0031-prof5c", "where": "ssh:gs02-gs09 (dlimp) + Pi", "gpus": 1, "gpu_ids": "0", "gpu_type": "gs09 + Pi5/Hailo", "log": "gs09:/SSD/dl_imp_vla/work/E-0031/prof5.log", "cmd": "board_chain31.sh base prof5.jobs", "code_rev": "c90ff8d+E-0031 code", "host": "gs09", "status": "running"}
+{"run_id":"E-0031-prof5c","event":"submitted","host":"gs09","pid":3166526}

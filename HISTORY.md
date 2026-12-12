@@ -1,13 +1,14 @@
 # project — history
 
-Updated 2026-12-12 11:50 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-12 18:51 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 30 · closed 6 (abandoned 1, hold 3, promote 2) · running jobs 1 · measured GPU-h 33.6 · claims 53 · graveyard 14 · open decisions 4
+Experiments 31 · closed 7 (abandoned 1, hold 3, promote 2, unscorable 1) · running jobs 2 · measured GPU-h 33.6 · claims 53 · graveyard 14 · open decisions 4
 
 ## Decisions (newest first)
 
 | Date | Experiment | Outcome | Computed / auditor | Note |
 |---|---|---|---|---|
+| 2026-12-12T19:00 | [E-0025](experiments/E-0025/) | **unscorable** | none / unscorable | g380 ran as CUDA simulation (npu=0 in all 178 checked headers), not on the Pi; sim-only result: Language-minus-Robot 0/1/4, mean +1.67 [-3.50,+6.84]; sim rever… |
 | 2026-12-12T11:55 | [E-0029](experiments/E-0029/) | **promote** | improved / promote | board: paraphrase head 187/210 vs g339 BCall 172/210, +7.14 [+2.86,+11.90]; Language +7 only resolved family; post-lift failures 33->15; p95 latency 88 vs 123 … |
 | 2026-12-12T11:30 | [E-0027](experiments/E-0027/) | **hold** | none / hold | pi0.5 fails 3/8 of BCall's board Robot-init failures (37.5% [25,50]); nominal failure 11/28 = 39.3% [14,58] (13/30 if 431/432 included); 5 teacher-only success… |
 | 2026-12-12T09:20 | [E-0020](experiments/E-0020/) | **hold** | none / hold | sim name-switch score (one action) reset .75/.70 -> first moving replan .285/.155 -> last pre-close .105/.03; paired decrease CIs exclude 0 in both layouts; Ex… |
@@ -25,9 +26,9 @@ Experiments 30 · closed 6 (abandoned 1, hold 3, promote 2) · running jobs 1 ·
 
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
+| [E-0031](experiments/E-0031/) | E-0031 — Board throughput and seed determinism (infrastructure; user … |  |  | – | – | running | – | – | 4 (1 running) |
 | [E-0030](experiments/E-0030/) | Preregistration — Blinded human text-only command recovery | (question) On held-out paraphrases, can blinded human reade… |  | – | ✓ | – | – | – | 0 |
 | [E-0026](experiments/E-0026/) | Preregistration — Image-assisted reader panel on ambiguous subset (E-… | (metrics) delta_U_image_minus_U_fresh_text, fraction_resolv… |  | – | ✓ | – | – | – | 0 |
-| [E-0025](experiments/E-0025/) | Preregistration — Repeat Robot-init and Language on the Pi | (question) Does Robot-init reproducibly finish below Langua… |  | – | ✓ | – | – | ? | 3 |
 | [E-0023](experiments/E-0023/) | Preregistration — Reconstruct historical selector scores | (question) Did a traceable mismatch in the source command, … |  | – | ✓ | – | – | ? | 9 |
 | [E-0022](experiments/E-0022/) | Preregistration — Does student steering weaken away from expert examp… | (question) At matched approach geometry and history, does s… |  | – | ✓ | – | – | ? | 0 |
 | [E-0019](experiments/E-0019/) | Preregistration — E-0019: policy-side paraphrase training on Spatial … |  |  | – | ✓ | – | – | – | 4 |
@@ -105,6 +106,44 @@ Graveyard entries with a revive condition (check whether it is now met): G-0001 
 | Batch (seats) | Codex | Claude | Gate (PASS / MERGE / PARK / REJECT) | Classes | Adopted |
 |---|---|---|---|---|---|
 | frontier-261212 | [0 gaps](scouts/frontier-261212/codex.md) | [0 gaps](scouts/frontier-261212/claude.md) | – | – | 0 |
+| 261212-1745-G4b7 (claude=literature codex=observations | areas: paraphrase, language robustness, text encoder, LIBERO-Para
+Request: R: G-4, batch 7 (user 2026-12-12; resume approved D-013..15; gs09 0-7 and Slurm 4 idle). Batches 1-6 adopted nothing (PROCESS "three dry batches": seats move to an authorized area not tried yet). Do not re-propose anything in scouts/261212-*/dispositions.md.
+Area this batch (CHARTER 1.2, untried by batches 1-6): T-2 language robustness WITHOUT an off-board language model, building on the method in use.
+Baseline record (measured, audited): E-0029 PROMOTE 12-12: paraphrase-trained head t2_ours_para_t on the Pi board 187/210 LIBERO-Plus Spatial cells vs BCall 172/210 (+7.14 [+2.86,+11.90]); Language family 29/30 vs 22/30 (contemporaneous g378: 29 vs 23); cost: same 12M head, same 9.5M int8 encoder, p95 decision latency 88 vs 123 ms; residual damage: board sentence embeddings are computed off-board (a new instruction needs the text encoder, docs/PI_RESULTS.md Q-Pi28), LIBERO-Plus Language on Goal/LIBERO-10 rewordings 65.0 board vs pi0.5 90.0 (Q-Pi28), LIBERO-Para object-synonym failures are the largest published loss (frontier B row 1), and the paraphrase head's gain is resolved only on Spatial Language.
+Feasibility fact (scouts/261212-1440-G4b5/screen_k1/result.md, scouts/261212-1535-G4b6/screen_k1/result.md): board contrasts between near-equal heads cannot resolve +-7 pp in 12 board-h; a decisive small-effect comparison runs in simulation with many clusters (LIBERO-Plus / Para variants), the board confirms effects >= 15 pp or deployment quantities (Q-005 default).
+Wanted: principled methods with a mechanism that beat the strongest eligible recipe at matched cost (on-board text path, no LM at inference), first test on idle GPUs (<=12 GPU-h).
+WARN: only 6 papers in the slice (< 10): consider a literature reader first) | [0 gaps](scouts/261212-1745-G4b7/codex.md) | [1 gaps](scouts/261212-1745-G4b7/claude.md) (bridge 1) | [codex](scouts/261212-1745-G4b7/gate_codex.md): 0 / 0 / 0 / 0 | codex:  | 0 |
+| 261212-1535-G4b6 (codex=literature claude=observations | areas: grounding, LIBERO-PRO, board timing, distill
+Request: R: G-4, batch 6 (user 2026-12-12 gap analysis; resume approved D-013..15; gs09 0-7 and Slurm 4 idle). Batches 1-5 adopted nothing; do not re-propose: stage-cue vs DAgger; grasp tied to training slot; Robot-init controller feasibility; board-distribution delay training; filtered teacher counterfactuals (ECT replay dominates); PAD vs velocity OPD vs BC recipe contests on board L10 (precision-infeasible); Robot-init onset/boundary label allocation (RoG-DAgger transplant).
+Binding feasibility fact (read-only screen 12-12, scouts/261212-1440-G4b5/screen_k1/result.md): on the board, near-equal heads differ on 28-35% of paired cells, ~87 s/episode, ~10 task clusters per suite: a +-7 pp task-clustered interval is unreachable within 12 board-h. PI default (Q-005): the decisive comparison of a small-effect recipe runs in simulation with many clusters (e.g. LIBERO-Plus variants, PRO cells); the board confirms only effects >= 15 pp or measures deployment quantities (timing, energy, board-sim gap) that simulation cannot.
+Rows: A (harder benchmarks on the board: LIBERO-PRO / Plus, Robot-init), B (instruction grounding without an LM at inference: crossed positions, object synonyms), C (board-vs-sim gap, timing), D (distillation into a <=20M int8-NPU student).
+Audited inputs (2026-12-12): E-0029 PROMOTE (paraphrase head 187/210 vs 172/210; only Language resolved; post-lift failures 33->15, pre-lift 5->8; p95 latency 88 vs 123 ms); E-0021 PROMOTE (pi0.5 beats BCall on crossed-Object named first lift +17 pp: student-side grounding gap); E-0027 HOLD (pi0.5 solves 5/8 of BCall's board Robot-init failures from reset); E-0020 HOLD (name influence decays after motion starts); E-0024 HOLD (sim Robot-init pose penalty 0.00).
+Wanted: principled methods with a mechanism and a large expected effect or a deployment quantity only the board can measure; first test on idle GPUs (<=12 GPU-h).) | [0 gaps](scouts/261212-1535-G4b6/codex.md) | [1 gaps](scouts/261212-1535-G4b6/claude.md) (bridge 1) | [claude](scouts/261212-1535-G4b6/gate_claude.md): 0 / 0 / 0 / 1<br>[codex](scouts/261212-1535-G4b6/gate_codex.md): 0 / 0 / 0 / 0 | claude: incremental 1; codex: ; split 0 | 0 |
+| 261212-1440-G4b5 | – | – | [codex](scouts/261212-1440-G4b5/gate_codex.md): 0 / 0 / 0 / 0 | codex:  | 0 |
+| 261212-1320-G4b4 (claude=literature codex=observations | areas: distill, on-policy, LIBERO-PRO, Robot-init
+Request: R: G-4, batch 4 (user 2026-12-12 gap analysis; resume approved D-013..15; gs09 0-7 and Slurm 4 idle, waiting for gated work). Batches 1-3 adopted nothing; do not re-propose: batch 1 K1 stage-cue vs DAgger, K2 grasp tied to training slot; batch 2 Robot-init controller feasibility; batch 3 K1 board-distribution delay training (rejected: a generic overrun-trained checkpoint can tie it), K2 filtered teacher counterfactuals (ECT transformed replay dominates).
+Rows (rotated toward the distillation row and harder benchmarks, which batches 1-3 left uncovered):
+- D · Distillation row (process/frontier.md section 2: FastOPD / MT-OPD on-policy distillation with teacher velocity; VLA-AD; teacher-rollout BC) · open: whether a distilled <=20M student inherits the teacher's per-family Plus / PRO robustness profile; distillation that targets an int8 NPU encoder.
+- H · Harder benchmarks (LIBERO-PRO; RageVLA PRO 0.72 at 0.21B; Ash-Libero 58.1 on Jetson) · open: no LIBERO-PRO / Plus success measured on a CPU/NPU board with energy; PRO Position+Task cells near zero for pi0.5.
+Audited inputs (2026-12-12):
+1. E-0029 PROMOTE: paraphrase-trained head (method in use) on board 187/210 vs BCall 172/210 (+7.14 [+2.86,+11.90]); only Language resolved; failures moved from post-lift (33->15) to pre-lift (5->8); Robot-init hardest for both heads (21 vs 20 /30).
+2. E-0027 HOLD: pi0.5 solves 5 of BCall's 8 board Robot-init failures (student-side distillation gap on those scenes), shares 3; teacher nominal failure 39% [14,58].
+3. E-0021 PROMOTE: pi0.5 beats BCall on crossed-Object named first lift +17 pp [+4,+33]; student-side grounding gap.
+4. E-0020 HOLD: name influence on the student's command decays after motion starts; the expert reference also fails on moving states.
+Wanted: principled methods (not heuristics) with a mechanism, testable first on the idle GPUs (training / sim screen, <=12 GPU-h per question), board as the decisive step; beat the strongest eligible recipe at matched cost.) | [0 gaps](scouts/261212-1320-G4b4/codex.md) | [1 gaps](scouts/261212-1320-G4b4/claude.md) (bridge 1) | [codex](scouts/261212-1320-G4b4/gate_codex.md): 0 / 0 / 0 / 0 | codex:  | 0 |
+| 261212-1210-G4b3 (codex=literature claude=observations | areas: instruction grounding, distill, Robot-init, delay
+Request: R: G-4, batch 3 (user 2026-12-12 gap analysis; resume approved D-013..15; idle GPUs: gs09 0-7 and Slurm 4 wait for gated work). Batches 1-2 adopted nothing (see scouts/261212-0410-G4/dispositions.md and scouts/261212-0600-G4b2/dispositions.md; do not re-propose K1/K2 of batch 1 or the Robot-init controller-feasibility K1 of batch 2).
+Rows:
+- B · Goal B, rows 1-3 (LIBERO-Para arXiv:2603.28301; RageVLA pose shuffle; Anchor-Align) · open: object-name and crossed-position grounding in a <=0.3B on-device policy without an LM at inference.
+- C · Goal C, rows 1-2 (our board-sim per-cell flips; A2C2 / LIBERO-Dynamic) · open: paired sim-vs-hardware gap under real, jittered delay.
+- A (Robot-init only) · our board Robot-init is the hardest family for every head.
+New audited inputs since batch 2 (all 2026-12-12; numbers from the reports):
+1. E-0029 PROMOTE: paraphrase-trained head on board 187/210 vs BCall 172/210 (+7.14 [+2.86,+11.90]); only Language resolved (+7 cells); post-lift failures 33->15 but pre-lift 5->8; p95 latency 88 vs 123 ms. This head is now the method in use and the baseline to beat.
+2. E-0021 PROMOTE: on crossed Object layouts pi0.5 beats BCall in named first lift +17 pp [+4,+33] and placement +10 [+2,+19]; TurboVLA does not (-5). Name grounding is a student-side distillation gap, not inherited from the teacher. Method idea on file: C-0026 (process/methods.md) distill the teacher's crossed-layout behaviour.
+3. E-0027 HOLD: on Robot-init, pi0.5 solves 5 of BCall's 8 board failures (312, 407, 411, 417, 556) and shares 3; teacher nominal failure 39% [14,58].
+4. E-0020 HOLD: the student's name-switch score falls from reset (.75/.70) to the first moving replan (.285/.155) and the last pre-close decision (.105/.03), concentrated in a few tasks; the expert reference also fails to switch on those moving states.
+5. E-0024 HOLD: sim Robot-init pose penalty 0.00 pp [-10.26,+8.70]; shared difficulty in the top-drawer task.
+Wanted: principled (not heuristic) methods that move a thesis on the board, testable first on the idle GPUs (training / sim screen), with the board as the decisive step.) | [0 gaps](scouts/261212-1210-G4b3/codex.md) | [2 gaps](scouts/261212-1210-G4b3/claude.md) (bridge 2) | [codex](scouts/261212-1210-G4b3/gate_codex.md): 0 / 0 / 0 / 0 | codex:  | 0 |
 | 261212-0600-G4b2 (claude=literature codex=observations | areas: LIBERO-Plus, LIBERO-PRO, robust, init, synonym, ground, paraphrase, delay, latency, jitter, edge
 Request: R: G-4, batch 2 (user 2026-12-12 gap analysis; resume approved D-013). Batch 1 (scouts/261212-0410-G4) adopted nothing: K1 stage-cue vs DAgger and K2 grasp tied to the training slot were rejected after two repairs (see its dispositions.md; do not re-propose them). This batch covers the rows batch 1 left uncovered:
 - A · Goal A, rows 1-2 (our BCall; RageVLA arXiv:2611.23517) · open: no LIBERO-Plus / PRO success measured on CPU / NPU boards; Robot-initial-state robustness <= ~62 for every model, perturbed training included.
@@ -118,18 +157,19 @@ Request: R: G-4 (user 2026-12-12: find the gaps from the project and the latest 
 - B · Goal B, rows 1-3 (LIBERO-Para arXiv:2603.28301; RageVLA pose shuffle; Anchor-Align) · open: object-synonym and counterfactual / crossed-position grounding in a ≤0.3B on-device policy without an LM at inference.
 - C · Goal C, rows 1-2 (our board−sim per-cell flips; A2C2 / LIBERO-Dynamic) · open: paired sim-vs-hardware gap under real, variable (jittered) delay; delay methods assume a fixed integer delay.) | [0 gaps](scouts/261212-0410-G4/codex.md) | [2 gaps](scouts/261212-0410-G4/claude.md) (bridge 2) | [claude](scouts/261212-0410-G4/gate_claude.md): 0 / 0 / 0 / 1<br>[codex](scouts/261212-0410-G4/gate_codex.md): 0 / 0 / 0 / 0 | claude: moderate 1; codex: ; split 0 | 0 |
 
-Last 30 batches: 1 gate verdicts, 0 PASS, 0 candidates the two gates split on, 0 adopted.
+Last 30 batches: 2 gate verdicts, 0 PASS, 0 candidates the two gates split on, 0 adopted.
 
 ## All experiments
 
 | ID | Title | Outcome | Verdict | Audit | GPU-h |
 |---|---|---|---|---|---|
+| [E-0031](experiments/E-0031/) | E-0031 — Board throughput and seed determinism (infrastructure; user directives… | – | – | – | 0.00 |
 | [E-0030](experiments/E-0030/) | Preregistration — Blinded human text-only command recovery | – | – | – | 0.00 |
 | [E-0029](experiments/E-0029/) | Preregistration — E-0029: does the paraphrase-trained head (E-0019) keep its ga… | promote | – | pass (promote) | 0.01 |
 | [E-0028](experiments/E-0028/) | Preregistration — E-0046: Open-loop first-chunk command comparison on matched R… | abandoned | – | – | 0.00 |
 | [E-0027](experiments/E-0027/) | Preregistration — E-0045: Teacher behavioral overlap and nominal-start paired r… | hold | – | pass (hold) | 5.47 |
 | [E-0026](experiments/E-0026/) | Preregistration — Image-assisted reader panel on ambiguous subset (E-0026) | – | – | – | 0.00 |
-| [E-0025](experiments/E-0025/) | Preregistration — Repeat Robot-init and Language on the Pi | – | – | ? | 0.00 |
+| [E-0025](experiments/E-0025/) | Preregistration — Repeat Robot-init and Language on the Pi | unscorable | none | fail (unscorable) | 0.00 |
 | [E-0024](experiments/E-0024/) | Preregistration — Paired nominal and perturbed starts | hold | none | pass (hold) | 6.60 |
 | [E-0023](experiments/E-0023/) | Preregistration — Reconstruct historical selector scores | – | – | ? | 0.00 |
 | [E-0022](experiments/E-0022/) | Preregistration — Does student steering weaken away from expert examples? | – | – | ? | 0.00 |

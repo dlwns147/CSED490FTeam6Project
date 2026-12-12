@@ -1,0 +1,5 @@
+--policy pi --dauto 1 --suite libero_spatial --v 0 --E 8 --d 2 --mode async --nfe 4 --task 531 --eps 1 --reset-seed 5000 --seed 5101 --init0 0 --dev cuda:0 --trace 1 --out /SSD/dl_imp_vla/rt/g380/pibcallSp_Robot_sc5101_t531.json
+--policy pi --dauto 1 --suite libero_spatial --v 0 --E 8 --d 2 --mode async --nfe 4 --task 1208 --eps 1 --reset-seed 5000 --seed 5101 --init0 0 --dev cuda:0 --trace 1 --out /SSD/dl_imp_vla/rt/g380/pibcallSp_Langu_sc5101_t1208.json
+--policy pi --dauto 1 --suite libero_spatial --v 0 --E 8 --d 2 --mode async --nfe 4 --task 463 --eps 1 --reset-seed 5000 --seed 5101 --init0 0 --dev cuda:0 --trace 1 --out /SSD/dl_imp_vla/rt/g380/pibcallSp_Robot_sc5101_t463.json
+--policy pi --dauto 1 --suite libero_spatial --v 0 --E 8 --d 2 --mode async --nfe 4 --task 1297 --eps 1 --reset-seed 5000 --seed 5101 --init0 0 --dev cuda:0 --trace 1 --out /SSD/dl_imp_vla/rt/g380/pibcallSp_Langu_sc5101_t1297.json
+--policy pi --dauto 1 --suite libero_spatial --v 0 --E 8 --d 2 --mode async --nfe 4 --task 464 --eps 1 --reset-seed 5000 --seed 5101 --init0 0 --dev cuda:0 --trace 1 --out /SSD/dl_imp_vla/rt/g380/pibcallSp_Robot_sc5101_t464.json
