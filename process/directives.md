@@ -22,6 +22,7 @@
   - PI reading: Slurm jobs may use partitions RTX3090 and RTXA5000 (24 GB cards both); the D-013 total of 4 GPUs of this project at once still holds across the two.
 
 - D-015 · 2026-12-12 · all · "GS09 GPU 를 우선적으로 사용하고 slurm gpu 도 최대한 사용"
+- D-016 · 2026-12-12 · all · "일단 시드를 최대한 고정하고 실험을 반복하는게 맞긴한데 비용이 얼마나 되지? 실험을 빠르게 해야 진행이 빠르잖아" (fix seeds as far as possible and repeat runs; speed of iteration matters; PI answered with costs, Pi-server seed change awaits an explicit go under D-006)
   - PI reading: gs09 GPUs are filled first; the Slurm share (RTX3090 + RTXA5000, <= 4 GPUs, D-013/D-014) is kept filled in parallel with gated work (PROCESS.md: dedicated first, shared queue kept at its limit; never filler runs).
 
 ## Retired
