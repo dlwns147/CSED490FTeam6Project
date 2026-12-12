@@ -5,8 +5,8 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 ## Now
 - Method in use: paraphrase-trained head t2_ours_para_t on BCall's 9.5M int8 x4dn3 Hailo-8L encoder (E-0029 PROMOTE 12-12; board 187/210 vs BCall 172/210).
 - Running (user go 12-12, D-013..15: gs09 first, Slurm RTX3090+A5000 <= 4; machine call slots are shared and often full):
-  - E-0029 CLOSED PROMOTE. G-4 batch 3 running: scouts/261212-1210-G4b3 (pid 2587145; batch.done at end) -> PI gate -> preregs for the idle GPUs.
-  - E-0025 board: prep_2 done (180 jobs, ~4-6 board-h; seed deviation decided D-PI-261212-2; runner --reset-seed pulled on gs09 476ae3c). Launch check 1 (cxl, helper E-0025/launch1) -> launch_1.md; ok -> bash experiments/E-0025/code/launch.sh.
+  - E-0029 CLOSED PROMOTE. G-4 batch 3 scouts done: K1 jittered-delay variance post-pickup, K2 filtered teacher counterfactual distillation (=C-0026); Codex gate running (helper G4b3/gatecx -> gate_codex.md), then Claude gate on strong/moderate.
+  - E-0025 board: launch_1 failed (4 scorer issues + runner deploy, done); exec_4 fixing -> prep_3.md -> recheck via cxlr -> launch.sh.
   - E-0020 CLOSED HOLD (see Recent). gs09 0-5 free.
   - E-0027 CLOSED HOLD (see Recent). gs09 0-7 free.
 - Idle by choice: gs09 0-7, Slurm 0/4 until batch 3 yields gated work.
