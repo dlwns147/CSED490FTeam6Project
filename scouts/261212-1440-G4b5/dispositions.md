@@ -1,1 +1,2 @@
 - 14:45 PI-only batch (free lanes): PI-1 recipe choice (batch 4 open line), PI-2 Robot-init recoverability at onset (batch 4 Codex lead). Codex gate started.
+- 14:58 K1 PARK moderate (missing: roster/timing precision projection) -> design repair with data: sonnet read-only screen (screen_k1/result.md). K2 REJECT incremental (association-as-mechanism) -> PI repair 1 via cl (repair_1_pi.md); gate suggests a label-allocation training contest (onset corrections vs pre-onset approach labels).
