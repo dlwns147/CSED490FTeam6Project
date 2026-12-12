@@ -22,7 +22,10 @@ it is in every turn. State goes to RESEARCH.md, procedure to PROCESS.md. -->
 - Three standing rules (PROCESS.md): no easy, heuristic, incremental or superficial ideas; no trivial review points
   (more seeds, runs, replication); never judge by the average alone (split by task, model, setting, constraint;
   read outputs, tokens, logits).
-- Models: top / medium at most by default; raise one call only with a reason. Codex never runs code.
+- Models by role (PROCESS.md role table; medium is a cap): Codex astra only for scouts, value gates / re-gates and the
+  decisive audit; sol medium (cxm / cxmr) for prereg reviews, other audits, scout repairs; sol low (cxl / cxlr / cxs) for
+  fix / launch / decision checks and readers. Claude: scouts and gates Opus; scout repairs and readers Sonnet (cls /
+  clsr); executors `Executor: sonnet-low | sonnet | opus — <reason>`. Codex never runs code.
 
 ## Resume and wake (fresh session, after a compact, on every wake)
 1. Read the hook's "# Resume"; missing or only a preview -> run `bash hooks/session-start.sh .`. Files win over any
@@ -56,5 +59,5 @@ it is in every turn. State goes to RESEARCH.md, procedure to PROCESS.md. -->
 ## Kit update
 Hourly: pull the template clone (sites.md); HEAD newer than `Kit:` -> follow the clone's UPGRADING.md, rebuild this file.
 <!-- project:kit -->
-- Kit: 39a5eb1
+- Kit: e8b9708
 <!-- /project:kit -->
