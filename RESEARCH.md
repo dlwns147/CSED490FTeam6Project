@@ -4,7 +4,7 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 
 ## Now
 - Method in use: paraphrase-trained head t2_ours_para_t on BCall's 9.5M int8 x4dn3 Hailo-8L encoder (E-0029 PROMOTE 12-12; board 187/210 vs BCall 172/210).
-- G-7 (22:30): priority = hard tasks where the on-board policy's speed / real timing matters (moving, perturbed, changing targets) vs pi0.5 / TurboVLA at deployment timing; E-0033 (dynamic-task screen F1-F4 x latency L0/L1/L2) exec_1 + review_1 running. E-0032 continues but PI stops chain2 (helper pid in helpers.txt) before training if the recovery yield is low; report yield first.
+- G-7 (22:30): priority = hard tasks where the on-board policy's speed / real timing matters (moving, perturbed, changing targets) vs pi0.5 / TurboVLA at deployment timing; E-0033 rev 1 locked; first screen (800 eps, gs09 4-7, ~3.5 h, E-0033-screen-first) running; then finalize.sh first + call 2 (F2 common t*, TurboVLA / pi0.5 120.7 ms references). pi0.5 latency 120.7 ms on a 3090. E-0032 continues but PI stops chain2 (helper pid in helpers.txt) before training if the recovery yield is low; report yield first.
 - Tracks (G-5/G-6, user 12-12 19:40): course project, aim = runs well on the board. Project track (known-method transfers, no novelty gate) gets GPUs first; research track (scout / gates) continues.
 - 22:10 E-0032: Slurm teacher start fixed (n40 bad node, Triton libcuda, feat npz); pool-slurmf (Slurm 4) + gs09 pool/base eval running (gs09 parallelism 16 -> 8); old chain stopped; exec_5 writes chain2 helper + smoke items. E-0031 round 2 board passes running on gs09 (next: code/r2_pull.sh).
 - Running (D-013..17):
