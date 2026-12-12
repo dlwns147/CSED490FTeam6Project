@@ -3,3 +3,4 @@
 - 12:40 repair 1: K2 dropped by its author (ECT replay dominates on coverage and cost; remainder is a model-size variant of arXiv:2609.39971) -> not adopted. K1 recast as method contest -> re-gate 1 (cxr gate_codex).
 - 12:45 re-gate 1: K1 REJECT moderate (C lacks a dispatch-time prefix rule; uniform B under C's rule + FIT can tie) -> repair 2 (last).
 - 13:12 repair 2 of K1 (dispatch rule k*, B-Q and B-RM arms) -> re-gate 2.
+- 13:15 re-gate 2: K1 REJECT moderate (generic overrun-trained checkpoint can tie C; C-Q - B-Q bundles weighting, prefix specialization and old-policy exposure). Two repairs used -> verdict stands, not adopted. Batch 3 closes: 0 adopted (K2 dropped by author, K1 rejected after 2 repairs). Open question kept for a later batch: generic vs board-frequency weighting of overrun training at matched prefix/compute (gate's open line).

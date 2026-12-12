@@ -5,13 +5,13 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 ## Now
 - Method in use: paraphrase-trained head t2_ours_para_t on BCall's 9.5M int8 x4dn3 Hailo-8L encoder (E-0029 PROMOTE 12-12; board 187/210 vs BCall 172/210).
 - Running (user go 12-12, D-013..15: gs09 first, Slurm RTX3090+A5000 <= 4; machine call slots are shared and often full):
-  - G-4 batch 3: K2 dropped; K1 repair 2 (last) -> re-gate 2 running (helper G4b3/regate2 -> regate_2.md); REJECT -> batch closes with 0 adopted.
-  - E-0025 board: launch_3 ok (hash f761e572); launch.sh failed at rsync (gs09 rt/ is root-owned) -> exec_6 copies through docker exec -> prep_5.md -> run launch.sh (step change only; no recheck needed beyond the copy).
+  - G-4 batch 3 closed 0 adopted (K2 dropped, K1 rejected after 2 repairs). Batch 4 running: scouts/261212-1320-G4b4 (rows D distillation, H harder benchmarks) -> candidates.py -> gates.
+  - E-0025 board RUNNING since 13:10 on gs09 (chain rt/g380.sh, host pid 3025888, done file rt/g380.done, ~4-6 h): end -> bash experiments/E-0025/code/finalize.sh, audit, close.
   - E-0020 CLOSED HOLD (see Recent). gs09 0-5 free.
   - E-0027 CLOSED HOLD (see Recent). gs09 0-7 free.
 - Idle by choice: gs09 0-7, Slurm 0/4 until batch 3 yields gated work.
 - Setup done 12-12 07:06: gs09 and Slurm hold identical assets (process/sites.md); stage tars and gs11 fat image removed.
-- Kit 39a5eb1 (12-12 06:25). Codex window 76% (11:30, flat), resets 12-16 04:30: Codex only for launch checks, audits and batch 3.
+- Kit 39a5eb1 (12-12 06:25). Codex window reset 12-12 13:02 (0%, next reset 12-19).
 - Open decisions: Q-002 E-0005/E-0009 audited?, Q-003 publish kit code in the public repo, Q-004 confirm theses + CHARTER 2b / Contributions.
 
 ## Standing
