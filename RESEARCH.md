@@ -23,6 +23,7 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
   - E-0019 paraphrase-trained head qualified on board 29/30 vs BCall 23/30 (6-0), control 21/30; sim +28 net vs BCall.
 
 ## Queue
+- R: G-8 (user 12-13 05:00) frontier refresh through 2026-12-13 (Codex + Claude readers, blind) -> process/frontier.md -> one larger scout batch from frontier rows (areas.md with measured baseline records) -> both gates -> repairs.
 (best first; preregs exist and are locked unless noted)
 0. Next: E-0033 design (G-7 Pi-advantage dynamic tasks). Project track: E-0032 LIBERO-10 recovery distillation (running). Research track: G-4 batches 1-8 closed 0 adopted (scouts/261212-*/dispositions.md).
 2. E-0025 HOLD: 3 Pi repeats, Language-minus-Robot-init 0/+1/+4 (mean +1.67 [-3.50, 6.84]); Robot-init flips more (10-17% vs 3-10%).
