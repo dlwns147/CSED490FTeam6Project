@@ -1,1 +1,2 @@
 - 2026-12-12 20:15 prereg rev 2 (after review_1): exec_3 must follow rev 2 — locked recovery trigger (first no-lift close, rewind 20 steps, accept only successful completion), matched allocation C vs R, Plus L10 105 cells primary, feasibility probes first.
+- 20:25 user wants GPUs busy: exec_3 runs base eval, collection and training spread over every free gs09 GPU (check nvidia-smi; E-0031 may hold one) plus Slurm 4 at once, not one GPU.
