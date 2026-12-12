@@ -100,3 +100,20 @@
 {"run_id": "E-0035-basefull-s0", "status": "done", "rc": 0, "start": 1797097191, "end": 1797103979}
 {"run_id": "E-0035-basefull-s2", "status": "done", "rc": 0, "start": 1797097191, "end": 1797104731}
 {"run_id": "E-0035-basefull-s1", "status": "done", "rc": 0, "start": 1797097191, "end": 1797104848}
+{"run_id": "E-0035-basefull-g6a3", "event": "end", "by": "call 5", "status": "lane_bash_killed", "note": "lane shell killed by pid so the 4 running base python jobs (F2 t0, F3 t9, REG t2, REG t5) finish alone; remaining jobs taken by lanes e0..e7"}
+{"run_id": "E-0035-basefull-e0a", "where": "gs09 dlimp", "gpus": 1, "gpu_ids": "0", "gpu_type": "RTX 3090", "log": "/SSD/dl_imp_vla/work/E-0035/basefull/lane_E-0035-basefull-e0a.log (gs09)", "cmd": "code/gs09_base_lane5.sh E-0035-basefull-e0a 0 (unfinished base jobs, mkdir-locked)", "status": "running", "host": "gs09"}
+{"run_id": "E-0035-basefull-e0a", "event": "submitted", "host": "gs09"}
+{"run_id": "E-0035-basefull-e0b", "where": "gs09 dlimp", "gpus": 1, "gpu_ids": "0", "gpu_type": "RTX 3090", "log": "/SSD/dl_imp_vla/work/E-0035/basefull/lane_E-0035-basefull-e0b.log (gs09)", "cmd": "code/gs09_base_lane5.sh E-0035-basefull-e0b 0 (unfinished base jobs, mkdir-locked)", "status": "running", "host": "gs09"}
+{"run_id": "E-0035-basefull-e0b", "event": "submitted", "host": "gs09"}
+{"run_id": "E-0035-basefull-e1a", "where": "gs09 dlimp", "gpus": 1, "gpu_ids": "1", "gpu_type": "RTX 3090", "log": "/SSD/dl_imp_vla/work/E-0035/basefull/lane_E-0035-basefull-e1a.log (gs09)", "cmd": "code/gs09_base_lane5.sh E-0035-basefull-e1a 1 (unfinished base jobs, mkdir-locked)", "status": "running", "host": "gs09"}
+{"run_id": "E-0035-basefull-e1a", "event": "submitted", "host": "gs09"}
+{"run_id": "E-0035-basefull-e1b", "where": "gs09 dlimp", "gpus": 1, "gpu_ids": "1", "gpu_type": "RTX 3090", "log": "/SSD/dl_imp_vla/work/E-0035/basefull/lane_E-0035-basefull-e1b.log (gs09)", "cmd": "code/gs09_base_lane5.sh E-0035-basefull-e1b 1 (unfinished base jobs, mkdir-locked)", "status": "running", "host": "gs09"}
+{"run_id": "E-0035-basefull-e1b", "event": "submitted", "host": "gs09"}
+{"run_id": "E-0035-basefull-e2a", "where": "gs09 dlimp", "gpus": 1, "gpu_ids": "2", "gpu_type": "RTX 3090", "log": "/SSD/dl_imp_vla/work/E-0035/basefull/lane_E-0035-basefull-e2a.log (gs09)", "cmd": "code/gs09_base_lane5.sh E-0035-basefull-e2a 2 (unfinished base jobs, mkdir-locked)", "status": "running", "host": "gs09"}
+{"run_id": "E-0035-basefull-e2a", "event": "submitted", "host": "gs09"}
+{"run_id": "E-0035-basefull-e2b", "where": "gs09 dlimp", "gpus": 1, "gpu_ids": "2", "gpu_type": "RTX 3090", "log": "/SSD/dl_imp_vla/work/E-0035/basefull/lane_E-0035-basefull-e2b.log (gs09)", "cmd": "code/gs09_base_lane5.sh E-0035-basefull-e2b 2 (unfinished base jobs, mkdir-locked)", "status": "running", "host": "gs09"}
+{"run_id": "E-0035-basefull-e2b", "event": "submitted", "host": "gs09"}
+{"run_id": "E-0035-basefull-e3a", "where": "gs09 dlimp", "gpus": 1, "gpu_ids": "3", "gpu_type": "RTX 3090", "log": "/SSD/dl_imp_vla/work/E-0035/basefull/lane_E-0035-basefull-e3a.log (gs09)", "cmd": "code/gs09_base_lane5.sh E-0035-basefull-e3a 3 (unfinished base jobs, mkdir-locked)", "status": "running", "host": "gs09"}
+{"run_id": "E-0035-basefull-e3a", "event": "submitted", "host": "gs09"}
+{"run_id": "E-0035-basefull-e3b", "where": "gs09 dlimp", "gpus": 1, "gpu_ids": "3", "gpu_type": "RTX 3090", "log": "/SSD/dl_imp_vla/work/E-0035/basefull/lane_E-0035-basefull-e3b.log (gs09)", "cmd": "code/gs09_base_lane5.sh E-0035-basefull-e3b 3 (unfinished base jobs, mkdir-locked)", "status": "running", "host": "gs09"}
+{"run_id": "E-0035-basefull-e3b", "event": "submitted", "host": "gs09"}
