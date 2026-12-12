@@ -1,13 +1,14 @@
 # project — history
 
-Updated 2026-12-12 08:53 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-12 09:17 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 30 · closed 3 (abandoned 1, hold 1, promote 1) · running jobs 12 · measured GPU-h 29.3 · claims 52 · graveyard 14 · open decisions 4
+Experiments 30 · closed 4 (abandoned 1, hold 2, promote 1) · running jobs 6 · measured GPU-h 28.8 · claims 52 · graveyard 14 · open decisions 4
 
 ## Decisions (newest first)
 
 | Date | Experiment | Outcome | Computed / auditor | Note |
 |---|---|---|---|---|
+| 2026-12-12T09:20 | [E-0020](experiments/E-0020/) | **hold** | none / hold | sim name-switch score (one action) reset .75/.70 -> first moving replan .285/.155 -> last pre-close .105/.03; paired decrease CIs exclude 0 in both layouts; Ex… |
 | 2026-12-12T08:53 | [E-0021](experiments/E-0021/) | **promote** | none / promote | pi0.5 named first lift +17 [+4,+33], placement +10 [+2,+19] vs BCall (paired, task bootstrap); TurboVLA -5 [-15,0]; BCall's 5/100 all from one task; 5 tasks 0 … |
 | 2026-12-12T08:10 | [E-0024](experiments/E-0024/) | **hold** | none / hold | sim pose penalty 0.00 pp [-10.26, +8.70] on 28 Robot-init cells, 8 vs 8 discordances; no row qualifies; mechanism counts unqualified (one-task bound); shared d… |
 | 2026-12-12T06:16 | [E-0028](experiments/E-0028/) | **abandoned** |  /  | open-loop first-chunk heading has no target-independent reference: geometric target voids on curved approaches (smoke teacher nominal 0.31 rad); own-endpoint r… |
@@ -29,7 +30,6 @@ Experiments 30 · closed 3 (abandoned 1, hold 1, promote 1) · running jobs 12 �
 | [E-0025](experiments/E-0025/) | Preregistration — Repeat Robot-init and Language on the Pi | (question) Does Robot-init reproducibly finish below Langua… |  | – | ✓ | – | – | ? | 3 |
 | [E-0023](experiments/E-0023/) | Preregistration — Reconstruct historical selector scores | (question) Did a traceable mismatch in the source command, … |  | – | ✓ | – | – | ? | 9 |
 | [E-0022](experiments/E-0022/) | Preregistration — Does student steering weaken away from expert examp… | (question) At matched approach geometry and history, does s… |  | – | ✓ | – | – | ? | 0 |
-| [E-0020](experiments/E-0020/) | Preregistration — Does the object name steer the first moving command? | (question) At the first eligible moving replan, how often d… |  | – | ✓ | ready | – | – | 15 (6 running) |
 | [E-0019](experiments/E-0019/) | Preregistration — E-0019: policy-side paraphrase training on Spatial … |  |  | – | ✓ | – | – | – | 4 |
 | [E-0018](experiments/E-0018/) | Preregistration — E-0018: which off-board instruction canonicalizer i… |  |  | – | ✓ | – | – | – | 3 |
 | [E-0017](experiments/E-0017/) | Preregistration — E-0017: does a canonical / retrieved instruction re… | (question) BCall's Language family on the fresh panel is 22… |  | – | ✓ | – | – | – | 1 |
@@ -80,7 +80,6 @@ Experiments 30 · closed 3 (abandoned 1, hold 1, promote 1) · running jobs 12 �
 | C-0029 | problem | observed | not gated | Is the paraphrase command identifiable from text alone |
 | C-0028 | question | open | not gated | Do board and sim disagree reproducibly per cell |
 | C-0027 | problem | observed | not gated | Robot-init is the weakest observed board family |
-| C-0025 | question | open | not gated | Does the name still steer after motion starts |
 | C-0024 | problem | observed | not gated | Reset-plan gate can pass with closed-loop failure |
 | C-0023 | solution | hypothesized | not gated | Collect one DAgger round of student trajectories and relabel the first eligible pre-close replan with the dec… |
 | C-0022 | question | open | not gated | At fixed reset mass and total expert share, how does redistributing later pre-close weights change motor targ… |
@@ -137,7 +136,7 @@ Last 30 batches: 1 gate verdicts, 0 PASS, 0 candidates the two gates split on, 0
 | [E-0023](experiments/E-0023/) | Preregistration — Reconstruct historical selector scores | – | – | ? | 0.00 |
 | [E-0022](experiments/E-0022/) | Preregistration — Does student steering weaken away from expert examples? | – | – | ? | 0.00 |
 | [E-0021](experiments/E-0021/) | Preregistration — Which policies lift and place the named object? | promote | – | pass (promote) | 2.27 |
-| [E-0020](experiments/E-0020/) | Preregistration — Does the object name steer the first moving command? | – | – | – | 0.52 |
+| [E-0020](experiments/E-0020/) | Preregistration — Does the object name steer the first moving command? | hold | none | pass (hold) | 0.00 |
 | [E-0019](experiments/E-0019/) | Preregistration — E-0019: policy-side paraphrase training on Spatial (Codex rou… | – | – | – | 3.06 |
 | [E-0018](experiments/E-0018/) | Preregistration — E-0018: which off-board instruction canonicalizer is accurate… | – | – | – | 0.02 |
 | [E-0017](experiments/E-0017/) | Preregistration — E-0017: does a canonical / retrieved instruction rescue the b… | – | – | – | 1.51 |

@@ -1,4 +1,4 @@
-status: ready        # running | smoke_pending | ready | done | failed | infeasible | blocked
+status: done         # running | smoke_pending | ready | done | failed | infeasible | blocked
 
 # Report E-0020 (executor call 4: fix round 2 after launch_2; earlier calls below as written)
 Code hash (experiments/E-0020): `975f589828af3b50e2a9ab3bcf33aaf8c71181946ec961a2f64766b92e8d3b59`. Smoke passed on this code (results/smoke/smoke.md, manifest.md); no full run launched. Launch: `bash experiments/E-0020/code/launch.sh`, then `bash experiments/E-0020/code/finalize.sh`.
@@ -93,3 +93,10 @@ Deleted: results/smoke/cap and expert_gate*.json (old, regenerated, here and on 
 
 ## Cleanup (call 5)
 Removed the stale call-4 smoke outputs on gs09 and re-created them (results/smoke/cap, nameprobe, expert_gate*.json, logs); local copies overwritten by the pull. Left on purpose: results/smoke/synthetic and logs (audit).
+
+## PI close (2026-12-12)
+- Verdict: HOLD (audit_1 pass: true, verdict hold, full run verified). Scope (audit): on the prospective 100-episode simulation panel for t2_obj_hmix_unp.pt at rollout seed 9500, the paired first-action switch score decreased from reset in both crossed layouts; ExpertP failed qualification at first and last decisions on both one- and eight-action measures, so prevalence of name steering and its decline stay open.
+- Student switch score (one action; task-bootstrap 95%): reset .750 [.560,.895] / .700 [.460,.905]; first moving replan .285 [.060,.510] / .155 [.030,.345]; first-minus-reset -.465 [-.720,-.205] / -.545 [-.790,-.280]; last pre-close .105 [.025,.220] / .030 [.000,.080] (layout 0 / layout 1). Eight-action measures agree.
+- Not uniform by task: four tasks give all 57/200 first-action switches in layout 0; task 2 gives 19 of 31 in layout 1 (but 0/20 at eight actions); layout 0 task 5 rises 0/20 -> 11/20 from first to last decision.
+- Registered actions: all eight open (expert gate). No C-0025 answer recorded; the measured-score decline is kept as an observation only.
+- Against published work: none comparable (audit `published` empty).

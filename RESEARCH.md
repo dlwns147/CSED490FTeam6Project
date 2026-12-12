@@ -6,7 +6,7 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 - Method in use: BCall (9.5M int8 x4dn3 encoder on Hailo-8L + 12M FiLM flow head on Pi CPU); candidate = paraphrase-trained head t2_ours_para_t (E-0019).
 - Running (user go 12-12, D-013..15: gs09 first, Slurm RTX3090+A5000 <= 4; machine call slots are shared and often full):
   - E-0029 board chain on gs09 (pid 933, done file rt/g379.done; probe prints "end").
-  - E-0020 RUN DONE 09:00 (all rc 0; pulled; finalize COMPLETE): reset name-switch 0.75/0.70 decays to 0.105/0.03 at last pre-close decision; expert gate not qualified in either layout -> every action open. audit_1 (blind Codex) running as helper E-0020/audit1 -> experiments/E-0020/audit_1.md; then close (step 8). gs09 4-5 freed.
+  - E-0020 CLOSED HOLD (see Recent). gs09 0-5 free.
   - E-0027 RUNNING since 08:35 on gs09 6-7 (launch_3 ok, hash e3719f4a): runs E-0027-full-s0/s1 (pids 88311/88342 in dlimp), 180 rollouts; end = "EXIT" line in each log (results/logs, gs09 checkout). Budget guard: cap 8 GPU-h = 4 h wall on 2 GPUs -> if not done by 12:35, end by pid and record the partial panel.
 - Idle by choice (12-12 09:10): gs09 0-5 and Slurm have no gated GPU work (E-0026/E-0030 are human panels); no filler; batch 3 waits for E-0029.
 - Setup done 12-12 07:06: gs09 and Slurm hold identical assets (process/sites.md); stage tars and gs11 fat image removed.
@@ -34,9 +34,9 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 6. E-0023 selector-score reconstruction (audit failed); E-0022 cancelled.
 
 ## Recent
+- 2026-12-12 E-0020 HOLD (audit pass): sim name-switch score reset .75/.70 -> first moving replan .285/.155 -> last pre-close .105/.03; expert reference fails on moving states too, so decline vs state difficulty unresolved; all actions open.
 - 2026-12-12 E-0021 PROMOTE (audit_2 pass): crossed Object, pi0.5 vs BCall named first lift +17 pp [+4,+33], placement +10 [+2,+19]; TurboVLA -5 [-15,0]; C-0026 observed. Name grounding is a real student gap vs the teacher, not a teacher-inherited one.
 - 2026-12-12 E-0024 HOLD (audit pass): sim Robot-init pose penalty 0.00 pp [-10.26, +8.70], 28 cells, 8 vs 8 rescues; mechanism unqualified. E-0028 abandoned (no target-independent heading reference).
-- 2026-12-12 D-011: PI moved from GS11 to the cluster login node; GPUs gs09 + Slurm RTX3090 (<= 8); kit 563c2e4 -> 11ecda5.
 - 2026-12-07 migrated rloop engine -> kit 563c2e4 (engine in reference/engine/, history in archive/engine/).
 - 2026-12-06 user: stop the progress for now; all jobs stopped (E-0029 at 1/210).
 - 2026-12-02 engine spend $147.28 of $200 cap.
