@@ -74,3 +74,5 @@
 {"run_id": "E-0032-eval-C", "event": "submitted", "host": "gs09", "pid": 437211, "note": "evaluation of arm C; end line in work/E-0032/E-0032-eval-C.end on gs09"}
 {"run_id": "E-0032-eval-R", "where": "gs09 GPUs 2,3", "gpus": 2, "gpu_ids": [2, 3], "gpu_type": "?", "log": "/SSD/dl_imp_vla/work/E-0032/E-0032-eval-R.log", "cmd": "bash /SSD/dl_imp_vla/work/E-0032/code/pool.sh /SSD/dl_imp_vla/work/E-0032/eval_R.jobs 2,3 10950 0 4", "code_rev": "uncommitted", "status": "running"}
 {"run_id": "E-0032-eval-R", "event": "submitted", "host": "gs09", "pid": 437467, "note": "evaluation of arm R; end line in work/E-0032/E-0032-eval-R.end on gs09"}
+{"run_id": "E-0032-eval-C", "status": "done", "rc": 0, "start": 1797097525, "end": 1797103021}
+{"run_id": "E-0032-eval-R", "status": "done", "rc": 0, "start": 1797097526, "end": 1797103123}
