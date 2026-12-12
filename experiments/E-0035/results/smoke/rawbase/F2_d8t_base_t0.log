@@ -1,0 +1,13 @@
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+WARNING:robosuite_logs:No private macro file found!
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+WARNING:robosuite_logs:It is recommended to use a private macro file
+[robosuite WARNING] To setup, run: python /SSD/dl_imp_vla/env/lib/python3.11/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)
+WARNING:robosuite_logs:To setup, run: python /SSD/dl_imp_vla/env/lib/python3.11/site-packages/robosuite/scripts/setup_macros.py
+Creating LIBERO envs | suites=['libero_spatial'] | n_envs(per task)=1 | init_states=True
+Restricting to task_ids=[0]
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+Built vec env | suite=libero_spatial | task_id=0 | n_envs=1
+sp 0 0 {'e33': {'t_near15': 30, 'fired': True, 't_ev': 26, 'f2_cm': 0.08, 't_arr0': 1, 'close_t': 39, 'sw_t': None, 'sw_obj': None, 'ok_new': False, 'geom_orig': False, 'zrise': 0.10574648903417505, 'drmin': 0.02021587484130534, 'disp_tgt_mean': 0.0009438923315370751, 'disp_rec_mean': 0.00023254144076822493, 'disp_close': {'tgt': 0.0, 'rec': 0.0}, 'n_dec': 59, 'roff': 0.0, 'tfin': [0.069, 0.2191, 0.9295], 'rfin': [0.0888, 0.2153, 0.9025]}, 'takeover': None, 'retries': 0, 'ep': 0, 'v': 0.0, 'dd': [1, 1, 2, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 2, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1], 'clear': None, 'ok': True, 't_ok': 471, 't_lift': 49, 't': 471, 'acts': 470, 'holds': 1, 'ninf': 59, 'dmin': 0.014745561874582319, 'hyb': None, 'sel': None, 'camth': None} 15
+sp 0 1 {'e33': {'t_near15': 33, 'fired': True, 't_ev': 26, 'f2_cm': 0.08, 't_arr0': 2, 'close_t': 37, 'sw_t': None, 'sw_obj': None, 'ok_new': False, 'geom_orig': False, 'zrise': 0.09425531928452613, 'drmin': 0.031018523768686895, 'disp_tgt_mean': 0.002070435687155763, 'disp_rec_mean': 4.205702099162149e-06, 'disp_close': {'tgt': 0.0, 'rec': 0.0}, 'n_dec': 15, 'roff': 0.0, 'tfin': [0.0899, 0.2136, 0.9137], 'rfin': [0.063, 0.1982, 0.902]}, 'takeover': None, 'retries': 0, 'ep': 1, 'v': 0.0, 'dd': [2, 1, 1, 1, 1, 1, 1, 2, 1, 2, 1, 1, 1, 1, 1], 'clear': None, 'ok': True, 't_ok': 117, 't_lift': 41, 't': 117, 'acts': 115, 'holds': 2, 'ninf': 15, 'dmin': 0.04061674114796596, 'hyb': None, 'sel': None, 'camth': None} 21
+RATE 1.0

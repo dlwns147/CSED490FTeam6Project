@@ -1,0 +1,104 @@
+{
+ "decision": "KILL",
+ "primary_F3_N_minus_base": {
+  "point": -0.5,
+  "lo": -0.5,
+  "hi": -0.5,
+  "n_cells": 2,
+  "n_tasks": 1,
+  "per_task_N": [
+   0.0
+  ],
+  "per_task_base": [
+   0.5
+  ]
+ },
+ "regression_static_N_minus_base": {
+  "point": 0.0,
+  "lo": 0.0,
+  "hi": 0.0,
+  "n_cells": 2,
+  "n_tasks": 1,
+  "per_task_N": [
+   1.0
+  ],
+  "per_task_base": [
+   1.0
+  ]
+ },
+ "rule": {
+  "win": "point>=0.10, lo>0, regression lo>-0.10",
+  "kill": "hi<0.10 or (regression lo<=-0.10 and regression point<0)"
+ },
+ "families": {
+  "F3_v10": {
+   "N_minus_base": {
+    "point": -0.5,
+    "lo": -0.5,
+    "hi": -0.5,
+    "n_cells": 2,
+    "n_tasks": 1,
+    "per_task_N": [
+     0.0
+    ],
+    "per_task_base": [
+     0.5
+    ]
+   },
+   "rate_N": 0.0,
+   "rate_base": 0.5
+  },
+  "F2_d8t": {
+   "N_minus_base": {
+    "point": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n_cells": 2,
+    "n_tasks": 1,
+    "per_task_N": [
+     1.0
+    ],
+    "per_task_base": [
+     1.0
+    ]
+   },
+   "rate_N": 1.0,
+   "rate_base": 1.0
+  },
+  "REG_static": {
+   "N_minus_base": {
+    "point": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n_cells": 2,
+    "n_tasks": 1,
+    "per_task_N": [
+     1.0
+    ],
+    "per_task_base": [
+     1.0
+    ]
+   },
+   "rate_N": 1.0,
+   "rate_base": 1.0,
+   "uncapped": {
+    "rate_N": 1.0,
+    "rate_base": 1.0
+   }
+  }
+ },
+ "missing_cells": {
+  "F3_v10": {
+   "N": [],
+   "base": []
+  },
+  "F2_d8t": {
+   "N": [],
+   "base": []
+  },
+  "REG_static": {
+   "N": [],
+   "base": []
+  }
+ }
+}

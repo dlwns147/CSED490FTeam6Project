@@ -1,4 +1,4 @@
-status: running        # base arm unfinished (lanes e0a-e3b on gs09), see Call 5
+status: done
 
 # Report E-0035
 <!-- Created at the start of the executor call and updated at every milestone; the PI reads only this page. -->
@@ -9,7 +9,7 @@ Prereg revision 1 (prereg.md, 02:08): one paired estimand, F3 v10 N - base succe
 - [x] sanity test: results/smoke/smoke.md (student rollouts, one label per decision exact, 8 concurrent clients on 4 teachers, 30-iteration training with masked sampling)
 - [x] smoke through the analyzer: results/smoke/per_unit.jsonl, verdict_record.json; known-answer and decision cases in results/smoke/known_answer. `scripts/score.py` returns verdict `none` with problems "no predictions block in prereg.md" and "prereg.lock missing" (prereg revision 1 has no predictions block, lock is prereg.r1.lock only): PI side. The registered rule is applied by code/analyze2.py.
 - [x] full run launched: E-0035-chain2 (gs09 dlimp, GPUs 4-7, log /SSD/dl_imp_vla/work/E-0035/out/chain2.log, states in out/state, failure file out/FAILED). Code hash at launch in the jobs.jsonl line.
-- [ ] done: after the chain log shows `EXIT 0` and call 3's base arm is complete (30 jsons), run `bash experiments/E-0035/code/finalize2.sh` (pulls N's jsons and the base jsons, runs analyze2.py, score.py, writes results/finalize.done), then results/verdict_record.json is the registered verdict.
+- [x] done (call 6): after the chain log shows `EXIT 0` and call 3's base arm is complete (30 jsons), run `bash experiments/E-0035/code/finalize2.sh` (pulls N's jsons and the base jsons, runs analyze2.py, score.py, writes results/finalize.done), then results/verdict_record.json is the registered verdict.
 
 ## Against published work
 <!-- PI, at close -->
@@ -26,18 +26,41 @@ Prereg revision 1 (prereg.md, 02:08): one paired estimand, F3 v10 N - base succe
 5. Base arm: call 3, Slurm (results/base/..., raw jsons under /data-store1/leesangjun/dl_imp_vla/ssd/dl_imp_vla/work/E-0035/basefull).
 
 ## Breakdown and outputs
-Pending: the base arm is incomplete (see Call 5), so no verdict and no per-task table yet. `code/finalize2.sh` now also pulls the gs09 base jsons and runs `code/breakdown2.py` -> results/breakdown.md (per task, failure phase, holds, release offset roff, timing per arm x host); analyze2.py -> results/analyze.out, report_tables.md, verdict_record.json, per_unit.jsonl. Smoke-level outputs: results/smoke/.
-Partial timing check (N complete 30 jsons on gs09; base only the 8 Slurm jsons so far, before base-on-gs09 jsons were pulled):
-| cell | arm | host | episodes | plan ms/query | env step ms | share one-step delay (dd=1) | dd=2 |
-|---|---|---|---|---|---|---|---|
-| F3 v10 | N | gs09 | 200 | 26.3 | 22.9 | 0.928 | 0.072 |
-| F3 v10 | base | slurm | 80 | 26.8 | 399.7 | 0.928 | 0.072 |
-| F2 d8t | N | gs09 | 100 | 26.6 | 22.7 | 0.932 | 0.068 |
-| F2 d8t | base | slurm | 20 | 26.6 | 391.1 | 0.923 | 0.077 |
-| static | N | gs09 | 100 | 28.4 | 34.4 | 0.937 | 0.063 |
-| static | base | slurm | 20 | 29.1 | 484.1 | 0.917 | 0.083 |
-Query timing and the delay mix match between base (Slurm) and N (gs09); no dd>=3 anywhere. Mismatch flag: env step wall time per step is ~17x higher on the Slurm base shards (about 400 ms vs 23 ms; the jobs ran on loaded nodes, cause not examined), the wallcap is counted in env steps and the delay dd is drawn per query, so the logged delays agree; the base-on-gs09 shards (GPUs 6/7 shared with call 2's servers) are not yet compared.
-Collection (p1): results/probes/p1.md: 400 episodes (F2 200, F3 200), 31225 queries (prereg estimate about 60k), 248990 recorded states, label wall 4970 s summed.
+Finalize ran (code/finalize2.sh, rc 0; 30 base jsons = 8 Slurm + 22 gs09, 30 N jsons, 0 missing cells). Files: results/analyze.out, report_tables.md, breakdown.md, verdict_record.json, per_unit.jsonl, finalize.done, ../verdict.json.
+`scripts/score.py` -> verdict.json = `none` (no predictions block in prereg.md, prereg.lock missing: known PI-side problem). Registered rule via analyze2.py: **INCONCLUSIVE**.
+- F3 v10 (primary) N - base success@60s: +0.070 [-0.020, +0.160] (200 cells)
+- static regression N - base (220-step cap): +0.010 [+0.000, +0.030] (100 cells)
+- F2 d8t (descriptive) N - base: -0.020 [-0.180, +0.150] (100 cells)
+
+| cell | arm | n | success % | t_ok median s | throughput/min | fail approach | grasp | transport | place |
+|---|---|---|---|---|---|---|---|---|---|
+| F3_v10 | N | 200 | 61.5 | 6.1 | 1.301 | 0 | 0 | 22 | 55 |
+| F3_v10 | base | 200 | 54.5 | 5.8 | 1.022 | 1 | 0 | 27 | 63 |
+| F3_v10 | TV (E-0034) | 100 | 62.0 | 18.4 | 1.059 | 3 | 0 | 15 | 20 |
+| F3_v10 | PI0 | 100 | 68.0 | 6.2 | 1.607 | 0 | 0 | 8 | 24 |
+| F2_d8t | N | 100 | 51.0 | 7.1 | 0.869 | 23 | 4 | 15 | 7 |
+| F2_d8t | base | 100 | 53.0 | 9.3 | 0.910 | 22 | 4 | 15 | 6 |
+
+Per task success N / base (%):
+- F3_v10: t0 65/55, t1 55/60, t2 65/35, t3 65/65, t4 70/45, t5 40/55, t6 85/60, t7 60/55, t8 35/30, t9 75/85. N higher on 6 tasks, equal on 1, lower on 3 (t1, t5, t9); the largest gains (t2 +30, t4 +25, t6 +25) are 20 episodes each, so single-task differences are within noise.
+- F2_d8t: t0 60/70, t1 60/70, t2 60/90, t3 80/20, t4 0/0, t5 10/0, t6 90/80, t7 20/70, t8 80/80, t9 50/50. Gains and losses of 50-60 points cancel (t3 +60, t7 -50, t2 -30); tasks 4 and 5 fail in both arms.
+- REG_static: 100/100 on all tasks except t5 90/90 and t8 100/90.
+Failure phase on F3: failures are in transport and place for both arms (N 22+55 of 77, base 27+63+1 of 91); no grasp failures. On F2 d8t most failures are in approach (N 23, base 22). Holds (mean 1.06, holds>=2 share 0.06) and release offset are the same for the two arms (breakdown.md). Per-task, per-host and phase tables: results/breakdown.md.
+The claim "N > base" holds on F3 only as a point estimate; the interval includes 0. No example transcripts were quoted: per-episode outputs are in results/outputs.jsonl and rawN / rawbase.
+
+### Timing per arm x host (results/breakdown.md)
+| cell | arm | host | episodes | plan ms/query | env step ms | dd=1 | dd=2 | dd>=3 |
+|---|---|---|---|---|---|---|---|---|
+| F3_v10 | N | gs09 | 200 | 26.3 | 22.9 | 0.928 | 0.072 | 0 |
+| F3_v10 | base | gs09 | 120 | 46.6 | 469.2 | 0.926 | 0.074 | 0 |
+| F3_v10 | base | slurm | 80 | 26.8 | 399.7 | 0.928 | 0.072 | 0 |
+| F2_d8t | N | gs09 | 100 | 26.6 | 22.7 | 0.932 | 0.068 | 0 |
+| F2_d8t | base | gs09 | 80 | 44.3 | 460.8 | 0.931 | 0.069 | 0 |
+| F2_d8t | base | slurm | 20 | 26.6 | 391.1 | 0.923 | 0.077 | 0 |
+| REG_static | N | gs09 | 100 | 28.4 | 34.4 | 0.937 | 0.063 | 0 |
+| REG_static | base | gs09 | 80 | 50.0 | 571.2 | 0.944 | 0.056 | 0 |
+| REG_static | base | slurm | 20 | 29.1 | 484.1 | 0.917 | 0.083 | 0 |
+Timing differs for the base arm on gs09: plan ms/query is 44-50 vs 26-29 for N and for base on Slurm (about +70%), and env step ms is about 460 vs 23 for N (about 400 on Slurm). The delay mix (dd=1 / dd=2 shares, no dd>=3) is the same in every arm x host. Success of base by host on F3: Slurm 0.537 (80 eps) vs gs09 0.550 (120 eps); F2: Slurm 0.650 (20) vs gs09 0.500 (80); no host effect is separable from task mix (shards differ in tasks).
 
 ## Deviations from the prereg
 - Static regression: prereg says "standard 220-step cap"; base (call 3) and N both run with wallcap 1200 env steps; analyze2.py scores static success as ok and t_ok <= 220 (and reports uncapped). Does not change the comparison.
@@ -51,7 +74,13 @@ Collection (p1): results/probes/p1.md: 400 episodes (F2 200, F3 200), 31225 quer
 - gs09 GPU memory at launch: E-0032 servers gone; if they return while the chain runs the 8 clients + 4 teachers (about 7.5 GB per teacher GPU plus about 1.5 GB per client) may not fit.
 - The chain takes several hours (collection, 8000-iteration training, 30 eval jobs); nothing waits for it in this call.
 
-## Cleanup
+## Call 6 (finalize)
+- 2026-12-13 · call 6: confirmed no rt_eval_e35 process on gs09 and 30 base jsons (22 gs09 + 8 Slurm); ran code/finalize2.sh (rc 0) -> verdict_record.json INCONCLUSIVE, verdict.json `none` (prereg has no predictions block / lock); filled Breakdown and timing; cleanup. Changed: results/{analyze.out,report_tables.md,breakdown.md,descriptive.json,metrics.json,outputs.jsonl,per_unit.jsonl,finalize.done,score.out,rawN,rawbase,logs,collect_stats.md}, results/logs/base_lanes (lane logs), verdict.json, this report.
+
+## Cleanup (call 6)
+Deleted: gs09 /SSD/dl_imp_vla/work/E-0035 (3.2 GB: out, basefull, code, code4), gs09 turbo_ft/{dagger_r1,dagger_r2,dagger_bcall_Sp,dagger_sp_para} (2.8 GB copies; sources remain on gs11), Slurm store work/E-0035 (24 MB). pi05feat_spatial.npz not present in the Slurm store, nothing to delete. Kept on purpose: gs09 turbo_ft/dagger_dyn35 (3.1 GB, collected dynamic set, ~5000 s of teacher labels, hash in results/logs/dyn_manifest.sha) and ckpt/t2_ours_E35_N.pt (47 MB) for any follow-up; delete at close via process/site_cleanup.sh.
+
+## Cleanup (earlier calls)
 Deleted: gs09 turbo_ft/dagger_dyn35_smoke and ckpt/t2_E35_smoke.pt (smoke leftovers). Kept on purpose: gs09 turbo_ft/dagger_r1, dagger_r2, dagger_bcall_Sp, dagger_sp_para, bcall_text_para.json, spatial_meta.npy (the chain's training reads them; stay until E-0035 closes), work/E-0035/{code,out} (the chain's files), smoke outputs under out/smoke*, results/smoke.
 
 ## Call 3 (base eval, Slurm)

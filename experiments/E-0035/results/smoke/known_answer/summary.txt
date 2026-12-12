@@ -1,0 +1,4 @@
+WIN: decision=WIN F3 N-base +0.180 [+0.050, +0.280] static N-base +0.000 [+0.000, +0.000] missing N cells F3=0
+KILL_null: decision=KILL F3 N-base +0.000 [+0.000, +0.000] static N-base +0.000 [+0.000, +0.000] missing N cells F3=0
+KILL_regression: decision=KILL F3 N-base +0.180 [+0.050, +0.280] static N-base -0.130 [-0.190, -0.080] missing N cells F3=0
+missing_half: decision=KILL F3 N-base -0.210 [-0.430, +0.020] static N-base +0.000 [+0.000, +0.000] missing N cells F3=100

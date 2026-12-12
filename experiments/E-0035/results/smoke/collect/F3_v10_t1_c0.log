@@ -1,0 +1,12 @@
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+WARNING:robosuite_logs:No private macro file found!
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+WARNING:robosuite_logs:It is recommended to use a private macro file
+[robosuite WARNING] To setup, run: python /SSD/dl_imp_vla/env/lib/python3.11/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)
+WARNING:robosuite_logs:To setup, run: python /SSD/dl_imp_vla/env/lib/python3.11/site-packages/robosuite/scripts/setup_macros.py
+Creating LIBERO envs | suites=['libero_spatial'] | n_envs(per task)=1 | init_states=True
+Restricting to task_ids=[1]
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+Built vec env | suite=libero_spatial | task_id=1 | n_envs=1
+sp 1 0 {'e33': {'t_near15': 44, 'fired': None, 't_ev': None, 'f2_cm': 0.0, 't_arr0': 1, 'close_t': 53, 'sw_t': None, 'sw_obj': None, 'ok_new': False, 'geom_orig': False, 'zrise': 0.16550519444606848, 'drmin': 0.027575378600330207, 'disp_tgt_mean': 0.0030725438294487762, 'disp_rec_mean': 0.00557406165188412, 'disp_close': {'tgt': 0.0, 'rec': 0.005525997526462276}, 'n_dec': 14, 'roff': -0.035, 'tfin': [0.075, 0.1826, 0.9217], 'rfin': [0.0463, 0.1696, 0.9025]}, 'takeover': None, 'retries': 0, 'ep': 0, 'v': 0.0, 'dd': [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], 'clear': None, 'ok': True, 't_ok': 107, 't_lift': 65, 't': 107, 'acts': 106, 'holds': 1, 'ninf': 14, 'dmin': 0.02633864834448519, 'hyb': None, 'sel': None, 'camth': None} 39
+RATE 1.0

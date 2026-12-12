@@ -1,0 +1,114 @@
+{
+ "F3_v10|N": {
+  "n": 200,
+  "success": 0.5,
+  "t_ok_median_s": 5.95,
+  "throughput_per_min": 0.8841602687847216,
+  "failure_phases": {
+   "approach": 2,
+   "grasp": 0,
+   "transport": 30,
+   "place": 68,
+   "missing": 0
+  },
+  "fired": 0
+ },
+ "F3_v10|base": {
+  "n": 200,
+  "success": 0.5,
+  "t_ok_median_s": 5.95,
+  "throughput_per_min": 0.8841602687847216,
+  "failure_phases": {
+   "approach": 2,
+   "grasp": 0,
+   "transport": 30,
+   "place": 68,
+   "missing": 0
+  },
+  "fired": 0
+ },
+ "F3_v10|TV": {
+  "n": 100,
+  "success": 0.62,
+  "t_ok_median_s": 18.375,
+  "throughput_per_min": 1.059285836323253,
+  "failure_phases": {
+   "approach": 3,
+   "grasp": 0,
+   "transport": 15,
+   "place": 20,
+   "missing": 0
+  },
+  "fired": 0
+ },
+ "F3_v10|PI0": {
+  "n": 100,
+  "success": 0.68,
+  "t_ok_median_s": 6.15,
+  "throughput_per_min": 1.6072800330910593,
+  "failure_phases": {
+   "approach": 0,
+   "grasp": 0,
+   "transport": 8,
+   "place": 24,
+   "missing": 0
+  },
+  "fired": 0
+ },
+ "F2_d8t|N": {
+  "n": 100,
+  "success": 0.0,
+  "t_ok_median_s": null,
+  "throughput_per_min": 0.0,
+  "failure_phases": {
+   "approach": 0,
+   "grasp": 0,
+   "transport": 0,
+   "place": 0,
+   "missing": 100
+  },
+  "fired": 0
+ },
+ "F2_d8t|base": {
+  "n": 100,
+  "success": 0.0,
+  "t_ok_median_s": null,
+  "throughput_per_min": 0.0,
+  "failure_phases": {
+   "approach": 0,
+   "grasp": 0,
+   "transport": 0,
+   "place": 0,
+   "missing": 100
+  },
+  "fired": 0
+ },
+ "F2_d8t|TV": {
+  "n": 100,
+  "success": 0.49,
+  "t_ok_median_s": 16.1,
+  "throughput_per_min": 0.7475494870132346,
+  "failure_phases": {
+   "approach": 23,
+   "grasp": 3,
+   "transport": 22,
+   "place": 3,
+   "missing": 0
+  },
+  "fired": 100
+ },
+ "F2_d8t|PI0": {
+  "n": 100,
+  "success": 0.5,
+  "t_ok_median_s": 5.75,
+  "throughput_per_min": 0.8467400508044031,
+  "failure_phases": {
+   "approach": 18,
+   "grasp": 5,
+   "transport": 24,
+   "place": 3,
+   "missing": 0
+  },
+  "fired": 100
+ }
+}

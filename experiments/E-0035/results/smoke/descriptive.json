@@ -1,0 +1,86 @@
+{
+ "F3_v10|N": {
+  "n": 2,
+  "success": 0.0,
+  "t_ok_median_s": null,
+  "throughput_per_min": 0.0,
+  "failure_phases": {
+   "approach": 0,
+   "grasp": 0,
+   "transport": 0,
+   "place": 2,
+   "missing": 0
+  },
+  "fired": 0
+ },
+ "F3_v10|base": {
+  "n": 2,
+  "success": 0.5,
+  "t_ok_median_s": 18.05,
+  "throughput_per_min": 0.76873798846893,
+  "failure_phases": {
+   "approach": 0,
+   "grasp": 0,
+   "transport": 0,
+   "place": 1,
+   "missing": 0
+  },
+  "fired": 0
+ },
+ "F2_d8t|N": {
+  "n": 2,
+  "success": 1.0,
+  "t_ok_median_s": 9.575,
+  "throughput_per_min": 6.266318537859007,
+  "failure_phases": {
+   "approach": 0,
+   "grasp": 0,
+   "transport": 0,
+   "place": 0,
+   "missing": 0
+  },
+  "fired": 2
+ },
+ "F2_d8t|base": {
+  "n": 2,
+  "success": 1.0,
+  "t_ok_median_s": 14.700000000000001,
+  "throughput_per_min": 4.081632653061224,
+  "failure_phases": {
+   "approach": 0,
+   "grasp": 0,
+   "transport": 0,
+   "place": 0,
+   "missing": 0
+  },
+  "fired": 2
+ },
+ "F2_d8t|TV": {
+  "n": 2,
+  "success": 1.0,
+  "t_ok_median_s": 15.05,
+  "throughput_per_min": 3.9867109634551494,
+  "failure_phases": {
+   "approach": 0,
+   "grasp": 0,
+   "transport": 0,
+   "place": 0,
+   "missing": 0
+  },
+  "fired": 2
+ },
+ "F2_d8t|PI0": {
+  "n": 2,
+  "success": 1.0,
+  "t_ok_median_s": 24.400000000000002,
+  "throughput_per_min": 2.459016393442623,
+  "failure_phases": {
+   "approach": 0,
+   "grasp": 0,
+   "transport": 0,
+   "place": 0,
+   "missing": 0
+  },
+  "fired": 2
+ }
+}

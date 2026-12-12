@@ -1,0 +1,15 @@
+START 1797098542 46b9340cfd1f GPUS=4,5,6,7
+[18:02:22] collect_start
+servers ready 4
+80 jobs -> /SSD/dl_imp_vla/work/E-0035/out/collect.jobs
+stopped
+collect npz 80 of 80
+[18:41:46] collect_done
+[18:41:46] train_start
+[18:45:10] train_done
+20 jobs -> /SSD/dl_imp_vla/work/E-0035/out/eval.jobs
+10 jobs -> /SSD/dl_imp_vla/work/E-0035/out/reg.jobs
+[18:45:10] eval_start
+NJSON 30 of 30
+[19:01:53] eval_done
+EXIT 0 1797102113

@@ -1,0 +1,11 @@
+features ours (52970, 2, 49, 64)
+/SSD/dl_imp_vla/env/lib/python3.11/site-packages/open_clip/factory.py:555: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+hist_fix check passed: every history is the same file+episode and, when not itself, exactly the previous frame; 1805 of 427455
+E35 labelled rows in group 31225 of 248990
+group_w /SSD/dl_imp_vla/turbo_ft/dagger_dyn35/*.npz 0.5 group files 80 other frames 178465 early_w in group 0 0.0
+dagger frames 427455
+initialised from t2_ours_para_t.pt
+0 0.0969 val L1 0.1273 0
+7999 0.073 val L1 0.1191 184
+saved t2_ours_E35_N.pt

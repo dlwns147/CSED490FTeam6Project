@@ -1,0 +1,23 @@
+| family | task | files | episodes | student successes | recorded states | labelled states (= queries) | label wall s |
+|---|---|---|---|---|---|---|---|
+| F2 | 0 | 1 | 1 | 1 | 316 | 40 | 36 |
+| F2 | 1 | 1 | 1 | 1 | 142 | 18 | 34 |
+| F2 | 2 | 1 | 1 | 0 | 1200 | 150 | 57 |
+| F2 | 3 | 1 | 1 | 0 | 1200 | 150 | 53 |
+| F3 | 0 | 1 | 1 | 1 | 78 | 10 | 32 |
+| F3 | 1 | 1 | 1 | 1 | 107 | 14 | 32 |
+| F3 | 2 | 1 | 1 | 0 | 1200 | 150 | 52 |
+| F3 | 3 | 1 | 1 | 1 | 162 | 21 | 35 |
+| F2 total | all | 4 | 4 | 2 | 2858 | 358 | 180 |
+| F3 total | all | 4 | 4 | 3 | 1547 | 195 | 151 |
+hist_fix check passed: every history is the same file+episode and, when not itself, exactly the previous frame; 1413 of 182870
+E35 labelled rows in group 553 of 4405
+group_w /SSD/dl_imp_vla/turbo_ft/dagger_dyn35_smoke/*.npz 0.5 group files 8 other frames 178465 early_w in group 0 0.0
+dagger frames 182870
+initialised from t2_ours_para_t.pt
+0 0.0822 val L1 0.1291 0
+29 0.089 val L1 0.1252 1
+saved t2_E35_smoke.pt
+E35 labelled rows in group 553 of 4405
+group_w /SSD/dl_imp_vla/turbo_ft/dagger_dyn35_smoke/*.npz 0.5 group files 8 other frames 178465 early_w in group 0 0.0
+saved t2_E35_smoke.pt

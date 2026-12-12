@@ -1,0 +1,12 @@
+{"ran_on": "sim", "metric": "success_60s", "group": "F3_v10|base", "unit": "F3_v10_t0_i0", "value": 1.0, "by": {"family": "F3", "setting": "v10", "arm": "base", "task": "0", "init": "0", "phase": "None"}}
+{"ran_on": "sim", "metric": "success_60s", "group": "F3_v10|base", "unit": "F3_v10_t0_i1", "value": 0.0, "by": {"family": "F3", "setting": "v10", "arm": "base", "task": "0", "init": "1", "phase": "place"}}
+{"ran_on": "sim", "metric": "success_60s", "group": "F3_v10|N", "unit": "F3_v10_t0_i0", "value": 0.0, "by": {"family": "F3", "setting": "v10", "arm": "N", "task": "0", "init": "0", "phase": "place"}}
+{"ran_on": "sim", "metric": "success_60s", "group": "F3_v10|N", "unit": "F3_v10_t0_i1", "value": 0.0, "by": {"family": "F3", "setting": "v10", "arm": "N", "task": "0", "init": "1", "phase": "place"}}
+{"ran_on": "sim", "metric": "success_60s", "group": "F2_d8t|base", "unit": "F2_d8t_t0_i5", "value": 1.0, "by": {"family": "F2", "setting": "d8t", "arm": "base", "task": "0", "init": "5", "phase": "None"}}
+{"ran_on": "sim", "metric": "success_60s", "group": "F2_d8t|base", "unit": "F2_d8t_t0_i6", "value": 1.0, "by": {"family": "F2", "setting": "d8t", "arm": "base", "task": "0", "init": "6", "phase": "None"}}
+{"ran_on": "sim", "metric": "success_60s", "group": "F2_d8t|N", "unit": "F2_d8t_t0_i5", "value": 1.0, "by": {"family": "F2", "setting": "d8t", "arm": "N", "task": "0", "init": "5", "phase": "None"}}
+{"ran_on": "sim", "metric": "success_60s", "group": "F2_d8t|N", "unit": "F2_d8t_t0_i6", "value": 1.0, "by": {"family": "F2", "setting": "d8t", "arm": "N", "task": "0", "init": "6", "phase": "None"}}
+{"ran_on": "sim", "metric": "success_static_220", "group": "REG_static|base", "unit": "REG_static_t0_i0", "value": 1.0, "by": {"family": "REG", "setting": "static", "arm": "base", "task": "0", "init": "0", "phase": "None"}}
+{"ran_on": "sim", "metric": "success_static_220", "group": "REG_static|base", "unit": "REG_static_t0_i1", "value": 1.0, "by": {"family": "REG", "setting": "static", "arm": "base", "task": "0", "init": "1", "phase": "None"}}
+{"ran_on": "sim", "metric": "success_static_220", "group": "REG_static|N", "unit": "REG_static_t0_i0", "value": 1.0, "by": {"family": "REG", "setting": "static", "arm": "N", "task": "0", "init": "0", "phase": "None"}}
+{"ran_on": "sim", "metric": "success_static_220", "group": "REG_static|N", "unit": "REG_static_t0_i1", "value": 1.0, "by": {"family": "REG", "setting": "static", "arm": "N", "task": "0", "init": "1", "phase": "None"}}
