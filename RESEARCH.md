@@ -8,7 +8,6 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 - Tracks (G-5/G-6, user 12-12 19:40): course project, aim = runs well on the board. Project track (known-method transfers, no novelty gate) gets GPUs first; research track (scout / gates) continues.
 - 22:10 E-0032: Slurm teacher start fixed (n40 bad node, Triton libcuda, feat npz); pool-slurmf (Slurm 4) + gs09 pool/base eval running (gs09 parallelism 16 -> 8); old chain stopped; exec_5 writes chain2 helper + smoke items. E-0031 round 2 board passes running on gs09 (next: code/r2_pull.sh).
 - Running (D-013..17):
-  - G-4 batches 3-5 closed 0 adopted (batch 5: K1 stopped on board precision, K2 dropped as RoG-DAgger transplant). Q-005 to the user: board precision cap (A raise cap, B sim-primary + board for >=15 pp, C Plus variants as clusters); PI default B+C.
   - E-0031 round 1 done: board 97.8 -> 10.9 s/episode (8 parallel sim clients + lazy render + threaded Pi server, rt_gate/*31*), Pi noise seeded, sim determinism 20/20; Pi head 32 -> 27 ms unexplained (1-step delay share 0.70 -> 0.93): every board comparison runs all arms on one chain. Round 2 (exec_2): head-time cause, GPU EGL render, persistent env.
   - E-0032 (project track): LIBERO-10 BCall head (board 62.9, pi0.5 81.0) + pi0.5 labels + recovery segments; rev 1 after exec_1 caught a Spatial-head base; rev 3 locked (D-PI-261212-3). Base eval running gs09 4-7 (E-0032-base-eval); exec_3 collects pool + recovery (rev 3 trigger) on gs09 0-3 + Slurm 4, trains C/R, analyze.py.
 - Sim-first (D-017); ad-hoc short board checks allowed when they speed iteration (D-018). Idle by choice: gs09 0-7, Slurm 0/4. Batch 7 (scouts/261212-1745-G4b7, T-2): K1 projection vs paraphrase training: REJECT strong x2 -> re-gate 2 REJECT -> batch 7 closed, 0 adopted. Batch 8 (LIBERO-10 / moving) 0 candidates (TILDE answers on-policy distillation). Batches 1-8 dry -> Q-006 answered by G-5/G-6.
@@ -28,11 +27,8 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 
 ## Queue
 (best first; preregs exist and are locked unless noted)
-0. Project track: E-0032 LIBERO-10 recovery distillation (running). Research track: G-4 batches 1-8 closed 0 adopted (scouts/261212-*/dispositions.md).
-1. E-0029 paraphrase head, all 7 families x 210 cells, board (retention without losses).
+0. Next: E-0033 design (G-7 Pi-advantage dynamic tasks). Project track: E-0032 LIBERO-10 recovery distillation (running). Research track: G-4 batches 1-8 closed 0 adopted (scouts/261212-*/dispositions.md).
 2. E-0025 HOLD: 3 Pi repeats, Language-minus-Robot-init 0/+1/+4 (mean +1.67 [-3.50, 6.84]); Robot-init flips more (10-17% vs 3-10%).
-4. E-0020 moving-state name replay; E-0021 π0.5/TurboVLA crossed-object baselines.
-5. E-0027/E-0028 teacher overlap + first-chunk comparison on Robot-init; E-0026/E-0030 reader panels (C-0029).
 
 ## Recent
 - 2026-12-12 E-0029 PROMOTE (audit pass): board paraphrase head 187/210 vs g339 BCall 172/210, +7.14 [+2.86,+11.90]; Language +7 only resolved family; post-lift failures 33->15; now the method in use. C-0053.
