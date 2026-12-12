@@ -4,3 +4,15 @@
 {"run_id": "E-0033-screen-first", "where": "gs09 dlimp", "gpus": 4, "gpu_ids": "4,5,6,7", "gpu_type": "RTX 3090", "log": "/SSD/dl_imp_vla/work/E-0033/out/full_first.log (gs09)", "cmd": "code/run_screen.sh full_first first", "code_rev": "bc07fb214ee2b036", "status": "running", "host": "gs09"}
 {"run_id": "E-0033-screen-first", "event": "submitted", "host": "gs09", "note": "detached docker exec in dlimp; pid not recorded, end = EXIT line in the log"}
 {"run_id": "E-0033-screen-first", "status": "done", "rc": 0, "start": 1797084587, "end": 1797086198}
+{"run_id": "E-0033-pilot", "where": "gs09 dlimp", "gpus": 4, "gpu_ids": "4,5,6,7", "gpu_type": "RTX 3090", "log": "/SSD/dl_imp_vla/work/E-0033/out/pilot.log (gs09)", "cmd": "code/pilot.sh", "code_rev": "74be06ac57426f88", "status": "running", "host": "gs09"}
+{"run_id": "E-0033-pilot", "event": "submitted", "host": "gs09", "note": "detached docker exec; end = EXIT line in log"}
+{"run_id": "E-0033-smoke2", "where": "gs09 dlimp", "gpus": 4, "gpu_ids": "4,5,6,7", "gpu_type": "RTX 3090", "log": "/SSD/dl_imp_vla/work/E-0033/out/smoke2.log (gs09)", "cmd": "code/run_screen2.sh smoke2 26 --smoke", "code_rev": "95437bbab8cd4f0d", "status": "running", "host": "gs09"}
+{"run_id": "E-0033-smoke2", "event": "submitted", "host": "gs09"}
+{"run_id": "E-0033-smoke2", "status": "failed", "rc": 3, "note": "killed by executor: TurboVLA ckpt + BERT missing on gs09; downloaded from HF, relaunched as smoke2b"}
+{"run_id": "E-0033-smoke2b", "where": "gs09 dlimp", "gpus": 4, "gpu_ids": "4,5,6,7", "gpu_type": "RTX 3090", "log": "/SSD/dl_imp_vla/work/E-0033/out/smoke2b.log (gs09)", "cmd": "code/run_screen2.sh smoke2b 26 --smoke", "code_rev": "95437bbab8cd4f0d", "status": "running", "host": "gs09"}
+{"run_id": "E-0033-smoke2b", "event": "submitted", "host": "gs09"}
+{"run_id": "E-0033-smoke2b", "status": "done", "rc": 0, "start": 1797087262, "end": 1797087392}
+{"run_id": "E-0033-pilot", "status": "done", "rc": 0, "start": 1797086372, "end": 1797086438}
+{"run_id": "E-0033-screen-c2", "where": "gs09 dlimp", "gpus": 4, "gpu_ids": "4,5,6,7", "gpu_type": "RTX 3090", "log": "/SSD/dl_imp_vla/work/E-0033/out/full_c2.log (gs09)", "cmd": "code/run_screen2.sh full_c2 26", "code_rev": "554ea5d4135c321e", "status": "running", "host": "gs09"}
+{"run_id": "E-0033-screen-c2", "event": "submitted", "host": "gs09", "note": "detached docker exec; end = EXIT line in the log"}
+{"run_id": "E-0033-screen-c2", "status": "done", "rc": 0, "start": 1797087427, "end": 1797088570}

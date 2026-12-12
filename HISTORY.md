@@ -1,13 +1,14 @@
 # project — history
 
-Updated 2026-12-12 20:54 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-13 00:19 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 32 · closed 8 (abandoned 1, done 1, hold 4, promote 2) · running jobs 7 · measured GPU-h 33.6 · claims 54 · graveyard 14 · open decisions 4
+Experiments 33 · closed 9 (abandoned 1, done 1, hold 5, promote 2) · running jobs 9 · measured GPU-h 37.9 · claims 54 · graveyard 14 · open decisions 5
 
 ## Decisions (newest first)
 
 | Date | Experiment | Outcome | Computed / auditor | Note |
 |---|---|---|---|---|
+| 2026-12-13T00:35 | [E-0033](experiments/E-0033/) | **hold** | none /  | project track screen: without a deadline stop-and-think 1.2 s matches or beats our 50 ms on F2/F3 (F2 d8t L0-SAT -22 [-36,-8]); with a 20 s deadline ours leads… |
 | 2026-12-12T21:00 | [E-0031](experiments/E-0031/) | **done** | none /  | infra: board chain 97.8 -> 10.9 s/episode (8.9x: 8 parallel sim clients + lazy render + threaded Pi server); seeded Pi noise; A1 sim determinism 20/20 max diff… |
 | 2026-12-12T19:20 | [E-0025](experiments/E-0025/) | **hold** | none / hold | three fresh Pi repeats: Language-minus-Robot-init 0/+1/+4, mean +1.67 [-3.50,+6.84]; reversal Language 3-10%, Robot-init 10-17%; audit_2 sim finding withdrawn … |
 | 2026-12-12T11:55 | [E-0029](experiments/E-0029/) | **promote** | improved / promote | board: paraphrase head 187/210 vs g339 BCall 172/210, +7.14 [+2.86,+11.90]; Language +7 only resolved family; post-lift failures 33->15; p95 latency 88 vs 123 … |
@@ -27,7 +28,7 @@ Experiments 32 · closed 8 (abandoned 1, done 1, hold 4, promote 2) · running j
 
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
-| [E-0032](experiments/E-0032/) | E-0032 — LIBERO-10: on-policy distillation with teacher recovery for … |  |  | ✓ | ✓ | running | – | – | 10 (5 running) |
+| [E-0032](experiments/E-0032/) | E-0032 — LIBERO-10: on-policy distillation with teacher recovery for … |  |  | ✓ | ✓ | running | – | – | 13 (3 running) |
 | [E-0030](experiments/E-0030/) | Preregistration — Blinded human text-only command recovery | (question) On held-out paraphrases, can blinded human reade… |  | – | ✓ | – | – | – | 0 |
 | [E-0026](experiments/E-0026/) | Preregistration — Image-assisted reader panel on ambiguous subset (E-… | (metrics) delta_U_image_minus_U_fresh_text, fraction_resolv… |  | – | ✓ | – | – | – | 0 |
 | [E-0023](experiments/E-0023/) | Preregistration — Reconstruct historical selector scores | (question) Did a traceable mismatch in the source command, … |  | – | ✓ | – | – | ? | 9 |
@@ -171,7 +172,8 @@ Last 30 batches: 2 gate verdicts, 0 PASS, 0 candidates the two gates split on, 0
 
 | ID | Title | Outcome | Verdict | Audit | GPU-h |
 |---|---|---|---|---|---|
-| [E-0032](experiments/E-0032/) | E-0032 — LIBERO-10: on-policy distillation with teacher recovery for the 12M Pi… | – | – | – | 0.00 |
+| [E-0033](experiments/E-0033/) | E-0033 — Which hard tasks make on-board speed count? (dynamic-task screen; proj… | hold | – | – | 3.28 |
+| [E-0032](experiments/E-0032/) | E-0032 — LIBERO-10: on-policy distillation with teacher recovery for the 12M Pi… | – | – | – | 1.00 |
 | [E-0031](experiments/E-0031/) | E-0031 — Board throughput and seed determinism (infrastructure; user directives… | done | – | – | 0.00 |
 | [E-0030](experiments/E-0030/) | Preregistration — Blinded human text-only command recovery | – | – | – | 0.00 |
 | [E-0029](experiments/E-0029/) | Preregistration — E-0029: does the paraphrase-trained head (E-0019) keep its ga… | promote | – | pass (promote) | 0.01 |
