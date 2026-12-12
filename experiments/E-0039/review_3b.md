@@ -1,0 +1,4 @@
+```fix_check
+- {issue: 1, status: closed, clause: "Measured in probe p2 (12 executions, per-plan logs): request ticks 8k and applied ticks 8k+2 identical for HEF and float in every (cell, pair) over the common prefix.", enforcement: "A verdict (WIN, KILL or inconclusive) is issued only when all 420 scene-pairs pass this check, so no V_hat contribution can come from a timing difference.", counterexample: "The Robot_t432 pair 1 replay directly verified matched application ticks through HEF success. Ten same-sign repeat discrepancies can still yield V_hat = 0.0454, but a scored pair with mismatched application ticks blocks the verdict pending rerun."}
+ok_to_lock: true
+```
