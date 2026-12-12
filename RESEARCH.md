@@ -7,7 +7,7 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 - Focus G-7 (D2): dynamic tasks vs pi0.5 / TurboVLA at deployment timing. E-0033/E-0034 HOLD: speed alone does not win; our head loses on F3 placing (34/54 failures in place phase). Tracks G-5/G-6: project track gets GPUs first.
 - 05:05 E-0035 (rev 1, unreviewed; DAgger pi0.5 labels on F2/F3): N trained + evaluated (gs09 chain2 EXIT 0); base shards on Slurm + gs09 6-7 finishing -> next call runs code/finalize2.sh (analyze2.py), must report delay share per arm x host first; then review 2 / audit. Deviations: dyn weight 0.5, static scored at 220 steps.
 - 05:05 E-0036 (project, VREgo release-commit vs E8, F3 200 cells, gs09 0-3): review_1 (sol, pid 790739) + exec_1 build/smoke (pid 794894) in parallel -> fix round, lock, full run.
-- 05:05 Batch 9 K1 (release postponement, research): Codex REJECT moderate -> repair_1 (Claude scout, pid 789815) -> re-gate (last repair).
+- 05:05 Batch 9 K1: repair_1 -> Split-Clock Release (scheduled release + fresh arm) vs whole-chunk commit vs committed-arm-only, 400 F3 cells; Codex re-gate (last repair) running. If adopted, its arms extend E-0036 (same runner).
 - 04:55 E-0032 CLOSED hold (audit pass): base 58.1, C 60.0, R 58.1; R-C -1.9 [-10.7,+7.1].
 - E-0031 round 2 done: screening chain GPU render + persistent workers 2.2 s/ep (chunks differ from CPU render); reference CPU 8-client 10.9 s/ep; timing claims on the single-client chain.
 - Kit 902554e (components D1-D3 in CHARTER 1.1). Codex window 33% of 7 d, full in ~41 h at this rate, resets 12-19 (told user 05:00).
