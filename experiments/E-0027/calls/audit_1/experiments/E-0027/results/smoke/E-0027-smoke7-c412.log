@@ -1,0 +1,10 @@
+START 1797029866 46b9340cfd1f GPUS=6
+[22:58:58] server ready port 10760 cuda:6 (71s)
+[23:02:34]   nom t412 n0: ok 216s
+[23:05:17]   pert t412 n2: ok 379s
+[23:07:44]   nom t412 n2: ok 526s
+[23:10:09]   nom t412 n1: ok 671s
+[23:11:20]   pert t412 n0: ok 743s
+[23:14:18]   pert t412 n1: ok 921s
+[23:14:19] done 6 jobs, 0 failed []
+EXIT 0 1797030859

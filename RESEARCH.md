@@ -7,7 +7,7 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 - Running (user go 12-12, D-013..15: gs09 first, Slurm RTX3090+A5000 <= 4; machine call slots are shared and often full):
   - E-0029 board chain on gs09 (pid 933, done file rt/g379.done; probe prints "end").
   - E-0020 CLOSED HOLD (see Recent). gs09 0-5 free.
-  - E-0027 RUNNING since 08:35 on gs09 6-7 (launch_3 ok, hash e3719f4a): runs E-0027-full-s0/s1 (pids 88311/88342 in dlimp), 180 rollouts; end = "EXIT" line in each log (results/logs, gs09 checkout). Budget guard: cap 8 GPU-h = 4 h wall on 2 GPUs -> if not done by 12:35, end by pid and record the partial panel.
+  - E-0027 RUN DONE 11:14 (both rc 0, 4.8 GPU-h; finalize ok, 28 cells, 431/432 unverified -> correlation deferred): teacher pi0.5 nominal failure rate .39 [.15,.58]; on BCall's 8 board failures .375 [.25,.50]; perturbed success .75 vs .88 by BCall status. audit_1 running (helper E-0027/audit1 -> audit_1.md); then close. gs09 0-7 free.
 - Idle by choice (12-12 09:10): gs09 0-5 and Slurm have no gated GPU work (E-0026/E-0030 are human panels); no filler; batch 3 waits for E-0029.
 - Setup done 12-12 07:06: gs09 and Slurm hold identical assets (process/sites.md); stage tars and gs11 fat image removed.
 - Records owed: E-0025 blocked -> board after E-0029. Kit 39a5eb1 applied 12-12 06:25 (slots cap 16/8 per project, cost.py, method-contest gate rules); Codex window 76% at 09:20, +2.5%/h -> full in ~10 h (Codex only for E-0027 audit until reset), resets 12-16 04:30: ration Codex to launch checks and audits of running work; no new scout batch until E-0029 ends (its baseline is the batch's new input).

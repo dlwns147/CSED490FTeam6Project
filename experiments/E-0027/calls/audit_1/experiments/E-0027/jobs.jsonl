@@ -1,0 +1,36 @@
+{"run_id": "E-0027-smoke2", "exp": "E-0027", "event": "launch", "launched": "2026-12-12T06:24:35+09:00", "where": "ssh:gs02-gs09", "gpus": 1, "gpu_ids": "7", "gpu_type": "RTX3090", "log": "experiments/E-0027/results/smoke/smoke.log", "cmd": "bash experiments/E-0027/code/smoke_run.sh", "code_rev": "exec_2", "status": "running"}
+{"run_id": "E-0027-smoke2", "event": "submitted", "pid": 26541, "host": "gs09"}
+{"run_id": "E-0027-smoke2", "event": "end", "status": "failed", "rc": 1, "by": "executor", "from": "log: CUDA_VISIBLE_DEVICES=7 made cuda:7 invalid"}
+{"run_id": "E-0027-smoke3", "exp": "E-0027", "event": "launch", "supersedes": "E-0027-smoke2", "launched": "2026-12-12T06:24:48+09:00", "where": "ssh:gs02-gs09", "host": "gs09", "gpus": 1, "gpu_ids": "7", "gpu_type": "RTX3090", "log": "experiments/E-0027/results/smoke/smoke.log", "cmd": "bash experiments/E-0027/code/smoke_run.sh", "code_rev": "exec_2", "status": "running"}
+{"run_id": "E-0027-smoke3", "event": "end", "status": "failed", "rc": 1, "by": "executor", "from": "log: missing turbo_ft/pi05feat_spatial.npz in serve_pi05.py"}
+{"run_id": "E-0027-smoke4", "exp": "E-0027", "event": "launch", "supersedes": "E-0027-smoke3", "launched": "2026-12-12T06:28:41+09:00", "where": "ssh:gs02-gs09", "host": "gs09", "gpus": 1, "gpu_ids": "7", "gpu_type": "RTX3090", "log": "experiments/E-0027/results/smoke/smoke.log", "cmd": "bash experiments/E-0027/code/smoke_run.sh", "code_rev": "exec_2b", "status": "running"}
+{"run_id": "E-0027-smoke4", "event": "end", "status": "done", "rc": 0, "start": 1797024522, "end": 1797026402, "from": "log"}
+{"run_id": "E-0027-smoke-repro", "exp": "E-0027", "event": "launch", "launched": "2026-12-12T07:00:06+09:00", "where": "ssh:gs02-gs09", "host": "gs09", "gpus": 1, "gpu_ids": "7", "gpu_type": "RTX3090", "log": "experiments/E-0027/results/smoke/repro.log", "cmd": "bash experiments/E-0027/code/repro_run.sh", "code_rev": "exec_2c", "status": "running"}
+{"run_id": "E-0027-smoke-repro", "event": "submitted", "pid": 47535, "host": "gs09"}
+{"run_id": "E-0027-smoke-repro", "event": "end", "status": "done", "rc": 0, "start": 1797026409, "end": 1797026785, "from": "log"}
+{"run_id": "E-0027-smoke5-c412", "exp": "E-0027", "event": "launch", "launched": "2026-12-12T07:14:37+09:00", "where": "ssh:gs02-gs09", "host": "gs09", "gpus": 1, "gpu_ids": "6", "gpu_type": "RTX3090", "log": "experiments/E-0027/results/smoke/E-0027-smoke5-c412.log", "cmd": "smoke_run.sh 6 10760 412", "code_rev": "f2510d3+exec_4", "status": "running"}
+{"run_id": "E-0027-smoke5-c412", "event": "submitted", "pid": 52376, "host": "gs09"}
+{"run_id": "E-0027-smoke5-c270", "exp": "E-0027", "event": "launch", "launched": "2026-12-12T07:14:41+09:00", "where": "ssh:gs02-gs09", "host": "gs09", "gpus": 1, "gpu_ids": "7", "gpu_type": "RTX3090", "log": "experiments/E-0027/results/smoke/E-0027-smoke5-c270.log", "cmd": "smoke_run.sh 7 10761 270", "code_rev": "f2510d3+exec_4", "status": "running"}
+{"run_id": "E-0027-smoke5-c270", "event": "submitted", "pid": 52446, "host": "gs09"}
+{"run_id": "E-0027-smoke5-c412", "event": "note", "note": "superseded: stale old-smoke rollouts on gs09 were skipped by resume; rerun as smoke6"}
+{"run_id": "E-0027-smoke6-c412", "exp": "E-0027", "event": "launch", "supersedes": "E-0027-smoke5-c412", "launched": "2026-12-12T07:19:21+09:00", "where": "ssh:gs02-gs09", "host": "gs09", "gpus": 1, "gpu_ids": "6", "gpu_type": "RTX3090", "log": "experiments/E-0027/results/smoke/E-0027-smoke6-c412.log", "cmd": "smoke_run.sh 6 10760 412", "code_rev": "f2510d3+exec_4", "status": "running"}
+{"run_id": "E-0027-smoke6-c412", "event": "submitted", "pid": 55031, "host": "gs09"}
+{"run_id": "E-0027-smoke6-c270", "exp": "E-0027", "event": "launch", "supersedes": "E-0027-smoke5-c270", "launched": "2026-12-12T07:19:25+09:00", "where": "ssh:gs02-gs09", "host": "gs09", "gpus": 1, "gpu_ids": "7", "gpu_type": "RTX3090", "log": "experiments/E-0027/results/smoke/E-0027-smoke6-c270.log", "cmd": "smoke_run.sh 7 10761 270", "code_rev": "f2510d3+exec_4", "status": "running"}
+{"run_id": "E-0027-smoke6-c270", "event": "submitted", "pid": 55102, "host": "gs09"}
+{"run_id": "E-0027-smoke6-c412", "event": "end", "status": "done", "rc": 0, "end": 1797028502, "from": "log"}
+{"run_id": "E-0027-smoke6-c270", "event": "end", "status": "done", "rc": 0, "end": 1797028227, "from": "log"}
+{"run_id": "E-0027-smoke7-c412", "exp": "E-0027", "event": "launch", "launched": "2026-12-12T07:57:43+09:00", "where": "ssh:gs02-gs09", "host": "gs09", "gpus": 1, "gpu_ids": "6", "gpu_type": "RTX3090", "log": "experiments/E-0027/results/smoke/E-0027-smoke7-c412.log", "cmd": "smoke_run.sh 6 10760 412", "code_rev": "exec_5", "status": "running"}
+{"run_id": "E-0027-smoke7-c270", "exp": "E-0027", "event": "launch", "launched": "2026-12-12T07:57:43+09:00", "where": "ssh:gs02-gs09", "host": "gs09", "gpus": 1, "gpu_ids": "7", "gpu_type": "RTX3090", "log": "experiments/E-0027/results/smoke/E-0027-smoke7-c270.log", "cmd": "smoke_run.sh 7 10761 270", "code_rev": "exec_5", "status": "running"}
+{"run_id": "E-0027-smoke7r-c412", "exp": "E-0027", "event": "launch", "launched": "2026-12-12T07:57:43+09:00", "where": "ssh:gs02-gs09", "host": "gs09", "gpus": 1, "gpu_ids": "7", "gpu_type": "RTX3090", "log": "experiments/E-0027/results/smoke/E-0027-smoke7r-c412.log", "cmd": "smoke_run_r.sh 7 10762 412 (after smoke7-c270)", "code_rev": "exec_5", "status": "running"}
+{"run_id": "E-0027-smoke7r-c412", "event": "submitted", "host": "gs09"}
+{"run_id": "E-0027-smoke7-c270", "status": "done", "rc": 0, "from": "gs09 log"}
+{"run_id": "E-0027-smoke7-c412", "status": "done", "rc": 0, "from": "gs09 log"}
+{"run_id": "E-0027-smoke7r-c412", "status": "done", "rc": 0, "from": "gs09 log"}
+{"run_id": "E-0027-full-s0", "exp": "E-0027", "event": "launch", "launched": "2026-12-12T08:34:50+09:00", "where": "ssh:gs02-gs09", "host": "gs09", "gpus": 1, "gpu_ids": "6", "gpu_type": "RTX3090", "log": "experiments/E-0027/results/logs/E-0027-full-s0.log", "cmd": "run_teacher.py --gpu 6 --port 10750 --shard 0/2 --par 6", "code_rev": "e3719f4a432d", "status": "running"}
+{"run_id": "E-0027-full-s0", "event": "submitted", "pid": 88311, "host": "gs09"}
+{"run_id": "E-0027-full-s1", "exp": "E-0027", "event": "launch", "launched": "2026-12-12T08:34:56+09:00", "where": "ssh:gs02-gs09", "host": "gs09", "gpus": 1, "gpu_ids": "7", "gpu_type": "RTX3090", "log": "experiments/E-0027/results/logs/E-0027-full-s1.log", "cmd": "run_teacher.py --gpu 7 --port 10751 --shard 1/2 --par 6", "code_rev": "e3719f4a432d", "status": "running"}
+{"run_id": "E-0027-full-s1", "event": "submitted", "pid": 88342, "host": "gs09"}
+{"run_id": "E-0027-smoke5-c412", "status": "cancelled", "rc": -1, "note": "superseded by smoke6 (stale rollouts); no end recorded"}
+{"run_id": "E-0027-smoke5-c270", "status": "cancelled", "rc": -1, "note": "superseded by smoke6 (stale rollouts); no end recorded"}
+{"run_id": "E-0027-full-s0", "status": "done", "rc": 0, "start": 1797032091, "end": 1797041150, "gpu_h": 2.52}
+{"run_id": "E-0027-full-s1", "status": "done", "rc": 0, "start": 1797032096, "end": 1797040447, "gpu_h": 2.32}

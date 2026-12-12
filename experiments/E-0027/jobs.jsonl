@@ -30,3 +30,7 @@
 {"run_id": "E-0027-full-s0", "event": "submitted", "pid": 88311, "host": "gs09"}
 {"run_id": "E-0027-full-s1", "exp": "E-0027", "event": "launch", "launched": "2026-12-12T08:34:56+09:00", "where": "ssh:gs02-gs09", "host": "gs09", "gpus": 1, "gpu_ids": "7", "gpu_type": "RTX3090", "log": "experiments/E-0027/results/logs/E-0027-full-s1.log", "cmd": "run_teacher.py --gpu 7 --port 10751 --shard 1/2 --par 6", "code_rev": "e3719f4a432d", "status": "running"}
 {"run_id": "E-0027-full-s1", "event": "submitted", "pid": 88342, "host": "gs09"}
+{"run_id": "E-0027-smoke5-c412", "status": "cancelled", "rc": -1, "note": "superseded by smoke6 (stale rollouts); no end recorded"}
+{"run_id": "E-0027-smoke5-c270", "status": "cancelled", "rc": -1, "note": "superseded by smoke6 (stale rollouts); no end recorded"}
+{"run_id": "E-0027-full-s0", "status": "done", "rc": 0, "start": 1797032091, "end": 1797041150, "gpu_h": 2.52}
+{"run_id": "E-0027-full-s1", "status": "done", "rc": 0, "start": 1797032096, "end": 1797040447, "gpu_h": 2.32}
