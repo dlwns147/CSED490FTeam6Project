@@ -20,3 +20,4 @@
 - (2026-12-13 01:55) kit b7d14ba -> 35dc8b6: Cycle 4 h (CHARTER Resources): every run returns a readable result within 4 h; longer studies staged with a decision per stage.
 - (2026-12-13 02:05) kit 35dc8b6 -> 59feda4: review loop: reject implausible bounds with a number, prefer deleting rules over adding; round cap 3, review 4 = single primary comparison, else drop.
 - (2026-12-13 02:20) kit 59feda4 -> 0c8db77: reviews count issues only if the procedure can reach the flip; rebuttals confirmed by the next review; a deletion counts only if the test still separates the rival; review 4 is the last design review; fix check verifies only asked-for edits.
+- (2026-12-13) lesson: board chains (E-0031 r2): screening = GPU render + 8 persistent workers 2.2 s/ep (changes chunks vs CPU render, all arms on it together); reference = 8 CPU-render clients 10.9 s/ep; deployment-timing claims on the single-client chain (parallel clients shift delays 0.70 -> 0.93+ one-step share).

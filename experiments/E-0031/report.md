@@ -1,4 +1,4 @@
-status: running        # round 2 in progress (see Round 2); round-1 note:  infrastructure; steps 1-3 finished, A1 and A3 pass, A2 delay passes, A2 success is partly outside the registered band (see A2)
+status: done        # round 2 finished (see "Round 2 results")
 
 # Report E-0031 — board throughput and seed determinism
 
@@ -110,3 +110,51 @@ GPU rendering competes with E-0032's processes on GPUs 0-3 for compute (the rend
 
 ## Cleanup (call 1)
 Deleted: local scratchpad copies (nvgl.tar 93 MB, helper scripts). Left on purpose (running or needed by the next call): the three detached jobs above, gs09 work/E-0031/{out, gl_nv (93 MB), code, *.env}, the stale ssh ControlMaster socket (not mine). No Pi files from me remain between chains.
+
+# Round 2 results (exec_3, 2026-12-13)
+status: done (round 2 finished; see summary and the PI notes). Raw small outputs: results/r2_raw_small.tar.gz (json, .t, manifests, sim wall; no act.npy). Tables: results/r2_a2_before2_vs_par1.md, results/r2_a2_par1_vs_gpumulti.md, results/r2_imgcmp.txt.
+
+## (1) Head-time / delay shift: cause table (30 cells, seed 5101, same panel; Pi enc+head ms = NPU-now + head)
+| arm | config | s/episode (chain wall / 30) | head ms median | Pi enc+head median / p95 | share delay=1 | success Robot / Language / all |
+|---|---|---|---|---|---|---|
+| before (round 1) | original runner, deployed server, 1 client | 97.8 | 32.2 | 48.1 / 59.2 | 0.697 | 13/15, 12/15, 25/30 |
+| before2 (re-run) | same, repeated | 104.1 | 32.2 | 47.9 / 58.0 | 0.695 | 12/15, 13/15, 25/30 |
+| par1 | seeded threaded server, lazy render, 1 client | 70.3 | 30.9 | 46.6 / 57.1 | 0.743 | 11/15, 11/15, 22/30 |
+| after A / B (round 1) | same, 8 clients | 10.9 / 11.2 | 26.7 | 42.4 / 50.7 | 0.93 | 12,11 / 11,12 / 23,23 |
+| gpumulti | same, 8 persistent workers, GPU EGL | 2.2 | 26.6 | 42.5 / 48.2 | 0.977 | 12/15, 13/15, 25/30 |
+Facts: the before re-run reproduces the before delay distribution (head 32.2, share 0.695), so the original arm is stable, not a time-of-day artefact. The threaded server with ONE client changes head time only slightly (32.2 -> 30.9 ms). The drop to ~26.6 ms appears in every 8-client arm (A, B, gpumulti), which are the only ones where requests from several clients arrive back to back. So the shift tracks the number of concurrent clients, not the server code or the clock. Mechanism (Pi CPU stays busy/warm between requests instead of idling) is a hypothesis; I did not test it (it needs a Pi governor / frequency read). Consequence: parallel arms see shorter delays (share delay=1 0.93-0.98 vs 0.70) and are not the same protocol condition as the original single-client board run.
+Success flips (same cells): before -> before2 (identical config) not computed here; before2 -> par1: 5/30 flip (4 lost, 1 gained; Robot 3, Language 2); par1 -> gpumulti: 3/30 (0 lost, 3 gained; Robot 1, Language 2). n=15 per group, 1 cell = 6.7 points. Round-1 before vs after: 4/30 flips. So flips of 3-5 cells out of 30 occur between any two board passes; I cannot separate board noise from the delay change with this n.
+
+## (2) GPU EGL render (gs09 GPUs; 10 cells, fake NPU, seed 5101, 36 decisions each, results in tar)
+| comparison | cells | same outcome+steps | same #decisions | same delays | max abs diff over all action chunks |
+|---|---|---|---|---|---|
+| cpu_sep vs gpu_sep (CPU software EGL vs GPU EGL, separate processes) | 10 | 10 | 10 | 10 | **2.04** (per cell 0.03-2.04; threshold 1e-5) |
+| gpu_sep vs gpu_multi (persistent process) | 10 | 10 | 10 | 10 | 7.9e-5 (9 cells exactly 0; one cell 7.86e-5) |
+- Pixel diff (r2_imgcmp.txt): max abs 74-111, mean 0.7-1.0, 45-54% of pixels differ. **GPU render does NOT give identical action chunks to the CPU render** (all 10 cells fail the 1e-5 bar); outcomes in the sim check are all failures at the step cap (fake NPU), so success equivalence is not tested there. On the board, GPU-multi success vs par1: 3 cells gained, none lost (above).
+- Speed (sim, 10 cells, whole variant wall; the variants ran while gs09 load was ~40 from others): cpu_sep 519.4 s (52 s/ep), gpu_sep 117.7 s (11.8 s/ep), gpu_multi 134.9 s (13.5 s/ep).
+
+## (3) Persistent env (rt_multi31.py: one process per worker runs jobs via runpy)
+- Env reuse across cells is impossible (30 tasks = 30 envs); saved: imports and GL context only. Equivalence: gpu_sep vs gpu_multi identical outcome, steps, decisions, delays on 10/10 cells; chunks max diff 7.9e-5 (one cell, 0 in nine). That is above the 1e-5 bar for one cell: I attribute it to nothing established (GPU nondeterminism is a candidate; not tested). No speed gain in the sim (13.5 vs 11.8 s/ep, within load noise); the board gain comes from the 8 workers.
+
+## (4) 30-cell board pass with GPU render + persistent workers (E-0031-r2-gpumulti; run by exec_2's driver after the sim check, 12-12 13:2x)
+Chain wall 66.1 s = **2.2 s/episode** (in-process mean 13.0 s, median 9.7, max 25.4); 8 workers on GPUs 0-3 (two per GPU); Pi round trip median 142.5 ms (p95 337 ms; queueing among 8 clients, excluded from the delay). Success 25/30 (Robot 12, Language 13), same as before2 and round-1 before. Hash manifest verified (head 8ecc2aec, HEF e68560fc, server 19ac2424). The brief's gate (GPU render identical chunks) failed, but the job had already run with both on, so I report it as a measured configuration, not as a validated replacement.
+
+## Summary table (s/episode, 30-cell panel)
+| configuration | s/episode | x vs original | action chunks vs CPU render | success (all) |
+|---|---|---|---|---|
+| original runner + deployed server, 1 client | 97.8 / 104.1 | 1 | reference | 25/30, 25/30 |
+| seeded server + lazy render, 1 client (par1) | 70.3 | 1.4 | CPU render | 22/30 |
+| + 8 parallel clients (CPU render) | 10.9 / 11.2 | ~9 | CPU render | 23/30, 23/30 |
+| + GPU EGL + 8 persistent workers | 2.2 | ~45 | differs (max 2.04) | 25/30 |
+Default chain now (my recommendation, for the PI to decide): seeded threaded server + lazy render + 8 parallel clients, CPU render (validated for chunks vs the original in sim only to the extent of round 1, success within board noise). GPU render + persistent workers is the fast option (2.2 s/episode) but it is a different renderer: use it for screening, and keep the CPU-render arm for any number that must match E-0025. Both parallel options shorten Pi delays (share delay=1 0.93-0.98 vs 0.70), so they are a different delay condition from the single-client board.
+PI notes: rt_gate/ already contains board_chain31.sh, pi_policy_server31.py, rt_eval_exp31.py (flags default off); the GPU variants (code/run_plus31b.sh, rt_multi31.py, board_chain31b.sh, gl_nv libs) are still only under experiments/E-0031/code and gs09 work/E-0031/gl_nv. I committed nothing (no commit was asked in this call).
+
+## Calls (round 2, call 2)
+- 12-13 · exec_3: pulled outputs, ran a2_analyze.py / a1_compare.py, filled items 1-4, cleaned up. Changed: report.md, results/r2_a2_before2_vs_par1.md, results/r2_a2_par1_vs_gpumulti.md, results/r2_raw_small.tar.gz. No new job launched (item 4 had already run); nothing outside E-0031; no Pi change.
+
+## Cleanup (call 2)
+Deleted: local pulled copy (scratchpad r2/), gs09 work/E-0031/out (all round-2 outputs, size shown at deletion), egltest.py/.sh. Left on purpose: gs09 work/E-0031/{gl_nv (93 MB, needed for GPU EGL), code, *.env, logs} (process/site_cleanup.sh removes them at close); the stale ssh ControlMaster socket (not mine). No jobs or processes running; Pi holds no files from me.
+
+## PI decision on round 2 (2026-12-13 02:55)
+- Board chains: (a) screening chain = GPU render + 8 persistent workers, 2.2 s/episode; every arm of a comparison runs on it together, never compared with CPU-render numbers (GPU render changes action chunks on 10/10 cells). (b) reference chain = seeded server + lazy render + 8 CPU-render clients, 10.9 s/episode, for numbers compared with E-0025-era results. (c) a claim about deployment timing is confirmed on the single-client chain (parallel clients shift the 1-step delay share 0.70 -> 0.93-0.98, a different timing condition).
+- Code for (a) is moved into rt_gate behind flags by the next executor that needs it; gs09 gl_nv libs stay until E-0031 cleanup.
