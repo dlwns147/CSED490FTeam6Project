@@ -6,6 +6,7 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 - Method in use: paraphrase-trained head t2_ours_para_t on BCall's 9.5M int8 Hailo-8L encoder (E-0029 PROMOTE; board 187/210 vs 172/210).
 - Focus G-7 (D2): dynamic tasks vs pi0.5 / TurboVLA at deployment timing. E-0033/E-0034 HOLD: speed alone does not win; our head loses on F3 placing (34/54 failures in place phase). Tracks G-5/G-6: project track gets GPUs first.
 - 05:40 E-0035: base arm incomplete (14/30 jsons at 05:20; exec_5 started 8 lanes on gs09 0-3, code/gs09_base_lane5.sh); N arm complete; collection 400 eps, 31,225 queries. Next: when 30 base jsons exist, a call runs finalize2.sh + Breakdown + Deviations, then audit. Note: Slurm env step ~17x slower than gs09 (query time and delay share matched).
+- 06:25 G-9: Pi-class frontier refresh running (scouts/frontier-261213b, Codex + Claude blind) -> merge as Goal P section -> re-check theses T-1..T-3 against it -> research batch from Goal P rows.
 - 05:45 G-8 / D2 research: batches 9, 10, 11, 11c adopted nothing (identification fails; repairs add rules). D-PI-261213-3: stop D2 scouting until new input (E-0035 result); project track carries D2. Inputs gained: E-0036 p1, E-0037 anatomy (failures = first release right after reversal lands 10-16 cm off, then failed static re-place).
 - 05:15 E-0036 dropped before lock (probe p1: no release postponement; 16-18 off-target releases per episode; RC = E8). Fact -> observations, batch 10 K1.
 - 04:55 E-0032 CLOSED hold (audit pass): base 58.1, C 60.0, R 58.1; R-C -1.9 [-10.7,+7.1].
@@ -23,7 +24,7 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
   - E-0019 paraphrase-trained head qualified on board 29/30 vs BCall 23/30 (6-0), control 21/30; sim +28 net vs BCall.
 
 ## Queue
-- R: G-8 (user 12-13 05:00) frontier refresh through 2026-12-13 (Codex + Claude readers, blind) -> process/frontier.md -> one larger scout batch from frontier rows (areas.md with measured baseline records) -> both gates -> repairs.
+- R: G-9 (user 12-13 06:20, refines G-8) frontier refresh with a dedicated Pi-class section (edge CPU/NPU small policies: best methods, numbers at matched device cost, limits, what none does) -> theses re-checked -> research batch from its rows.
 (best first; preregs exist and are locked unless noted)
 0. Next: E-0033 design (G-7 Pi-advantage dynamic tasks). Project track: E-0032 LIBERO-10 recovery distillation (running). Research track: G-4 batches 1-8 closed 0 adopted (scouts/261212-*/dispositions.md).
 2. E-0025 HOLD: 3 Pi repeats, Language-minus-Robot-init 0/+1/+4 (mean +1.67 [-3.50, 6.84]); Robot-init flips more (10-17% vs 3-10%).

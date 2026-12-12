@@ -23,7 +23,7 @@ head-to-head result against a proper baseline (π0.5, TurboVLA) at deployment ti
 - Board-vs-sim deployment gap, repeatability and timing (G-1; T-3).
 - Harder benchmarks: LIBERO-Plus, LIBERO-PRO, moving / perturbed tasks (G-1).
 ### 1.3 How work is chosen
-G-8 (2026-12-13): gaps and hypotheses come from the newest, best published work relevant to us (a fresh frontier through the current date), not from our own component list; see process/goal_sources.md.
+G-8/G-9 (2026-12-13): research gaps and hypotheses come from the newest, best published work for Pi-class deployment (edge CPU / NPU, small policies, on-device robot control) and its stated limits (process/frontier.md, refreshed through the current date), not from our own component list; see process/goal_sources.md.
 Board results lead; simulation is a screen only (G-1). The board takes one job at a time; GPU screens (training,
 simulation) run in parallel on the GPU lanes.
 ### 1.4 Rules the user set for the research
