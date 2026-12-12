@@ -1,0 +1,4 @@
+```fix_check
+- {issue: 1, status: log-only, clause: "Probe p1 inferred from E-0038 traces: fixed schedule (applied ticks 2, 10, 18, ...) identical for both arms; the capped cases are cap terminations at 282 with traces diverging from tick 2.", gap: "Probe p2 verifies matched ticks over the common prefix for all six replay pairs, including Robot_t432 pair 1, but the replay appears only in the disposition. The body still relies on inferred timing and permits an encoder-attributed WIN without checking measured dispatch on the scored runs. Ten same-sign timing discrepancies recurring in both pairs would still yield centered V_hat = 0.0454, above the 0.04 margin."}
+ok_to_lock: false
+```
