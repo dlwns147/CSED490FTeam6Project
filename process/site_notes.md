@@ -16,6 +16,7 @@
 - Compute nodes have their own ~/.ssh (not the login node's): ssh from a job uses -F /data-store1/leesangjun/dl_imp_vla/ssh_config (aliases gs02-gs09 etc.).
 
 ## gs09-dlimp
+- If ssh to gs09 hangs: test `ssh -o ControlPath=none gs02-gs09 uptime`; if that works, the ControlMaster mux (~/.ssh/cm, ControlPersist) is hung: find its pid with `ps -u $USER -o pid,cmd | grep "\[mux\]"` (socket name = sha1 of "<login host>10.2.2.922022acp_user") and kill that pid only. 12-12 21:00-21:26 lost to this; gs09 itself was up.
 - Updating the run checkout: dlimp has no GitHub key and plain ssh git trips safe.directory; pull via gs11: `ssh gs02-gs11 docker exec actquant git -C /NAS/SJ/POSTECH/dl_imp/project pull -q --ff-only` (same /NAS share).
 - Run checkout /NAS/SJ/POSTECH/dl_imp/project (network disk, CIFS): code and small results only; large or many-file outputs go to /SSD/dl_imp_vla/<E>/ and are copied home at close.
 - gs09 root disk and /SSD are ~80% full and shared: delete task-only files at close.

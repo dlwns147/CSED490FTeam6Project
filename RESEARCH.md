@@ -5,7 +5,7 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 ## Now
 - Method in use: paraphrase-trained head t2_ours_para_t on BCall's 9.5M int8 x4dn3 Hailo-8L encoder (E-0029 PROMOTE 12-12; board 187/210 vs BCall 172/210).
 - Tracks (G-5/G-6, user 12-12 19:40): course project, aim = runs well on the board. Project track (known-method transfers, no novelty gate) gets GPUs first; research track (scout / gates) continues.
-- 21:25 gs09 unreachable since ~21:00 (user told). Slurm pool failed (teachers not ready). E-0032 exec_4: fix Slurm teacher start, run pool on Slurm alone, reduce gs09 parallelism when back. E-0031 exec_2 likely stuck on gs09.
+- 21:26 gs09 was up all along: a hung ssh ControlMaster mux (pid killed) blocked every ssh 21:00-21:26. E-0032 exec_4 restarts what died; E-0031 round 2 jobs detached on gs09 (next call: code/r2_pull.sh).
 - Running (D-013..17):
   - G-4 batches 3-5 closed 0 adopted (batch 5: K1 stopped on board precision, K2 dropped as RoG-DAgger transplant). Q-005 to the user: board precision cap (A raise cap, B sim-primary + board for >=15 pp, C Plus variants as clusters); PI default B+C.
   - E-0031 round 1 done: board 97.8 -> 10.9 s/episode (8 parallel sim clients + lazy render + threaded Pi server, rt_gate/*31*), Pi noise seeded, sim determinism 20/20; Pi head 32 -> 27 ms unexplained (1-step delay share 0.70 -> 0.93): every board comparison runs all arms on one chain. Round 2 (exec_2): head-time cause, GPU EGL render, persistent env.
