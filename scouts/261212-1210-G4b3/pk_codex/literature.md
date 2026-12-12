@@ -1,0 +1,116 @@
+# Literature map: instruction grounding, distill, Robot-init, delay
+
+18 papers (newest 2026-11); showing 18. Ids listed here need not be searched again.
+
+- arXiv:2611.37109 (2026-11) TEEM
+  - result: gains on Long-10 from keeping target-region evidence as the subtask changes (numbers not read)
+  - assumption: subtask ambiguity limits memoryless policies
+  - endpoint: LIBERO-Long success
+  - open: small / distilled students
+- arXiv:2610.24579 (2026-10) LIBERO-Dynamic: Benchmarking Robotic Manipulation in Dynamic Environments
+  - result: For fixed π0.5 weights at each mode's best measured horizon, asynchronous queueing reached 48.4%, synchronous hold 43.1%, and RTC 37.8%.
+  - assumption: Contact-driven object motion continues during calibrated inference delay.
+  - endpoint: Moving-task episode success by execution mode and action horizon.
+  - open: Queue underflow helps explain the horizon sweep. The sweep does not identify whether an earlier contact error explains later placement failure.
+- arXiv:2610.02832 (2026-10) FastOPD: On-Policy Distillation for Lightweight VLA Deployment
+  - result: 81.8% two-step vs 71.4% base student
+  - assumption: Frozen backbone and teacher flow access
+  - endpoint: Four-suite clean LIBERO success
+  - open: 59.6% Long; no board robustness
+- OpenHorizon:async-chunking-edge-cpus (2026-10) When Does Asynchronous Action Chunking Help? Latency, Precision and Stalls for VLAs on Edge CPUs
+  - result: At 0.64 chunk delay, 4/30 async vs 14/30 sync
+  - assumption: Delay injected in task experiment
+  - endpoint: Paired Spatial task success and stall fraction
+  - open: Task success measured separately from Pi timing
+  - contradicts: Fewer stalls imply higher success.
+- arXiv:2610.21522 (2026-10) Multi-Teacher On-Policy Distillation for Flow VLAs
+  - result: velocity OPD +22.55 on LIBERO-40; +6.4–9.5 over teacher-rollout SFT
+  - assumption: student rollouts in sim
+  - endpoint: %
+  - open: student size unverified
+  - contradicts: offline BC on teacher rollouts as sufficient
+- arXiv:2610.14885 (2026-10) Verify, Act, Distill
+  - result: LIBERO-Plus +3.9 ± 1.4 on 35 tasks
+  - assumption: success filter
+  - endpoint: pp
+  - open: gain vanishes without the filter
+- arXiv:2610.28019 (2026-10) PACT-VLA: Speculative Action-Chunk Verification with Pre-Commit Observations
+  - result: At four steps of delay, pre-commit candidate selection gained 15.0 percentage points over RTC on Kinetix and 5.2 points over single-candidate asynchronous GR00T N1.7 on LIBERO. Across three real-robot tasks, frozen π0.5 improved from 60% to 82% average success over naive asynchronous execution.
+  - assumption: The evaluated hardware can overlap candidate generation and scoring without adding a control step.
+  - endpoint: Episode success under delayed action-chunk commitment, averaged within each evaluation.
+  - open: The later observation updates robot and scene information together. The reported gain does not identify which update changes the selected action or whether that distinction explains the fast-target reversal.
+- arXiv:2609.22587 (2026-09) React When You Need To
+  - result: most failures come from the gripper tip displacing the object during grasping; frequent chunk merging disrupts fine grasp motion
+  - assumption: event-triggered inference fixes timing
+  - endpoint: task success under asynchronous inference
+  - open: post-grasp phase delay effects
+- Entropy:28(9):975 (2026-09) Restoring the Right Stream: Training-Free OOD Robustness for VLA Policies (G-PSMR)
+  - result: Frozen OpenVLA-OFT on LIBERO-Plus. Robot-init 26.3→32.2 (+5.8, CI [3.2, 8.5]) with proprio orientation debiasing on 600 gated instances. Blind test 23.8→28.7, not significant after Holm correction. Overall 71.4→72.1. Latency +1.9 ms.
+  - assumption: Robot-init perturbation acts through the proprioceptive token
+  - endpoint: LIBERO-Plus per-factor success, OpenVLA-OFT
+  - open: Gain shrinks to +2.0 at ≥0.35 rad with no dose-response, so most Robot-init loss is unexplained. Single policy, sim only.
+  - contradicts: data-coverage account as the only route (training-free gain)
+- project:DreamActVLA (2026-06) DreamActVLA: Temporally Aligned Asynchronous Inference for Vision-Language-Action Models
+  - result: On drifting LIBERO-Object at 0.4 mm per control step, success was 40% with naive asynchronous execution, 69% with predicted observations and 71% with zero delay. At 1.0 mm per step the corresponding rates were 14%, 22% and 46%.
+  - assumption: The predictor receives one stale frame and the queued robot actions. These convey self-motion but provide no direct measurement of independent object velocity.
+  - endpoint: Task completion over 100 simulated episodes per drift condition.
+  - open: The naive baseline starts each arriving chunk at its first action. Its deficit combines visual staleness and action timing. The authors also report 50 ms of extra prediction time on their hardware; matched Pi latency and energy remain unverified.
+- arXiv:2605.08168 (2026-05) Async delay methods compared
+  - result: A2C2 leads by about 10 pp at d≥4 on LIBERO with SmolVLA; IT-RTC best at d=0
+  - assumption: fixed integer delay
+  - endpoint: success %, FLOPs, ms
+  - open: sim only
+  - contradicts: RTC as sufficient under large delay
+- Princeton:4602f31b (2026-04) Distillation of Vision Language Action Models for Robust Robotic Manipulation
+  - result: 51.8→63.9% BC Transformer; 84.25→86.5% SmolVLA
+  - assumption: Equal training dataset sizes
+  - endpoint: LIBERO mean task success
+  - open: Tenfold data increase gives inconsistent gains
+  - contradicts: Volume alone explains the distillation benefit.
+- princeton-thesis-2026 (2026-04) Princeton thesis on π0.5 distillation
+  - result: BC-T 51.8→63.9, SmolVLA 84.25→86.5 with teacher rollouts
+  - assumption: equal data
+  - endpoint: %
+  - open: unverified
+- arXiv:2604.27792 (2026-04) Motubrain: An Advanced World Action Model for Robot Control
+  - result: Uses a delay queue and the max of recent delays as the conservative next-delay estimate, for variable latency (headline Plus 95.1 per model card)
+  - assumption: Max of recent delays is a sufficient estimate of the next delay
+  - endpoint: task success (large WAM)
+  - open: No ablation of the delay estimator vs mean or distribution-trained conditioning
+- arXiv:2603.12480 (2026-03) One-Step Flow Policy
+  - result: consistency-style distillation averages modes, score distillation collapses modes; one-step OFP beats the 10-step policy on RoboTwin 2.0
+  - assumption: teacher-free self-distillation
+  - endpoint: RoboTwin success
+  - open: long-horizon, state-dependent multimodality
+- arXiv:2603.09415 (2026-03) IMLE single-step flow policy distillation
+  - result: naive single-step truncation and consistency distillation collapse modes; Chamfer objective restores coverage
+  - assumption: multimodal teacher
+  - endpoint: success
+  - open: where in a task multimodality matters
+- arXiv:2512.05964 (2025-12) Training-Time RTC
+  - result: beats IT-RTC at delay ≥2 (Kinetix); parity on π0.6 real
+  - assumption: fixed d_max
+  - endpoint: solve rate
+  - open: variable delay
+- NeurIPS2026:152584 () Counterfactual Instruction Grounding for VLA Models
+  - result: LIBERO-Plus 86.3; RoboCasa 71.3
+  - assumption: imitation optimum is language-invariant
+  - endpoint: %
+  - open: base model and protocol unverified
+
+## Searches already made
+
+- Raspberry Pi 5 Hailo 8L LIBERO pi0.5 distilled board latency LIBERO Plus; December 2026 small VLA distillation Raspberry Pi edge -> No external Hailo-8L outcome at the target decision and energy budget located.
+- TurboVLA edge distilled pi0.5 Jetson; VLA-HWBench edge latency -> Fresh-query latency, action supply and success use different measurements.
+- VLA distillation large teacher compact student pi0.5 edge; Princeton distillation teacher rollout SmolVLA BC Transformer -> Clean-suite gains lack paired Plus/PRO deployment results.
+- distilling vision-language-action model into small student policy arXiv 2026 LIBERO -> no OOD tests of students
+- real-time chunking action chunk delay flow policy 2026 -> constant-latency assumption
+- distilled student robustness LIBERO-Plus / LIBERO-PRO 2026 -> inheritance of teacher robustness untested
+- VLA inference delay post-grasp conveyor placement, carried-object dynamics, stale proprioception, VLALagBench set-down and release -> The appendix scores successive stages among episodes reaching each stage. That denominator can change when delay affects pickup. The reported stage rates do not estimate the effect of introducing delay after an identical pickup.
+- inference delay VLA after grasp transport failure moving object action chunk asynchronous 2026 -> no phase-resolved (pre- vs post-pickup) delay cost
+- variable inference latency jitter action chunking robot policy stochastic delay robustness 2026 arXiv -> no method tested on explicit delay distributions
+- VLA distillation small student instruction paraphrase robustness inherits teacher language generalization LIBERO-Plus December 2026 -> student vs teacher paraphrase inheritance untested
+- delay sensitivity depends on task phase grasp lift manipulation policy stale observation gripper re-open drop -> phase-dependent delay failure in manipulation unstudied
+- few-step flow matching policy one step fails multimodal states long-horizon distillation mode averaging robot 2026 -> whether 1-step cost concentrates at state-ambiguous (subtask boundary) states
+- after:2026-12-11 VLA robot LIBERO paraphrase grounding jitter latency grasp delay benchmark -> No newer primary study resolving the matched-lift comparison surfaced.
+- latency variance versus mean delay robot policy success asynchronous action chunk timing jitter same mean delay -> no equal-mean, different-variance comparison published

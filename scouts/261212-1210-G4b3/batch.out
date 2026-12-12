@@ -1,0 +1,6 @@
+instruction grounding, distill, Robot-init, delay: 18 papers, newest 2026-11, 14 searches -> scouts/261212-1210-G4b3/literature.md
+searches +4, refs 5, papers 2 -> map 66 rows
+searches +1, refs 1, papers 1 -> map 66 rows
+searches +5, refs 8, papers 4 -> map 68 rows
+searches +2, refs 5, papers 2 -> map 68 rows
+ended 11:58: codex ok, claude ok; next: python3 scripts/candidates.py scouts/261212-1210-G4b3

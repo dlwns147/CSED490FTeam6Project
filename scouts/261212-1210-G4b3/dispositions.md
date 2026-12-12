@@ -1,0 +1,1 @@
+- 12:05 K2 = C-0026 method (methods.md) in scout form; K1 rivals carry separating arms (belt speed 0, RTC) so the pre-gate attack is folded into the gate to save Codex budget.
