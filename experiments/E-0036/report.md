@@ -44,3 +44,5 @@ Observation about the signal (fact): in F3 t0 i1 many releases occur at plan ind
 - Deleted: `experiments/E-0036/code/__pycache__` (created by running decision_cases.py).
 - Left on purpose: `results/smoke/raw/` (5 run jsons + logs, ~0.9 MB, cited by smoke.md), `results/smoke/rawn/` (4 of them under production names, input of the smoke build); gs09 `/SSD/dl_imp_vla/work/E-0036/{code,out/smoke}` (small; code is what launch.sh syncs; remove with the experiment close per D-019).
 - No background processes left (smoke ended with EXIT 0; no helpers started).
+
+- 2026-12-13 call p1 (probe): F3 v10 tasks 0-9 x inits 40-43, E8 vs RC, gs09 GPUs 0-3 (run E-0036-p1b; E-0036-p1 failed on an unsynced code dir). Result: results/probes/p1.md (E8 20/40, RC 19/40). Files added: code/gen_probe_p1.py, code/probe_p1.sh, code/probe_p1_analyze.py, results/probes/{p1.md,p1_tables.md,p1raw/,p1_build/}, jobs.jsonl lines. report.md status line not changed.

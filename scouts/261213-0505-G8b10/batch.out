@@ -1,0 +1,6 @@
+moving, dynamic, conveyor, latency, asynchronous, delay, chunk, world model, event, on-policy distillation: 60 papers, newest 2026-12, 40 searches -> scouts/261213-0505-G8b10/literature.md
+searches +8, refs 4, papers 3 -> map 124 rows
+searches +3, refs 3, papers 3 -> map 126 rows
+searches +6, refs 7, papers 4 -> map 129 rows
+searches +3, refs 3, papers 2 -> map 129 rows
+ended 05:07: codex ok, claude ok; next: python3 scripts/candidates.py scouts/261213-0505-G8b10
