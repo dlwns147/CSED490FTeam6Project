@@ -45,3 +45,4 @@
 {"run_id": "E-0035-smoke6", "event": "submitted", "host": "gs09"}
 {"run_id": "E-0035-smoke7", "where": "gs09 dlimp", "gpus": 4, "gpu_ids": "4,5,6,7", "gpu_type": "RTX 3090", "log": "/SSD/dl_imp_vla/work/E-0035/out/smoke3.log (gs09)", "cmd": "code/smoke2.sh (one label per decision)", "status": "running", "host": "gs09"}
 {"run_id": "E-0035-smoke7", "event": "submitted", "host": "gs09"}
+{"run_id": "E-0035-smoke7b", "where": "gs09 dlimp", "gpus": 3, "gpu_ids": "4,5,6", "log": "/SSD/dl_imp_vla/work/E-0035/out/smoke7b.log (gs09)", "cmd": "code/smoke_base2.sh", "status": "running", "host": "gs09"}
