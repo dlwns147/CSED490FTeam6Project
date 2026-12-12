@@ -66,3 +66,12 @@ None found. Interval convention (two-sided 95% percentile) chosen by me where th
 ## Cleanup
 Deleted nothing. Left: results/ (19 MB: g379, ref_g339, ref_g378 json/log copies, needed by audit).
 <!-- deleted (paths, size); left on purpose (path, why) -->
+
+## PI close (2026-12-12)
+- Verdict: PROMOTE (audit_1 pass: true, verdict promote, full run verified). Scope (audit): on the 210 registered LIBERO-Plus Spatial cells (init 0, seed 5000) the E-0019 paraphrase-trained board head improved success over retained g339 BCall, 187 vs 172, and met the per-family loss limit; Language is the only individually resolved gain.
+- Equal-family paired gain +7.14 pts, 95% [+2.86, +11.90] (audit exact [+2.86, +11.43]); 20 new-only vs 5 BCall-only cells. Per family net cells: Language +7 [+3,+12], Sensor +3 [0,+7], Camera +2, Object +2, Lighting +1, Robot +1, Background -1 [-3,0] (t167 alone).
+- Mechanism hint: post-lift failures 33 -> 15, pre-lift 5 -> 8; Robot-init stays hardest for both heads (21 vs 20).
+- Contemporaneous Language check g378: 29/30 vs 23/30 (6/0), reproducing E-0019's 29/30 incl. the same failure (t1349).
+- Latency (pooled policy calls): median 76.4 vs 78.8 ms, p95 88.0 vs 123.4 ms (not recomputed by audit).
+- Caveat (audit): the baseline is retained g339 BCall = 172/210, not the charter's rounded 84.8% (178/210); against that the gain would be +4.29 pts with unknown paired uncertainty. Record the gain against g339 only. g339 is not contemporaneous (run 12-02).
+- Decision: t2_ours_para_t becomes the method in use (board-confirmed, audited).

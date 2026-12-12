@@ -52,6 +52,7 @@
 - C-0050 · hypothesized ·  · 
 - C-0051 · hypothesized ·  · 
 - C-0052 · hypothesized ·  · 
+- C-0053 · observed ·  · 
 - G-0001 · graveyard · board stage 1: NFE1 - NFE4 -8.6 [-18.1, +1.0] on LIBERO-10 (keep NFE4); adaptive NFE withdrawn · revive_if: a timing-matched decomposition shows the delivery benefit exceeds the solver co…
 - G-0002 · graveyard · stage A: crossings come from unpredictable CPU head-time jitter (lag-1 autocorrelation -0.01); nothing to condition on · revive_if: a pre-dispatch signal predicts deadline crossings (AUC > 0.6) on held-out tasks
 - G-0003 · graveyard · no advance: Delta_2 = -4 [-14, +5] at ~13% dose; belt moves 1 cm in 2 steps vs 5.7 cm close error; failures post-pickup · revive_if: an undiluted dose on a task where target displacement during the delay dominate…

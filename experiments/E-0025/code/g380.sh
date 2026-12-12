@@ -1,13 +1,16 @@
 #!/bin/bash
 # E-0025 board repeat: deployed BCall (Q-Pi39 head + x4dn3 HEF), 30 Language + 30 Robot-init frozen cells x seeds 5101 5207 5349, 180 episodes, one job at a time.
-# Seed path: --seed S -> rt_eval_exp.py env.reset(seed=[S+ep]) (scene start) and torch/np seeds (client side). Pi flow-noise rng is default_rng(0) at server start (not seeded by the client).
+# Seed path: --reset-seed 5000 -> env.reset(seed=[5000+ep]) (scene reset = original cell); --seed S -> torch/np seeds (client side). Pi flow-noise rng is default_rng(0) at server start (not seeded by the client).
 . /NAS/SJ/POSTECH/dl_imp/project/pi.env
 K="-o BatchMode=yes -i $PI_KEY -p $PI_PORT $PI_USER@$PI_HOST"
 H=t2_ours_dagger3bcall_q39_pi_full.pt
 mkdir -p /SSD/dl_imp_vla/rt/g380
+RE=/NAS/SJ/POSTECH/dl_imp/project/rt_gate/rt_eval_exp.py
+grep -q "A.reset_seed" $RE || { echo "rt_eval_exp.py has no --reset-seed" > /SSD/dl_imp_vla/rt/g380.fail; exit 3; }
 M=/SSD/dl_imp_vla/rt/g380/manifest.txt
 scp -o BatchMode=yes -i $PI_KEY -P $PI_PORT /SSD/dl_imp_vla/handover/part1/$H $PI_USER@$PI_HOST:llm_cost/vla_rt/ < /dev/null
 sha256sum /SSD/dl_imp_vla/handover/part1/$H /SSD/dl_imp_vla/handover/part1/x4dn3.hef | awk '{print $1, "local", $2}' > $M
+sha256sum $RE | awk '{print $1, "runner", $2}' >> $M
 ssh $K "sha256sum ~/llm_cost/vla_rt/$H ~/llm_cost/hefs/x4dn3.hef" < /dev/null | awk '{print $1, "pi", $2}' | sed 's#/home/[^/]*/#~/#' >> $M
 # stop here if local and Pi hashes differ from the frozen deployment
 [ "$(awk '$2=="local"{print $1}' $M | tr '\n' ' ')" = "$(awk '$2=="pi"{print $1}' $M | tr '\n' ' ')" ] || { echo "HASH MISMATCH local vs pi" > /SSD/dl_imp_vla/rt/g380.fail; exit 4; }

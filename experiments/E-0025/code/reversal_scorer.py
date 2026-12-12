@@ -60,7 +60,7 @@ FAMILY_CODE = {
 COMMAND_KNOBS = (
     "policy", "suite", "mode", "nfe", "eps", "seed",
     "instr_alt", "desc_from_bddl", "desc_base", "xinst",
-    "swappos", "init0", "initpos", "noise_seed",
+    "swappos", "init0", "initpos", "noise_seed", "reset_seed",
 )
 
 
@@ -137,6 +137,8 @@ def load_cell_record(path, check_task=True):
     if isinstance(tr, list) and tr:
         start = tr[0]
     knobs = {k: args.get(k) for k in COMMAND_KNOBS if k in args}
+    if knobs.get("reset_seed") is None:
+        knobs.pop("reset_seed", None)  # absent / None = the reset used --seed (all original g339 records)
     return {"task": fname_task, "placement": placement,
             "desc": d.get("desc"), "start": start, "knobs": knobs}
 
@@ -229,7 +231,12 @@ def cell_fingerprint(rec, nd=4):
     }
 
 
-def verify_panel_provenance(records_by_task, frozen_cells, nd=4):
+def _eff_reset_seed(knobs):
+    """The seed that drove env.reset: reset_seed if recorded, else seed."""
+    return knobs["reset_seed"] if knobs.get("reset_seed") is not None else knobs.get("seed")
+
+
+def verify_panel_provenance(records_by_task, frozen_cells, nd=4, seed_aware=False):
     """Compare a loaded panel against a frozen per-cell reference.
 
     `records_by_task` is {task: record} from load_panel_records; `frozen_cells`
@@ -239,6 +246,12 @@ def verify_panel_provenance(records_by_task, frozen_cells, nd=4):
     original, plus any missing cell. An empty list means every cell's command
     and start match the original -- the condition the prereg requires before a
     fresh repeat is treated as the same cell.
+
+    seed_aware=True (E-0025 fresh evaluation seeds): the evaluation seed is the
+    manipulated variable, so the knob `seed` may differ; EVERYTHING else must be
+    identical: the start fingerprint (required, not optional), the instruction,
+    every other command knob, and the seed that drove env.reset (reset_seed, or
+    seed if absent), which must equal the original cell's reset seed.
     """
     issues = []
     for fc in frozen_cells:
@@ -253,12 +266,26 @@ def verify_panel_provenance(records_by_task, frozen_cells, nd=4):
                 f"(original {fc['instr']!r}, got {rec['desc']!r})")
         fs = fc.get("start_sha256")
         gs = start_sha256(rec["start"], nd)
-        if fs is not None and gs != fs:
+        if seed_aware and (fs is None or gs is None):
+            issues.append(f"t{t}: realized start missing (original {fs}, got {gs}); required in the seed-aware check")
+        elif fs is not None and gs != fs:
             issues.append(f"t{t}: realized start differs from the original (start fingerprint mismatch)")
-        if fc.get("knobs") and rec["knobs"] != fc["knobs"]:
-            issues.append(
-                f"t{t}: command knobs differ from the original "
-                f"(original {fc['knobs']}, got {rec['knobs']})")
+        if fc.get("knobs"):
+            if seed_aware:
+                rk = {k: v for k, v in rec["knobs"].items() if k not in ("seed", "reset_seed")}
+                ok_ = {k: v for k, v in fc["knobs"].items() if k not in ("seed", "reset_seed")}
+                if rk != ok_:
+                    issues.append(
+                        f"t{t}: command knobs other than the evaluation seed differ from the original "
+                        f"(original {ok_}, got {rk})")
+                if _eff_reset_seed(rec["knobs"]) != _eff_reset_seed(fc["knobs"]):
+                    issues.append(
+                        f"t{t}: env.reset seed {_eff_reset_seed(rec['knobs'])} != the original cell's "
+                        f"{_eff_reset_seed(fc['knobs'])} (scene reset must not move)")
+            elif rec["knobs"] != fc["knobs"]:
+                issues.append(
+                    f"t{t}: command knobs differ from the original "
+                    f"(original {fc['knobs']}, got {rec['knobs']})")
     return issues
 
 

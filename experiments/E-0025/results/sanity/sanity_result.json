@@ -1,6 +1,6 @@
 {
   "all_passed": true,
-  "n_checks": 14,
+  "n_checks": 20,
   "checks": [
     {
       "name": "duplicate_zero_reversals",
@@ -56,6 +56,36 @@
       "name": "provenance_detects_changed_command_and_start",
       "passed": true,
       "detail": "tampered repeat flagged 2 issue(s) (instr+start); identical repeat flagged 0 (exp 0)"
+    },
+    {
+      "name": "seed_aware_accepts_seed_only_difference",
+      "passed": true,
+      "detail": "issues=[] (exp [])"
+    },
+    {
+      "name": "seed_aware_rejects_different_start",
+      "passed": true,
+      "detail": "issues=['t1001: realized start differs from the original (start fingerprint mismatch)']"
+    },
+    {
+      "name": "seed_aware_rejects_other_knob_difference",
+      "passed": true,
+      "detail": "issues=[\"t1000: command knobs other than the evaluation seed differ from the original (original {'policy': 'pi', 'nfe': 4, 'eps': 1}, got {'policy': 'pi', 'nfe': 8, 'eps': 1})\"]"
+    },
+    {
+      "name": "seed_aware_rejects_moved_reset_seed",
+      "passed": true,
+      "detail": "issues=[\"t1000: env.reset seed 5101 != the original cell's 5000 (scene reset must not move)\", \"t1001: env.reset seed 5101 != the original cell's 5000 (scene reset must not move)\"]"
+    },
+    {
+      "name": "seed_aware_rejects_missing_start",
+      "passed": true,
+      "detail": "issues=['t1000: realized start missing (original 71f69e2331990c3039f552ff917de27994dec02ab9f96f5ab750243ca324596d, got None); required in the seed-aware check']"
+    },
+    {
+      "name": "strict_mode_still_flags_seed_difference",
+      "passed": true,
+      "detail": "issues=2 (exp 2)"
     },
     {
       "name": "provenance_cells_and_local_hashes_verified",

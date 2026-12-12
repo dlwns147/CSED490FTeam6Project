@@ -18,7 +18,7 @@ for s in seeds:
         for t in cells["cells"][fam]:
             ln = tmpl[(code[fam], t)]          # KeyError = frozen cell missing from g339.jobs
             assert ln.count("--seed 5000") == 1
-            ln = ln.replace("--seed 5000", f"--seed {s}")
+            ln = ln.replace("--seed 5000", f"--reset-seed 5000 --seed {s}")  # scene reset stays that of the original cell; --seed drives the client streams only
             ln = re.sub(r"/g339/pibcallSp_(\w{5})_sc5000_", rf"/g380/pibcallSp_\1_sc{s}_", ln)
             blk.append(ln)
     random.Random(s).shuffle(blk)

@@ -48,7 +48,7 @@ FIX_IDS = list(range(1000, 1030))  # 30 synthetic cell identifiers
 
 
 def write_cell(directory, family, task, ok=None, rate="auto", rows=None,
-               seed=FIX_SEED, args_task="match", desc=None, start=None):
+               seed=FIX_SEED, args_task="match", desc=None, start=None, args_extra=None):
     """Write one cell JSON (same schema as a real g339 cell).
 
     args_task controls the EMBEDDED args.task: "match" -> equals `task`,
@@ -63,6 +63,8 @@ def write_cell(directory, family, task, ok=None, rate="auto", rows=None,
         pass
     else:
         args["task"] = args_task
+    if args_extra:
+        args.update(args_extra)
     d = {"args": args, "desc": desc if desc is not None else f"fixture t{task}", "pi_ms": 120.0}
     if rows is None:
         rows = [{"ok": ok}]
@@ -226,6 +228,47 @@ def main():
            changed_instr and changed_start and len(clean) == 0,
            f"tampered repeat flagged {len(issues)} issue(s) (instr+start); "
            f"identical repeat flagged {len(clean)} (exp 0)")
+
+    # --- Seed-aware provenance (fix round 2): only the evaluation seed may differ ---
+    def seed_case(name, subdir, cells, expect_issue_substr):
+        dd = os.path.join(root, subdir)
+        os.makedirs(dd, exist_ok=True)
+        for t, (okv, desc, st, extra) in cells.items():
+            write_cell(dd, fam, t, ok=okv, desc=desc, start=st, args_extra=extra)
+        recs = rs.load_panel_records(dd, fam, list(cells), seed=FIX_SEED)
+        return rs.verify_panel_provenance(recs, frozen_fps, seed_aware=True)
+    base = {"policy": "pi", "nfe": 4, "eps": 1}
+    # reference knobs: seed 5000 (no reset_seed recorded, as in g339)
+    for t, st, dsc, ok_ in ((1000, s0, "put the red block on the plate", True), (1001, s1, "put the blue cup in the drawer", False)):
+        write_cell(dir_ref, fam, t, ok=ok_, desc=dsc, start=st, args_extra=dict(base, seed=5000))
+    ref_recs = rs.load_panel_records(dir_ref, fam, [1000, 1001], seed=FIX_SEED)
+    frozen_fps = [rs.cell_fingerprint(ref_recs[t]) for t in sorted(ref_recs)]
+    D0, D1 = "put the red block on the plate", "put the blue cup in the drawer"
+    acc = seed_case("seed_only", "prov_seedonly",
+                    {1000: (True, D0, s0, dict(base, seed=5101, reset_seed=5000)),
+                     1001: (False, D1, s1, dict(base, seed=5101, reset_seed=5000))}, None)
+    record("seed_aware_accepts_seed_only_difference", acc == [], f"issues={acc} (exp [])")
+    bad_start = seed_case("start", "prov_badstart",
+                          {1000: (True, D0, s0, dict(base, seed=5101, reset_seed=5000)),
+                           1001: (False, D1, [0.0, 9.0, 8.0, 6.5], dict(base, seed=5101, reset_seed=5000))}, None)
+    record("seed_aware_rejects_different_start",
+           any("t1001" in i and "realized start differs" in i for i in bad_start) and len(bad_start) == 1, f"issues={bad_start}")
+    bad_knob = seed_case("knob", "prov_badknob",
+                         {1000: (True, D0, s0, dict(base, seed=5101, reset_seed=5000, nfe=8)),
+                          1001: (False, D1, s1, dict(base, seed=5101, reset_seed=5000))}, None)
+    record("seed_aware_rejects_other_knob_difference",
+           any("t1000" in i and "knobs other than the evaluation seed" in i for i in bad_knob) and len(bad_knob) == 1, f"issues={bad_knob}")
+    bad_reset = seed_case("reset", "prov_badreset",
+                          {1000: (True, D0, s0, dict(base, seed=5101)),
+                           1001: (False, D1, s1, dict(base, seed=5101, reset_seed=5101))}, None)
+    record("seed_aware_rejects_moved_reset_seed",
+           sum("env.reset seed" in i for i in bad_reset) == 2, f"issues={bad_reset}")
+    no_start = seed_case("nostart", "prov_nostart",
+                         {1000: (True, D0, None, dict(base, seed=5101, reset_seed=5000)),
+                          1001: (False, D1, s1, dict(base, seed=5101, reset_seed=5000))}, None)
+    record("seed_aware_rejects_missing_start", any("t1000" in i and "start missing" in i for i in no_start), f"issues={no_start}")
+    strict = rs.verify_panel_provenance(rs.load_panel_records(os.path.join(root, "prov_seedonly"), fam, [1000, 1001], seed=FIX_SEED), frozen_fps)
+    record("strict_mode_still_flags_seed_difference", len(strict) == 2, f"issues={len(strict)} (exp 2)")
 
     # --- Provenance: frozen cell ids + LOCAL deployment hashes (Pi asserted) ---
     prov_detail = "frozen_cells.json / g339 absent; provenance check skipped"

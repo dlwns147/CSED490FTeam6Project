@@ -3,9 +3,9 @@
 Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archive/engine/RESEARCH_engine.md)
 
 ## Now
-- Method in use: BCall (9.5M int8 x4dn3 encoder on Hailo-8L + 12M FiLM flow head on Pi CPU); candidate = paraphrase-trained head t2_ours_para_t (E-0019).
+- Method in use: paraphrase-trained head t2_ours_para_t on BCall's 9.5M int8 x4dn3 Hailo-8L encoder (E-0029 PROMOTE 12-12; board 187/210 vs BCall 172/210).
 - Running (user go 12-12, D-013..15: gs09 first, Slurm RTX3090+A5000 <= 4; machine call slots are shared and often full):
-  - E-0029 board DONE 11:27, scored 11:29: new head 187/210 vs BCall g339 172/210, +7.14 pts [+2.86,+11.90], deployable + improved (computed); Language 29 vs 22; post-lift failures 33->15, pre-lift 5->8; latency p95 88 vs 123 ms. Caveat: g339 not contemporaneous. audit_1 running (helper E-0029/audit1); then close, then batch 3.
+  - E-0029 CLOSED PROMOTE (see Recent). Next: G-4 batch 3 (rows B, C) with E-0029/E-0027 as input.
   - E-0025 board next: prep_1 done (rt/g380.sh, 180 jobs, ~4-6 board-h). PI: fresh seed must not change reset (realized starts controlled) -> exec_3 adds --reset-seed 5000, reset-hash check, seed-aware provenance, finalize smoke -> prep_2.md; then launch check (cxl) -> launch.sh.
   - E-0020 CLOSED HOLD (see Recent). gs09 0-5 free.
   - E-0027 CLOSED HOLD (see Recent). gs09 0-7 free.
@@ -35,6 +35,7 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 6. E-0023 selector-score reconstruction (audit failed); E-0022 cancelled.
 
 ## Recent
+- 2026-12-12 E-0029 PROMOTE (audit pass): board paraphrase head 187/210 vs g339 BCall 172/210, +7.14 [+2.86,+11.90]; Language +7 only resolved family; post-lift failures 33->15; now the method in use. C-0053.
 - 2026-12-12 E-0027 HOLD (audit pass): pi0.5 fails 3/8 of BCall's board Robot-init failures, solves 5 (student-side gap); teacher nominal failure 39% [14,58]; no inheritance/difficulty rule met.
 - 2026-12-12 E-0020 HOLD (audit pass): sim name-switch score reset .75/.70 -> first moving replan .285/.155 -> last pre-close .105/.03; expert reference fails on moving states too, so decline vs state difficulty unresolved; all actions open.
 - 2026-12-12 E-0021 PROMOTE (audit_2 pass): crossed Object, pi0.5 vs BCall named first lift +17 pp [+4,+33], placement +10 [+2,+19]; TurboVLA -5 [-15,0]; C-0026 observed. Name grounding is a real student gap vs the teacher, not a teacher-inherited one.
