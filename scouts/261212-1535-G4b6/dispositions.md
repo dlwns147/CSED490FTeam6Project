@@ -2,3 +2,4 @@
 - 15:55 gate: K1 REJECT moderate (association-as-mechanism: A vs B can both fire WIN while A's flips are ordinary variation; primary contrast should be deployed A vs float on the original cells) -> repair 1.
 - 16:14 repair 1: primary = per-cell shift S(A, fp) on the original 210 cells, B secondary -> re-gate 1.
 - 16:34 re-gate 1: REJECT moderate (estimand error: deployment shift should be direct S(board-A, fp)) -> repair 2 (last).
+- 16:54 repair 2: direct S(board-A, fp) decides; interaction reported -> re-gate 2.
