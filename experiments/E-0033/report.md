@@ -44,3 +44,10 @@ Per-level tables, failure phases and 2-3 quoted examples per arm come from the f
 ## Cleanup
 - Deleted: gs09 /SSD/dl_imp_vla/work/E-0033/out/smoke*, out/sanity, smoke job lists (~3.4 MB); scratchpad temp dirs (sm, ta, ta2); `code/__pycache__`.
 - Left on purpose: gs09 /SSD/dl_imp_vla/work/E-0033/ (94 MB: code copy, gl_nv EGL libs, out/full_first running, pi05_latency.json) - the running screen uses it; to be removed at close with process/site_cleanup.sh (D-019). No files on the Pi (no board in this experiment). results/smoke/raw (1.6 MB) and results/smoke/sanity kept: cited by smoke.md.
+
+## PI read of the first screen (2026-12-12 23:45; results/selection.md, mechanism.md)
+- Async 1.2 s (L2) is ~0% in every family (160 hold steps per episode: the action queue runs dry). That is a property of async execution at long delay, not evidence that slow deployment loses: the deployment mode of a 1.2 s policy is stop-and-think (SAT).
+- SAT vs L0 (the contrast that matters for an on-board speed advantage): F2 SAT 72 vs L0 60 (L0 - SAT -12 [-22, -2]: pausing wins on a one-shot displacement); F3 60 vs 62 (+2 [-12, +14]); F4 12 vs 12; only F1 (continuous belt) favours speed, +10 [0, +20], and there L0 itself is only 20%.
+- So by the rule F2 is selected, but by the deployment reading (review issue 2) F2 / F3 / F4 do not show an advantage for a fast policy: a slow policy that stops and re-observes does as well or better. The advantage appears only where the world keeps moving during the pause (F1), where our head is weak (20%, failures mostly in transport 23/40).
+- Moderate async delay (L1 0.35 s) costs 16-24 pp in F1-F3: the head's async execution degrades with delay; at the board's ~50 ms this is not an issue.
+- Next (call 2): F1 at 15 and 25 cm/s with SAT, TurboVLA itself (SAT 1.2 s) and pi0.5 async at 120.7 ms on the same seeds; F2 re-run with a common t* for L0 vs SAT only (rev 1 deviation). Selection for E-0034 by the deployment reading: ours L0 vs TurboVLA SAT.
