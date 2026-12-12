@@ -1,0 +1,5 @@
+paraphrase, language robustness, text encoder, LIBERO-Para: 6 papers, newest 2026-11, 8 searches -> scouts/261212-1745-G4b7/literature.md
+searches +4, refs 4, papers 3 -> map 87 rows
+searches +5, refs 5, papers 3 -> map 90 rows
+searches +1, refs 2, papers 1 -> map 90 rows
+ended 17:48: codex ok, claude ok; next: python3 scripts/candidates.py scouts/261212-1745-G4b7

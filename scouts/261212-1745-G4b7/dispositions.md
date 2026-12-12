@@ -1,0 +1,1 @@
+- 17:50 1 candidate (K1 paraphrase damage: wrong-task selection vs off-span embedding; projection vs paraphrase training method contest). Codex gate started.
