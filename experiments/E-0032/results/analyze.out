@@ -1,0 +1,36 @@
+{
+ "n_plus_cells_total": 105,
+ "n_plus_cells_used": 105,
+ "rates_pct": {
+  "base": 58.0952380952381,
+  "C": 60.0,
+  "R": 58.0952380952381
+ },
+ "diff_C_vs_base": {
+  "diff_pp": 1.9047619047619049,
+  "lo": -6.140350877192983,
+  "hi": 10.0,
+  "n_cells": 105,
+  "n_tasks": 10
+ },
+ "diff_R_vs_base": {
+  "diff_pp": 0.0,
+  "lo": -7.758620689655173,
+  "hi": 8.910891089108912,
+  "n_cells": 105,
+  "n_tasks": 10
+ },
+ "diff_R_minus_C": {
+  "diff_pp": -1.9047619047619049,
+  "lo": -10.714285714285714,
+  "hi": 7.144465894465754,
+  "n_cells": 105,
+  "n_tasks": 10
+ },
+ "best_arm": "C",
+ "decision": "INCONCLUSIVE",
+ "board_candidate": null,
+ "secondary_std_rate": {
+  "base": 78.5
+ }
+}

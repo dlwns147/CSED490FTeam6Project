@@ -1,0 +1,50 @@
+I checked the frontier, charter, areas and the literature map, then ran three web searches. The map is missing a group of 2026 papers on velocity awareness (Pace-and-Path Correction, Kinematic Residual Adaptation, velocity feedforward, AHEAD, DSDyn-VLA, DynamicVLA). They agree that a single camera frame cannot show how fast a target is moving. None of them tests whether that blindness, rather than inference latency, explains failures on moving targets. Both gaps below come from that untested point. I read only the abstracts of two of these papers; the rest are known from search snippets only.
+
+```first_pass
+first_pass:
+- {question: "When a fast-deciding small policy fails to place onto a moving receptacle, is the main cause that it cannot see the target's speed from one frame (so it trails behind by roughly speed × open-loop execution time, and removing inference latency doesn't help), or stale observations from inference latency (VLALagBench / VLASH / A2C2), or missing coverage of moving states (DAgger)? Decision: build on-board velocity compensation, or a delay-handling method, or more on-policy teacher data. Smallest difference that matters: oracle velocity feedforward closes at least half of the 18-point F3 gap to pi0.5 (50 → ≥59) while zero-latency execution closes under a quarter.",
+   source: "literature: DreamActVLA (project:DreamActVLA) zero-delay success is only 46% at 1.0 mm/step drift vs 71% at 0.4 mm/step, so a latency account can't explain it; arXiv:2605.11459 and 2603.16218 say single-frame VLAs are 'dynamics-blind' and that position-only feedback accepts a built-in tracking lag, but neither separates this from latency; areas.md: our head decides every 50 ms yet loses to pi0.5 at 120.7 ms on F3 (50% vs 68%), and 34 of 54 failures are in the place phase and run to the cap (stated in areas.md).",
+   rival: "VLALagBench (arXiv:2611.03103) and the delay methods (VLASH arXiv:2512.01031, A2C2 / arXiv:2605.08168) say the loss grows with observation age: placement error ≈ v × latency, so it should vanish under zero-latency lockstep execution and should favour our 50 ms head over pi0.5. Coverage account (E-0035 premise): error isn't systematically signed along the receptacle velocity, and DAgger labels from pi0.5 remove it. The lag account predicts something the others do not: a single-frame teacher's labels carry no velocity, so DAgger caps out at the teacher's own lag.",
+   test: "Sim, F3 tasks 0-9 × 10 inits, paired cells, 2×2×2 design: latency (measured async vs zero-latency lockstep) × execution horizon (E8 vs E2) × oracle feedforward (shift each chunk action by v_receptacle·t_k from sim state, place phase only); one extra arm at v=0 for static accuracy. Endpoints: success at 60 s, plus the release-time offset between end effector and receptacle, split into components along and across the receptacle velocity, including its sign flip at random reversals. Lag account: the along-velocity offset trails, scales with horizon not latency, flips at reversals, and feedforward recovers success. Latency account: zero latency recovers success and the offset scales with latency. Coverage / accuracy account: the v=0 arm already shows ours below pi0.5 and the offset is unsigned. About 3-5 GPU-h."}
+- {question: "If speed blindness is the cause, can a velocity signal taken from the difference between the current and previous frame's encoder features (already computed on the Hailo every 50 ms, so no extra NPU call) close the F3/F2 gap? It should be compared against the strongest training-free dynamic wrapper (Pace-and-Path Correction, arXiv:2605.11459) and a latest-observation residual corrector (A2C2) at matched Pi per-decision latency. Decision: adopt it for D2 if it beats both by ≥8 points of success at 60 s with task-cluster CI excluding 0, at ≤ +3 ms median Pi latency.",
+   source: "literature: KRA (arXiv:2611.41679, 2026-11-30) gains only 25.9→30.8 and uses simulator ground-truth velocity; its velocity-noise ablation says the benefit depends on velocity quality. PPC's velocity source isn't stated in the abstract. Frame-stacking costs context (arXiv:2606.08288). No method gets velocity at zero extra perception cost on an NPU-encoder policy.",
+   rival: "Strongest eligible recipes: PPC (training-free chunk pace / path correction) and A2C2 (+1.75× FLOPs per-step residual). These predict that correcting from the newest observation is enough without an explicit velocity channel, since our head already re-decides every 50 ms. Under that rival, the feature-difference arm gives no gain over PPC/A2C2 at matched latency.",
+   test: "Only if gap 1 favours lag. Fine-tune the head with the cached previous-frame feature delta as an extra input on F3/F2 moving-target rollouts (same data and steps as an A2C2 arm and a PPC wrapper on the same head). Sim screen on fresh F3/F2 cells, then a board run on the fast chain. Endpoints: success at 60 s, throughput, Pi median / p95 latency. A win selects the delta head; a tie selects PPC (no training)."}
+```
+
+```searches
+searches:
+- {query: "visuomotor policy moving target tracking lag error velocity unobservable single frame observation history frame stacking VLA dynamic manipulation 2026", where: "web / arXiv", hits: ["arXiv:2605.11459 Overcoming Dynamics-Blindness: Training-Free Pace-and-Path Correction for VLA Models", "arXiv:2611.41679 Adapting Vision-Language-Action Policies to Moving Objects with Kinematic Residuals", "arXiv:2603.16218 (velocity feedforward for BC VLAs)", "arXiv:2603.15620 (single-frame dynamic awareness)", "arXiv:2606.08288 (compressed history)"], open: "none separates speed blindness (lag) from inference latency on the same units; no on-device velocity source"}
+- {query: "VLA dynamic object manipulation velocity estimation feedforward compensation placing on moving receptacle conveyor arXiv 2026", where: "web / arXiv", hits: ["arXiv:2601.22153 DynamicVLA", "arXiv:2606.02486 Intercepting the Future (AHEAD)", "arXiv:2609.39198 DSDyn-VLA"], open: "no paper on placing onto a moving receptacle; velocity comes from 3D tracking / depth / GT"}
+- {query: "December 2026 arXiv asynchronous action chunking moving objects inference latency VLA new method", where: "web / arXiv", hits: ["arXiv:2606.15285 semantic-action decoupling", "arXiv:2509.23224 A2C2", "arXiv:2506.07339 RTC"], open: "no December 2026 paper newer than the frontier refresh found"}
+refs:
+- {id: "arXiv:2611.41679", title: "Adapting Vision-Language-Action Policies to Moving Objects with Kinematic Residuals", url: "https://arxiv.org/abs/2611.41679", checked: "2026-12-13"}
+- {id: "arXiv:2605.11459", title: "Overcoming Dynamics-Blindness: Training-Free Pace-and-Path Correction for VLA Models", url: "https://arxiv.org/abs/2605.11459", checked: "2026-12-13"}
+- {id: "arXiv:2603.16218", title: "(velocity feedforward for VLAs; title not seen)", url: "https://arxiv.org/abs/2603.16218", checked: "2026-12-13"}
+- {id: "arXiv:2606.02486", title: "Intercepting the Future: Latent-Space Predictive World Model for Dynamic VLA Manipulation", url: "https://arxiv.org/pdf/2606.02486", checked: "2026-12-13"}
+- {id: "arXiv:2609.39198", title: "DSDyn-VLA: A Dual-Stream Dynamic Manipulation Framework with Motion Perception, Future Awareness, and Realtime Correction", url: "https://arxiv.org/pdf/2609.39198", checked: "2026-12-13"}
+- {id: "arXiv:2601.22153", title: "DynamicVLA (title truncated in search snippet)", url: "https://arxiv.org/abs/2601.22153", checked: "2026-12-13"}
+papers:
+- {id: "arXiv:2611.41679", title: "Adapting Vision-Language-Action Policies to Moving Objects with Kinematic Residuals", date: "2026-11", result: "KRA lifts velocity-conditioned DynamicVLA 25.9→30.8 avg success (low-clutter DOM); gains on 3 other backbones", assumption: "simulator ground-truth velocity; constant-acceleration forecast over the chunk", endpoint: "pick-and-place completion and tracking coverage, Isaac Sim", open: "estimated (not GT) velocity; latency vs lag not separated; no moving receptacle placement; no edge cost", contradicts: "arXiv:2611.03103 (latency as the main cause)"}
+- {id: "arXiv:2605.11459", title: "Overcoming Dynamics-Blindness: Training-Free Pace-and-Path Correction for VLA Models", date: "2026-05", result: "up to +28.8 pts dynamic-only, +25.9 mixed (MoveBench), training-free closed-form chunk correction", assumption: "dynamics perceivable within the chunk window; velocity source unstated in the abstract", endpoint: "success on own MoveBench, sim", open: "no real robot; latency vs velocity blindness not separated; named baselines unclear", contradicts: ""}
+- {id: "arXiv:2603.16218", title: "(velocity feedforward for VLAs)", date: "2026-03", result: "adds finite-difference / B-spline velocity feedforward to the low-level controller, no retraining; argues position-only feedback has built-in lag", assumption: "velocity from consecutive policy predictions, not from the scene", endpoint: "dynamic tracking and contact safety", open: "target (scene) velocity, moving-object tasks", contradicts: ""}
+```
+
+Sources:
+- [arXiv:2605.11459](https://arxiv.org/abs/2605.11459)
+- [arXiv:2611.41679](https://arxiv.org/abs/2611.41679)
+- [arXiv:2603.16218](https://arxiv.org/abs/2603.16218)
+- [arXiv:2603.15620](https://arxiv.org/pdf/2603.15620)
+- [arXiv:2606.08288](https://arxiv.org/html/2606.08288)
+- [arXiv:2509.17141](https://arxiv.org/html/2509.17141v2)
+- [arXiv:2601.22153](https://arxiv.org/abs/2601.22153)
+- [arXiv:2606.02486](https://arxiv.org/pdf/2606.02486)
+- [arXiv:2609.39198](https://arxiv.org/pdf/2609.39198)
+- [arXiv:2606.15285](https://arxiv.org/html/2606.15285v1)
+- [arXiv:2509.23224](https://arxiv.org/html/2509.23224v1)
+- [arXiv:2506.07339](https://arxiv.org/abs/2506.07339)
+- [arXiv:2611.03103](https://arxiv.org/pdf/2611.03103)
+- [arXiv:2512.01031](https://arxiv.org/html/2512.01031v1)
+- [arXiv:2605.08168](https://arxiv.org/html/2605.08168)
+- [arXiv:2603.19199](https://arxiv.org/html/2603.19199)
+- [arXiv:2601.20130](https://arxiv.org/pdf/2601.20130)

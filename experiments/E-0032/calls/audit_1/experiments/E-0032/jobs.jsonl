@@ -1,0 +1,78 @@
+{"run_id": "E-0032-setup", "note": "project track; exec_1 stage S"}
+{"run_id": "E-0032-smoke1", "where": "gs09 GPU5", "gpus": 1, "gpu_ids": [5], "gpu_type": "?", "log": "/SSD/dl_imp_vla/work/E-0032/smoke1.log", "cmd": "pool.sh sm1.jobs 5 10950 1 3", "code_rev": "uncommitted", "status": "running"}
+{"run_id": "E-0032-smoke1", "event": "submitted", "host": "gs09", "pid": "docker exec -d (container dlimp)"}
+{"run_id": "E-0032-smoke1b", "event": "submitted", "host": "gs09", "note": "relaunch of smoke1 after copying pi05feat_spatial.npz"}
+{"run_id": "E-0032-smoke2", "where": "gs09 GPU5", "gpus": 1, "gpu_ids": [5], "gpu_type": "?", "log": "/SSD/dl_imp_vla/work/E-0032/smoke2.log", "cmd": "pool.sh sm2.jobs 5 10950 1 1", "code_rev": "uncommitted", "status": "running"}
+{"run_id": "E-0032-smoke2", "event": "submitted", "host": "gs09"}
+{"run_id": "E-0032-base-eval", "where": "gs09 GPUs 4-7", "gpus": 4, "gpu_ids": [4,5,6,7], "gpu_type": "?", "log": "/SSD/dl_imp_vla/work/E-0032/base_eval.log", "cmd": "pool.sh base.jobs 4,5,6,7 10950 0 16", "code_rev": "uncommitted", "status": "running"}
+{"run_id": "E-0032-base-eval", "event": "submitted", "host": "gs09", "note": "end line written to work/E-0032/base_eval.end on gs09 (container cannot see project folder)"}
+{"run_id": "E-0032-pool-g09", "where": "gs09 GPUs 0-3", "gpus": 4, "gpu_ids": [0, 1, 2, 3], "gpu_type": "?", "log": "/SSD/dl_imp_vla/work/E-0032/pool_g09.log", "cmd": "pool.sh pool_g09.jobs 0,1,2,3 10950 1 16 (collection, first 80 of 150 jobs)", "code_rev": "uncommitted", "status": "running"}
+{"run_id": "E-0032-pool-slurm", "where": "slurm RTX3090,RTXA5000", "gpus": 4, "gpu_ids": [], "gpu_type": "RTX3090/RTXA5000", "log": "logs/pi_E-0032-pool-slurm-1763137.out", "cmd": "pool.sh pool_slurm.jobs (collection, last 70 of 150 jobs)", "code_rev": "uncommitted", "status": "running"}
+{"run_id": "E-0032-pool-slurm", "event": "submitted", "job_id": "1763137", "host": "gsai-login-2"}
+{"run_id": "E-0032-pool-g09", "status": "failed", "rc": 1, "note": "jobs file path relative; no job ran; relaunched as E-0032-pool-g09b"}
+{"run_id": "E-0032-pool-slurm", "status": "failed", "rc": 1, "note": "same relative-path bug; scancelled 1763137; relaunched as E-0032-pool-slurmb"}
+{"run_id": "E-0032-pool-g09b", "where": "gs09 GPUs 0-3", "gpus": 4, "gpu_ids": [0, 1, 2, 3], "gpu_type": "?", "log": "/SSD/dl_imp_vla/work/E-0032/pool_g09b.log", "cmd": "pool.sh pool_g09.jobs 0,1,2,3 10950 1 16 (collection, first 80 of 150 jobs)", "code_rev": "uncommitted", "status": "running"}
+{"run_id": "E-0032-pool-g09b", "event": "submitted", "host": "gs09", "note": "end line in work/E-0032/pool_g09b.end on gs09"}
+{"run_id": "E-0032-pool-slurmb", "where": "slurm RTX3090,RTXA5000", "gpus": 4, "gpu_ids": [], "gpu_type": "RTX3090/RTXA5000", "log": "logs/pi_E-0032-pool-slurm-1763171.out", "cmd": "pool.sh pool_slurm.jobs (collection, last 70 of 150 jobs)", "code_rev": "uncommitted", "status": "running"}
+{"run_id": "E-0032-pool-slurmb", "event": "submitted", "job_id": "1763171", "host": "gsai-login-2"}
+{"run_id": "E-0032-pool-slurmb", "status": "failed", "rc": 1, "note": "scancelled: teacher server found no NVIDIA driver (renv.sh clobbers LD_LIBRARY_PATH in singularity); relaunched as -slurmc with /.singularity.d/libs"}
+{"run_id": "E-0032-pool-slurmc", "where": "slurm RTX3090,RTXA5000", "gpus": 4, "gpu_ids": [], "gpu_type": "RTX3090/RTXA5000", "log": "logs/pi_E-0032-pool-slurmc-1763312.out", "cmd": "pool.sh pool_slurm.jobs (collection, last 70 of 150 jobs)", "code_rev": "uncommitted", "status": "running"}
+{"run_id": "E-0032-pool-slurmc", "event": "submitted", "job_id": "1763312", "host": "gsai-login-2"}
+{"run_id": "E-0032-smoke1", "status": "done", "note": "smoke superseded by exec_2 report (PI 21:10)"}
+{"run_id": "E-0032-smoke1b", "status": "done", "note": "smoke superseded by exec_2 report (PI 21:10)"}
+{"run_id": "E-0032-smoke2", "status": "done", "note": "smoke superseded by exec_2 report (PI 21:10)"}
+{"run_id": "E-0032-pool-slurmc", "status": "failed", "rc": 3, "start": 1797076380, "end": 1797077280}
+{"run_id": "E-0032-pool-slurmd", "where": "slurm RTX3090,RTXA5000 (exclude n40)", "gpus": 4, "gpu_ids": [], "gpu_type": "RTX3090/RTXA5000", "log": "logs/pi_E-0032-pool-slurmd-<jobid>.out", "cmd": "pool_sl.sh pool_slurm.jobs 0,1,2,3 10950 1 8 (collection, 70 of 150 jobs; 2 clients/GPU)", "code_rev": "uncommitted", "status": "running"}
+{"run_id": "E-0032-pool-slurmd", "event": "submitted", "job_id": "1763580", "host": "gsai-login-2"}
+{"run_id": "E-0032-pool-slurmd", "status": "failed", "rc": 1, "note": "scancelled: feat/*_pca.npz missing on Slurm SSD (all 70 clients failed fast); copied 13 small npz from gs11; relaunched as slurme"}
+{"run_id": "E-0032-pool-slurme", "where": "slurm RTX3090,RTXA5000 (exclude n40)", "gpus": 4, "gpu_ids": [], "gpu_type": "RTX3090/RTXA5000", "log": "logs/pi_E-0032-pool-slurme-<jobid>.out", "cmd": "pool_sl.sh pool_slurm.jobs 0,1,2,3 10950 1 8 (collection, 70 of 150 jobs; 2 clients/GPU)", "code_rev": "uncommitted", "status": "running"}
+{"run_id": "E-0032-pool-slurme", "event": "submitted", "job_id": "1763627", "host": "gsai-login-2"}
+{"run_id": "E-0032-pool-slurme", "status": "failed", "rc": 1, "note": "scancelled: teacher died at first query: triton cuda_utils.so undefined symbol cuModuleGetFunction (libcuda not linkable in singularity); fix = TRITON_LIBCUDA_PATH + fresh TRITON_CACHE_DIR"}
+{"run_id": "E-0032-pool-slurmf", "where": "slurm RTX3090,RTXA5000 (exclude n40)", "gpus": 4, "gpu_ids": [], "gpu_type": "RTX3090/RTXA5000", "log": "logs/pi_E-0032-pool-slurmf-<jobid>.out", "cmd": "pool_sl.sh pool_slurm.jobs 0,1,2,3 10950 1 8 (collection, 70 of 150 jobs; 2 clients/GPU)", "code_rev": "uncommitted", "status": "running"}
+{"run_id": "E-0032-pool-slurmf", "event": "submitted", "job_id": "1764386", "host": "gsai-login-2"}
+{"run_id": "E-0032-pool-slurmf", "status": "done", "rc": 0, "end": 1797090239}
+{"run_id": "E-0032-rec-g09", "where": "gs09 GPUs 0,1,2,3,4,5,6,7", "gpus": 8, "gpu_ids": [0, 1, 2, 3, 4, 5, 6, 7], "gpu_type": "?", "log": "/SSD/dl_imp_vla/work/E-0032/E-0032-rec-g09.log", "cmd": "bash /SSD/dl_imp_vla/work/E-0032/code/pool.sh /SSD/dl_imp_vla/work/E-0032/rec_g09.jobs 0,1,2,3,4,5,6,7 10950 1 16", "code_rev": "uncommitted", "status": "running"}
+{"run_id": "E-0032-rec-g09", "event": "submitted", "host": "gs09", "pid": 396984, "note": "recovery replays, 2/3 of the eligible failures; end line in work/E-0032/E-0032-rec-g09.end on gs09"}
+{"run_id": "E-0032-rec-slurm", "where": "slurm RTX3090,RTXA5000", "gpus": 4, "gpu_ids": [], "gpu_type": "RTX3090/RTXA5000", "log": "logs/pi_E-0032-rec-slurm-1765123.out", "cmd": "bash /SSD/dl_imp_vla/work/E-0032/pool_sl.sh /SSD/dl_imp_vla/work/E-0032/rec_plan.jobs 0,1,2,3 10950 1 8", "code_rev": "uncommitted", "status": "running"}
+{"run_id": "E-0032-rec-slurm", "event": "submitted", "job_id": "1765123", "host": "gsai-login-2"}
+{"run_id": "E-0032-rec-g09", "status": "failed", "rc": 3, "start": 1797090266, "end": 1797091166}
+{"run_id": "E-0032-rec-slurm", "status": "done", "rc": 0, "start": 1797090267, "end": 1797092312}
+{"run_id": "E-0032-train-C", "where": "gs09 GPUs 0", "gpus": 1, "gpu_ids": [0], "gpu_type": "?", "log": "/SSD/dl_imp_vla/work/E-0032/E-0032-train-C.log", "cmd": "bash /SSD/dl_imp_vla/work/E-0032/code/train_arm.sh C 0", "code_rev": "uncommitted", "status": "running"}
+{"run_id": "E-0032-train-C", "event": "submitted", "host": "gs09", "pid": 411561, "note": "8000 iters seed 0; end line in work/E-0032/E-0032-train-C.end on gs09"}
+{"run_id": "E-0032-train-R", "where": "gs09 GPUs 1", "gpus": 1, "gpu_ids": [1], "gpu_type": "?", "log": "/SSD/dl_imp_vla/work/E-0032/E-0032-train-R.log", "cmd": "bash /SSD/dl_imp_vla/work/E-0032/code/train_arm.sh R 1", "code_rev": "uncommitted", "status": "running"}
+{"run_id": "E-0032-train-R", "event": "submitted", "host": "gs09", "pid": 411635, "note": "8000 iters seed 0; end line in work/E-0032/E-0032-train-R.end on gs09"}
+{"run_id": "E-0032-train-C", "status": "failed", "rc": 1, "start": 1797092340, "end": 1797092348}
+{"run_id": "E-0032-train-R", "status": "failed", "rc": 1, "start": 1797092340, "end": 1797092348}
+{"run_id": "E-0032-rec-g09b", "where": "gs09 GPUs 0,1,2,3,4,5,6,7", "gpus": 8, "gpu_ids": [0, 1, 2, 3, 4, 5, 6, 7], "gpu_type": "?", "log": "/SSD/dl_imp_vla/work/E-0032/E-0032-rec-g09b.log", "cmd": "bash /SSD/dl_imp_vla/work/E-0032/code/pool.sh /SSD/dl_imp_vla/work/E-0032/rec_g09.jobs 0,1,2,3,4,5,6,7 10950 1 16", "code_rev": "uncommitted", "status": "running"}
+{"run_id": "E-0032-rec-g09b", "event": "submitted", "host": "gs09", "pid": 412252, "note": "recovery replays (gs09 2/3 of eligible failures) after chain2 failure; end line in work/E-0032/E-0032-rec-g09b.end on gs09"}
+{"run_id": "E-0032-rec-g09b", "status": "failed", "rc": 123, "start": 1797093570, "end": 1797095940}
+{"run_id": "E-0032-train-C", "where": "gs09 GPUs 0", "gpus": 1, "gpu_ids": [0], "gpu_type": "?", "log": "/SSD/dl_imp_vla/work/E-0032/E-0032-train-C.log", "cmd": "bash /SSD/dl_imp_vla/work/E-0032/code/train_arm2.sh C 0", "code_rev": "uncommitted", "status": "running"}
+{"run_id": "E-0032-train-C", "event": "submitted", "host": "gs09", "pid": 428161, "note": "8000 iters seed 0; end line in work/E-0032/E-0032-train-C.end on gs09"}
+{"run_id": "E-0032-train-R", "where": "gs09 GPUs 1", "gpus": 1, "gpu_ids": [1], "gpu_type": "?", "log": "/SSD/dl_imp_vla/work/E-0032/E-0032-train-R.log", "cmd": "bash /SSD/dl_imp_vla/work/E-0032/code/train_arm2.sh R 1", "code_rev": "uncommitted", "status": "running"}
+{"run_id": "E-0032-train-R", "event": "submitted", "host": "gs09", "pid": 428235, "note": "8000 iters seed 0; end line in work/E-0032/E-0032-train-R.end on gs09"}
+{"run_id": "E-0032-train-C", "status": "failed", "rc": 1, "start": 1797092340, "end": 1797092348}
+{"run_id": "E-0032-train-R", "status": "failed", "rc": 1, "start": 1797092340, "end": 1797092348}
+{"run_id": "E-0032-rec-g09c", "where": "gs09 GPUs 0", "gpus": 1, "gpu_ids": [0], "gpu_type": "?", "log": "/SSD/dl_imp_vla/work/E-0032/E-0032-rec-g09c.log", "cmd": "bash /SSD/dl_imp_vla/work/E-0032/code/pool.sh /SSD/dl_imp_vla/work/E-0032/rec_miss.jobs 0 10950 1 1", "code_rev": "uncommitted", "status": "running"}
+{"run_id": "E-0032-rec-g09c", "event": "submitted", "host": "gs09", "pid": 432191, "note": "rerun of the replay that hit CUDA OOM; end line in work/E-0032/E-0032-rec-g09c.end on gs09"}
+{"run_id": "E-0032-rec-g09c", "status": "done", "rc": 0, "start": 1797096874, "end": 1797097174}
+{"run_id": "E-0032-trainsmoke-C", "where": "gs09 GPUs 0", "gpus": 1, "gpu_ids": [0], "gpu_type": "?", "log": "/SSD/dl_imp_vla/work/E-0032/E-0032-trainsmoke-C.log", "cmd": "bash /SSD/dl_imp_vla/work/E-0032/code/train_arm2.sh C 0 30 t2_E32_smoke_C.pt", "code_rev": "uncommitted", "status": "running"}
+{"run_id": "E-0032-trainsmoke-C", "event": "submitted", "host": "gs09", "pid": 434858, "note": "30-iter smoke; end line in work/E-0032/E-0032-trainsmoke-C.end on gs09"}
+{"run_id": "E-0032-trainsmoke-R", "where": "gs09 GPUs 1", "gpus": 1, "gpu_ids": [1], "gpu_type": "?", "log": "/SSD/dl_imp_vla/work/E-0032/E-0032-trainsmoke-R.log", "cmd": "bash /SSD/dl_imp_vla/work/E-0032/code/train_arm2.sh R 1 30 t2_E32_smoke_R.pt", "code_rev": "uncommitted", "status": "running"}
+{"run_id": "E-0032-trainsmoke-R", "event": "submitted", "host": "gs09", "pid": 434868, "note": "30-iter smoke; end line in work/E-0032/E-0032-trainsmoke-R.end on gs09"}
+{"run_id": "E-0032-trainsmoke-C", "status": "done", "rc": 0, "start": 1797097188, "end": 1797097217}
+{"run_id": "E-0032-trainsmoke-R", "status": "done", "rc": 0, "start": 1797097188, "end": 1797097217}
+{"run_id": "E-0032-train-C", "where": "gs09 GPUs 0", "gpus": 1, "gpu_ids": [0], "gpu_type": "?", "log": "/SSD/dl_imp_vla/work/E-0032/E-0032-train-C.log", "cmd": "bash /SSD/dl_imp_vla/work/E-0032/code/train_arm2.sh C 0", "code_rev": "uncommitted", "status": "running"}
+{"run_id": "E-0032-train-C", "event": "submitted", "host": "gs09", "pid": 435356, "note": "8000 iters seed 0; end line in work/E-0032/E-0032-train-C.end on gs09"}
+{"run_id": "E-0032-train-R", "where": "gs09 GPUs 1", "gpus": 1, "gpu_ids": [1], "gpu_type": "?", "log": "/SSD/dl_imp_vla/work/E-0032/E-0032-train-R.log", "cmd": "bash /SSD/dl_imp_vla/work/E-0032/code/train_arm2.sh R 1", "code_rev": "uncommitted", "status": "running"}
+{"run_id": "E-0032-train-R", "event": "submitted", "host": "gs09", "pid": 435430, "note": "8000 iters seed 0; end line in work/E-0032/E-0032-train-R.end on gs09"}
+{"run_id": "E-0032-train-C", "status": "failed", "rc": 1, "start": 1797096001, "end": 1797096023}
+{"run_id": "E-0032-train-R", "status": "failed", "rc": 1, "start": 1797096001, "end": 1797096023}
+{"note":"E-0032-train-C/-R failed lines at 02:40:57 are spurious: chain4 read stale chain3 .end files; the trainings (started 02:40) are running"}
+{"run_id": "E-0032-train-C", "status": "done", "rc": 0, "start": 1797097256, "end": 1797097467}
+{"run_id": "E-0032-train-R", "status": "done", "rc": 0, "start": 1797097257, "end": 1797097467}
+{"run_id": "E-0032-eval-C", "where": "gs09 GPUs 0,1", "gpus": 2, "gpu_ids": [0, 1], "gpu_type": "?", "log": "/SSD/dl_imp_vla/work/E-0032/E-0032-eval-C.log", "cmd": "bash /SSD/dl_imp_vla/work/E-0032/code/pool.sh /SSD/dl_imp_vla/work/E-0032/eval_C.jobs 0,1 10950 0 4", "code_rev": "uncommitted", "status": "running"}
+{"run_id": "E-0032-eval-C", "event": "submitted", "host": "gs09", "pid": 437211, "note": "evaluation of arm C; end line in work/E-0032/E-0032-eval-C.end on gs09"}
+{"run_id": "E-0032-eval-R", "where": "gs09 GPUs 2,3", "gpus": 2, "gpu_ids": [2, 3], "gpu_type": "?", "log": "/SSD/dl_imp_vla/work/E-0032/E-0032-eval-R.log", "cmd": "bash /SSD/dl_imp_vla/work/E-0032/code/pool.sh /SSD/dl_imp_vla/work/E-0032/eval_R.jobs 2,3 10950 0 4", "code_rev": "uncommitted", "status": "running"}
+{"run_id": "E-0032-eval-R", "event": "submitted", "host": "gs09", "pid": 437467, "note": "evaluation of arm R; end line in work/E-0032/E-0032-eval-R.end on gs09"}
+{"run_id": "E-0032-eval-C", "status": "done", "rc": 0, "start": 1797097525, "end": 1797103021}
+{"run_id": "E-0032-eval-R", "status": "done", "rc": 0, "start": 1797097526, "end": 1797103123}

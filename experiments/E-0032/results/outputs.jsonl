@@ -1,0 +1,515 @@
+{"arm": "base", "unit": "p100_0", "cell": "p100", "ok": true, "t": 248, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 91, "task": 2, "suite": "plus", "family": "Background Textures"}
+{"arm": "base", "unit": "p1012_0", "cell": "p1012", "ok": true, "t": 230, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 49, "task": 4, "suite": "plus", "family": "Camera Viewpoints"}
+{"arm": "base", "unit": "p1047_0", "cell": "p1047", "ok": false, "t": 522, "closes": 11, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 3, "suite": "plus", "family": "Camera Viewpoints"}
+{"arm": "base", "unit": "p1090_0", "cell": "p1090", "ok": true, "t": 248, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 100, "task": 2, "suite": "plus", "family": "Camera Viewpoints"}
+{"arm": "base", "unit": "p1130_0", "cell": "p1130", "ok": true, "t": 277, "closes": 3, "lifts": 1, "phase": "success", "t_lift": 74, "task": 5, "suite": "plus", "family": "Language Instructions"}
+{"arm": "base", "unit": "p1146_0", "cell": "p1146", "ok": true, "t": 247, "closes": 3, "lifts": 1, "phase": "success", "t_lift": 66, "task": 6, "suite": "plus", "family": "Language Instructions"}
+{"arm": "base", "unit": "p1149_0", "cell": "p1149", "ok": false, "t": 522, "closes": 6, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 6, "suite": "plus", "family": "Language Instructions"}
+{"arm": "base", "unit": "p118_0", "cell": "p118", "ok": false, "t": 522, "closes": 13, "lifts": 0, "phase": "no_lift", "t_lift": 310, "task": 3, "suite": "plus", "family": "Background Textures"}
+{"arm": "base", "unit": "p119_0", "cell": "p119", "ok": false, "t": 522, "closes": 10, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 3, "suite": "plus", "family": "Background Textures"}
+{"arm": "base", "unit": "p1194_0", "cell": "p1194", "ok": true, "t": 224, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 178, "task": 0, "suite": "plus", "family": "Language Instructions"}
+{"arm": "base", "unit": "p1205_0", "cell": "p1205", "ok": true, "t": 222, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 173, "task": 0, "suite": "plus", "family": "Language Instructions"}
+{"arm": "base", "unit": "p1206_0", "cell": "p1206", "ok": true, "t": 218, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 172, "task": 0, "suite": "plus", "family": "Language Instructions"}
+{"arm": "base", "unit": "p1229_0", "cell": "p1229", "ok": true, "t": 438, "closes": 3, "lifts": 2, "phase": "success", "t_lift": 78, "task": 1, "suite": "plus", "family": "Language Instructions"}
+{"arm": "base", "unit": "p1266_0", "cell": "p1266", "ok": false, "t": 522, "closes": 6, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 7, "suite": "plus", "family": "Language Instructions"}
+{"arm": "base", "unit": "p128_0", "cell": "p128", "ok": false, "t": 522, "closes": 8, "lifts": 2, "phase": "lifted_not_completed", "t_lift": 283, "task": 3, "suite": "plus", "family": "Background Textures"}
+{"arm": "base", "unit": "p1282_0", "cell": "p1282", "ok": false, "t": 522, "closes": 2, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 7, "suite": "plus", "family": "Language Instructions"}
+{"arm": "base", "unit": "p1301_0", "cell": "p1301", "ok": false, "t": 522, "closes": 17, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 9, "suite": "plus", "family": "Language Instructions"}
+{"arm": "base", "unit": "p1305_0", "cell": "p1305", "ok": true, "t": 167, "closes": 1, "lifts": 1, "phase": "success", "t_lift": 69, "task": 9, "suite": "plus", "family": "Language Instructions"}
+{"arm": "base", "unit": "p1317_0", "cell": "p1317", "ok": false, "t": 522, "closes": 12, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 9, "suite": "plus", "family": "Language Instructions"}
+{"arm": "base", "unit": "p1321_0", "cell": "p1321", "ok": false, "t": 522, "closes": 19, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 9, "suite": "plus", "family": "Language Instructions"}
+{"arm": "base", "unit": "p1343_0", "cell": "p1343", "ok": false, "t": 522, "closes": 11, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 8, "suite": "plus", "family": "Language Instructions"}
+{"arm": "base", "unit": "p1346_0", "cell": "p1346", "ok": false, "t": 522, "closes": 14, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 8, "suite": "plus", "family": "Language Instructions"}
+{"arm": "base", "unit": "p1492_0", "cell": "p1492", "ok": true, "t": 269, "closes": 5, "lifts": 1, "phase": "success", "t_lift": 63, "task": 5, "suite": "plus", "family": "Sensor Noise"}
+{"arm": "base", "unit": "p1519_0", "cell": "p1519", "ok": true, "t": 264, "closes": 4, "lifts": 1, "phase": "success", "t_lift": 67, "task": 5, "suite": "plus", "family": "Sensor Noise"}
+{"arm": "base", "unit": "p1546_0", "cell": "p1546", "ok": true, "t": 267, "closes": 5, "lifts": 1, "phase": "success", "t_lift": 71, "task": 6, "suite": "plus", "family": "Sensor Noise"}
+{"arm": "base", "unit": "p1559_0", "cell": "p1559", "ok": true, "t": 267, "closes": 4, "lifts": 1, "phase": "success", "t_lift": 68, "task": 6, "suite": "plus", "family": "Sensor Noise"}
+{"arm": "base", "unit": "p1568_0", "cell": "p1568", "ok": false, "t": 522, "closes": 6, "lifts": 0, "phase": "no_lift", "t_lift": 186, "task": 0, "suite": "plus", "family": "Sensor Noise"}
+{"arm": "base", "unit": "p1659_0", "cell": "p1659", "ok": false, "t": 522, "closes": 5, "lifts": 3, "phase": "lifted_not_completed", "t_lift": 75, "task": 1, "suite": "plus", "family": "Sensor Noise"}
+{"arm": "base", "unit": "p1707_0", "cell": "p1707", "ok": false, "t": 522, "closes": 3, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 7, "suite": "plus", "family": "Sensor Noise"}
+{"arm": "base", "unit": "p1734_0", "cell": "p1734", "ok": true, "t": 198, "closes": 2, "lifts": 2, "phase": "success", "t_lift": 87, "task": 9, "suite": "plus", "family": "Sensor Noise"}
+{"arm": "base", "unit": "p1764_0", "cell": "p1764", "ok": true, "t": 216, "closes": 2, "lifts": 0, "phase": "success", "t_lift": null, "task": 8, "suite": "plus", "family": "Sensor Noise"}
+{"arm": "base", "unit": "p1788_0", "cell": "p1788", "ok": false, "t": 522, "closes": 13, "lifts": 0, "phase": "no_lift", "t_lift": 133, "task": 8, "suite": "plus", "family": "Sensor Noise"}
+{"arm": "base", "unit": "p182_0", "cell": "p182", "ok": true, "t": 264, "closes": 4, "lifts": 1, "phase": "success", "t_lift": 63, "task": 6, "suite": "plus", "family": "Background Textures"}
+{"arm": "base", "unit": "p1820_0", "cell": "p1820", "ok": true, "t": 249, "closes": 3, "lifts": 1, "phase": "success", "t_lift": 67, "task": 4, "suite": "plus", "family": "Sensor Noise"}
+{"arm": "base", "unit": "p1879_0", "cell": "p1879", "ok": false, "t": 522, "closes": 11, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 3, "suite": "plus", "family": "Sensor Noise"}
+{"arm": "base", "unit": "p1880_0", "cell": "p1880", "ok": false, "t": 522, "closes": 8, "lifts": 0, "phase": "no_lift", "t_lift": 520, "task": 3, "suite": "plus", "family": "Sensor Noise"}
+{"arm": "base", "unit": "p189_0", "cell": "p189", "ok": true, "t": 248, "closes": 3, "lifts": 1, "phase": "success", "t_lift": 63, "task": 6, "suite": "plus", "family": "Background Textures"}
+{"arm": "base", "unit": "p1907_0", "cell": "p1907", "ok": true, "t": 266, "closes": 3, "lifts": 2, "phase": "success", "t_lift": 115, "task": 2, "suite": "plus", "family": "Sensor Noise"}
+{"arm": "base", "unit": "p1910_0", "cell": "p1910", "ok": true, "t": 242, "closes": 2, "lifts": 2, "phase": "success", "t_lift": 113, "task": 2, "suite": "plus", "family": "Sensor Noise"}
+{"arm": "base", "unit": "p1938_0", "cell": "p1938", "ok": true, "t": 219, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 182, "task": 0, "suite": "plus", "family": "Objects Layout"}
+{"arm": "base", "unit": "p1941_0", "cell": "p1941", "ok": true, "t": 225, "closes": 3, "lifts": 1, "phase": "success", "t_lift": 183, "task": 0, "suite": "plus", "family": "Objects Layout"}
+{"arm": "base", "unit": "p1967_0", "cell": "p1967", "ok": true, "t": 227, "closes": 1, "lifts": 1, "phase": "success", "t_lift": 83, "task": 1, "suite": "plus", "family": "Objects Layout"}
+{"arm": "base", "unit": "p1985_0", "cell": "p1985", "ok": true, "t": 246, "closes": 1, "lifts": 1, "phase": "success", "t_lift": 94, "task": 2, "suite": "plus", "family": "Objects Layout"}
+{"arm": "base", "unit": "p1992_0", "cell": "p1992", "ok": true, "t": 274, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 98, "task": 2, "suite": "plus", "family": "Objects Layout"}
+{"arm": "base", "unit": "p1996_0", "cell": "p1996", "ok": true, "t": 282, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 84, "task": 2, "suite": "plus", "family": "Objects Layout"}
+{"arm": "base", "unit": "p2048_0", "cell": "p2048", "ok": true, "t": 410, "closes": 6, "lifts": 3, "phase": "success", "t_lift": 81, "task": 4, "suite": "plus", "family": "Objects Layout"}
+{"arm": "base", "unit": "p2085_0", "cell": "p2085", "ok": false, "t": 522, "closes": 15, "lifts": 0, "phase": "no_lift", "t_lift": 72, "task": 5, "suite": "plus", "family": "Objects Layout"}
+{"arm": "base", "unit": "p2109_0", "cell": "p2109", "ok": true, "t": 278, "closes": 3, "lifts": 1, "phase": "success", "t_lift": 67, "task": 6, "suite": "plus", "family": "Objects Layout"}
+{"arm": "base", "unit": "p211_0", "cell": "p211", "ok": false, "t": 522, "closes": 5, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 7, "suite": "plus", "family": "Background Textures"}
+{"arm": "base", "unit": "p2113_0", "cell": "p2113", "ok": true, "t": 248, "closes": 3, "lifts": 1, "phase": "success", "t_lift": 67, "task": 6, "suite": "plus", "family": "Objects Layout"}
+{"arm": "base", "unit": "p2151_0", "cell": "p2151", "ok": true, "t": 219, "closes": 2, "lifts": 0, "phase": "success", "t_lift": 99, "task": 7, "suite": "plus", "family": "Objects Layout"}
+{"arm": "base", "unit": "p2175_0", "cell": "p2175", "ok": true, "t": 223, "closes": 3, "lifts": 0, "phase": "success", "t_lift": null, "task": 8, "suite": "plus", "family": "Objects Layout"}
+{"arm": "base", "unit": "p2188_0", "cell": "p2188", "ok": true, "t": 225, "closes": 3, "lifts": 0, "phase": "success", "t_lift": null, "task": 8, "suite": "plus", "family": "Objects Layout"}
+{"arm": "base", "unit": "p2202_0", "cell": "p2202", "ok": false, "t": 522, "closes": 2, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 9, "suite": "plus", "family": "Objects Layout"}
+{"arm": "base", "unit": "p2221_0", "cell": "p2221", "ok": true, "t": 205, "closes": 1, "lifts": 1, "phase": "success", "t_lift": 69, "task": 9, "suite": "plus", "family": "Objects Layout"}
+{"arm": "base", "unit": "p2255_0", "cell": "p2255", "ok": true, "t": 239, "closes": 3, "lifts": 1, "phase": "success", "t_lift": 185, "task": 0, "suite": "plus", "family": "Light Conditions"}
+{"arm": "base", "unit": "p2313_0", "cell": "p2313", "ok": true, "t": 228, "closes": 4, "lifts": 1, "phase": "success", "t_lift": 82, "task": 1, "suite": "plus", "family": "Light Conditions"}
+{"arm": "base", "unit": "p2314_0", "cell": "p2314", "ok": true, "t": 209, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 83, "task": 1, "suite": "plus", "family": "Light Conditions"}
+{"arm": "base", "unit": "p2323_0", "cell": "p2323", "ok": true, "t": 217, "closes": 2, "lifts": 2, "phase": "success", "t_lift": 85, "task": 1, "suite": "plus", "family": "Light Conditions"}
+{"arm": "base", "unit": "p2348_0", "cell": "p2348", "ok": true, "t": 255, "closes": 1, "lifts": 1, "phase": "success", "t_lift": 101, "task": 2, "suite": "plus", "family": "Light Conditions"}
+{"arm": "base", "unit": "p2352_0", "cell": "p2352", "ok": true, "t": 251, "closes": 1, "lifts": 1, "phase": "success", "t_lift": 101, "task": 2, "suite": "plus", "family": "Light Conditions"}
+{"arm": "base", "unit": "p2360_0", "cell": "p2360", "ok": false, "t": 522, "closes": 4, "lifts": 2, "phase": "lifted_not_completed", "t_lift": 86, "task": 2, "suite": "plus", "family": "Light Conditions"}
+{"arm": "base", "unit": "p2365_0", "cell": "p2365", "ok": true, "t": 247, "closes": 2, "lifts": 2, "phase": "success", "t_lift": 93, "task": 2, "suite": "plus", "family": "Light Conditions"}
+{"arm": "base", "unit": "p2374_0", "cell": "p2374", "ok": true, "t": 374, "closes": 3, "lifts": 1, "phase": "success", "t_lift": 309, "task": 3, "suite": "plus", "family": "Light Conditions"}
+{"arm": "base", "unit": "p2405_0", "cell": "p2405", "ok": true, "t": 328, "closes": 5, "lifts": 1, "phase": "success", "t_lift": 73, "task": 5, "suite": "plus", "family": "Light Conditions"}
+{"arm": "base", "unit": "p2407_0", "cell": "p2407", "ok": true, "t": 323, "closes": 4, "lifts": 1, "phase": "success", "t_lift": 72, "task": 5, "suite": "plus", "family": "Light Conditions"}
+{"arm": "base", "unit": "p2449_0", "cell": "p2449", "ok": false, "t": 522, "closes": 2, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 7, "suite": "plus", "family": "Light Conditions"}
+{"arm": "base", "unit": "p2477_0", "cell": "p2477", "ok": true, "t": 224, "closes": 3, "lifts": 0, "phase": "success", "t_lift": null, "task": 8, "suite": "plus", "family": "Light Conditions"}
+{"arm": "base", "unit": "p2490_0", "cell": "p2490", "ok": true, "t": 437, "closes": 10, "lifts": 0, "phase": "success", "t_lift": null, "task": 8, "suite": "plus", "family": "Light Conditions"}
+{"arm": "base", "unit": "p2504_0", "cell": "p2504", "ok": true, "t": 162, "closes": 1, "lifts": 1, "phase": "success", "t_lift": 71, "task": 9, "suite": "plus", "family": "Light Conditions"}
+{"arm": "base", "unit": "p259_0", "cell": "p259", "ok": false, "t": 522, "closes": 13, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 8, "suite": "plus", "family": "Background Textures"}
+{"arm": "base", "unit": "p288_0", "cell": "p288", "ok": false, "t": 522, "closes": 2, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 9, "suite": "plus", "family": "Background Textures"}
+{"arm": "base", "unit": "p3_0", "cell": "p3", "ok": true, "t": 228, "closes": 3, "lifts": 1, "phase": "success", "t_lift": 184, "task": 0, "suite": "plus", "family": "Background Textures"}
+{"arm": "base", "unit": "p30_0", "cell": "p30", "ok": false, "t": 522, "closes": 7, "lifts": 0, "phase": "no_lift", "t_lift": 180, "task": 0, "suite": "plus", "family": "Background Textures"}
+{"arm": "base", "unit": "p307_0", "cell": "p307", "ok": true, "t": 267, "closes": 5, "lifts": 1, "phase": "success", "t_lift": 74, "task": 5, "suite": "plus", "family": "Robot Initial States"}
+{"arm": "base", "unit": "p309_0", "cell": "p309", "ok": true, "t": 267, "closes": 4, "lifts": 1, "phase": "success", "t_lift": 66, "task": 5, "suite": "plus", "family": "Robot Initial States"}
+{"arm": "base", "unit": "p336_0", "cell": "p336", "ok": true, "t": 241, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 62, "task": 6, "suite": "plus", "family": "Robot Initial States"}
+{"arm": "base", "unit": "p348_0", "cell": "p348", "ok": false, "t": 522, "closes": 18, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 6, "suite": "plus", "family": "Robot Initial States"}
+{"arm": "base", "unit": "p409_0", "cell": "p409", "ok": true, "t": 210, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 74, "task": 1, "suite": "plus", "family": "Robot Initial States"}
+{"arm": "base", "unit": "p410_0", "cell": "p410", "ok": true, "t": 208, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 83, "task": 1, "suite": "plus", "family": "Robot Initial States"}
+{"arm": "base", "unit": "p42_0", "cell": "p42", "ok": false, "t": 522, "closes": 2, "lifts": 1, "phase": "lifted_not_completed", "t_lift": 77, "task": 1, "suite": "plus", "family": "Background Textures"}
+{"arm": "base", "unit": "p486_0", "cell": "p486", "ok": false, "t": 522, "closes": 8, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 7, "suite": "plus", "family": "Robot Initial States"}
+{"arm": "base", "unit": "p497_0", "cell": "p497", "ok": false, "t": 522, "closes": 18, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 9, "suite": "plus", "family": "Robot Initial States"}
+{"arm": "base", "unit": "p508_0", "cell": "p508", "ok": false, "t": 522, "closes": 17, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 9, "suite": "plus", "family": "Robot Initial States"}
+{"arm": "base", "unit": "p524_0", "cell": "p524", "ok": true, "t": 188, "closes": 1, "lifts": 1, "phase": "success", "t_lift": 81, "task": 9, "suite": "plus", "family": "Robot Initial States"}
+{"arm": "base", "unit": "p552_0", "cell": "p552", "ok": false, "t": 522, "closes": 5, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 8, "suite": "plus", "family": "Robot Initial States"}
+{"arm": "base", "unit": "p594_0", "cell": "p594", "ok": false, "t": 522, "closes": 13, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 4, "suite": "plus", "family": "Robot Initial States"}
+{"arm": "base", "unit": "p596_0", "cell": "p596", "ok": false, "t": 522, "closes": 16, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 4, "suite": "plus", "family": "Robot Initial States"}
+{"arm": "base", "unit": "p600_0", "cell": "p600", "ok": false, "t": 522, "closes": 11, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 4, "suite": "plus", "family": "Robot Initial States"}
+{"arm": "base", "unit": "p646_0", "cell": "p646", "ok": true, "t": 242, "closes": 1, "lifts": 1, "phase": "success", "t_lift": 102, "task": 2, "suite": "plus", "family": "Robot Initial States"}
+{"arm": "base", "unit": "p685_0", "cell": "p685", "ok": false, "t": 522, "closes": 19, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 5, "suite": "plus", "family": "Camera Viewpoints"}
+{"arm": "base", "unit": "p72_0", "cell": "p72", "ok": true, "t": 343, "closes": 4, "lifts": 1, "phase": "success", "t_lift": 87, "task": 1, "suite": "plus", "family": "Background Textures"}
+{"arm": "base", "unit": "p736_0", "cell": "p736", "ok": true, "t": 256, "closes": 4, "lifts": 2, "phase": "success", "t_lift": 204, "task": 0, "suite": "plus", "family": "Camera Viewpoints"}
+{"arm": "base", "unit": "p744_0", "cell": "p744", "ok": false, "t": 522, "closes": 8, "lifts": 0, "phase": "no_lift", "t_lift": 191, "task": 0, "suite": "plus", "family": "Camera Viewpoints"}
+{"arm": "base", "unit": "p800_0", "cell": "p800", "ok": true, "t": 250, "closes": 4, "lifts": 2, "phase": "success", "t_lift": 88, "task": 1, "suite": "plus", "family": "Camera Viewpoints"}
+{"arm": "base", "unit": "p817_0", "cell": "p817", "ok": false, "t": 522, "closes": 2, "lifts": 2, "phase": "lifted_not_completed", "t_lift": 94, "task": 1, "suite": "plus", "family": "Camera Viewpoints"}
+{"arm": "base", "unit": "p827_0", "cell": "p827", "ok": false, "t": 522, "closes": 3, "lifts": 3, "phase": "lifted_not_completed", "t_lift": 93, "task": 1, "suite": "plus", "family": "Camera Viewpoints"}
+{"arm": "base", "unit": "p877_0", "cell": "p877", "ok": false, "t": 522, "closes": 18, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 9, "suite": "plus", "family": "Camera Viewpoints"}
+{"arm": "base", "unit": "p920_0", "cell": "p920", "ok": false, "t": 522, "closes": 20, "lifts": 0, "phase": "no_lift", "t_lift": 57, "task": 9, "suite": "plus", "family": "Camera Viewpoints"}
+{"arm": "base", "unit": "p934_0", "cell": "p934", "ok": false, "t": 522, "closes": 24, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 8, "suite": "plus", "family": "Camera Viewpoints"}
+{"arm": "base", "unit": "p94_0", "cell": "p94", "ok": true, "t": 243, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 93, "task": 2, "suite": "plus", "family": "Background Textures"}
+{"arm": "base", "unit": "p950_0", "cell": "p950", "ok": false, "t": 522, "closes": 13, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 8, "suite": "plus", "family": "Camera Viewpoints"}
+{"arm": "base", "unit": "p971_0", "cell": "p971", "ok": true, "t": 267, "closes": 5, "lifts": 2, "phase": "success", "t_lift": 76, "task": 4, "suite": "plus", "family": "Camera Viewpoints"}
+{"arm": "base", "unit": "p982_0", "cell": "p982", "ok": false, "t": 522, "closes": 10, "lifts": 4, "phase": "lifted_not_completed", "t_lift": 356, "task": 4, "suite": "plus", "family": "Camera Viewpoints"}
+{"arm": "base", "unit": "p99_0", "cell": "p99", "ok": true, "t": 265, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 102, "task": 2, "suite": "plus", "family": "Background Textures"}
+{"arm": "base", "unit": "s0_0", "cell": "s0", "ok": true, "t": 222, "closes": 4, "lifts": 2, "phase": "success", "t_lift": 176, "task": 0, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s0_1", "cell": "s0", "ok": false, "t": 522, "closes": 4, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 0, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s0_2", "cell": "s0", "ok": true, "t": 236, "closes": 3, "lifts": 2, "phase": "success", "t_lift": 196, "task": 0, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s0_3", "cell": "s0", "ok": true, "t": 225, "closes": 3, "lifts": 1, "phase": "success", "t_lift": 197, "task": 0, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s0_4", "cell": "s0", "ok": true, "t": 234, "closes": 4, "lifts": 2, "phase": "success", "t_lift": 184, "task": 0, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s0_5", "cell": "s0", "ok": true, "t": 221, "closes": 3, "lifts": 2, "phase": "success", "t_lift": 187, "task": 0, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s0_6", "cell": "s0", "ok": true, "t": 237, "closes": 4, "lifts": 2, "phase": "success", "t_lift": 183, "task": 0, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s0_7", "cell": "s0", "ok": true, "t": 227, "closes": 3, "lifts": 2, "phase": "success", "t_lift": 172, "task": 0, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s0_8", "cell": "s0", "ok": true, "t": 217, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 180, "task": 0, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s0_9", "cell": "s0", "ok": true, "t": 246, "closes": 3, "lifts": 1, "phase": "success", "t_lift": 190, "task": 0, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s0_10", "cell": "s0", "ok": true, "t": 234, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 186, "task": 0, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s0_11", "cell": "s0", "ok": true, "t": 208, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 181, "task": 0, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s0_12", "cell": "s0", "ok": true, "t": 231, "closes": 3, "lifts": 2, "phase": "success", "t_lift": 189, "task": 0, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s0_13", "cell": "s0", "ok": false, "t": 522, "closes": 2, "lifts": 1, "phase": "lifted_not_completed", "t_lift": 196, "task": 0, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s0_14", "cell": "s0", "ok": true, "t": 232, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 171, "task": 0, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s0_15", "cell": "s0", "ok": true, "t": 218, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 175, "task": 0, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s0_16", "cell": "s0", "ok": false, "t": 522, "closes": 3, "lifts": 0, "phase": "no_lift", "t_lift": 184, "task": 0, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s0_17", "cell": "s0", "ok": true, "t": 222, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 186, "task": 0, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s0_18", "cell": "s0", "ok": false, "t": 522, "closes": 5, "lifts": 0, "phase": "no_lift", "t_lift": 183, "task": 0, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s0_19", "cell": "s0", "ok": true, "t": 232, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 183, "task": 0, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s1_0", "cell": "s1", "ok": true, "t": 221, "closes": 3, "lifts": 1, "phase": "success", "t_lift": 183, "task": 1, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s1_1", "cell": "s1", "ok": true, "t": 231, "closes": 3, "lifts": 1, "phase": "success", "t_lift": 191, "task": 1, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s1_2", "cell": "s1", "ok": true, "t": 245, "closes": 3, "lifts": 2, "phase": "success", "t_lift": 194, "task": 1, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s1_3", "cell": "s1", "ok": true, "t": 236, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 194, "task": 1, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s1_4", "cell": "s1", "ok": true, "t": 219, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 178, "task": 1, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s1_5", "cell": "s1", "ok": true, "t": 227, "closes": 3, "lifts": 2, "phase": "success", "t_lift": 185, "task": 1, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s1_6", "cell": "s1", "ok": true, "t": 231, "closes": 3, "lifts": 2, "phase": "success", "t_lift": 183, "task": 1, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s1_7", "cell": "s1", "ok": true, "t": 219, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 175, "task": 1, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s1_8", "cell": "s1", "ok": true, "t": 226, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 178, "task": 1, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s1_9", "cell": "s1", "ok": true, "t": 237, "closes": 3, "lifts": 1, "phase": "success", "t_lift": 193, "task": 1, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s1_10", "cell": "s1", "ok": true, "t": 228, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 182, "task": 1, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s1_11", "cell": "s1", "ok": true, "t": 225, "closes": 3, "lifts": 1, "phase": "success", "t_lift": 185, "task": 1, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s1_12", "cell": "s1", "ok": true, "t": 228, "closes": 3, "lifts": 2, "phase": "success", "t_lift": 191, "task": 1, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s1_13", "cell": "s1", "ok": true, "t": 224, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 191, "task": 1, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s1_14", "cell": "s1", "ok": true, "t": 226, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 172, "task": 1, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s1_15", "cell": "s1", "ok": true, "t": 213, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 172, "task": 1, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s1_16", "cell": "s1", "ok": false, "t": 522, "closes": 2, "lifts": 0, "phase": "no_lift", "t_lift": 188, "task": 1, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s1_17", "cell": "s1", "ok": true, "t": 213, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 179, "task": 1, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s1_18", "cell": "s1", "ok": true, "t": 236, "closes": 5, "lifts": 1, "phase": "success", "t_lift": 187, "task": 1, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s1_19", "cell": "s1", "ok": true, "t": 221, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 183, "task": 1, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s2_0", "cell": "s2", "ok": false, "t": 522, "closes": 9, "lifts": 0, "phase": "no_lift", "t_lift": 195, "task": 2, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s2_1", "cell": "s2", "ok": true, "t": 235, "closes": 4, "lifts": 2, "phase": "success", "t_lift": 199, "task": 2, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s2_2", "cell": "s2", "ok": false, "t": 522, "closes": 6, "lifts": 1, "phase": "lifted_not_completed", "t_lift": 197, "task": 2, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s2_3", "cell": "s2", "ok": false, "t": 522, "closes": 7, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 2, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s2_4", "cell": "s2", "ok": false, "t": 522, "closes": 5, "lifts": 0, "phase": "no_lift", "t_lift": 435, "task": 2, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s2_5", "cell": "s2", "ok": false, "t": 522, "closes": 7, "lifts": 0, "phase": "no_lift", "t_lift": 465, "task": 2, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s2_6", "cell": "s2", "ok": false, "t": 522, "closes": 8, "lifts": 0, "phase": "no_lift", "t_lift": 184, "task": 2, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s2_7", "cell": "s2", "ok": true, "t": 450, "closes": 7, "lifts": 2, "phase": "success", "t_lift": 204, "task": 2, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s2_8", "cell": "s2", "ok": true, "t": 235, "closes": 3, "lifts": 1, "phase": "success", "t_lift": 183, "task": 2, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s2_9", "cell": "s2", "ok": true, "t": 241, "closes": 4, "lifts": 3, "phase": "success", "t_lift": 199, "task": 2, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s2_10", "cell": "s2", "ok": false, "t": 522, "closes": 6, "lifts": 0, "phase": "no_lift", "t_lift": 504, "task": 2, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s2_11", "cell": "s2", "ok": false, "t": 522, "closes": 5, "lifts": 0, "phase": "no_lift", "t_lift": 269, "task": 2, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s2_12", "cell": "s2", "ok": false, "t": 522, "closes": 5, "lifts": 0, "phase": "no_lift", "t_lift": 238, "task": 2, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s2_13", "cell": "s2", "ok": false, "t": 522, "closes": 9, "lifts": 3, "phase": "lifted_not_completed", "t_lift": 291, "task": 2, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s2_14", "cell": "s2", "ok": false, "t": 522, "closes": 8, "lifts": 0, "phase": "no_lift", "t_lift": 180, "task": 2, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s2_15", "cell": "s2", "ok": true, "t": 243, "closes": 3, "lifts": 2, "phase": "success", "t_lift": 196, "task": 2, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s2_16", "cell": "s2", "ok": true, "t": 232, "closes": 4, "lifts": 2, "phase": "success", "t_lift": 192, "task": 2, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s2_17", "cell": "s2", "ok": true, "t": 223, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 194, "task": 2, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s2_18", "cell": "s2", "ok": false, "t": 522, "closes": 4, "lifts": 0, "phase": "no_lift", "t_lift": 413, "task": 2, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s2_19", "cell": "s2", "ok": false, "t": 522, "closes": 5, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 2, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s3_0", "cell": "s3", "ok": true, "t": 228, "closes": 3, "lifts": 1, "phase": "success", "t_lift": 184, "task": 3, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s3_1", "cell": "s3", "ok": true, "t": 234, "closes": 3, "lifts": 1, "phase": "success", "t_lift": 193, "task": 3, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s3_2", "cell": "s3", "ok": true, "t": 243, "closes": 3, "lifts": 1, "phase": "success", "t_lift": 197, "task": 3, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s3_3", "cell": "s3", "ok": true, "t": 237, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 197, "task": 3, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s3_4", "cell": "s3", "ok": true, "t": 232, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 188, "task": 3, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s3_5", "cell": "s3", "ok": true, "t": 231, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 189, "task": 3, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s3_6", "cell": "s3", "ok": true, "t": 236, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 186, "task": 3, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s3_7", "cell": "s3", "ok": true, "t": 235, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 187, "task": 3, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s3_8", "cell": "s3", "ok": true, "t": 232, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 187, "task": 3, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s3_9", "cell": "s3", "ok": true, "t": 242, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 197, "task": 3, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s3_10", "cell": "s3", "ok": true, "t": 228, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 189, "task": 3, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s3_11", "cell": "s3", "ok": true, "t": 237, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 190, "task": 3, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s3_12", "cell": "s3", "ok": true, "t": 237, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 191, "task": 3, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s3_13", "cell": "s3", "ok": true, "t": 232, "closes": 3, "lifts": 1, "phase": "success", "t_lift": 195, "task": 3, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s3_14", "cell": "s3", "ok": true, "t": 227, "closes": 3, "lifts": 1, "phase": "success", "t_lift": 174, "task": 3, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s3_15", "cell": "s3", "ok": true, "t": 234, "closes": 3, "lifts": 2, "phase": "success", "t_lift": 194, "task": 3, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s3_16", "cell": "s3", "ok": true, "t": 235, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 191, "task": 3, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s3_17", "cell": "s3", "ok": true, "t": 226, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 189, "task": 3, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s3_18", "cell": "s3", "ok": false, "t": 522, "closes": 6, "lifts": 0, "phase": "no_lift", "t_lift": 294, "task": 3, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s3_19", "cell": "s3", "ok": true, "t": 513, "closes": 8, "lifts": 3, "phase": "success", "t_lift": 266, "task": 3, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s4_0", "cell": "s4", "ok": true, "t": 230, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 183, "task": 4, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s4_1", "cell": "s4", "ok": true, "t": 240, "closes": 3, "lifts": 1, "phase": "success", "t_lift": 192, "task": 4, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s4_2", "cell": "s4", "ok": true, "t": 242, "closes": 4, "lifts": 2, "phase": "success", "t_lift": 195, "task": 4, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s4_3", "cell": "s4", "ok": true, "t": 240, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 197, "task": 4, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s4_4", "cell": "s4", "ok": true, "t": 231, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 188, "task": 4, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s4_5", "cell": "s4", "ok": true, "t": 241, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 192, "task": 4, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s4_6", "cell": "s4", "ok": true, "t": 234, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 186, "task": 4, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s4_7", "cell": "s4", "ok": true, "t": 227, "closes": 3, "lifts": 2, "phase": "success", "t_lift": 183, "task": 4, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s4_8", "cell": "s4", "ok": true, "t": 231, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 187, "task": 4, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s4_9", "cell": "s4", "ok": true, "t": 241, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 192, "task": 4, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s4_10", "cell": "s4", "ok": true, "t": 227, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 187, "task": 4, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s4_11", "cell": "s4", "ok": true, "t": 230, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 188, "task": 4, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s4_12", "cell": "s4", "ok": true, "t": 231, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 191, "task": 4, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s4_13", "cell": "s4", "ok": true, "t": 235, "closes": 3, "lifts": 1, "phase": "success", "t_lift": 196, "task": 4, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s4_14", "cell": "s4", "ok": true, "t": 227, "closes": 3, "lifts": 1, "phase": "success", "t_lift": 173, "task": 4, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s4_15", "cell": "s4", "ok": true, "t": 227, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 181, "task": 4, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s4_16", "cell": "s4", "ok": true, "t": 239, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 190, "task": 4, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s4_17", "cell": "s4", "ok": true, "t": 228, "closes": 3, "lifts": 2, "phase": "success", "t_lift": 193, "task": 4, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s4_18", "cell": "s4", "ok": false, "t": 522, "closes": 5, "lifts": 0, "phase": "no_lift", "t_lift": 172, "task": 4, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s4_19", "cell": "s4", "ok": false, "t": 522, "closes": 8, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 4, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s5_0", "cell": "s5", "ok": false, "t": 522, "closes": 9, "lifts": 0, "phase": "no_lift", "t_lift": 182, "task": 5, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s5_1", "cell": "s5", "ok": true, "t": 236, "closes": 3, "lifts": 1, "phase": "success", "t_lift": 195, "task": 5, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s5_2", "cell": "s5", "ok": true, "t": 243, "closes": 4, "lifts": 2, "phase": "success", "t_lift": 196, "task": 5, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s5_3", "cell": "s5", "ok": true, "t": 240, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 197, "task": 5, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s5_4", "cell": "s5", "ok": true, "t": 236, "closes": 3, "lifts": 1, "phase": "success", "t_lift": 190, "task": 5, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s5_5", "cell": "s5", "ok": true, "t": 232, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 189, "task": 5, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s5_6", "cell": "s5", "ok": true, "t": 236, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 186, "task": 5, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s5_7", "cell": "s5", "ok": true, "t": 233, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 187, "task": 5, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s5_8", "cell": "s5", "ok": true, "t": 233, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 187, "task": 5, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s5_9", "cell": "s5", "ok": true, "t": 241, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 194, "task": 5, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s5_10", "cell": "s5", "ok": true, "t": 232, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 189, "task": 5, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s5_11", "cell": "s5", "ok": true, "t": 233, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 193, "task": 5, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s5_12", "cell": "s5", "ok": true, "t": 249, "closes": 3, "lifts": 2, "phase": "success", "t_lift": 198, "task": 5, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s5_13", "cell": "s5", "ok": true, "t": 337, "closes": 5, "lifts": 1, "phase": "success", "t_lift": 291, "task": 5, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s5_14", "cell": "s5", "ok": true, "t": 227, "closes": 3, "lifts": 1, "phase": "success", "t_lift": 174, "task": 5, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s5_15", "cell": "s5", "ok": true, "t": 232, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 184, "task": 5, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s5_16", "cell": "s5", "ok": true, "t": 249, "closes": 4, "lifts": 2, "phase": "success", "t_lift": 199, "task": 5, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s5_17", "cell": "s5", "ok": true, "t": 237, "closes": 3, "lifts": 2, "phase": "success", "t_lift": 193, "task": 5, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s5_18", "cell": "s5", "ok": true, "t": 330, "closes": 7, "lifts": 1, "phase": "success", "t_lift": 173, "task": 5, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s5_19", "cell": "s5", "ok": false, "t": 522, "closes": 10, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 5, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s6_0", "cell": "s6", "ok": true, "t": 225, "closes": 4, "lifts": 2, "phase": "success", "t_lift": 180, "task": 6, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s6_1", "cell": "s6", "ok": true, "t": 217, "closes": 3, "lifts": 1, "phase": "success", "t_lift": 185, "task": 6, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s6_2", "cell": "s6", "ok": true, "t": 245, "closes": 3, "lifts": 2, "phase": "success", "t_lift": 192, "task": 6, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s6_3", "cell": "s6", "ok": true, "t": 223, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 199, "task": 6, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s6_4", "cell": "s6", "ok": true, "t": 233, "closes": 3, "lifts": 1, "phase": "success", "t_lift": 188, "task": 6, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s6_5", "cell": "s6", "ok": true, "t": 214, "closes": 4, "lifts": 3, "phase": "success", "t_lift": 188, "task": 6, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s6_6", "cell": "s6", "ok": true, "t": 230, "closes": 4, "lifts": 2, "phase": "success", "t_lift": 185, "task": 6, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s6_7", "cell": "s6", "ok": false, "t": 522, "closes": 4, "lifts": 0, "phase": "no_lift", "t_lift": 159, "task": 6, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s6_8", "cell": "s6", "ok": true, "t": 228, "closes": 3, "lifts": 2, "phase": "success", "t_lift": 178, "task": 6, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s6_9", "cell": "s6", "ok": true, "t": 243, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 194, "task": 6, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s6_10", "cell": "s6", "ok": true, "t": 225, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 182, "task": 6, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s6_11", "cell": "s6", "ok": true, "t": 222, "closes": 3, "lifts": 1, "phase": "success", "t_lift": 181, "task": 6, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s6_12", "cell": "s6", "ok": true, "t": 229, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 188, "task": 6, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s6_13", "cell": "s6", "ok": true, "t": 224, "closes": 3, "lifts": 2, "phase": "success", "t_lift": 192, "task": 6, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s6_14", "cell": "s6", "ok": true, "t": 227, "closes": 4, "lifts": 2, "phase": "success", "t_lift": 172, "task": 6, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s6_15", "cell": "s6", "ok": true, "t": 237, "closes": 3, "lifts": 2, "phase": "success", "t_lift": 189, "task": 6, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s6_16", "cell": "s6", "ok": true, "t": 211, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 177, "task": 6, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s6_17", "cell": "s6", "ok": true, "t": 227, "closes": 3, "lifts": 1, "phase": "success", "t_lift": 186, "task": 6, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s6_18", "cell": "s6", "ok": true, "t": 236, "closes": 3, "lifts": 1, "phase": "success", "t_lift": 188, "task": 6, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s6_19", "cell": "s6", "ok": true, "t": 232, "closes": 3, "lifts": 1, "phase": "success", "t_lift": 188, "task": 6, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s7_0", "cell": "s7", "ok": true, "t": 310, "closes": 8, "lifts": 1, "phase": "success", "t_lift": 256, "task": 7, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s7_1", "cell": "s7", "ok": false, "t": 522, "closes": 12, "lifts": 0, "phase": "no_lift", "t_lift": 269, "task": 7, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s7_2", "cell": "s7", "ok": true, "t": 247, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 199, "task": 7, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s7_3", "cell": "s7", "ok": false, "t": 522, "closes": 5, "lifts": 0, "phase": "no_lift", "t_lift": 205, "task": 7, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s7_4", "cell": "s7", "ok": true, "t": 275, "closes": 6, "lifts": 1, "phase": "success", "t_lift": 231, "task": 7, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s7_5", "cell": "s7", "ok": false, "t": 522, "closes": 4, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 7, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s7_6", "cell": "s7", "ok": true, "t": 240, "closes": 3, "lifts": 1, "phase": "success", "t_lift": 193, "task": 7, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s7_7", "cell": "s7", "ok": false, "t": 522, "closes": 4, "lifts": 0, "phase": "no_lift", "t_lift": 196, "task": 7, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s7_8", "cell": "s7", "ok": true, "t": 249, "closes": 3, "lifts": 2, "phase": "success", "t_lift": 203, "task": 7, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s7_9", "cell": "s7", "ok": true, "t": 457, "closes": 7, "lifts": 1, "phase": "success", "t_lift": 215, "task": 7, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s7_10", "cell": "s7", "ok": true, "t": 258, "closes": 4, "lifts": 3, "phase": "success", "t_lift": 207, "task": 7, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s7_11", "cell": "s7", "ok": false, "t": 522, "closes": 6, "lifts": 0, "phase": "no_lift", "t_lift": 195, "task": 7, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s7_12", "cell": "s7", "ok": false, "t": 522, "closes": 12, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 7, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s7_13", "cell": "s7", "ok": true, "t": 251, "closes": 3, "lifts": 1, "phase": "success", "t_lift": 205, "task": 7, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s7_14", "cell": "s7", "ok": true, "t": 223, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 176, "task": 7, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s7_15", "cell": "s7", "ok": true, "t": 247, "closes": 3, "lifts": 2, "phase": "success", "t_lift": 199, "task": 7, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s7_16", "cell": "s7", "ok": false, "t": 522, "closes": 4, "lifts": 3, "phase": "lifted_not_completed", "t_lift": 199, "task": 7, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s7_17", "cell": "s7", "ok": true, "t": 473, "closes": 7, "lifts": 2, "phase": "success", "t_lift": 424, "task": 7, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s7_18", "cell": "s7", "ok": true, "t": 253, "closes": 3, "lifts": 1, "phase": "success", "t_lift": 202, "task": 7, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s7_19", "cell": "s7", "ok": true, "t": 233, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 196, "task": 7, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s8_0", "cell": "s8", "ok": false, "t": 522, "closes": 7, "lifts": 0, "phase": "no_lift", "t_lift": 198, "task": 8, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s8_1", "cell": "s8", "ok": true, "t": 235, "closes": 3, "lifts": 1, "phase": "success", "t_lift": 206, "task": 8, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s8_2", "cell": "s8", "ok": false, "t": 522, "closes": 7, "lifts": 0, "phase": "no_lift", "t_lift": 194, "task": 8, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s8_3", "cell": "s8", "ok": false, "t": 522, "closes": 7, "lifts": 1, "phase": "lifted_not_completed", "t_lift": 207, "task": 8, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s8_4", "cell": "s8", "ok": true, "t": 256, "closes": 4, "lifts": 1, "phase": "success", "t_lift": 221, "task": 8, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s8_5", "cell": "s8", "ok": false, "t": 522, "closes": 5, "lifts": 0, "phase": "no_lift", "t_lift": 314, "task": 8, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s8_6", "cell": "s8", "ok": false, "t": 522, "closes": 8, "lifts": 0, "phase": "no_lift", "t_lift": 192, "task": 8, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s8_7", "cell": "s8", "ok": true, "t": 221, "closes": 3, "lifts": 2, "phase": "success", "t_lift": 186, "task": 8, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s8_8", "cell": "s8", "ok": false, "t": 522, "closes": 7, "lifts": 2, "phase": "lifted_not_completed", "t_lift": 197, "task": 8, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s8_9", "cell": "s8", "ok": true, "t": 256, "closes": 4, "lifts": 2, "phase": "success", "t_lift": 217, "task": 8, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s8_10", "cell": "s8", "ok": true, "t": 217, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 193, "task": 8, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s8_11", "cell": "s8", "ok": true, "t": 221, "closes": 3, "lifts": 2, "phase": "success", "t_lift": 194, "task": 8, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s8_12", "cell": "s8", "ok": false, "t": 522, "closes": 12, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 8, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s8_13", "cell": "s8", "ok": true, "t": 222, "closes": 3, "lifts": 1, "phase": "success", "t_lift": 198, "task": 8, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s8_14", "cell": "s8", "ok": false, "t": 522, "closes": 5, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 8, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s8_15", "cell": "s8", "ok": true, "t": 229, "closes": 3, "lifts": 2, "phase": "success", "t_lift": 192, "task": 8, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s8_16", "cell": "s8", "ok": true, "t": 221, "closes": 4, "lifts": 2, "phase": "success", "t_lift": 197, "task": 8, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s8_17", "cell": "s8", "ok": true, "t": 229, "closes": 3, "lifts": 2, "phase": "success", "t_lift": 195, "task": 8, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s8_18", "cell": "s8", "ok": false, "t": 522, "closes": 10, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 8, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s8_19", "cell": "s8", "ok": false, "t": 522, "closes": 11, "lifts": 0, "phase": "no_lift", "t_lift": 243, "task": 8, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s9_0", "cell": "s9", "ok": true, "t": 228, "closes": 4, "lifts": 1, "phase": "success", "t_lift": 183, "task": 9, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s9_1", "cell": "s9", "ok": true, "t": 229, "closes": 5, "lifts": 2, "phase": "success", "t_lift": 187, "task": 9, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s9_2", "cell": "s9", "ok": true, "t": 241, "closes": 4, "lifts": 2, "phase": "success", "t_lift": 194, "task": 9, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s9_3", "cell": "s9", "ok": true, "t": 238, "closes": 3, "lifts": 1, "phase": "success", "t_lift": 194, "task": 9, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s9_4", "cell": "s9", "ok": true, "t": 234, "closes": 3, "lifts": 1, "phase": "success", "t_lift": 188, "task": 9, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s9_5", "cell": "s9", "ok": true, "t": 221, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 188, "task": 9, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s9_6", "cell": "s9", "ok": true, "t": 228, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 182, "task": 9, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s9_7", "cell": "s9", "ok": true, "t": 219, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 172, "task": 9, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s9_8", "cell": "s9", "ok": true, "t": 224, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 178, "task": 9, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s9_9", "cell": "s9", "ok": true, "t": 230, "closes": 3, "lifts": 1, "phase": "success", "t_lift": 184, "task": 9, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s9_10", "cell": "s9", "ok": true, "t": 226, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 184, "task": 9, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s9_11", "cell": "s9", "ok": true, "t": 215, "closes": 3, "lifts": 1, "phase": "success", "t_lift": 188, "task": 9, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s9_12", "cell": "s9", "ok": true, "t": 223, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 182, "task": 9, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s9_13", "cell": "s9", "ok": false, "t": 522, "closes": 6, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 9, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s9_14", "cell": "s9", "ok": true, "t": 221, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 172, "task": 9, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s9_15", "cell": "s9", "ok": true, "t": 217, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 176, "task": 9, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s9_16", "cell": "s9", "ok": true, "t": 212, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 175, "task": 9, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s9_17", "cell": "s9", "ok": true, "t": 224, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 186, "task": 9, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s9_18", "cell": "s9", "ok": false, "t": 522, "closes": 2, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 9, "suite": "std", "family": "standard"}
+{"arm": "base", "unit": "s9_19", "cell": "s9", "ok": true, "t": 232, "closes": 3, "lifts": 1, "phase": "success", "t_lift": 195, "task": 9, "suite": "std", "family": "standard"}
+{"arm": "C", "unit": "p100_0", "cell": "p100", "ok": false, "t": 522, "closes": 3, "lifts": 1, "phase": "lifted_not_completed", "t_lift": 88, "task": 2, "suite": "plus", "family": "Background Textures"}
+{"arm": "C", "unit": "p1012_0", "cell": "p1012", "ok": true, "t": 225, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 48, "task": 4, "suite": "plus", "family": "Camera Viewpoints"}
+{"arm": "C", "unit": "p1047_0", "cell": "p1047", "ok": false, "t": 522, "closes": 6, "lifts": 0, "phase": "no_lift", "t_lift": 392, "task": 3, "suite": "plus", "family": "Camera Viewpoints"}
+{"arm": "C", "unit": "p1090_0", "cell": "p1090", "ok": true, "t": 249, "closes": 1, "lifts": 1, "phase": "success", "t_lift": 101, "task": 2, "suite": "plus", "family": "Camera Viewpoints"}
+{"arm": "C", "unit": "p1130_0", "cell": "p1130", "ok": true, "t": 277, "closes": 4, "lifts": 1, "phase": "success", "t_lift": 70, "task": 5, "suite": "plus", "family": "Language Instructions"}
+{"arm": "C", "unit": "p1146_0", "cell": "p1146", "ok": true, "t": 244, "closes": 3, "lifts": 1, "phase": "success", "t_lift": 66, "task": 6, "suite": "plus", "family": "Language Instructions"}
+{"arm": "C", "unit": "p1149_0", "cell": "p1149", "ok": false, "t": 522, "closes": 10, "lifts": 1, "phase": "lifted_not_completed", "t_lift": 190, "task": 6, "suite": "plus", "family": "Language Instructions"}
+{"arm": "C", "unit": "p118_0", "cell": "p118", "ok": false, "t": 522, "closes": 15, "lifts": 2, "phase": "lifted_not_completed", "t_lift": 290, "task": 3, "suite": "plus", "family": "Background Textures"}
+{"arm": "C", "unit": "p119_0", "cell": "p119", "ok": false, "t": 522, "closes": 7, "lifts": 1, "phase": "lifted_not_completed", "t_lift": 493, "task": 3, "suite": "plus", "family": "Background Textures"}
+{"arm": "C", "unit": "p1194_0", "cell": "p1194", "ok": true, "t": 223, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 180, "task": 0, "suite": "plus", "family": "Language Instructions"}
+{"arm": "C", "unit": "p1205_0", "cell": "p1205", "ok": true, "t": 223, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 174, "task": 0, "suite": "plus", "family": "Language Instructions"}
+{"arm": "C", "unit": "p1206_0", "cell": "p1206", "ok": true, "t": 220, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 173, "task": 0, "suite": "plus", "family": "Language Instructions"}
+{"arm": "C", "unit": "p1229_0", "cell": "p1229", "ok": true, "t": 222, "closes": 1, "lifts": 1, "phase": "success", "t_lift": 94, "task": 1, "suite": "plus", "family": "Language Instructions"}
+{"arm": "C", "unit": "p1266_0", "cell": "p1266", "ok": true, "t": 214, "closes": 2, "lifts": 0, "phase": "success", "t_lift": null, "task": 7, "suite": "plus", "family": "Language Instructions"}
+{"arm": "C", "unit": "p128_0", "cell": "p128", "ok": false, "t": 522, "closes": 12, "lifts": 2, "phase": "lifted_not_completed", "t_lift": 328, "task": 3, "suite": "plus", "family": "Background Textures"}
+{"arm": "C", "unit": "p1282_0", "cell": "p1282", "ok": true, "t": 218, "closes": 2, "lifts": 0, "phase": "success", "t_lift": null, "task": 7, "suite": "plus", "family": "Language Instructions"}
+{"arm": "C", "unit": "p1301_0", "cell": "p1301", "ok": false, "t": 522, "closes": 15, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 9, "suite": "plus", "family": "Language Instructions"}
+{"arm": "C", "unit": "p1305_0", "cell": "p1305", "ok": true, "t": 165, "closes": 1, "lifts": 1, "phase": "success", "t_lift": 73, "task": 9, "suite": "plus", "family": "Language Instructions"}
+{"arm": "C", "unit": "p1317_0", "cell": "p1317", "ok": false, "t": 522, "closes": 9, "lifts": 2, "phase": "lifted_not_completed", "t_lift": 118, "task": 9, "suite": "plus", "family": "Language Instructions"}
+{"arm": "C", "unit": "p1321_0", "cell": "p1321", "ok": true, "t": 199, "closes": 2, "lifts": 2, "phase": "success", "t_lift": 73, "task": 9, "suite": "plus", "family": "Language Instructions"}
+{"arm": "C", "unit": "p1343_0", "cell": "p1343", "ok": false, "t": 522, "closes": 7, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 8, "suite": "plus", "family": "Language Instructions"}
+{"arm": "C", "unit": "p1346_0", "cell": "p1346", "ok": false, "t": 522, "closes": 5, "lifts": 2, "phase": "lifted_not_completed", "t_lift": 128, "task": 8, "suite": "plus", "family": "Language Instructions"}
+{"arm": "C", "unit": "p1492_0", "cell": "p1492", "ok": true, "t": 248, "closes": 3, "lifts": 1, "phase": "success", "t_lift": 61, "task": 5, "suite": "plus", "family": "Sensor Noise"}
+{"arm": "C", "unit": "p1519_0", "cell": "p1519", "ok": true, "t": 295, "closes": 6, "lifts": 2, "phase": "success", "t_lift": 62, "task": 5, "suite": "plus", "family": "Sensor Noise"}
+{"arm": "C", "unit": "p1546_0", "cell": "p1546", "ok": true, "t": 267, "closes": 4, "lifts": 1, "phase": "success", "t_lift": 68, "task": 6, "suite": "plus", "family": "Sensor Noise"}
+{"arm": "C", "unit": "p1559_0", "cell": "p1559", "ok": true, "t": 267, "closes": 3, "lifts": 1, "phase": "success", "t_lift": 67, "task": 6, "suite": "plus", "family": "Sensor Noise"}
+{"arm": "C", "unit": "p1568_0", "cell": "p1568", "ok": false, "t": 522, "closes": 8, "lifts": 0, "phase": "no_lift", "t_lift": 182, "task": 0, "suite": "plus", "family": "Sensor Noise"}
+{"arm": "C", "unit": "p1659_0", "cell": "p1659", "ok": true, "t": 261, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 116, "task": 1, "suite": "plus", "family": "Sensor Noise"}
+{"arm": "C", "unit": "p1707_0", "cell": "p1707", "ok": false, "t": 522, "closes": 8, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 7, "suite": "plus", "family": "Sensor Noise"}
+{"arm": "C", "unit": "p1734_0", "cell": "p1734", "ok": true, "t": 230, "closes": 2, "lifts": 2, "phase": "success", "t_lift": 89, "task": 9, "suite": "plus", "family": "Sensor Noise"}
+{"arm": "C", "unit": "p1764_0", "cell": "p1764", "ok": true, "t": 219, "closes": 3, "lifts": 0, "phase": "success", "t_lift": null, "task": 8, "suite": "plus", "family": "Sensor Noise"}
+{"arm": "C", "unit": "p1788_0", "cell": "p1788", "ok": false, "t": 522, "closes": 12, "lifts": 0, "phase": "no_lift", "t_lift": 121, "task": 8, "suite": "plus", "family": "Sensor Noise"}
+{"arm": "C", "unit": "p182_0", "cell": "p182", "ok": true, "t": 264, "closes": 4, "lifts": 1, "phase": "success", "t_lift": 63, "task": 6, "suite": "plus", "family": "Background Textures"}
+{"arm": "C", "unit": "p1820_0", "cell": "p1820", "ok": true, "t": 263, "closes": 3, "lifts": 1, "phase": "success", "t_lift": 65, "task": 4, "suite": "plus", "family": "Sensor Noise"}
+{"arm": "C", "unit": "p1879_0", "cell": "p1879", "ok": false, "t": 522, "closes": 11, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 3, "suite": "plus", "family": "Sensor Noise"}
+{"arm": "C", "unit": "p1880_0", "cell": "p1880", "ok": false, "t": 522, "closes": 12, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 3, "suite": "plus", "family": "Sensor Noise"}
+{"arm": "C", "unit": "p189_0", "cell": "p189", "ok": true, "t": 249, "closes": 3, "lifts": 1, "phase": "success", "t_lift": 63, "task": 6, "suite": "plus", "family": "Background Textures"}
+{"arm": "C", "unit": "p1907_0", "cell": "p1907", "ok": false, "t": 522, "closes": 2, "lifts": 2, "phase": "lifted_not_completed", "t_lift": 108, "task": 2, "suite": "plus", "family": "Sensor Noise"}
+{"arm": "C", "unit": "p1910_0", "cell": "p1910", "ok": true, "t": 243, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 91, "task": 2, "suite": "plus", "family": "Sensor Noise"}
+{"arm": "C", "unit": "p1938_0", "cell": "p1938", "ok": true, "t": 226, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 184, "task": 0, "suite": "plus", "family": "Objects Layout"}
+{"arm": "C", "unit": "p1941_0", "cell": "p1941", "ok": false, "t": 522, "closes": 11, "lifts": 0, "phase": "no_lift", "t_lift": 180, "task": 0, "suite": "plus", "family": "Objects Layout"}
+{"arm": "C", "unit": "p1967_0", "cell": "p1967", "ok": true, "t": 225, "closes": 1, "lifts": 1, "phase": "success", "t_lift": 81, "task": 1, "suite": "plus", "family": "Objects Layout"}
+{"arm": "C", "unit": "p1985_0", "cell": "p1985", "ok": true, "t": 259, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 97, "task": 2, "suite": "plus", "family": "Objects Layout"}
+{"arm": "C", "unit": "p1992_0", "cell": "p1992", "ok": true, "t": 275, "closes": 1, "lifts": 1, "phase": "success", "t_lift": 102, "task": 2, "suite": "plus", "family": "Objects Layout"}
+{"arm": "C", "unit": "p1996_0", "cell": "p1996", "ok": true, "t": 271, "closes": 1, "lifts": 1, "phase": "success", "t_lift": 102, "task": 2, "suite": "plus", "family": "Objects Layout"}
+{"arm": "C", "unit": "p2048_0", "cell": "p2048", "ok": true, "t": 321, "closes": 5, "lifts": 2, "phase": "success", "t_lift": 99, "task": 4, "suite": "plus", "family": "Objects Layout"}
+{"arm": "C", "unit": "p2085_0", "cell": "p2085", "ok": true, "t": 300, "closes": 7, "lifts": 3, "phase": "success", "t_lift": 102, "task": 5, "suite": "plus", "family": "Objects Layout"}
+{"arm": "C", "unit": "p2109_0", "cell": "p2109", "ok": true, "t": 289, "closes": 4, "lifts": 1, "phase": "success", "t_lift": 67, "task": 6, "suite": "plus", "family": "Objects Layout"}
+{"arm": "C", "unit": "p211_0", "cell": "p211", "ok": false, "t": 522, "closes": 4, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 7, "suite": "plus", "family": "Background Textures"}
+{"arm": "C", "unit": "p2113_0", "cell": "p2113", "ok": true, "t": 280, "closes": 3, "lifts": 1, "phase": "success", "t_lift": 68, "task": 6, "suite": "plus", "family": "Objects Layout"}
+{"arm": "C", "unit": "p2151_0", "cell": "p2151", "ok": true, "t": 219, "closes": 2, "lifts": 0, "phase": "success", "t_lift": 100, "task": 7, "suite": "plus", "family": "Objects Layout"}
+{"arm": "C", "unit": "p2175_0", "cell": "p2175", "ok": true, "t": 224, "closes": 2, "lifts": 0, "phase": "success", "t_lift": null, "task": 8, "suite": "plus", "family": "Objects Layout"}
+{"arm": "C", "unit": "p2188_0", "cell": "p2188", "ok": false, "t": 522, "closes": 12, "lifts": 0, "phase": "no_lift", "t_lift": 224, "task": 8, "suite": "plus", "family": "Objects Layout"}
+{"arm": "C", "unit": "p2202_0", "cell": "p2202", "ok": false, "t": 522, "closes": 4, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 9, "suite": "plus", "family": "Objects Layout"}
+{"arm": "C", "unit": "p2221_0", "cell": "p2221", "ok": true, "t": 156, "closes": 2, "lifts": 2, "phase": "success", "t_lift": 67, "task": 9, "suite": "plus", "family": "Objects Layout"}
+{"arm": "C", "unit": "p2255_0", "cell": "p2255", "ok": false, "t": 522, "closes": 4, "lifts": 0, "phase": "no_lift", "t_lift": 187, "task": 0, "suite": "plus", "family": "Light Conditions"}
+{"arm": "C", "unit": "p2313_0", "cell": "p2313", "ok": true, "t": 209, "closes": 1, "lifts": 1, "phase": "success", "t_lift": 85, "task": 1, "suite": "plus", "family": "Light Conditions"}
+{"arm": "C", "unit": "p2314_0", "cell": "p2314", "ok": true, "t": 209, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 83, "task": 1, "suite": "plus", "family": "Light Conditions"}
+{"arm": "C", "unit": "p2323_0", "cell": "p2323", "ok": true, "t": 228, "closes": 2, "lifts": 2, "phase": "success", "t_lift": 87, "task": 1, "suite": "plus", "family": "Light Conditions"}
+{"arm": "C", "unit": "p2348_0", "cell": "p2348", "ok": true, "t": 255, "closes": 1, "lifts": 1, "phase": "success", "t_lift": 99, "task": 2, "suite": "plus", "family": "Light Conditions"}
+{"arm": "C", "unit": "p2352_0", "cell": "p2352", "ok": false, "t": 522, "closes": 2, "lifts": 1, "phase": "lifted_not_completed", "t_lift": 94, "task": 2, "suite": "plus", "family": "Light Conditions"}
+{"arm": "C", "unit": "p2360_0", "cell": "p2360", "ok": true, "t": 255, "closes": 3, "lifts": 1, "phase": "success", "t_lift": 92, "task": 2, "suite": "plus", "family": "Light Conditions"}
+{"arm": "C", "unit": "p2365_0", "cell": "p2365", "ok": true, "t": 242, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 93, "task": 2, "suite": "plus", "family": "Light Conditions"}
+{"arm": "C", "unit": "p2374_0", "cell": "p2374", "ok": false, "t": 522, "closes": 6, "lifts": 0, "phase": "no_lift", "t_lift": 295, "task": 3, "suite": "plus", "family": "Light Conditions"}
+{"arm": "C", "unit": "p2405_0", "cell": "p2405", "ok": true, "t": 255, "closes": 3, "lifts": 1, "phase": "success", "t_lift": 66, "task": 5, "suite": "plus", "family": "Light Conditions"}
+{"arm": "C", "unit": "p2407_0", "cell": "p2407", "ok": true, "t": 261, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 67, "task": 5, "suite": "plus", "family": "Light Conditions"}
+{"arm": "C", "unit": "p2449_0", "cell": "p2449", "ok": false, "t": 522, "closes": 2, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 7, "suite": "plus", "family": "Light Conditions"}
+{"arm": "C", "unit": "p2477_0", "cell": "p2477", "ok": true, "t": 224, "closes": 2, "lifts": 0, "phase": "success", "t_lift": null, "task": 8, "suite": "plus", "family": "Light Conditions"}
+{"arm": "C", "unit": "p2490_0", "cell": "p2490", "ok": true, "t": 219, "closes": 2, "lifts": 0, "phase": "success", "t_lift": null, "task": 8, "suite": "plus", "family": "Light Conditions"}
+{"arm": "C", "unit": "p2504_0", "cell": "p2504", "ok": true, "t": 171, "closes": 1, "lifts": 1, "phase": "success", "t_lift": 75, "task": 9, "suite": "plus", "family": "Light Conditions"}
+{"arm": "C", "unit": "p259_0", "cell": "p259", "ok": true, "t": 403, "closes": 10, "lifts": 0, "phase": "success", "t_lift": null, "task": 8, "suite": "plus", "family": "Background Textures"}
+{"arm": "C", "unit": "p288_0", "cell": "p288", "ok": true, "t": 317, "closes": 2, "lifts": 2, "phase": "success", "t_lift": 78, "task": 9, "suite": "plus", "family": "Background Textures"}
+{"arm": "C", "unit": "p3_0", "cell": "p3", "ok": false, "t": 522, "closes": 9, "lifts": 0, "phase": "no_lift", "t_lift": 182, "task": 0, "suite": "plus", "family": "Background Textures"}
+{"arm": "C", "unit": "p30_0", "cell": "p30", "ok": false, "t": 522, "closes": 6, "lifts": 0, "phase": "no_lift", "t_lift": 190, "task": 0, "suite": "plus", "family": "Background Textures"}
+{"arm": "C", "unit": "p307_0", "cell": "p307", "ok": true, "t": 234, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 62, "task": 5, "suite": "plus", "family": "Robot Initial States"}
+{"arm": "C", "unit": "p309_0", "cell": "p309", "ok": true, "t": 287, "closes": 3, "lifts": 1, "phase": "success", "t_lift": 115, "task": 5, "suite": "plus", "family": "Robot Initial States"}
+{"arm": "C", "unit": "p336_0", "cell": "p336", "ok": true, "t": 242, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 63, "task": 6, "suite": "plus", "family": "Robot Initial States"}
+{"arm": "C", "unit": "p348_0", "cell": "p348", "ok": true, "t": 393, "closes": 5, "lifts": 2, "phase": "success", "t_lift": 103, "task": 6, "suite": "plus", "family": "Robot Initial States"}
+{"arm": "C", "unit": "p409_0", "cell": "p409", "ok": true, "t": 208, "closes": 1, "lifts": 1, "phase": "success", "t_lift": 77, "task": 1, "suite": "plus", "family": "Robot Initial States"}
+{"arm": "C", "unit": "p410_0", "cell": "p410", "ok": true, "t": 208, "closes": 1, "lifts": 1, "phase": "success", "t_lift": 88, "task": 1, "suite": "plus", "family": "Robot Initial States"}
+{"arm": "C", "unit": "p42_0", "cell": "p42", "ok": false, "t": 522, "closes": 3, "lifts": 1, "phase": "lifted_not_completed", "t_lift": 82, "task": 1, "suite": "plus", "family": "Background Textures"}
+{"arm": "C", "unit": "p486_0", "cell": "p486", "ok": false, "t": 522, "closes": 15, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 7, "suite": "plus", "family": "Robot Initial States"}
+{"arm": "C", "unit": "p497_0", "cell": "p497", "ok": false, "t": 522, "closes": 4, "lifts": 1, "phase": "lifted_not_completed", "t_lift": 156, "task": 9, "suite": "plus", "family": "Robot Initial States"}
+{"arm": "C", "unit": "p508_0", "cell": "p508", "ok": false, "t": 522, "closes": 19, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 9, "suite": "plus", "family": "Robot Initial States"}
+{"arm": "C", "unit": "p524_0", "cell": "p524", "ok": false, "t": 522, "closes": 18, "lifts": 0, "phase": "no_lift", "t_lift": 82, "task": 9, "suite": "plus", "family": "Robot Initial States"}
+{"arm": "C", "unit": "p552_0", "cell": "p552", "ok": false, "t": 522, "closes": 10, "lifts": 0, "phase": "no_lift", "t_lift": 212, "task": 8, "suite": "plus", "family": "Robot Initial States"}
+{"arm": "C", "unit": "p594_0", "cell": "p594", "ok": false, "t": 522, "closes": 7, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 4, "suite": "plus", "family": "Robot Initial States"}
+{"arm": "C", "unit": "p596_0", "cell": "p596", "ok": false, "t": 522, "closes": 10, "lifts": 1, "phase": "lifted_not_completed", "t_lift": 241, "task": 4, "suite": "plus", "family": "Robot Initial States"}
+{"arm": "C", "unit": "p600_0", "cell": "p600", "ok": true, "t": 323, "closes": 5, "lifts": 1, "phase": "success", "t_lift": 261, "task": 4, "suite": "plus", "family": "Robot Initial States"}
+{"arm": "C", "unit": "p646_0", "cell": "p646", "ok": true, "t": 236, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 93, "task": 2, "suite": "plus", "family": "Robot Initial States"}
+{"arm": "C", "unit": "p685_0", "cell": "p685", "ok": false, "t": 522, "closes": 17, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 5, "suite": "plus", "family": "Camera Viewpoints"}
+{"arm": "C", "unit": "p72_0", "cell": "p72", "ok": true, "t": 415, "closes": 4, "lifts": 1, "phase": "success", "t_lift": 95, "task": 1, "suite": "plus", "family": "Background Textures"}
+{"arm": "C", "unit": "p736_0", "cell": "p736", "ok": true, "t": 255, "closes": 4, "lifts": 2, "phase": "success", "t_lift": 204, "task": 0, "suite": "plus", "family": "Camera Viewpoints"}
+{"arm": "C", "unit": "p744_0", "cell": "p744", "ok": true, "t": 251, "closes": 5, "lifts": 3, "phase": "success", "t_lift": 185, "task": 0, "suite": "plus", "family": "Camera Viewpoints"}
+{"arm": "C", "unit": "p800_0", "cell": "p800", "ok": false, "t": 522, "closes": 6, "lifts": 3, "phase": "lifted_not_completed", "t_lift": 94, "task": 1, "suite": "plus", "family": "Camera Viewpoints"}
+{"arm": "C", "unit": "p817_0", "cell": "p817", "ok": false, "t": 522, "closes": 3, "lifts": 1, "phase": "lifted_not_completed", "t_lift": 95, "task": 1, "suite": "plus", "family": "Camera Viewpoints"}
+{"arm": "C", "unit": "p827_0", "cell": "p827", "ok": true, "t": 384, "closes": 1, "lifts": 1, "phase": "success", "t_lift": 95, "task": 1, "suite": "plus", "family": "Camera Viewpoints"}
+{"arm": "C", "unit": "p877_0", "cell": "p877", "ok": false, "t": 522, "closes": 20, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 9, "suite": "plus", "family": "Camera Viewpoints"}
+{"arm": "C", "unit": "p920_0", "cell": "p920", "ok": false, "t": 522, "closes": 16, "lifts": 0, "phase": "no_lift", "t_lift": 59, "task": 9, "suite": "plus", "family": "Camera Viewpoints"}
+{"arm": "C", "unit": "p934_0", "cell": "p934", "ok": false, "t": 522, "closes": 12, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 8, "suite": "plus", "family": "Camera Viewpoints"}
+{"arm": "C", "unit": "p94_0", "cell": "p94", "ok": true, "t": 282, "closes": 1, "lifts": 1, "phase": "success", "t_lift": 93, "task": 2, "suite": "plus", "family": "Background Textures"}
+{"arm": "C", "unit": "p950_0", "cell": "p950", "ok": false, "t": 522, "closes": 12, "lifts": 0, "phase": "no_lift", "t_lift": 120, "task": 8, "suite": "plus", "family": "Camera Viewpoints"}
+{"arm": "C", "unit": "p971_0", "cell": "p971", "ok": true, "t": 346, "closes": 9, "lifts": 1, "phase": "success", "t_lift": 63, "task": 4, "suite": "plus", "family": "Camera Viewpoints"}
+{"arm": "C", "unit": "p982_0", "cell": "p982", "ok": false, "t": 522, "closes": 11, "lifts": 3, "phase": "lifted_not_completed", "t_lift": 148, "task": 4, "suite": "plus", "family": "Camera Viewpoints"}
+{"arm": "C", "unit": "p99_0", "cell": "p99", "ok": true, "t": 260, "closes": 3, "lifts": 1, "phase": "success", "t_lift": 102, "task": 2, "suite": "plus", "family": "Background Textures"}
+{"arm": "R", "unit": "p100_0", "cell": "p100", "ok": true, "t": 242, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 86, "task": 2, "suite": "plus", "family": "Background Textures"}
+{"arm": "R", "unit": "p1012_0", "cell": "p1012", "ok": true, "t": 225, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 48, "task": 4, "suite": "plus", "family": "Camera Viewpoints"}
+{"arm": "R", "unit": "p1047_0", "cell": "p1047", "ok": false, "t": 522, "closes": 19, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 3, "suite": "plus", "family": "Camera Viewpoints"}
+{"arm": "R", "unit": "p1090_0", "cell": "p1090", "ok": true, "t": 247, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 99, "task": 2, "suite": "plus", "family": "Camera Viewpoints"}
+{"arm": "R", "unit": "p1130_0", "cell": "p1130", "ok": true, "t": 275, "closes": 4, "lifts": 1, "phase": "success", "t_lift": 72, "task": 5, "suite": "plus", "family": "Language Instructions"}
+{"arm": "R", "unit": "p1146_0", "cell": "p1146", "ok": true, "t": 245, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 66, "task": 6, "suite": "plus", "family": "Language Instructions"}
+{"arm": "R", "unit": "p1149_0", "cell": "p1149", "ok": false, "t": 522, "closes": 8, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 6, "suite": "plus", "family": "Language Instructions"}
+{"arm": "R", "unit": "p118_0", "cell": "p118", "ok": false, "t": 522, "closes": 13, "lifts": 0, "phase": "no_lift", "t_lift": 299, "task": 3, "suite": "plus", "family": "Background Textures"}
+{"arm": "R", "unit": "p119_0", "cell": "p119", "ok": false, "t": 522, "closes": 11, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 3, "suite": "plus", "family": "Background Textures"}
+{"arm": "R", "unit": "p1194_0", "cell": "p1194", "ok": true, "t": 228, "closes": 3, "lifts": 1, "phase": "success", "t_lift": 182, "task": 0, "suite": "plus", "family": "Language Instructions"}
+{"arm": "R", "unit": "p1205_0", "cell": "p1205", "ok": true, "t": 225, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 180, "task": 0, "suite": "plus", "family": "Language Instructions"}
+{"arm": "R", "unit": "p1206_0", "cell": "p1206", "ok": true, "t": 225, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 180, "task": 0, "suite": "plus", "family": "Language Instructions"}
+{"arm": "R", "unit": "p1229_0", "cell": "p1229", "ok": false, "t": 522, "closes": 4, "lifts": 1, "phase": "lifted_not_completed", "t_lift": 84, "task": 1, "suite": "plus", "family": "Language Instructions"}
+{"arm": "R", "unit": "p1266_0", "cell": "p1266", "ok": true, "t": 239, "closes": 3, "lifts": 0, "phase": "success", "t_lift": null, "task": 7, "suite": "plus", "family": "Language Instructions"}
+{"arm": "R", "unit": "p128_0", "cell": "p128", "ok": true, "t": 394, "closes": 6, "lifts": 2, "phase": "success", "t_lift": 320, "task": 3, "suite": "plus", "family": "Background Textures"}
+{"arm": "R", "unit": "p1282_0", "cell": "p1282", "ok": false, "t": 522, "closes": 6, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 7, "suite": "plus", "family": "Language Instructions"}
+{"arm": "R", "unit": "p1301_0", "cell": "p1301", "ok": false, "t": 522, "closes": 13, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 9, "suite": "plus", "family": "Language Instructions"}
+{"arm": "R", "unit": "p1305_0", "cell": "p1305", "ok": true, "t": 166, "closes": 1, "lifts": 1, "phase": "success", "t_lift": 71, "task": 9, "suite": "plus", "family": "Language Instructions"}
+{"arm": "R", "unit": "p1317_0", "cell": "p1317", "ok": true, "t": 255, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 115, "task": 9, "suite": "plus", "family": "Language Instructions"}
+{"arm": "R", "unit": "p1321_0", "cell": "p1321", "ok": false, "t": 522, "closes": 17, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 9, "suite": "plus", "family": "Language Instructions"}
+{"arm": "R", "unit": "p1343_0", "cell": "p1343", "ok": true, "t": 286, "closes": 5, "lifts": 0, "phase": "success", "t_lift": null, "task": 8, "suite": "plus", "family": "Language Instructions"}
+{"arm": "R", "unit": "p1346_0", "cell": "p1346", "ok": false, "t": 522, "closes": 13, "lifts": 0, "phase": "no_lift", "t_lift": 134, "task": 8, "suite": "plus", "family": "Language Instructions"}
+{"arm": "R", "unit": "p1492_0", "cell": "p1492", "ok": true, "t": 253, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 61, "task": 5, "suite": "plus", "family": "Sensor Noise"}
+{"arm": "R", "unit": "p1519_0", "cell": "p1519", "ok": false, "t": 522, "closes": 15, "lifts": 4, "phase": "lifted_not_completed", "t_lift": 64, "task": 5, "suite": "plus", "family": "Sensor Noise"}
+{"arm": "R", "unit": "p1546_0", "cell": "p1546", "ok": true, "t": 306, "closes": 7, "lifts": 1, "phase": "success", "t_lift": 71, "task": 6, "suite": "plus", "family": "Sensor Noise"}
+{"arm": "R", "unit": "p1559_0", "cell": "p1559", "ok": true, "t": 267, "closes": 4, "lifts": 1, "phase": "success", "t_lift": 67, "task": 6, "suite": "plus", "family": "Sensor Noise"}
+{"arm": "R", "unit": "p1568_0", "cell": "p1568", "ok": false, "t": 522, "closes": 8, "lifts": 0, "phase": "no_lift", "t_lift": 183, "task": 0, "suite": "plus", "family": "Sensor Noise"}
+{"arm": "R", "unit": "p1659_0", "cell": "p1659", "ok": false, "t": 522, "closes": 2, "lifts": 2, "phase": "lifted_not_completed", "t_lift": 91, "task": 1, "suite": "plus", "family": "Sensor Noise"}
+{"arm": "R", "unit": "p1707_0", "cell": "p1707", "ok": false, "t": 522, "closes": 3, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 7, "suite": "plus", "family": "Sensor Noise"}
+{"arm": "R", "unit": "p1734_0", "cell": "p1734", "ok": false, "t": 522, "closes": 6, "lifts": 4, "phase": "lifted_not_completed", "t_lift": 95, "task": 9, "suite": "plus", "family": "Sensor Noise"}
+{"arm": "R", "unit": "p1764_0", "cell": "p1764", "ok": true, "t": 219, "closes": 3, "lifts": 0, "phase": "success", "t_lift": null, "task": 8, "suite": "plus", "family": "Sensor Noise"}
+{"arm": "R", "unit": "p1788_0", "cell": "p1788", "ok": false, "t": 522, "closes": 6, "lifts": 0, "phase": "no_lift", "t_lift": 116, "task": 8, "suite": "plus", "family": "Sensor Noise"}
+{"arm": "R", "unit": "p182_0", "cell": "p182", "ok": true, "t": 264, "closes": 4, "lifts": 1, "phase": "success", "t_lift": 63, "task": 6, "suite": "plus", "family": "Background Textures"}
+{"arm": "R", "unit": "p1820_0", "cell": "p1820", "ok": true, "t": 253, "closes": 4, "lifts": 1, "phase": "success", "t_lift": 62, "task": 4, "suite": "plus", "family": "Sensor Noise"}
+{"arm": "R", "unit": "p1879_0", "cell": "p1879", "ok": false, "t": 522, "closes": 12, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 3, "suite": "plus", "family": "Sensor Noise"}
+{"arm": "R", "unit": "p1880_0", "cell": "p1880", "ok": false, "t": 522, "closes": 13, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 3, "suite": "plus", "family": "Sensor Noise"}
+{"arm": "R", "unit": "p189_0", "cell": "p189", "ok": true, "t": 284, "closes": 3, "lifts": 1, "phase": "success", "t_lift": 63, "task": 6, "suite": "plus", "family": "Background Textures"}
+{"arm": "R", "unit": "p1907_0", "cell": "p1907", "ok": true, "t": 235, "closes": 2, "lifts": 2, "phase": "success", "t_lift": 108, "task": 2, "suite": "plus", "family": "Sensor Noise"}
+{"arm": "R", "unit": "p1910_0", "cell": "p1910", "ok": true, "t": 240, "closes": 1, "lifts": 1, "phase": "success", "t_lift": 108, "task": 2, "suite": "plus", "family": "Sensor Noise"}
+{"arm": "R", "unit": "p1938_0", "cell": "p1938", "ok": true, "t": 229, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 184, "task": 0, "suite": "plus", "family": "Objects Layout"}
+{"arm": "R", "unit": "p1941_0", "cell": "p1941", "ok": false, "t": 522, "closes": 8, "lifts": 0, "phase": "no_lift", "t_lift": 179, "task": 0, "suite": "plus", "family": "Objects Layout"}
+{"arm": "R", "unit": "p1967_0", "cell": "p1967", "ok": true, "t": 220, "closes": 1, "lifts": 1, "phase": "success", "t_lift": 83, "task": 1, "suite": "plus", "family": "Objects Layout"}
+{"arm": "R", "unit": "p1985_0", "cell": "p1985", "ok": true, "t": 261, "closes": 1, "lifts": 1, "phase": "success", "t_lift": 103, "task": 2, "suite": "plus", "family": "Objects Layout"}
+{"arm": "R", "unit": "p1992_0", "cell": "p1992", "ok": true, "t": 270, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 102, "task": 2, "suite": "plus", "family": "Objects Layout"}
+{"arm": "R", "unit": "p1996_0", "cell": "p1996", "ok": true, "t": 270, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 103, "task": 2, "suite": "plus", "family": "Objects Layout"}
+{"arm": "R", "unit": "p2048_0", "cell": "p2048", "ok": true, "t": 259, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 76, "task": 4, "suite": "plus", "family": "Objects Layout"}
+{"arm": "R", "unit": "p2085_0", "cell": "p2085", "ok": false, "t": 522, "closes": 26, "lifts": 0, "phase": "no_lift", "t_lift": 71, "task": 5, "suite": "plus", "family": "Objects Layout"}
+{"arm": "R", "unit": "p2109_0", "cell": "p2109", "ok": true, "t": 281, "closes": 3, "lifts": 1, "phase": "success", "t_lift": 67, "task": 6, "suite": "plus", "family": "Objects Layout"}
+{"arm": "R", "unit": "p211_0", "cell": "p211", "ok": false, "t": 522, "closes": 5, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 7, "suite": "plus", "family": "Background Textures"}
+{"arm": "R", "unit": "p2113_0", "cell": "p2113", "ok": true, "t": 250, "closes": 3, "lifts": 1, "phase": "success", "t_lift": 67, "task": 6, "suite": "plus", "family": "Objects Layout"}
+{"arm": "R", "unit": "p2151_0", "cell": "p2151", "ok": true, "t": 255, "closes": 4, "lifts": 0, "phase": "success", "t_lift": 99, "task": 7, "suite": "plus", "family": "Objects Layout"}
+{"arm": "R", "unit": "p2175_0", "cell": "p2175", "ok": true, "t": 224, "closes": 3, "lifts": 0, "phase": "success", "t_lift": null, "task": 8, "suite": "plus", "family": "Objects Layout"}
+{"arm": "R", "unit": "p2188_0", "cell": "p2188", "ok": true, "t": 225, "closes": 2, "lifts": 0, "phase": "success", "t_lift": null, "task": 8, "suite": "plus", "family": "Objects Layout"}
+{"arm": "R", "unit": "p2202_0", "cell": "p2202", "ok": false, "t": 522, "closes": 4, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 9, "suite": "plus", "family": "Objects Layout"}
+{"arm": "R", "unit": "p2221_0", "cell": "p2221", "ok": true, "t": 155, "closes": 1, "lifts": 1, "phase": "success", "t_lift": 66, "task": 9, "suite": "plus", "family": "Objects Layout"}
+{"arm": "R", "unit": "p2255_0", "cell": "p2255", "ok": false, "t": 522, "closes": 8, "lifts": 0, "phase": "no_lift", "t_lift": 193, "task": 0, "suite": "plus", "family": "Light Conditions"}
+{"arm": "R", "unit": "p2313_0", "cell": "p2313", "ok": true, "t": 209, "closes": 1, "lifts": 1, "phase": "success", "t_lift": 83, "task": 1, "suite": "plus", "family": "Light Conditions"}
+{"arm": "R", "unit": "p2314_0", "cell": "p2314", "ok": true, "t": 210, "closes": 1, "lifts": 1, "phase": "success", "t_lift": 85, "task": 1, "suite": "plus", "family": "Light Conditions"}
+{"arm": "R", "unit": "p2323_0", "cell": "p2323", "ok": true, "t": 219, "closes": 2, "lifts": 2, "phase": "success", "t_lift": 87, "task": 1, "suite": "plus", "family": "Light Conditions"}
+{"arm": "R", "unit": "p2348_0", "cell": "p2348", "ok": true, "t": 250, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 100, "task": 2, "suite": "plus", "family": "Light Conditions"}
+{"arm": "R", "unit": "p2352_0", "cell": "p2352", "ok": false, "t": 522, "closes": 2, "lifts": 1, "phase": "lifted_not_completed", "t_lift": 92, "task": 2, "suite": "plus", "family": "Light Conditions"}
+{"arm": "R", "unit": "p2360_0", "cell": "p2360", "ok": true, "t": 393, "closes": 5, "lifts": 0, "phase": "success", "t_lift": 90, "task": 2, "suite": "plus", "family": "Light Conditions"}
+{"arm": "R", "unit": "p2365_0", "cell": "p2365", "ok": true, "t": 241, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 93, "task": 2, "suite": "plus", "family": "Light Conditions"}
+{"arm": "R", "unit": "p2374_0", "cell": "p2374", "ok": true, "t": 401, "closes": 6, "lifts": 1, "phase": "success", "t_lift": 307, "task": 3, "suite": "plus", "family": "Light Conditions"}
+{"arm": "R", "unit": "p2405_0", "cell": "p2405", "ok": true, "t": 271, "closes": 5, "lifts": 1, "phase": "success", "t_lift": 66, "task": 5, "suite": "plus", "family": "Light Conditions"}
+{"arm": "R", "unit": "p2407_0", "cell": "p2407", "ok": true, "t": 263, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 66, "task": 5, "suite": "plus", "family": "Light Conditions"}
+{"arm": "R", "unit": "p2449_0", "cell": "p2449", "ok": false, "t": 522, "closes": 2, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 7, "suite": "plus", "family": "Light Conditions"}
+{"arm": "R", "unit": "p2477_0", "cell": "p2477", "ok": true, "t": 219, "closes": 2, "lifts": 0, "phase": "success", "t_lift": null, "task": 8, "suite": "plus", "family": "Light Conditions"}
+{"arm": "R", "unit": "p2490_0", "cell": "p2490", "ok": true, "t": 237, "closes": 2, "lifts": 0, "phase": "success", "t_lift": null, "task": 8, "suite": "plus", "family": "Light Conditions"}
+{"arm": "R", "unit": "p2504_0", "cell": "p2504", "ok": true, "t": 165, "closes": 1, "lifts": 1, "phase": "success", "t_lift": 76, "task": 9, "suite": "plus", "family": "Light Conditions"}
+{"arm": "R", "unit": "p259_0", "cell": "p259", "ok": true, "t": 234, "closes": 2, "lifts": 0, "phase": "success", "t_lift": null, "task": 8, "suite": "plus", "family": "Background Textures"}
+{"arm": "R", "unit": "p288_0", "cell": "p288", "ok": true, "t": 282, "closes": 2, "lifts": 2, "phase": "success", "t_lift": 78, "task": 9, "suite": "plus", "family": "Background Textures"}
+{"arm": "R", "unit": "p3_0", "cell": "p3", "ok": false, "t": 522, "closes": 7, "lifts": 0, "phase": "no_lift", "t_lift": 183, "task": 0, "suite": "plus", "family": "Background Textures"}
+{"arm": "R", "unit": "p30_0", "cell": "p30", "ok": false, "t": 522, "closes": 12, "lifts": 0, "phase": "no_lift", "t_lift": 186, "task": 0, "suite": "plus", "family": "Background Textures"}
+{"arm": "R", "unit": "p307_0", "cell": "p307", "ok": true, "t": 241, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 61, "task": 5, "suite": "plus", "family": "Robot Initial States"}
+{"arm": "R", "unit": "p309_0", "cell": "p309", "ok": true, "t": 274, "closes": 4, "lifts": 1, "phase": "success", "t_lift": 72, "task": 5, "suite": "plus", "family": "Robot Initial States"}
+{"arm": "R", "unit": "p336_0", "cell": "p336", "ok": true, "t": 244, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 63, "task": 6, "suite": "plus", "family": "Robot Initial States"}
+{"arm": "R", "unit": "p348_0", "cell": "p348", "ok": true, "t": 393, "closes": 7, "lifts": 1, "phase": "success", "t_lift": 176, "task": 6, "suite": "plus", "family": "Robot Initial States"}
+{"arm": "R", "unit": "p409_0", "cell": "p409", "ok": true, "t": 209, "closes": 1, "lifts": 1, "phase": "success", "t_lift": 75, "task": 1, "suite": "plus", "family": "Robot Initial States"}
+{"arm": "R", "unit": "p410_0", "cell": "p410", "ok": true, "t": 207, "closes": 2, "lifts": 2, "phase": "success", "t_lift": 89, "task": 1, "suite": "plus", "family": "Robot Initial States"}
+{"arm": "R", "unit": "p42_0", "cell": "p42", "ok": false, "t": 522, "closes": 7, "lifts": 1, "phase": "lifted_not_completed", "t_lift": 86, "task": 1, "suite": "plus", "family": "Background Textures"}
+{"arm": "R", "unit": "p486_0", "cell": "p486", "ok": true, "t": 273, "closes": 4, "lifts": 0, "phase": "success", "t_lift": 107, "task": 7, "suite": "plus", "family": "Robot Initial States"}
+{"arm": "R", "unit": "p497_0", "cell": "p497", "ok": false, "t": 522, "closes": 16, "lifts": 0, "phase": "no_lift", "t_lift": 77, "task": 9, "suite": "plus", "family": "Robot Initial States"}
+{"arm": "R", "unit": "p508_0", "cell": "p508", "ok": false, "t": 522, "closes": 17, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 9, "suite": "plus", "family": "Robot Initial States"}
+{"arm": "R", "unit": "p524_0", "cell": "p524", "ok": false, "t": 522, "closes": 20, "lifts": 0, "phase": "no_lift", "t_lift": 83, "task": 9, "suite": "plus", "family": "Robot Initial States"}
+{"arm": "R", "unit": "p552_0", "cell": "p552", "ok": false, "t": 522, "closes": 10, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 8, "suite": "plus", "family": "Robot Initial States"}
+{"arm": "R", "unit": "p594_0", "cell": "p594", "ok": false, "t": 522, "closes": 8, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 4, "suite": "plus", "family": "Robot Initial States"}
+{"arm": "R", "unit": "p596_0", "cell": "p596", "ok": false, "t": 522, "closes": 9, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 4, "suite": "plus", "family": "Robot Initial States"}
+{"arm": "R", "unit": "p600_0", "cell": "p600", "ok": false, "t": 522, "closes": 8, "lifts": 1, "phase": "lifted_not_completed", "t_lift": 205, "task": 4, "suite": "plus", "family": "Robot Initial States"}
+{"arm": "R", "unit": "p646_0", "cell": "p646", "ok": true, "t": 234, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 93, "task": 2, "suite": "plus", "family": "Robot Initial States"}
+{"arm": "R", "unit": "p685_0", "cell": "p685", "ok": false, "t": 522, "closes": 21, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 5, "suite": "plus", "family": "Camera Viewpoints"}
+{"arm": "R", "unit": "p72_0", "cell": "p72", "ok": true, "t": 276, "closes": 5, "lifts": 2, "phase": "success", "t_lift": 92, "task": 1, "suite": "plus", "family": "Background Textures"}
+{"arm": "R", "unit": "p736_0", "cell": "p736", "ok": true, "t": 256, "closes": 4, "lifts": 2, "phase": "success", "t_lift": 203, "task": 0, "suite": "plus", "family": "Camera Viewpoints"}
+{"arm": "R", "unit": "p744_0", "cell": "p744", "ok": true, "t": 253, "closes": 3, "lifts": 1, "phase": "success", "t_lift": 195, "task": 0, "suite": "plus", "family": "Camera Viewpoints"}
+{"arm": "R", "unit": "p800_0", "cell": "p800", "ok": false, "t": 522, "closes": 4, "lifts": 2, "phase": "lifted_not_completed", "t_lift": 89, "task": 1, "suite": "plus", "family": "Camera Viewpoints"}
+{"arm": "R", "unit": "p817_0", "cell": "p817", "ok": false, "t": 522, "closes": 2, "lifts": 1, "phase": "lifted_not_completed", "t_lift": 95, "task": 1, "suite": "plus", "family": "Camera Viewpoints"}
+{"arm": "R", "unit": "p827_0", "cell": "p827", "ok": false, "t": 522, "closes": 5, "lifts": 1, "phase": "lifted_not_completed", "t_lift": 94, "task": 1, "suite": "plus", "family": "Camera Viewpoints"}
+{"arm": "R", "unit": "p877_0", "cell": "p877", "ok": false, "t": 522, "closes": 25, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 9, "suite": "plus", "family": "Camera Viewpoints"}
+{"arm": "R", "unit": "p920_0", "cell": "p920", "ok": false, "t": 522, "closes": 22, "lifts": 0, "phase": "no_lift", "t_lift": 60, "task": 9, "suite": "plus", "family": "Camera Viewpoints"}
+{"arm": "R", "unit": "p934_0", "cell": "p934", "ok": false, "t": 522, "closes": 14, "lifts": 0, "phase": "no_lift", "t_lift": null, "task": 8, "suite": "plus", "family": "Camera Viewpoints"}
+{"arm": "R", "unit": "p94_0", "cell": "p94", "ok": true, "t": 239, "closes": 2, "lifts": 1, "phase": "success", "t_lift": 93, "task": 2, "suite": "plus", "family": "Background Textures"}
+{"arm": "R", "unit": "p950_0", "cell": "p950", "ok": false, "t": 522, "closes": 11, "lifts": 0, "phase": "no_lift", "t_lift": 148, "task": 8, "suite": "plus", "family": "Camera Viewpoints"}
+{"arm": "R", "unit": "p971_0", "cell": "p971", "ok": true, "t": 359, "closes": 8, "lifts": 1, "phase": "success", "t_lift": 63, "task": 4, "suite": "plus", "family": "Camera Viewpoints"}
+{"arm": "R", "unit": "p982_0", "cell": "p982", "ok": false, "t": 522, "closes": 5, "lifts": 2, "phase": "lifted_not_completed", "t_lift": 147, "task": 4, "suite": "plus", "family": "Camera Viewpoints"}
+{"arm": "R", "unit": "p99_0", "cell": "p99", "ok": false, "t": 522, "closes": 7, "lifts": 3, "phase": "lifted_not_completed", "t_lift": 96, "task": 2, "suite": "plus", "family": "Background Textures"}

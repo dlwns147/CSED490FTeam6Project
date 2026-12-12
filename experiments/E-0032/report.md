@@ -1,6 +1,6 @@
 # Report E-0032
 
-status: scored
+status: done
 
 # Call 6 (2026-12-13): chain2 failure causes and chain3
 status: running (chain3 helper E-0032/chain3, log process/helpers/E-0032-chain3.log, state results/chain_state.json). Recovery yield table will be at results/recovery_yield.md when replays finish.
@@ -248,3 +248,8 @@ Both trainings: 8000 iters, seed 0, ~188-211 s each, init from t2_l10_dagger3bca
 ## Cleanup (call 9)
 Deleted: gs09 work/E-0032/{old (5.7 GB), arms (2.8 GB), smoke (18 MB)}; Slurm SSD work/E-0032 (1.2 GB: pool/rec copies of data already merged on gs09, logs, scripts). No teacher server, helper or job of E-0032 is running (checked ps on gs09, squeue shows only E-0035). Left on purpose: gs09 work/E-0032/{new (2.3 GB pool + recovery rollouts), eval (27 MB), code} as raw data for the audit; gs09 ckpt t2_E32_C.pt, t2_E32_R.pt (small); Slurm SSD turbo_ft/pi05feat_spatial.npz (635 MB, not deleted because another experiment may use it; PI decides); feat npz copied to gs09 in call 6 (shared). Local copies results/recovery_frames_by_file.json, results/breakdown.*.
 Calls: 2026-12-13 call 9 · scoring and breakdown, cleanup; files changed in experiments/E-0032: report.md, verdict.json, results/{verdict.json,per_unit.jsonl,outputs.jsonl,breakdown.md,breakdown.json,recovery_frames_by_file.json}, code/breakdown.py. Nothing outside E-0032 changed.
+
+## PI close (2026-12-13 04:55)
+- Audit_1 (Codex astra) pass: HOLD. 105 Plus LIBERO-10 cells: base 58.1, C 60.0, R 58.1; R - C -1.9 [-10.7, +7.1]; neither GO nor FUTILE; no board stage. Scope per audit: no conclusion about matched-compute recovery, standard LIBERO-10, board success or latency; recorded GPU allocations exceeded the registered cap.
+- Against published work: TILDE v2 Table 6 rows are not comparable (different student, prior training and panel).
+- Post-hoc only (unregistered, 4 vs 6 task clusters): R - C +12.5 pp on the tasks with the most recovery frames (2, 3, 7, 8) and -10.8 pp on the rest; recovery was 14.5% of R's draws. Not a claim.

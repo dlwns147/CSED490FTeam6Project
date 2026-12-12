@@ -1,0 +1,511 @@
+{
+ "n_plus_cells_total": 105,
+ "n_plus_cells_used": 105,
+ "dropped_cells": [],
+ "rates_pct": {
+  "base": 58.0952380952381,
+  "C": 60.0,
+  "R": 58.0952380952381
+ },
+ "diff_C_vs_base": {
+  "diff_pp": 1.9047619047619049,
+  "lo": -6.140350877192983,
+  "hi": 10.0,
+  "n_cells": 105,
+  "n_tasks": 10
+ },
+ "diff_R_vs_base": {
+  "diff_pp": 0.0,
+  "lo": -7.758620689655173,
+  "hi": 8.910891089108912,
+  "n_cells": 105,
+  "n_tasks": 10
+ },
+ "diff_R_minus_C": {
+  "diff_pp": -1.9047619047619049,
+  "lo": -10.714285714285714,
+  "hi": 7.144465894465754,
+  "n_cells": 105,
+  "n_tasks": 10
+ },
+ "best_arm": "C",
+ "decision": "INCONCLUSIVE",
+ "board_candidate": null,
+ "secondary_std_rate_by_task": {
+  "base": {
+   "0": 80.0,
+   "1": 95.0,
+   "2": 35.0,
+   "3": 95.0,
+   "4": 90.0,
+   "5": 90.0,
+   "6": 95.0,
+   "7": 65.0,
+   "8": 50.0,
+   "9": 90.0
+  }
+ },
+ "secondary_std_rate": {
+  "base": 78.5
+ },
+ "primary_by_task": [
+  {
+   "task": 0,
+   "n": 11,
+   "base": 72.7,
+   "C": 54.5,
+   "R": 54.5
+  },
+  {
+   "task": 1,
+   "n": 13,
+   "base": 69.2,
+   "C": 76.9,
+   "R": 53.8
+  },
+  {
+   "task": 2,
+   "n": 14,
+   "base": 92.9,
+   "C": 78.6,
+   "R": 85.7
+  },
+  {
+   "task": 3,
+   "n": 7,
+   "base": 14.3,
+   "C": 0.0,
+   "R": 28.6
+  },
+  {
+   "task": 4,
+   "n": 8,
+   "base": 50.0,
+   "C": 62.5,
+   "R": 50.0
+  },
+  {
+   "task": 5,
+   "n": 9,
+   "base": 77.8,
+   "C": 88.9,
+   "R": 66.7
+  },
+  {
+   "task": 6,
+   "n": 10,
+   "base": 80.0,
+   "C": 90.0,
+   "R": 90.0
+  },
+  {
+   "task": 7,
+   "n": 7,
+   "base": 14.3,
+   "C": 42.9,
+   "R": 42.9
+  },
+  {
+   "task": 8,
+   "n": 12,
+   "base": 41.7,
+   "C": 41.7,
+   "R": 58.3
+  },
+  {
+   "task": 9,
+   "n": 14,
+   "base": 35.7,
+   "C": 42.9,
+   "R": 35.7
+  }
+ ],
+ "mechanism": [
+  {
+   "arm": "base",
+   "task": 0,
+   "episodes": 31,
+   "fail": 7,
+   "no_lift": 6,
+   "lifted_not_completed": 1,
+   "closes_per_ep": 3.23,
+   "closes_per_nolift_fail": 5.5,
+   "mean_t": 294.0
+  },
+  {
+   "arm": "base",
+   "task": 1,
+   "episodes": 33,
+   "fail": 5,
+   "no_lift": 1,
+   "lifted_not_completed": 4,
+   "closes_per_ep": 2.64,
+   "closes_per_nolift_fail": 2.0,
+   "mean_t": 280.0
+  },
+  {
+   "arm": "base",
+   "task": 2,
+   "episodes": 34,
+   "fail": 14,
+   "no_lift": 11,
+   "lifted_not_completed": 3,
+   "closes_per_ep": 4.06,
+   "closes_per_nolift_fail": 6.27,
+   "mean_t": 367.0
+  },
+  {
+   "arm": "base",
+   "task": 3,
+   "episodes": 27,
+   "fail": 7,
+   "no_lift": 6,
+   "lifted_not_completed": 1,
+   "closes_per_ep": 4.44,
+   "closes_per_nolift_fail": 9.83,
+   "mean_t": 324.0
+  },
+  {
+   "arm": "base",
+   "task": 4,
+   "episodes": 28,
+   "fail": 6,
+   "no_lift": 5,
+   "lifted_not_completed": 1,
+   "closes_per_ep": 4.36,
+   "closes_per_nolift_fail": 10.6,
+   "mean_t": 303.0
+  },
+  {
+   "arm": "base",
+   "task": 5,
+   "episodes": 29,
+   "fail": 4,
+   "no_lift": 4,
+   "lifted_not_completed": 0,
+   "closes_per_ep": 4.69,
+   "closes_per_nolift_fail": 13.25,
+   "mean_t": 294.0
+  },
+  {
+   "arm": "base",
+   "task": 6,
+   "episodes": 30,
+   "fail": 3,
+   "no_lift": 3,
+   "lifted_not_completed": 0,
+   "closes_per_ep": 3.7,
+   "closes_per_nolift_fail": 9.33,
+   "mean_t": 265.0
+  },
+  {
+   "arm": "base",
+   "task": 7,
+   "episodes": 27,
+   "fail": 13,
+   "no_lift": 12,
+   "lifted_not_completed": 1,
+   "closes_per_ep": 4.74,
+   "closes_per_nolift_fail": 5.75,
+   "mean_t": 397.0
+  },
+  {
+   "arm": "base",
+   "task": 8,
+   "episodes": 32,
+   "fail": 17,
+   "no_lift": 15,
+   "lifted_not_completed": 2,
+   "closes_per_ep": 7.03,
+   "closes_per_nolift_fail": 10.53,
+   "mean_t": 391.0
+  },
+  {
+   "arm": "base",
+   "task": 9,
+   "episodes": 34,
+   "fail": 11,
+   "no_lift": 11,
+   "lifted_not_completed": 0,
+   "closes_per_ep": 5.5,
+   "closes_per_nolift_fail": 12.09,
+   "mean_t": 315.0
+  },
+  {
+   "arm": "C",
+   "task": 0,
+   "episodes": 11,
+   "fail": 5,
+   "no_lift": 5,
+   "lifted_not_completed": 0,
+   "closes_per_ep": 5.0,
+   "closes_per_nolift_fail": 7.6,
+   "mean_t": 364.0
+  },
+  {
+   "arm": "C",
+   "task": 1,
+   "episodes": 13,
+   "fail": 3,
+   "no_lift": 0,
+   "lifted_not_completed": 3,
+   "closes_per_ep": 2.15,
+   "closes_per_nolift_fail": null,
+   "mean_t": 318.0
+  },
+  {
+   "arm": "C",
+   "task": 2,
+   "episodes": 14,
+   "fail": 3,
+   "no_lift": 0,
+   "lifted_not_completed": 3,
+   "closes_per_ep": 1.86,
+   "closes_per_nolift_fail": null,
+   "mean_t": 314.0
+  },
+  {
+   "arm": "C",
+   "task": 3,
+   "episodes": 7,
+   "fail": 7,
+   "no_lift": 4,
+   "lifted_not_completed": 3,
+   "closes_per_ep": 9.86,
+   "closes_per_nolift_fail": 8.75,
+   "mean_t": 522.0
+  },
+  {
+   "arm": "C",
+   "task": 4,
+   "episodes": 8,
+   "fail": 3,
+   "no_lift": 1,
+   "lifted_not_completed": 2,
+   "closes_per_ep": 6.5,
+   "closes_per_nolift_fail": 7.0,
+   "mean_t": 380.0
+  },
+  {
+   "arm": "C",
+   "task": 5,
+   "episodes": 9,
+   "fail": 1,
+   "no_lift": 1,
+   "lifted_not_completed": 0,
+   "closes_per_ep": 5.22,
+   "closes_per_nolift_fail": 17.0,
+   "mean_t": 298.0
+  },
+  {
+   "arm": "C",
+   "task": 6,
+   "episodes": 10,
+   "fail": 1,
+   "no_lift": 0,
+   "lifted_not_completed": 1,
+   "closes_per_ep": 4.1,
+   "closes_per_nolift_fail": null,
+   "mean_t": 302.0
+  },
+  {
+   "arm": "C",
+   "task": 7,
+   "episodes": 7,
+   "fail": 4,
+   "no_lift": 4,
+   "lifted_not_completed": 0,
+   "closes_per_ep": 5.0,
+   "closes_per_nolift_fail": 7.25,
+   "mean_t": 391.0
+  },
+  {
+   "arm": "C",
+   "task": 8,
+   "episodes": 12,
+   "fail": 7,
+   "no_lift": 6,
+   "lifted_not_completed": 1,
+   "closes_per_ep": 7.42,
+   "closes_per_nolift_fail": 10.83,
+   "mean_t": 412.0
+  },
+  {
+   "arm": "C",
+   "task": 9,
+   "episodes": 14,
+   "fail": 8,
+   "no_lift": 6,
+   "lifted_not_completed": 2,
+   "closes_per_ep": 8.21,
+   "closes_per_nolift_fail": 15.33,
+   "mean_t": 387.0
+  },
+  {
+   "arm": "R",
+   "task": 0,
+   "episodes": 11,
+   "fail": 5,
+   "no_lift": 5,
+   "lifted_not_completed": 0,
+   "closes_per_ep": 5.36,
+   "closes_per_nolift_fail": 8.6,
+   "mean_t": 366.0
+  },
+  {
+   "arm": "R",
+   "task": 1,
+   "episodes": 13,
+   "fail": 6,
+   "no_lift": 0,
+   "lifted_not_completed": 6,
+   "closes_per_ep": 2.85,
+   "closes_per_nolift_fail": null,
+   "mean_t": 360.0
+  },
+  {
+   "arm": "R",
+   "task": 2,
+   "episodes": 14,
+   "fail": 2,
+   "no_lift": 0,
+   "lifted_not_completed": 2,
+   "closes_per_ep": 2.43,
+   "closes_per_nolift_fail": null,
+   "mean_t": 298.0
+  },
+  {
+   "arm": "R",
+   "task": 3,
+   "episodes": 7,
+   "fail": 5,
+   "no_lift": 5,
+   "lifted_not_completed": 0,
+   "closes_per_ep": 11.43,
+   "closes_per_nolift_fail": 13.6,
+   "mean_t": 486.0
+  },
+  {
+   "arm": "R",
+   "task": 4,
+   "episodes": 8,
+   "fail": 4,
+   "no_lift": 2,
+   "lifted_not_completed": 2,
+   "closes_per_ep": 5.75,
+   "closes_per_nolift_fail": 8.5,
+   "mean_t": 398.0
+  },
+  {
+   "arm": "R",
+   "task": 5,
+   "episodes": 9,
+   "fail": 3,
+   "no_lift": 2,
+   "lifted_not_completed": 1,
+   "closes_per_ep": 9.0,
+   "closes_per_nolift_fail": 23.5,
+   "mean_t": 349.0
+  },
+  {
+   "arm": "R",
+   "task": 6,
+   "episodes": 10,
+   "fail": 1,
+   "no_lift": 1,
+   "lifted_not_completed": 0,
+   "closes_per_ep": 4.3,
+   "closes_per_nolift_fail": 8.0,
+   "mean_t": 306.0
+  },
+  {
+   "arm": "R",
+   "task": 7,
+   "episodes": 7,
+   "fail": 4,
+   "no_lift": 4,
+   "lifted_not_completed": 0,
+   "closes_per_ep": 3.86,
+   "closes_per_nolift_fail": 4.0,
+   "mean_t": 408.0
+  },
+  {
+   "arm": "R",
+   "task": 8,
+   "episodes": 12,
+   "fail": 5,
+   "no_lift": 5,
+   "lifted_not_completed": 0,
+   "closes_per_ep": 6.08,
+   "closes_per_nolift_fail": 10.8,
+   "mean_t": 354.0
+  },
+  {
+   "arm": "R",
+   "task": 9,
+   "episodes": 14,
+   "fail": 9,
+   "no_lift": 8,
+   "lifted_not_completed": 1,
+   "closes_per_ep": 10.5,
+   "closes_per_nolift_fail": 16.75,
+   "mean_t": 409.0
+  }
+ ],
+ "discordant": {
+  "C": {
+   "gain": [
+    "p1266_0",
+    "p1282_0",
+    "p1321_0",
+    "p1659_0",
+    "p2085_0",
+    "p2360_0",
+    "p259_0",
+    "p288_0",
+    "p348_0",
+    "p600_0",
+    "p744_0",
+    "p827_0"
+   ],
+   "loss": [
+    "p100_0",
+    "p1907_0",
+    "p1941_0",
+    "p2188_0",
+    "p2255_0",
+    "p2352_0",
+    "p2374_0",
+    "p3_0",
+    "p524_0",
+    "p800_0"
+   ]
+  },
+  "R": {
+   "gain": [
+    "p1266_0",
+    "p128_0",
+    "p1317_0",
+    "p1343_0",
+    "p2360_0",
+    "p259_0",
+    "p288_0",
+    "p348_0",
+    "p486_0",
+    "p744_0"
+   ],
+   "loss": [
+    "p1229_0",
+    "p1519_0",
+    "p1734_0",
+    "p1941_0",
+    "p2255_0",
+    "p2352_0",
+    "p3_0",
+    "p524_0",
+    "p800_0",
+    "p99_0"
+   ]
+  }
+ }
+}

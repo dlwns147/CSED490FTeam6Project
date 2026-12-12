@@ -1,0 +1,14 @@
+{
+ "verdict": "none",
+ "problems": [
+  "515 row(s) not recorded as run on sim (`ran_on`), e.g. line 1",
+  "no ```predictions block with rows in prereg.md"
+ ],
+ "notes": [],
+ "units_short": {},
+ "units_required": 0,
+ "checks": [],
+ "prereg_sha256": "afe8dd4c2f699da9d21df88079ac4d26d08af9b6b197fda688448e7fa1162914",
+ "lock_ok": true,
+ "source": "results/per_unit.jsonl"
+}

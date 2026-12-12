@@ -98,3 +98,5 @@
 {"run_id": "E-0035-basefull-s11", "exp": "E-0035", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "unknown", "from": "nothing: no sacct record, no EXIT stamp in the log"}
 {"run_id": "E-0035-basefull-s3", "status": "done", "rc": 0, "start": 1797097191, "end": 1797102548}
 {"run_id": "E-0035-basefull-s0", "status": "done", "rc": 0, "start": 1797097191, "end": 1797103979}
+{"run_id": "E-0035-basefull-s2", "status": "done", "rc": 0, "start": 1797097191, "end": 1797104731}
+{"run_id": "E-0035-basefull-s1", "status": "done", "rc": 0, "start": 1797097191, "end": 1797104848}

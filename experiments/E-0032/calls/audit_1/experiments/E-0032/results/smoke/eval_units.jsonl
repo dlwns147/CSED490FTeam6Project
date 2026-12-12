@@ -1,0 +1,3 @@
+{"unit": "p100", "suite": "plus", "task": null, "cell": "p100", "ok": true, "nolift": false, "closes": 2, "t": 248, "t_lift": 91}
+{"unit": "s0_0", "suite": "std", "task": 0, "cell": "s0", "ok": true, "nolift": false, "closes": 4, "t": 222, "t_lift": 176}
+{"unit": "s0_1", "suite": "std", "task": 0, "cell": "s0", "ok": false, "nolift": true, "closes": 4, "t": 522, "t_lift": null}
