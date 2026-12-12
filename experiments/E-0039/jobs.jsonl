@@ -1,0 +1,6 @@
+{"run_id":"E-0039-p2probe","where":"gs09 dlimp","gpus":2,"gpu_ids":"0,1","gpu_type":"gs09","log":"experiments/E-0039/results/probes/p2_launch.log","cmd":"bash /SSD/dl_imp_vla/work/E-0039/code/launch_p2probe.sh","code_rev":"uncommitted","status":"running"}
+{"run_id":"E-0039-p2probe","event":"submitted","host":"gs09-dlimp","pid":"see launch.log"}
+{"run_id":"E-0039-p2probe","status":"failed","rc":1,"note":"first launch: work dir not writable from host; relaunched as E-0039-p2probe2"}
+{"run_id":"E-0039-p2probe2","where":"gs09 dlimp","gpus":2,"gpu_ids":"0,1","gpu_type":"gs09","log":"experiments/E-0039/results/probes/p2_launch.log","cmd":"bash /SSD/dl_imp_vla/work/E-0039/code/launch_p2probe.sh","code_rev":"uncommitted","status":"running"}
+{"run_id":"E-0039-p2probe2","event":"submitted","host":"gs09-dlimp","pid":"in-container, see work/E-0039/launch.log"}
+{"run_id":"E-0039-p2probe2","status":"done","rc":0,"start":1797116600,"end":1797116903}

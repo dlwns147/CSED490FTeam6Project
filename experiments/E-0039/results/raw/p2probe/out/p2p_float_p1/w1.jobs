@@ -1,0 +1,1 @@
+--policy pi --dauto 0 --suite libero_spatial --v 0 --E 8 --d 2 --mode async --nfe 4 --task 1463 --eps 1 --reset-seed 5101 --seed 7101 --init0 40 --dev cuda:0 --trace 1 --out /SSD/dl_imp_vla/work/E-0039/out/p2p_float_p1/Senso_t1463.json
