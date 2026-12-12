@@ -1,0 +1,45 @@
+rt_eval_exp.py reset line: env.reset(seed=[(A.seed if A.reset_seed is None else A.reset_seed)+ep])
+
+== Language t1002  g339 start_sha256=24ef2120085e36077523fde022d8104f458742d5c4aa6c358188340810d3f98a
+  reset_seed=5000 init_state_id=0: start_sha256=24ef2120085e36077523fde022d8104f458742d5c4aa6c358188340810d3f98a equals_g339=True  obj=[-0.0635, 0.202, 0.8984] eef=[-0.2112, -0.0111, 1.1742]
+  reset_seed=5101 init_state_id=0: start_sha256=24ef2120085e36077523fde022d8104f458742d5c4aa6c358188340810d3f98a equals_g339=True  obj=[-0.0635, 0.202, 0.8984] eef=[-0.2112, -0.0111, 1.1742]
+  reset_seed=5207 init_state_id=0: start_sha256=24ef2120085e36077523fde022d8104f458742d5c4aa6c358188340810d3f98a equals_g339=True  obj=[-0.0635, 0.202, 0.8984] eef=[-0.2112, -0.0111, 1.1742]
+  reset_seed=5349 init_state_id=0: start_sha256=24ef2120085e36077523fde022d8104f458742d5c4aa6c358188340810d3f98a equals_g339=True  obj=[-0.0635, 0.202, 0.8984] eef=[-0.2112, -0.0111, 1.1742]
+  reset_seed=5000 init_state_id=0: start_sha256=24ef2120085e36077523fde022d8104f458742d5c4aa6c358188340810d3f98a equals_g339=True  obj=[-0.0635, 0.202, 0.8984] eef=[-0.2112, -0.0111, 1.1742]
+  reset_seed=5000 init_state_id=1: start_sha256=fc72bbc15fcc51ac9190be717f5525b137a172bb54f783af0304c6ef0805a80a equals_g339=False  obj=[-0.0643, 0.1969, 0.8984] eef=[-0.2069, -0.0223, 1.174]
+    row   =[0.0, -0.0643, 0.1969, 0.8984, -0.2069, -0.0223, 1.174, -1.0, 0.0, 0.0, 0.03873, -0.03873, 0.0, 0.0, 0.0]
+    g339  =[0, -0.0635, 0.202, 0.8984, -0.2112, -0.0111, 1.1742, -1.0, 0.0, 0, 0.03873, -0.03873, 0.0, 0.0, 0.0]
+
+== Language t1009  g339 start_sha256=24ef2120085e36077523fde022d8104f458742d5c4aa6c358188340810d3f98a
+  reset_seed=5000 init_state_id=0: start_sha256=24ef2120085e36077523fde022d8104f458742d5c4aa6c358188340810d3f98a equals_g339=True  obj=[-0.0635, 0.202, 0.8984] eef=[-0.2112, -0.0111, 1.1742]
+  reset_seed=5101 init_state_id=0: start_sha256=24ef2120085e36077523fde022d8104f458742d5c4aa6c358188340810d3f98a equals_g339=True  obj=[-0.0635, 0.202, 0.8984] eef=[-0.2112, -0.0111, 1.1742]
+  reset_seed=5207 init_state_id=0: start_sha256=24ef2120085e36077523fde022d8104f458742d5c4aa6c358188340810d3f98a equals_g339=True  obj=[-0.0635, 0.202, 0.8984] eef=[-0.2112, -0.0111, 1.1742]
+  reset_seed=5349 init_state_id=0: start_sha256=24ef2120085e36077523fde022d8104f458742d5c4aa6c358188340810d3f98a equals_g339=True  obj=[-0.0635, 0.202, 0.8984] eef=[-0.2112, -0.0111, 1.1742]
+  reset_seed=5000 init_state_id=0: start_sha256=24ef2120085e36077523fde022d8104f458742d5c4aa6c358188340810d3f98a equals_g339=True  obj=[-0.0635, 0.202, 0.8984] eef=[-0.2112, -0.0111, 1.1742]
+  reset_seed=5000 init_state_id=1: start_sha256=fc72bbc15fcc51ac9190be717f5525b137a172bb54f783af0304c6ef0805a80a equals_g339=False  obj=[-0.0643, 0.1969, 0.8984] eef=[-0.2069, -0.0223, 1.174]
+    row   =[0.0, -0.0643, 0.1969, 0.8984, -0.2069, -0.0223, 1.174, -1.0, 0.0, 0.0, 0.03873, -0.03873, 0.0, 0.0, 0.0]
+    g339  =[0, -0.0635, 0.202, 0.8984, -0.2112, -0.0111, 1.1742, -1.0, 0.0, 0, 0.03873, -0.03873, 0.0, 0.0, 0.0]
+
+== Robot-init t270  g339 start_sha256=3f1e8cc069cea80899aca5e64fe337b6b6edf62be922e323c232ceb602b98e7b
+  reset_seed=5000 init_state_id=0: start_sha256=3f1e8cc069cea80899aca5e64fe337b6b6edf62be922e323c232ceb602b98e7b equals_g339=True  obj=[-0.0635, 0.202, 0.8984] eef=[-0.1842, -0.0231, 1.2011]
+  reset_seed=5101 init_state_id=0: start_sha256=3f1e8cc069cea80899aca5e64fe337b6b6edf62be922e323c232ceb602b98e7b equals_g339=True  obj=[-0.0635, 0.202, 0.8984] eef=[-0.1842, -0.0231, 1.2011]
+  reset_seed=5207 init_state_id=0: start_sha256=3f1e8cc069cea80899aca5e64fe337b6b6edf62be922e323c232ceb602b98e7b equals_g339=True  obj=[-0.0635, 0.202, 0.8984] eef=[-0.1842, -0.0231, 1.2011]
+  reset_seed=5349 init_state_id=0: start_sha256=3f1e8cc069cea80899aca5e64fe337b6b6edf62be922e323c232ceb602b98e7b equals_g339=True  obj=[-0.0635, 0.202, 0.8984] eef=[-0.1842, -0.0231, 1.2011]
+  reset_seed=5000 init_state_id=0: start_sha256=3f1e8cc069cea80899aca5e64fe337b6b6edf62be922e323c232ceb602b98e7b equals_g339=True  obj=[-0.0635, 0.202, 0.8984] eef=[-0.1842, -0.0231, 1.2011]
+  reset_seed=5000 init_state_id=1: start_sha256=0fb3f0c480fe98ea641b445ace122a1818122482b79e7c39fb659142a33c68be equals_g339=False  obj=[-0.0643, 0.1969, 0.8984] eef=[-0.1806, -0.0347, 1.2001]
+    row   =[0.0, -0.0643, 0.1969, 0.8984, -0.1806, -0.0347, 1.2001, -1.0, 0.0, 0.0, 0.03861, -0.03885, 0.0, 0.0, 0.0]
+    g339  =[0, -0.0635, 0.202, 0.8984, -0.1842, -0.0231, 1.2011, -1.0, 0.0, 0, 0.03861, -0.03885, 0.0, 0.0, 0.0]
+
+== Robot-init t291  g339 start_sha256=054cef530fded34634fdc38fde61d2deb5af933d29eb421cea7a71c48545b6c8
+  reset_seed=5000 init_state_id=0: start_sha256=054cef530fded34634fdc38fde61d2deb5af933d29eb421cea7a71c48545b6c8 equals_g339=True  obj=[-0.1948, 0.3152, 0.8984] eef=[-0.2168, 0.0002, 1.1751]
+  reset_seed=5101 init_state_id=0: start_sha256=054cef530fded34634fdc38fde61d2deb5af933d29eb421cea7a71c48545b6c8 equals_g339=True  obj=[-0.1948, 0.3152, 0.8984] eef=[-0.2168, 0.0002, 1.1751]
+  reset_seed=5207 init_state_id=0: start_sha256=054cef530fded34634fdc38fde61d2deb5af933d29eb421cea7a71c48545b6c8 equals_g339=True  obj=[-0.1948, 0.3152, 0.8984] eef=[-0.2168, 0.0002, 1.1751]
+  reset_seed=5349 init_state_id=0: start_sha256=054cef530fded34634fdc38fde61d2deb5af933d29eb421cea7a71c48545b6c8 equals_g339=True  obj=[-0.1948, 0.3152, 0.8984] eef=[-0.2168, 0.0002, 1.1751]
+  reset_seed=5000 init_state_id=0: start_sha256=054cef530fded34634fdc38fde61d2deb5af933d29eb421cea7a71c48545b6c8 equals_g339=True  obj=[-0.1948, 0.3152, 0.8984] eef=[-0.2168, 0.0002, 1.1751]
+  reset_seed=5000 init_state_id=1: start_sha256=5a52390c54fb95b4a7b96dc151e252c32feea3a846b15b173159fa7e478b4aeb equals_g339=False  obj=[-0.1653, 0.3132, 0.8984] eef=[-0.2143, 0.0084, 1.1574]
+    row   =[0.0, -0.1653, 0.3132, 0.8984, -0.2143, 0.0084, 1.1574, -1.0, 0.0, 0.0, 0.03869, -0.03877, 0.0, 0.0, 0.0]
+    g339  =[0, -0.1948, 0.3152, 0.8984, -0.2168, 0.0002, 1.1751, -1.0, 0.0, 0, 0.03869, -0.03877, 0.0, 0.0, 0.0]
+
+TEETH init_state_id=1 differs from g339 in how many of 4 cells: 4
+
+RESULT control(reset_seed=5000) equals g339 for every cell: True

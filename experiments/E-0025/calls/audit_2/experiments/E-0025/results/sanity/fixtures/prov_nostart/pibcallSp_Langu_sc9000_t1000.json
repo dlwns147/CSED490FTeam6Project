@@ -1,0 +1,1 @@
+{"args": {"task": 1000, "policy": "pi", "nfe": 4, "eps": 1, "seed": 5101, "reset_seed": 5000}, "desc": "put the red block on the plate", "pi_ms": 120.0, "rows": [{"ok": true}], "rate": 1.0}

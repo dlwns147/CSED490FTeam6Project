@@ -1,9 +1,146 @@
 {
-  "minimum_language_minus_robot_init_placements": {
-    "fresh_board_repeats": []
+ "minimum_language_minus_robot_init_placements": {
+  "fresh_board_repeats": [
+   0
+  ]
+ },
+ "maximum_language_minus_robot_init_placements": {
+  "fresh_board_repeats": [
+   4
+  ]
+ },
+ "gap_by_seed": {
+  "5101": 0,
+  "5207": 1,
+  "5349": 4
+ },
+ "mean_gap": 1.6666666666666667,
+ "mean_gap_ci95": [
+  -3.50447834607007,
+  6.837811679403404
+ ],
+ "mean_gap_ci_detail": {
+  "mean_gap": 1.6666666666666667,
+  "lo": -3.50447834607007,
+  "hi": 6.837811679403404,
+  "level": 95,
+  "df": 2,
+  "t_crit": 4.302652729911275,
+  "block_gaps": {
+   "5101": 0,
+   "5207": 1,
+   "5349": 4
   },
-  "maximum_language_minus_robot_init_placements": {
-    "fresh_board_repeats": []
+  "sd_between_blocks": 2.0816659994661326,
+  "n_blocks": 3,
+  "scheme": "t-interval across the 3 complete paired seed blocks (df 2); all 60 cells and their base-task memberships fixed; no cell or task resampling"
+ },
+ "placements": {
+  "5101:Language": 22,
+  "5101:Robot-init": 22,
+  "5207:Language": 23,
+  "5207:Robot-init": 22,
+  "5349:Language": 23,
+  "5349:Robot-init": 19
+ },
+ "within_cell_reversals_by_family_pair": {
+  "Language": {
+   "5101-5207": 1,
+   "5101-5349": 3,
+   "5207-5349": 2
   },
-  "_note": "No fresh board seeds were collected: E-0025 is board-only (0 GPU-h, 180 Pi episodes) and the Pi is held by E-0029 under the 2026-12-02 PI directive forbidding new Pi jobs until E-0029 finishes. Arrays are empty because no seed block ran. Audit-fix round 1 hardened the scorer and the known-answer test (now run on serialized 30-cell board-cell files through the real board loader, 11/11 checks pass), verified matched-panel provenance (exact frozen cell ids + checkpoint/HEF SHA-256 hashes), froze the three fresh evaluation seeds before any outcome (experiments/E-0025/frozen_seeds.json), and reran the scorer job with --gpus 0. These arrays will populate once the board is free."
+  "Robot-init": {
+   "5101-5207": 4,
+   "5101-5349": 5,
+   "5207-5349": 3
+  }
+ },
+ "within_cell_reversal_rate_by_family_pair": {
+  "Language": {
+   "5101-5207": {
+    "count": 1,
+    "denominator": 30,
+    "rate": 0.03333333333333333
+   },
+   "5101-5349": {
+    "count": 3,
+    "denominator": 30,
+    "rate": 0.1
+   },
+   "5207-5349": {
+    "count": 2,
+    "denominator": 30,
+    "rate": 0.06666666666666667
+   }
+  },
+  "Robot-init": {
+   "5101-5207": {
+    "count": 4,
+    "denominator": 30,
+    "rate": 0.13333333333333333
+   },
+   "5101-5349": {
+    "count": 5,
+    "denominator": 30,
+    "rate": 0.16666666666666666
+   },
+   "5207-5349": {
+    "count": 3,
+    "denominator": 30,
+    "rate": 0.1
+   }
+  }
+ },
+ "measured_delay_steps_by_seed_family": {
+  "5101:Language": {
+   "n_decisions": 575,
+   "n_cells_with_delay": 30,
+   "n_cells": 30,
+   "median_steps": 1.0,
+   "p95_steps": 2.0,
+   "mean_steps": 1.3321739130434782
+  },
+  "5101:Robot-init": {
+   "n_decisions": 612,
+   "n_cells_with_delay": 30,
+   "n_cells": 30,
+   "median_steps": 1.0,
+   "p95_steps": 2.0,
+   "mean_steps": 1.3594771241830066
+  },
+  "5207:Language": {
+   "n_decisions": 555,
+   "n_cells_with_delay": 30,
+   "n_cells": 30,
+   "median_steps": 1.0,
+   "p95_steps": 2.0,
+   "mean_steps": 1.3513513513513513
+  },
+  "5207:Robot-init": {
+   "n_decisions": 634,
+   "n_cells_with_delay": 30,
+   "n_cells": 30,
+   "median_steps": 1.0,
+   "p95_steps": 2.0,
+   "mean_steps": 1.3706624605678233
+  },
+  "5349:Language": {
+   "n_decisions": 569,
+   "n_cells_with_delay": 30,
+   "n_cells": 30,
+   "median_steps": 1.0,
+   "p95_steps": 2.0,
+   "mean_steps": 1.360281195079086
+  },
+  "5349:Robot-init": {
+   "n_decisions": 664,
+   "n_cells_with_delay": 30,
+   "n_cells": 30,
+   "median_steps": 1.0,
+   "p95_steps": 2.0,
+   "mean_steps": 1.3373493975903614
+  }
+ },
+ "delay_unit": "control steps (50 ms), pooled over decisions: rows[0].dd as recorded by the board runner",
+ "n_episodes": 180
 }

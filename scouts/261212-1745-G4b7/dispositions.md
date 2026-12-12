@@ -1,3 +1,4 @@
 - 17:50 1 candidate (K1 paraphrase damage: wrong-task selection vs off-span embedding; projection vs paraphrase training method contest). Codex gate started.
 - 18:10 Codex gate: K1 REJECT strong (strawman-rival: learned destination selector satisfies WIN; precision vs -3 pp rule) -> repair 1 (clsr, Sonnet per kit e8b9708).
 - 18:30 repair 1: method contest A2 (projected BCall) vs A5 (paraphrase head), LCB >= -3 pp -> re-gate 1.
+- 18:33 re-gate 1: REJECT strong (sim tie adoption without board confirmation; raw BCall must be preferred when it qualifies) -> repair 2 (last).

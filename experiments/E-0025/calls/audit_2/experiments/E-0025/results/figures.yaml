@@ -1,0 +1,4 @@
+# No figures: the experiment is blocked before any fresh board data was collected.
+# Figures (fresh-seed gap distribution, within-cell reversal heatmap) will be
+# produced from results/ once the 180 Pi episodes can run.
+[]

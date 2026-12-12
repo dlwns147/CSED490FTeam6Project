@@ -1,0 +1,146 @@
+{
+  "all_passed": true,
+  "n_checks": 28,
+  "checks": [
+    {
+      "name": "duplicate_zero_reversals",
+      "passed": true,
+      "detail": "30-cell files loaded; reversals=0 (exp 0), placement_change=0 (exp 0)"
+    },
+    {
+      "name": "single_flip_one_reversal",
+      "passed": true,
+      "detail": "reversals=1 (exp 1), placement_change=-1 (exp -1)"
+    },
+    {
+      "name": "reject_missing_cell",
+      "passed": true,
+      "detail": "29-cell panel rejected"
+    },
+    {
+      "name": "reject_empty_panel",
+      "passed": true,
+      "detail": "empty panel rejected"
+    },
+    {
+      "name": "reject_substituted_cell",
+      "passed": true,
+      "detail": "panel with an unexpected cell id (7777) rejected"
+    },
+    {
+      "name": "reject_duplicate_cell_id",
+      "passed": true,
+      "detail": "two files parsing to the same task id rejected"
+    },
+    {
+      "name": "reject_two_episode_cell",
+      "passed": true,
+      "detail": "cell with two episode rows rejected"
+    },
+    {
+      "name": "reject_non_boolean_ok",
+      "passed": true,
+      "detail": "non-boolean 'ok' ('false' string) rejected, not coerced to success"
+    },
+    {
+      "name": "reject_rate_ok_mismatch",
+      "passed": true,
+      "detail": "cell with rate=0.0 but ok=True rejected"
+    },
+    {
+      "name": "reject_embedded_task_mismatch",
+      "passed": true,
+      "detail": "cell whose embedded args.task disagrees with its filename rejected (identification by recorded command, not by name)"
+    },
+    {
+      "name": "provenance_detects_changed_command_and_start",
+      "passed": true,
+      "detail": "tampered repeat flagged 2 issue(s) (instr+start); identical repeat flagged 0 (exp 0)"
+    },
+    {
+      "name": "seed_aware_accepts_seed_only_difference",
+      "passed": true,
+      "detail": "issues=[] (exp [])"
+    },
+    {
+      "name": "seed_aware_rejects_different_start",
+      "passed": true,
+      "detail": "issues=['t1001: realized start differs from the original (start fingerprint mismatch)']"
+    },
+    {
+      "name": "seed_aware_rejects_other_knob_difference",
+      "passed": true,
+      "detail": "issues=[\"t1000: command knobs other than the evaluation seed differ from the original (original {'policy': 'pi', 'nfe': 4, 'eps': 1}, got {'policy': 'pi', 'nfe': 8, 'eps': 1})\"]"
+    },
+    {
+      "name": "seed_aware_rejects_moved_reset_seed",
+      "passed": true,
+      "detail": "issues=[\"t1000: env.reset seed 5101 != the original cell's 5000 (scene reset must not move)\", \"t1001: env.reset seed 5101 != the original cell's 5000 (scene reset must not move)\"]"
+    },
+    {
+      "name": "seed_aware_rejects_missing_start",
+      "passed": true,
+      "detail": "issues=['t1000: realized start missing (original 71f69e2331990c3039f552ff917de27994dec02ab9f96f5ab750243ca324596d, got None); required in the seed-aware check']"
+    },
+    {
+      "name": "strict_mode_still_flags_seed_difference",
+      "passed": true,
+      "detail": "issues=2 (exp 2)"
+    },
+    {
+      "name": "start_fingerprint_ignores_executed_action",
+      "passed": true,
+      "detail": "same scene start, different executed xyz action (cols 12-14): issues=[] (exp [])"
+    },
+    {
+      "name": "start_fingerprint_flags_changed_initial_state",
+      "passed": true,
+      "detail": "hand x +0.01 at the same action: issues=['t1000: realized start differs from the original (start fingerprint mismatch)'] (exp 1 start mismatch)"
+    },
+    {
+      "name": "start_fingerprint_flags_changed_object_position",
+      "passed": true,
+      "detail": "object x +0.01: issues=1 (exp 1)"
+    },
+    {
+      "name": "interval_known_answer",
+      "passed": true,
+      "detail": "identical block gaps 4,4,4: mean 4.0, [4.0, 4.0] df 2 (exp 4, [4, 4], df 2)"
+    },
+    {
+      "name": "interval_all_success_actual_panels_zero",
+      "passed": true,
+      "detail": "all 60 cells succeed in 3 blocks: mean 0.0, [0.0, 0.0] (exp 0, [0, 0])"
+    },
+    {
+      "name": "interval_varying_blocks_t_interval",
+      "passed": true,
+      "detail": "gaps 1,3,5: mean 3.0, [-1.9683, 7.9683] (exp 3, [-1.9683, 7.9683], df 2)"
+    },
+    {
+      "name": "reversal_rate_count_denominator",
+      "passed": true,
+      "detail": "{'count': 10, 'denominator': 30, 'rate': 0.3333333333333333} (exp 10 of 30, rate 0.3333)"
+    },
+    {
+      "name": "delay_summary_known_answer",
+      "passed": true,
+      "detail": "{'n_decisions': 5, 'n_cells_with_delay': 2, 'n_cells': 3, 'median_steps': 2.0, 'p95_steps': 3.8, 'mean_steps': 2.4} (exp n=5, median 2.0, p95 3.8, 2 of 3 cells with delay)"
+    },
+    {
+      "name": "provenance_cells_and_local_hashes_verified",
+      "passed": true,
+      "detail": "cells match frozen list, embedded task ids confirmed: True; t2_ours_dagger3bcall_q39_pi_full.pt: LOCAL sha256 match; Pi hash asserted by manifest (not recomputed); x4dn3.hef: LOCAL sha256 match; Pi hash asserted by manifest (not recomputed); Language 22/30, Robot-init 20/30, gap=2"
+    },
+    {
+      "name": "provenance_reference_reproducible",
+      "passed": true,
+      "detail": "per-cell instruction+start fingerprints reproduce frozen_provenance.json"
+    },
+    {
+      "name": "g339_loader_reproduces_original_counts",
+      "passed": true,
+      "detail": "g339 (Q-Pi39 SIM arm) Language 22/30 (exp 22), Robot-init 20/30 (exp 20), gap=2 (exp +2) -- simulation, not a board measurement"
+    }
+  ]
+}

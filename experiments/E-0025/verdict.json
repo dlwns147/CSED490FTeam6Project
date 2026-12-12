@@ -1,0 +1,11 @@
+{
+ "verdict": "none",
+ "problems": [],
+ "notes": [],
+ "units_short": {},
+ "units_required": 0,
+ "checks": [],
+ "prereg_sha256": "259ba18aa10301f4df1037fccfd9571d5f975fe4c09fe5b59d2588ca9f617572",
+ "lock_ok": true,
+ "source": "results/per_unit.jsonl"
+}
