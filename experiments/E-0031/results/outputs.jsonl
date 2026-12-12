@@ -1,0 +1,60 @@
+{"arm": "before", "cell": "Langu_1002", "ok": true, "steps": 82, "delays": [2, 1, 2, 1, 1, 1, 2, 1, 2, 1, 1]}
+{"arm": "before", "cell": "Langu_1009", "ok": true, "steps": 80, "delays": [2, 1, 2, 1, 2, 1, 1, 1, 2, 1]}
+{"arm": "before", "cell": "Langu_1017", "ok": true, "steps": 80, "delays": [2, 1, 2, 1, 1, 1, 2, 1, 2, 1]}
+{"arm": "before", "cell": "Langu_1033", "ok": false, "steps": 282, "delays": [2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1]}
+{"arm": "before", "cell": "Langu_1037", "ok": true, "steps": 115, "delays": [2, 1, 2, 1, 2, 2, 2, 1, 1, 1, 2, 1, 2, 1, 2]}
+{"arm": "before", "cell": "Langu_1053", "ok": false, "steps": 282, "delays": [2, 1, 1, 1, 2, 1, 1, 1, 2, 1, 2, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 1, 1, 1, 2, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1]}
+{"arm": "before", "cell": "Langu_1072", "ok": true, "steps": 98, "delays": [2, 1, 1, 1, 1, 1, 1, 1, 2, 1, 2, 1, 1]}
+{"arm": "before", "cell": "Langu_1119", "ok": true, "steps": 84, "delays": [2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}
+{"arm": "before", "cell": "Langu_1172", "ok": true, "steps": 88, "delays": [2, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1]}
+{"arm": "before", "cell": "Langu_1182", "ok": false, "steps": 282, "delays": [2, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 1, 1, 1, 1, 2, 1, 2, 1]}
+{"arm": "before", "cell": "Langu_1208", "ok": true, "steps": 111, "delays": [2, 1, 2, 1, 2, 1, 1, 1, 1, 1, 2, 1, 2, 1]}
+{"arm": "before", "cell": "Langu_1214", "ok": true, "steps": 103, "delays": [2, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1]}
+{"arm": "before", "cell": "Langu_1229", "ok": true, "steps": 106, "delays": [2, 1, 2, 1, 1, 1, 1, 1, 2, 1, 2, 1, 1, 1]}
+{"arm": "before", "cell": "Langu_1297", "ok": true, "steps": 95, "delays": [2, 1, 1, 1, 2, 1, 1, 1, 2, 1, 2, 1]}
+{"arm": "before", "cell": "Langu_1303", "ok": true, "steps": 104, "delays": [2, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 2]}
+{"arm": "before", "cell": "Robot_291", "ok": true, "steps": 109, "delays": [2, 1, 1, 1, 2, 1, 2, 1, 2, 1, 1, 1, 2, 1]}
+{"arm": "before", "cell": "Robot_297", "ok": true, "steps": 220, "delays": [2, 1, 1, 1, 1, 1, 2, 1, 2, 1, 1, 1, 2, 1, 2, 1, 2, 1, 1, 1, 2, 1, 2, 1, 1, 1, 2, 1]}
+{"arm": "before", "cell": "Robot_367", "ok": true, "steps": 88, "delays": [2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}
+{"arm": "before", "cell": "Robot_407", "ok": true, "steps": 120, "delays": [2, 1, 2, 1, 1, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2]}
+{"arm": "before", "cell": "Robot_415", "ok": true, "steps": 113, "delays": [2, 1, 2, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1]}
+{"arm": "before", "cell": "Robot_423", "ok": false, "steps": 282, "delays": [2, 1, 1, 1, 2, 1, 1, 1, 1, 2, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 1, 1, 2, 1, 2, 1, 2, 1, 1, 1, 1, 1, 2, 1, 2, 1]}
+{"arm": "before", "cell": "Robot_431", "ok": false, "steps": 282, "delays": [2, 1, 1, 1, 2, 1, 1, 1, 1, 1, 2, 1, 1, 1, 2, 1, 1, 1, 1, 1, 2, 1, 1, 1, 2, 1, 1, 1, 2, 1, 1, 1, 2, 1, 2, 1]}
+{"arm": "before", "cell": "Robot_463", "ok": true, "steps": 96, "delays": [2, 1, 2, 1, 2, 1, 1, 1, 2, 1, 2, 1]}
+{"arm": "before", "cell": "Robot_464", "ok": true, "steps": 103, "delays": [2, 1, 1, 1, 2, 1, 2, 1, 1, 1, 1, 1, 2]}
+{"arm": "before", "cell": "Robot_481", "ok": true, "steps": 106, "delays": [2, 1, 2, 1, 2, 1, 2, 1, 1, 1, 2, 1, 2, 1]}
+{"arm": "before", "cell": "Robot_525", "ok": true, "steps": 114, "delays": [2, 1, 1, 1, 1, 1, 1, 1, 2, 1, 2, 1, 1, 1, 2]}
+{"arm": "before", "cell": "Robot_531", "ok": true, "steps": 89, "delays": [2, 1, 2, 1, 1, 1, 1, 1, 2, 2, 2, 1]}
+{"arm": "before", "cell": "Robot_539", "ok": true, "steps": 89, "delays": [2, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1]}
+{"arm": "before", "cell": "Robot_556", "ok": true, "steps": 98, "delays": [2, 1, 2, 1, 2, 1, 1, 1, 1, 1, 2, 1, 1]}
+{"arm": "before", "cell": "Robot_557", "ok": true, "steps": 137, "delays": [2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 1, 1, 2, 1]}
+{"arm": "after", "cell": "Langu_1002", "ok": true, "steps": 79, "delays": [1, 1, 1, 1, 1, 2, 1, 1, 1, 1]}
+{"arm": "after", "cell": "Langu_1009", "ok": true, "steps": 78, "delays": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}
+{"arm": "after", "cell": "Langu_1017", "ok": true, "steps": 78, "delays": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}
+{"arm": "after", "cell": "Langu_1033", "ok": false, "steps": 281, "delays": [1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 2, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}
+{"arm": "after", "cell": "Langu_1037", "ok": true, "steps": 110, "delays": [2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}
+{"arm": "after", "cell": "Langu_1053", "ok": false, "steps": 281, "delays": [1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}
+{"arm": "after", "cell": "Langu_1072", "ok": true, "steps": 99, "delays": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2]}
+{"arm": "after", "cell": "Langu_1119", "ok": true, "steps": 86, "delays": [1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1]}
+{"arm": "after", "cell": "Langu_1172", "ok": false, "steps": 281, "delays": [1, 1, 1, 1, 1, 1, 2, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1]}
+{"arm": "after", "cell": "Langu_1182", "ok": true, "steps": 84, "delays": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}
+{"arm": "after", "cell": "Langu_1208", "ok": true, "steps": 109, "delays": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}
+{"arm": "after", "cell": "Langu_1214", "ok": true, "steps": 106, "delays": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}
+{"arm": "after", "cell": "Langu_1229", "ok": true, "steps": 105, "delays": [1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}
+{"arm": "after", "cell": "Langu_1297", "ok": true, "steps": 94, "delays": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}
+{"arm": "after", "cell": "Langu_1303", "ok": false, "steps": 281, "delays": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}
+{"arm": "after", "cell": "Robot_291", "ok": true, "steps": 109, "delays": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}
+{"arm": "after", "cell": "Robot_297", "ok": false, "steps": 281, "delays": [1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 2, 1, 1, 2, 1, 1, 1, 1, 1, 2, 1, 1, 2, 1, 1, 2, 1, 1]}
+{"arm": "after", "cell": "Robot_367", "ok": true, "steps": 82, "delays": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}
+{"arm": "after", "cell": "Robot_407", "ok": true, "steps": 115, "delays": [1, 1, 1, 1, 1, 1, 2, 1, 1, 2, 1, 1, 1, 1, 1]}
+{"arm": "after", "cell": "Robot_415", "ok": true, "steps": 113, "delays": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}
+{"arm": "after", "cell": "Robot_423", "ok": false, "steps": 281, "delays": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1]}
+{"arm": "after", "cell": "Robot_431", "ok": false, "steps": 282, "delays": [2, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}
+{"arm": "after", "cell": "Robot_463", "ok": true, "steps": 102, "delays": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}
+{"arm": "after", "cell": "Robot_464", "ok": true, "steps": 108, "delays": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}
+{"arm": "after", "cell": "Robot_481", "ok": true, "steps": 108, "delays": [1, 2, 1, 2, 1, 2, 1, 1, 1, 1, 1, 1, 2, 1]}
+{"arm": "after", "cell": "Robot_525", "ok": true, "steps": 114, "delays": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}
+{"arm": "after", "cell": "Robot_531", "ok": true, "steps": 92, "delays": [2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1]}
+{"arm": "after", "cell": "Robot_539", "ok": true, "steps": 91, "delays": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}
+{"arm": "after", "cell": "Robot_556", "ok": true, "steps": 216, "delays": [1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1]}
+{"arm": "after", "cell": "Robot_557", "ok": true, "steps": 102, "delays": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}

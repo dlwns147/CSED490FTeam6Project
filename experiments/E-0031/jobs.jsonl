@@ -21,3 +21,10 @@
 {"run_id": "E-0031-board-before", "status": "done", "rc": 0, "note": "chain wall 2932.5 s for 30 cells"}
 {"run_id": "E-0031-board-after", "where": "ssh:gs02-gs09 (dlimp) + Pi", "gpus": 0, "gpu_ids": "0", "gpu_type": "gs09 CPU render + Pi5/Hailo", "log": "gs09:/SSD/dl_imp_vla/work/E-0031/after.log", "cmd": "board_chain31.sh after_k8 panel30.jobs (seeded server, lazy render, 8 parallel clients)", "code_rev": "c90ff8d+E-0031 code", "host": "gs09", "status": "running"}
 {"run_id":"E-0031-board-after","event":"submitted","host":"gs09","pid":3234659}
+{"run_id": "E-0031-board-after", "status": "failed", "rc": 143, "note": "killed by executor: the Pi still ran the first, single-threaded copy of pi_policy_server31.py, so 7 of 8 parallel clients starved; threaded copy now on the Pi; relaunched as after2"}
+{"run_id": "E-0031-board-after2", "where": "ssh:gs02-gs09 (dlimp) + Pi", "gpus": 0, "gpu_ids": "0", "gpu_type": "gs09 CPU render + Pi5/Hailo", "log": "gs09:/SSD/dl_imp_vla/work/E-0031/after2.log", "cmd": "board_chain31.sh after_k8 panel30.jobs (seeded threaded server, lazy render, 8 parallel clients)", "code_rev": "c90ff8d+E-0031 code", "host": "gs09", "status": "running"}
+{"run_id":"E-0031-board-after2","event":"submitted","host":"gs09","pid":3263007}
+{"run_id": "E-0031-board-after2", "status": "done", "rc": 0, "note": "chain wall 327.9 s for 30 cells"}
+{"run_id": "E-0031-board-after3", "where": "ssh:gs02-gs09 (dlimp) + Pi", "gpus": 0, "gpu_ids": "0", "gpu_type": "gs09 CPU render + Pi5/Hailo", "log": "gs09:/SSD/dl_imp_vla/work/E-0031/after3.log", "cmd": "board_chain31.sh after_k8b panel30.jobs (identical repeat of after2: board run-to-run variation)", "code_rev": "c90ff8d+E-0031 code", "host": "gs09", "status": "running"}
+{"run_id":"E-0031-board-after3","event":"submitted","host":"gs09","pid":3280726}
+{"run_id": "E-0031-board-after3", "status": "done", "rc": 0, "note": "chain wall 336.3 s"}

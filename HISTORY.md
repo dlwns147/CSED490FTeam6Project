@@ -1,13 +1,14 @@
 # project — history
 
-Updated 2026-12-12 19:11 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-12 20:54 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 31 · closed 7 (abandoned 1, hold 4, promote 2) · running jobs 3 · measured GPU-h 33.6 · claims 53 · graveyard 14 · open decisions 4
+Experiments 32 · closed 8 (abandoned 1, done 1, hold 4, promote 2) · running jobs 7 · measured GPU-h 33.6 · claims 54 · graveyard 14 · open decisions 4
 
 ## Decisions (newest first)
 
 | Date | Experiment | Outcome | Computed / auditor | Note |
 |---|---|---|---|---|
+| 2026-12-12T21:00 | [E-0031](experiments/E-0031/) | **done** | none /  | infra: board chain 97.8 -> 10.9 s/episode (8.9x: 8 parallel sim clients + lazy render + threaded Pi server); seeded Pi noise; A1 sim determinism 20/20 max diff… |
 | 2026-12-12T19:20 | [E-0025](experiments/E-0025/) | **hold** | none / hold | three fresh Pi repeats: Language-minus-Robot-init 0/+1/+4, mean +1.67 [-3.50,+6.84]; reversal Language 3-10%, Robot-init 10-17%; audit_2 sim finding withdrawn … |
 | 2026-12-12T11:55 | [E-0029](experiments/E-0029/) | **promote** | improved / promote | board: paraphrase head 187/210 vs g339 BCall 172/210, +7.14 [+2.86,+11.90]; Language +7 only resolved family; post-lift failures 33->15; p95 latency 88 vs 123 … |
 | 2026-12-12T11:30 | [E-0027](experiments/E-0027/) | **hold** | none / hold | pi0.5 fails 3/8 of BCall's board Robot-init failures (37.5% [25,50]); nominal failure 11/28 = 39.3% [14,58] (13/30 if 431/432 included); 5 teacher-only success… |
@@ -26,7 +27,7 @@ Experiments 31 · closed 7 (abandoned 1, hold 4, promote 2) · running jobs 3 ·
 
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
-| [E-0031](experiments/E-0031/) | E-0031 — Board throughput and seed determinism (infrastructure; user … |  |  | – | – | running | – | – | 6 (2 running) |
+| [E-0032](experiments/E-0032/) | E-0032 — LIBERO-10: on-policy distillation with teacher recovery for … |  |  | ✓ | ✓ | running | – | – | 10 (5 running) |
 | [E-0030](experiments/E-0030/) | Preregistration — Blinded human text-only command recovery | (question) On held-out paraphrases, can blinded human reade… |  | – | ✓ | – | – | – | 0 |
 | [E-0026](experiments/E-0026/) | Preregistration — Image-assisted reader panel on ambiguous subset (E-… | (metrics) delta_U_image_minus_U_fresh_text, fraction_resolv… |  | – | ✓ | – | – | – | 0 |
 | [E-0023](experiments/E-0023/) | Preregistration — Reconstruct historical selector scores | (question) Did a traceable mismatch in the source command, … |  | – | ✓ | – | – | ? | 9 |
@@ -55,6 +56,7 @@ Experiments 31 · closed 7 (abandoned 1, hold 4, promote 2) · running jobs 3 ·
 
 | Claim | Kind | Status | Gate class | Title |
 |---|---|---|---|---|
+| C-0054 | hypothesis | hypothesized | not gated | Teacher recovery segments close part of the LIBERO-10 gap |
 | C-0052 | hypothesis | hypothesized | not gated | Deployed inference changes consequential commands |
 | C-0051 | hypothesis | hypothesized | not gated | Execution timing changes Spatial outcomes |
 | C-0050 | hypothesis | hypothesized | not gated | Run variation explains Spatial disagreements |
@@ -95,7 +97,7 @@ Graveyard entries with a revive condition (check whether it is now met): G-0001 
 
 **refuted** (2): C-0004 Within-scene name pairs (same start, both names) add a material (>= 1…; C-0007 Expert-only fine-tuning of the BCall Object head at exact rho retains…
 
-**hypothesized** (33): C-0019 Factorize each pre-close reach: supervise its planar heading (target …; C-0021 A specified slot-position penalty may improve behavioral prompt-direc…; C-0023 Collect one DAgger round of student trajectories and relabel the firs…; C-0031 Scene facts resolve ambiguous references; C-0032 Similarity scoring misses encoded command distinctions; C-0033 Equivalent object descriptions disrupt command selection; C-0034 Selectors confuse spatial relational roles; C-0035 Paraphrases omit a distinguishing scene detail; C-0036 Record mismatches inflate command-selection errors; C-0037 Opening-command error from unfamiliar start; C-0038 Arm-posture kinematic execution limit; C-0039 Training-init coverage gap (OOD start); C-0040 Shared base-task difficulty confound; C-0041 Episode-horizon exhaustion (eval artifact); C-0042 Single-run family-ranking variance; C-0043 Teacher-inherited behaviour under init shift; C-0044 12M capacity or int8 precision limit; C-0045 Destination-directed transport stall after lift; C-0046 Grasp slip during carry; C-0047 Premature release outside valid region; C-0048 Wrong-object lift miscounted as post-lift failure; C-0049 Success-detector false negative on valid placement; C-0050 Run variation explains Spatial disagreements; C-0051 Execution timing changes Spatial outcomes; C-0052 Deployed inference changes consequential commands
+**hypothesized** (34): C-0021 A specified slot-position penalty may improve behavioral prompt-direc…; C-0023 Collect one DAgger round of student trajectories and relabel the firs…; C-0031 Scene facts resolve ambiguous references; C-0032 Similarity scoring misses encoded command distinctions; C-0033 Equivalent object descriptions disrupt command selection; C-0034 Selectors confuse spatial relational roles; C-0035 Paraphrases omit a distinguishing scene detail; C-0036 Record mismatches inflate command-selection errors; C-0037 Opening-command error from unfamiliar start; C-0038 Arm-posture kinematic execution limit; C-0039 Training-init coverage gap (OOD start); C-0040 Shared base-task difficulty confound; C-0041 Episode-horizon exhaustion (eval artifact); C-0042 Single-run family-ranking variance; C-0043 Teacher-inherited behaviour under init shift; C-0044 12M capacity or int8 precision limit; C-0045 Destination-directed transport stall after lift; C-0046 Grasp slip during carry; C-0047 Premature release outside valid region; C-0048 Wrong-object lift miscounted as post-lift failure; C-0049 Success-detector false negative on valid placement; C-0050 Run variation explains Spatial disagreements; C-0051 Execution timing changes Spatial outcomes; C-0052 Deployed inference changes consequential commands; C-0054 Teacher recovery segments close part of the LIBERO-10 gap
 
 **observed** (8): C-0002 The deployed Object heads do not follow the object name when names an…; C-0010 Harness bug (fixed 2026-12-02): SAME_STEP auto-reset advanced LiberoE…; C-0018 With episode-correct history, the motor-retaining mixture (25% decorr…; C-0024 Reset-plan gate can pass with closed-loop failure; C-0026 Teacher and 216M baseline on crossed cells unmeasured; C-0027 Robot-init is the weakest observed board family; C-0029 Is the paraphrase command identifiable from text alone; C-0053 Paraphrase-trained head improves board success without family losses
 
@@ -106,6 +108,12 @@ Graveyard entries with a revive condition (check whether it is now met): G-0001 
 | Batch (seats) | Codex | Claude | Gate (PASS / MERGE / PARK / REJECT) | Classes | Adopted |
 |---|---|---|---|---|---|
 | frontier-261212 | [0 gaps](scouts/frontier-261212/codex.md) | [0 gaps](scouts/frontier-261212/claude.md) | – | – | 0 |
+| 261212-1930-G4b8 (codex=literature claude=observations | areas: LIBERO-10, long-horizon, moving, dynamic, perturbation, LIBERO-PRO, chunk
+Request: R: G-4, batch 8 (user 2026-12-12; D-013..17; gs09 0-7 and Slurm 4 idle). Batches 1-7 adopted nothing (PROCESS "three dry batches": seats move to an authorized area not tried yet). Do not re-propose anything in scouts/261212-*/dispositions.md.
+Area this batch (CHARTER 1.2, untried by batches 1-7): harder benchmarks — long-horizon LIBERO-10 and moving / perturbed-dynamics tasks — for the deployed policy (method in use: paraphrase-trained head t2_ours_para_t on BCall's 9.5M int8 Hailo-8L encoder, E-0029).
+Working mode (D-017, user 12-12): simulation-primary. Decisive comparisons run in simulation with many clusters; the board confirms effects >= 15 pp or deployment quantities (latency, timing). Wanted effects are large: target gaps where the student trails pi0.5 by >= 15 pp, not +-5 pp tuning.
+Known facts: student-vs-teacher name grounding gap +17 pp [+4,+33] on crossed Object cells (E-0021, audited); board LIBERO-10 paired contrasts between near-equal heads are 28-35% discordant with 10 task clusters (process/observations.md, G4b5 screen); board ~87 s/episode median; seeds now being keyed end to end (E-0031).
+Wanted: principled methods with a mechanism (why the student fails on long horizons or moving targets, and why the fix removes that cause), beating the strongest eligible recipe at matched deployment cost (Pi 5 CPU head + Hailo-8L encoder, no off-board model at inference), first test on idle GPUs (<= 12 GPU-h).) | [0 gaps](scouts/261212-1930-G4b8/codex.md) | [0 gaps](scouts/261212-1930-G4b8/claude.md) | – | – | 0 |
 | 261212-1745-G4b7 (claude=literature codex=observations | areas: paraphrase, language robustness, text encoder, LIBERO-Para
 Request: R: G-4, batch 7 (user 2026-12-12; resume approved D-013..15; gs09 0-7 and Slurm 4 idle). Batches 1-6 adopted nothing (PROCESS "three dry batches": seats move to an authorized area not tried yet). Do not re-propose anything in scouts/261212-*/dispositions.md.
 Area this batch (CHARTER 1.2, untried by batches 1-6): T-2 language robustness WITHOUT an off-board language model, building on the method in use.
@@ -163,7 +171,8 @@ Last 30 batches: 2 gate verdicts, 0 PASS, 0 candidates the two gates split on, 0
 
 | ID | Title | Outcome | Verdict | Audit | GPU-h |
 |---|---|---|---|---|---|
-| [E-0031](experiments/E-0031/) | E-0031 — Board throughput and seed determinism (infrastructure; user directives… | – | – | – | 0.00 |
+| [E-0032](experiments/E-0032/) | E-0032 — LIBERO-10: on-policy distillation with teacher recovery for the 12M Pi… | – | – | – | 0.00 |
+| [E-0031](experiments/E-0031/) | E-0031 — Board throughput and seed determinism (infrastructure; user directives… | done | – | – | 0.00 |
 | [E-0030](experiments/E-0030/) | Preregistration — Blinded human text-only command recovery | – | – | – | 0.00 |
 | [E-0029](experiments/E-0029/) | Preregistration — E-0029: does the paraphrase-trained head (E-0019) keep its ga… | promote | – | pass (promote) | 0.01 |
 | [E-0028](experiments/E-0028/) | Preregistration — E-0046: Open-loop first-chunk command comparison on matched R… | abandoned | – | – | 0.00 |
