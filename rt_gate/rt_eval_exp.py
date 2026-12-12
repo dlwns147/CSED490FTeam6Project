@@ -55,6 +55,7 @@ a.add_argument('--pvlab',type=int,default=0)
 # --jump CM,TRIG (sudden-displacement test, 2026-11-27): once per episode, the first time the hand comes within TRIG cm of the target in xy
 # before any close command, the target is teleported CM cm in the first of 8 compass directions (seeded order) whose new position stays
 # >= 8 cm from every other object centre; --jump_ghost 1 draws and records the same trigger and direction without moving anything (control arm)
+a.add_argument('--reset-seed',dest='reset_seed',type=int,default=None);  # E-0025: seed of env.reset only (default: --seed); --seed still drives the client torch / numpy streams
 a.add_argument('--noise_seed',type=int,default=0); a.add_argument('--desc_from_bddl',type=int,default=0); a.add_argument('--desc_base',type=int,default=0); a.add_argument('--swappos',type=int,default=0); a.add_argument('--dd_mix',type=float,default=0.0); a.add_argument('--initpos',default=''); a.add_argument('--jump',default=''); a.add_argument('--jump_ghost',type=int,default=0); a.add_argument('--jump_frac',type=float,default=1.0)
 # --rec_tgt 1 (P-GND, 2026-11-29): with --rec, also store the target object's position in the agentview image fed to the encoder, as (row, col)
 # fractions of the image size ('tg', object body origin), from the simulator; train_t2.py --gnd uses it as a privileged grounding target for the tsa attention
@@ -463,7 +464,7 @@ for ep in range(A.eps):
     # extra time after every terminated / truncated episode, so episode k used init state init0 + k + (#earlier env-terminated episodes) and
     # arms with different success histories drifted apart. Pin episode k to init state init0 + k (RESET_DRIFT=1 restores the old behaviour).
     if not os.environ.get('RESET_DRIFT'): w.init_state_id=A.init0+ep
-    obs,_=env.reset(seed=[A.seed+ep]); z0=R.sim.data.qpos[qa+2]; start=R.sim.data.qpos[qa+A.axis]; sign=(1 if ep%2==0 else -1) if A.belt=='tri' else int(br.choice([-1,1])); off=0.0; held=False; TR=[]; TR2=[]
+    obs,_=env.reset(seed=[(A.seed if A.reset_seed is None else A.reset_seed)+ep]); z0=R.sim.data.qpos[qa+2]; start=R.sim.data.qpos[qa+A.axis]; sign=(1 if ep%2==0 else -1) if A.belt=='tri' else int(br.choice([-1,1])); off=0.0; held=False; TR=[]; TR2=[]
     if A.armnom:
         # E-0024 matched-pair control: overwrite only the arm joints with the canonical home pose (objects untouched), then re-render.
         _aq=np.asarray(R.robots[0]._ref_joint_pos_indexes); _av=np.asarray(R.robots[0]._ref_joint_vel_indexes); _home=np.asarray(R.robots[0].init_qpos,dtype=float)
