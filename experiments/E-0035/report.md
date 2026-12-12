@@ -1,4 +1,4 @@
-status: running        # running | smoke_pending | ready | done | failed | infeasible | blocked
+status: running        # base arm unfinished (lanes e0a-e3b on gs09), see Call 5
 
 # Report E-0035
 <!-- Created at the start of the executor call and updated at every milestone; the PI reads only this page. -->
@@ -26,7 +26,18 @@ Prereg revision 1 (prereg.md, 02:08): one paired estimand, F3 v10 N - base succe
 5. Base arm: call 3, Slurm (results/base/..., raw jsons under /data-store1/leesangjun/dl_imp_vla/ssd/dl_imp_vla/work/E-0035/basefull).
 
 ## Breakdown and outputs
-Pending (full run not finished). Smoke-level outputs: results/smoke/.
+Pending: the base arm is incomplete (see Call 5), so no verdict and no per-task table yet. `code/finalize2.sh` now also pulls the gs09 base jsons and runs `code/breakdown2.py` -> results/breakdown.md (per task, failure phase, holds, release offset roff, timing per arm x host); analyze2.py -> results/analyze.out, report_tables.md, verdict_record.json, per_unit.jsonl. Smoke-level outputs: results/smoke/.
+Partial timing check (N complete 30 jsons on gs09; base only the 8 Slurm jsons so far, before base-on-gs09 jsons were pulled):
+| cell | arm | host | episodes | plan ms/query | env step ms | share one-step delay (dd=1) | dd=2 |
+|---|---|---|---|---|---|---|---|
+| F3 v10 | N | gs09 | 200 | 26.3 | 22.9 | 0.928 | 0.072 |
+| F3 v10 | base | slurm | 80 | 26.8 | 399.7 | 0.928 | 0.072 |
+| F2 d8t | N | gs09 | 100 | 26.6 | 22.7 | 0.932 | 0.068 |
+| F2 d8t | base | slurm | 20 | 26.6 | 391.1 | 0.923 | 0.077 |
+| static | N | gs09 | 100 | 28.4 | 34.4 | 0.937 | 0.063 |
+| static | base | slurm | 20 | 29.1 | 484.1 | 0.917 | 0.083 |
+Query timing and the delay mix match between base (Slurm) and N (gs09); no dd>=3 anywhere. Mismatch flag: env step wall time per step is ~17x higher on the Slurm base shards (about 400 ms vs 23 ms; the jobs ran on loaded nodes, cause not examined), the wallcap is counted in env steps and the delay dd is drawn per query, so the logged delays agree; the base-on-gs09 shards (GPUs 6/7 shared with call 2's servers) are not yet compared.
+Collection (p1): results/probes/p1.md: 400 episodes (F2 200, F3 200), 31225 queries (prereg estimate about 60k), 248990 recorded states, label wall 4970 s summed.
 
 ## Deviations from the prereg
 - Static regression: prereg says "standard 220-step cap"; base (call 3) and N both run with wallcap 1200 env steps; analyze2.py scores static success as ok and t_ok <= 220 (and reports uncapped). Does not change the comparison.
@@ -61,3 +72,10 @@ Deleted: gs09 turbo_ft/dagger_dyn35_smoke and ckpt/t2_E35_smoke.pt (smoke leftov
 - To finish: when all four `.end` files exist on gs09 and Slurm s0-s3 are done: `bash experiments/E-0035/code/gs09_base_pull.sh` (copies the gs09 jsons into the login basefull dir; Slurm shards write there), then `python3 experiments/E-0035/code/slurm_base_finalize.py /data-store1/leesangjun/dl_imp_vla/ssd/dl_imp_vla/work/E-0035/basefull experiments/E-0035/results/base`. A lane skips tasks whose json exists, so a failed lane can be relaunched with the same script.
 - Files created: code/gs09_base_lane.sh, code/gs09_base_pull.sh; jobs.jsonl lines; this section. gs09: work/E-0035/code4/ (copy of code), basefull/shard*.jobs and lane logs. Nothing outside experiments/E-0035 changed.
 - Cleanup: removed the failed attempts' lane logs on gs09; left code4/ and basefull/ (running lanes read them).
+
+## Call 5 (finalize, unfinished)
+- 2026-12-13 05:1x · call 5: state found: N chain EXIT 0 (30 N jsons pulled to results/rawN, chain logs to results/logs); base 8 jsons (Slurm s0-s3) on login, 6 on gs09 at the start, 16 base jsons still unfinished: the four gs09 lanes (GPU 6/7) were slow (about 15-35 min per job). To finish in time I killed the four lane shells (by pid; their running python jobs F2 t0, F3 t9, REG t2, REG t5 continue alone) and launched 8 new lanes e0a..e3b on free gs09 GPUs 0-3 (code/gs09_base_lane5.sh, mkdir `.lock` per output, jobs.jsonl lines; GPUs 0-3 checked idle with nvidia-smi first). Same per-job command as the original lanes (copy code4, same flags, only --dev differs). Not done: complete base arm, finalize, verdict.
+- To finish: when `ls /SSD/dl_imp_vla/work/E-0035/basefull/*.json | wc -l` on gs09 plus the 8 Slurm jsons reaches 30 (lanes e*.end files exist), run `bash experiments/E-0035/code/finalize2.sh` from the project root (use `python3`; the login has no /opt/conda). Any missing json after the lanes end: re-run once, then scored as failure by analyze2.py. Then fill "Breakdown and outputs" from results/breakdown.md and report_tables.md.
+- Files changed: code/gs09_base_lane5.sh, code/breakdown2.py (new), code/finalize2.sh (adds the base pull, python3, breakdown2), results/probes/p1.md, results/collect_stats.md, results/rawN, results/logs, jobs.jsonl, this report. gs09: work/E-0035/code4/gs09_base_lane5.sh, `*.lock` dirs in basefull/.
+- Deviation additions: base shards run on both Slurm (s0-s3) and gs09 (s4-s11, GPUs 0,1,2,3,6,7 shared with other loads); prereg rev 1 was not reviewed before data; dynamic weight 0.5; static scored at 220 steps (see above).
+- Cleanup: removed the partial-copy scratch (results/rawbase_partial, breakdown_partial.md). Left on purpose: gs09 work/E-0035 (running lanes), basefull locks, turbo_ft sets and N checkpoint (audit / D-019 cleanup after the verdict).
