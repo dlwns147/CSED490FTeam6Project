@@ -3,3 +3,4 @@
 - 16:14 repair 1: primary = per-cell shift S(A, fp) on the original 210 cells, B secondary -> re-gate 1.
 - 16:34 re-gate 1: REJECT moderate (estimand error: deployment shift should be direct S(board-A, fp)) -> repair 2 (last).
 - 16:54 repair 2: direct S(board-A, fp) decides; interaction reported -> re-gate 2.
+- 17:05 re-gate 2: PARK moderate (feasibility: can <=12 board-h give an upper endpoint < 0.03?) -> read-only sonnet screen (screen_k1/result.md).
