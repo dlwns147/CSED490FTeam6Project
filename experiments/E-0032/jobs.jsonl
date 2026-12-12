@@ -43,3 +43,5 @@
 {"run_id": "E-0032-train-R", "event": "submitted", "host": "gs09", "pid": 411635, "note": "8000 iters seed 0; end line in work/E-0032/E-0032-train-R.end on gs09"}
 {"run_id": "E-0032-train-C", "status": "failed", "rc": 1, "start": 1797092340, "end": 1797092348}
 {"run_id": "E-0032-train-R", "status": "failed", "rc": 1, "start": 1797092340, "end": 1797092348}
+{"run_id": "E-0032-rec-g09b", "where": "gs09 GPUs 0,1,2,3,4,5,6,7", "gpus": 8, "gpu_ids": [0, 1, 2, 3, 4, 5, 6, 7], "gpu_type": "?", "log": "/SSD/dl_imp_vla/work/E-0032/E-0032-rec-g09b.log", "cmd": "bash /SSD/dl_imp_vla/work/E-0032/code/pool.sh /SSD/dl_imp_vla/work/E-0032/rec_g09.jobs 0,1,2,3,4,5,6,7 10950 1 16", "code_rev": "uncommitted", "status": "running"}
+{"run_id": "E-0032-rec-g09b", "event": "submitted", "host": "gs09", "pid": 412252, "note": "recovery replays (gs09 2/3 of eligible failures) after chain2 failure; end line in work/E-0032/E-0032-rec-g09b.end on gs09"}

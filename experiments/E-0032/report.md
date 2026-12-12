@@ -2,6 +2,14 @@
 
 status: running
 
+# Call 6 (2026-12-13): chain2 failure causes and chain3
+status: running (chain3 helper E-0032/chain3, log process/helpers/E-0032-chain3.log, state results/chain_state.json). Recovery yield table will be at results/recovery_yield.md when replays finish.
+- Replay rc 3 on gs09: the pi0.5 teachers on GPU 6 and 7 died with CUDA OOM at load (other processes held ~7.75 GB each on those GPUs at that time; serve_10956/10957.log), so pool.sh timed out with "teachers not ready" (all 8 needed). Now all 8 GPUs idle, all 8 teachers ready (checked).
+- Training rc 1 (both arms): `FileNotFoundError /SSD/dl_imp_vla/feat/rn50x4_image.npy` (gs09 lacked feat/rn50x4_image{,2}.npy, 3.4 GB, and turbo_ft/pi05_action_meanstd.npz); copied from gs11. Second bug behind it: code/train_arm.sh lacked the required --out, and --init_ckpt needs the `.pt`; fixed in new code/train_arm2.sh (--out t2_E32_$ARM.pt --dev cuda:GPU --iters 8000 --seed 0). Checked by a 30-iter run (34 s, saved, deleted).
+- chain3.py (new): gs09 replays only (80 jobs, 8 GPUs, 16 clients; Slurm third already done) -> build_sets (stale arms/ dir removed first) -> writes results/recovery_yield.md -> train C (GPU 0), R (GPU 1) -> eval C, R on the 105 plus cells only (--only, no std cells, no base re-run) -> pull -> analyze.py.
+- Calls: 2026-12-13 call 6 · diagnosed, copied feat npz to gs09 (outside project), wrote code/{chain3.py,train_arm2.sh}, started chain3. Files changed in repo: experiments/E-0032/{report.md,jobs.jsonl,code/chain3.py,code/train_arm2.sh}.
+
+
 ## Milestones
 - [x] step 1 pipeline: base eval jobs written (code/gen_jobs.py), smoke of eval path, collection and takeover replay done
 - [~] step 1 base eval on 105 plus cells + 10x20 std inits: RUNNING (run E-0032-base-eval, gs09 GPUs 4-7, 115 jobs, 16 parallel; started 2026-12-12 ~20:34 KST)
@@ -98,3 +106,7 @@ Status stays `running`.
 
 ## Cleanup (call 5)
 Deleted: scratchpad dir sa (synthetic analyzer jsons, ~1 MB), code/__pycache__. Left on purpose: everything of call 4 (running pool jobs), gs09 work/E-0032/code (chain2 uses it), the helper chain2. Slurm SSD work/E-0032, feat/*.npz, turbo_ft/pi05feat_spatial.npz still to be removed at close.
+
+## Cleanup (call 6)
+Deleted: gs09 stale arms/ dir (old sets), gs09 smoke ckpt t2_E32_smoke.pt, old serve_*.log. Left on purpose: running chain3 helper + replays (E-0032-rec-g09b, gs09 GPUs 0-7), gs09 feat/rn50x4_image{,2}.npy (3.4 GB) and turbo_ft/pi05_action_meanstd.npz (needed for training; remove at close), Slurm SSD work/E-0032 and feat/ (as before).
+Status at end of call 6: replays running (about 17 of 80 done 12 min in); nothing past replays has run, so there is no yield table, training or eval result yet. Next: read results/recovery_yield.md, chain_state.json, and process/helpers/E-0032-chain3.log.
