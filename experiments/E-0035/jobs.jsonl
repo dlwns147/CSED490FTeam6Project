@@ -56,3 +56,43 @@
 {"run_id": "E-0035-basefull-g7a", "event": "submitted", "host": "gs09"}
 {"run_id": "E-0035-basefull-g7b", "where": "gs09 dlimp", "gpus": 1, "gpu_ids": "7", "gpu_type": "RTX 3090", "log": "/SSD/dl_imp_vla/work/E-0035/basefull/lane_g7b.log (gs09)", "cmd": "code/gs09_base_lane.sh E-0035-basefull-g7b 7 7 11 (shards 7 11; same per-job commands as slurm_base_run.sh)", "status": "running", "host": "gs09"}
 {"run_id": "E-0035-basefull-g7b", "event": "submitted", "host": "gs09"}
+{"run_id": "E-0035-basefull-g6a", "status": "failed", "rc": 1, "note": "all jobs died in 25 s: MUJOCO_EGL_DEVICE_ID got GPU number > visible devices; relaunched as g6a2"}
+{"run_id": "E-0035-basefull-g6b", "status": "failed", "rc": 1, "note": "all jobs died in 25 s: MUJOCO_EGL_DEVICE_ID got GPU number > visible devices; relaunched as g6b2"}
+{"run_id": "E-0035-basefull-g7a", "status": "failed", "rc": 1, "note": "all jobs died in 25 s: MUJOCO_EGL_DEVICE_ID got GPU number > visible devices; relaunched as g7a2"}
+{"run_id": "E-0035-basefull-g7b", "status": "failed", "rc": 1, "note": "all jobs died in 25 s: MUJOCO_EGL_DEVICE_ID got GPU number > visible devices; relaunched as g7b2"}
+{"run_id": "E-0035-basefull-g6a2", "where": "gs09 dlimp", "gpus": 1, "gpu_ids": "6", "gpu_type": "RTX 3090", "log": "/SSD/dl_imp_vla/work/E-0035/basefull/lane_g6a2.log (gs09)", "cmd": "code/gs09_base_lane.sh E-0035-basefull-g6a2 6 4 8 (shards 4 8)", "status": "running", "host": "gs09"}
+{"run_id": "E-0035-basefull-g6a2", "event": "submitted", "host": "gs09"}
+{"run_id": "E-0035-basefull-g6b2", "where": "gs09 dlimp", "gpus": 1, "gpu_ids": "6", "gpu_type": "RTX 3090", "log": "/SSD/dl_imp_vla/work/E-0035/basefull/lane_g6b2.log (gs09)", "cmd": "code/gs09_base_lane.sh E-0035-basefull-g6b2 6 5 9 (shards 5 9)", "status": "running", "host": "gs09"}
+{"run_id": "E-0035-basefull-g6b2", "event": "submitted", "host": "gs09"}
+{"run_id": "E-0035-basefull-g7a2", "where": "gs09 dlimp", "gpus": 1, "gpu_ids": "7", "gpu_type": "RTX 3090", "log": "/SSD/dl_imp_vla/work/E-0035/basefull/lane_g7a2.log (gs09)", "cmd": "code/gs09_base_lane.sh E-0035-basefull-g7a2 7 6 10 (shards 6 10)", "status": "running", "host": "gs09"}
+{"run_id": "E-0035-basefull-g7a2", "event": "submitted", "host": "gs09"}
+{"run_id": "E-0035-basefull-g7b2", "where": "gs09 dlimp", "gpus": 1, "gpu_ids": "7", "gpu_type": "RTX 3090", "log": "/SSD/dl_imp_vla/work/E-0035/basefull/lane_g7b2.log (gs09)", "cmd": "code/gs09_base_lane.sh E-0035-basefull-g7b2 7 7 11 (shards 7 11)", "status": "running", "host": "gs09"}
+{"run_id": "E-0035-basefull-g7b2", "event": "submitted", "host": "gs09"}
+{"run_id": "E-0035-basefull-g6a2", "status": "failed", "rc": 1, "note": "died in 25 s: robosuite asserts MUJOCO_EGL_DEVICE_ID in CUDA_VISIBLE_DEVICES; relaunched as g6a3 with CUDA_VISIBLE_DEVICES unset and --dev cuda:GPU"}
+{"run_id": "E-0035-basefull-g6b2", "status": "failed", "rc": 1, "note": "died in 25 s: robosuite asserts MUJOCO_EGL_DEVICE_ID in CUDA_VISIBLE_DEVICES; relaunched as g6b3 with CUDA_VISIBLE_DEVICES unset and --dev cuda:GPU"}
+{"run_id": "E-0035-basefull-g7a2", "status": "failed", "rc": 1, "note": "died in 25 s: robosuite asserts MUJOCO_EGL_DEVICE_ID in CUDA_VISIBLE_DEVICES; relaunched as g7a3 with CUDA_VISIBLE_DEVICES unset and --dev cuda:GPU"}
+{"run_id": "E-0035-basefull-g7b2", "status": "failed", "rc": 1, "note": "died in 25 s: robosuite asserts MUJOCO_EGL_DEVICE_ID in CUDA_VISIBLE_DEVICES; relaunched as g7b3 with CUDA_VISIBLE_DEVICES unset and --dev cuda:GPU"}
+{"run_id": "E-0035-basefull-g6a3", "where": "gs09 dlimp", "gpus": 1, "gpu_ids": "6", "gpu_type": "RTX 3090", "log": "/SSD/dl_imp_vla/work/E-0035/basefull/lane_g6a3.log (gs09)", "cmd": "code/gs09_base_lane.sh E-0035-basefull-g6a3 6 4 8 (shards 4 8)", "status": "running", "host": "gs09"}
+{"run_id": "E-0035-basefull-g6a3", "event": "submitted", "host": "gs09"}
+{"run_id": "E-0035-basefull-g6b3", "where": "gs09 dlimp", "gpus": 1, "gpu_ids": "6", "gpu_type": "RTX 3090", "log": "/SSD/dl_imp_vla/work/E-0035/basefull/lane_g6b3.log (gs09)", "cmd": "code/gs09_base_lane.sh E-0035-basefull-g6b3 6 5 9 (shards 5 9)", "status": "running", "host": "gs09"}
+{"run_id": "E-0035-basefull-g6b3", "event": "submitted", "host": "gs09"}
+{"run_id": "E-0035-basefull-g7a3", "where": "gs09 dlimp", "gpus": 1, "gpu_ids": "7", "gpu_type": "RTX 3090", "log": "/SSD/dl_imp_vla/work/E-0035/basefull/lane_g7a3.log (gs09)", "cmd": "code/gs09_base_lane.sh E-0035-basefull-g7a3 7 6 10 (shards 6 10)", "status": "running", "host": "gs09"}
+{"run_id": "E-0035-basefull-g7a3", "event": "submitted", "host": "gs09"}
+{"run_id": "E-0035-basefull-g7b3", "where": "gs09 dlimp", "gpus": 1, "gpu_ids": "7", "gpu_type": "RTX 3090", "log": "/SSD/dl_imp_vla/work/E-0035/basefull/lane_g7b3.log (gs09)", "cmd": "code/gs09_base_lane.sh E-0035-basefull-g7b3 7 7 11 (shards 7 11)", "status": "running", "host": "gs09"}
+{"run_id": "E-0035-basefull-g7b3", "event": "submitted", "host": "gs09"}
+{"run_id": "E-0035-basefull-s11", "event": "cancelled_moved_to_gs09", "job_id": "1765512", "note": "pending shard moved to gs09 lane g6x3 (see g6a3/g6b3/g7a3/g7b3)"}
+{"run_id": "E-0035-basefull-s10", "event": "cancelled_moved_to_gs09", "job_id": "1765511", "note": "pending shard moved to gs09 lane g6x3 (see g6a3/g6b3/g7a3/g7b3)"}
+{"run_id": "E-0035-basefull-s9", "event": "cancelled_moved_to_gs09", "job_id": "1765510", "note": "pending shard moved to gs09 lane g6x3 (see g6a3/g6b3/g7a3/g7b3)"}
+{"run_id": "E-0035-basefull-s8", "event": "cancelled_moved_to_gs09", "job_id": "1765509", "note": "pending shard moved to gs09 lane g6x3 (see g6a3/g6b3/g7a3/g7b3)"}
+{"run_id": "E-0035-basefull-s7", "event": "cancelled_moved_to_gs09", "job_id": "1765508", "note": "pending shard moved to gs09 lane g6x3 (see g6a3/g6b3/g7a3/g7b3)"}
+{"run_id": "E-0035-basefull-s6", "event": "cancelled_moved_to_gs09", "job_id": "1765507", "note": "pending shard moved to gs09 lane g6x3 (see g6a3/g6b3/g7a3/g7b3)"}
+{"run_id": "E-0035-basefull-s5", "event": "cancelled_moved_to_gs09", "job_id": "1765506", "note": "pending shard moved to gs09 lane g6x3 (see g6a3/g6b3/g7a3/g7b3)"}
+{"run_id": "E-0035-basefull-s4", "event": "cancelled_moved_to_gs09", "job_id": "1765505", "note": "pending shard moved to gs09 lane g6x3 (see g6a3/g6b3/g7a3/g7b3)"}
+{"run_id": "E-0035-basefull-s4", "exp": "E-0035", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "unknown", "from": "nothing: no sacct record, no EXIT stamp in the log"}
+{"run_id": "E-0035-basefull-s5", "exp": "E-0035", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "unknown", "from": "nothing: no sacct record, no EXIT stamp in the log"}
+{"run_id": "E-0035-basefull-s6", "exp": "E-0035", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "unknown", "from": "nothing: no sacct record, no EXIT stamp in the log"}
+{"run_id": "E-0035-basefull-s7", "exp": "E-0035", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "unknown", "from": "nothing: no sacct record, no EXIT stamp in the log"}
+{"run_id": "E-0035-basefull-s8", "exp": "E-0035", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "unknown", "from": "nothing: no sacct record, no EXIT stamp in the log"}
+{"run_id": "E-0035-basefull-s9", "exp": "E-0035", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "unknown", "from": "nothing: no sacct record, no EXIT stamp in the log"}
+{"run_id": "E-0035-basefull-s10", "exp": "E-0035", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "unknown", "from": "nothing: no sacct record, no EXIT stamp in the log"}
+{"run_id": "E-0035-basefull-s11", "exp": "E-0035", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "unknown", "from": "nothing: no sacct record, no EXIT stamp in the log"}
