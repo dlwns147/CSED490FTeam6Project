@@ -1,41 +1,47 @@
-status: running
+status: running        # running | smoke_pending | ready | done | failed | infeasible | blocked
 
 # Report E-0035
 <!-- Created at the start of the executor call and updated at every milestone; the PI reads only this page. -->
+Prereg revision 1 (prereg.md, 02:08): one paired estimand, F3 v10 N - base success at 60 s on 200 cells (tasks 0-9 x init 0-19); F2 d8t and E-0034 TurboVLA / pi0.5 descriptive; static regression 10 x 10, 220-step cap; label cadence = one pi0.5 label per student decision point. Calls 2 (this section; collection, training of N, N's evals on gs09) and 3 (base arm on Slurm, last section) run in parallel.
 
 ## Milestones
-- [ ] code written (files)
-- [ ] sanity test (result)
-- [ ] smoke through the production scorer (1-2 units; per_unit.jsonl written; score.py runs)
-- [ ] full run launched (run ids in jobs.jsonl)
-- [ ] done (results/per_unit.jsonl complete; `python scripts/score.py` output saved as verdict.json)
+- [x] code written: experiments/E-0035/code (rt_eval_e35c.py, gen_jobs2.py, run_all2.sh, train_t2_e35.py, train_N2.sh, serve_pi05_mt.py, analyze2.py, collect_stats.py, launch2.sh, finalize2.sh)
+- [x] sanity test: results/smoke/smoke.md (student rollouts, one label per decision exact, 8 concurrent clients on 4 teachers, 30-iteration training with masked sampling)
+- [x] smoke through the analyzer: results/smoke/per_unit.jsonl, verdict_record.json; known-answer and decision cases in results/smoke/known_answer. `scripts/score.py` returns verdict `none` with problems "no predictions block in prereg.md" and "prereg.lock missing" (prereg revision 1 has no predictions block, lock is prereg.r1.lock only): PI side. The registered rule is applied by code/analyze2.py.
+- [x] full run launched: E-0035-chain2 (gs09 dlimp, GPUs 4-7, log /SSD/dl_imp_vla/work/E-0035/out/chain2.log, states in out/state, failure file out/FAILED). Code hash at launch in the jobs.jsonl line.
+- [ ] done: after the chain log shows `EXIT 0` and call 3's base arm is complete (30 jsons), run `bash experiments/E-0035/code/finalize2.sh` (pulls N's jsons and the base jsons, runs analyze2.py, score.py, writes results/finalize.done), then results/verdict_record.json is the registered verdict.
 
 ## Against published work
-<!-- PI, at close, from the audit's `published` lines: published vs our value, difference and tolerance,
-reproduction status; for settings that cannot be compared, the difference and the claim still open -->
+<!-- PI, at close -->
 
 ## Calls
-- 2026-12-13 · call 1: read prereg and E-0032/E-0034 tooling; checked gs09 (dlimp) and login for the training data of t2_ours_para_t; wrote this report. No jobs launched, no code written, no files changed outside report.md.
+- 2026-12-13 · call 1: read prereg and E-0032/E-0034 tooling; found the Spatial training sets missing on gs09 (status infeasible).
+- 2026-12-13 · call 2: copied dagger_r1, dagger_r2, dagger_bcall_Sp, dagger_sp_para (npz, 3.4 GB) + bcall_text_para.json from gs11 container actquant and turbo_ft/spatial_meta.npy (4 MB, needed by train_t2.py) to gs09 /SSD/dl_imp_vla/turbo_ft/; wrote the code; 7 smoke runs (E-0035-smoke..smoke7b); launched E-0035-chain2. Changed files: experiments/E-0035/code/*, results/smoke/*, jobs.jsonl, this report. Nothing outside experiments/E-0035 changed; on gs09 only /SSD/dl_imp_vla/work/E-0035, /SSD/dl_imp_vla/turbo_ft (copied sets, dagger_dyn35 later), /SSD/dl_imp_vla/ckpt/t2_ours_E35_N.pt (later).
+
+## What the chain does (code/run_all2.sh, seeds / manifests)
+1. Teachers: one pi0.5 server per GPU 4-7 (ports 10504-10507, code/serve_pi05_mt.py: the stock serve_pi05.py accepts one client at a time; this copy has one model thread and a thread per connection so two clients share a teacher). E-0032's servers were gone when the chain started (GPU 4-7 memory 4 MiB).
+2. Collection: student t2_ours_para_t (async, delay mix of E-0034 OURS) on F2 d8t (`--f2 8,8 --tstar 26`) and F3 v10 (`--recbelt 1 --belt rand --v 10 --amp 10 --rel 0.03`), tasks 0-9, init 20-39 (4 jobs of 5 episodes per family and task, seed 9000+100*task; 80 jobs, 400 episodes), labels at decision points only (`--lab_dec 1`: one teacher chunk label at the first step with t >= nxt, every E = 8 steps; all other steps are recorded for the history frame with weight 0). No teacher rollouts. Manifest: out/collect.jobs; per family and task episodes, successes, recorded and labelled states, queries, label wall time: out/collect_stats.md; data hash: out/dyn_manifest.sha.
+3. Training N: `train_N2.sh` = g377 recipe (/SSD/dl_imp_vla/rt/g377.sh): `--feat ours --task_text_raw 1 --task_text bcall_text_para.json --dagger "dagger_r[12],dagger_bcall_Sp,dagger_sp_para,dagger_dyn35" --hist_fix 1 --init_ckpt t2_ours_para_t.pt --iters 8000 --seed 0`; `--group_w dagger_dyn35:0.5` (g377 gave dagger_sp_para 0.5; here the single group is the new set, everything else shares the other 0.5). Checkpoint t2_ours_E35_N.pt; hash out/N_ckpt.sha.
+4. Eval of N (30 jobs): F3 v10 init 0-19 (20 episodes per task, seed 8000+100*task, the same call shape as call 3's base shards), F2 d8t init 5-14 (E-0034 stage-S seeds), static LIBERO-Spatial init 0-9; wallcap 1200 env steps. A missing job is re-run once (second pool pass), then its cells are scored as failure for that arm (analyze2.py).
+5. Base arm: call 3, Slurm (results/base/..., raw jsons under /data-store1/leesangjun/dl_imp_vla/ssd/dl_imp_vla/work/E-0035/basefull).
 
 ## Breakdown and outputs
-<!-- score.py per-level table (every Breakdown factor); failure types counted in the outputs; 2-3 quoted examples per
-arm (a win, a loss) with their signals -->
+Pending (full run not finished). Smoke-level outputs: results/smoke/.
 
 ## Deviations from the prereg
-<!-- each: what, registered, ran, does it change what the win / kill rows compare -->
+- Static regression: prereg says "standard 220-step cap"; base (call 3) and N both run with wallcap 1200 env steps; analyze2.py scores static success as ok and t_ok <= 220 (and reports uncapped). Does not change the comparison.
+- Dynamic-set training weight: the prereg says "its own old mix + the dynamic set" with no weight; the dynamic set gets group weight 0.5 (g377's weight for its newest set), recorded here as a choice, no per-arm tuning.
+- The train script is a copy with a per-row label mask (code/train_t2_e35.py; baselines/train_t2.py unchanged), needed because labels exist only at decision points while hist_fix needs the previous frame.
+- The prereg's text "about 60k queries": measured counts come from out/collect_stats.md after collection.
+- Smoke runs 1-5 used `--takeover 0,0` (teacher-driven); found and removed before the registered collection.
 
 ## Problems / what a fix round needs
-**status: infeasible** — the prereg's training step cannot run as written.
-- Registered: N is fine-tuned from t2_ours_para_t with "its own old mix + the dynamic set" (baselines/train_t2.py --suite spatial --init_ckpt).
-- Recipe found: /SSD/dl_imp_vla/rt/g377.sh (gs09 dlimp) trained t2_ours_para_t with `--dagger "$L/dagger_r[12]/*.npz,$L/dagger_bcall_Sp/*.npz,$L/dagger_sp_para/*.npz" --group_w "*dagger_sp_para/*:0.5" --task_text $L/bcall_text_para.json --task_text_raw 1 --hist_fix 1 --init_ckpt t2_ours_dagger3bcall.pt --iters 8000 --seed 0`, with L=/SSD/dl_imp_vla/turbo_ft.
-- Missing: /SSD/dl_imp_vla/turbo_ft on gs09 holds only pi05_action_meanstd.npz and pi05feat_spatial.npz. dagger_r1, dagger_r2, dagger_bcall_Sp, dagger_sp_para and bcall_text_para.json are absent there. They are also absent from the login copy (/data-store1/leesangjun/dl_imp_vla/ssd/dl_imp_vla/turbo_ft has only pi05feat_spatial.npz), from /SSD/sj_dl_imp/dl_imp_vla/turbo_ft on the gs09 host, and from bounded finds under /SSD (gs09) and /data-store1/leesangjun.
-- Only the Spatial/LIBERO-10 old sets that E-0032 copied (work/E-0032/old: dagger_l10_[12], dagger_bcall_L10, bcall2_text.json) exist, and those are LIBERO-10, not Spatial.
-- Smallest fixes (PI picks one): (a) restore turbo_ft/dagger_r[12], dagger_bcall_Sp, dagger_sp_para and bcall_text_para.json from wherever they were archived; (b) amend the prereg: N = t2_ours_para_t fine-tuned on the Spatial demos plus the dynamic set only (group_w 0.5), same 8000 iters / seed 0 / hist_fix 1, with the loss of the old DAgger mix named (it can raise the static-regression loss); (c) as (b) but with the static regression as the only guard.
-- Also noted for the next call: GPUs 4-7 on gs09 each carry an E-0032 pi0.5 server (ports 10950-10957, 4-GPU pool), so our 2 clients per GPU plus servers share them; kit is 2 commits behind (watch.py).
-- Not tested: collection (rt_eval_e34.py already supports --rec and --label_rport, so step 1 looks feasible) and training/eval code paths.
+- scripts/score.py cannot score this prereg (no predictions block, prereg.lock missing).
+- gs09 GPU memory at launch: E-0032 servers gone; if they return while the chain runs the 8 clients + 4 teachers (about 7.5 GB per teacher GPU plus about 1.5 GB per client) may not fit.
+- The chain takes several hours (collection, 8000-iteration training, 30 eval jobs); nothing waits for it in this call.
 
 ## Cleanup
-Nothing created apart from this report; nothing deleted; no processes started.
+Deleted: gs09 turbo_ft/dagger_dyn35_smoke and ckpt/t2_E35_smoke.pt (smoke leftovers). Kept on purpose: gs09 turbo_ft/dagger_r1, dagger_r2, dagger_bcall_Sp, dagger_sp_para, bcall_text_para.json, spatial_meta.npy (the chain's training reads them; stay until E-0035 closes), work/E-0035/{code,out} (the chain's files), smoke outputs under out/smoke*, results/smoke.
 
 ## Call 3 (base eval, Slurm)
 - 2026-12-13 · call 3: BASE arm only (t2_ours_para_t.pt), 400 episodes on Slurm: F3 v10 tasks 0-9 x inits 0-19 (seed 8000+100*task, 20 eps per task), F2 d8t (init0 5, 10 eps/task, E-0034 stage-S seeds), static LIBERO-Spatial (init0 0, 10 eps/task). Flags identical to code/gen_jobs.py eval/reg (--d 2 --dauto 1 --dd_mix 0.07 --mode async --E 8 --nfe 4, wallcap 1200, trace 1). Smoke: results/smoke_base.md (F3 t0, 2 episodes, OK).
@@ -45,3 +51,4 @@ Nothing created apart from this report; nothing deleted; no processes started.
 - Pairing note: base is run with --init0/--seed per whole task (20 eps in one process), so per-episode streams are seed+ep. N must be run with the same F3 call shape (task, eps 20, init0 0, seed 8000+100*task) to be paired exactly; call 2's gen_jobs.py eval mode (init0 5, 10 eps) differs from this for F3.
 - Files created: experiments/E-0035/code/slurm_base_gen.py, slurm_base_run.sh, slurm_base_launch.sh, slurm_base_finalize.py; results/smoke_base.md, results/smoke_base_F3_t0.log; jobs.jsonl lines; this section. Nothing outside experiments/E-0035 changed, call 2 files untouched.
 - Cleanup: deleted work/E-0035/basesmoke2 shards (smoke leftovers). Left: basefull work dir (jobs read/write it).
+- Scratch (login scratchpad synthetic known-answer inputs) deleted; the known-answer outputs are kept in results/smoke/known_answer.

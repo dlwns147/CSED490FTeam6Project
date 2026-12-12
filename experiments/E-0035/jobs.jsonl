@@ -46,3 +46,13 @@
 {"run_id": "E-0035-smoke7", "where": "gs09 dlimp", "gpus": 4, "gpu_ids": "4,5,6,7", "gpu_type": "RTX 3090", "log": "/SSD/dl_imp_vla/work/E-0035/out/smoke3.log (gs09)", "cmd": "code/smoke2.sh (one label per decision)", "status": "running", "host": "gs09"}
 {"run_id": "E-0035-smoke7", "event": "submitted", "host": "gs09"}
 {"run_id": "E-0035-smoke7b", "where": "gs09 dlimp", "gpus": 3, "gpu_ids": "4,5,6", "log": "/SSD/dl_imp_vla/work/E-0035/out/smoke7b.log (gs09)", "cmd": "code/smoke_base2.sh", "status": "running", "host": "gs09"}
+{"run_id": "E-0035-chain2", "where": "gs09 dlimp", "gpus": 4, "gpu_ids": "4,5,6,7", "gpu_type": "RTX 3090", "log": "/SSD/dl_imp_vla/work/E-0035/out/chain2.log (gs09)", "cmd": "code/run_all2.sh", "code_rev": "202b046910dc84a9", "status": "running", "host": "gs09"}
+{"run_id": "E-0035-chain2", "event": "submitted", "host": "gs09", "note": "detached docker exec; end = EXIT line in the log"}
+{"run_id": "E-0035-basefull-g6a", "where": "gs09 dlimp", "gpus": 1, "gpu_ids": "6", "gpu_type": "RTX 3090", "log": "/SSD/dl_imp_vla/work/E-0035/basefull/lane_g6a.log (gs09)", "cmd": "code/gs09_base_lane.sh E-0035-basefull-g6a 6 4 8 (shards 4 8; same per-job commands as slurm_base_run.sh)", "status": "running", "host": "gs09"}
+{"run_id": "E-0035-basefull-g6a", "event": "submitted", "host": "gs09"}
+{"run_id": "E-0035-basefull-g6b", "where": "gs09 dlimp", "gpus": 1, "gpu_ids": "6", "gpu_type": "RTX 3090", "log": "/SSD/dl_imp_vla/work/E-0035/basefull/lane_g6b.log (gs09)", "cmd": "code/gs09_base_lane.sh E-0035-basefull-g6b 6 5 9 (shards 5 9; same per-job commands as slurm_base_run.sh)", "status": "running", "host": "gs09"}
+{"run_id": "E-0035-basefull-g6b", "event": "submitted", "host": "gs09"}
+{"run_id": "E-0035-basefull-g7a", "where": "gs09 dlimp", "gpus": 1, "gpu_ids": "7", "gpu_type": "RTX 3090", "log": "/SSD/dl_imp_vla/work/E-0035/basefull/lane_g7a.log (gs09)", "cmd": "code/gs09_base_lane.sh E-0035-basefull-g7a 7 6 10 (shards 6 10; same per-job commands as slurm_base_run.sh)", "status": "running", "host": "gs09"}
+{"run_id": "E-0035-basefull-g7a", "event": "submitted", "host": "gs09"}
+{"run_id": "E-0035-basefull-g7b", "where": "gs09 dlimp", "gpus": 1, "gpu_ids": "7", "gpu_type": "RTX 3090", "log": "/SSD/dl_imp_vla/work/E-0035/basefull/lane_g7b.log (gs09)", "cmd": "code/gs09_base_lane.sh E-0035-basefull-g7b 7 7 11 (shards 7 11; same per-job commands as slurm_base_run.sh)", "status": "running", "host": "gs09"}
+{"run_id": "E-0035-basefull-g7b", "event": "submitted", "host": "gs09"}
