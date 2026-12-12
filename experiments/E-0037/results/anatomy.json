@@ -1,0 +1,134 @@
+{
+ "success": {
+  "OURS": 50,
+  "PI0": 68,
+  "TV": 62
+ },
+ "lag": {
+  "OURS": {
+   "n": 4967,
+   "eps": 90,
+   "a": -0.07199187991131455,
+   "b": -0.1435088688710443,
+   "corr": -0.0963119692537487,
+   "absy": 0.12504548016911618,
+   "absx": 0.09643734648681296
+  },
+  "PI0": {
+   "n": 5660,
+   "eps": 90,
+   "a": -0.06912871166333667,
+   "b": -0.16936533091908085,
+   "corr": -0.09913446876901508,
+   "absy": 0.122397296819788,
+   "absx": 0.08288867491166078
+  },
+  "TV": {
+   "n": 16939,
+   "eps": 79,
+   "a": -0.060058989245144176,
+   "b": -0.03461640582544468,
+   "corr": -0.024999595622441705,
+   "absy": 0.1129496723537399,
+   "absx": 0.15195094751756305
+  }
+ },
+ "rel": {
+  "OURS": {
+   "first_lifted": 64
+  },
+  "PI0": {
+   "first_lifted": 55
+  },
+  "TV": {
+   "first_lifted": 45
+  }
+ },
+ "out": {
+  "OURS_True": {
+   "n": 50,
+   "with_rel": 16,
+   "regrasp": 10,
+   "states": {
+    "moving: <=0.5s after reversal": 9,
+    "moving: steady": 7
+   }
+  },
+  "OURS_False": {
+   "n": 50,
+   "with_rel": 49,
+   "regrasp": 48,
+   "states": {
+    "moving: <=0.5s after reversal": 38,
+    "moving: steady": 11
+   }
+  },
+  "PI0_True": {
+   "n": 68,
+   "with_rel": 27,
+   "regrasp": 20,
+   "states": {
+    "moving: steady": 16,
+    "moving: <=0.5s after reversal": 11
+   }
+  },
+  "PI0_False": {
+   "n": 32,
+   "with_rel": 32,
+   "regrasp": 31,
+   "states": {
+    "moving: steady": 14,
+    "moving: <=0.5s after reversal": 18
+   }
+  },
+  "TV_True": {
+   "n": 62,
+   "with_rel": 13,
+   "regrasp": 12,
+   "states": {
+    "moving: <=0.5s after reversal": 9,
+    "moving: steady": 4
+   }
+  },
+  "TV_False": {
+   "n": 38,
+   "with_rel": 34,
+   "regrasp": 33,
+   "states": {
+    "moving: <=0.5s after reversal": 17,
+    "moving: steady": 17
+   }
+  }
+ },
+ "succ": {
+  "OURS": {
+   "moving": 6,
+   "rest": 9
+  },
+  "PI0": {
+   "moving": 9,
+   "rest": 14
+  },
+  "TV": {
+   "moving": 4,
+   "rest": 7
+  }
+ },
+ "succ_moment": {
+  "OURS": {
+   "(False, True)": 9,
+   "(True, False)": 34,
+   "(True, True)": 7
+  },
+  "PI0": {
+   "(True, False)": 41,
+   "(True, True)": 10,
+   "(False, True)": 17
+  },
+  "TV": {
+   "(True, False)": 49,
+   "(True, True)": 9,
+   "(False, True)": 4
+  }
+ }
+}
