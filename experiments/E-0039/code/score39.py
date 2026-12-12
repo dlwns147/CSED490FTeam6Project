@@ -25,7 +25,25 @@ def decide(lo,hi,degenerate=False,n=210):
     if lo>THR: return 'WIN'
     if hi<THR: return 'KILL'
     return 'inconclusive'
-def score(rows,scenes,nb=NBOOT,secondary=True):
+def dispatch_faults(rows,scenes):
+    """review 2 issue 1: per (scene,pair) HEF and float applied-tick lists identical over the common prefix; every applied tick = request tick + 2. rows carry 'decl' = [[request,applied,origin,next],...]. Returns list of faults."""
+    sc={(s['task'],s['init']) for s in scenes}; D={}
+    for r in rows:
+        if (r['task'],r['init']) in sc: D[(r['task'],r['init'],r['arm'],int(r['pair']))]=r.get('decl')
+    F=[]
+    for (t,i) in sorted(sc):
+        for p in (1,2):
+            L={}
+            for a in ('hef','float'):
+                d=D.get((t,i,a,p))
+                if not d: F.append([t,i,p,a,'no DECL log']); continue
+                L[a]=d
+                if any(x[1]!=x[0]+2 for x in d): F.append([t,i,p,a,'applied tick != request tick + 2'])
+            if len(L)==2:
+                n=min(len(L['hef']),len(L['float']))
+                if [x[1] for x in L['hef'][:n]]!=[x[1] for x in L['float'][:n]]: F.append([t,i,p,'both','applied ticks differ across arms over common prefix'])
+    return F
+def score(rows,scenes,nb=NBOOT,secondary=True,check_dispatch=False):
     """rows: list of dicts; scenes: list of {family,task,init,base_task}. Returns the verdict record."""
     sc={(s['task'],s['init']):s for s in scenes}; Y={}
     for r in rows:
@@ -37,6 +55,9 @@ def score(rows,scenes,nb=NBOOT,secondary=True):
     rec={'n_scenes':len(scenes),'expected_keys':len(need),'present_keys':len(need)-len(missing),'missing':[list(k) for k in missing][:50],'n_missing':len(missing),'duplicates':[list(k) for k in dup][:20]}
     if missing or dup:
         rec.update(decision='no verdict (incomplete)' if missing else 'no verdict (duplicate rows)'); return rec
+    if check_dispatch:
+        F=dispatch_faults(rows,scenes); rec['n_dispatch_faults']=len(F); rec['dispatch_faults']=F[:100]
+        if F: rec.update(decision='no verdict (dispatch fault)'); return rec
     keys=list(sc); D1=np.array([Y[(t,i,'hef',1)][0]-Y[(t,i,'float',1)][0] for t,i in keys],float); D2=np.array([Y[(t,i,'hef',2)][0]-Y[(t,i,'float',2)][0] for t,i in keys],float)
     st=[sc[k]['base_task'] for k in keys]; fam=[sc[k]['family'] for k in keys]
     V=vhat(D1,D2); b=boot_strat(D1,D2,st,nb); lo,hi=[float(x) for x in np.percentile(b,[2.5,97.5])]
@@ -60,4 +81,4 @@ def score(rows,scenes,nb=NBOOT,secondary=True):
     return rec
 if __name__=='__main__':
     ap=argparse.ArgumentParser(); ap.add_argument('--rows'); ap.add_argument('--panel',default='manifest/panel.json'); ap.add_argument('--out',default='results/verdict_record.json'); a=ap.parse_args()
-    rows=[json.loads(l) for l in open(a.rows)]; P=json.load(open(a.panel)); r=score(rows,P['scenes']); json.dump(r,open(a.out,'w'),indent=1); print(r['decision'],r.get('V_hat'),r.get('ci95_stratified'))
+    rows=[json.loads(l) for l in open(a.rows)]; P=json.load(open(a.panel)); r=score(rows,P['scenes'],check_dispatch=True); json.dump(r,open(a.out,'w'),indent=1); print(r['decision'],r.get('V_hat'),r.get('ci95_stratified'))
