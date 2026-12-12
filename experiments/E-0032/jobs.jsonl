@@ -30,3 +30,9 @@
 {"run_id": "E-0032-pool-slurme", "status": "failed", "rc": 1, "note": "scancelled: teacher died at first query: triton cuda_utils.so undefined symbol cuModuleGetFunction (libcuda not linkable in singularity); fix = TRITON_LIBCUDA_PATH + fresh TRITON_CACHE_DIR"}
 {"run_id": "E-0032-pool-slurmf", "where": "slurm RTX3090,RTXA5000 (exclude n40)", "gpus": 4, "gpu_ids": [], "gpu_type": "RTX3090/RTXA5000", "log": "logs/pi_E-0032-pool-slurmf-<jobid>.out", "cmd": "pool_sl.sh pool_slurm.jobs 0,1,2,3 10950 1 8 (collection, 70 of 150 jobs; 2 clients/GPU)", "code_rev": "uncommitted", "status": "running"}
 {"run_id": "E-0032-pool-slurmf", "event": "submitted", "job_id": "1764386", "host": "gsai-login-2"}
+{"run_id": "E-0032-pool-slurmf", "status": "done", "rc": 0, "end": 1797090239}
+{"run_id": "E-0032-rec-g09", "where": "gs09 GPUs 0,1,2,3,4,5,6,7", "gpus": 8, "gpu_ids": [0, 1, 2, 3, 4, 5, 6, 7], "gpu_type": "?", "log": "/SSD/dl_imp_vla/work/E-0032/E-0032-rec-g09.log", "cmd": "bash /SSD/dl_imp_vla/work/E-0032/code/pool.sh /SSD/dl_imp_vla/work/E-0032/rec_g09.jobs 0,1,2,3,4,5,6,7 10950 1 16", "code_rev": "uncommitted", "status": "running"}
+{"run_id": "E-0032-rec-g09", "event": "submitted", "host": "gs09", "pid": 396984, "note": "recovery replays, 2/3 of the eligible failures; end line in work/E-0032/E-0032-rec-g09.end on gs09"}
+{"run_id": "E-0032-rec-slurm", "where": "slurm RTX3090,RTXA5000", "gpus": 4, "gpu_ids": [], "gpu_type": "RTX3090/RTXA5000", "log": "logs/pi_E-0032-rec-slurm-1765123.out", "cmd": "bash /SSD/dl_imp_vla/work/E-0032/pool_sl.sh /SSD/dl_imp_vla/work/E-0032/rec_plan.jobs 0,1,2,3 10950 1 8", "code_rev": "uncommitted", "status": "running"}
+{"run_id": "E-0032-rec-slurm", "event": "submitted", "job_id": "1765123", "host": "gsai-login-2"}
+{"run_id": "E-0032-rec-g09", "status": "failed", "rc": 3, "start": 1797090266, "end": 1797091166}
