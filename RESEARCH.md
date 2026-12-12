@@ -10,7 +10,7 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 - 02:00 E-0032: chain3 helper (gs09 replays on 8 GPUs, then train C/R, eval 105 panel; results/recovery_yield.md). Causes of chain2 failure: teacher OOM on GPU 6-7 (other processes), missing feat npy + train_arm.sh bugs. E-0035 exec_2 shares gs09 4-7 (OOM risk; Slurm idle).
 - Running (D-013..17):
   - E-0031 round 1 done: board 97.8 -> 10.9 s/episode (8 parallel sim clients + lazy render + threaded Pi server, rt_gate/*31*), Pi noise seeded, sim determinism 20/20; Pi head 32 -> 27 ms unexplained (1-step delay share 0.70 -> 0.93): every board comparison runs all arms on one chain. Round 2 (exec_2): head-time cause, GPU EGL render, persistent env.
-- Sim-first (D-017); ad-hoc short board checks allowed when they speed iteration (D-018). Idle by choice: gs09 0-7, Slurm 0/4. Batch 7 (scouts/261212-1745-G4b7, T-2): K1 projection vs paraphrase training: REJECT strong x2 -> re-gate 2 REJECT -> batch 7 closed, 0 adopted. Batch 8 (LIBERO-10 / moving) 0 candidates (TILDE answers on-policy distillation). Batches 1-8 dry -> Q-006 answered by G-5/G-6.
+- Sim-first (D-017); ad-hoc short board checks allowed when they speed iteration (D-018). Scout batches 1-8 adopted nothing (Q-006 answered by G-5/G-6).
 - Kit 0c8db77 (12-13 02:20). Codex window resets 12-19.
 - Storage: /data-store1 user quota 1.89 of 2.0 TB (90%) at 13:30; ours 133 GB; rest other projects -> user decides.
 - Open decisions: Q-007 E-0032 GPU-h ~44 vs cap 12, Q-002 E-0005/E-0009 audited?, Q-003 publish kit code in the public repo, Q-004 confirm theses + CHARTER 2b / Contributions.

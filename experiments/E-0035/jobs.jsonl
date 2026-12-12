@@ -1,3 +1,5 @@
 {"run_id": "E-0035-setup", "note": "project track; user go 01:45 (\"뭘 기다리는데\")"}
 {"run_id": "E-0035-smoke1", "where": "gs09 dlimp", "gpus": 4, "gpu_ids": "4,5,6,7", "gpu_type": "RTX 3090", "log": "/SSD/dl_imp_vla/work/E-0035/out/smoke.log (gs09)", "cmd": "code/smoke.sh", "status": "running", "host": "gs09"}
 {"run_id": "E-0035-smoke1", "event": "submitted", "host": "gs09", "note": "detached docker exec; end = EXIT line in log"}
+{"run_id": "E-0035-smoke2", "where": "gs09 dlimp", "gpus": 4, "gpu_ids": "4,5,6,7", "gpu_type": "RTX 3090", "log": "/SSD/dl_imp_vla/work/E-0035/out/smoke2.log (gs09)", "cmd": "code/smoke.sh", "status": "running", "host": "gs09"}
+{"run_id": "E-0035-smoke2", "event": "submitted", "host": "gs09", "note": "detached docker exec; end = EXIT line in log"}
