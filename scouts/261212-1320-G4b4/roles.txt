@@ -1,0 +1,11 @@
+claude=literature codex=observations | areas: distill, on-policy, LIBERO-PRO, Robot-init
+Request: R: G-4, batch 4 (user 2026-12-12 gap analysis; resume approved D-013..15; gs09 0-7 and Slurm 4 idle, waiting for gated work). Batches 1-3 adopted nothing; do not re-propose: batch 1 K1 stage-cue vs DAgger, K2 grasp tied to training slot; batch 2 Robot-init controller feasibility; batch 3 K1 board-distribution delay training (rejected: a generic overrun-trained checkpoint can tie it), K2 filtered teacher counterfactuals (ECT transformed replay dominates).
+Rows (rotated toward the distillation row and harder benchmarks, which batches 1-3 left uncovered):
+- D · Distillation row (process/frontier.md section 2: FastOPD / MT-OPD on-policy distillation with teacher velocity; VLA-AD; teacher-rollout BC) · open: whether a distilled <=20M student inherits the teacher's per-family Plus / PRO robustness profile; distillation that targets an int8 NPU encoder.
+- H · Harder benchmarks (LIBERO-PRO; RageVLA PRO 0.72 at 0.21B; Ash-Libero 58.1 on Jetson) · open: no LIBERO-PRO / Plus success measured on a CPU/NPU board with energy; PRO Position+Task cells near zero for pi0.5.
+Audited inputs (2026-12-12):
+1. E-0029 PROMOTE: paraphrase-trained head (method in use) on board 187/210 vs BCall 172/210 (+7.14 [+2.86,+11.90]); only Language resolved; failures moved from post-lift (33->15) to pre-lift (5->8); Robot-init hardest for both heads (21 vs 20 /30).
+2. E-0027 HOLD: pi0.5 solves 5 of BCall's 8 board Robot-init failures (student-side distillation gap on those scenes), shares 3; teacher nominal failure 39% [14,58].
+3. E-0021 PROMOTE: pi0.5 beats BCall on crossed-Object named first lift +17 pp [+4,+33]; student-side grounding gap.
+4. E-0020 HOLD: name influence on the student's command decays after motion starts; the expert reference also fails on moving states.
+Wanted: principled methods (not heuristics) with a mechanism, testable first on the idle GPUs (training / sim screen, <=12 GPU-h per question), board as the decisive step; beat the strongest eligible recipe at matched cost.

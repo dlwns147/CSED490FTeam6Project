@@ -1,0 +1,6 @@
+distill, on-policy, LIBERO-PRO, Robot-init: 18 papers, newest 2026-12, 15 searches -> scouts/261212-1320-G4b4/literature.md
+searches +4, refs 5, papers 3 -> map 70 rows
+searches +1, refs 1, papers 1 -> map 71 rows
+searches +4, refs 6, papers 3 -> map 73 rows
+searches +2, refs 1, papers 2 -> map 74 rows
+ended 13:16: codex ok, claude ok; next: python3 scripts/candidates.py scouts/261212-1320-G4b4

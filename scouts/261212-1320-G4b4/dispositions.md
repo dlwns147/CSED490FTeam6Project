@@ -1,0 +1,1 @@
+- 13:20 1 candidate (K1 student-in-the-loop labelling vs offline teacher coverage on LIBERO-10, claude #1); Codex scout gave leads only. Codex gate started.
