@@ -7,3 +7,6 @@
 {"run_id": "E-0038-p1-replay", "status": "done", "rc": 0, "start": 1797113382, "end": 1797113700}
 {"run_id": "E-0038-p1-c", "where": "gs09 sim (GPU EGL gpus 0,1) + Pi5 Hailo board", "gpus": 2, "gpu_ids": "0,1", "gpu_type": "gs09", "log": "gs09:/SSD/dl_imp_vla/work/E-0038/c.log", "cmd": "code/launch_c.sh", "code_rev": "uncommitted", "host": "gs09", "status": "running"}
 {"run_id": "E-0038-p1-c", "status": "done", "rc": 0, "start": 1797113718, "end": 1797114141}
+{"run_id": "E-0038-p2", "where": "gs09 sim (GPU EGL gpus 0,1) + Pi5 Hailo board", "gpus": 2, "gpu_ids": "0,1", "gpu_type": "gs09", "log": "gs09:/SSD/dl_imp_vla/work/E-0038/p2.log", "cmd": "code/launch_p2.sh", "code_rev": "uncommitted", "host": "gs09", "status": "running"}
+{"run_id": "E-0038-p2", "event": "submitted", "host": "gs09", "pid": "docker exec -d dlimp launch_p2.sh"}
+{"run_id": "E-0038-p2", "status": "done", "rc": 0, "start": 1797114369, "end": 1797115431}

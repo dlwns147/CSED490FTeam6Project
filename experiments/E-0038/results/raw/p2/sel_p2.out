@@ -1,0 +1,4 @@
+10 ['between_the_plate_and_the_ramekin', 'from_table_center', 'in_the_top_drawer_of_the_wooden_cabinet', 'next_to_the_cookie_box', 'next_to_the_plate', 'next_to_the_ramekin', 'on_the_cookie_box', 'on_the_ramekin', 'on_the_stove', 'on_the_wooden_cabinet']
+30 Counter({'on_the_ramekin': 3, 'on_the_stove': 3, 'in_the_top_drawer_of_the_wooden_cabinet': 3, 'between_the_plate_and_the_ramekin': 3, 'next_to_the_ramekin': 3, 'on_the_wooden_cabinet': 3, 'next_to_the_cookie_box': 3, 'from_table_center': 3, 'next_to_the_plate': 3, 'on_the_cookie_box': 3})
+chain order [('hef', 1), ('float', 2), ('hef', 2), ('float', 1)]
+repro cell Backg 15 single [['Backg', 205, 'on_the_stove'], ['Light', 2134, 'between_the_plate_and_the_ramekin'], ['Robot', 415, 'in_the_top_drawer_of_the_wooden_cabinet']]

@@ -37,4 +37,5 @@
 - E-0035 · running · E-0035 — Teach the on-board head dynamic placement: pi0.5 labels on moving-receptacle and displaced… · ESTIMAND MISSING
 - E-0036 · abandoned · E-0036 — Execute through a predicted release on moving-receptacle placing (VREgo commitment rule, p… · paired difference in F3 v10 success at 60 s (one env clock), release-commit minus E8, same head, same cells.
 - E-0037 · done · E-0037 — Anatomy of F3 place failures (measurement, no verdict) · ESTIMAND MISSING
-- E-0038 · running · Preregistration — E-0038: feasibility of the scene-level HEF-vs-float effect test (C-0055) · ESTIMAND MISSING
+- E-0038 · done · Preregistration — E-0038: feasibility of the scene-level HEF-vs-float effect test (C-0055) · ESTIMAND MISSING
+- E-0039 · - · Preregistration — E-0039: does the int8 Hailo encoder redistribute which scenes succeed? (C-0055 co… · (question) is V = Var_i[p_HEF(i) - p_float(i)] above 0.04 on 210 fresh LIBERO-Plus Spatial cells for t2_ours_para_t?

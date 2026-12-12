@@ -1,0 +1,137 @@
+# Literature map: quantization, Hailo, int8, calibration, NPU
+
+20 papers (newest 2026-12); showing 20. Ids listed here need not be searched again.
+
+- NeurIPS2026-WS-170031 (2026-12) Same Policy, Different Artifacts: Paired Task Audits for On-Device Neural Control
+  - result: only the calibration states changed on a fixed Hailo-8 path: terminal success 96.6% vs 21.4% over 1,024 paired starts; 7 of 8 FetchReach policies; 70 configurations on Edge TPU / Hailo-8; at opt levels 0-1, 256-row builds equal first-64-row builds
+  - assumption: the deployment instance (artifact plus runtime) is the unit of evidence
+  - endpoint: terminal success and return, simulated FetchReach with the accelerator in the loop
+  - open: visuomotor / manipulation policies; which calibration states help; CNN vs MLP sensitivity
+  - contradicts: arXiv:2611.32718 (CNN chip ≈ float); Go1 quant-control-bench
+- NeurIPS2026-WS:170711 (2026-12) Where Edge VLA Latency Actually Goes
+  - result: 450M VLA: action expert 67% of budget; caching worse than INT8 in 24 of 24 moving conditions; INT4 6.9× INT8 action error
+  - assumption: synthetic motion stimuli
+  - endpoint: action error as a fraction of action std; ms
+  - open: no arXiv id or code; synthetic stimuli
+  - contradicts: VLA-Cache's static-scene assumption in moving scenes
+- arXiv:2612.13120 (2026-12) vla-hip: Real-Time Vision-Language-Action Inference on an AMD APU with HIP Kernels and Reference-Gated Numerics
+  - result: Action cosine was at least 0.9999 where a C++ reference existed, and the authors report matching reference-engine success in simulated closed loops.
+  - assumption: Reference checks and closed-loop evaluation establish parity for the evaluated backends.
+  - endpoint: Reference action agreement and simulated task success for VLA engines on an AMD APU.
+  - open: Whether fidelity checks predict paired head rankings for a compiled INT8 NPU encoder under live dispatch timing.
+- hf:MultiverseComputingCAI/Ash-LIBERO (2026-12) Ash-LIBERO
+  - result: Ash-LIBERO 58.1% PRO and 221 ms Nano profiling; Ash-Droid INT8 7.1 s vs 16.9 s on Pi
+  - assumption: Publisher reruns, distinct checkpoints and timing setups
+  - endpoint: PRO success; board ms or s per decision
+  - open: Paired success and energy under actual board timing
+- arXiv:2611.03103v2 (2026-11) VLALagBench
+  - result: lazy async (start the next call when L of H actions remain, skip L on arrival) lifts release at 0.1 m/s, 200 ms: pi0.5 48.5 -> 81.5, MolmoAct2 57.0 -> 92.0, GR00T N1.7 30 -> 32; gain attributed to removing pauses (same mean staleness as sync); sync pauses cut pi0.5 approach speed by 34%, so the arm falls behind the basket
+  - assumption: failure = staleness x target speed plus pauses; official checkpoints unchanged
+  - endpoint: release/set-down success by latency, speed, mode (MuJoCo, 12.2 cm basket)
+  - open: no input-side intervention (future position / velocity); no retry counts; lag of a low-latency policy not addressed
+- arXiv:2611.32718 (2026-11) Seeing to Drive on a Single Board: Attention-Free Depth for Onboard Robot Navigation
+  - result: chip replay of the attention-free CNN student vs float: Pearson 0.99995 median (5th pct 0.99897); emulator reported -0.41 (false alarm); transformer recalibration plus fine-tuning still left 37% of frames broken; 91% of attention weights below one int8 step
+  - assumption: CNN graphs are int8-benign on Hailo; judge builds by chip replay
+  - endpoint: per-frame depth correlation and AbsRel on the Pi 5 + Hailo-8L
+  - open: no calibration-set ablation; no per-lighting int8 breakdown; no closed-loop control success
+  - contradicts: NeurIPS2026-WS-170031
+- arXiv:2605.24011 (2026-11) ActQuant: Sub-4-bit Action-Guided Backbone Weight-Only Quantization for Vision-Language-Action Models
+  - result: π0.5 85.7% vs QVLA 79.2% at 2.5 backbone bits/weight
+  - assumption: Mixed-precision backbone, higher-precision projector and head
+  - endpoint: Clean LIBERO and physical UR3 success; separate per-token Mac timing
+  - open: Pi end-to-end speed and head quantization
+- arXiv:2611.05093 (2026-11) LoopQ: Fair, Closed-Loop Evaluation of Quantized Vision-Language-Action Models
+  - result: ActQuant at 3 bits lost 5.3 points against its engine's F16 reference on LIBERO-Plus. Same-engine round-to-nearest was 0.5 points higher than ActQuant, p=0.56.
+  - assumption: Matched-engine comparisons and paired shifted tasks reveal losses that clean LIBERO or offline action error can miss.
+  - endpoint: Closed-loop LIBERO and LIBERO-Plus success and batch-one GPU profiling.
+  - open: Whether a matched-engine robustness difference follows encoder arithmetic or the dispatch schedule in a CPU/NPU policy.
+  - contradicts: ["arXiv:2605.24011, on whether specialized bit allocation gives a measurable advantage over plain rounding in LoopQ's matched 3-bit comparison"]
+- arXiv:2611.30178 (2026-11) Quantizing in the Loop: Drift-Aware Ultra-Low-Bit Vision-Language-Action Models
+  - result: LoopQ: on-policy calibration states plus readout-aligned fine-tuning; GR00T N1.7 at 2 bits 60.4% LIBERO-Plus vs 61.8% full precision; π0.5 at 1 bit 80.0%; real Piper arm within one success per task
+  - assumption: calibration states from the quantized policy's own rollouts reduce shift
+  - endpoint: LIBERO-Plus and LIBERO success; Jetson AGX Thor kernels
+  - open: no NPU compiler; the calibration ablation was not visible on the abstract page; no photometric-family breakdown
+- arXiv:2610.34717 (2026-10) VLA-HWBench: Where the Time Goes When VLA Models Run on Edge Hardware
+  - result: 10/19 Jetson and 9/19 AMD reference configurations sustain control rate
+  - assumption: Released models, native chunk sizes, specified backends
+  - endpoint: Observation-to-action latency and action supply
+  - open: No Pi/Hailo hardware
+- arXiv:2610.21522 (2026-10) Multi-Teacher On-Policy Distillation for Flow-Based Vision-Language-Action Models
+  - result: Velocity Loss OPD led joint SFT by 22.55 points, Action Loss OPD by 9.50 and teacher-rollout velocity SFT by 6.4 on LIBERO-40.
+  - assumption: Teacher velocity labels along student flow paths improve transfer from student-visited states.
+  - endpoint: LIBERO-40 task success for the shared student.
+  - open: How much improvement remains when the student's input cannot distinguish states that require different actions.
+  - contradicts: offline BC on teacher rollouts as sufficient
+- arXiv:2611.01011 (2026-10) Leap-VLA
+  - result: LIBERO 95.2 at 1 s cache refresh; 97.1 with soft-nudge
+  - assumption: cache age as input
+  - endpoint: %
+  - open: no hardware or LIBERO-Plus
+- arXiv:2610.41625 (2026-10) RTPolicy: Real-Time (32.9 Hz) Multi-View Visuomotor Policy for Robotic Manipulation on Edge Devices
+  - result: 86.56 ms S100 INT8; physical stack-and-cover 94/88/70% at 10/5/2 Hz
+  - assumption: Three views, four flow steps, asynchronous streaming
+  - endpoint: Board forward time and separately measured physical success
+  - open: Board-specific dynamic success, language and energy
+- arXiv:2609.24274 (2026-09) vla.simd: Efficient CPU Inference for Language-Conditioned Manipulation
+  - result: 81.2 INT8 vs 33.5 FP32 actions/s on Pi after soak; separate GPU LIBERO 76.4%
+  - assumption: 50-action chunks, cached text and passively cooled Pi 5
+  - endpoint: Supply and engine latency; physical success pooled across hosts
+  - open: Pi-only success, energy, long-horizon INT8 and full timing tails
+  - contradicts: SmolVLA docs that say a Pi CPU alone is too slow (different endpoint)
+- arXiv:2609.25376 (2026-09) VLAQuantBench: Closed-Loop Evaluation of Post-Training Quantization for Vision-Language-Action Models
+  - result: Expanding the W4A4 π0.5 head subset raises Spatial success from 7.0% to 70.5%
+  - assumption: Uncalibrated round-to-nearest for this contrast
+  - endpoint: Closed-loop success and fixed-observation numerical replay
+  - open: Native INT4 Pi latency and generalization across models and calibrations
+- arXiv:2608.15002 (2026-08) NPU Offloading of a Frozen Visual Encoder for Robot Policy Training
+  - result: A8W8 NPU encoder: sim ALOHA transfer 91.4-92.9% vs 93.3% GPU; training energy -27.9% per sample, +37.7% time
+  - assumption: frozen 28.8M encoder; same NPU precision in training and eval
+  - endpoint: AlohaTransferCube-v0 success; per-sample training energy (J) and time (ms)
+  - open: confounded factors; board power only; compiler cannot emit per-layer K/V; no real robot, no inference latency
+- arXiv:2604.11572 (2026-04) DA-PTQ
+  - result: claims quantization perturbations at the VL-to-action interface amplify over closed-loop rollouts into kinematic drift; motion-error-driven mixed precision; no numbers in abstract
+  - assumption: drift is systematic, not chaotic
+  - endpoint: unstated in abstract
+  - open: calibration-set sensitivity; NPU deployment; measurement of amplification
+- arXiv:2508.19600 (2026-04) YOLO INT8 robustness with degradation-aware calibration
+  - result: mixed clean-plus-degraded calibration does not consistently beat clean calibration under corruptions; static INT8 TensorRT 1.5-3.3x faster at -3 to -7 mAP50-95
+  - assumption: open-loop detection
+  - endpoint: mAP under corruptions
+  - open: closed-loop control; NPU compilers
+  - contradicts: NeurIPS2026-WS-170031 (calibration states decisive)
+- arXiv:2603.06001 (2026-03) IGAR / ICBench
+  - result: train-free attention recalibration on 30 LIBERO tasks
+  - assumption: attention access
+  - endpoint: %
+  - open: numbers not read
+- arXiv:2512.01031 (2025-12) VLASH: Real-Time VLAs via Future-State-Aware Asynchronous Inference
+  - result: Conditions the next chunk on robot state advanced through queued actions. Combined with action quantization, the authors report 1.5–2.0× faster task completion with minimal accuracy loss.
+  - assumption: Queued actions contain enough information to estimate the robot state at handoff.
+  - endpoint: Robot task completion time and success under asynchronous execution.
+  - open: Does self-motion compensation account for the execution-mode reversal at high target speed?
+
+## Searches already made
+
+- Raspberry Pi 5 Hailo 8L LIBERO pi0.5 distilled board latency LIBERO Plus; December 2026 small VLA distillation Raspberry Pi edge -> No external Hailo-8L outcome at the target decision and energy budget located.
+- robot policy NPU int8 Hailo / edge TPU / Rockchip sim-to-hardware gap 2026 -> no Hailo result; no paired gap
+- VLA policy evaluation nondeterminism rollout outcome flips numerical precision quantization per-episode disagreement -> no paired precision/platform-vs-same-platform flip rates per episode
+- same policy simulation vs embedded hardware int8 NPU closed-loop success discrepancy timing jitter quantization 2026 -> no per-episode decomposition of a hardware-vs-sim gap into chaos / int8 artifact / delay
+- post-training quantization calibration set vision-language-action closed-loop success sensitivity NPU deployment 2026 -> no study measures closed-loop VLA success against the calibration set; no NPU deployment
+- distilling pi0.5 into small policy on-device VLA edge NPU latency LIBERO 2026 arXiv 2611 2612 -> repos only for the SnapFlow and Shallow-π students; the arXiv ids they cite (2604.05656, 2601.20262) were not opened
+- Hailo-8 OR Coral Edge TPU OR NPU robot manipulation policy int8 quantization LIBERO -> no Hailo or Coral policy paper; NPU offload is training-time and sim-only
+- Hailo-8L robot policy Raspberry Pi 5 NPU encoder distilled VLA arXiv -> vla2npu PDF unreadable, so its NPU limits are not verified; no Hailo-specific paper
+- Hailo NPU robot learning policy deployment imitation learning Hailo-8 ACT diffusion policy -> no Hailo robot-policy result
+- December 2026 vision language action Raspberry Pi Jetson Orin Nano Hailo robot policy; LIBERO December 12–13 leaderboard -> Verified timing boundary, execution hardware and benchmark denominator. No matched new board row on Plus or dynamic tasks.
+- TurboVLA CPU LIBERO Raspberry Pi; NanoVLA Jetson Orin Nano robot manipulation; Hailo 8L attention free distillation; phone Snapdragon Coral microcontroller learned robot arm -> Read Pi CPU Tables III–VII and NanoVLA matched chunk comparison. Phone and Coral manipulation endpoints unverified.
+- INT4 vision language action quantization action head VLA LIBERO; token frame caching early exit LIBERO; one step consistency distillation robot policy -> Followed dense, matched-retention, same-size, alternative-quantizer and same-bit-budget comparisons. Native Pi INT4 flow-head success unverified.
+- Hailo-8L compiler emulator versus chip replay, reference-gated VLA closed-loop parity, LoopQ paired robustness -> No retrieved comparison isolates a head-ranking reversal by crossing live Hailo features with dispatch timing.
+- Raspberry Pi Hailo edge VLA manipulation and LIBERO-Plus memory or distillation results newer than the 2026-12-13 frontier refresh -> The refresh-day search found no newer eligible result that resolves either comparison.
+- robot policy quantization control calibration closed loop temporal error systematic perturbation persistent bias versus iid VLA LIBERO action quantization December 2026 -> The calibration and low-bit results leave persistent scene-specific effects under an actual compiled INT8 encoder unresolved.
+- Hailo-8 96.6 21.4 robot calibration states 64 quantization control arxiv -> Could not independently identify the primary record behind literature.md line 18. Its numerical result is excluded from the proposed effect-size calculation.
+- robot policies quantization perturbation per-instance paired seed variance repeatability LIBERO noise flip VLA success reproduction -> No retrieved primary result estimates the independent-repeat covariance of encoder-induced success differences on a Pi deployment.
+- "Same Policy, Different Artifacts" Hailo calibration policy success -> FetchReach only; calibration-state type (expert / policy-visited) not stated; no manipulation or perturbation families; no CNN-vs-attention contrast
+- int8 post-training quantization calibration data distribution shift corruption robustness lighting activation clipping 2026 -> open-loop perception only; no closed-loop policy under perturbation families
+- quantization calibration states closed-loop policy compounding error on-policy calibration data robot int8 2026 -> no study of calibration-state choice for an NPU-compiled visuomotor encoder under distribution shift
+- Hailo-8L OR "Raspberry Pi 5" visuomotor policy manipulation int8 NPU arXiv December 2026 -> still no Hailo robot-policy paper
+- Hailo Dataflow Compiler optimization_level 2 1024 calibration images finetune QFT GPU requirement -> 
+- Hailo Dataflow Compiler optimization level 2 3 quantization-aware fine-tuning bias correction equalization calibration set size 1024 accuracy -> official DFC guide not retrieved; the defaults in the community sources conflict (1,024 / 2,048 / 256); no robustness-under-shift data

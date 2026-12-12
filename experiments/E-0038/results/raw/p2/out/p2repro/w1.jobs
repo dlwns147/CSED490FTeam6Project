@@ -1,0 +1,1 @@
+--policy pi --dauto 0 --suite libero_spatial --v 0 --E 8 --d 2 --mode async --nfe 4 --task 15 --eps 1 --reset-seed 5101 --seed 7101 --init0 40 --dev cuda:0 --trace 1 --out /SSD/dl_imp_vla/work/E-0038/out/p2repro/rep_A2.json

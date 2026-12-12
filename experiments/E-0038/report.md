@@ -42,3 +42,12 @@ status: probed. (a) float x4dn3 encoder (x4dn3_raw.onnx, the HEF build input) ru
 
 ## Cleanup
 Deleted: Pi ~/llm_cost/e38/ (511 MB), Pi pi_policy_server38.py and t2_ours_para_t_pi_full.pt (copies I made), gs09 /SSD/dl_imp_vla/work/E-0038 (6 MB, after pulling), scratchpad copies. Moved replay_A.npy (82 MB) to /data-store1/leesangjun/dl_imp_vla/E-0038/. First failed capture (36 of 42 episodes died at instruction lookup) kept only in results/raw/gs09/out/dumpA_failed1. No process running (Pi servers checked).
+
+## Probe p2 summary (full: results/probes/p2.md)
+status: probed. 120 executions (30 dev cells x 2 independent pairs x HEF/float; seeds and reset seeds varied per pair; same seed twice reproduces exactly, a different client seed or reset seed does not). V_hat = 0.0000 (D nonzero in 3/60, none repeated; 0/30 cells with both D nonzero; bootstrap degenerate). Projected 210-cell half-width 0.007 (V=0) to 0.027 (V=0.04 persistent flips); 1,380 executions = 1.8 board-h (screening chain), 4.6-4.8 h (single-client). Row met: projected interval decides within 12 board-h. Code hash 084da604d1d79901.
+
+## Calls
+- 12-13 · exec_p2: probe p2. New files only inside experiments/E-0038/: code/sel_p2.py gen_p2b.py launch_p2.sh analyze_p2.py repro_p2.py, results/probes/p2.md p2_tables.md p2_repro.txt, results/raw/p2/, results/outputs_p2.jsonl, jobs.jsonl lines (E-0038-p2), report.md. Nothing outside the experiment folder. Pi: re-copied x4dn3_raw.onnx (D-019), removed at the end.
+
+## Cleanup (p2)
+Deleted Pi ~/llm_cost/e38 (36 MB), pi_policy_server38.py, head copy, server logs; gs09 work/E-0038 (after pull). Left: results/raw/p2 (7.6 MB) as the record.

@@ -1,0 +1,3 @@
+START 1797114369 46b9340cfd1f GPUS=0,1
+sha256sum: /home/team6/llm_cost/e38/x4dn3_raw.onnx: No such file or directory
+EXIT 0 1797115431
