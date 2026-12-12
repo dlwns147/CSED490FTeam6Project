@@ -3,3 +3,4 @@
 - 13:55 repair 1: recipe contest (A offline, D DART, V velocity OPD, B PAD) at matched teacher compute; capacity claim dropped -> re-gate 1.
 - 14:08 re-gate 1: REJECT strong (V must use student-driven states; screening to one rival lets B pass while D or V is better on board) -> repair 2 (last).
 - 14:23 repair 2 (B, V, A all on board; V student-driven; DART dropped) -> re-gate 2.
+- 14:38 re-gate 2: REJECT strong (artifact-defense: affine-bridge velocity targets, unshared observations, selection before comparison). Two repairs used -> not adopted. Batch 4 closes 0 adopted. Gate's open line (matched-compute recipe choice for this head vs plain BC) carried as a PI candidate into batch 5.

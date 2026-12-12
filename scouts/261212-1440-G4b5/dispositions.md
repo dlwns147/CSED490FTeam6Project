@@ -1,0 +1,1 @@
+- 14:45 PI-only batch (free lanes): PI-1 recipe choice (batch 4 open line), PI-2 Robot-init recoverability at onset (batch 4 Codex lead). Codex gate started.

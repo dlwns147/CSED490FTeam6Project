@@ -5,7 +5,7 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 ## Now
 - Method in use: paraphrase-trained head t2_ours_para_t on BCall's 9.5M int8 x4dn3 Hailo-8L encoder (E-0029 PROMOTE 12-12; board 187/210 vs BCall 172/210).
 - Running (user go 12-12, D-013..15: gs09 first, Slurm RTX3090+A5000 <= 4; machine call slots are shared and often full):
-  - G-4 batch 3 closed 0 adopted. Batch 4 (scouts/261212-1320-G4b4) K1 distillation recipe contest (PAD vs student-driven velocity OPD vs offline, board L10): gate REJECT strong x2, repair 2 -> re-gate 2 running (helper G4b4/regate2 -> regate_2.md); REJECT -> 0 adopted. E-0025 ~42 of 180 eps at 14:23.
+  - G-4 batches 3 and 4 closed 0 adopted (batch 4 K1 rejected after 2 repairs, artifact-defense). Batch 5 (scouts/261212-1440-G4b5, PI-only): PI-1 matched-compute recipe choice on board L10, PI-2 Robot-init recoverability at onset; Codex gate running (helper G4b5/gatecx).
   - E-0025 board RUNNING since 13:10 on gs09 (chain rt/g380.sh, host pid 3025888, done file rt/g380.done, ~4-6 h): end -> bash experiments/E-0025/code/finalize.sh, audit, close.
   - E-0020 CLOSED HOLD (see Recent). gs09 0-5 free.
   - E-0027 CLOSED HOLD (see Recent). gs09 0-7 free.
