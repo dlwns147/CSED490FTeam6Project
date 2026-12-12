@@ -12,6 +12,7 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 - Idle by choice: gs09 0-7, Slurm 0/4 until batch 3 yields gated work.
 - Setup done 12-12 07:06: gs09 and Slurm hold identical assets (process/sites.md); stage tars and gs11 fat image removed.
 - Kit 39a5eb1 (12-12 06:25). Codex window reset 12-12 13:02 (0%, next reset 12-19).
+- Storage: /data-store1 user quota 1.89 of 2.0 TB (90%, account-wide incl. other projects) at 13:30; our dl_imp_vla share being measured; reported to the user.
 - Open decisions: Q-002 E-0005/E-0009 audited?, Q-003 publish kit code in the public repo, Q-004 confirm theses + CHARTER 2b / Contributions.
 
 ## Standing
