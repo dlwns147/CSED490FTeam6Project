@@ -1,0 +1,1199 @@
+{
+ "pool_frames": 129398,
+ "pool_files": 150,
+ "teacher_queries_recovery": 13837,
+ "common_frames": 115561,
+ "C_extra_frames": 13837,
+ "C_total_labels": 129398,
+ "R_total_labels": 119356,
+ "R_recovery_frames_accepted": 3795,
+ "recovery_attempts": 39,
+ "recovery_successes": 17,
+ "tasks_with_accepted": 15,
+ "per_task": {
+  "0": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 2262,
+   "C_extra": 0
+  },
+  "1": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 2546,
+   "C_extra": 0
+  },
+  "2": {
+   "attempts": 2,
+   "successes": 2,
+   "rec_queries": 395,
+   "rec_frames_kept": 395,
+   "common": 4085,
+   "C_extra": 0
+  },
+  "3": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 2349,
+   "C_extra": 0
+  },
+  "4": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 3131,
+   "C_extra": 0
+  },
+  "5": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 1196,
+   "C_extra": 1181
+  },
+  "6": {
+   "attempts": 1,
+   "successes": 1,
+   "rec_queries": 195,
+   "rec_frames_kept": 195,
+   "common": 456,
+   "C_extra": 2865
+  },
+  "7": {
+   "attempts": 1,
+   "successes": 1,
+   "rec_queries": 188,
+   "rec_frames_kept": 188,
+   "common": 0,
+   "C_extra": 3737
+  },
+  "8": {
+   "attempts": 2,
+   "successes": 2,
+   "rec_queries": 399,
+   "rec_frames_kept": 399,
+   "common": 0,
+   "C_extra": 3796
+  },
+  "9": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 0,
+   "C_extra": 2258
+  },
+  "16": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 481,
+   "C_extra": 0
+  },
+  "22": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 440,
+   "C_extra": 0
+  },
+  "34": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 727,
+   "C_extra": 0
+  },
+  "38": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 737,
+   "C_extra": 0
+  },
+  "46": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 729,
+   "C_extra": 0
+  },
+  "50": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 732,
+   "C_extra": 0
+  },
+  "54": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 463,
+   "C_extra": 0
+  },
+  "62": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 425,
+   "C_extra": 0
+  },
+  "68": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 572,
+   "C_extra": 0
+  },
+  "70": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 513,
+   "C_extra": 0
+  },
+  "76": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 441,
+   "C_extra": 0
+  },
+  "82": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 771,
+   "C_extra": 0
+  },
+  "92": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 542,
+   "C_extra": 0
+  },
+  "106": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 838,
+   "C_extra": 0
+  },
+  "114": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 753,
+   "C_extra": 0
+  },
+  "116": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 758,
+   "C_extra": 0
+  },
+  "122": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 977,
+   "C_extra": 0
+  },
+  "124": {
+   "attempts": 1,
+   "successes": 1,
+   "rec_queries": 347,
+   "rec_frames_kept": 347,
+   "common": 1044,
+   "C_extra": 0
+  },
+  "126": {
+   "attempts": 1,
+   "successes": 1,
+   "rec_queries": 352,
+   "rec_frames_kept": 352,
+   "common": 1044,
+   "C_extra": 0
+  },
+  "132": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 923,
+   "C_extra": 0
+  },
+  "136": {
+   "attempts": 1,
+   "successes": 1,
+   "rec_queries": 282,
+   "rec_frames_kept": 282,
+   "common": 1044,
+   "C_extra": 0
+  },
+  "138": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 492,
+   "C_extra": 0
+  },
+  "140": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 486,
+   "C_extra": 0
+  },
+  "150": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 779,
+   "C_extra": 0
+  },
+  "154": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 541,
+   "C_extra": 0
+  },
+  "170": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 519,
+   "C_extra": 0
+  },
+  "172": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 621,
+   "C_extra": 0
+  },
+  "180": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 536,
+   "C_extra": 0
+  },
+  "200": {
+   "attempts": 1,
+   "successes": 1,
+   "rec_queries": 204,
+   "rec_frames_kept": 204,
+   "common": 1044,
+   "C_extra": 0
+  },
+  "210": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 747,
+   "C_extra": 0
+  },
+  "228": {
+   "attempts": 1,
+   "successes": 1,
+   "rec_queries": 217,
+   "rec_frames_kept": 217,
+   "common": 1044,
+   "C_extra": 0
+  },
+  "246": {
+   "attempts": 1,
+   "successes": 1,
+   "rec_queries": 253,
+   "rec_frames_kept": 253,
+   "common": 1044,
+   "C_extra": 0
+  },
+  "250": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 747,
+   "C_extra": 0
+  },
+  "256": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 792,
+   "C_extra": 0
+  },
+  "260": {
+   "attempts": 1,
+   "successes": 1,
+   "rec_queries": 182,
+   "rec_frames_kept": 182,
+   "common": 1044,
+   "C_extra": 0
+  },
+  "264": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 646,
+   "C_extra": 0
+  },
+  "282": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 321,
+   "C_extra": 0
+  },
+  "284": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 689,
+   "C_extra": 0
+  },
+  "292": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 516,
+   "C_extra": 0
+  },
+  "298": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 772,
+   "C_extra": 0
+  },
+  "304": {
+   "attempts": 1,
+   "successes": 0,
+   "rec_queries": 471,
+   "rec_frames_kept": 0,
+   "common": 1044,
+   "C_extra": 0
+  },
+  "312": {
+   "attempts": 1,
+   "successes": 0,
+   "rec_queries": 439,
+   "rec_frames_kept": 0,
+   "common": 1044,
+   "C_extra": 0
+  },
+  "320": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 1044,
+   "C_extra": 0
+  },
+  "332": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 477,
+   "C_extra": 0
+  },
+  "340": {
+   "attempts": 1,
+   "successes": 0,
+   "rec_queries": 455,
+   "rec_frames_kept": 0,
+   "common": 1044,
+   "C_extra": 0
+  },
+  "350": {
+   "attempts": 1,
+   "successes": 0,
+   "rec_queries": 503,
+   "rec_frames_kept": 0,
+   "common": 1044,
+   "C_extra": 0
+  },
+  "368": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 464,
+   "C_extra": 0
+  },
+  "374": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 474,
+   "C_extra": 0
+  },
+  "382": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 449,
+   "C_extra": 0
+  },
+  "384": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 437,
+   "C_extra": 0
+  },
+  "424": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 423,
+   "C_extra": 0
+  },
+  "426": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 446,
+   "C_extra": 0
+  },
+  "442": {
+   "attempts": 1,
+   "successes": 0,
+   "rec_queries": 143,
+   "rec_frames_kept": 0,
+   "common": 1044,
+   "C_extra": 0
+  },
+  "444": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 456,
+   "C_extra": 0
+  },
+  "446": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 560,
+   "C_extra": 0
+  },
+  "452": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 426,
+   "C_extra": 0
+  },
+  "484": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 465,
+   "C_extra": 0
+  },
+  "492": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 328,
+   "C_extra": 0
+  },
+  "496": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 346,
+   "C_extra": 0
+  },
+  "504": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 339,
+   "C_extra": 0
+  },
+  "516": {
+   "attempts": 1,
+   "successes": 1,
+   "rec_queries": 153,
+   "rec_frames_kept": 153,
+   "common": 1044,
+   "C_extra": 0
+  },
+  "518": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 701,
+   "C_extra": 0
+  },
+  "520": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 1026,
+   "C_extra": 0
+  },
+  "536": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 538,
+   "C_extra": 0
+  },
+  "542": {
+   "attempts": 1,
+   "successes": 1,
+   "rec_queries": 295,
+   "rec_frames_kept": 295,
+   "common": 880,
+   "C_extra": 0
+  },
+  "558": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 974,
+   "C_extra": 0
+  },
+  "570": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 468,
+   "C_extra": 0
+  },
+  "576": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 464,
+   "C_extra": 0
+  },
+  "580": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 475,
+   "C_extra": 0
+  },
+  "584": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 492,
+   "C_extra": 0
+  },
+  "612": {
+   "attempts": 1,
+   "successes": 0,
+   "rec_queries": 447,
+   "rec_frames_kept": 0,
+   "common": 1044,
+   "C_extra": 0
+  },
+  "614": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 936,
+   "C_extra": 0
+  },
+  "640": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 487,
+   "C_extra": 0
+  },
+  "644": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 480,
+   "C_extra": 0
+  },
+  "660": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 495,
+   "C_extra": 0
+  },
+  "664": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 492,
+   "C_extra": 0
+  },
+  "666": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 535,
+   "C_extra": 0
+  },
+  "678": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 530,
+   "C_extra": 0
+  },
+  "692": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 679,
+   "C_extra": 0
+  },
+  "694": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 596,
+   "C_extra": 0
+  },
+  "698": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 525,
+   "C_extra": 0
+  },
+  "714": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 517,
+   "C_extra": 0
+  },
+  "726": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 531,
+   "C_extra": 0
+  },
+  "732": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 769,
+   "C_extra": 0
+  },
+  "742": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 512,
+   "C_extra": 0
+  },
+  "776": {
+   "attempts": 1,
+   "successes": 0,
+   "rec_queries": 495,
+   "rec_frames_kept": 0,
+   "common": 1044,
+   "C_extra": 0
+  },
+  "778": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 1044,
+   "C_extra": 0
+  },
+  "788": {
+   "attempts": 1,
+   "successes": 1,
+   "rec_queries": 123,
+   "rec_frames_kept": 123,
+   "common": 1044,
+   "C_extra": 0
+  },
+  "820": {
+   "attempts": 1,
+   "successes": 0,
+   "rec_queries": 343,
+   "rec_frames_kept": 0,
+   "common": 1044,
+   "C_extra": 0
+  },
+  "826": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 1044,
+   "C_extra": 0
+  },
+  "840": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 833,
+   "C_extra": 0
+  },
+  "858": {
+   "attempts": 1,
+   "successes": 0,
+   "rec_queries": 503,
+   "rec_frames_kept": 0,
+   "common": 1044,
+   "C_extra": 0
+  },
+  "872": {
+   "attempts": 1,
+   "successes": 0,
+   "rec_queries": 495,
+   "rec_frames_kept": 0,
+   "common": 1044,
+   "C_extra": 0
+  },
+  "880": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 1044,
+   "C_extra": 0
+  },
+  "884": {
+   "attempts": 1,
+   "successes": 0,
+   "rec_queries": 479,
+   "rec_frames_kept": 0,
+   "common": 1044,
+   "C_extra": 0
+  },
+  "886": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 687,
+   "C_extra": 0
+  },
+  "906": {
+   "attempts": 1,
+   "successes": 0,
+   "rec_queries": 471,
+   "rec_frames_kept": 0,
+   "common": 1044,
+   "C_extra": 0
+  },
+  "908": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 1044,
+   "C_extra": 0
+  },
+  "910": {
+   "attempts": 1,
+   "successes": 0,
+   "rec_queries": 479,
+   "rec_frames_kept": 0,
+   "common": 1044,
+   "C_extra": 0
+  },
+  "914": {
+   "attempts": 1,
+   "successes": 0,
+   "rec_queries": 471,
+   "rec_frames_kept": 0,
+   "common": 1044,
+   "C_extra": 0
+  },
+  "916": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 1044,
+   "C_extra": 0
+  },
+  "936": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 574,
+   "C_extra": 0
+  },
+  "940": {
+   "attempts": 1,
+   "successes": 0,
+   "rec_queries": 495,
+   "rec_frames_kept": 0,
+   "common": 1044,
+   "C_extra": 0
+  },
+  "944": {
+   "attempts": 1,
+   "successes": 0,
+   "rec_queries": 503,
+   "rec_frames_kept": 0,
+   "common": 1044,
+   "C_extra": 0
+  },
+  "948": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 1044,
+   "C_extra": 0
+  },
+  "952": {
+   "attempts": 1,
+   "successes": 0,
+   "rec_queries": 495,
+   "rec_frames_kept": 0,
+   "common": 1044,
+   "C_extra": 0
+  },
+  "954": {
+   "attempts": 1,
+   "successes": 0,
+   "rec_queries": 495,
+   "rec_frames_kept": 0,
+   "common": 1044,
+   "C_extra": 0
+  },
+  "960": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 1044,
+   "C_extra": 0
+  },
+  "962": {
+   "attempts": 1,
+   "successes": 0,
+   "rec_queries": 495,
+   "rec_frames_kept": 0,
+   "common": 1044,
+   "C_extra": 0
+  },
+  "978": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 482,
+   "C_extra": 0
+  },
+  "988": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 896,
+   "C_extra": 0
+  },
+  "1002": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 504,
+   "C_extra": 0
+  },
+  "1016": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 453,
+   "C_extra": 0
+  },
+  "1024": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 1044,
+   "C_extra": 0
+  },
+  "1040": {
+   "attempts": 1,
+   "successes": 0,
+   "rec_queries": 423,
+   "rec_frames_kept": 0,
+   "common": 1044,
+   "C_extra": 0
+  },
+  "1082": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 484,
+   "C_extra": 0
+  },
+  "1094": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 495,
+   "C_extra": 0
+  },
+  "1096": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 1044,
+   "C_extra": 0
+  },
+  "1104": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 527,
+   "C_extra": 0
+  },
+  "1110": {
+   "attempts": 1,
+   "successes": 0,
+   "rec_queries": 471,
+   "rec_frames_kept": 0,
+   "common": 1044,
+   "C_extra": 0
+  },
+  "1116": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 577,
+   "C_extra": 0
+  },
+  "1124": {
+   "attempts": 1,
+   "successes": 0,
+   "rec_queries": 471,
+   "rec_frames_kept": 0,
+   "common": 1044,
+   "C_extra": 0
+  },
+  "1134": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 595,
+   "C_extra": 0
+  },
+  "1154": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 517,
+   "C_extra": 0
+  },
+  "1158": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 534,
+   "C_extra": 0
+  },
+  "1162": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 1044,
+   "C_extra": 0
+  },
+  "1180": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 440,
+   "C_extra": 0
+  },
+  "1186": {
+   "attempts": 1,
+   "successes": 1,
+   "rec_queries": 210,
+   "rec_frames_kept": 210,
+   "common": 752,
+   "C_extra": 0
+  },
+  "1196": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 447,
+   "C_extra": 0
+  },
+  "1198": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 746,
+   "C_extra": 0
+  },
+  "1238": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 427,
+   "C_extra": 0
+  },
+  "1240": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 513,
+   "C_extra": 0
+  },
+  "1246": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 428,
+   "C_extra": 0
+  },
+  "1256": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 440,
+   "C_extra": 0
+  },
+  "1260": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 446,
+   "C_extra": 0
+  },
+  "1268": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 732,
+   "C_extra": 0
+  },
+  "1286": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 447,
+   "C_extra": 0
+  },
+  "1304": {
+   "attempts": 0,
+   "successes": 0,
+   "rec_queries": 0,
+   "rec_frames_kept": 0,
+   "common": 494,
+   "C_extra": 0
+  }
+ }
+}
