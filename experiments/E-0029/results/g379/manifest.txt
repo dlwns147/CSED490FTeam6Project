@@ -1,0 +1,2 @@
+6ff9e84f2926090eedf26a939f3a56e528e6cd9d1ff642206127f549fa8f18ac local /SSD/dl_imp_vla/handover/part1/t2_ours_para_t_pi_full.pt
+6ff9e84f2926090eedf26a939f3a56e528e6cd9d1ff642206127f549fa8f18ac pi

@@ -5,7 +5,8 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 ## Now
 - Method in use: BCall (9.5M int8 x4dn3 encoder on Hailo-8L + 12M FiLM flow head on Pi CPU); candidate = paraphrase-trained head t2_ours_para_t (E-0019).
 - Running (user go 12-12, D-013..15: gs09 first, Slurm RTX3090+A5000 <= 4; machine call slots are shared and often full):
-  - E-0029 board chain on gs09 (pid 933, done file rt/g379.done; probe prints "end").
+  - E-0029 board run DONE 11:27 (g379.done). exec_1 (sonnet, scoring per prereg rule; pull g379/g339/g378 rows) running -> report.md, metrics.json; then audit, close, then G-4 batch 3 (rows B, C).
+  - E-0025 board next: exec_2 (sonnet) preparing rt/g380.sh (BCall, 2x30 cells x 3 seeds, 180 episodes), no launch -> then launch check (cxl) -> launch.sh.
   - E-0020 CLOSED HOLD (see Recent). gs09 0-5 free.
   - E-0027 CLOSED HOLD (see Recent). gs09 0-7 free.
 - Idle by choice (12-12 09:10): gs09 0-5 and Slurm have no gated GPU work (E-0026/E-0030 are human panels); no filler; batch 3 waits for E-0029.
