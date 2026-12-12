@@ -2,3 +2,4 @@
 - 13:30 Codex gate: K1 REJECT strong (strawman-rival: one student size cannot estimate the capacity interaction; A2 velocity supervision rival; precision vs KILL) -> repair 1.
 - 13:55 repair 1: recipe contest (A offline, D DART, V velocity OPD, B PAD) at matched teacher compute; capacity claim dropped -> re-gate 1.
 - 14:08 re-gate 1: REJECT strong (V must use student-driven states; screening to one rival lets B pass while D or V is better on board) -> repair 2 (last).
+- 14:23 repair 2 (B, V, A all on board; V student-driven; DART dropped) -> re-gate 2.
