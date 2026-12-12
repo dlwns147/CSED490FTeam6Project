@@ -123,3 +123,13 @@ status: running (training C and R running on gs09 GPU 0 / 1 since 02:40; helper 
 **GPU note:** E-0035 holds gs09 GPUs 4-7, so chain4 (edited before any eval started, helper restarted) evaluates C on gs09 GPUs 0-1 and R on GPUs 2-3 (4 clients each), never 4-7. Training uses GPUs 0 and 1.
 Calls: 2026-12-13 call 7 · diagnosed chain3 failures, reran 1 replay, rebuilt sets + yield table, wrote code/chain4.py, started trainings + helper chain4. Files changed: experiments/E-0032/{report.md,jobs.jsonl,code/chain4.py,results/{recovery_yield.md,sets.json,chain4_state.json,chain4_pre.log}}; removed results/chain_FAILED.md (stale).
 Cleanup (call 7): deleted gs09 smoke ckpts t2_E32_smoke_{C,R}.pt and stale train .end files. Left on purpose: running trainings + helper, gs09 work/E-0032, feat/ npz, Slurm SSD work/E-0032 (remove at close).
+
+## Call 8 (2026-12-13 02:58-03:10): what actually ran
+status: running (evals of C and R in progress on gs09; chain4 helper pid 446522 alive, waiting on them)
+- Training finished for both arms: E-0032-train-C / -R rc 0, 8000 iterations each (3.5 min, val L1 0.1137 for C at it 7999), ckpts t2_E32_C.pt / t2_E32_R.pt saved. The "FAILED training failed rc [1, 1]" in process/helpers/E-0032-chain4.log is the stale line from the first chain4 start (stale chain3 .end files, see call 7); the restarted helper does not log it.
+- Evals are real progress, not hung: at 02:58 gs09 had 16 of 105 jsons for C (GPUs 0,1) and 16 for R (GPUs 2,3) after ~15 min, 4 clients each, processes using t2_E32_{C,R}.pt. nvidia-smi 0% is a sample between simulation steps. Projected ~1.5 h more for both. Nothing killed; no dead runs besides the two spurious train lines already noted in jobs.jsonl.
+- GPUs: evals on 0-3 only; E-0035 uses 4-7 and was not touched.
+- Failure handling: chain4 stops with results/chain_FAILED.md on a failed step (training rc, replays missing, pull, analyze). Added code/abort.sh (new file, used by nobody running): kills the E-0032 eval pools by exact pid from jobs.jsonl, writes failed end lines, writes chain_FAILED.md. Not exercised. Not changed: the running chain4 does not itself abort a hung eval pool (it only has the 8 h helper timeout); an eval rc is not checked, missing cells are re-run once and then analyze.py drops them (as registered).
+- Next: when chain4.log shows CHAIN DONE, results/analyze.out holds the decision; if it shows FAILED or no progress, run `bash experiments/E-0032/code/abort.sh "<reason>"`.
+Calls: 2026-12-13 call 8 · inspected state, wrote code/abort.sh, edited report.md. No other files changed.
+Cleanup (call 8): nothing created besides abort.sh; left on purpose: running evals, helper, gs09 work/E-0032, feat npz.
