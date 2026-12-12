@@ -1,0 +1,705 @@
+{
+"rule": "10 tasks x 10 Plus L10 variant ids not in eval panel (105) nor training ids (280); sha256(e0032-board|task|id) rank",
+"cells": [
+{
+"stem": "KITCHEN_SCENE3_turn_on",
+"stem_idx": 0,
+"variant_id": 1579,
+"category": "Sensor Noise",
+"name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it_view_0_0_100_0_0_initstate_0_noise_17"
+},
+{
+"stem": "KITCHEN_SCENE3_turn_on",
+"stem_idx": 0,
+"variant_id": 369,
+"category": "Robot Initial States",
+"name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it_view_0_0_100_0_0_initstate_63"
+},
+{
+"stem": "KITCHEN_SCENE3_turn_on",
+"stem_idx": 0,
+"variant_id": 14,
+"category": "Background Textures",
+"name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it_table_24"
+},
+{
+"stem": "KITCHEN_SCENE3_turn_on",
+"stem_idx": 0,
+"variant_id": 2267,
+"category": "Light Conditions",
+"name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it_light_31"
+},
+{
+"stem": "KITCHEN_SCENE3_turn_on",
+"stem_idx": 0,
+"variant_id": 758,
+"category": "Camera Viewpoints",
+"name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it_view_33_15_100_0_0_initstate_0"
+},
+{
+"stem": "KITCHEN_SCENE3_turn_on",
+"stem_idx": 0,
+"variant_id": 390,
+"category": "Robot Initial States",
+"name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it_view_0_0_100_0_0_initstate_293"
+},
+{
+"stem": "KITCHEN_SCENE3_turn_on",
+"stem_idx": 0,
+"variant_id": 739,
+"category": "Camera Viewpoints",
+"name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it_view_0_0_126_0_0_initstate_0"
+},
+{
+"stem": "KITCHEN_SCENE3_turn_on",
+"stem_idx": 0,
+"variant_id": 1566,
+"category": "Sensor Noise",
+"name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it_view_0_0_100_0_0_initstate_0_noise_2"
+},
+{
+"stem": "KITCHEN_SCENE3_turn_on",
+"stem_idx": 0,
+"variant_id": 747,
+"category": "Camera Viewpoints",
+"name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it_view_0_0_100_6_8_initstate_0"
+},
+{
+"stem": "KITCHEN_SCENE3_turn_on",
+"stem_idx": 0,
+"variant_id": 2272,
+"category": "Light Conditions",
+"name": "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it_light_38"
+},
+{
+"stem": "KITCHEN_SCENE4_put_the_black_bowl",
+"stem_idx": 1,
+"variant_id": 1633,
+"category": "Sensor Noise",
+"name": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_view_0_0_100_0_0_initstate_0_noise_22"
+},
+{
+"stem": "KITCHEN_SCENE4_put_the_black_bowl",
+"stem_idx": 1,
+"variant_id": 52,
+"category": "Background Textures",
+"name": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_table_3"
+},
+{
+"stem": "KITCHEN_SCENE4_put_the_black_bowl",
+"stem_idx": 1,
+"variant_id": 64,
+"category": "Background Textures",
+"name": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_tb_17"
+},
+{
+"stem": "KITCHEN_SCENE4_put_the_black_bowl",
+"stem_idx": 1,
+"variant_id": 1619,
+"category": "Sensor Noise",
+"name": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_view_0_0_100_0_0_initstate_0_noise_7"
+},
+{
+"stem": "KITCHEN_SCENE4_put_the_black_bowl",
+"stem_idx": 1,
+"variant_id": 2306,
+"category": "Light Conditions",
+"name": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_light_28"
+},
+{
+"stem": "KITCHEN_SCENE4_put_the_black_bowl",
+"stem_idx": 1,
+"variant_id": 63,
+"category": "Background Textures",
+"name": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_tb_16"
+},
+{
+"stem": "KITCHEN_SCENE4_put_the_black_bowl",
+"stem_idx": 1,
+"variant_id": 1655,
+"category": "Sensor Noise",
+"name": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_view_0_0_100_0_0_initstate_0_noise_45"
+},
+{
+"stem": "KITCHEN_SCENE4_put_the_black_bowl",
+"stem_idx": 1,
+"variant_id": 1981,
+"category": "Objects Layout",
+"name": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_level5_sample3"
+},
+{
+"stem": "KITCHEN_SCENE4_put_the_black_bowl",
+"stem_idx": 1,
+"variant_id": 57,
+"category": "Background Textures",
+"name": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_tb_10"
+},
+{
+"stem": "KITCHEN_SCENE4_put_the_black_bowl",
+"stem_idx": 1,
+"variant_id": 1222,
+"category": "Language Instructions",
+"name": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_language_16_view_0_0_100_0_0_initstate_0"
+},
+{
+"stem": "KITCHEN_SCENE6_put_the_yellow",
+"stem_idx": 2,
+"variant_id": 2002,
+"category": "Objects Layout",
+"name": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it_add_9"
+},
+{
+"stem": "KITCHEN_SCENE6_put_the_yellow",
+"stem_idx": 2,
+"variant_id": 2013,
+"category": "Objects Layout",
+"name": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it_level3_sample4"
+},
+{
+"stem": "KITCHEN_SCENE6_put_the_yellow",
+"stem_idx": 2,
+"variant_id": 677,
+"category": "Robot Initial States",
+"name": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it_view_0_0_100_0_0_initstate_460"
+},
+{
+"stem": "KITCHEN_SCENE6_put_the_yellow",
+"stem_idx": 2,
+"variant_id": 83,
+"category": "Background Textures",
+"name": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it_table_2"
+},
+{
+"stem": "KITCHEN_SCENE6_put_the_yellow",
+"stem_idx": 2,
+"variant_id": 2006,
+"category": "Objects Layout",
+"name": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it_level1_sample4"
+},
+{
+"stem": "KITCHEN_SCENE6_put_the_yellow",
+"stem_idx": 2,
+"variant_id": 1893,
+"category": "Sensor Noise",
+"name": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it_view_0_0_100_0_0_initstate_0_noise_10"
+},
+{
+"stem": "KITCHEN_SCENE6_put_the_yellow",
+"stem_idx": 2,
+"variant_id": 658,
+"category": "Robot Initial States",
+"name": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it_view_0_0_100_0_0_initstate_260"
+},
+{
+"stem": "KITCHEN_SCENE6_put_the_yellow",
+"stem_idx": 2,
+"variant_id": 2367,
+"category": "Light Conditions",
+"name": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it_light_46"
+},
+{
+"stem": "KITCHEN_SCENE6_put_the_yellow",
+"stem_idx": 2,
+"variant_id": 647,
+"category": "Robot Initial States",
+"name": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it_view_0_0_100_0_0_initstate_100"
+},
+{
+"stem": "KITCHEN_SCENE6_put_the_yellow",
+"stem_idx": 2,
+"variant_id": 642,
+"category": "Robot Initial States",
+"name": "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it_view_0_0_100_0_0_initstate_30"
+},
+{
+"stem": "KITCHEN_SCENE8_put_both",
+"stem_idx": 3,
+"variant_id": 1431,
+"category": "Language Instructions",
+"name": "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove_language_32_view_0_0_100_0_0_initstate_0"
+},
+{
+"stem": "KITCHEN_SCENE8_put_both",
+"stem_idx": 3,
+"variant_id": 1417,
+"category": "Language Instructions",
+"name": "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove_language_9_view_0_0_100_0_0_initstate_0"
+},
+{
+"stem": "KITCHEN_SCENE8_put_both",
+"stem_idx": 3,
+"variant_id": 2031,
+"category": "Objects Layout",
+"name": "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove_add_27"
+},
+{
+"stem": "KITCHEN_SCENE8_put_both",
+"stem_idx": 3,
+"variant_id": 135,
+"category": "Background Textures",
+"name": "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove_tb_3"
+},
+{
+"stem": "KITCHEN_SCENE8_put_both",
+"stem_idx": 3,
+"variant_id": 1018,
+"category": "Camera Viewpoints",
+"name": "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove_view_0_0_181_0_0_initstate_0"
+},
+{
+"stem": "KITCHEN_SCENE8_put_both",
+"stem_idx": 3,
+"variant_id": 620,
+"category": "Robot Initial States",
+"name": "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove_view_0_0_100_0_0_initstate_299"
+},
+{
+"stem": "KITCHEN_SCENE8_put_both",
+"stem_idx": 3,
+"variant_id": 2024,
+"category": "Objects Layout",
+"name": "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove_add_19"
+},
+{
+"stem": "KITCHEN_SCENE8_put_both",
+"stem_idx": 3,
+"variant_id": 632,
+"category": "Robot Initial States",
+"name": "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove_view_0_0_100_0_0_initstate_429"
+},
+{
+"stem": "KITCHEN_SCENE8_put_both",
+"stem_idx": 3,
+"variant_id": 1027,
+"category": "Camera Viewpoints",
+"name": "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove_view_0_0_100_356_4_initstate_0"
+},
+{
+"stem": "KITCHEN_SCENE8_put_both",
+"stem_idx": 3,
+"variant_id": 1883,
+"category": "Sensor Noise",
+"name": "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove_view_0_0_100_0_0_initstate_0_noise_50"
+},
+{
+"stem": "LIVING_ROOM_SCENE1_put_both",
+"stem_idx": 4,
+"variant_id": 1405,
+"category": "Language Instructions",
+"name": "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket_language_43_view_0_0_100_0_0_initstate_0"
+},
+{
+"stem": "LIVING_ROOM_SCENE1_put_both",
+"stem_idx": 4,
+"variant_id": 2058,
+"category": "Objects Layout",
+"name": "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket_level5_sample4"
+},
+{
+"stem": "LIVING_ROOM_SCENE1_put_both",
+"stem_idx": 4,
+"variant_id": 583,
+"category": "Robot Initial States",
+"name": "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket_view_0_0_100_0_0_initstate_258"
+},
+{
+"stem": "LIVING_ROOM_SCENE1_put_both",
+"stem_idx": 4,
+"variant_id": 2047,
+"category": "Objects Layout",
+"name": "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket_add_27"
+},
+{
+"stem": "LIVING_ROOM_SCENE1_put_both",
+"stem_idx": 4,
+"variant_id": 1013,
+"category": "Camera Viewpoints",
+"name": "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket_view_327_15_100_0_0_initstate_0"
+},
+{
+"stem": "LIVING_ROOM_SCENE1_put_both",
+"stem_idx": 4,
+"variant_id": 142,
+"category": "Background Textures",
+"name": "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket_table_3"
+},
+{
+"stem": "LIVING_ROOM_SCENE1_put_both",
+"stem_idx": 4,
+"variant_id": 1008,
+"category": "Camera Viewpoints",
+"name": "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket_view_325_0_100_0_0_initstate_0"
+},
+{
+"stem": "LIVING_ROOM_SCENE1_put_both",
+"stem_idx": 4,
+"variant_id": 2056,
+"category": "Objects Layout",
+"name": "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket_level5_sample2"
+},
+{
+"stem": "LIVING_ROOM_SCENE1_put_both",
+"stem_idx": 4,
+"variant_id": 1017,
+"category": "Camera Viewpoints",
+"name": "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket_view_329_15_100_0_0_initstate_0"
+},
+{
+"stem": "LIVING_ROOM_SCENE1_put_both",
+"stem_idx": 4,
+"variant_id": 1835,
+"category": "Sensor Noise",
+"name": "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket_view_0_0_100_0_0_initstate_0_noise_48"
+},
+{
+"stem": "LIVING_ROOM_SCENE2_put_both_the_alphabet",
+"stem_idx": 5,
+"variant_id": 1119,
+"category": "Language Instructions",
+"name": "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket_language_21_view_0_0_100_0_0_initstate_0"
+},
+{
+"stem": "LIVING_ROOM_SCENE2_put_both_the_alphabet",
+"stem_idx": 5,
+"variant_id": 1499,
+"category": "Sensor Noise",
+"name": "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket_view_0_0_100_0_0_initstate_0_noise_17"
+},
+{
+"stem": "LIVING_ROOM_SCENE2_put_both_the_alphabet",
+"stem_idx": 5,
+"variant_id": 305,
+"category": "Robot Initial States",
+"name": "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket_view_0_0_100_0_0_initstate_241"
+},
+{
+"stem": "LIVING_ROOM_SCENE2_put_both_the_alphabet",
+"stem_idx": 5,
+"variant_id": 682,
+"category": "Camera Viewpoints",
+"name": "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket_view_0_0_100_2_6_initstate_0"
+},
+{
+"stem": "LIVING_ROOM_SCENE2_put_both_the_alphabet",
+"stem_idx": 5,
+"variant_id": 1510,
+"category": "Sensor Noise",
+"name": "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket_view_0_0_100_0_0_initstate_0_noise_30"
+},
+{
+"stem": "LIVING_ROOM_SCENE2_put_both_the_alphabet",
+"stem_idx": 5,
+"variant_id": 1516,
+"category": "Sensor Noise",
+"name": "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket_view_0_0_100_0_0_initstate_0_noise_36"
+},
+{
+"stem": "LIVING_ROOM_SCENE2_put_both_the_alphabet",
+"stem_idx": 5,
+"variant_id": 2074,
+"category": "Objects Layout",
+"name": "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket_add_27"
+},
+{
+"stem": "LIVING_ROOM_SCENE2_put_both_the_alphabet",
+"stem_idx": 5,
+"variant_id": 1491,
+"category": "Sensor Noise",
+"name": "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket_view_0_0_100_0_0_initstate_0_noise_9"
+},
+{
+"stem": "LIVING_ROOM_SCENE2_put_both_the_alphabet",
+"stem_idx": 5,
+"variant_id": 1485,
+"category": "Sensor Noise",
+"name": "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket_view_0_0_100_0_0_initstate_0_noise_2"
+},
+{
+"stem": "LIVING_ROOM_SCENE2_put_both_the_alphabet",
+"stem_idx": 5,
+"variant_id": 1102,
+"category": "Language Instructions",
+"name": "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket_language_2_view_0_0_100_0_0_initstate_0"
+},
+{
+"stem": "LIVING_ROOM_SCENE2_put_both_the_cream",
+"stem_idx": 6,
+"variant_id": 1156,
+"category": "Language Instructions",
+"name": "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket_language_27_view_0_0_100_0_0_initstate_0"
+},
+{
+"stem": "LIVING_ROOM_SCENE2_put_both_the_cream",
+"stem_idx": 6,
+"variant_id": 339,
+"category": "Robot Initial States",
+"name": "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket_view_0_0_100_0_0_initstate_212"
+},
+{
+"stem": "LIVING_ROOM_SCENE2_put_both_the_cream",
+"stem_idx": 6,
+"variant_id": 705,
+"category": "Camera Viewpoints",
+"name": "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket_view_0_0_100_4_10_initstate_0"
+},
+{
+"stem": "LIVING_ROOM_SCENE2_put_both_the_cream",
+"stem_idx": 6,
+"variant_id": 1533,
+"category": "Sensor Noise",
+"name": "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket_view_0_0_100_0_0_initstate_0_noise_6"
+},
+{
+"stem": "LIVING_ROOM_SCENE2_put_both_the_cream",
+"stem_idx": 6,
+"variant_id": 2105,
+"category": "Objects Layout",
+"name": "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket_add_25"
+},
+{
+"stem": "LIVING_ROOM_SCENE2_put_both_the_cream",
+"stem_idx": 6,
+"variant_id": 1538,
+"category": "Sensor Noise",
+"name": "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket_view_0_0_100_0_0_initstate_0_noise_13"
+},
+{
+"stem": "LIVING_ROOM_SCENE2_put_both_the_cream",
+"stem_idx": 6,
+"variant_id": 360,
+"category": "Robot Initial States",
+"name": "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket_view_0_0_100_0_0_initstate_452"
+},
+{
+"stem": "LIVING_ROOM_SCENE2_put_both_the_cream",
+"stem_idx": 6,
+"variant_id": 2421,
+"category": "Light Conditions",
+"name": "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket_light_22"
+},
+{
+"stem": "LIVING_ROOM_SCENE2_put_both_the_cream",
+"stem_idx": 6,
+"variant_id": 727,
+"category": "Camera Viewpoints",
+"name": "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket_view_27_15_100_0_0_initstate_0"
+},
+{
+"stem": "LIVING_ROOM_SCENE2_put_both_the_cream",
+"stem_idx": 6,
+"variant_id": 1553,
+"category": "Sensor Noise",
+"name": "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket_view_0_0_100_0_0_initstate_0_noise_37"
+},
+{
+"stem": "LIVING_ROOM_SCENE5",
+"stem_idx": 7,
+"variant_id": 1695,
+"category": "Sensor Noise",
+"name": "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate_view_0_0_100_0_0_initstate_0_noise_37"
+},
+{
+"stem": "LIVING_ROOM_SCENE5",
+"stem_idx": 7,
+"variant_id": 1705,
+"category": "Sensor Noise",
+"name": "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate_view_0_0_100_0_0_initstate_0_noise_47"
+},
+{
+"stem": "LIVING_ROOM_SCENE5",
+"stem_idx": 7,
+"variant_id": 1273,
+"category": "Language Instructions",
+"name": "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate_language_22_view_0_0_100_0_0_initstate_0"
+},
+{
+"stem": "LIVING_ROOM_SCENE5",
+"stem_idx": 7,
+"variant_id": 2463,
+"category": "Light Conditions",
+"name": "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate_light_50"
+},
+{
+"stem": "LIVING_ROOM_SCENE5",
+"stem_idx": 7,
+"variant_id": 468,
+"category": "Robot Initial States",
+"name": "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate_view_0_0_100_0_0_initstate_235"
+},
+{
+"stem": "LIVING_ROOM_SCENE5",
+"stem_idx": 7,
+"variant_id": 453,
+"category": "Robot Initial States",
+"name": "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate_view_0_0_100_0_0_initstate_45"
+},
+{
+"stem": "LIVING_ROOM_SCENE5",
+"stem_idx": 7,
+"variant_id": 225,
+"category": "Background Textures",
+"name": "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate_tb_17"
+},
+{
+"stem": "LIVING_ROOM_SCENE5",
+"stem_idx": 7,
+"variant_id": 1258,
+"category": "Language Instructions",
+"name": "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate_language_4_view_0_0_100_0_0_initstate_0"
+},
+{
+"stem": "LIVING_ROOM_SCENE5",
+"stem_idx": 7,
+"variant_id": 2129,
+"category": "Objects Layout",
+"name": "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate_add_11"
+},
+{
+"stem": "LIVING_ROOM_SCENE5",
+"stem_idx": 7,
+"variant_id": 2453,
+"category": "Light Conditions",
+"name": "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate_light_33"
+},
+{
+"stem": "LIVING_ROOM_SCENE6",
+"stem_idx": 8,
+"variant_id": 1330,
+"category": "Language Instructions",
+"name": "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate_language_7_view_0_0_100_0_0_initstate_0"
+},
+{
+"stem": "LIVING_ROOM_SCENE6",
+"stem_idx": 8,
+"variant_id": 963,
+"category": "Camera Viewpoints",
+"name": "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate_view_312_15_100_0_0_initstate_0"
+},
+{
+"stem": "LIVING_ROOM_SCENE6",
+"stem_idx": 8,
+"variant_id": 953,
+"category": "Camera Viewpoints",
+"name": "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate_view_307_15_100_0_0_initstate_0"
+},
+{
+"stem": "LIVING_ROOM_SCENE6",
+"stem_idx": 8,
+"variant_id": 1347,
+"category": "Language Instructions",
+"name": "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate_language_25_view_0_0_100_0_0_initstate_0"
+},
+{
+"stem": "LIVING_ROOM_SCENE6",
+"stem_idx": 8,
+"variant_id": 1357,
+"category": "Language Instructions",
+"name": "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate_language_36_view_0_0_100_0_0_initstate_0"
+},
+{
+"stem": "LIVING_ROOM_SCENE6",
+"stem_idx": 8,
+"variant_id": 2176,
+"category": "Objects Layout",
+"name": "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate_add_4"
+},
+{
+"stem": "LIVING_ROOM_SCENE6",
+"stem_idx": 8,
+"variant_id": 548,
+"category": "Robot Initial States",
+"name": "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate_view_0_0_100_0_0_initstate_317"
+},
+{
+"stem": "LIVING_ROOM_SCENE6",
+"stem_idx": 8,
+"variant_id": 924,
+"category": "Camera Viewpoints",
+"name": "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate_view_0_0_163_0_0_initstate_0"
+},
+{
+"stem": "LIVING_ROOM_SCENE6",
+"stem_idx": 8,
+"variant_id": 1791,
+"category": "Sensor Noise",
+"name": "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate_view_0_0_100_0_0_initstate_0_noise_43"
+},
+{
+"stem": "LIVING_ROOM_SCENE6",
+"stem_idx": 8,
+"variant_id": 1337,
+"category": "Language Instructions",
+"name": "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate_language_15_view_0_0_100_0_0_initstate_0"
+},
+{
+"stem": "STUDY_SCENE1",
+"stem_idx": 9,
+"variant_id": 1721,
+"category": "Sensor Noise",
+"name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy_view_0_0_100_0_0_initstate_0_noise_14"
+},
+{
+"stem": "STUDY_SCENE1",
+"stem_idx": 9,
+"variant_id": 1739,
+"category": "Sensor Noise",
+"name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy_view_0_0_100_0_0_initstate_0_noise_34"
+},
+{
+"stem": "STUDY_SCENE1",
+"stem_idx": 9,
+"variant_id": 2204,
+"category": "Objects Layout",
+"name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy_add_16"
+},
+{
+"stem": "STUDY_SCENE1",
+"stem_idx": 9,
+"variant_id": 1302,
+"category": "Language Instructions",
+"name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy_language_10_view_0_0_100_0_0_initstate_0"
+},
+{
+"stem": "STUDY_SCENE1",
+"stem_idx": 9,
+"variant_id": 2207,
+"category": "Objects Layout",
+"name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy_add_19"
+},
+{
+"stem": "STUDY_SCENE1",
+"stem_idx": 9,
+"variant_id": 1316,
+"category": "Language Instructions",
+"name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy_language_31_view_0_0_100_0_0_initstate_0"
+},
+{
+"stem": "STUDY_SCENE1",
+"stem_idx": 9,
+"variant_id": 500,
+"category": "Robot Initial States",
+"name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy_view_0_0_100_0_0_initstate_236"
+},
+{
+"stem": "STUDY_SCENE1",
+"stem_idx": 9,
+"variant_id": 2199,
+"category": "Objects Layout",
+"name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy_add_11"
+},
+{
+"stem": "STUDY_SCENE1",
+"stem_idx": 9,
+"variant_id": 1719,
+"category": "Sensor Noise",
+"name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy_view_0_0_100_0_0_initstate_0_noise_12"
+},
+{
+"stem": "STUDY_SCENE1",
+"stem_idx": 9,
+"variant_id": 1722,
+"category": "Sensor Noise",
+"name": "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy_view_0_0_100_0_0_initstate_0_noise_15"
+}
+]
+}

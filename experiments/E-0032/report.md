@@ -51,3 +51,27 @@ Left on purpose (running job / next call needs them): gs09 /SSD/sj_dl_imp/dl_imp
 
 ## Note for the PI
 notes_for_next_round.md (rev 2 / rev 3, 20:15-20:35) was written after this call's brief; this call followed rev 1. The base eval uses gs09 GPUs 4-7 only (GPUs 0-3 and Slurm lanes were idle per watch.py --lanes and are free for exec_3). Base-eval jobs follow rev 1 cells (105 plus + 10x20 std); lift definition of rev 3 (+2 cm within 40 steps) is not what summarize_eval.py uses (it uses the env's t_lift is None).
+
+## Call 4 (2026-12-12 ~21:25-22:00): stage S on Slurm while gs09 was down
+Status stays `running` (collection in progress; smoke per rule 7 still incomplete, see call 3).
+
+**Slurm teacher failures, causes and fixes (3 separate causes, not the first guess):**
+1. `pool-slurmc` (rc 3, "teachers not ready"): serve_pi05 died at `torch.cuda.set_device` with "CUDA unknown error" on node **n40** (4 GPUs). A 1-GPU diagnostic on n30 (`code/diag_cuda.sh`, job 1763549) showed CUDA init works with CVD kept or unset, so the failure was node-specific. Fix: relaunch with `--exclude=n40`. TMPDIR /login-scratch warning is harmless (falls back to /tmp).
+2. `pool-slurmd` (cancelled): teachers came up, but all 70 clients failed in seconds: `/SSD/dl_imp_vla/feat/x4dn3_pca.npz` missing on the Slurm SSD. Copied the 13 small `feat/*_pca.npz` (~4 MB, from gs11; not the 34 GB .npy) to `/data-store1/leesangjun/dl_imp_vla/ssd/dl_imp_vla/feat/`.
+3. `pool-slurme` (cancelled): teachers died at the first query: triton `cuda_utils.so: undefined symbol cuModuleGetFunction` (libcuda not linkable inside Singularity). Fix in `code/pool_sl.sh`: `TRITON_LIBCUDA_PATH=/.singularity.d/libs`, fresh per-job `TRITON_CACHE_DIR=/tmp/triton_$$`, plus `/.singularity.d/libs` on LD_LIBRARY_PATH; deleted the bad `~/.triton/cache`.
+- Smoke on 1 GPU (job 1763669, `pool_sl.sh` with 1 collection job, port 10950): teacher ready ~1 min, torch-inductor autotune ran on the first query, the client finished episode 0 (`ok True, t_ok 230`) with labels served. This is a launch smoke only (not the rule-7 smoke). Its output was deleted.
+- Slurm already had everything else needed: `ckpt/t2_l10_dagger3bcall.pt`, `turbo_ft/pi05feat_spatial.npz`, pi0.5 weights + tokenizer under /SSD/huggingface. Only `feat/*_pca.npz` was missing. Nothing was copied from gs09.
+
+**Running now:** `E-0032-pool-slurmf` (Slurm job 1764386, node n31, 4x RTX3090, 160 GB, `pool_sl.sh pool_slurm.jobs 0,1,2,3 10950 1 8` = 8 clients, 2 per GPU, one pi0.5 teacher per GPU; the 70 Slurm-share collection jobs; outputs in Slurm SSD `work/E-0032/new/pool/`; the job appends its own end line to jobs.jsonl). 8 clients were running 6 min after launch, no errors.
+
+**gs09:** unreachable until ~21:30; at 21:34 `uptime` load 41 on 64 cores, 39 GB free RAM, 32 of our sim clients (16 collection `pool-g09b` + 16 base eval) plus E-0031 jobs. Nothing of ours had died (collection teachers on GPU 0-3 and 105 base-eval jsons were intact). I lowered both xargs from -P 16 to -P 8 with SIGUSR2 (xargs PIDs 205754 collection, 190748 base eval, inside the dlimp container; running jobs untouched, so the cut takes effect as they finish). At 22:05 load was 24. No other user's process was touched.
+
+**Chain helper stopped (PIDs 3875770/3875771) by me.** Reason: `chain.py` waits on `E-0032-pool-slurmc` (already failed) so it would have merged an incomplete Slurm pool, and its Slurm steps use the unfixed `pool.sh`. It must not be edited while it runs (rule 3). A new chain (new file) must: wait for `E-0032-pool-slurmf` (jobs.jsonl end line) and `E-0032-pool-g09b`; submit Slurm jobs with `--exclude=n40 --mem=160G --cpus-per-task=16` and `code/pool_sl.sh` (not `pool.sh`); copy files the Slurm side lacks from gs11 before the replay/train/eval steps (the `feat/` miss shows missing-file risk; training also needs `data/`, `old/` npz and `turbo_ft` sets on the Slurm SSD, not checked here); and the Slurm pool results (`work/E-0032/new/pool/`) must be merged into the gs09 pool as before. Not done in this call.
+
+**Not done:** rule-7 smoke / manifest, launch.sh / finalize.sh, projection of stage-S GPU-h.
+
+## Calls (call 4)
+2026-12-12 call 4 · fixed Slurm teacher start (node n40 excluded, Triton libcuda env, feat npz copy), launched `E-0032-pool-slurmf`, reduced gs09 xargs parallelism to 8, stopped chain helper. Files changed: experiments/E-0032/{report.md,jobs.jsonl,code/pool_sl.sh,code/diag_cuda.sh}, process/helpers/E-0032-chain.log (one line). Outside the repo: Slurm SSD `dl_imp_vla/feat/*.npz` (13 files, 4 MB, added), `work/E-0032/{pool_sl.sh,diag_cuda.sh,smoke1.jobs,empty.jobs}`; `~/.triton/cache` removed.
+
+## Cleanup (call 4)
+Deleted: smoke output `work/E-0032/new/pool` of the aborted pools (small), `~/.triton/cache` (bad cache). Left on purpose: Slurm SSD `work/E-0032/` (running pool uses it), `feat/*.npz` (4 MB, needed), and `serve_*.log` for the running teachers. Remove at close: Slurm SSD work/E-0032, feat/, turbo_ft/pi05feat_spatial.npz.
