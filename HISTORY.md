@@ -1,13 +1,14 @@
 # project — history
 
-Updated 2026-12-13 07:46 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-13 08:24 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 39 · closed 14 (abandoned 2, done 3, hold 7, promote 2) · running jobs 29 · measured GPU-h 65.6 · claims 55 · graveyard 14 · open decisions 5
+Experiments 39 · closed 15 (abandoned 2, done 3, hold 8, promote 2) · running jobs 29 · measured GPU-h 66.0 · claims 55 · graveyard 14 · open decisions 5
 
 ## Decisions (newest first)
 
 | Date | Experiment | Outcome | Computed / auditor | Note |
 |---|---|---|---|---|
+| 2026-12-13T08:30 | [E-0035](experiments/E-0035/) | **hold** | inconclus… / hold | Student-state pi0.5 DAgger fine-tune N vs base on F3 v10 (200 cells): +7.0 pp [-2,+16] (N 61.5, base 54.5; pi0.5 68, TurboVLA 62 from E-0034); static +1 [0,+3]… |
 | 2026-12-13T07:50 | [E-0038](experiments/E-0038/) | **done** |  /  | Feasibility (PARK check) for C-0055: float encoder x4dn3_raw.onnx runs on the Pi in the deployed loop; HEF-vs-float replay median 0.018 action std; dev 30 cell… |
 | 2026-12-13T05:25 | [E-0037](experiments/E-0037/) | **done** |  /  | F3 failure anatomy: first lifted release within 0.5 s after reversal in 38/49 of our failures; lands 10-16 cm off; receptacle then static ~1000 steps; 48/49 re… |
 | 2026-12-13T05:15 | [E-0036](experiments/E-0036/) | **abandoned** |  /  | prereg dropped before lock: probe p1 (40 dev cells) shows releases are not postponed (16-18 releases/episode in both arms, ~1/3 within 8 cm); RC 0.475 vs E8 0.… |
@@ -33,8 +34,7 @@ Experiments 39 · closed 14 (abandoned 2, done 3, hold 7, promote 2) · running 
 
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
-| [E-0039](experiments/E-0039/) | Preregistration — E-0039: does the int8 Hailo encoder redistribute wh… | (question) is V = Var_i[p_HEF(i) - p_float(i)] above 0.04 o… |  | ✓ | – | – | – | – | 0 |
-| [E-0035](experiments/E-0035/) | E-0035 — Teach the on-board head dynamic placement: pi0.5 labels on m… |  |  | ✓ | – | running | – | – | 44 (19 running) |
+| [E-0039](experiments/E-0039/) | Preregistration — E-0039: does the int8 Hailo encoder redistribute wh… | (question) on a fixed panel of 210 fresh LIBERO-Plus Spatia… |  | ✓ | ✓ | running | – | – | 4 |
 | [E-0030](experiments/E-0030/) | Preregistration — Blinded human text-only command recovery | (question) On held-out paraphrases, can blinded human reade… |  | – | ✓ | – | – | – | 0 |
 | [E-0026](experiments/E-0026/) | Preregistration — Image-assisted reader panel on ambiguous subset (E-… | (metrics) delta_U_image_minus_U_fresh_text, fraction_resolv… |  | – | ✓ | – | – | – | 0 |
 | [E-0023](experiments/E-0023/) | Preregistration — Reconstruct historical selector scores | (question) Did a traceable mismatch in the source command, … |  | – | ✓ | – | – | ? | 9 |
@@ -252,11 +252,11 @@ Last 30 batches: 4 gate verdicts, 0 PASS, 0 candidates the two gates split on, 0
 
 | ID | Title | Outcome | Verdict | Audit | GPU-h |
 |---|---|---|---|---|---|
-| [E-0039](experiments/E-0039/) | Preregistration — E-0039: does the int8 Hailo encoder redistribute which scenes… | – | – | – | 0.00 |
+| [E-0039](experiments/E-0039/) | Preregistration — E-0039: does the int8 Hailo encoder redistribute which scenes… | – | – | – | 0.37 |
 | [E-0038](experiments/E-0038/) | Preregistration — E-0038: feasibility of the scene-level HEF-vs-float effect te… | done | – | – | 0.91 |
 | [E-0037](experiments/E-0037/) | E-0037 — Anatomy of F3 place failures (measurement, no verdict) | done | – | – | 0.00 |
 | [E-0036](experiments/E-0036/) | E-0036 — Execute through a predicted release on moving-receptacle placing (VREg… | abandoned | – | – | 0.06 |
-| [E-0035](experiments/E-0035/) | E-0035 — Teach the on-board head dynamic placement: pi0.5 labels on moving-rece… | – | – | – | 7.90 |
+| [E-0035](experiments/E-0035/) | E-0035 — Teach the on-board head dynamic placement: pi0.5 labels on moving-rece… | hold | none | pass (hold) | 7.90 |
 | [E-0034](experiments/E-0034/) | E-0034 — Deadline matchup on dynamic tasks: our on-board head vs TurboVLA and p… | hold | – | – | 2.95 |
 | [E-0033](experiments/E-0033/) | E-0033 — Which hard tasks make on-board speed count? (dynamic-task screen; proj… | hold | – | – | 3.28 |
 | [E-0032](experiments/E-0032/) | E-0032 — LIBERO-10: on-policy distillation with teacher recovery for the 12M Pi… | hold | none | pass (hold) | 16.92 |

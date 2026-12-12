@@ -108,3 +108,11 @@ Deleted: gs09 turbo_ft/dagger_dyn35_smoke and ckpt/t2_E35_smoke.pt (smoke leftov
 - Files changed: code/gs09_base_lane5.sh, code/breakdown2.py (new), code/finalize2.sh (adds the base pull, python3, breakdown2), results/probes/p1.md, results/collect_stats.md, results/rawN, results/logs, jobs.jsonl, this report. gs09: work/E-0035/code4/gs09_base_lane5.sh, `*.lock` dirs in basefull/.
 - Deviation additions: base shards run on both Slurm (s0-s3) and gs09 (s4-s11, GPUs 0,1,2,3,6,7 shared with other loads); prereg rev 1 was not reviewed before data; dynamic weight 0.5; static scored at 220 steps (see above).
 - Cleanup: removed the partial-copy scratch (results/rawbase_partial, breakdown_partial.md). Left on purpose: gs09 work/E-0035 (running lanes), basefull locks, turbo_ft sets and N checkpoint (audit / D-019 cleanup after the verdict).
+
+## Audit answers
+- Audit 1 finding 1 (registration): answered — revision 1 is the git-committed prereg.md (8d52711, 02:08) before any registered data (02:45 / 03:02); registration_provenance.md; audit_2 pass.
+- Audit 1/2 nonblocking (budget): accepted — base arm used at least 14.9 GPU-h, above the 12 GPU-h cap; no within-budget claim.
+- Audit 1/2 nonblocking (evaluator paths): accepted — attribution restricted to the observed gs09 / Slurm paths; one smoke seed (F3 t0 init 0) differs between them.
+
+## Against published work
+- TurboVLA v3 (97.6% LIBERO avg, 97.0% clean Spatial; 31.2 ms RTX 4090): not comparable (perturbed dynamic tasks, deadline; no matched hardware).
