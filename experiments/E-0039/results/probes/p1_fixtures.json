@@ -1,0 +1,90 @@
+{
+ "homogeneous_noise_0.05_V0": {
+  "true_V": 0.0,
+  "panels": 200,
+  "decisions": {
+   "KILL": 199,
+   "inconclusive": 1
+  },
+  "coverage_stratified": 0.96,
+  "coverage_task_cluster_secondary": 0.94,
+  "V_hat_mean": 0.0007405895691609978,
+  "V_hat_sd": 0.006704544177954163,
+  "ci_lo_mean": -0.010288333333333333,
+  "ci_hi_mean": 0.01215658730158729
+ },
+ "constant_shift_-0.2_V0": {
+  "true_V": 0.0,
+  "panels": 200,
+  "decisions": {
+   "KILL": 114,
+   "inconclusive": 86
+  },
+  "coverage_stratified": 0.96,
+  "coverage_task_cluster_secondary": 0.92,
+  "V_hat_mean": -0.0016783446712018135,
+  "V_hat_sd": 0.01904513366215358,
+  "ci_lo_mean": -0.04073201530612245,
+  "ci_hi_mean": 0.03731822562358273
+ },
+ "diffuse_V0.08": {
+  "true_V": 0.07981859410430837,
+  "panels": 200,
+  "decisions": {
+   "inconclusive": 153,
+   "WIN": 47
+  },
+  "coverage_stratified": 0.915,
+  "coverage_task_cluster_secondary": 0.89,
+  "V_hat_mean": 0.08147766439909297,
+  "V_hat_sd": 0.035175197309671814,
+  "ci_lo_mean": 0.016601791383219953,
+  "ci_hi_mean": 0.14597187074829926
+ },
+ "concentrated_V0.08_17flips": {
+  "true_V": 0.0809297052154195,
+  "panels": 200,
+  "decisions": {
+   "WIN": 200
+  },
+  "coverage_stratified": 1.0,
+  "coverage_task_cluster_secondary": 1.0,
+  "V_hat_mean": 0.08092970521541952,
+  "V_hat_sd": 1.3877787807814457e-17,
+  "ci_lo_mean": 0.06188208616780045,
+  "ci_hi_mean": 0.09514739229024945
+ },
+ "all_zero": {
+  "true_V": 0.0,
+  "panels": 200,
+  "decisions": {
+   "KILL": 200
+  },
+  "coverage_stratified": 1.0,
+  "coverage_task_cluster_secondary": 1.0,
+  "V_hat_mean": 0.0,
+  "V_hat_sd": 0.0,
+  "ci_lo_mean": 0.0,
+  "ci_hi_mean": 0.0
+ },
+ "unit_cases": {
+  "product(+1,-1)": -1.0,
+  "product(+1,0)": 0.0,
+  "centered_single_scene_always_0": 0.0,
+  "panel_10_scenes_(+1,-1)_V_hat": -0.045351473922902494,
+  "panel_10_scenes_(+1,0)_V_hat": 0.0
+ },
+ "incomplete_data": {
+  "rows_given": 839,
+  "decision": "no verdict (incomplete)",
+  "n_missing": 1
+ },
+ "boundary": {
+  "lo=0.04,hi=0.06": "inconclusive",
+  "lo=0.02,hi=0.04": "inconclusive",
+  "lo=0.0401,hi=0.07": "WIN",
+  "lo=0.01,hi=0.0399": "KILL",
+  "degenerate_n210": "KILL",
+  "degenerate_n50": "inconclusive"
+ }
+}

@@ -1,0 +1,3819 @@
+{
+ "seed": 20261213,
+ "excluded": "every (task,init) of E-0029 (init 0), the board panel g339 (init 0), E-0038 (init 40); init 0 and 40 for all",
+ "summary": {
+  "n": 210,
+  "unique_task_init": 210,
+  "per_family": {
+   "Backg": 30,
+   "Langu": 30,
+   "Light": 30,
+   "Objec": 30,
+   "Robot": 30,
+   "Senso": 30,
+   "Camer": 30
+  },
+  "per_base": {
+   "between_the_plate_and_the_ramekin": 21,
+   "from_table_center": 21,
+   "in_the_top_drawer_of_the_wooden_cabinet": 21,
+   "next_to_the_cookie_box": 21,
+   "next_to_the_plate": 21,
+   "next_to_the_ramekin": 21,
+   "on_the_cookie_box": 21,
+   "on_the_ramekin": 21,
+   "on_the_stove": 21,
+   "on_the_wooden_cabinet": 21
+  },
+  "inits_0_or_40": 0,
+  "tasks_used": 190,
+  "tasks_with_2plus_scenes": 20,
+  "max_scenes_per_task": 2,
+  "keys": 840,
+  "unique_keys": 840,
+  "seed_values": 840,
+  "distinct_seed_values": 840
+ },
+ "scenes": [
+  {
+   "task": 15,
+   "family": "Backg",
+   "category": "Background Textures",
+   "name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_table_28",
+   "base_task": "between_the_plate_and_the_ramekin",
+   "init": 49,
+   "pairs": {
+    "1": {
+     "client_seed": 15623,
+     "reset_seed": 736942
+    },
+    "2": {
+     "client_seed": 613759,
+     "reset_seed": 224582
+    }
+   }
+  },
+  {
+   "task": 25,
+   "family": "Backg",
+   "category": "Background Textures",
+   "name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_tb_5",
+   "base_task": "between_the_plate_and_the_ramekin",
+   "init": 17,
+   "pairs": {
+    "1": {
+     "client_seed": 662174,
+     "reset_seed": 851303
+    },
+    "2": {
+     "client_seed": 219291,
+     "reset_seed": 467744
+    }
+   }
+  },
+  {
+   "task": 15,
+   "family": "Backg",
+   "category": "Background Textures",
+   "name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_table_28",
+   "base_task": "between_the_plate_and_the_ramekin",
+   "init": 28,
+   "pairs": {
+    "1": {
+     "client_seed": 577967,
+     "reset_seed": 141174
+    },
+    "2": {
+     "client_seed": 8914,
+     "reset_seed": 226199
+    }
+   }
+  },
+  {
+   "task": 1009,
+   "family": "Langu",
+   "category": "Language Instructions",
+   "name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_language_28_view_0_0_100_0_0_initstate_0",
+   "base_task": "between_the_plate_and_the_ramekin",
+   "init": 15,
+   "pairs": {
+    "1": {
+     "client_seed": 151160,
+     "reset_seed": 264634
+    },
+    "2": {
+     "client_seed": 458328,
+     "reset_seed": 511843
+    }
+   }
+  },
+  {
+   "task": 1002,
+   "family": "Langu",
+   "category": "Language Instructions",
+   "name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_language_21_view_0_0_100_0_0_initstate_0",
+   "base_task": "between_the_plate_and_the_ramekin",
+   "init": 38,
+   "pairs": {
+    "1": {
+     "client_seed": 820925,
+     "reset_seed": 72234
+    },
+    "2": {
+     "client_seed": 447491,
+     "reset_seed": 483826
+    }
+   }
+  },
+  {
+   "task": 1017,
+   "family": "Langu",
+   "category": "Language Instructions",
+   "name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_language_38_view_0_0_100_0_0_initstate_0",
+   "base_task": "between_the_plate_and_the_ramekin",
+   "init": 47,
+   "pairs": {
+    "1": {
+     "client_seed": 428836,
+     "reset_seed": 221954
+    },
+    "2": {
+     "client_seed": 401850,
+     "reset_seed": 21670
+    }
+   }
+  },
+  {
+   "task": 1009,
+   "family": "Langu",
+   "category": "Language Instructions",
+   "name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_language_28_view_0_0_100_0_0_initstate_0",
+   "base_task": "between_the_plate_and_the_ramekin",
+   "init": 47,
+   "pairs": {
+    "1": {
+     "client_seed": 97875,
+     "reset_seed": 852452
+    },
+    "2": {
+     "client_seed": 50786,
+     "reset_seed": 665425
+    }
+   }
+  },
+  {
+   "task": 2151,
+   "family": "Light",
+   "category": "Light Conditions",
+   "name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_light_9",
+   "base_task": "between_the_plate_and_the_ramekin",
+   "init": 16,
+   "pairs": {
+    "1": {
+     "client_seed": 240097,
+     "reset_seed": 545957
+    },
+    "2": {
+     "client_seed": 333693,
+     "reset_seed": 277762
+    }
+   }
+  },
+  {
+   "task": 2122,
+   "family": "Light",
+   "category": "Light Conditions",
+   "name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_light_20",
+   "base_task": "between_the_plate_and_the_ramekin",
+   "init": 27,
+   "pairs": {
+    "1": {
+     "client_seed": 725065,
+     "reset_seed": 361056
+    },
+    "2": {
+     "client_seed": 92551,
+     "reset_seed": 8222
+    }
+   }
+  },
+  {
+   "task": 2142,
+   "family": "Light",
+   "category": "Light Conditions",
+   "name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_light_45",
+   "base_task": "between_the_plate_and_the_ramekin",
+   "init": 48,
+   "pairs": {
+    "1": {
+     "client_seed": 706285,
+     "reset_seed": 370139
+    },
+    "2": {
+     "client_seed": 601735,
+     "reset_seed": 36070
+    }
+   }
+  },
+  {
+   "task": 2134,
+   "family": "Light",
+   "category": "Light Conditions",
+   "name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_light_34",
+   "base_task": "between_the_plate_and_the_ramekin",
+   "init": 27,
+   "pairs": {
+    "1": {
+     "client_seed": 218336,
+     "reset_seed": 507038
+    },
+    "2": {
+     "client_seed": 697414,
+     "reset_seed": 864038
+    }
+   }
+  },
+  {
+   "task": 1735,
+   "family": "Objec",
+   "category": "Objects Layout",
+   "name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_add_20",
+   "base_task": "between_the_plate_and_the_ramekin",
+   "init": 27,
+   "pairs": {
+    "1": {
+     "client_seed": 225938,
+     "reset_seed": 90972
+    },
+    "2": {
+     "client_seed": 833576,
+     "reset_seed": 18576
+    }
+   }
+  },
+  {
+   "task": 1743,
+   "family": "Objec",
+   "category": "Objects Layout",
+   "name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_add_29",
+   "base_task": "between_the_plate_and_the_ramekin",
+   "init": 22,
+   "pairs": {
+    "1": {
+     "client_seed": 865489,
+     "reset_seed": 640422
+    },
+    "2": {
+     "client_seed": 835858,
+     "reset_seed": 383076
+    }
+   }
+  },
+  {
+   "task": 1737,
+   "family": "Objec",
+   "category": "Objects Layout",
+   "name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_add_23",
+   "base_task": "between_the_plate_and_the_ramekin",
+   "init": 1,
+   "pairs": {
+    "1": {
+     "client_seed": 158162,
+     "reset_seed": 647617
+    },
+    "2": {
+     "client_seed": 96913,
+     "reset_seed": 23973
+    }
+   }
+  },
+  {
+   "task": 1735,
+   "family": "Objec",
+   "category": "Objects Layout",
+   "name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_add_20",
+   "base_task": "between_the_plate_and_the_ramekin",
+   "init": 31,
+   "pairs": {
+    "1": {
+     "client_seed": 477915,
+     "reset_seed": 183542
+    },
+    "2": {
+     "client_seed": 833905,
+     "reset_seed": 428081
+    }
+   }
+  },
+  {
+   "task": 270,
+   "family": "Robot",
+   "category": "Robot Initial States",
+   "name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_241",
+   "base_task": "between_the_plate_and_the_ramekin",
+   "init": 26,
+   "pairs": {
+    "1": {
+     "client_seed": 208214,
+     "reset_seed": 768861
+    },
+    "2": {
+     "client_seed": 503456,
+     "reset_seed": 553977
+    }
+   }
+  },
+  {
+   "task": 270,
+   "family": "Robot",
+   "category": "Robot Initial States",
+   "name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_241",
+   "base_task": "between_the_plate_and_the_ramekin",
+   "init": 16,
+   "pairs": {
+    "1": {
+     "client_seed": 367106,
+     "reset_seed": 787975
+    },
+    "2": {
+     "client_seed": 418774,
+     "reset_seed": 254180
+    }
+   }
+  },
+  {
+   "task": 1401,
+   "family": "Senso",
+   "category": "Sensor Noise",
+   "name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_0_noise_46",
+   "base_task": "between_the_plate_and_the_ramekin",
+   "init": 29,
+   "pairs": {
+    "1": {
+     "client_seed": 184798,
+     "reset_seed": 623708
+    },
+    "2": {
+     "client_seed": 545367,
+     "reset_seed": 567685
+    }
+   }
+  },
+  {
+   "task": 1397,
+   "family": "Senso",
+   "category": "Sensor Noise",
+   "name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_0_noise_40",
+   "base_task": "between_the_plate_and_the_ramekin",
+   "init": 18,
+   "pairs": {
+    "1": {
+     "client_seed": 227111,
+     "reset_seed": 115791
+    },
+    "2": {
+     "client_seed": 793989,
+     "reset_seed": 58784
+    }
+   }
+  },
+  {
+   "task": 1725,
+   "family": "Senso",
+   "category": "Objects Layout",
+   "name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_add_10",
+   "base_task": "between_the_plate_and_the_ramekin",
+   "init": 37,
+   "pairs": {
+    "1": {
+     "client_seed": 192387,
+     "reset_seed": 579835
+    },
+    "2": {
+     "client_seed": 297541,
+     "reset_seed": 497609
+    }
+   }
+  },
+  {
+   "task": 1401,
+   "family": "Senso",
+   "category": "Sensor Noise",
+   "name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_0_noise_46",
+   "base_task": "between_the_plate_and_the_ramekin",
+   "init": 39,
+   "pairs": {
+    "1": {
+     "client_seed": 208152,
+     "reset_seed": 368894
+    },
+    "2": {
+     "client_seed": 376184,
+     "reset_seed": 367357
+    }
+   }
+  },
+  {
+   "task": 37,
+   "family": "Backg",
+   "category": "Background Textures",
+   "name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_table_19",
+   "base_task": "from_table_center",
+   "init": 36,
+   "pairs": {
+    "1": {
+     "client_seed": 101654,
+     "reset_seed": 491405
+    },
+    "2": {
+     "client_seed": 31007,
+     "reset_seed": 691887
+    }
+   }
+  },
+  {
+   "task": 67,
+   "family": "Backg",
+   "category": "Background Textures",
+   "name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_tb_23",
+   "base_task": "from_table_center",
+   "init": 38,
+   "pairs": {
+    "1": {
+     "client_seed": 585152,
+     "reset_seed": 599284
+    },
+    "2": {
+     "client_seed": 726742,
+     "reset_seed": 895574
+    }
+   }
+  },
+  {
+   "task": 47,
+   "family": "Backg",
+   "category": "Background Textures",
+   "name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_table_4",
+   "base_task": "from_table_center",
+   "init": 42,
+   "pairs": {
+    "1": {
+     "client_seed": 884550,
+     "reset_seed": 790472
+    },
+    "2": {
+     "client_seed": 752424,
+     "reset_seed": 617403
+    }
+   }
+  },
+  {
+   "task": 35,
+   "family": "Backg",
+   "category": "Background Textures",
+   "name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_table_17",
+   "base_task": "from_table_center",
+   "init": 27,
+   "pairs": {
+    "1": {
+     "client_seed": 755177,
+     "reset_seed": 796435
+    },
+    "2": {
+     "client_seed": 141570,
+     "reset_seed": 499964
+    }
+   }
+  },
+  {
+   "task": 43,
+   "family": "Backg",
+   "category": "Background Textures",
+   "name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_table_25",
+   "base_task": "from_table_center",
+   "init": 26,
+   "pairs": {
+    "1": {
+     "client_seed": 537856,
+     "reset_seed": 287468
+    },
+    "2": {
+     "client_seed": 228280,
+     "reset_seed": 287275
+    }
+   }
+  },
+  {
+   "task": 661,
+   "family": "Camer",
+   "category": "Camera Viewpoints",
+   "name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_view_0_0_100_6_356_initstate_0",
+   "base_task": "from_table_center",
+   "init": 8,
+   "pairs": {
+    "1": {
+     "client_seed": 553775,
+     "reset_seed": 677735
+    },
+    "2": {
+     "client_seed": 77017,
+     "reset_seed": 462263
+    }
+   }
+  },
+  {
+   "task": 659,
+   "family": "Camer",
+   "category": "Camera Viewpoints",
+   "name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_view_0_0_100_6_352_initstate_0",
+   "base_task": "from_table_center",
+   "init": 34,
+   "pairs": {
+    "1": {
+     "client_seed": 699053,
+     "reset_seed": 3218
+    },
+    "2": {
+     "client_seed": 230517,
+     "reset_seed": 425212
+    }
+   }
+  },
+  {
+   "task": 673,
+   "family": "Camer",
+   "category": "Camera Viewpoints",
+   "name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_view_38_15_100_0_0_initstate_0",
+   "base_task": "from_table_center",
+   "init": 37,
+   "pairs": {
+    "1": {
+     "client_seed": 555060,
+     "reset_seed": 712385
+    },
+    "2": {
+     "client_seed": 20138,
+     "reset_seed": 773298
+    }
+   }
+  },
+  {
+   "task": 667,
+   "family": "Camer",
+   "category": "Camera Viewpoints",
+   "name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_view_35_15_100_0_0_initstate_0",
+   "base_task": "from_table_center",
+   "init": 14,
+   "pairs": {
+    "1": {
+     "client_seed": 315503,
+     "reset_seed": 164056
+    },
+    "2": {
+     "client_seed": 659114,
+     "reset_seed": 831019
+    }
+   }
+  },
+  {
+   "task": 1072,
+   "family": "Langu",
+   "category": "Language Instructions",
+   "name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_language_20_view_0_0_100_0_0_initstate_0",
+   "base_task": "from_table_center",
+   "init": 19,
+   "pairs": {
+    "1": {
+     "client_seed": 142102,
+     "reset_seed": 229880
+    },
+    "2": {
+     "client_seed": 563069,
+     "reset_seed": 495598
+    }
+   }
+  },
+  {
+   "task": 1079,
+   "family": "Langu",
+   "category": "Language Instructions",
+   "name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_language_32_view_0_0_100_0_0_initstate_0",
+   "base_task": "from_table_center",
+   "init": 18,
+   "pairs": {
+    "1": {
+     "client_seed": 836755,
+     "reset_seed": 221509
+    },
+    "2": {
+     "client_seed": 638762,
+     "reset_seed": 671442
+    }
+   }
+  },
+  {
+   "task": 2187,
+   "family": "Light",
+   "category": "Light Conditions",
+   "name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_light_41",
+   "base_task": "from_table_center",
+   "init": 7,
+   "pairs": {
+    "1": {
+     "client_seed": 147227,
+     "reset_seed": 240295
+    },
+    "2": {
+     "client_seed": 144655,
+     "reset_seed": 534524
+    }
+   }
+  },
+  {
+   "task": 2195,
+   "family": "Light",
+   "category": "Light Conditions",
+   "name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_light_49",
+   "base_task": "from_table_center",
+   "init": 23,
+   "pairs": {
+    "1": {
+     "client_seed": 771537,
+     "reset_seed": 12247
+    },
+    "2": {
+     "client_seed": 165154,
+     "reset_seed": 680463
+    }
+   }
+  },
+  {
+   "task": 2161,
+   "family": "Light",
+   "category": "Light Conditions",
+   "name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_light_18",
+   "base_task": "from_table_center",
+   "init": 41,
+   "pairs": {
+    "1": {
+     "client_seed": 800459,
+     "reset_seed": 734333
+    },
+    "2": {
+     "client_seed": 549685,
+     "reset_seed": 544036
+    }
+   }
+  },
+  {
+   "task": 2167,
+   "family": "Light",
+   "category": "Light Conditions",
+   "name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_light_23",
+   "base_task": "from_table_center",
+   "init": 24,
+   "pairs": {
+    "1": {
+     "client_seed": 298302,
+     "reset_seed": 259448
+    },
+    "2": {
+     "client_seed": 838506,
+     "reset_seed": 105975
+    }
+   }
+  },
+  {
+   "task": 2169,
+   "family": "Light",
+   "category": "Light Conditions",
+   "name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_light_25",
+   "base_task": "from_table_center",
+   "init": 35,
+   "pairs": {
+    "1": {
+     "client_seed": 418268,
+     "reset_seed": 394384
+    },
+    "2": {
+     "client_seed": 653530,
+     "reset_seed": 758484
+    }
+   }
+  },
+  {
+   "task": 1794,
+   "family": "Objec",
+   "category": "Objects Layout",
+   "name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_level2_sample1",
+   "base_task": "from_table_center",
+   "init": 31,
+   "pairs": {
+    "1": {
+     "client_seed": 881824,
+     "reset_seed": 19293
+    },
+    "2": {
+     "client_seed": 155208,
+     "reset_seed": 95936
+    }
+   }
+  },
+  {
+   "task": 1791,
+   "family": "Objec",
+   "category": "Objects Layout",
+   "name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_level1_sample2",
+   "base_task": "from_table_center",
+   "init": 15,
+   "pairs": {
+    "1": {
+     "client_seed": 619396,
+     "reset_seed": 516273
+    },
+    "2": {
+     "client_seed": 868487,
+     "reset_seed": 478986
+    }
+   }
+  },
+  {
+   "task": 1794,
+   "family": "Objec",
+   "category": "Objects Layout",
+   "name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_level2_sample1",
+   "base_task": "from_table_center",
+   "init": 28,
+   "pairs": {
+    "1": {
+     "client_seed": 263167,
+     "reset_seed": 184923
+    },
+    "2": {
+     "client_seed": 50069,
+     "reset_seed": 832749
+    }
+   }
+  },
+  {
+   "task": 1463,
+   "family": "Senso",
+   "category": "Sensor Noise",
+   "name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_0_noise_37",
+   "base_task": "from_table_center",
+   "init": 18,
+   "pairs": {
+    "1": {
+     "client_seed": 36606,
+     "reset_seed": 187175
+    },
+    "2": {
+     "client_seed": 715282,
+     "reset_seed": 275166
+    }
+   }
+  },
+  {
+   "task": 1463,
+   "family": "Senso",
+   "category": "Sensor Noise",
+   "name": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_0_noise_37",
+   "base_task": "from_table_center",
+   "init": 22,
+   "pairs": {
+    "1": {
+     "client_seed": 17866,
+     "reset_seed": 400574
+    },
+    "2": {
+     "client_seed": 869288,
+     "reset_seed": 855689
+    }
+   }
+  },
+  {
+   "task": 91,
+   "family": "Backg",
+   "category": "Background Textures",
+   "name": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_table_9",
+   "base_task": "in_the_top_drawer_of_the_wooden_cabinet",
+   "init": 21,
+   "pairs": {
+    "1": {
+     "client_seed": 202368,
+     "reset_seed": 739892
+    },
+    "2": {
+     "client_seed": 66562,
+     "reset_seed": 764125
+    }
+   }
+  },
+  {
+   "task": 77,
+   "family": "Backg",
+   "category": "Background Textures",
+   "name": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_table_17",
+   "base_task": "in_the_top_drawer_of_the_wooden_cabinet",
+   "init": 47,
+   "pairs": {
+    "1": {
+     "client_seed": 19333,
+     "reset_seed": 745104
+    },
+    "2": {
+     "client_seed": 233621,
+     "reset_seed": 890948
+    }
+   }
+  },
+  {
+   "task": 95,
+   "family": "Backg",
+   "category": "Background Textures",
+   "name": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_tb_17",
+   "base_task": "in_the_top_drawer_of_the_wooden_cabinet",
+   "init": 4,
+   "pairs": {
+    "1": {
+     "client_seed": 343702,
+     "reset_seed": 728587
+    },
+    "2": {
+     "client_seed": 163575,
+     "reset_seed": 60552
+    }
+   }
+  },
+  {
+   "task": 757,
+   "family": "Camer",
+   "category": "Camera Viewpoints",
+   "name": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_view_62_15_100_0_0_initstate_0",
+   "base_task": "in_the_top_drawer_of_the_wooden_cabinet",
+   "init": 20,
+   "pairs": {
+    "1": {
+     "client_seed": 500160,
+     "reset_seed": 10340
+    },
+    "2": {
+     "client_seed": 117941,
+     "reset_seed": 126197
+    }
+   }
+  },
+  {
+   "task": 780,
+   "family": "Camer",
+   "category": "Camera Viewpoints",
+   "name": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_view_74_15_100_0_0_initstate_0",
+   "base_task": "in_the_top_drawer_of_the_wooden_cabinet",
+   "init": 35,
+   "pairs": {
+    "1": {
+     "client_seed": 419407,
+     "reset_seed": 85433
+    },
+    "2": {
+     "client_seed": 264224,
+     "reset_seed": 304058
+    }
+   }
+  },
+  {
+   "task": 742,
+   "family": "Camer",
+   "category": "Camera Viewpoints",
+   "name": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_view_0_0_148_0_0_initstate_0",
+   "base_task": "in_the_top_drawer_of_the_wooden_cabinet",
+   "init": 29,
+   "pairs": {
+    "1": {
+     "client_seed": 164751,
+     "reset_seed": 699530
+    },
+    "2": {
+     "client_seed": 450792,
+     "reset_seed": 153537
+    }
+   }
+  },
+  {
+   "task": 754,
+   "family": "Camer",
+   "category": "Camera Viewpoints",
+   "name": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_view_0_0_100_10_358_initstate_0",
+   "base_task": "in_the_top_drawer_of_the_wooden_cabinet",
+   "init": 20,
+   "pairs": {
+    "1": {
+     "client_seed": 284218,
+     "reset_seed": 607498
+    },
+    "2": {
+     "client_seed": 892737,
+     "reset_seed": 32847
+    }
+   }
+  },
+  {
+   "task": 1151,
+   "family": "Langu",
+   "category": "Language Instructions",
+   "name": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_language_28_view_0_0_100_0_0_initstate_0",
+   "base_task": "in_the_top_drawer_of_the_wooden_cabinet",
+   "init": 26,
+   "pairs": {
+    "1": {
+     "client_seed": 355467,
+     "reset_seed": 393654
+    },
+    "2": {
+     "client_seed": 777755,
+     "reset_seed": 376374
+    }
+   }
+  },
+  {
+   "task": 1165,
+   "family": "Langu",
+   "category": "Language Instructions",
+   "name": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_language_45_view_0_0_100_0_0_initstate_0",
+   "base_task": "in_the_top_drawer_of_the_wooden_cabinet",
+   "init": 47,
+   "pairs": {
+    "1": {
+     "client_seed": 758880,
+     "reset_seed": 562427
+    },
+    "2": {
+     "client_seed": 140741,
+     "reset_seed": 644349
+    }
+   }
+  },
+  {
+   "task": 2224,
+   "family": "Light",
+   "category": "Light Conditions",
+   "name": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_light_30",
+   "base_task": "in_the_top_drawer_of_the_wooden_cabinet",
+   "init": 49,
+   "pairs": {
+    "1": {
+     "client_seed": 332286,
+     "reset_seed": 237799
+    },
+    "2": {
+     "client_seed": 80390,
+     "reset_seed": 16437
+    }
+   }
+  },
+  {
+   "task": 2222,
+   "family": "Light",
+   "category": "Light Conditions",
+   "name": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_light_28",
+   "base_task": "in_the_top_drawer_of_the_wooden_cabinet",
+   "init": 49,
+   "pairs": {
+    "1": {
+     "client_seed": 740315,
+     "reset_seed": 887656
+    },
+    "2": {
+     "client_seed": 649858,
+     "reset_seed": 379147
+    }
+   }
+  },
+  {
+   "task": 2239,
+   "family": "Light",
+   "category": "Light Conditions",
+   "name": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_light_46",
+   "base_task": "in_the_top_drawer_of_the_wooden_cabinet",
+   "init": 4,
+   "pairs": {
+    "1": {
+     "client_seed": 879945,
+     "reset_seed": 188604
+    },
+    "2": {
+     "client_seed": 403207,
+     "reset_seed": 386458
+    }
+   }
+  },
+  {
+   "task": 1814,
+   "family": "Objec",
+   "category": "Objects Layout",
+   "name": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_add_17",
+   "base_task": "in_the_top_drawer_of_the_wooden_cabinet",
+   "init": 23,
+   "pairs": {
+    "1": {
+     "client_seed": 344390,
+     "reset_seed": 376271
+    },
+    "2": {
+     "client_seed": 306368,
+     "reset_seed": 715852
+    }
+   }
+  },
+  {
+   "task": 397,
+   "family": "Robot",
+   "category": "Robot Initial States",
+   "name": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_185",
+   "base_task": "in_the_top_drawer_of_the_wooden_cabinet",
+   "init": 46,
+   "pairs": {
+    "1": {
+     "client_seed": 40893,
+     "reset_seed": 650032
+    },
+    "2": {
+     "client_seed": 360744,
+     "reset_seed": 740163
+    }
+   }
+  },
+  {
+   "task": 407,
+   "family": "Robot",
+   "category": "Robot Initial States",
+   "name": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_285",
+   "base_task": "in_the_top_drawer_of_the_wooden_cabinet",
+   "init": 8,
+   "pairs": {
+    "1": {
+     "client_seed": 581668,
+     "reset_seed": 142991
+    },
+    "2": {
+     "client_seed": 150515,
+     "reset_seed": 681289
+    }
+   }
+  },
+  {
+   "task": 417,
+   "family": "Robot",
+   "category": "Robot Initial States",
+   "name": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_395",
+   "base_task": "in_the_top_drawer_of_the_wooden_cabinet",
+   "init": 27,
+   "pairs": {
+    "1": {
+     "client_seed": 287538,
+     "reset_seed": 680269
+    },
+    "2": {
+     "client_seed": 260069,
+     "reset_seed": 611902
+    }
+   }
+  },
+  {
+   "task": 411,
+   "family": "Robot",
+   "category": "Robot Initial States",
+   "name": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_335",
+   "base_task": "in_the_top_drawer_of_the_wooden_cabinet",
+   "init": 4,
+   "pairs": {
+    "1": {
+     "client_seed": 896862,
+     "reset_seed": 566638
+    },
+    "2": {
+     "client_seed": 45415,
+     "reset_seed": 429015
+    }
+   }
+  },
+  {
+   "task": 423,
+   "family": "Robot",
+   "category": "Robot Initial States",
+   "name": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_465",
+   "base_task": "in_the_top_drawer_of_the_wooden_cabinet",
+   "init": 41,
+   "pairs": {
+    "1": {
+     "client_seed": 210329,
+     "reset_seed": 21842
+    },
+    "2": {
+     "client_seed": 610105,
+     "reset_seed": 95002
+    }
+   }
+  },
+  {
+   "task": 415,
+   "family": "Robot",
+   "category": "Robot Initial States",
+   "name": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_375",
+   "base_task": "in_the_top_drawer_of_the_wooden_cabinet",
+   "init": 35,
+   "pairs": {
+    "1": {
+     "client_seed": 212677,
+     "reset_seed": 561037
+    },
+    "2": {
+     "client_seed": 445905,
+     "reset_seed": 513127
+    }
+   }
+  },
+  {
+   "task": 412,
+   "family": "Robot",
+   "category": "Robot Initial States",
+   "name": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_345",
+   "base_task": "in_the_top_drawer_of_the_wooden_cabinet",
+   "init": 31,
+   "pairs": {
+    "1": {
+     "client_seed": 503469,
+     "reset_seed": 571900
+    },
+    "2": {
+     "client_seed": 531530,
+     "reset_seed": 593856
+    }
+   }
+  },
+  {
+   "task": 1523,
+   "family": "Senso",
+   "category": "Sensor Noise",
+   "name": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_0_noise_22",
+   "base_task": "in_the_top_drawer_of_the_wooden_cabinet",
+   "init": 17,
+   "pairs": {
+    "1": {
+     "client_seed": 858241,
+     "reset_seed": 569985
+    },
+    "2": {
+     "client_seed": 403670,
+     "reset_seed": 357873
+    }
+   }
+  },
+  {
+   "task": 113,
+   "family": "Backg",
+   "category": "Background Textures",
+   "name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_tb_17",
+   "base_task": "next_to_the_cookie_box",
+   "init": 15,
+   "pairs": {
+    "1": {
+     "client_seed": 856139,
+     "reset_seed": 467029
+    },
+    "2": {
+     "client_seed": 529278,
+     "reset_seed": 171312
+    }
+   }
+  },
+  {
+   "task": 848,
+   "family": "Camer",
+   "category": "Camera Viewpoints",
+   "name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_view_303_0_100_0_0_initstate_0",
+   "base_task": "next_to_the_cookie_box",
+   "init": 17,
+   "pairs": {
+    "1": {
+     "client_seed": 741767,
+     "reset_seed": 167336
+    },
+    "2": {
+     "client_seed": 771920,
+     "reset_seed": 103002
+    }
+   }
+  },
+  {
+   "task": 861,
+   "family": "Camer",
+   "category": "Camera Viewpoints",
+   "name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_view_310_0_100_0_0_initstate_0",
+   "base_task": "next_to_the_cookie_box",
+   "init": 22,
+   "pairs": {
+    "1": {
+     "client_seed": 510092,
+     "reset_seed": 87722
+    },
+    "2": {
+     "client_seed": 152083,
+     "reset_seed": 886233
+    }
+   }
+  },
+  {
+   "task": 847,
+   "family": "Camer",
+   "category": "Camera Viewpoints",
+   "name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_view_302_15_100_0_0_initstate_0",
+   "base_task": "next_to_the_cookie_box",
+   "init": 13,
+   "pairs": {
+    "1": {
+     "client_seed": 296946,
+     "reset_seed": 287782
+    },
+    "2": {
+     "client_seed": 86322,
+     "reset_seed": 771989
+    }
+   }
+  },
+  {
+   "task": 1208,
+   "family": "Langu",
+   "category": "Language Instructions",
+   "name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_language_10_view_0_0_100_0_0_initstate_0",
+   "base_task": "next_to_the_cookie_box",
+   "init": 43,
+   "pairs": {
+    "1": {
+     "client_seed": 370712,
+     "reset_seed": 145471
+    },
+    "2": {
+     "client_seed": 99725,
+     "reset_seed": 363168
+    }
+   }
+  },
+  {
+   "task": 1214,
+   "family": "Langu",
+   "category": "Language Instructions",
+   "name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_language_16_view_0_0_100_0_0_initstate_0",
+   "base_task": "next_to_the_cookie_box",
+   "init": 43,
+   "pairs": {
+    "1": {
+     "client_seed": 273920,
+     "reset_seed": 550194
+    },
+    "2": {
+     "client_seed": 305823,
+     "reset_seed": 706514
+    }
+   }
+  },
+  {
+   "task": 1229,
+   "family": "Langu",
+   "category": "Language Instructions",
+   "name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_language_31_view_0_0_100_0_0_initstate_0",
+   "base_task": "next_to_the_cookie_box",
+   "init": 10,
+   "pairs": {
+    "1": {
+     "client_seed": 816570,
+     "reset_seed": 26760
+    },
+    "2": {
+     "client_seed": 852735,
+     "reset_seed": 609354
+    }
+   }
+  },
+  {
+   "task": 2259,
+   "family": "Light",
+   "category": "Light Conditions",
+   "name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_light_31",
+   "base_task": "next_to_the_cookie_box",
+   "init": 5,
+   "pairs": {
+    "1": {
+     "client_seed": 210687,
+     "reset_seed": 540858
+    },
+    "2": {
+     "client_seed": 82247,
+     "reset_seed": 199801
+    }
+   }
+  },
+  {
+   "task": 2251,
+   "family": "Light",
+   "category": "Light Conditions",
+   "name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_light_18",
+   "base_task": "next_to_the_cookie_box",
+   "init": 17,
+   "pairs": {
+    "1": {
+     "client_seed": 895209,
+     "reset_seed": 443961
+    },
+    "2": {
+     "client_seed": 567422,
+     "reset_seed": 145031
+    }
+   }
+  },
+  {
+   "task": 2263,
+   "family": "Light",
+   "category": "Light Conditions",
+   "name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_light_36",
+   "base_task": "next_to_the_cookie_box",
+   "init": 23,
+   "pairs": {
+    "1": {
+     "client_seed": 276462,
+     "reset_seed": 889965
+    },
+    "2": {
+     "client_seed": 486790,
+     "reset_seed": 440911
+    }
+   }
+  },
+  {
+   "task": 1871,
+   "family": "Objec",
+   "category": "Objects Layout",
+   "name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_level2_sample1",
+   "base_task": "next_to_the_cookie_box",
+   "init": 24,
+   "pairs": {
+    "1": {
+     "client_seed": 791992,
+     "reset_seed": 235888
+    },
+    "2": {
+     "client_seed": 796472,
+     "reset_seed": 432878
+    }
+   }
+  },
+  {
+   "task": 1875,
+   "family": "Objec",
+   "category": "Objects Layout",
+   "name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_level3_sample2",
+   "base_task": "next_to_the_cookie_box",
+   "init": 21,
+   "pairs": {
+    "1": {
+     "client_seed": 762654,
+     "reset_seed": 244656
+    },
+    "2": {
+     "client_seed": 568169,
+     "reset_seed": 278909
+    }
+   }
+  },
+  {
+   "task": 479,
+   "family": "Robot",
+   "category": "Robot Initial States",
+   "name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_427",
+   "base_task": "next_to_the_cookie_box",
+   "init": 35,
+   "pairs": {
+    "1": {
+     "client_seed": 673131,
+     "reset_seed": 893601
+    },
+    "2": {
+     "client_seed": 762667,
+     "reset_seed": 226467
+    }
+   }
+  },
+  {
+   "task": 464,
+   "family": "Robot",
+   "category": "Robot Initial States",
+   "name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_157",
+   "base_task": "next_to_the_cookie_box",
+   "init": 45,
+   "pairs": {
+    "1": {
+     "client_seed": 257331,
+     "reset_seed": 422879
+    },
+    "2": {
+     "client_seed": 86212,
+     "reset_seed": 294429
+    }
+   }
+  },
+  {
+   "task": 461,
+   "family": "Robot",
+   "category": "Robot Initial States",
+   "name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_107",
+   "base_task": "next_to_the_cookie_box",
+   "init": 1,
+   "pairs": {
+    "1": {
+     "client_seed": 286129,
+     "reset_seed": 775161
+    },
+    "2": {
+     "client_seed": 740569,
+     "reset_seed": 453351
+    }
+   }
+  },
+  {
+   "task": 481,
+   "family": "Robot",
+   "category": "Robot Initial States",
+   "name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_457",
+   "base_task": "next_to_the_cookie_box",
+   "init": 6,
+   "pairs": {
+    "1": {
+     "client_seed": 195607,
+     "reset_seed": 311287
+    },
+    "2": {
+     "client_seed": 696475,
+     "reset_seed": 426703
+    }
+   }
+  },
+  {
+   "task": 463,
+   "family": "Robot",
+   "category": "Robot Initial States",
+   "name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_147",
+   "base_task": "next_to_the_cookie_box",
+   "init": 8,
+   "pairs": {
+    "1": {
+     "client_seed": 668025,
+     "reset_seed": 889326
+    },
+    "2": {
+     "client_seed": 360670,
+     "reset_seed": 634731
+    }
+   }
+  },
+  {
+   "task": 1587,
+   "family": "Senso",
+   "category": "Sensor Noise",
+   "name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_0_noise_6",
+   "base_task": "next_to_the_cookie_box",
+   "init": 11,
+   "pairs": {
+    "1": {
+     "client_seed": 313000,
+     "reset_seed": 313738
+    },
+    "2": {
+     "client_seed": 183344,
+     "reset_seed": 482951
+    }
+   }
+  },
+  {
+   "task": 1591,
+   "family": "Senso",
+   "category": "Sensor Noise",
+   "name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_0_noise_10",
+   "base_task": "next_to_the_cookie_box",
+   "init": 5,
+   "pairs": {
+    "1": {
+     "client_seed": 12596,
+     "reset_seed": 59319
+    },
+    "2": {
+     "client_seed": 397386,
+     "reset_seed": 859624
+    }
+   }
+  },
+  {
+   "task": 1599,
+   "family": "Senso",
+   "category": "Sensor Noise",
+   "name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_0_noise_28",
+   "base_task": "next_to_the_cookie_box",
+   "init": 30,
+   "pairs": {
+    "1": {
+     "client_seed": 691275,
+     "reset_seed": 131415
+    },
+    "2": {
+     "client_seed": 535440,
+     "reset_seed": 444200
+    }
+   }
+  },
+  {
+   "task": 1593,
+   "family": "Senso",
+   "category": "Sensor Noise",
+   "name": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_0_noise_15",
+   "base_task": "next_to_the_cookie_box",
+   "init": 21,
+   "pairs": {
+    "1": {
+     "client_seed": 295938,
+     "reset_seed": 807132
+    },
+    "2": {
+     "client_seed": 401085,
+     "reset_seed": 134704
+    }
+   }
+  },
+  {
+   "task": 919,
+   "family": "Camer",
+   "category": "Camera Viewpoints",
+   "name": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_view_0_0_186_0_0_initstate_0",
+   "base_task": "next_to_the_plate",
+   "init": 28,
+   "pairs": {
+    "1": {
+     "client_seed": 118670,
+     "reset_seed": 237223
+    },
+    "2": {
+     "client_seed": 47570,
+     "reset_seed": 2182
+    }
+   }
+  },
+  {
+   "task": 919,
+   "family": "Camer",
+   "category": "Camera Viewpoints",
+   "name": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_view_0_0_186_0_0_initstate_0",
+   "base_task": "next_to_the_plate",
+   "init": 33,
+   "pairs": {
+    "1": {
+     "client_seed": 766154,
+     "reset_seed": 497362
+    },
+    "2": {
+     "client_seed": 182027,
+     "reset_seed": 636742
+    }
+   }
+  },
+  {
+   "task": 1297,
+   "family": "Langu",
+   "category": "Language Instructions",
+   "name": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_language_17_view_0_0_100_0_0_initstate_0",
+   "base_task": "next_to_the_plate",
+   "init": 12,
+   "pairs": {
+    "1": {
+     "client_seed": 330100,
+     "reset_seed": 672586
+    },
+    "2": {
+     "client_seed": 43353,
+     "reset_seed": 504411
+    }
+   }
+  },
+  {
+   "task": 1284,
+   "family": "Langu",
+   "category": "Language Instructions",
+   "name": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_language_3_view_0_0_100_0_0_initstate_0",
+   "base_task": "next_to_the_plate",
+   "init": 27,
+   "pairs": {
+    "1": {
+     "client_seed": 30278,
+     "reset_seed": 22153
+    },
+    "2": {
+     "client_seed": 480735,
+     "reset_seed": 382541
+    }
+   }
+  },
+  {
+   "task": 1303,
+   "family": "Langu",
+   "category": "Language Instructions",
+   "name": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_language_23_view_0_0_100_0_0_initstate_0",
+   "base_task": "next_to_the_plate",
+   "init": 5,
+   "pairs": {
+    "1": {
+     "client_seed": 291747,
+     "reset_seed": 878653
+    },
+    "2": {
+     "client_seed": 300455,
+     "reset_seed": 381448
+    }
+   }
+  },
+  {
+   "task": 1295,
+   "family": "Langu",
+   "category": "Language Instructions",
+   "name": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_language_15_view_0_0_100_0_0_initstate_0",
+   "base_task": "next_to_the_plate",
+   "init": 22,
+   "pairs": {
+    "1": {
+     "client_seed": 742723,
+     "reset_seed": 229685
+    },
+    "2": {
+     "client_seed": 112471,
+     "reset_seed": 111712
+    }
+   }
+  },
+  {
+   "task": 1297,
+   "family": "Langu",
+   "category": "Language Instructions",
+   "name": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_language_17_view_0_0_100_0_0_initstate_0",
+   "base_task": "next_to_the_plate",
+   "init": 6,
+   "pairs": {
+    "1": {
+     "client_seed": 27009,
+     "reset_seed": 722549
+    },
+    "2": {
+     "client_seed": 104490,
+     "reset_seed": 443478
+    }
+   }
+  },
+  {
+   "task": 1892,
+   "family": "Objec",
+   "category": "Objects Layout",
+   "name": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_add_30",
+   "base_task": "next_to_the_plate",
+   "init": 22,
+   "pairs": {
+    "1": {
+     "client_seed": 432112,
+     "reset_seed": 150380
+    },
+    "2": {
+     "client_seed": 755662,
+     "reset_seed": 207469
+    }
+   }
+  },
+  {
+   "task": 562,
+   "family": "Robot",
+   "category": "Robot Initial States",
+   "name": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_459",
+   "base_task": "next_to_the_plate",
+   "init": 38,
+   "pairs": {
+    "1": {
+     "client_seed": 556700,
+     "reset_seed": 621686
+    },
+    "2": {
+     "client_seed": 386917,
+     "reset_seed": 536903
+    }
+   }
+  },
+  {
+   "task": 551,
+   "family": "Robot",
+   "category": "Robot Initial States",
+   "name": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_329",
+   "base_task": "next_to_the_plate",
+   "init": 41,
+   "pairs": {
+    "1": {
+     "client_seed": 202693,
+     "reset_seed": 189245
+    },
+    "2": {
+     "client_seed": 666962,
+     "reset_seed": 538757
+    }
+   }
+  },
+  {
+   "task": 531,
+   "family": "Robot",
+   "category": "Robot Initial States",
+   "name": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_99",
+   "base_task": "next_to_the_plate",
+   "init": 42,
+   "pairs": {
+    "1": {
+     "client_seed": 253060,
+     "reset_seed": 545135
+    },
+    "2": {
+     "client_seed": 364647,
+     "reset_seed": 425143
+    }
+   }
+  },
+  {
+   "task": 539,
+   "family": "Robot",
+   "category": "Robot Initial States",
+   "name": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_189",
+   "base_task": "next_to_the_plate",
+   "init": 25,
+   "pairs": {
+    "1": {
+     "client_seed": 262500,
+     "reset_seed": 790879
+    },
+    "2": {
+     "client_seed": 254455,
+     "reset_seed": 66226
+    }
+   }
+  },
+  {
+   "task": 556,
+   "family": "Robot",
+   "category": "Robot Initial States",
+   "name": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_389",
+   "base_task": "next_to_the_plate",
+   "init": 44,
+   "pairs": {
+    "1": {
+     "client_seed": 310970,
+     "reset_seed": 176486
+    },
+    "2": {
+     "client_seed": 783739,
+     "reset_seed": 439450
+    }
+   }
+  },
+  {
+   "task": 557,
+   "family": "Robot",
+   "category": "Robot Initial States",
+   "name": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_399",
+   "base_task": "next_to_the_plate",
+   "init": 7,
+   "pairs": {
+    "1": {
+     "client_seed": 39907,
+     "reset_seed": 93836
+    },
+    "2": {
+     "client_seed": 718114,
+     "reset_seed": 670541
+    }
+   }
+  },
+  {
+   "task": 562,
+   "family": "Robot",
+   "category": "Robot Initial States",
+   "name": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_459",
+   "base_task": "next_to_the_plate",
+   "init": 24,
+   "pairs": {
+    "1": {
+     "client_seed": 899767,
+     "reset_seed": 93037
+    },
+    "2": {
+     "client_seed": 754553,
+     "reset_seed": 856481
+    }
+   }
+  },
+  {
+   "task": 1681,
+   "family": "Senso",
+   "category": "Sensor Noise",
+   "name": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_0_noise_46",
+   "base_task": "next_to_the_plate",
+   "init": 28,
+   "pairs": {
+    "1": {
+     "client_seed": 531311,
+     "reset_seed": 694960
+    },
+    "2": {
+     "client_seed": 566372,
+     "reset_seed": 315355
+    }
+   }
+  },
+  {
+   "task": 1659,
+   "family": "Senso",
+   "category": "Sensor Noise",
+   "name": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_0_noise_5",
+   "base_task": "next_to_the_plate",
+   "init": 32,
+   "pairs": {
+    "1": {
+     "client_seed": 161727,
+     "reset_seed": 32870
+    },
+    "2": {
+     "client_seed": 243445,
+     "reset_seed": 600173
+    }
+   }
+  },
+  {
+   "task": 1663,
+   "family": "Senso",
+   "category": "Sensor Noise",
+   "name": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_0_noise_10",
+   "base_task": "next_to_the_plate",
+   "init": 39,
+   "pairs": {
+    "1": {
+     "client_seed": 528901,
+     "reset_seed": 274196
+    },
+    "2": {
+     "client_seed": 157769,
+     "reset_seed": 237505
+    }
+   }
+  },
+  {
+   "task": 1673,
+   "family": "Senso",
+   "category": "Sensor Noise",
+   "name": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_0_noise_29",
+   "base_task": "next_to_the_plate",
+   "init": 38,
+   "pairs": {
+    "1": {
+     "client_seed": 459911,
+     "reset_seed": 733831
+    },
+    "2": {
+     "client_seed": 861658,
+     "reset_seed": 88314
+    }
+   }
+  },
+  {
+   "task": 1667,
+   "family": "Senso",
+   "category": "Sensor Noise",
+   "name": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_0_noise_16",
+   "base_task": "next_to_the_plate",
+   "init": 31,
+   "pairs": {
+    "1": {
+     "client_seed": 804664,
+     "reset_seed": 115920
+    },
+    "2": {
+     "client_seed": 478157,
+     "reset_seed": 752571
+    }
+   }
+  },
+  {
+   "task": 1681,
+   "family": "Senso",
+   "category": "Sensor Noise",
+   "name": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_0_noise_46",
+   "base_task": "next_to_the_plate",
+   "init": 45,
+   "pairs": {
+    "1": {
+     "client_seed": 106861,
+     "reset_seed": 9265
+    },
+    "2": {
+     "client_seed": 803171,
+     "reset_seed": 679435
+    }
+   }
+  },
+  {
+   "task": 620,
+   "family": "Camer",
+   "category": "Camera Viewpoints",
+   "name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_view_0_0_100_4_350_initstate_0",
+   "base_task": "next_to_the_ramekin",
+   "init": 32,
+   "pairs": {
+    "1": {
+     "client_seed": 88851,
+     "reset_seed": 8845
+    },
+    "2": {
+     "client_seed": 273226,
+     "reset_seed": 770983
+    }
+   }
+  },
+  {
+   "task": 627,
+   "family": "Camer",
+   "category": "Camera Viewpoints",
+   "name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_view_18_15_100_0_0_initstate_0",
+   "base_task": "next_to_the_ramekin",
+   "init": 26,
+   "pairs": {
+    "1": {
+     "client_seed": 310198,
+     "reset_seed": 580608
+    },
+    "2": {
+     "client_seed": 558054,
+     "reset_seed": 278820
+    }
+   }
+  },
+  {
+   "task": 650,
+   "family": "Camer",
+   "category": "Camera Viewpoints",
+   "name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_view_30_15_100_0_0_initstate_0",
+   "base_task": "next_to_the_ramekin",
+   "init": 1,
+   "pairs": {
+    "1": {
+     "client_seed": 282828,
+     "reset_seed": 390992
+    },
+    "2": {
+     "client_seed": 77974,
+     "reset_seed": 712599
+    }
+   }
+  },
+  {
+   "task": 626,
+   "family": "Camer",
+   "category": "Camera Viewpoints",
+   "name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_view_18_0_100_0_0_initstate_0",
+   "base_task": "next_to_the_ramekin",
+   "init": 39,
+   "pairs": {
+    "1": {
+     "client_seed": 865917,
+     "reset_seed": 310624
+    },
+    "2": {
+     "client_seed": 70708,
+     "reset_seed": 107273
+    }
+   }
+  },
+  {
+   "task": 1053,
+   "family": "Langu",
+   "category": "Language Instructions",
+   "name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_language_36_view_0_0_100_0_0_initstate_0",
+   "base_task": "next_to_the_ramekin",
+   "init": 15,
+   "pairs": {
+    "1": {
+     "client_seed": 9453,
+     "reset_seed": 482522
+    },
+    "2": {
+     "client_seed": 862473,
+     "reset_seed": 662892
+    }
+   }
+  },
+  {
+   "task": 1052,
+   "family": "Langu",
+   "category": "Language Instructions",
+   "name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_language_34_view_0_0_100_0_0_initstate_0",
+   "base_task": "next_to_the_ramekin",
+   "init": 36,
+   "pairs": {
+    "1": {
+     "client_seed": 199492,
+     "reset_seed": 693401
+    },
+    "2": {
+     "client_seed": 836933,
+     "reset_seed": 894776
+    }
+   }
+  },
+  {
+   "task": 1033,
+   "family": "Langu",
+   "category": "Language Instructions",
+   "name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_language_5_view_0_0_100_0_0_initstate_0",
+   "base_task": "next_to_the_ramekin",
+   "init": 32,
+   "pairs": {
+    "1": {
+     "client_seed": 736939,
+     "reset_seed": 353036
+    },
+    "2": {
+     "client_seed": 739049,
+     "reset_seed": 153783
+    }
+   }
+  },
+  {
+   "task": 1041,
+   "family": "Langu",
+   "category": "Language Instructions",
+   "name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_language_18_view_0_0_100_0_0_initstate_0",
+   "base_task": "next_to_the_ramekin",
+   "init": 20,
+   "pairs": {
+    "1": {
+     "client_seed": 845486,
+     "reset_seed": 877400
+    },
+    "2": {
+     "client_seed": 299748,
+     "reset_seed": 578587
+    }
+   }
+  },
+  {
+   "task": 2284,
+   "family": "Light",
+   "category": "Light Conditions",
+   "name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_light_38",
+   "base_task": "next_to_the_ramekin",
+   "init": 47,
+   "pairs": {
+    "1": {
+     "client_seed": 683084,
+     "reset_seed": 641346
+    },
+    "2": {
+     "client_seed": 380168,
+     "reset_seed": 289134
+    }
+   }
+  },
+  {
+   "task": 2283,
+   "family": "Light",
+   "category": "Light Conditions",
+   "name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_light_21",
+   "base_task": "next_to_the_ramekin",
+   "init": 11,
+   "pairs": {
+    "1": {
+     "client_seed": 75769,
+     "reset_seed": 537081
+    },
+    "2": {
+     "client_seed": 635312,
+     "reset_seed": 586531
+    }
+   }
+  },
+  {
+   "task": 1933,
+   "family": "Objec",
+   "category": "Objects Layout",
+   "name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_level2_sample2",
+   "base_task": "next_to_the_ramekin",
+   "init": 38,
+   "pairs": {
+    "1": {
+     "client_seed": 319787,
+     "reset_seed": 43468
+    },
+    "2": {
+     "client_seed": 141613,
+     "reset_seed": 854052
+    }
+   }
+  },
+  {
+   "task": 1921,
+   "family": "Objec",
+   "category": "Objects Layout",
+   "name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_add_22",
+   "base_task": "next_to_the_ramekin",
+   "init": 43,
+   "pairs": {
+    "1": {
+     "client_seed": 340962,
+     "reset_seed": 134809
+    },
+    "2": {
+     "client_seed": 121270,
+     "reset_seed": 610433
+    }
+   }
+  },
+  {
+   "task": 1923,
+   "family": "Objec",
+   "category": "Objects Layout",
+   "name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_add_24",
+   "base_task": "next_to_the_ramekin",
+   "init": 8,
+   "pairs": {
+    "1": {
+     "client_seed": 34760,
+     "reset_seed": 366743
+    },
+    "2": {
+     "client_seed": 698377,
+     "reset_seed": 863892
+    }
+   }
+  },
+  {
+   "task": 297,
+   "family": "Robot",
+   "category": "Robot Initial States",
+   "name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_162",
+   "base_task": "next_to_the_ramekin",
+   "init": 5,
+   "pairs": {
+    "1": {
+     "client_seed": 210441,
+     "reset_seed": 548442
+    },
+    "2": {
+     "client_seed": 295384,
+     "reset_seed": 276465
+    }
+   }
+  },
+  {
+   "task": 303,
+   "family": "Robot",
+   "category": "Robot Initial States",
+   "name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_242",
+   "base_task": "next_to_the_ramekin",
+   "init": 11,
+   "pairs": {
+    "1": {
+     "client_seed": 838298,
+     "reset_seed": 618321
+    },
+    "2": {
+     "client_seed": 419942,
+     "reset_seed": 451793
+    }
+   }
+  },
+  {
+   "task": 312,
+   "family": "Robot",
+   "category": "Robot Initial States",
+   "name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_332",
+   "base_task": "next_to_the_ramekin",
+   "init": 29,
+   "pairs": {
+    "1": {
+     "client_seed": 647314,
+     "reset_seed": 747605
+    },
+    "2": {
+     "client_seed": 679661,
+     "reset_seed": 94073
+    }
+   }
+  },
+  {
+   "task": 315,
+   "family": "Robot",
+   "category": "Robot Initial States",
+   "name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_362",
+   "base_task": "next_to_the_ramekin",
+   "init": 2,
+   "pairs": {
+    "1": {
+     "client_seed": 673049,
+     "reset_seed": 282898
+    },
+    "2": {
+     "client_seed": 630776,
+     "reset_seed": 648755
+    }
+   }
+  },
+  {
+   "task": 291,
+   "family": "Robot",
+   "category": "Robot Initial States",
+   "name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_62",
+   "base_task": "next_to_the_ramekin",
+   "init": 44,
+   "pairs": {
+    "1": {
+     "client_seed": 401031,
+     "reset_seed": 305349
+    },
+    "2": {
+     "client_seed": 751319,
+     "reset_seed": 271849
+    }
+   }
+  },
+  {
+   "task": 1435,
+   "family": "Senso",
+   "category": "Sensor Noise",
+   "name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_0_noise_46",
+   "base_task": "next_to_the_ramekin",
+   "init": 17,
+   "pairs": {
+    "1": {
+     "client_seed": 821533,
+     "reset_seed": 787751
+    },
+    "2": {
+     "client_seed": 841716,
+     "reset_seed": 170589
+    }
+   }
+  },
+  {
+   "task": 1415,
+   "family": "Senso",
+   "category": "Sensor Noise",
+   "name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_0_noise_13",
+   "base_task": "next_to_the_ramekin",
+   "init": 11,
+   "pairs": {
+    "1": {
+     "client_seed": 785786,
+     "reset_seed": 215712
+    },
+    "2": {
+     "client_seed": 808500,
+     "reset_seed": 637653
+    }
+   }
+  },
+  {
+   "task": 1431,
+   "family": "Senso",
+   "category": "Sensor Noise",
+   "name": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_0_noise_40",
+   "base_task": "next_to_the_ramekin",
+   "init": 35,
+   "pairs": {
+    "1": {
+     "client_seed": 701645,
+     "reset_seed": 666494
+    },
+    "2": {
+     "client_seed": 187940,
+     "reset_seed": 418065
+    }
+   }
+  },
+  {
+   "task": 167,
+   "family": "Backg",
+   "category": "Background Textures",
+   "name": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_tb_9",
+   "base_task": "on_the_cookie_box",
+   "init": 9,
+   "pairs": {
+    "1": {
+     "client_seed": 385330,
+     "reset_seed": 551238
+    },
+    "2": {
+     "client_seed": 579850,
+     "reset_seed": 418263
+    }
+   }
+  },
+  {
+   "task": 163,
+   "family": "Backg",
+   "category": "Background Textures",
+   "name": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_tb_3",
+   "base_task": "on_the_cookie_box",
+   "init": 33,
+   "pairs": {
+    "1": {
+     "client_seed": 742007,
+     "reset_seed": 867811
+    },
+    "2": {
+     "client_seed": 695374,
+     "reset_seed": 297138
+    }
+   }
+  },
+  {
+   "task": 165,
+   "family": "Backg",
+   "category": "Background Textures",
+   "name": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_tb_6",
+   "base_task": "on_the_cookie_box",
+   "init": 6,
+   "pairs": {
+    "1": {
+     "client_seed": 361547,
+     "reset_seed": 600483
+    },
+    "2": {
+     "client_seed": 886423,
+     "reset_seed": 641712
+    }
+   }
+  },
+  {
+   "task": 145,
+   "family": "Backg",
+   "category": "Background Textures",
+   "name": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_table_27",
+   "base_task": "on_the_cookie_box",
+   "init": 11,
+   "pairs": {
+    "1": {
+     "client_seed": 553427,
+     "reset_seed": 329912
+    },
+    "2": {
+     "client_seed": 434826,
+     "reset_seed": 275306
+    }
+   }
+  },
+  {
+   "task": 139,
+   "family": "Backg",
+   "category": "Background Textures",
+   "name": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_table_13",
+   "base_task": "on_the_cookie_box",
+   "init": 15,
+   "pairs": {
+    "1": {
+     "client_seed": 290946,
+     "reset_seed": 120113
+    },
+    "2": {
+     "client_seed": 278278,
+     "reset_seed": 493639
+    }
+   }
+  },
+  {
+   "task": 161,
+   "family": "Backg",
+   "category": "Background Textures",
+   "name": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_tb_22",
+   "base_task": "on_the_cookie_box",
+   "init": 41,
+   "pairs": {
+    "1": {
+     "client_seed": 256876,
+     "reset_seed": 159453
+    },
+    "2": {
+     "client_seed": 740376,
+     "reset_seed": 132064
+    }
+   }
+  },
+  {
+   "task": 722,
+   "family": "Camer",
+   "category": "Camera Viewpoints",
+   "name": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_view_54_15_100_0_0_initstate_0",
+   "base_task": "on_the_cookie_box",
+   "init": 28,
+   "pairs": {
+    "1": {
+     "client_seed": 485082,
+     "reset_seed": 108586
+    },
+    "2": {
+     "client_seed": 554135,
+     "reset_seed": 556167
+    }
+   }
+  },
+  {
+   "task": 719,
+   "family": "Camer",
+   "category": "Camera Viewpoints",
+   "name": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_view_53_0_100_0_0_initstate_0",
+   "base_task": "on_the_cookie_box",
+   "init": 16,
+   "pairs": {
+    "1": {
+     "client_seed": 830185,
+     "reset_seed": 519177
+    },
+    "2": {
+     "client_seed": 433265,
+     "reset_seed": 488051
+    }
+   }
+  },
+  {
+   "task": 689,
+   "family": "Camer",
+   "category": "Camera Viewpoints",
+   "name": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_view_0_0_134_0_0_initstate_0",
+   "base_task": "on_the_cookie_box",
+   "init": 4,
+   "pairs": {
+    "1": {
+     "client_seed": 651119,
+     "reset_seed": 632351
+    },
+    "2": {
+     "client_seed": 2039,
+     "reset_seed": 846212
+    }
+   }
+  },
+  {
+   "task": 691,
+   "family": "Camer",
+   "category": "Camera Viewpoints",
+   "name": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_view_0_0_136_0_0_initstate_0",
+   "base_task": "on_the_cookie_box",
+   "init": 18,
+   "pairs": {
+    "1": {
+     "client_seed": 107443,
+     "reset_seed": 774075
+    },
+    "2": {
+     "client_seed": 703057,
+     "reset_seed": 41761
+    }
+   }
+  },
+  {
+   "task": 705,
+   "family": "Camer",
+   "category": "Camera Viewpoints",
+   "name": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_view_46_0_100_0_0_initstate_0",
+   "base_task": "on_the_cookie_box",
+   "init": 1,
+   "pairs": {
+    "1": {
+     "client_seed": 564434,
+     "reset_seed": 675580
+    },
+    "2": {
+     "client_seed": 427203,
+     "reset_seed": 667581
+    }
+   }
+  },
+  {
+   "task": 727,
+   "family": "Camer",
+   "category": "Camera Viewpoints",
+   "name": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_view_57_0_100_0_0_initstate_0",
+   "base_task": "on_the_cookie_box",
+   "init": 33,
+   "pairs": {
+    "1": {
+     "client_seed": 132321,
+     "reset_seed": 80707
+    },
+    "2": {
+     "client_seed": 562899,
+     "reset_seed": 767531
+    }
+   }
+  },
+  {
+   "task": 706,
+   "family": "Camer",
+   "category": "Camera Viewpoints",
+   "name": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_view_46_15_100_0_0_initstate_0",
+   "base_task": "on_the_cookie_box",
+   "init": 9,
+   "pairs": {
+    "1": {
+     "client_seed": 535277,
+     "reset_seed": 585080
+    },
+    "2": {
+     "client_seed": 772773,
+     "reset_seed": 679883
+    }
+   }
+  },
+  {
+   "task": 2313,
+   "family": "Light",
+   "category": "Light Conditions",
+   "name": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_light_7",
+   "base_task": "on_the_cookie_box",
+   "init": 39,
+   "pairs": {
+    "1": {
+     "client_seed": 326615,
+     "reset_seed": 627429
+    },
+    "2": {
+     "client_seed": 356281,
+     "reset_seed": 343879
+    }
+   }
+  },
+  {
+   "task": 2310,
+   "family": "Light",
+   "category": "Light Conditions",
+   "name": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_light_48",
+   "base_task": "on_the_cookie_box",
+   "init": 29,
+   "pairs": {
+    "1": {
+     "client_seed": 215146,
+     "reset_seed": 684046
+    },
+    "2": {
+     "client_seed": 268529,
+     "reset_seed": 500122
+    }
+   }
+  },
+  {
+   "task": 2296,
+   "family": "Light",
+   "category": "Light Conditions",
+   "name": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_light_21",
+   "base_task": "on_the_cookie_box",
+   "init": 14,
+   "pairs": {
+    "1": {
+     "client_seed": 388469,
+     "reset_seed": 875548
+    },
+    "2": {
+     "client_seed": 161652,
+     "reset_seed": 574049
+    }
+   }
+  },
+  {
+   "task": 1953,
+   "family": "Objec",
+   "category": "Objects Layout",
+   "name": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_add_16",
+   "base_task": "on_the_cookie_box",
+   "init": 16,
+   "pairs": {
+    "1": {
+     "client_seed": 438853,
+     "reset_seed": 819147
+    },
+    "2": {
+     "client_seed": 3350,
+     "reset_seed": 22848
+    }
+   }
+  },
+  {
+   "task": 1964,
+   "family": "Objec",
+   "category": "Objects Layout",
+   "name": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_add_27",
+   "base_task": "on_the_cookie_box",
+   "init": 17,
+   "pairs": {
+    "1": {
+     "client_seed": 726674,
+     "reset_seed": 97167
+    },
+    "2": {
+     "client_seed": 361358,
+     "reset_seed": 862153
+    }
+   }
+  },
+  {
+   "task": 1980,
+   "family": "Objec",
+   "category": "Objects Layout",
+   "name": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_level2_sample4",
+   "base_task": "on_the_cookie_box",
+   "init": 6,
+   "pairs": {
+    "1": {
+     "client_seed": 377442,
+     "reset_seed": 335347
+    },
+    "2": {
+     "client_seed": 728341,
+     "reset_seed": 302757
+    }
+   }
+  },
+  {
+   "task": 367,
+   "family": "Robot",
+   "category": "Robot Initial States",
+   "name": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_204",
+   "base_task": "on_the_cookie_box",
+   "init": 25,
+   "pairs": {
+    "1": {
+     "client_seed": 441356,
+     "reset_seed": 15932
+    },
+    "2": {
+     "client_seed": 178409,
+     "reset_seed": 386389
+    }
+   }
+  },
+  {
+   "task": 372,
+   "family": "Robot",
+   "category": "Robot Initial States",
+   "name": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_324",
+   "base_task": "on_the_cookie_box",
+   "init": 7,
+   "pairs": {
+    "1": {
+     "client_seed": 140043,
+     "reset_seed": 511389
+    },
+    "2": {
+     "client_seed": 795256,
+     "reset_seed": 260141
+    }
+   }
+  },
+  {
+   "task": 185,
+   "family": "Backg",
+   "category": "Background Textures",
+   "name": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_table_6",
+   "base_task": "on_the_ramekin",
+   "init": 11,
+   "pairs": {
+    "1": {
+     "client_seed": 703848,
+     "reset_seed": 357114
+    },
+    "2": {
+     "client_seed": 114260,
+     "reset_seed": 248708
+    }
+   }
+  },
+  {
+   "task": 173,
+   "family": "Backg",
+   "category": "Background Textures",
+   "name": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_table_16",
+   "base_task": "on_the_ramekin",
+   "init": 17,
+   "pairs": {
+    "1": {
+     "client_seed": 850079,
+     "reset_seed": 311215
+    },
+    "2": {
+     "client_seed": 798847,
+     "reset_seed": 371342
+    }
+   }
+  },
+  {
+   "task": 191,
+   "family": "Backg",
+   "category": "Background Textures",
+   "name": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_tb_14",
+   "base_task": "on_the_ramekin",
+   "init": 10,
+   "pairs": {
+    "1": {
+     "client_seed": 479046,
+     "reset_seed": 157472
+    },
+    "2": {
+     "client_seed": 192010,
+     "reset_seed": 630875
+    }
+   }
+  },
+  {
+   "task": 185,
+   "family": "Backg",
+   "category": "Background Textures",
+   "name": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_table_6",
+   "base_task": "on_the_ramekin",
+   "init": 25,
+   "pairs": {
+    "1": {
+     "client_seed": 348095,
+     "reset_seed": 777892
+    },
+    "2": {
+     "client_seed": 183020,
+     "reset_seed": 215426
+    }
+   }
+  },
+  {
+   "task": 797,
+   "family": "Camer",
+   "category": "Camera Viewpoints",
+   "name": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_view_0_0_100_350_352_initstate_0",
+   "base_task": "on_the_ramekin",
+   "init": 8,
+   "pairs": {
+    "1": {
+     "client_seed": 244377,
+     "reset_seed": 382918
+    },
+    "2": {
+     "client_seed": 798996,
+     "reset_seed": 476141
+    }
+   }
+  },
+  {
+   "task": 797,
+   "family": "Camer",
+   "category": "Camera Viewpoints",
+   "name": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_view_0_0_100_350_352_initstate_0",
+   "base_task": "on_the_ramekin",
+   "init": 33,
+   "pairs": {
+    "1": {
+     "client_seed": 280501,
+     "reset_seed": 892525
+    },
+    "2": {
+     "client_seed": 539651,
+     "reset_seed": 781042
+    }
+   }
+  },
+  {
+   "task": 1182,
+   "family": "Langu",
+   "category": "Language Instructions",
+   "name": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_language_23_view_0_0_100_0_0_initstate_0",
+   "base_task": "on_the_ramekin",
+   "init": 18,
+   "pairs": {
+    "1": {
+     "client_seed": 196650,
+     "reset_seed": 97103
+    },
+    "2": {
+     "client_seed": 104105,
+     "reset_seed": 305963
+    }
+   }
+  },
+  {
+   "task": 1172,
+   "family": "Langu",
+   "category": "Language Instructions",
+   "name": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_language_8_view_0_0_100_0_0_initstate_0",
+   "base_task": "on_the_ramekin",
+   "init": 30,
+   "pairs": {
+    "1": {
+     "client_seed": 866791,
+     "reset_seed": 832904
+    },
+    "2": {
+     "client_seed": 283050,
+     "reset_seed": 284472
+    }
+   }
+  },
+  {
+   "task": 1189,
+   "family": "Langu",
+   "category": "Language Instructions",
+   "name": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_language_31_view_0_0_100_0_0_initstate_0",
+   "base_task": "on_the_ramekin",
+   "init": 37,
+   "pairs": {
+    "1": {
+     "client_seed": 483159,
+     "reset_seed": 189839
+    },
+    "2": {
+     "client_seed": 232618,
+     "reset_seed": 275660
+    }
+   }
+  },
+  {
+   "task": 2344,
+   "family": "Light",
+   "category": "Light Conditions",
+   "name": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_light_5",
+   "base_task": "on_the_ramekin",
+   "init": 44,
+   "pairs": {
+    "1": {
+     "client_seed": 800426,
+     "reset_seed": 250634
+    },
+    "2": {
+     "client_seed": 413675,
+     "reset_seed": 175969
+    }
+   }
+  },
+  {
+   "task": 2329,
+   "family": "Light",
+   "category": "Light Conditions",
+   "name": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_light_25",
+   "base_task": "on_the_ramekin",
+   "init": 15,
+   "pairs": {
+    "1": {
+     "client_seed": 358746,
+     "reset_seed": 161483
+    },
+    "2": {
+     "client_seed": 511048,
+     "reset_seed": 97555
+    }
+   }
+  },
+  {
+   "task": 2324,
+   "family": "Light",
+   "category": "Light Conditions",
+   "name": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_light_2",
+   "base_task": "on_the_ramekin",
+   "init": 48,
+   "pairs": {
+    "1": {
+     "client_seed": 890345,
+     "reset_seed": 713503
+    },
+    "2": {
+     "client_seed": 65397,
+     "reset_seed": 767981
+    }
+   }
+  },
+  {
+   "task": 2003,
+   "family": "Objec",
+   "category": "Objects Layout",
+   "name": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_add_21",
+   "base_task": "on_the_ramekin",
+   "init": 30,
+   "pairs": {
+    "1": {
+     "client_seed": 501563,
+     "reset_seed": 76475
+    },
+    "2": {
+     "client_seed": 851535,
+     "reset_seed": 573855
+    }
+   }
+  },
+  {
+   "task": 2023,
+   "family": "Objec",
+   "category": "Objects Layout",
+   "name": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_level3_sample2",
+   "base_task": "on_the_ramekin",
+   "init": 1,
+   "pairs": {
+    "1": {
+     "client_seed": 265761,
+     "reset_seed": 195040
+    },
+    "2": {
+     "client_seed": 229810,
+     "reset_seed": 527000
+    }
+   }
+  },
+  {
+   "task": 1996,
+   "family": "Objec",
+   "category": "Objects Layout",
+   "name": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_add_12",
+   "base_task": "on_the_ramekin",
+   "init": 37,
+   "pairs": {
+    "1": {
+     "client_seed": 506108,
+     "reset_seed": 636850
+    },
+    "2": {
+     "client_seed": 80768,
+     "reset_seed": 73081
+    }
+   }
+  },
+  {
+   "task": 2029,
+   "family": "Objec",
+   "category": "Objects Layout",
+   "name": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_level5_sample1",
+   "base_task": "on_the_ramekin",
+   "init": 36,
+   "pairs": {
+    "1": {
+     "client_seed": 47005,
+     "reset_seed": 628791
+    },
+    "2": {
+     "client_seed": 607082,
+     "reset_seed": 568717
+    }
+   }
+  },
+  {
+   "task": 432,
+   "family": "Robot",
+   "category": "Robot Initial States",
+   "name": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_146",
+   "base_task": "on_the_ramekin",
+   "init": 1,
+   "pairs": {
+    "1": {
+     "client_seed": 47799,
+     "reset_seed": 251031
+    },
+    "2": {
+     "client_seed": 530542,
+     "reset_seed": 274911
+    }
+   }
+  },
+  {
+   "task": 431,
+   "family": "Robot",
+   "category": "Robot Initial States",
+   "name": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_136",
+   "base_task": "on_the_ramekin",
+   "init": 10,
+   "pairs": {
+    "1": {
+     "client_seed": 728152,
+     "reset_seed": 704344
+    },
+    "2": {
+     "client_seed": 639576,
+     "reset_seed": 376024
+    }
+   }
+  },
+  {
+   "task": 1549,
+   "family": "Senso",
+   "category": "Sensor Noise",
+   "name": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_0_noise_5",
+   "base_task": "on_the_ramekin",
+   "init": 19,
+   "pairs": {
+    "1": {
+     "client_seed": 793614,
+     "reset_seed": 583837
+    },
+    "2": {
+     "client_seed": 854993,
+     "reset_seed": 39488
+    }
+   }
+  },
+  {
+   "task": 1577,
+   "family": "Senso",
+   "category": "Sensor Noise",
+   "name": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_0_noise_45",
+   "base_task": "on_the_ramekin",
+   "init": 34,
+   "pairs": {
+    "1": {
+     "client_seed": 246039,
+     "reset_seed": 22321
+    },
+    "2": {
+     "client_seed": 276688,
+     "reset_seed": 794642
+    }
+   }
+  },
+  {
+   "task": 1549,
+   "family": "Senso",
+   "category": "Sensor Noise",
+   "name": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_0_noise_5",
+   "base_task": "on_the_ramekin",
+   "init": 26,
+   "pairs": {
+    "1": {
+     "client_seed": 478611,
+     "reset_seed": 384631
+    },
+    "2": {
+     "client_seed": 360147,
+     "reset_seed": 458892
+    }
+   }
+  },
+  {
+   "task": 225,
+   "family": "Backg",
+   "category": "Background Textures",
+   "name": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_tb_10",
+   "base_task": "on_the_stove",
+   "init": 18,
+   "pairs": {
+    "1": {
+     "client_seed": 873400,
+     "reset_seed": 71014
+    },
+    "2": {
+     "client_seed": 430936,
+     "reset_seed": 249035
+    }
+   }
+  },
+  {
+   "task": 205,
+   "family": "Backg",
+   "category": "Background Textures",
+   "name": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_table_11",
+   "base_task": "on_the_stove",
+   "init": 48,
+   "pairs": {
+    "1": {
+     "client_seed": 753255,
+     "reset_seed": 232414
+    },
+    "2": {
+     "client_seed": 806782,
+     "reset_seed": 274077
+    }
+   }
+  },
+  {
+   "task": 217,
+   "family": "Backg",
+   "category": "Background Textures",
+   "name": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_table_25",
+   "base_task": "on_the_stove",
+   "init": 43,
+   "pairs": {
+    "1": {
+     "client_seed": 276563,
+     "reset_seed": 273488
+    },
+    "2": {
+     "client_seed": 180275,
+     "reset_seed": 735329
+    }
+   }
+  },
+  {
+   "task": 233,
+   "family": "Backg",
+   "category": "Background Textures",
+   "name": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_tb_2",
+   "base_task": "on_the_stove",
+   "init": 8,
+   "pairs": {
+    "1": {
+     "client_seed": 571216,
+     "reset_seed": 61314
+    },
+    "2": {
+     "client_seed": 172249,
+     "reset_seed": 788538
+    }
+   }
+  },
+  {
+   "task": 211,
+   "family": "Backg",
+   "category": "Background Textures",
+   "name": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_table_2",
+   "base_task": "on_the_stove",
+   "init": 18,
+   "pairs": {
+    "1": {
+     "client_seed": 650912,
+     "reset_seed": 658699
+    },
+    "2": {
+     "client_seed": 849951,
+     "reset_seed": 81203
+    }
+   }
+  },
+  {
+   "task": 902,
+   "family": "Camer",
+   "category": "Camera Viewpoints",
+   "name": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_view_323_15_100_0_0_initstate_0",
+   "base_task": "on_the_stove",
+   "init": 3,
+   "pairs": {
+    "1": {
+     "client_seed": 251555,
+     "reset_seed": 499080
+    },
+    "2": {
+     "client_seed": 803769,
+     "reset_seed": 347903
+    }
+   }
+  },
+  {
+   "task": 1248,
+   "family": "Langu",
+   "category": "Language Instructions",
+   "name": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_language_2_view_0_0_100_0_0_initstate_0",
+   "base_task": "on_the_stove",
+   "init": 27,
+   "pairs": {
+    "1": {
+     "client_seed": 104012,
+     "reset_seed": 424235
+    },
+    "2": {
+     "client_seed": 248367,
+     "reset_seed": 698954
+    }
+   }
+  },
+  {
+   "task": 1270,
+   "family": "Langu",
+   "category": "Language Instructions",
+   "name": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_language_33_view_0_0_100_0_0_initstate_0",
+   "base_task": "on_the_stove",
+   "init": 34,
+   "pairs": {
+    "1": {
+     "client_seed": 725154,
+     "reset_seed": 599322
+    },
+    "2": {
+     "client_seed": 264524,
+     "reset_seed": 318437
+    }
+   }
+  },
+  {
+   "task": 1259,
+   "family": "Langu",
+   "category": "Language Instructions",
+   "name": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_language_16_view_0_0_100_0_0_initstate_0",
+   "base_task": "on_the_stove",
+   "init": 24,
+   "pairs": {
+    "1": {
+     "client_seed": 204718,
+     "reset_seed": 144783
+    },
+    "2": {
+     "client_seed": 729864,
+     "reset_seed": 268902
+    }
+   }
+  },
+  {
+   "task": 2354,
+   "family": "Light",
+   "category": "Light Conditions",
+   "name": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_light_16",
+   "base_task": "on_the_stove",
+   "init": 30,
+   "pairs": {
+    "1": {
+     "client_seed": 891148,
+     "reset_seed": 676422
+    },
+    "2": {
+     "client_seed": 646003,
+     "reset_seed": 27711
+    }
+   }
+  },
+  {
+   "task": 2379,
+   "family": "Light",
+   "category": "Light Conditions",
+   "name": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_light_50",
+   "base_task": "on_the_stove",
+   "init": 35,
+   "pairs": {
+    "1": {
+     "client_seed": 556791,
+     "reset_seed": 76666
+    },
+    "2": {
+     "client_seed": 217004,
+     "reset_seed": 356464
+    }
+   }
+  },
+  {
+   "task": 2374,
+   "family": "Light",
+   "category": "Light Conditions",
+   "name": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_light_44",
+   "base_task": "on_the_stove",
+   "init": 8,
+   "pairs": {
+    "1": {
+     "client_seed": 117138,
+     "reset_seed": 615415
+    },
+    "2": {
+     "client_seed": 642599,
+     "reset_seed": 18622
+    }
+   }
+  },
+  {
+   "task": 2356,
+   "family": "Light",
+   "category": "Light Conditions",
+   "name": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_light_19",
+   "base_task": "on_the_stove",
+   "init": 16,
+   "pairs": {
+    "1": {
+     "client_seed": 191604,
+     "reset_seed": 104381
+    },
+    "2": {
+     "client_seed": 846858,
+     "reset_seed": 502237
+    }
+   }
+  },
+  {
+   "task": 2380,
+   "family": "Light",
+   "category": "Light Conditions",
+   "name": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_light_8",
+   "base_task": "on_the_stove",
+   "init": 43,
+   "pairs": {
+    "1": {
+     "client_seed": 94818,
+     "reset_seed": 194264
+    },
+    "2": {
+     "client_seed": 408800,
+     "reset_seed": 368859
+    }
+   }
+  },
+  {
+   "task": 2050,
+   "family": "Objec",
+   "category": "Objects Layout",
+   "name": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_add_8",
+   "base_task": "on_the_stove",
+   "init": 15,
+   "pairs": {
+    "1": {
+     "client_seed": 632385,
+     "reset_seed": 296447
+    },
+    "2": {
+     "client_seed": 22225,
+     "reset_seed": 658488
+    }
+   }
+  },
+  {
+   "task": 2056,
+   "family": "Objec",
+   "category": "Objects Layout",
+   "name": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_level2_sample2",
+   "base_task": "on_the_stove",
+   "init": 8,
+   "pairs": {
+    "1": {
+     "client_seed": 752884,
+     "reset_seed": 139058
+    },
+    "2": {
+     "client_seed": 755979,
+     "reset_seed": 689573
+    }
+   }
+  },
+  {
+   "task": 2048,
+   "family": "Objec",
+   "category": "Objects Layout",
+   "name": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_add_5",
+   "base_task": "on_the_stove",
+   "init": 35,
+   "pairs": {
+    "1": {
+     "client_seed": 217806,
+     "reset_seed": 5940
+    },
+    "2": {
+     "client_seed": 400955,
+     "reset_seed": 189983
+    }
+   }
+  },
+  {
+   "task": 2041,
+   "family": "Objec",
+   "category": "Objects Layout",
+   "name": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_add_21",
+   "base_task": "on_the_stove",
+   "init": 19,
+   "pairs": {
+    "1": {
+     "client_seed": 176810,
+     "reset_seed": 413001
+    },
+    "2": {
+     "client_seed": 392093,
+     "reset_seed": 775130
+    }
+   }
+  },
+  {
+   "task": 2047,
+   "family": "Objec",
+   "category": "Objects Layout",
+   "name": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_add_4",
+   "base_task": "on_the_stove",
+   "init": 17,
+   "pairs": {
+    "1": {
+     "client_seed": 841281,
+     "reset_seed": 355364
+    },
+    "2": {
+     "client_seed": 194679,
+     "reset_seed": 89771
+    }
+   }
+  },
+  {
+   "task": 1647,
+   "family": "Senso",
+   "category": "Sensor Noise",
+   "name": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_0_noise_39",
+   "base_task": "on_the_stove",
+   "init": 37,
+   "pairs": {
+    "1": {
+     "client_seed": 347141,
+     "reset_seed": 886013
+    },
+    "2": {
+     "client_seed": 252837,
+     "reset_seed": 90004
+    }
+   }
+  },
+  {
+   "task": 1633,
+   "family": "Senso",
+   "category": "Sensor Noise",
+   "name": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_0_noise_19",
+   "base_task": "on_the_stove",
+   "init": 15,
+   "pairs": {
+    "1": {
+     "client_seed": 376170,
+     "reset_seed": 33782
+    },
+    "2": {
+     "client_seed": 233760,
+     "reset_seed": 310227
+    }
+   }
+  },
+  {
+   "task": 251,
+   "family": "Backg",
+   "category": "Background Textures",
+   "name": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_table_3",
+   "base_task": "on_the_wooden_cabinet",
+   "init": 28,
+   "pairs": {
+    "1": {
+     "client_seed": 760873,
+     "reset_seed": 199465
+    },
+    "2": {
+     "client_seed": 437042,
+     "reset_seed": 218468
+    }
+   }
+  },
+  {
+   "task": 255,
+   "family": "Backg",
+   "category": "Background Textures",
+   "name": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_tb_17",
+   "base_task": "on_the_wooden_cabinet",
+   "init": 48,
+   "pairs": {
+    "1": {
+     "client_seed": 6973,
+     "reset_seed": 342572
+    },
+    "2": {
+     "client_seed": 878987,
+     "reset_seed": 241517
+    }
+   }
+  },
+  {
+   "task": 251,
+   "family": "Backg",
+   "category": "Background Textures",
+   "name": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_table_3",
+   "base_task": "on_the_wooden_cabinet",
+   "init": 24,
+   "pairs": {
+    "1": {
+     "client_seed": 514757,
+     "reset_seed": 862059
+    },
+    "2": {
+     "client_seed": 316961,
+     "reset_seed": 116943
+    }
+   }
+  },
+  {
+   "task": 973,
+   "family": "Camer",
+   "category": "Camera Viewpoints",
+   "name": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_view_349_15_100_0_0_initstate_0",
+   "base_task": "on_the_wooden_cabinet",
+   "init": 36,
+   "pairs": {
+    "1": {
+     "client_seed": 759090,
+     "reset_seed": 351615
+    },
+    "2": {
+     "client_seed": 745447,
+     "reset_seed": 829397
+    }
+   }
+  },
+  {
+   "task": 962,
+   "family": "Camer",
+   "category": "Camera Viewpoints",
+   "name": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_view_0_0_100_358_354_initstate_0",
+   "base_task": "on_the_wooden_cabinet",
+   "init": 19,
+   "pairs": {
+    "1": {
+     "client_seed": 185680,
+     "reset_seed": 627142
+    },
+    "2": {
+     "client_seed": 520086,
+     "reset_seed": 726561
+    }
+   }
+  },
+  {
+   "task": 973,
+   "family": "Camer",
+   "category": "Camera Viewpoints",
+   "name": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_view_349_15_100_0_0_initstate_0",
+   "base_task": "on_the_wooden_cabinet",
+   "init": 16,
+   "pairs": {
+    "1": {
+     "client_seed": 284017,
+     "reset_seed": 210693
+    },
+    "2": {
+     "client_seed": 794200,
+     "reset_seed": 847989
+    }
+   }
+  },
+  {
+   "task": 1372,
+   "family": "Langu",
+   "category": "Language Instructions",
+   "name": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_language_49_view_0_0_100_0_0_initstate_0",
+   "base_task": "on_the_wooden_cabinet",
+   "init": 10,
+   "pairs": {
+    "1": {
+     "client_seed": 81426,
+     "reset_seed": 122744
+    },
+    "2": {
+     "client_seed": 138536,
+     "reset_seed": 53528
+    }
+   }
+  },
+  {
+   "task": 1349,
+   "family": "Langu",
+   "category": "Language Instructions",
+   "name": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_language_25_view_0_0_100_0_0_initstate_0",
+   "base_task": "on_the_wooden_cabinet",
+   "init": 17,
+   "pairs": {
+    "1": {
+     "client_seed": 135492,
+     "reset_seed": 833378
+    },
+    "2": {
+     "client_seed": 24028,
+     "reset_seed": 723608
+    }
+   }
+  },
+  {
+   "task": 1333,
+   "family": "Langu",
+   "category": "Language Instructions",
+   "name": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_language_7_view_0_0_100_0_0_initstate_0",
+   "base_task": "on_the_wooden_cabinet",
+   "init": 7,
+   "pairs": {
+    "1": {
+     "client_seed": 788103,
+     "reset_seed": 157648
+    },
+    "2": {
+     "client_seed": 259434,
+     "reset_seed": 574190
+    }
+   }
+  },
+  {
+   "task": 1372,
+   "family": "Langu",
+   "category": "Language Instructions",
+   "name": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_language_49_view_0_0_100_0_0_initstate_0",
+   "base_task": "on_the_wooden_cabinet",
+   "init": 25,
+   "pairs": {
+    "1": {
+     "client_seed": 441733,
+     "reset_seed": 606651
+    },
+    "2": {
+     "client_seed": 13752,
+     "reset_seed": 64610
+    }
+   }
+  },
+  {
+   "task": 2399,
+   "family": "Light",
+   "category": "Light Conditions",
+   "name": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_light_39",
+   "base_task": "on_the_wooden_cabinet",
+   "init": 7,
+   "pairs": {
+    "1": {
+     "client_seed": 77503,
+     "reset_seed": 632805
+    },
+    "2": {
+     "client_seed": 229850,
+     "reset_seed": 896798
+    }
+   }
+  },
+  {
+   "task": 2399,
+   "family": "Light",
+   "category": "Light Conditions",
+   "name": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_light_39",
+   "base_task": "on_the_wooden_cabinet",
+   "init": 24,
+   "pairs": {
+    "1": {
+     "client_seed": 796571,
+     "reset_seed": 387216
+    },
+    "2": {
+     "client_seed": 728027,
+     "reset_seed": 820172
+    }
+   }
+  },
+  {
+   "task": 2104,
+   "family": "Objec",
+   "category": "Objects Layout",
+   "name": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_level4_sample3",
+   "base_task": "on_the_wooden_cabinet",
+   "init": 26,
+   "pairs": {
+    "1": {
+     "client_seed": 499874,
+     "reset_seed": 728019
+    },
+    "2": {
+     "client_seed": 623392,
+     "reset_seed": 614135
+    }
+   }
+  },
+  {
+   "task": 2081,
+   "family": "Objec",
+   "category": "Objects Layout",
+   "name": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_add_26",
+   "base_task": "on_the_wooden_cabinet",
+   "init": 31,
+   "pairs": {
+    "1": {
+     "client_seed": 752274,
+     "reset_seed": 772697
+    },
+    "2": {
+     "client_seed": 121773,
+     "reset_seed": 611068
+    }
+   }
+  },
+  {
+   "task": 2103,
+   "family": "Objec",
+   "category": "Objects Layout",
+   "name": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_level4_sample2",
+   "base_task": "on_the_wooden_cabinet",
+   "init": 11,
+   "pairs": {
+    "1": {
+     "client_seed": 884181,
+     "reset_seed": 360592
+    },
+    "2": {
+     "client_seed": 376618,
+     "reset_seed": 878228
+    }
+   }
+  },
+  {
+   "task": 2104,
+   "family": "Objec",
+   "category": "Objects Layout",
+   "name": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_level4_sample3",
+   "base_task": "on_the_wooden_cabinet",
+   "init": 41,
+   "pairs": {
+    "1": {
+     "client_seed": 682273,
+     "reset_seed": 475025
+    },
+    "2": {
+     "client_seed": 782503,
+     "reset_seed": 111882
+    }
+   }
+  },
+  {
+   "task": 1723,
+   "family": "Senso",
+   "category": "Sensor Noise",
+   "name": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_0_noise_49",
+   "base_task": "on_the_wooden_cabinet",
+   "init": 45,
+   "pairs": {
+    "1": {
+     "client_seed": 76630,
+     "reset_seed": 833158
+    },
+    "2": {
+     "client_seed": 513698,
+     "reset_seed": 255704
+    }
+   }
+  },
+  {
+   "task": 1701,
+   "family": "Senso",
+   "category": "Sensor Noise",
+   "name": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_0_noise_20",
+   "base_task": "on_the_wooden_cabinet",
+   "init": 38,
+   "pairs": {
+    "1": {
+     "client_seed": 267414,
+     "reset_seed": 305475
+    },
+    "2": {
+     "client_seed": 324443,
+     "reset_seed": 186443
+    }
+   }
+  },
+  {
+   "task": 1715,
+   "family": "Senso",
+   "category": "Sensor Noise",
+   "name": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_0_noise_40",
+   "base_task": "on_the_wooden_cabinet",
+   "init": 37,
+   "pairs": {
+    "1": {
+     "client_seed": 324822,
+     "reset_seed": 898181
+    },
+    "2": {
+     "client_seed": 357906,
+     "reset_seed": 120695
+    }
+   }
+  },
+  {
+   "task": 1707,
+   "family": "Senso",
+   "category": "Sensor Noise",
+   "name": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_0_noise_29",
+   "base_task": "on_the_wooden_cabinet",
+   "init": 42,
+   "pairs": {
+    "1": {
+     "client_seed": 556747,
+     "reset_seed": 21516
+    },
+    "2": {
+     "client_seed": 633404,
+     "reset_seed": 123302
+    }
+   }
+  },
+  {
+   "task": 1723,
+   "family": "Senso",
+   "category": "Sensor Noise",
+   "name": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_view_0_0_100_0_0_initstate_0_noise_49",
+   "base_task": "on_the_wooden_cabinet",
+   "init": 22,
+   "pairs": {
+    "1": {
+     "client_seed": 741787,
+     "reset_seed": 557162
+    },
+    "2": {
+     "client_seed": 291314,
+     "reset_seed": 65317
+    }
+   }
+  }
+ ]
+}

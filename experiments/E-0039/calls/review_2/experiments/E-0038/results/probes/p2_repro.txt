@@ -1,0 +1,3 @@
+rep_A1 vs rep_A2: identical full action sequences True; chunk0 equal True; max|diff| over common chunks 0; ok True/True; steps 72/72
+rep_A1 vs rep_Breset: identical full action sequences False; chunk0 equal False; max|diff| over common chunks 1.03; ok True/True; steps 72/74
+rep_A1 vs rep_Cseed: identical full action sequences False; chunk0 equal False; max|diff| over common chunks 2.08; ok True/True; steps 72/75
