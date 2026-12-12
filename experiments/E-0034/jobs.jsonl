@@ -3,3 +3,5 @@
 {"run_id": "E-0034-smoke", "event": "submitted", "host": "gs09", "note": "detached docker exec; end = EXIT line in log"}
 {"run_id": "E-0034-stageS", "where": "gs09 dlimp", "gpus": 4, "gpu_ids": "4,5,6,7", "gpu_type": "RTX 3090", "log": "/SSD/dl_imp_vla/work/E-0034/out/full.log (gs09)", "cmd": "code/run_stage.sh full", "code_rev": "ccbe8a35ceccffd1", "status": "running", "host": "gs09"}
 {"run_id": "E-0034-stageS", "event": "submitted", "host": "gs09", "note": "detached docker exec; end = EXIT line in the log"}
+{"run_id": "E-0034-stageS", "status": "done", "rc": 0, "start": 1797089135, "end": 1797091650, "note": "added by executor from the gs09 log EXIT stamp"}
+{"run_id": "E-0034-smoke", "status": "done", "rc": 0, "start": 1797088911, "end": 1797089049}

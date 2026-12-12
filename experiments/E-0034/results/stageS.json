@@ -1,0 +1,124 @@
+{
+ "decision": "INCONCLUSIVE",
+ "go_tasks": [],
+ "tasks": {
+  "F2_d8t": {
+   "rate": {
+    "OURS": {
+     "20s": 0.47,
+     "30s": 0.5,
+     "none": 0.52
+    },
+    "PI0": {
+     "20s": 0.41,
+     "30s": 0.47,
+     "none": 0.5
+    },
+    "TV": {
+     "20s": 0.42,
+     "30s": 0.46,
+     "none": 0.49
+    }
+   },
+   "n": {
+    "OURS": 100,
+    "PI0": 100,
+    "TV": 100
+   },
+   "dropped": {
+    "expected": 100,
+    "kept": 100,
+    "dropped_seeds": []
+   },
+   "OURS-TV_20s": {
+    "diff": 0.05,
+    "lo": -0.07,
+    "hi": 0.15,
+    "n_pairs": 100
+   },
+   "OURS-TV_30s": {
+    "diff": 0.04,
+    "lo": -0.08,
+    "hi": 0.14,
+    "n_pairs": 100
+   },
+   "OURS-TV_none": {
+    "diff": 0.03,
+    "lo": -0.09,
+    "hi": 0.13,
+    "n_pairs": 100
+   },
+   "OURS-PI0_20s": {
+    "diff": 0.06,
+    "lo": -0.03,
+    "hi": 0.15,
+    "n_pairs": 100
+   },
+   "OURS-PI0_none": {
+    "diff": 0.02,
+    "lo": -0.07,
+    "hi": 0.12,
+    "n_pairs": 100
+   }
+  },
+  "F3_v10": {
+   "rate": {
+    "OURS": {
+     "20s": 0.46,
+     "30s": 0.49,
+     "none": 0.5
+    },
+    "PI0": {
+     "20s": 0.63,
+     "30s": 0.65,
+     "none": 0.68
+    },
+    "TV": {
+     "20s": 0.42,
+     "30s": 0.57,
+     "none": 0.62
+    }
+   },
+   "n": {
+    "OURS": 100,
+    "PI0": 100,
+    "TV": 100
+   },
+   "dropped": {
+    "expected": 100,
+    "kept": 100,
+    "dropped_seeds": []
+   },
+   "OURS-TV_20s": {
+    "diff": 0.04,
+    "lo": -0.14,
+    "hi": 0.22,
+    "n_pairs": 100
+   },
+   "OURS-TV_30s": {
+    "diff": -0.08,
+    "lo": -0.26,
+    "hi": 0.1,
+    "n_pairs": 100
+   },
+   "OURS-TV_none": {
+    "diff": -0.12,
+    "lo": -0.31,
+    "hi": 0.07,
+    "n_pairs": 100
+   },
+   "OURS-PI0_20s": {
+    "diff": -0.17,
+    "lo": -0.28,
+    "hi": -0.03,
+    "n_pairs": 100
+   },
+   "OURS-PI0_none": {
+    "diff": -0.18,
+    "lo": -0.28,
+    "hi": -0.05,
+    "n_pairs": 100
+   }
+  }
+ }
+}
