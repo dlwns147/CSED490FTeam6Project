@@ -83,3 +83,4 @@ V_hat = mean(D1*D2) - mean(D1)*mean(D2); CI = stratified_bootstrap(by=task, 2000
 - Review 1 issue 4: removed — stage 2 deleted.
 - Review 1 issue 5: accepted — tick and event logging, smoke shows identical applied-action schedules; p1 reads the capped p2 traces.
 - Review 1 issue 6: accepted (probe p1 done: panel, keys, scorer, fixtures) — panel frozen in manifest/panel.json by p1 (counts by base task x family, unique keys, 840 result keys), scorer score39.py and results/verdict_record.json named, incomplete data -> no verdict.
+- Review 2 issue 1: accepted — timing replay (3 capped dev cells x 2 arms x 2 pairs on the E-0039 chain with per-plan tick logging) run as probe p2 before lock.

@@ -1,0 +1,5 @@
+```review
+ok_to_lock: false
+issues:
+  - {class: D, flip: "WIN attributed to the encoder at matched dispatch → attribution unresolved until effective dispatch is verified", bound: "Robot_t432 pair 1 succeeded at step 260 on HEF and capped at 282 on float. The p1 timing report infers application ticks from episode totals, which cannot verify when each action was applied. Ten same-sign repeat discrepancies with all other differences zero would yield centered V_hat = 10/210 − (10/210)^2 = 0.0454, above the 0.04 decision margin.", issue: "The required round-1 timing replay is missing. The E-0038 traces lack the per-decision fields, and p1 explicitly reports that the instrumented E-0039 runner received no board smoke despite the prereg citing one.", fix: "Complete the requested timing replay before lock.", probe: "Replay both arms and both seed pairs for Objec_t1947, Robot_t432, and Senso_t1463 on the registered E-0039 chain. Record actual request and action-application ticks, executed chunk lengths, holds, placement state at termination, and wall time for capped episodes.", severity: blocking}
+```
