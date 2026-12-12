@@ -8,7 +8,7 @@
 ### 1.1 Main goal
 Suggest and test novel, principled research ideas for deploying a distilled robot policy (9.5M int8 NPU encoder +
 12M flow head, distilled from π0.5) on a Raspberry Pi 5 + Hailo-8L, **with board-measured results as the primary
-evidence**, on progressively harder benchmarks, against proper baselines (G-0, G-1). Success: a board-confirmed
+evidence** (G-5: a course project; the aim is a policy that runs well on the board), on progressively harder benchmarks, against proper baselines (G-0, G-1). Success: a board-confirmed
 improvement on a harder benchmark whose mechanism is supported by an audited experiment, or a board-measured
 head-to-head result against a proper baseline (π0.5, TurboVLA) at deployment timing.
 ### 1.2 Areas
@@ -20,8 +20,15 @@ head-to-head result against a proper baseline (π0.5, TurboVLA) at deployment ti
 Board results lead; simulation is a screen only (G-1). The board takes one job at a time; GPU screens (training,
 simulation) run in parallel on the GPU lanes.
 ### 1.4 Rules the user set for the research
-- Every idea is checked against recent research for novelty and compared with proper baselines; constructively
-  critical; no heuristic / easy / incremental proposals (G-2).
+- This is a university course project (G-5): the target is a policy that works well on the board. Two separate
+  tracks (G-6), each with its own queue, preregs marked `- Track: project | research`, and its own Recent lines:
+  - Project track: transfer known strong methods (e.g. on-policy distillation with teacher recovery, chunk
+    inpainting) to the 12M Pi policy; judged by board success on harder suites vs the method in use; no novelty
+    gate (a design review and a proper comparator still apply); it may change the method in use.
+  - Research track: novel ideas through the scout / value-gate loop, checked against recent work with proper
+    baselines, constructively critical, no heuristic / easy / incremental proposals (G-2).
+  - GPUs go to the project track first while the research track has no adopted candidate; the board takes one job
+    at a time from either track.
 
 ## 2. Scope
 - In scope: on-board policy behaviour and timing (LIBERO, LIBERO-Plus, LIBERO-PRO; moving / perturbed tasks),

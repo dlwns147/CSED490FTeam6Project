@@ -4,13 +4,15 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 
 ## Now
 - Method in use: paraphrase-trained head t2_ours_para_t on BCall's 9.5M int8 x4dn3 Hailo-8L encoder (E-0029 PROMOTE 12-12; board 187/210 vs BCall 172/210).
+- Tracks (G-5/G-6, user 12-12 19:40): course project, aim = runs well on the board. Project track (known-method transfers, no novelty gate) gets GPUs first; research track (scout / gates) continues.
 - Running (D-013..17):
   - G-4 batches 3-5 closed 0 adopted (batch 5: K1 stopped on board precision, K2 dropped as RoG-DAgger transplant). Q-005 to the user: board precision cap (A raise cap, B sim-primary + board for >=15 pp, C Plus variants as clusters); PI default B+C.
   - E-0031 (infra, D-016/17): board throughput + seed determinism; exec_1 (sonnet, pid 3479535) profiles a board episode, keys Pi noise by seed, cuts time; acceptance A1-A3 in prereg.md; board in use by it (<= 6 board-h).
-- Sim-first (D-017); ad-hoc short board checks allowed when they speed iteration (D-018). Idle by choice: gs09 0-7 (E-0031 uses some for A1), Slurm 0/4. Batch 7 (scouts/261212-1745-G4b7, T-2): K1 projection vs paraphrase training: REJECT strong x2 -> re-gate 2 REJECT -> batch 7 closed, 0 adopted. Batch 8 (LIBERO-10 / moving) 0 candidates (TILDE answers on-policy distillation). Batches 1-8 dry -> Q-006 to the user (engineering track for known-method transfers?).
+  - E-0032 (project track): LIBERO-10 on-policy distillation + pi0.5 recovery segments; exec_1 (sonnet, stage S sim, gs09 4-7 + Slurm <= 4); review_1 (cxm, helper E-0032/review1) in parallel; go to board if >= +8 pp sim.
+- Sim-first (D-017); ad-hoc short board checks allowed when they speed iteration (D-018). Idle by choice: gs09 0-7 (E-0031 uses some for A1), Slurm 0/4. Batch 7 (scouts/261212-1745-G4b7, T-2): K1 projection vs paraphrase training: REJECT strong x2 -> re-gate 2 REJECT -> batch 7 closed, 0 adopted. Batch 8 (LIBERO-10 / moving) 0 candidates (TILDE answers on-policy distillation). Batches 1-8 dry -> Q-006 answered by G-5/G-6.
 - Kit fc5435a (12-12 19:25). Codex window reset 12-12 13:02 (0%, next reset 12-19).
 - Storage: /data-store1 user quota 1.89 of 2.0 TB (90%) at 13:30; ours 133 GB; rest other projects -> user decides.
-- Open decisions: Q-006 engineering track, Q-002 E-0005/E-0009 audited?, Q-003 publish kit code in the public repo, Q-004 confirm theses + CHARTER 2b / Contributions.
+- Open decisions: Q-002 E-0005/E-0009 audited?, Q-003 publish kit code in the public repo, Q-004 confirm theses + CHARTER 2b / Contributions.
 
 ## Standing
 - Goal: novel, principled improvements to a distilled robot policy on Pi 5 + Hailo-8L, board-measured, on harder benchmarks, vs π0.5 / TurboVLA at deployment timing -> CHARTER.md
@@ -24,13 +26,11 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 
 ## Queue
 (best first; preregs exist and are locked unless noted)
-0. R: G-4 -> batch 1 scouts/261212-0410-G4 done: 0 adopted (K1 stage-cue vs DAgger, K2 grasp tied to training slot: both rejected after two repairs; see dispositions.md). Uncovered frontier rows: A board Plus/PRO + robot-init, B object synonyms w/o LM, C variable delay. Next: batch 2 on A/B/C when the user agrees.
+0. Project track: E-0032 LIBERO-10 recovery distillation (running). Research track: G-4 batches 1-8 closed 0 adopted (scouts/261212-*/dispositions.md).
 1. E-0029 paraphrase head, all 7 families x 210 cells, board (retention without losses).
 2. E-0025 HOLD: 3 Pi repeats, Language-minus-Robot-init 0/+1/+4 (mean +1.67 [-3.50, 6.84]); Robot-init flips more (10-17% vs 3-10%).
-3. E-0024 paired nominal/perturbed starts (C-0027; interrupted).
 4. E-0020 moving-state name replay; E-0021 π0.5/TurboVLA crossed-object baselines.
 5. E-0027/E-0028 teacher overlap + first-chunk comparison on Robot-init; E-0026/E-0030 reader panels (C-0029).
-6. E-0023 selector-score reconstruction (audit failed); E-0022 cancelled.
 
 ## Recent
 - 2026-12-12 E-0029 PROMOTE (audit pass): board paraphrase head 187/210 vs g339 BCall 172/210, +7.14 [+2.86,+11.90]; Language +7 only resolved family; post-lift failures 33->15; now the method in use. C-0053.
