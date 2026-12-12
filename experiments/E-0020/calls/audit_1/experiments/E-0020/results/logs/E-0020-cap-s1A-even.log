@@ -1,0 +1,92 @@
+START 1797029703 46b9340cfd1f GPUS=5
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+WARNING:robosuite_logs:No private macro file found!
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+WARNING:robosuite_logs:It is recommended to use a private macro file
+[robosuite WARNING] To setup, run: python /SSD/dl_imp_vla/env/lib/python3.11/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)
+WARNING:robosuite_logs:To setup, run: python /SSD/dl_imp_vla/env/lib/python3.11/site-packages/robosuite/scripts/setup_macros.py
+MESA-EGL: warning: Not allowed to force software rendering when API explicitly selects a hardware device.
+Creating LIBERO envs | suites=['libero_object'] | n_envs(per task)=1 | init_states=True
+Restricting to task_ids=[0]
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+Built vec env | suite=libero_object | task_id=0 | n_envs=1
+XINST B butter_1 swap 1 instr A | pick up the alphabet soup and place it in the basket
+sp 0 0 {'takeover': None, 'retries': 0, 'ep': 0, 'v': 0.0, 'dd': None, 'clear': None, 'ok': False, 't_ok': None, 't_lift': 181, 't': 282, 'acts': 280, 'holds': 2, 'ninf': 35, 'dmin': 0.053949534612732615, 'hyb': None, 'sel': None, 'camth': None} 98
+sp 0 1 {'takeover': None, 'retries': 0, 'ep': 1, 'v': 0.0, 'dd': None, 'clear': None, 'ok': False, 't_ok': None, 't_lift': 97, 't': 282, 'acts': 280, 'holds': 2, 'ninf': 35, 'dmin': 0.039747641710769506, 'hyb': None, 'sel': None, 'camth': None} 197
+sp 0 2 {'takeover': None, 'retries': 0, 'ep': 2, 'v': 0.0, 'dd': None, 'clear': None, 'ok': True, 't_ok': 97, 't_lift': 37, 't': 97, 'acts': 95, 'holds': 2, 'ninf': 12, 'dmin': 0.02763960678300728, 'hyb': None, 'sel': None, 'camth': None} 244
+sp 0 3 {'takeover': None, 'retries': 0, 'ep': 3, 'v': 0.0, 'dd': None, 'clear': None, 'ok': False, 't_ok': None, 't_lift': 25, 't': 282, 'acts': 280, 'holds': 2, 'ninf': 35, 'dmin': 0.030128147141267853, 'hyb': None, 'sel': None, 'camth': None} 343
+sp 0 4 {'takeover': None, 'retries': 0, 'ep': 4, 'v': 0.0, 'dd': None, 'clear': None, 'ok': False, 't_ok': None, 't_lift': 45, 't': 282, 'acts': 280, 'holds': 2, 'ninf': 35, 'dmin': 0.02776766064974677, 'hyb': None, 'sel': None, 'camth': None} 448
+RATE 0.2
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+WARNING:robosuite_logs:No private macro file found!
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+WARNING:robosuite_logs:It is recommended to use a private macro file
+[robosuite WARNING] To setup, run: python /SSD/dl_imp_vla/env/lib/python3.11/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)
+WARNING:robosuite_logs:To setup, run: python /SSD/dl_imp_vla/env/lib/python3.11/site-packages/robosuite/scripts/setup_macros.py
+MESA-EGL: warning: Not allowed to force software rendering when API explicitly selects a hardware device.
+Creating LIBERO envs | suites=['libero_object'] | n_envs(per task)=1 | init_states=True
+Restricting to task_ids=[2]
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+Built vec env | suite=libero_object | task_id=2 | n_envs=1
+XINST B alphabet_soup_1 swap 1 instr A | pick up the salad dressing and place it in the basket
+sp 2 0 {'takeover': None, 'retries': 0, 'ep': 0, 'v': 0.0, 'dd': None, 'clear': None, 'ok': False, 't_ok': None, 't_lift': None, 't': 282, 'acts': 280, 'holds': 2, 'ninf': 35, 'dmin': 0.03532437221781287, 'hyb': None, 'sel': None, 'camth': None} 107
+sp 2 1 {'takeover': None, 'retries': 0, 'ep': 1, 'v': 0.0, 'dd': None, 'clear': None, 'ok': False, 't_ok': None, 't_lift': None, 't': 282, 'acts': 280, 'holds': 2, 'ninf': 35, 'dmin': 0.04990858731622962, 'hyb': None, 'sel': None, 'camth': None} 214
+sp 2 2 {'takeover': None, 'retries': 0, 'ep': 2, 'v': 0.0, 'dd': None, 'clear': None, 'ok': False, 't_ok': None, 't_lift': None, 't': 282, 'acts': 280, 'holds': 2, 'ninf': 35, 'dmin': 0.045497783985984024, 'hyb': None, 'sel': None, 'camth': None} 318
+sp 2 3 {'takeover': None, 'retries': 0, 'ep': 3, 'v': 0.0, 'dd': None, 'clear': None, 'ok': False, 't_ok': None, 't_lift': None, 't': 282, 'acts': 280, 'holds': 2, 'ninf': 35, 'dmin': 0.03825973142138735, 'hyb': None, 'sel': None, 'camth': None} 426
+sp 2 4 {'takeover': None, 'retries': 0, 'ep': 4, 'v': 0.0, 'dd': None, 'clear': None, 'ok': False, 't_ok': None, 't_lift': None, 't': 282, 'acts': 280, 'holds': 2, 'ninf': 35, 'dmin': 0.05134719432292064, 'hyb': None, 'sel': None, 'camth': None} 532
+RATE 0.0
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+WARNING:robosuite_logs:No private macro file found!
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+WARNING:robosuite_logs:It is recommended to use a private macro file
+[robosuite WARNING] To setup, run: python /SSD/dl_imp_vla/env/lib/python3.11/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)
+WARNING:robosuite_logs:To setup, run: python /SSD/dl_imp_vla/env/lib/python3.11/site-packages/robosuite/scripts/setup_macros.py
+MESA-EGL: warning: Not allowed to force software rendering when API explicitly selects a hardware device.
+Creating LIBERO envs | suites=['libero_object'] | n_envs(per task)=1 | init_states=True
+Restricting to task_ids=[4]
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+Built vec env | suite=libero_object | task_id=4 | n_envs=1
+XINST B alphabet_soup_1 swap 1 instr A | pick up the ketchup and place it in the basket
+sp 4 0 {'takeover': None, 'retries': 0, 'ep': 0, 'v': 0.0, 'dd': None, 'clear': None, 'ok': False, 't_ok': None, 't_lift': None, 't': 282, 'acts': 280, 'holds': 2, 'ninf': 35, 'dmin': 0.13563704313422031, 'hyb': None, 'sel': None, 'camth': None} 98
+sp 4 1 {'takeover': None, 'retries': 0, 'ep': 1, 'v': 0.0, 'dd': None, 'clear': None, 'ok': False, 't_ok': None, 't_lift': None, 't': 282, 'acts': 280, 'holds': 2, 'ninf': 35, 'dmin': 0.14065922615361362, 'hyb': None, 'sel': None, 'camth': None} 209
+sp 4 2 {'takeover': None, 'retries': 0, 'ep': 2, 'v': 0.0, 'dd': None, 'clear': None, 'ok': False, 't_ok': None, 't_lift': None, 't': 282, 'acts': 280, 'holds': 2, 'ninf': 35, 'dmin': 0.16509214618902524, 'hyb': None, 'sel': None, 'camth': None} 340
+sp 4 3 {'takeover': None, 'retries': 0, 'ep': 3, 'v': 0.0, 'dd': None, 'clear': None, 'ok': False, 't_ok': None, 't_lift': None, 't': 282, 'acts': 280, 'holds': 2, 'ninf': 35, 'dmin': 0.1424294529799903, 'hyb': None, 'sel': None, 'camth': None} 440
+sp 4 4 {'takeover': None, 'retries': 0, 'ep': 4, 'v': 0.0, 'dd': None, 'clear': None, 'ok': False, 't_ok': None, 't_lift': None, 't': 282, 'acts': 280, 'holds': 2, 'ninf': 35, 'dmin': 0.11803301078183619, 'hyb': None, 'sel': None, 'camth': None} 547
+RATE 0.0
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+WARNING:robosuite_logs:No private macro file found!
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+WARNING:robosuite_logs:It is recommended to use a private macro file
+[robosuite WARNING] To setup, run: python /SSD/dl_imp_vla/env/lib/python3.11/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)
+WARNING:robosuite_logs:To setup, run: python /SSD/dl_imp_vla/env/lib/python3.11/site-packages/robosuite/scripts/setup_macros.py
+MESA-EGL: warning: Not allowed to force software rendering when API explicitly selects a hardware device.
+Creating LIBERO envs | suites=['libero_object'] | n_envs(per task)=1 | init_states=True
+Restricting to task_ids=[6]
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+Built vec env | suite=libero_object | task_id=6 | n_envs=1
+XINST B bbq_sauce_1 swap 1 instr A | pick up the butter and place it in the basket
+sp 6 0 {'takeover': None, 'retries': 0, 'ep': 0, 'v': 0.0, 'dd': None, 'clear': None, 'ok': False, 't_ok': None, 't_lift': None, 't': 282, 'acts': 280, 'holds': 2, 'ninf': 35, 'dmin': 0.09012327413007103, 'hyb': None, 'sel': None, 'camth': None} 109
+sp 6 1 {'takeover': None, 'retries': 0, 'ep': 1, 'v': 0.0, 'dd': None, 'clear': None, 'ok': False, 't_ok': None, 't_lift': None, 't': 282, 'acts': 280, 'holds': 2, 'ninf': 35, 'dmin': 0.07589342660157365, 'hyb': None, 'sel': None, 'camth': None} 216
+sp 6 2 {'takeover': None, 'retries': 0, 'ep': 2, 'v': 0.0, 'dd': None, 'clear': None, 'ok': False, 't_ok': None, 't_lift': None, 't': 282, 'acts': 280, 'holds': 2, 'ninf': 35, 'dmin': 0.07522295326032773, 'hyb': None, 'sel': None, 'camth': None} 325
+sp 6 3 {'takeover': None, 'retries': 0, 'ep': 3, 'v': 0.0, 'dd': None, 'clear': None, 'ok': False, 't_ok': None, 't_lift': None, 't': 282, 'acts': 280, 'holds': 2, 'ninf': 35, 'dmin': 0.07934216270468539, 'hyb': None, 'sel': None, 'camth': None} 431
+sp 6 4 {'takeover': None, 'retries': 0, 'ep': 4, 'v': 0.0, 'dd': None, 'clear': None, 'ok': False, 't_ok': None, 't_lift': None, 't': 282, 'acts': 280, 'holds': 2, 'ninf': 35, 'dmin': 0.08879726604997167, 'hyb': None, 'sel': None, 'camth': None} 539
+RATE 0.0
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+WARNING:robosuite_logs:No private macro file found!
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+WARNING:robosuite_logs:It is recommended to use a private macro file
+[robosuite WARNING] To setup, run: python /SSD/dl_imp_vla/env/lib/python3.11/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)
+WARNING:robosuite_logs:To setup, run: python /SSD/dl_imp_vla/env/lib/python3.11/site-packages/robosuite/scripts/setup_macros.py
+MESA-EGL: warning: Not allowed to force software rendering when API explicitly selects a hardware device.
+Creating LIBERO envs | suites=['libero_object'] | n_envs(per task)=1 | init_states=True
+Restricting to task_ids=[8]
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+Built vec env | suite=libero_object | task_id=8 | n_envs=1
+XINST B alphabet_soup_1 swap 1 instr A | pick up the chocolate pudding and place it in the basket
+sp 8 0 {'takeover': None, 'retries': 0, 'ep': 0, 'v': 0.0, 'dd': None, 'clear': None, 'ok': False, 't_ok': None, 't_lift': None, 't': 282, 'acts': 280, 'holds': 2, 'ninf': 35, 'dmin': 0.05249989875396667, 'hyb': None, 'sel': None, 'camth': None} 104
+sp 8 1 {'takeover': None, 'retries': 0, 'ep': 1, 'v': 0.0, 'dd': None, 'clear': None, 'ok': False, 't_ok': None, 't_lift': None, 't': 282, 'acts': 280, 'holds': 2, 'ninf': 35, 'dmin': 0.04847894219150752, 'hyb': None, 'sel': None, 'camth': None} 209
+sp 8 2 {'takeover': None, 'retries': 0, 'ep': 2, 'v': 0.0, 'dd': None, 'clear': None, 'ok': True, 't_ok': 114, 't_lift': 38, 't': 114, 'acts': 112, 'holds': 2, 'ninf': 14, 'dmin': 0.013990660181181181, 'hyb': None, 'sel': None, 'camth': None} 265
+sp 8 3 {'takeover': None, 'retries': 0, 'ep': 3, 'v': 0.0, 'dd': None, 'clear': None, 'ok': False, 't_ok': None, 't_lift': 45, 't': 282, 'acts': 280, 'holds': 2, 'ninf': 35, 'dmin': 0.01760694145763616, 'hyb': None, 'sel': None, 'camth': None} 370
+sp 8 4 {'takeover': None, 'retries': 0, 'ep': 4, 'v': 0.0, 'dd': None, 'clear': None, 'ok': False, 't_ok': None, 't_lift': None, 't': 282, 'acts': 280, 'holds': 2, 'ninf': 35, 'dmin': 0.03884086783279652, 'hyb': None, 'sel': None, 'camth': None} 476
+RATE 0.2
+EXIT 0 1797032379

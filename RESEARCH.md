@@ -6,11 +6,9 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 - Method in use: BCall (9.5M int8 x4dn3 encoder on Hailo-8L + 12M FiLM flow head on Pi CPU); candidate = paraphrase-trained head t2_ours_para_t (E-0019).
 - Running (user go 12-12, D-013..15: gs09 first, Slurm RTX3090+A5000 <= 4; machine call slots are shared and often full):
   - E-0029 board chain on gs09 (pid 933, done file rt/g379.done; probe prints "end").
-  - E-0024 CLOSED HOLD (see Recent). gs09 0-3 free.
-  - E-0020 RUNNING since 08:00 on gs09 4-5 (launch_4 ok, hash 975f5898): 4 capture workers (done files results/cap/done_E-0020-cap-*) then E-0020-expert (end = "EXIT" in its log, end line in the gs09 checkout jobs.jsonl); ~2.3 GPU-h. End: copy end lines, pull, finalize.sh.
+  - E-0020 RUN DONE 09:00 (all rc 0; pulled; finalize COMPLETE): reset name-switch 0.75/0.70 decays to 0.105/0.03 at last pre-close decision; expert gate not qualified in either layout -> every action open. audit_1 (blind Codex) running as helper E-0020/audit1 -> experiments/E-0020/audit_1.md; then close (step 8). gs09 4-5 freed.
   - E-0027 RUNNING since 08:35 on gs09 6-7 (launch_3 ok, hash e3719f4a): runs E-0027-full-s0/s1 (pids 88311/88342 in dlimp), 180 rollouts; end = "EXIT" line in each log (results/logs, gs09 checkout). Budget guard: cap 8 GPU-h = 4 h wall on 2 GPUs -> if not done by 12:35, end by pid and record the partial panel.
-  - E-0028 ABANDONED 12-12 (review_1: open-loop first-chunk heading has no target-independent reference; question kept by E-0027). gs09 6-7 freed -> E-0027 full run.
-- Idle by choice (12-12 08:35): gs09 0-3 and Slurm have no gated work; filler is not run (E-0027 kept on its checked GPUs 6-7).
+- Idle by choice (12-12 09:10): gs09 0-5 and Slurm have no gated GPU work (E-0026/E-0030 are human panels); no filler; batch 3 waits for E-0029.
 - Setup done 12-12 07:06: gs09 and Slurm both hold the same assets (core, pi0.5 weights, baselines, huggingface/local, LIBERO env assets); stage tars deleted; gs11 fat image actquant:261212 removed (slim 261212slim + /NAS/SJ/actquant_261212.tar kept). turbo_ft (118 GB) not staged.
 - Records owed: E-0025 blocked -> board after E-0029. Kit 39a5eb1 applied 12-12 06:25 (slots cap 16/8 per project, cost.py, method-contest gate rules); Codex window 75% of 7 d, +0.5%/h -> full in ~45 h, resets 12-16 04:30: ration Codex to launch checks and audits of running work; no new scout batch until E-0029 ends (its baseline is the batch's new input).
 - Open decisions: Q-002 E-0005/E-0009 audited?, Q-003 publish kit code in the public repo, Q-004 confirm theses + CHARTER 2b / Contributions.

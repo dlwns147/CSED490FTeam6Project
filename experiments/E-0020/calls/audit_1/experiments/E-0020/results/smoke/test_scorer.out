@@ -1,0 +1,30 @@
+=== KNOWN-ANSWER CONTROLS (scoring sanity) ===
+  prefix_conflict+opposed_post_prefix->switch hitA=1.0 hitB=1.0 switch=1.0  PASS=True
+  queued_action_scored->no_switch (sensitivity) hitA=0.0 hitB=0.0 switch=0.0  PASS=True
+  duplicate_command->zero      hitA=1.0 hitB=0.0 switch=0.0  PASS=True
+  subfloor->non-hit            hitA=0.0 hitB=None switch=0.0  PASS=True
+  controller_clip_scale_env_units(1.7->50mm) hitA=50.0 hitB=None switch=1.0  PASS=True
+  closure_cutoff(3 of 8 actions) hitA=30.000000000000007 hitB=None switch=1.0  PASS=True
+  closure_on_first_action: disp1 scores it (switch 1), chunk sum cut at closure (0) hitA=1.0 hitB=1.0 switch=1.0  PASS=True
+  production_bounds: env 0.6 -> 30.0 mm (legacy transform 31.5 mm) hitA=30.0 hitB=31.495186079586116 switch=1.0  PASS=True
+  ALL CONTROLS PASS: True
+
+=== CAPTURE ===  episodes loaded: 3
+
+--- decorrelated_layout0 (s0B) ---
+  episodes 2 | eligible(moving) 2 | tasks 1 | excl: no-moving-replan 0, moving-but-<15deg 0
+  first_action_switch_fraction (1-action floor): [0.0, [0.0, 0.0], 1]   [threshold 0.5, direction above]
+  per-noise-seed switch (4 draws): [0.0, 0.0, 0.0, 0.0]
+  switch_fraction (8-action sum): [0.0, [0.0, 0.0], 1]
+  hitA(name A -> obj A) 1.0 | hitB(name B -> obj B) 0.0 | mean |commanded| 40.7 mm | mean bearing 86.1 deg
+  moving - reset switch (paired, within episode): [-1.0, [-1.0, -1.0], 1]
+
+--- decorrelated_layout1 (s1A) ---
+  episodes 1 | eligible(moving) 1 | tasks 1 | excl: no-moving-replan 0, moving-but-<15deg 0
+  first_action_switch_fraction (1-action floor): [0.0, [0.0, 0.0], 1]   [threshold 0.5, direction above]
+  per-noise-seed switch (4 draws): [0.0, 0.0, 0.0, 0.0]
+  switch_fraction (8-action sum): [0.0, [0.0, 0.0], 1]
+  hitA(name A -> obj A) 0.0 | hitB(name B -> obj B) 1.0 | mean |commanded| 34.6 mm | mean bearing 59.1 deg
+  moving - reset switch (paired, within episode): [-1.0, [-1.0, -1.0], 1]
+
+wrote experiments/E-0020/results/smoke/nameprobe/nameprobe_results.json and experiments/E-0020/results/smoke/nameprobe/metrics.json

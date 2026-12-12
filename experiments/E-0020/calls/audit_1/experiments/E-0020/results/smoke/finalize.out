@@ -1,0 +1,693 @@
+{
+ "layouts": {
+  "decorrelated_layout0": {
+   "cell": "s0B",
+   "n_episodes": 2,
+   "n_eligible_record_ok": 2,
+   "n_tasks": 1,
+   "panel": {
+    "ok": true,
+    "duplicates": [],
+    "missing": [],
+    "extra": []
+   },
+   "excl_no_moving_replan": 0,
+   "excl_moving_but_bearing_lt15": 0,
+   "excl_record_failed": 0,
+   "switch_1act": [
+    0.0,
+    [
+     0.0,
+     0.0
+    ],
+    1
+   ],
+   "switch_8act": [
+    0.0,
+    [
+     0.0,
+     0.0
+    ],
+    1
+   ],
+   "tasks_with_eligible": [
+    0
+   ],
+   "closure_truncated_moving": [
+    0.0,
+    [
+     0.0,
+     0.0
+    ],
+    1
+   ],
+   "episodes_per_task": {
+    "0": 2
+   },
+   "reset_pairs_failed": [],
+   "paired_comparison_open": false,
+   "reset_switch_1act": [
+    1.0,
+    [
+     1.0,
+     1.0
+    ],
+    1
+   ],
+   "reset_switch_8act": [
+    0.5,
+    [
+     0.5,
+     0.5
+    ],
+    1
+   ],
+   "moving_minus_reset_1act": [
+    -1.0,
+    [
+     -1.0,
+     -1.0
+    ],
+    1
+   ],
+   "moving_minus_reset_8act": [
+    -0.5,
+    [
+     -0.5,
+     -0.5
+    ],
+    1
+   ],
+   "reset_closure_truncated": [
+    0.0,
+    [
+     0.0,
+     0.0
+    ],
+    1
+   ],
+   "n_last_record_ok": 2,
+   "last_switch_1act": [
+    0.0,
+    [
+     0.0,
+     0.0
+    ],
+    1
+   ],
+   "last_switch_8act": [
+    0.125,
+    [
+     0.125,
+     0.125
+    ],
+    1
+   ],
+   "last_minus_first": [
+    0.0,
+    [
+     0.0,
+     0.0
+    ],
+    1
+   ],
+   "last_minus_reset": [
+    -1.0,
+    [
+     -1.0,
+     -1.0
+    ],
+    1
+   ],
+   "first_equals_last": [
+    0.0,
+    [
+     0.0,
+     0.0
+    ],
+    1
+   ],
+   "last_horizon_tasks": [
+    0
+   ],
+   "decisions_per_episode": {
+    "3": 1,
+    "4": 1
+   },
+   "per_decision_index": {
+    "1": {
+     "n_episodes": 2,
+     "n_tasks": 1,
+     "mean_switch": 0.0
+    },
+    "2": {
+     "n_episodes": 2,
+     "n_tasks": 1,
+     "mean_switch": 0.0
+    },
+    "3": {
+     "n_episodes": 2,
+     "n_tasks": 1,
+     "mean_switch": 0.0
+    },
+    "4": {
+     "n_episodes": 1,
+     "n_tasks": 1,
+     "mean_switch": 0.0
+    }
+   },
+   "horizon_trend_by_J": {
+    "2": {
+     "indices": [
+      1,
+      2
+     ],
+     "n_episodes": 2,
+     "n_lost": 0,
+     "n_tasks": 1,
+     "mean_switch_by_index": [
+      0.0,
+      0.0
+     ],
+     "slope_per_decision": [
+      0.0,
+      [
+       0.0,
+       0.0
+      ],
+      1
+     ]
+    },
+    "3": {
+     "indices": [
+      1,
+      2,
+      3
+     ],
+     "n_episodes": 2,
+     "n_lost": 0,
+     "n_tasks": 1,
+     "mean_switch_by_index": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "slope_per_decision": [
+      0.0,
+      [
+       0.0,
+       0.0
+      ],
+      1
+     ]
+    },
+    "4": {
+     "indices": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "n_episodes": 1,
+     "n_lost": 1,
+     "n_tasks": 1,
+     "mean_switch_by_index": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "slope_per_decision": [
+      0.0,
+      [
+       0.0,
+       0.0
+      ],
+      1
+     ]
+    }
+   },
+   "complete_panel": true
+  },
+  "decorrelated_layout1": {
+   "cell": "s1A",
+   "n_episodes": 1,
+   "n_eligible_record_ok": 1,
+   "n_tasks": 1,
+   "panel": {
+    "ok": false,
+    "duplicates": [],
+    "missing": [
+     [
+      "s1A",
+      0,
+      61,
+      9500
+     ]
+    ],
+    "extra": []
+   },
+   "excl_no_moving_replan": 0,
+   "excl_moving_but_bearing_lt15": 0,
+   "excl_record_failed": 0,
+   "switch_1act": [
+    0.0,
+    [
+     0.0,
+     0.0
+    ],
+    1
+   ],
+   "switch_8act": [
+    0.0,
+    [
+     0.0,
+     0.0
+    ],
+    1
+   ],
+   "tasks_with_eligible": [
+    0
+   ],
+   "closure_truncated_moving": [
+    0.0,
+    [
+     0.0,
+     0.0
+    ],
+    1
+   ],
+   "episodes_per_task": {
+    "0": 1
+   },
+   "reset_pairs_failed": [],
+   "paired_comparison_open": false,
+   "reset_switch_1act": [
+    1.0,
+    [
+     1.0,
+     1.0
+    ],
+    1
+   ],
+   "reset_switch_8act": [
+    0.5,
+    [
+     0.5,
+     0.5
+    ],
+    1
+   ],
+   "moving_minus_reset_1act": [
+    -1.0,
+    [
+     -1.0,
+     -1.0
+    ],
+    1
+   ],
+   "moving_minus_reset_8act": [
+    -0.5,
+    [
+     -0.5,
+     -0.5
+    ],
+    1
+   ],
+   "reset_closure_truncated": [
+    0.0,
+    [
+     0.0,
+     0.0
+    ],
+    1
+   ],
+   "n_last_record_ok": 1,
+   "last_switch_1act": [
+    0.0,
+    [
+     0.0,
+     0.0
+    ],
+    1
+   ],
+   "last_switch_8act": [
+    0.0,
+    [
+     0.0,
+     0.0
+    ],
+    1
+   ],
+   "last_minus_first": [
+    0.0,
+    [
+     0.0,
+     0.0
+    ],
+    1
+   ],
+   "last_minus_reset": [
+    -1.0,
+    [
+     -1.0,
+     -1.0
+    ],
+    1
+   ],
+   "first_equals_last": [
+    0.0,
+    [
+     0.0,
+     0.0
+    ],
+    1
+   ],
+   "last_horizon_tasks": [
+    0
+   ],
+   "decisions_per_episode": {
+    "6": 1
+   },
+   "per_decision_index": {
+    "1": {
+     "n_episodes": 1,
+     "n_tasks": 1,
+     "mean_switch": 0.0
+    },
+    "2": {
+     "n_episodes": 1,
+     "n_tasks": 1,
+     "mean_switch": 0.0
+    },
+    "3": {
+     "n_episodes": 1,
+     "n_tasks": 1,
+     "mean_switch": 0.0
+    },
+    "4": {
+     "n_episodes": 1,
+     "n_tasks": 1,
+     "mean_switch": 0.0
+    },
+    "5": {
+     "n_episodes": 1,
+     "n_tasks": 1,
+     "mean_switch": 0.0
+    },
+    "6": {
+     "n_episodes": 1,
+     "n_tasks": 1,
+     "mean_switch": 0.0
+    }
+   },
+   "horizon_trend_by_J": {
+    "2": {
+     "indices": [
+      1,
+      2
+     ],
+     "n_episodes": 1,
+     "n_lost": 0,
+     "n_tasks": 1,
+     "mean_switch_by_index": [
+      0.0,
+      0.0
+     ],
+     "slope_per_decision": [
+      0.0,
+      [
+       0.0,
+       0.0
+      ],
+      1
+     ]
+    },
+    "3": {
+     "indices": [
+      1,
+      2,
+      3
+     ],
+     "n_episodes": 1,
+     "n_lost": 0,
+     "n_tasks": 1,
+     "mean_switch_by_index": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "slope_per_decision": [
+      0.0,
+      [
+       0.0,
+       0.0
+      ],
+      1
+     ]
+    },
+    "4": {
+     "indices": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "n_episodes": 1,
+     "n_lost": 0,
+     "n_tasks": 1,
+     "mean_switch_by_index": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "slope_per_decision": [
+      0.0,
+      [
+       0.0,
+       0.0
+      ],
+      1
+     ]
+    },
+    "5": {
+     "indices": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "n_episodes": 1,
+     "n_lost": 0,
+     "n_tasks": 1,
+     "mean_switch_by_index": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "slope_per_decision": [
+      0.0,
+      [
+       0.0,
+       0.0
+      ],
+      1
+     ]
+    },
+    "6": {
+     "indices": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "n_episodes": 1,
+     "n_lost": 0,
+     "n_tasks": 1,
+     "mean_switch_by_index": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "slope_per_decision": [
+      0.0,
+      [
+       0.0,
+       0.0
+      ],
+      1
+     ]
+    }
+   },
+   "complete_panel": false
+  }
+ },
+ "decision": {
+  "decorrelated_layout0": {
+   "panel_complete": true,
+   "interval": [
+    0.0,
+    [
+     0.0,
+     0.0
+    ],
+    1
+   ],
+   "expert_qualifies": false,
+   "action": "open: expert gate (first decision) failed or not qualified",
+   "interval_8act": [
+    0.0,
+    [
+     0.0,
+     0.0
+    ],
+    1
+   ],
+   "expert_qualifies_8act": false,
+   "action_8act": "open: expert gate (8-action) failed or not qualified",
+   "reset_interval_1act": [
+    1.0,
+    [
+     1.0,
+     1.0
+    ],
+    1
+   ],
+   "reset_interval_8act": [
+    0.5,
+    [
+     0.5,
+     0.5
+    ],
+    1
+   ],
+   "moving_minus_reset_1act": [
+    -1.0,
+    [
+     -1.0,
+     -1.0
+    ],
+    1
+   ],
+   "moving_minus_reset_8act": [
+    -0.5,
+    [
+     -0.5,
+     -0.5
+    ],
+    1
+   ],
+   "paired_comparison_open": false,
+   "last_interval": [
+    0.0,
+    [
+     0.0,
+     0.0
+    ],
+    1
+   ],
+   "last_expert_qualifies": false,
+   "last_action": "open: expert gate (last-decision) failed or not qualified",
+   "last_interval_8act": [
+    0.125,
+    [
+     0.125,
+     0.125
+    ],
+    1
+   ],
+   "last_expert_qualifies_8act": false,
+   "last_action_8act": "open: expert gate (last-decision 8-action) failed or not qualified"
+  },
+  "decorrelated_layout1": {
+   "panel_complete": false,
+   "interval": [
+    0.0,
+    [
+     0.0,
+     0.0
+    ],
+    1
+   ],
+   "expert_qualifies": false,
+   "action": "open: panel incomplete or invalid (wrong or missing task / reset / seed keys); estimates descriptive only",
+   "interval_8act": [
+    0.0,
+    [
+     0.0,
+     0.0
+    ],
+    1
+   ],
+   "expert_qualifies_8act": false,
+   "action_8act": "open: panel incomplete or invalid (wrong or missing task / reset / seed keys); estimates descriptive only",
+   "reset_interval_1act": [
+    1.0,
+    [
+     1.0,
+     1.0
+    ],
+    1
+   ],
+   "reset_interval_8act": [
+    0.5,
+    [
+     0.5,
+     0.5
+    ],
+    1
+   ],
+   "moving_minus_reset_1act": [
+    -1.0,
+    [
+     -1.0,
+     -1.0
+    ],
+    1
+   ],
+   "moving_minus_reset_8act": [
+    -0.5,
+    [
+     -0.5,
+     -0.5
+    ],
+    1
+   ],
+   "paired_comparison_open": false,
+   "last_interval": [
+    0.0,
+    [
+     0.0,
+     0.0
+    ],
+    1
+   ],
+   "last_expert_qualifies": false,
+   "last_action": "open: panel incomplete or invalid (wrong or missing task / reset / seed keys); estimates descriptive only",
+   "last_interval_8act": [
+    0.0,
+    [
+     0.0,
+     0.0
+    ],
+    1
+   ],
+   "last_expert_qualifies_8act": false,
+   "last_action_8act": "open: panel incomplete or invalid (wrong or missing task / reset / seed keys); estimates descriptive only"
+  }
+ },
+ "problems": [
+  "decorrelated_layout1: panel key set invalid: duplicates [] missing 1 extra 0"
+ ]
+}
+COMPLETE False
+NOT WRITING experiments/E-0020/results/smoke/finalize.done

@@ -1,0 +1,94 @@
+# Literature map: ground, object, name, slot
+
+14 papers (newest 2026-11); showing 14. Ids listed here need not be searched again.
+
+- arXiv:2611.32206 (2026-11) Seeing Is Not Reaching
+  - result: PSG (training-free) raises target reaching 22.0→52.6% and success 16.6→40.8% on LIBERO-PRO Object Position
+  - assumption: the failure is at the reach (instruction shortcut)
+  - endpoint: reach rate and success
+  - open: the ~12-pt gap between reach and success is unexplained
+  - contradicts: the pure visual-memorisation account of LIBERO-PRO failure
+- doi:10.3390/robotics15110228 (2026-11) Multilevel Evaluation of Reactive Velocity Control for Moving Targets in Conveyor-Based Construction and Demolition Waste Sorting
+  - result: At 0.5 m/s, adding feedforward conveyor compensation to feedback control raised mean pick completion from 40.8% to 78.1%. At 0.6 m/s it rose from 23.0% to 91.7%.
+  - assumption: After acquisition the simulator attaches the object to the gripper at its acquired relative pose. It excludes frictional slip and tipping.
+  - endpoint: Pick completion and recovered objects per minute across three independently seeded 600-second simulation runs per condition.
+  - open: Whether compensation changes post-lift retention when the payload remains under contact dynamics.
+- arXiv:2611.24076 (2026-11) Meaning Reaches Object Choice but Not Completion: Where Is a VLA Vulnerable to Landmark Synonyms?
+  - result: GR00T N1.7 on 2 LIBERO-Spatial tasks. Unseen synonyms keep the correct bowl choice, but completion is 67.6% vs 100%. Pasting the other landmark's tokens before the connector flips choice. Retraining only the connector on diversified words repairs completion.
+  - assumption: Choice is decided at the connector; completion still uses language tokens downstream
+  - endpoint: Closed-loop object choice and completion, separately
+  - open: One model, two tasks. No small or pooled-text policy. No paraphrase beyond landmarks.
+  - contradicts: arXiv:2603.28301 (failures read as early wrong-object/planning divergence)
+- arXiv:2610.24579 (2026-10) LIBERO-Dynamic: Benchmarking Robotic Manipulation in Dynamic Environments
+  - result: For fixed π0.5 weights at each mode's best measured horizon, asynchronous queueing reached 48.4%, synchronous hold 43.1%, and RTC 37.8%.
+  - assumption: Contact-driven object motion continues during calibrated inference delay.
+  - endpoint: Moving-task episode success by execution mode and action horizon.
+  - open: Queue underflow helps explain the horizon sweep. The sweep does not identify whether an earlier contact error explains later placement failure.
+- arXiv:2609.22587 (2026-09) React When You Need To
+  - result: most failures come from the gripper tip displacing the object during grasping; frequent chunk merging disrupts fine grasp motion
+  - assumption: event-triggered inference fixes timing
+  - endpoint: task success under asynchronous inference
+  - open: post-grasp phase delay effects
+- arXiv:2609.30913 (2026-09) Causeway: Restoring Task Accessibility for Instruction Switching in VLA Policies
+  - result: Across 71 cross-object pairs, three switch timings and three architectures, reported success rose from 3–26% for a bare switch to 47–65% with Causeway.
+  - assumption: A prior task can move the robot into a state from which the newly requested task is hard for the policy to access.
+  - endpoint: Closed-loop completion after changing the requested object on LIBERO-Goal.
+  - open: The task changes at the switch. Equivalent paraphrases preserve the intended object.
+- arXiv:2609.39971 (2026-09) When Instructions Retrieve Trajectories: Diagnosing and Mitigating Generalization Failures in VLA Models
+  - result: ECT: π0.5 position-swap 36→59% on LIBERO-PRO; UR5e unseen-position 8→88%
+  - assumption: Instructions retrieve memorised trajectories via task-conditioned internal states
+  - endpoint: position-swap / unseen-position success
+  - open: Interventions not visible in the abstract. Does not explain first windows that head for the named object and then fail to lift (our E-0004/E-0010)?
+  - contradicts: arXiv:2602.24143
+- project:DreamActVLA (2026-06) DreamActVLA: Temporally Aligned Asynchronous Inference for Vision-Language-Action Models
+  - result: On drifting LIBERO-Object at 0.4 mm per control step, success was 40% with naive asynchronous execution, 69% with predicted observations and 71% with zero delay. At 1.0 mm per step the corresponding rates were 14%, 22% and 46%.
+  - assumption: The predictor receives one stale frame and the queued robot actions. These convey self-motion but provide no direct measurement of independent object velocity.
+  - endpoint: Task completion over 100 simulated episodes per drift condition.
+  - open: The naive baseline starts each arriving chunk at its first action. Its deficit combines visual staleness and action timing. The authors also report 50 ms of extra prediction time on their hardware; matched Pi latency and energy remain unverified.
+- arXiv:2603.28301 (2026-03) LIBERO-Para
+  - result: π0.5 97.6→71.4; VLA-Adapter 98.2→46.3; object paraphrase costs 19.8–51.0 pp; 79.5–95.5% of failures are planning-level
+  - assumption: LIBERO-Goal shared initial state
+  - endpoint: SR %, PRIDE
+  - open: sim only; one axis at a time; no model <0.6B
+- arXiv:2603.09415 (2026-03) IMLE single-step flow policy distillation
+  - result: naive single-step truncation and consistency distillation collapse modes; Chamfer objective restores coverage
+  - assumption: multimodal teacher
+  - endpoint: success
+  - open: where in a task multimodality matters
+- arXiv:2602.24143 (2026-02) Robust Skills, Brittle Grounding
+  - result: for SmolVLA and π0.5, executing the primitive is much more reliable than instruction-conditioned success at held-out object-position pairs (abstract)
+  - assumption: execution transfers across layouts; the failure is in grounding
+  - endpoint: decomposed execution vs instruction success, multi-object picking
+  - open: execution given a correct target at unseen pairs
+  - contradicts: our E-0004/E-0010
+- arXiv:2510.13626 (2025-10) LIBERO-Plus
+  - result: OFT 69.6 zero-shot, OFT+ 79.5; models largely ignore language
+  - assumption: 1 trial per cell
+  - endpoint: success % across 7 dimensions
+  - open: π0.5 absent; file-name instructions
+- hf:Ngseo/microvla-seqgru-libero () MicroVLA — seqGRU (12.4M)
+  - result: 90.45% clean LIBERO at 12.37M; swapped-role action cosine 0.14
+  - assumption: Specified crop, frozen token embeddings, 16 executed actions
+  - endpoint: Success and first-output sensitivity
+  - open: Restricted vocabulary and no closed-loop role-swap score verified
+  - contradicts: High clean success establishes argument-role grounding.
+- NeurIPS2026:152584 () Counterfactual Instruction Grounding for VLA Models
+  - result: LIBERO-Plus 86.3; RoboCasa 71.3
+  - assumption: imitation optimum is language-invariant
+  - endpoint: %
+  - open: base model and protocol unverified
+
+## Searches already made
+
+- LIBERO small policies paraphrases counterfactual grounding paired language intervention; Anchor-Align Spatial position swap; MicroVLA seqGRU role-swapped instructions -> Order sensitivity, target grounding and closed-loop completion are distinct endpoints.
+- VLA language grounding counterfactual swapped objects LIBERO 2026 -> large VLAs only
+- VLA asynchronous moving target grasp stale proprioception gripper closes action chunk premature closure contact latency replay state robot moving object benchmark December 2026 gripper timing -> Trajectory continuity and a fresh pre-commit observation are both credible explanations for improved success. Neither reported comparison isolates robot-pose freshness from target-pose freshness at the same chunk boundary.
+- VLA inference delay post-grasp conveyor placement, carried-object dynamics, stale proprioception, VLALagBench set-down and release -> The appendix scores successive stages among episodes reaching each stage. That denominator can change when delay affects pickup. The reported stage rates do not estimate the effect of introducing delay after an identical pickup.
+- inference delay VLA after grasp transport failure moving object action chunk asynchronous 2026 -> no phase-resolved (pre- vs post-pickup) delay cost
+- VLA swapped object positions reaches correct object but grasp fails language grounding execution gap memorized trajectory 2026 -> execution given correct target at unseen object-position pairs not measured
+- grasp success vs reach success decomposition VLA failure taxonomy approach correct object lift fails LIBERO -> no stage split by familiarity of the (object, position) pair
+- LIBERO moving-object latency, jitter, grasp and release stages, asynchronous queues, edge CPU stalls -> The papers distinguish staleness, pauses and queue underflow. The stage counts located do not isolate what the delayed approach carried into a successful pickup.
+- LIBERO-PRO initial state, pose shuffle, object binding, robustness and auxiliary loss -> Perturbation-trained and skill-based systems already address large position shifts. The reported board family rankings do not isolate a new cause of failure.
+- after:2026-12-11 VLA robot LIBERO paraphrase grounding jitter latency grasp delay benchmark -> No newer primary study resolving the matched-lift comparison surfaced.
+- robot manipulation dynamic action chunk gripper tip displacing object frequent chunk merging disrupts fine grasp motion LIBERO moving object inference -> The study establishes continuity as a rival explanation for a feedback-switch rescue. It does not replay identical post-lift commands while changing grasp stability.
+- VLA object synonym paraphrase failure text encoder embedding small policy December 2026 -> choice-vs-completion split tested on one 3B-class model, two tasks; no small/pooled-text student

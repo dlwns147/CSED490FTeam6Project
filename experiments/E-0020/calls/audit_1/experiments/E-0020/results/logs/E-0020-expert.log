@@ -1,0 +1,12 @@
+START 1797029709 46b9340cfd1f GPUS=4
+sidecar states: 100
+decorrelated_layout0 (s0B): expert single-prompt hit H=[0.67, [0.5675, 0.7775], 10]  paired switch=[0.34, [0.135, 0.56], 10]  (8-act H=[0.78, [0.6725, 0.8825], 10] switch=[0.56, [0.34, 0.77], 10])  tasks=10  QUALIFIES=False (8-act False)
+decorrelated_layout1 (s1A): expert single-prompt hit H=[0.5, [0.4525, 0.5425], 10]  paired switch=[0.05, [0.005, 0.1], 10]  (8-act H=[0.55, [0.4575, 0.64], 10] switch=[0.17, [0.06, 0.3], 10])  tasks=10  QUALIFIES=False (8-act False)
+EXPERT HORIZON QUALIFIES (both layouts): False
+wrote experiments/E-0020/results/expert_gate.json
+sidecar states: 100
+decorrelated_layout0 (s0B): expert single-prompt hit H=[0.5275, [0.435, 0.61], 10]  paired switch=[0.16, [0.07, 0.265], 10]  (8-act H=[0.4375, [0.315, 0.5375], 10] switch=[0.115, [0.035, 0.21], 10])  tasks=10  QUALIFIES=False (8-act False)
+decorrelated_layout1 (s1A): expert single-prompt hit H=[0.4575, [0.39, 0.5175], 10]  paired switch=[0.035, [0.0, 0.085], 10]  (8-act H=[0.445, [0.3425, 0.545], 10] switch=[0.08, [0.0, 0.2], 10])  tasks=10  QUALIFIES=False (8-act False)
+EXPERT HORIZON QUALIFIES (both layouts): False
+wrote experiments/E-0020/results/expert_gate_last.json
+EXIT 0 1797032798

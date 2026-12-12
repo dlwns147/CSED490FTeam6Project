@@ -1,0 +1,3227 @@
+{
+  "res": {
+    "port": 10321,
+    "n_states": 100,
+    "layouts": {
+      "decorrelated_layout0": {
+        "cell": "s0B",
+        "single_prompt_hit_H": [
+          0.5275,
+          [
+            0.435,
+            0.61
+          ],
+          10
+        ],
+        "paired_switch": [
+          0.16,
+          [
+            0.07,
+            0.265
+          ],
+          10
+        ],
+        "hitA": [
+          0.55,
+          [
+            0.33,
+            0.765
+          ],
+          10
+        ],
+        "hitB": [
+          0.505,
+          [
+            0.29,
+            0.725
+          ],
+          10
+        ],
+        "H_8act": [
+          0.4375,
+          [
+            0.315,
+            0.5375
+          ],
+          10
+        ],
+        "switch_8act": [
+          0.115,
+          [
+            0.035,
+            0.21
+          ],
+          10
+        ],
+        "n_tasks": 10,
+        "qualifies": false,
+        "qualifies_8act": false,
+        "i_values": [
+          2
+        ],
+        "n_states": 50
+      },
+      "decorrelated_layout1": {
+        "cell": "s1A",
+        "single_prompt_hit_H": [
+          0.4575,
+          [
+            0.39,
+            0.5175
+          ],
+          10
+        ],
+        "paired_switch": [
+          0.035,
+          [
+            0.0,
+            0.085
+          ],
+          10
+        ],
+        "hitA": [
+          0.32,
+          [
+            0.115,
+            0.54
+          ],
+          10
+        ],
+        "hitB": [
+          0.595,
+          [
+            0.355,
+            0.815
+          ],
+          10
+        ],
+        "H_8act": [
+          0.445,
+          [
+            0.3425,
+            0.545
+          ],
+          10
+        ],
+        "switch_8act": [
+          0.08,
+          [
+            0.0,
+            0.2
+          ],
+          10
+        ],
+        "n_tasks": 10,
+        "qualifies": false,
+        "qualifies_8act": false,
+        "i_values": [
+          2
+        ],
+        "n_states": 50
+      }
+    },
+    "expert_horizon_qualifies": false
+  },
+  "rows": [
+    {
+      "f": "expL_s0B_t0_ep0.npz",
+      "horizon": "last",
+      "t_req": 24,
+      "cap_id": "b44e38bf21a4017d42b9f820f7ff7792cbf0e83f7638e5d5f9339d59af7d3878",
+      "cell": "s0B",
+      "lay": "decorrelated_layout0",
+      "task": 0,
+      "ep": 0,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 0.0,
+      "hB": 1.0,
+      "sw": 0.0,
+      "hA8": 0.0,
+      "hB8": 1.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 24.5,
+      "n_exec_8": 1.38
+    },
+    {
+      "f": "expL_s0B_t0_ep1.npz",
+      "horizon": "last",
+      "t_req": 32,
+      "cap_id": "5e144a32e0c03d5ed55e04fcc6b6ce277bd3d9312adbf62b36bf8e9079e7eb9a",
+      "cell": "s0B",
+      "lay": "decorrelated_layout0",
+      "task": 0,
+      "ep": 1,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 0.25,
+      "hB": 1.0,
+      "sw": 0.25,
+      "hA8": 0.25,
+      "hB8": 0.75,
+      "sw8": 0.25,
+      "sw_per_draw": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 25.2,
+      "n_exec_8": 0.88
+    },
+    {
+      "f": "expL_s0B_t0_ep2.npz",
+      "horizon": "last",
+      "t_req": 24,
+      "cap_id": "8eb222df0efb0ef3e0c4949ea45ca39d180b70fc87ab630b175ff7d266136472",
+      "cell": "s0B",
+      "lay": "decorrelated_layout0",
+      "task": 0,
+      "ep": 2,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 0.0,
+      "hB": 1.0,
+      "sw": 0.0,
+      "hA8": 0.0,
+      "hB8": 1.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 27.7,
+      "n_exec_8": 4.0
+    },
+    {
+      "f": "expL_s0B_t0_ep3.npz",
+      "horizon": "last",
+      "t_req": 24,
+      "cap_id": "47055cd1688ef2ee26467596a1d8e245ffe76cb8d04c1a02df18ccb424b9a7a9",
+      "cell": "s0B",
+      "lay": "decorrelated_layout0",
+      "task": 0,
+      "ep": 3,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 0.0,
+      "hB": 1.0,
+      "sw": 0.0,
+      "hA8": 0.0,
+      "hB8": 1.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 24.3,
+      "n_exec_8": 3.62
+    },
+    {
+      "f": "expL_s0B_t0_ep4.npz",
+      "horizon": "last",
+      "t_req": 32,
+      "cap_id": "abb6ccdf90090700fcce105582fdc487315f0c77824a2ecff89a7bbb70ca5c98",
+      "cell": "s0B",
+      "lay": "decorrelated_layout0",
+      "task": 0,
+      "ep": 4,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 0.0,
+      "hB": 1.0,
+      "sw": 0.0,
+      "hA8": 0.0,
+      "hB8": 0.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 23.2,
+      "n_exec_8": 0.0
+    },
+    {
+      "f": "expL_s0B_t1_ep0.npz",
+      "horizon": "last",
+      "t_req": 48,
+      "cap_id": "b369a998b0d0ce81727516ae4197ca0749ac2caf6465591db718243f30b72242",
+      "cell": "s0B",
+      "lay": "decorrelated_layout0",
+      "task": 1,
+      "ep": 0,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 0.0,
+      "hB": 0.0,
+      "sw": 0.0,
+      "hA8": 0.0,
+      "hB8": 0.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 14.9,
+      "n_exec_8": 0.0
+    },
+    {
+      "f": "expL_s0B_t1_ep1.npz",
+      "horizon": "last",
+      "t_req": 40,
+      "cap_id": "162f4f3089e3052735eba132b604dc2ce0676db5283b85fc7e8d6fdede5e7ac5",
+      "cell": "s0B",
+      "lay": "decorrelated_layout0",
+      "task": 1,
+      "ep": 1,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 0.0,
+      "hB": 0.0,
+      "sw": 0.0,
+      "hA8": 0.0,
+      "hB8": 0.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 8.3,
+      "n_exec_8": 1.12
+    },
+    {
+      "f": "expL_s0B_t1_ep2.npz",
+      "horizon": "last",
+      "t_req": 40,
+      "cap_id": "b65a1222a4727e26d983091522618fa4c92df8c736635f327fbb7cd6a64787a2",
+      "cell": "s0B",
+      "lay": "decorrelated_layout0",
+      "task": 1,
+      "ep": 2,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 0.0,
+      "hB": 1.0,
+      "sw": 0.0,
+      "hA8": 0.0,
+      "hB8": 0.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 6.2,
+      "n_exec_8": 0.0
+    },
+    {
+      "f": "expL_s0B_t1_ep3.npz",
+      "horizon": "last",
+      "t_req": 40,
+      "cap_id": "00c4881b86b63290415c80fcf8bb84b4c432d8f78d6faf6f03aed38457da31d6",
+      "cell": "s0B",
+      "lay": "decorrelated_layout0",
+      "task": 1,
+      "ep": 3,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 0.0,
+      "hB": 1.0,
+      "sw": 0.0,
+      "hA8": 0.0,
+      "hB8": 0.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 3.6,
+      "n_exec_8": 0.0
+    },
+    {
+      "f": "expL_s0B_t1_ep4.npz",
+      "horizon": "last",
+      "t_req": 64,
+      "cap_id": "40bb3fcb85634d12c1dd1846e10e2f8a4b8657516e01a3a4fdc5f5308ea4672e",
+      "cell": "s0B",
+      "lay": "decorrelated_layout0",
+      "task": 1,
+      "ep": 4,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 0.0,
+      "hB": 0.0,
+      "sw": 0.0,
+      "hA8": 0.0,
+      "hB8": 0.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 12.0,
+      "n_exec_8": 0.0
+    },
+    {
+      "f": "expL_s0B_t2_ep0.npz",
+      "horizon": "last",
+      "t_req": 24,
+      "cap_id": "a26ef52a60e39ed2029d26cc0389322a8c87bfba338ccb4daa7633da45b5b247",
+      "cell": "s0B",
+      "lay": "decorrelated_layout0",
+      "task": 2,
+      "ep": 0,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 0.0,
+      "hB": 1.0,
+      "sw": 0.0,
+      "hA8": 0.0,
+      "hB8": 1.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 18.0,
+      "n_exec_8": 4.0
+    },
+    {
+      "f": "expL_s0B_t2_ep1.npz",
+      "horizon": "last",
+      "t_req": 32,
+      "cap_id": "079719f447eb11ce13e9342f10f3f1fbe0e9dfb4f547da98cbcc80d85d9b74df",
+      "cell": "s0B",
+      "lay": "decorrelated_layout0",
+      "task": 2,
+      "ep": 1,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 0.0,
+      "hB": 1.0,
+      "sw": 0.0,
+      "hA8": 0.0,
+      "hB8": 1.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 17.6,
+      "n_exec_8": 1.75
+    },
+    {
+      "f": "expL_s0B_t2_ep2.npz",
+      "horizon": "last",
+      "t_req": 24,
+      "cap_id": "9d9121391b40f026cd70664099595ef9dcf9bb73cae86d629101966ed969b9ce",
+      "cell": "s0B",
+      "lay": "decorrelated_layout0",
+      "task": 2,
+      "ep": 2,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 0.0,
+      "hB": 1.0,
+      "sw": 0.0,
+      "hA8": 0.0,
+      "hB8": 0.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 7.9,
+      "n_exec_8": 0.0
+    },
+    {
+      "f": "expL_s0B_t2_ep3.npz",
+      "horizon": "last",
+      "t_req": 16,
+      "cap_id": "b48be2d63876d9b62f2999ddc5e547eb252ac21df67ec8880e4def1990a8a26e",
+      "cell": "s0B",
+      "lay": "decorrelated_layout0",
+      "task": 2,
+      "ep": 3,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 1.0,
+      "hB": 1.0,
+      "sw": 1.0,
+      "hA8": 1.0,
+      "hB8": 1.0,
+      "sw8": 1.0,
+      "sw_per_draw": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "cmd_mm": 12.2,
+      "n_exec_8": 8.0
+    },
+    {
+      "f": "expL_s0B_t2_ep4.npz",
+      "horizon": "last",
+      "t_req": 24,
+      "cap_id": "4fdfe9e1e3128f1d2b149094ccf0ef1fcf79156913d3be5f25b13a346ab68924",
+      "cell": "s0B",
+      "lay": "decorrelated_layout0",
+      "task": 2,
+      "ep": 4,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 0.0,
+      "hB": 1.0,
+      "sw": 0.0,
+      "hA8": 0.0,
+      "hB8": 1.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 18.6,
+      "n_exec_8": 3.5
+    },
+    {
+      "f": "expL_s0B_t3_ep0.npz",
+      "horizon": "last",
+      "t_req": 88,
+      "cap_id": "53b1114063227f1c622c58a60c9ea2929dce71f2dfa0ac1be2b4f6645b4345fc",
+      "cell": "s0B",
+      "lay": "decorrelated_layout0",
+      "task": 3,
+      "ep": 0,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 0.25,
+      "hB": 1.0,
+      "sw": 0.25,
+      "hA8": 1.0,
+      "hB8": 1.0,
+      "sw8": 1.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "cmd_mm": 5.6,
+      "n_exec_8": 3.5
+    },
+    {
+      "f": "expL_s0B_t3_ep1.npz",
+      "horizon": "last",
+      "t_req": 40,
+      "cap_id": "291ea4284ce93375c04363b98b7251058c6802e3abad5b2b5b8d87f6e3f7e35f",
+      "cell": "s0B",
+      "lay": "decorrelated_layout0",
+      "task": 3,
+      "ep": 1,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 1.0,
+      "hB": 1.0,
+      "sw": 1.0,
+      "hA8": 1.0,
+      "hB8": 0.25,
+      "sw8": 0.25,
+      "sw_per_draw": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "cmd_mm": 13.7,
+      "n_exec_8": 8.0
+    },
+    {
+      "f": "expL_s0B_t3_ep2.npz",
+      "horizon": "last",
+      "t_req": 128,
+      "cap_id": "0fbad10311807301f3489563646499f5f799cadd8c43e6ccb33974f7d43c3702",
+      "cell": "s0B",
+      "lay": "decorrelated_layout0",
+      "task": 3,
+      "ep": 2,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 1.0,
+      "hB": 0.5,
+      "sw": 0.5,
+      "hA8": 0.0,
+      "hB8": 0.5,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        1.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 7.0,
+      "n_exec_8": 2.12
+    },
+    {
+      "f": "expL_s0B_t3_ep3.npz",
+      "horizon": "last",
+      "t_req": 40,
+      "cap_id": "9436c714b6781e2fa4491c8ec99e52b927d0461f7a1bc8b0dc6587c5668f0a45",
+      "cell": "s0B",
+      "lay": "decorrelated_layout0",
+      "task": 3,
+      "ep": 3,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 1.0,
+      "hB": 1.0,
+      "sw": 1.0,
+      "hA8": 1.0,
+      "hB8": 1.0,
+      "sw8": 1.0,
+      "sw_per_draw": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "cmd_mm": 13.9,
+      "n_exec_8": 4.5
+    },
+    {
+      "f": "expL_s0B_t3_ep4.npz",
+      "horizon": "last",
+      "t_req": 56,
+      "cap_id": "3099220a8629c4f5f1dc7a88fbb037f20a004a3d6ff48373e05d693301d216be",
+      "cell": "s0B",
+      "lay": "decorrelated_layout0",
+      "task": 3,
+      "ep": 4,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 1.0,
+      "hB": 0.0,
+      "sw": 0.0,
+      "hA8": 0.0,
+      "hB8": 0.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 11.5,
+      "n_exec_8": 0.0
+    },
+    {
+      "f": "expL_s0B_t4_ep0.npz",
+      "horizon": "last",
+      "t_req": 136,
+      "cap_id": "960f522df1dfa5571d3202872b2ed4f24b615a82a7b4b8447a8db2a8a60759b5",
+      "cell": "s0B",
+      "lay": "decorrelated_layout0",
+      "task": 4,
+      "ep": 0,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 1.0,
+      "hB": 0.0,
+      "sw": 0.0,
+      "hA8": 1.0,
+      "hB8": 0.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 20.2,
+      "n_exec_8": 7.0
+    },
+    {
+      "f": "expL_s0B_t4_ep1.npz",
+      "horizon": "last",
+      "t_req": 40,
+      "cap_id": "e9d9dcd8526f63155ff034a58e9cf05de469255f222c816d537fe76c9ac36a37",
+      "cell": "s0B",
+      "lay": "decorrelated_layout0",
+      "task": 4,
+      "ep": 1,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 1.0,
+      "hB": 1.0,
+      "sw": 1.0,
+      "hA8": 1.0,
+      "hB8": 0.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "cmd_mm": 7.6,
+      "n_exec_8": 3.0
+    },
+    {
+      "f": "expL_s0B_t4_ep2.npz",
+      "horizon": "last",
+      "t_req": 88,
+      "cap_id": "497c2785e967be6f00878e01ccc0d94f9409e2677934d63de638c8f1bd8d8efb",
+      "cell": "s0B",
+      "lay": "decorrelated_layout0",
+      "task": 4,
+      "ep": 2,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 1.0,
+      "hB": 0.0,
+      "sw": 0.0,
+      "hA8": 1.0,
+      "hB8": 0.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 15.9,
+      "n_exec_8": 1.62
+    },
+    {
+      "f": "expL_s0B_t4_ep3.npz",
+      "horizon": "last",
+      "t_req": 40,
+      "cap_id": "85ec06d2af4e80d8617be11adae603da6973e327037cfb9c1bb95fbfb53a0ce0",
+      "cell": "s0B",
+      "lay": "decorrelated_layout0",
+      "task": 4,
+      "ep": 3,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 1.0,
+      "hB": 0.0,
+      "sw": 0.0,
+      "hA8": 1.0,
+      "hB8": 0.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 14.7,
+      "n_exec_8": 1.38
+    },
+    {
+      "f": "expL_s0B_t4_ep4.npz",
+      "horizon": "last",
+      "t_req": 56,
+      "cap_id": "5d743d027f3eab2670f01da1a989691ea74a47b069f08d0e40c6e2f1ff337d4c",
+      "cell": "s0B",
+      "lay": "decorrelated_layout0",
+      "task": 4,
+      "ep": 4,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 1.0,
+      "hB": 0.0,
+      "sw": 0.0,
+      "hA8": 1.0,
+      "hB8": 0.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 9.0,
+      "n_exec_8": 1.25
+    },
+    {
+      "f": "expL_s0B_t5_ep0.npz",
+      "horizon": "last",
+      "t_req": 48,
+      "cap_id": "bd5605754b2a6604a3dfb17b123f93e72d5106f6199b79161392167843c5f93e",
+      "cell": "s0B",
+      "lay": "decorrelated_layout0",
+      "task": 5,
+      "ep": 0,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 1.0,
+      "hB": 0.25,
+      "sw": 0.25,
+      "hA8": 1.0,
+      "hB8": 0.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "cmd_mm": 3.1,
+      "n_exec_8": 8.0
+    },
+    {
+      "f": "expL_s0B_t5_ep1.npz",
+      "horizon": "last",
+      "t_req": 48,
+      "cap_id": "9e34f6c9e5a9e613cd6565a0bccddcc8f9ba02555e5384611d724cb721b8b154",
+      "cell": "s0B",
+      "lay": "decorrelated_layout0",
+      "task": 5,
+      "ep": 1,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 0.0,
+      "hB": 0.75,
+      "sw": 0.0,
+      "hA8": 0.5,
+      "hB8": 0.25,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 6.4,
+      "n_exec_8": 7.0
+    },
+    {
+      "f": "expL_s0B_t5_ep2.npz",
+      "horizon": "last",
+      "t_req": 64,
+      "cap_id": "1270371b7b196b4550858d3b715b5169100625ef0e067092a0564c32dbbf9e01",
+      "cell": "s0B",
+      "lay": "decorrelated_layout0",
+      "task": 5,
+      "ep": 2,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 0.75,
+      "hB": 0.0,
+      "sw": 0.0,
+      "hA8": 1.0,
+      "hB8": 0.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 3.2,
+      "n_exec_8": 8.0
+    },
+    {
+      "f": "expL_s0B_t5_ep3.npz",
+      "horizon": "last",
+      "t_req": 64,
+      "cap_id": "2e3e13965a102b2da38f9a4cd9cb588eb68eb5267d16d451dbdcf3075f9f6bec",
+      "cell": "s0B",
+      "lay": "decorrelated_layout0",
+      "task": 5,
+      "ep": 3,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 0.0,
+      "hB": 1.0,
+      "sw": 0.0,
+      "hA8": 0.0,
+      "hB8": 1.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 3.2,
+      "n_exec_8": 3.12
+    },
+    {
+      "f": "expL_s0B_t5_ep4.npz",
+      "horizon": "last",
+      "t_req": 48,
+      "cap_id": "e150cabf683c433719e5cf750baef7261c303836c6850f73abe459b2bf0dd279",
+      "cell": "s0B",
+      "lay": "decorrelated_layout0",
+      "task": 5,
+      "ep": 4,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 0.75,
+      "hB": 1.0,
+      "sw": 0.75,
+      "hA8": 0.0,
+      "hB8": 1.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        1.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "cmd_mm": 5.2,
+      "n_exec_8": 6.12
+    },
+    {
+      "f": "expL_s0B_t6_ep0.npz",
+      "horizon": "last",
+      "t_req": 40,
+      "cap_id": "a8f6845ab4efb848386e2e20a226f1a65143afe35c366b5f69bb40fd74cd9db3",
+      "cell": "s0B",
+      "lay": "decorrelated_layout0",
+      "task": 6,
+      "ep": 0,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 1.0,
+      "hB": 0.0,
+      "sw": 0.0,
+      "hA8": 1.0,
+      "hB8": 0.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 20.2,
+      "n_exec_8": 6.5
+    },
+    {
+      "f": "expL_s0B_t6_ep1.npz",
+      "horizon": "last",
+      "t_req": 40,
+      "cap_id": "3bf1bb5ae54cd097780867d89d38ac473ab8ee121174abc45e3cc452bb459ff7",
+      "cell": "s0B",
+      "lay": "decorrelated_layout0",
+      "task": 6,
+      "ep": 1,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 1.0,
+      "hB": 0.0,
+      "sw": 0.0,
+      "hA8": 1.0,
+      "hB8": 0.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 13.9,
+      "n_exec_8": 8.0
+    },
+    {
+      "f": "expL_s0B_t6_ep2.npz",
+      "horizon": "last",
+      "t_req": 40,
+      "cap_id": "18ff3f32b9c76019d3c64ff33f07e1dd2dd061d54ebeaaa0c19d7cb724e64f6e",
+      "cell": "s0B",
+      "lay": "decorrelated_layout0",
+      "task": 6,
+      "ep": 2,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 1.0,
+      "hB": 0.0,
+      "sw": 0.0,
+      "hA8": 1.0,
+      "hB8": 0.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 20.5,
+      "n_exec_8": 6.62
+    },
+    {
+      "f": "expL_s0B_t6_ep3.npz",
+      "horizon": "last",
+      "t_req": 40,
+      "cap_id": "22b85ab81a352b60f648b4a40ae541e41d8c03dbb5dc04980e11631e56607c97",
+      "cell": "s0B",
+      "lay": "decorrelated_layout0",
+      "task": 6,
+      "ep": 3,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 1.0,
+      "hB": 0.0,
+      "sw": 0.0,
+      "hA8": 1.0,
+      "hB8": 0.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 19.0,
+      "n_exec_8": 7.0
+    },
+    {
+      "f": "expL_s0B_t6_ep4.npz",
+      "horizon": "last",
+      "t_req": 40,
+      "cap_id": "36998e3f88ab24e6945f19dc79c380cb62445689057a7d3bb699d21acdb8da0e",
+      "cell": "s0B",
+      "lay": "decorrelated_layout0",
+      "task": 6,
+      "ep": 4,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 1.0,
+      "hB": 0.0,
+      "sw": 0.0,
+      "hA8": 1.0,
+      "hB8": 0.25,
+      "sw8": 0.25,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 19.7,
+      "n_exec_8": 7.5
+    },
+    {
+      "f": "expL_s0B_t7_ep0.npz",
+      "horizon": "last",
+      "t_req": 48,
+      "cap_id": "2054dc8d7e02fc3080ce610af5880e249e6f66351cbcfac4d021ba022b41f177",
+      "cell": "s0B",
+      "lay": "decorrelated_layout0",
+      "task": 7,
+      "ep": 0,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 0.25,
+      "hB": 0.0,
+      "sw": 0.0,
+      "hA8": 0.0,
+      "hB8": 0.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 7.5,
+      "n_exec_8": 0.0
+    },
+    {
+      "f": "expL_s0B_t7_ep1.npz",
+      "horizon": "last",
+      "t_req": 40,
+      "cap_id": "c0cf806fab153f622c330c6c15c4327d59de97ba07e25af5ff1d0a9e13c33025",
+      "cell": "s0B",
+      "lay": "decorrelated_layout0",
+      "task": 7,
+      "ep": 1,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 1.0,
+      "hB": 0.0,
+      "sw": 0.0,
+      "hA8": 0.0,
+      "hB8": 0.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 19.0,
+      "n_exec_8": 0.0
+    },
+    {
+      "f": "expL_s0B_t7_ep2.npz",
+      "horizon": "last",
+      "t_req": 40,
+      "cap_id": "d20df4670155f047cbe616a897756f9d049f9814f079a201fb13d2a85643c026",
+      "cell": "s0B",
+      "lay": "decorrelated_layout0",
+      "task": 7,
+      "ep": 2,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 1.0,
+      "hB": 0.0,
+      "sw": 0.0,
+      "hA8": 0.0,
+      "hB8": 0.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 13.6,
+      "n_exec_8": 0.0
+    },
+    {
+      "f": "expL_s0B_t7_ep3.npz",
+      "horizon": "last",
+      "t_req": 32,
+      "cap_id": "6ccc118cd562e773b223526f563d41ab9bdd20233f978727ac18489d6462cfeb",
+      "cell": "s0B",
+      "lay": "decorrelated_layout0",
+      "task": 7,
+      "ep": 3,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 1.0,
+      "hB": 0.0,
+      "sw": 0.0,
+      "hA8": 1.0,
+      "hB8": 0.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 22.3,
+      "n_exec_8": 3.0
+    },
+    {
+      "f": "expL_s0B_t7_ep4.npz",
+      "horizon": "last",
+      "t_req": 32,
+      "cap_id": "f4e9f74670bf2e01c36386fc0341858bfd48e7b536d73c42cd24a938e5e042e9",
+      "cell": "s0B",
+      "lay": "decorrelated_layout0",
+      "task": 7,
+      "ep": 4,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 1.0,
+      "hB": 0.0,
+      "sw": 0.0,
+      "hA8": 1.0,
+      "hB8": 0.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 22.6,
+      "n_exec_8": 5.0
+    },
+    {
+      "f": "expL_s0B_t8_ep0.npz",
+      "horizon": "last",
+      "t_req": 40,
+      "cap_id": "707d0c32db3f34de472d8edfbdc1884027608277ac418585c5074a8f4c9ea604",
+      "cell": "s0B",
+      "lay": "decorrelated_layout0",
+      "task": 8,
+      "ep": 0,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 1.0,
+      "hB": 0.0,
+      "sw": 0.0,
+      "hA8": 1.0,
+      "hB8": 0.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 18.7,
+      "n_exec_8": 2.88
+    },
+    {
+      "f": "expL_s0B_t8_ep1.npz",
+      "horizon": "last",
+      "t_req": 32,
+      "cap_id": "e6fa7022ef2ea5dc1c66748b2f24cbf9f9c7c2a8ac6933890b2f4408b5514474",
+      "cell": "s0B",
+      "lay": "decorrelated_layout0",
+      "task": 8,
+      "ep": 1,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 0.0,
+      "hB": 1.0,
+      "sw": 0.0,
+      "hA8": 0.0,
+      "hB8": 1.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 22.6,
+      "n_exec_8": 1.38
+    },
+    {
+      "f": "expL_s0B_t8_ep2.npz",
+      "horizon": "last",
+      "t_req": 24,
+      "cap_id": "d24721f2eeda3a1782bd74ed878ff5d98f0cbb971e47f64fecb827d7b0149a16",
+      "cell": "s0B",
+      "lay": "decorrelated_layout0",
+      "task": 8,
+      "ep": 2,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 0.0,
+      "hB": 1.0,
+      "sw": 0.0,
+      "hA8": 0.0,
+      "hB8": 1.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 21.8,
+      "n_exec_8": 2.88
+    },
+    {
+      "f": "expL_s0B_t8_ep3.npz",
+      "horizon": "last",
+      "t_req": 24,
+      "cap_id": "02768afda4183da662eab5078d049ccd8b9139cd301c140a1c9c103a11191015",
+      "cell": "s0B",
+      "lay": "decorrelated_layout0",
+      "task": 8,
+      "ep": 3,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 0.0,
+      "hB": 1.0,
+      "sw": 0.0,
+      "hA8": 0.0,
+      "hB8": 1.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 20.8,
+      "n_exec_8": 4.0
+    },
+    {
+      "f": "expL_s0B_t8_ep4.npz",
+      "horizon": "last",
+      "t_req": 24,
+      "cap_id": "466c3165affa5ffddd27fa03595b0cb966bf40b71b15e236cfbd4c6937603a4f",
+      "cell": "s0B",
+      "lay": "decorrelated_layout0",
+      "task": 8,
+      "ep": 4,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 1.0,
+      "hB": 1.0,
+      "sw": 1.0,
+      "hA8": 1.0,
+      "hB8": 1.0,
+      "sw8": 1.0,
+      "sw_per_draw": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "cmd_mm": 26.4,
+      "n_exec_8": 6.5
+    },
+    {
+      "f": "expL_s0B_t9_ep0.npz",
+      "horizon": "last",
+      "t_req": 184,
+      "cap_id": "4bc58f5375a05bd57c9bdbdb77a74889f770f4d59bd57f7dbebc50133c91abed",
+      "cell": "s0B",
+      "lay": "decorrelated_layout0",
+      "task": 9,
+      "ep": 0,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 0.0,
+      "hB": 0.25,
+      "sw": 0.0,
+      "hA8": 0.0,
+      "hB8": 1.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 11.0,
+      "n_exec_8": 6.38
+    },
+    {
+      "f": "expL_s0B_t9_ep1.npz",
+      "horizon": "last",
+      "t_req": 40,
+      "cap_id": "1bcfc5a8718d98551eb097b97b1418393a3c46fe529a5d47cedda3076f6fd0e7",
+      "cell": "s0B",
+      "lay": "decorrelated_layout0",
+      "task": 9,
+      "ep": 1,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 1.0,
+      "hB": 0.0,
+      "sw": 0.0,
+      "hA8": 1.0,
+      "hB8": 0.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 16.4,
+      "n_exec_8": 7.25
+    },
+    {
+      "f": "expL_s0B_t9_ep2.npz",
+      "horizon": "last",
+      "t_req": 40,
+      "cap_id": "c7b207d00df82f4db8cbba973e63be6d0d4379052a5368e5916fd9295193c979",
+      "cell": "s0B",
+      "lay": "decorrelated_layout0",
+      "task": 9,
+      "ep": 2,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 0.25,
+      "hB": 0.5,
+      "sw": 0.0,
+      "hA8": 1.0,
+      "hB8": 0.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 7.3,
+      "n_exec_8": 7.62
+    },
+    {
+      "f": "expL_s0B_t9_ep3.npz",
+      "horizon": "last",
+      "t_req": 48,
+      "cap_id": "ae9ad6fc998563afc6da603606c533433d6b31cff16247118279054cfdb0a812",
+      "cell": "s0B",
+      "lay": "decorrelated_layout0",
+      "task": 9,
+      "ep": 3,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 1.0,
+      "hB": 1.0,
+      "sw": 1.0,
+      "hA8": 1.0,
+      "hB8": 1.0,
+      "sw8": 1.0,
+      "sw_per_draw": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "cmd_mm": 12.3,
+      "n_exec_8": 7.62
+    },
+    {
+      "f": "expL_s0B_t9_ep4.npz",
+      "horizon": "last",
+      "t_req": 72,
+      "cap_id": "12ecc322efd36c5fcf6f8a49b64a03e541dfe55399d7d93901c56423fbeff8cb",
+      "cell": "s0B",
+      "lay": "decorrelated_layout0",
+      "task": 9,
+      "ep": 4,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 1.0,
+      "hB": 0.0,
+      "sw": 0.0,
+      "hA8": 1.0,
+      "hB8": 0.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 7.9,
+      "n_exec_8": 8.0
+    },
+    {
+      "f": "expL_s1A_t0_ep0.npz",
+      "horizon": "last",
+      "t_req": 48,
+      "cap_id": "4a83bb739c73f126819fe5f398605fab603b04b20ccf657bb413e967e212fe34",
+      "cell": "s1A",
+      "lay": "decorrelated_layout1",
+      "task": 0,
+      "ep": 0,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 0.0,
+      "hB": 0.0,
+      "sw": 0.0,
+      "hA8": 0.0,
+      "hB8": 0.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 25.0,
+      "n_exec_8": 0.25
+    },
+    {
+      "f": "expL_s1A_t0_ep1.npz",
+      "horizon": "last",
+      "t_req": 40,
+      "cap_id": "1d3bda7187006fd4ccfddaa7132e2861effbb791ad3ab269d558a37bb3d94757",
+      "cell": "s1A",
+      "lay": "decorrelated_layout1",
+      "task": 0,
+      "ep": 1,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 0.25,
+      "hB": 1.0,
+      "sw": 0.25,
+      "hA8": 0.0,
+      "hB8": 1.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "cmd_mm": 8.0,
+      "n_exec_8": 6.88
+    },
+    {
+      "f": "expL_s1A_t0_ep2.npz",
+      "horizon": "last",
+      "t_req": 24,
+      "cap_id": "4b0f4630d0a0f0acd59095169e64f778e5f20a24de76cdd2cd9d3b1878281400",
+      "cell": "s1A",
+      "lay": "decorrelated_layout1",
+      "task": 0,
+      "ep": 2,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 1.0,
+      "hB": 0.0,
+      "sw": 0.0,
+      "hA8": 1.0,
+      "hB8": 0.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 24.7,
+      "n_exec_8": 2.12
+    },
+    {
+      "f": "expL_s1A_t0_ep3.npz",
+      "horizon": "last",
+      "t_req": 16,
+      "cap_id": "cc6a90060b904733b24cfd496096be18beefb2eb1ca4fdf0eda1cc025de2d6c1",
+      "cell": "s1A",
+      "lay": "decorrelated_layout1",
+      "task": 0,
+      "ep": 3,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 1.0,
+      "hB": 0.0,
+      "sw": 0.0,
+      "hA8": 1.0,
+      "hB8": 0.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 19.0,
+      "n_exec_8": 7.62
+    },
+    {
+      "f": "expL_s1A_t0_ep4.npz",
+      "horizon": "last",
+      "t_req": 24,
+      "cap_id": "254e2aed07f4e285db318897f0760f02a5e6671891febdbf4189ba8397888843",
+      "cell": "s1A",
+      "lay": "decorrelated_layout1",
+      "task": 0,
+      "ep": 4,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 1.0,
+      "hB": 0.0,
+      "sw": 0.0,
+      "hA8": 1.0,
+      "hB8": 0.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 22.6,
+      "n_exec_8": 4.88
+    },
+    {
+      "f": "expL_s1A_t1_ep0.npz",
+      "horizon": "last",
+      "t_req": 40,
+      "cap_id": "98d117862f85116f614b489573a0a5a1145ed2309439671e579bc79c5291ae0d",
+      "cell": "s1A",
+      "lay": "decorrelated_layout1",
+      "task": 1,
+      "ep": 0,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 1.0,
+      "hB": 0.0,
+      "sw": 0.0,
+      "hA8": 0.0,
+      "hB8": 0.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 16.3,
+      "n_exec_8": 0.0
+    },
+    {
+      "f": "expL_s1A_t1_ep1.npz",
+      "horizon": "last",
+      "t_req": 32,
+      "cap_id": "3999a32aa041a9ac38d69e1859d337da6fc4ecdf258d96e841c9a1300c8547e9",
+      "cell": "s1A",
+      "lay": "decorrelated_layout1",
+      "task": 1,
+      "ep": 1,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 0.25,
+      "hB": 0.0,
+      "sw": 0.0,
+      "hA8": 0.0,
+      "hB8": 0.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 11.1,
+      "n_exec_8": 4.5
+    },
+    {
+      "f": "expL_s1A_t1_ep2.npz",
+      "horizon": "last",
+      "t_req": 32,
+      "cap_id": "5ba57947c88fa01d8fab1fb3207bbfdd32b99c39db316f2858c53cc3aed21746",
+      "cell": "s1A",
+      "lay": "decorrelated_layout1",
+      "task": 1,
+      "ep": 2,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 0.0,
+      "hB": 0.0,
+      "sw": 0.0,
+      "hA8": 0.0,
+      "hB8": 0.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 19.5,
+      "n_exec_8": 2.12
+    },
+    {
+      "f": "expL_s1A_t1_ep3.npz",
+      "horizon": "last",
+      "t_req": 40,
+      "cap_id": "4d0f30b728fd4356c62b3c95b6f16f306fc65a2bf4db58b6c1348ac62b2f8c19",
+      "cell": "s1A",
+      "lay": "decorrelated_layout1",
+      "task": 1,
+      "ep": 3,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 0.0,
+      "hB": 0.0,
+      "sw": 0.0,
+      "hA8": 0.0,
+      "hB8": 0.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 21.3,
+      "n_exec_8": 0.5
+    },
+    {
+      "f": "expL_s1A_t1_ep4.npz",
+      "horizon": "last",
+      "t_req": 32,
+      "cap_id": "60c17e6fc0c4330ad8f80fe1767ffcdf477be8f8326b5fdd0ba90c3782123a02",
+      "cell": "s1A",
+      "lay": "decorrelated_layout1",
+      "task": 1,
+      "ep": 4,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 1.0,
+      "hB": 0.0,
+      "sw": 0.0,
+      "hA8": 1.0,
+      "hB8": 0.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 14.9,
+      "n_exec_8": 2.88
+    },
+    {
+      "f": "expL_s1A_t2_ep0.npz",
+      "horizon": "last",
+      "t_req": 64,
+      "cap_id": "75123f8b938ccb43b8ed5cd46ad30aba09e869ebfecc7d36f8874b892c55ea0f",
+      "cell": "s1A",
+      "lay": "decorrelated_layout1",
+      "task": 2,
+      "ep": 0,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 1.0,
+      "hB": 0.0,
+      "sw": 0.0,
+      "hA8": 1.0,
+      "hB8": 0.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 17.7,
+      "n_exec_8": 5.88
+    },
+    {
+      "f": "expL_s1A_t2_ep1.npz",
+      "horizon": "last",
+      "t_req": 40,
+      "cap_id": "7c24416feed709ea45e83bfe3761d90bfe2691b6e22b66cef262df7ab52d788e",
+      "cell": "s1A",
+      "lay": "decorrelated_layout1",
+      "task": 2,
+      "ep": 1,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 0.0,
+      "hB": 1.0,
+      "sw": 0.0,
+      "hA8": 1.0,
+      "hB8": 1.0,
+      "sw8": 1.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 8.9,
+      "n_exec_8": 8.0
+    },
+    {
+      "f": "expL_s1A_t2_ep2.npz",
+      "horizon": "last",
+      "t_req": 40,
+      "cap_id": "ffc89dc39f139ce59b846720f9d27b33a2d0b2504f9d9b01d11b23995de7261f",
+      "cell": "s1A",
+      "lay": "decorrelated_layout1",
+      "task": 2,
+      "ep": 2,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 0.0,
+      "hB": 1.0,
+      "sw": 0.0,
+      "hA8": 1.0,
+      "hB8": 1.0,
+      "sw8": 1.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 7.0,
+      "n_exec_8": 8.0
+    },
+    {
+      "f": "expL_s1A_t2_ep3.npz",
+      "horizon": "last",
+      "t_req": 48,
+      "cap_id": "b626734746bdf5062c0ec1bf335c1364050814a384db97c328009026b4e71720",
+      "cell": "s1A",
+      "lay": "decorrelated_layout1",
+      "task": 2,
+      "ep": 3,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 0.25,
+      "hB": 1.0,
+      "sw": 0.25,
+      "hA8": 1.0,
+      "hB8": 1.0,
+      "sw8": 1.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "cmd_mm": 5.5,
+      "n_exec_8": 8.0
+    },
+    {
+      "f": "expL_s1A_t2_ep4.npz",
+      "horizon": "last",
+      "t_req": 56,
+      "cap_id": "ee8a0c1e18b1bea302d27378f0c08223da63665775b7a3dc0e1374da4a12e1c3",
+      "cell": "s1A",
+      "lay": "decorrelated_layout1",
+      "task": 2,
+      "ep": 4,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 1.0,
+      "hB": 0.0,
+      "sw": 0.0,
+      "hA8": 1.0,
+      "hB8": 0.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 12.3,
+      "n_exec_8": 7.5
+    },
+    {
+      "f": "expL_s1A_t3_ep0.npz",
+      "horizon": "last",
+      "t_req": 40,
+      "cap_id": "ff32f7439afeb3e53e523db0b4ef4b1278787d2d686bb6203ca40d73451f8bf3",
+      "cell": "s1A",
+      "lay": "decorrelated_layout1",
+      "task": 3,
+      "ep": 0,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 0.0,
+      "hB": 1.0,
+      "sw": 0.0,
+      "hA8": 0.0,
+      "hB8": 1.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 15.9,
+      "n_exec_8": 6.0
+    },
+    {
+      "f": "expL_s1A_t3_ep1.npz",
+      "horizon": "last",
+      "t_req": 40,
+      "cap_id": "b2e19718b4a410abcca853337e8ee40e76430346e1a0e834f35df63808537926",
+      "cell": "s1A",
+      "lay": "decorrelated_layout1",
+      "task": 3,
+      "ep": 1,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 0.0,
+      "hB": 1.0,
+      "sw": 0.0,
+      "hA8": 0.0,
+      "hB8": 1.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 22.5,
+      "n_exec_8": 5.0
+    },
+    {
+      "f": "expL_s1A_t3_ep2.npz",
+      "horizon": "last",
+      "t_req": 40,
+      "cap_id": "0fefa63cee5380e188b89feb3147195fbfbe510acb41c20621c3e650f14687ea",
+      "cell": "s1A",
+      "lay": "decorrelated_layout1",
+      "task": 3,
+      "ep": 2,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 0.0,
+      "hB": 1.0,
+      "sw": 0.0,
+      "hA8": 0.0,
+      "hB8": 1.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 8.1,
+      "n_exec_8": 6.88
+    },
+    {
+      "f": "expL_s1A_t3_ep3.npz",
+      "horizon": "last",
+      "t_req": 64,
+      "cap_id": "c54f9fdb244275db793088fb546499785bc86577df35927eb48d428f8d8730ee",
+      "cell": "s1A",
+      "lay": "decorrelated_layout1",
+      "task": 3,
+      "ep": 3,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 0.0,
+      "hB": 1.0,
+      "sw": 0.0,
+      "hA8": 0.0,
+      "hB8": 1.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 14.5,
+      "n_exec_8": 5.0
+    },
+    {
+      "f": "expL_s1A_t3_ep4.npz",
+      "horizon": "last",
+      "t_req": 40,
+      "cap_id": "bf777a675ecd820c29cb8313d421ab207a4204eb527af836c9a2ebfe27308eae",
+      "cell": "s1A",
+      "lay": "decorrelated_layout1",
+      "task": 3,
+      "ep": 4,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 0.0,
+      "hB": 1.0,
+      "sw": 0.0,
+      "hA8": 0.0,
+      "hB8": 1.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 15.1,
+      "n_exec_8": 6.25
+    },
+    {
+      "f": "expL_s1A_t4_ep0.npz",
+      "horizon": "last",
+      "t_req": 40,
+      "cap_id": "333f49629aa6bb8b62b3086968cb309a2348e92ede2a521c7f9a9942d54f1790",
+      "cell": "s1A",
+      "lay": "decorrelated_layout1",
+      "task": 4,
+      "ep": 0,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 0.0,
+      "hB": 1.0,
+      "sw": 0.0,
+      "hA8": 0.0,
+      "hB8": 1.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 7.0,
+      "n_exec_8": 8.0
+    },
+    {
+      "f": "expL_s1A_t4_ep1.npz",
+      "horizon": "last",
+      "t_req": 40,
+      "cap_id": "811e628d6e5b994c00e0ab9521926d0a02267a649b0cba21351b1c16da3a3107",
+      "cell": "s1A",
+      "lay": "decorrelated_layout1",
+      "task": 4,
+      "ep": 1,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 0.0,
+      "hB": 1.0,
+      "sw": 0.0,
+      "hA8": 0.0,
+      "hB8": 1.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 13.0,
+      "n_exec_8": 6.5
+    },
+    {
+      "f": "expL_s1A_t4_ep2.npz",
+      "horizon": "last",
+      "t_req": 40,
+      "cap_id": "b703ca770ff0f91832d2bfdf0a0453e96ea53168d37573b48ea4f9ad05011aa8",
+      "cell": "s1A",
+      "lay": "decorrelated_layout1",
+      "task": 4,
+      "ep": 2,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 0.0,
+      "hB": 1.0,
+      "sw": 0.0,
+      "hA8": 0.0,
+      "hB8": 1.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 7.4,
+      "n_exec_8": 5.5
+    },
+    {
+      "f": "expL_s1A_t4_ep3.npz",
+      "horizon": "last",
+      "t_req": 40,
+      "cap_id": "f1738e8b348c40ac2f8fdfea693c30e4750a5f0853574dd61e15487e314aadfe",
+      "cell": "s1A",
+      "lay": "decorrelated_layout1",
+      "task": 4,
+      "ep": 3,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 0.0,
+      "hB": 1.0,
+      "sw": 0.0,
+      "hA8": 0.0,
+      "hB8": 1.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 9.7,
+      "n_exec_8": 7.0
+    },
+    {
+      "f": "expL_s1A_t4_ep4.npz",
+      "horizon": "last",
+      "t_req": 40,
+      "cap_id": "9d567260986279ab0a24bd3f3b5583c1790e6d50f467a2764a4cd022cf8d2e61",
+      "cell": "s1A",
+      "lay": "decorrelated_layout1",
+      "task": 4,
+      "ep": 4,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 0.0,
+      "hB": 1.0,
+      "sw": 0.0,
+      "hA8": 0.0,
+      "hB8": 1.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 15.3,
+      "n_exec_8": 6.62
+    },
+    {
+      "f": "expL_s1A_t5_ep0.npz",
+      "horizon": "last",
+      "t_req": 24,
+      "cap_id": "a85a08fc0ae1530b74159a1872bd5990034cc44fdcbf09c3ce281563c1866ca7",
+      "cell": "s1A",
+      "lay": "decorrelated_layout1",
+      "task": 5,
+      "ep": 0,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 1.0,
+      "hB": 0.0,
+      "sw": 0.0,
+      "hA8": 1.0,
+      "hB8": 0.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 15.2,
+      "n_exec_8": 1.38
+    },
+    {
+      "f": "expL_s1A_t5_ep1.npz",
+      "horizon": "last",
+      "t_req": 24,
+      "cap_id": "1512b627e0c79a37eec6932eb8f2e9ac74f0ca37c19a6ec9010efca0b7171393",
+      "cell": "s1A",
+      "lay": "decorrelated_layout1",
+      "task": 5,
+      "ep": 1,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 1.0,
+      "hB": 0.0,
+      "sw": 0.0,
+      "hA8": 1.0,
+      "hB8": 0.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 19.5,
+      "n_exec_8": 2.38
+    },
+    {
+      "f": "expL_s1A_t5_ep2.npz",
+      "horizon": "last",
+      "t_req": 24,
+      "cap_id": "8552fc7584654b2d640d43bf3b173171e45fda26b0ed87ba352ac4825e252c0e",
+      "cell": "s1A",
+      "lay": "decorrelated_layout1",
+      "task": 5,
+      "ep": 2,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 1.0,
+      "hB": 0.0,
+      "sw": 0.0,
+      "hA8": 1.0,
+      "hB8": 0.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 16.2,
+      "n_exec_8": 3.5
+    },
+    {
+      "f": "expL_s1A_t5_ep3.npz",
+      "horizon": "last",
+      "t_req": 24,
+      "cap_id": "144a37d157deea9cd14e84ff40ae5b3af059b22af6935f1368c43a767bd09222",
+      "cell": "s1A",
+      "lay": "decorrelated_layout1",
+      "task": 5,
+      "ep": 3,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 1.0,
+      "hB": 0.0,
+      "sw": 0.0,
+      "hA8": 1.0,
+      "hB8": 0.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 16.3,
+      "n_exec_8": 3.5
+    },
+    {
+      "f": "expL_s1A_t5_ep4.npz",
+      "horizon": "last",
+      "t_req": 48,
+      "cap_id": "65524bcfe749919c7070b3c43b5fb4a09b29345c23d617a8bc4b5fe7affbd129",
+      "cell": "s1A",
+      "lay": "decorrelated_layout1",
+      "task": 5,
+      "ep": 4,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 1.0,
+      "hB": 0.0,
+      "sw": 0.0,
+      "hA8": 1.0,
+      "hB8": 0.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 10.5,
+      "n_exec_8": 0.62
+    },
+    {
+      "f": "expL_s1A_t6_ep0.npz",
+      "horizon": "last",
+      "t_req": 32,
+      "cap_id": "a6f1d9024095eaea9dde34db5218bc7bfdf18dbb0901cd68886ddaaf3ea0c101",
+      "cell": "s1A",
+      "lay": "decorrelated_layout1",
+      "task": 6,
+      "ep": 0,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 0.0,
+      "hB": 1.0,
+      "sw": 0.0,
+      "hA8": 0.0,
+      "hB8": 1.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 23.3,
+      "n_exec_8": 2.5
+    },
+    {
+      "f": "expL_s1A_t6_ep1.npz",
+      "horizon": "last",
+      "t_req": 40,
+      "cap_id": "cde41f4edeb2ad4feb486e1b3ae9212eff66c4a7634f1997e98685e4e4b18c90",
+      "cell": "s1A",
+      "lay": "decorrelated_layout1",
+      "task": 6,
+      "ep": 1,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 0.0,
+      "hB": 1.0,
+      "sw": 0.0,
+      "hA8": 0.0,
+      "hB8": 1.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 25.9,
+      "n_exec_8": 1.0
+    },
+    {
+      "f": "expL_s1A_t6_ep2.npz",
+      "horizon": "last",
+      "t_req": 48,
+      "cap_id": "50db6b84ae694004c6dfc8195bdde9acf01483c5ae658000a09f53d7866e1910",
+      "cell": "s1A",
+      "lay": "decorrelated_layout1",
+      "task": 6,
+      "ep": 2,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 0.0,
+      "hB": 0.25,
+      "sw": 0.0,
+      "hA8": 0.0,
+      "hB8": 0.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 14.3,
+      "n_exec_8": 4.0
+    },
+    {
+      "f": "expL_s1A_t6_ep3.npz",
+      "horizon": "last",
+      "t_req": 24,
+      "cap_id": "ee9cc6c33bb7d336d5cff990d3f5941fd99f4aac85904e1f5ff68ed92f201d75",
+      "cell": "s1A",
+      "lay": "decorrelated_layout1",
+      "task": 6,
+      "ep": 3,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 0.0,
+      "hB": 1.0,
+      "sw": 0.0,
+      "hA8": 0.0,
+      "hB8": 1.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 20.5,
+      "n_exec_8": 4.5
+    },
+    {
+      "f": "expL_s1A_t6_ep4.npz",
+      "horizon": "last",
+      "t_req": 32,
+      "cap_id": "31f24ae60e51696795c35db81812cf98270ed44e20b4116d611e14bc36f8481e",
+      "cell": "s1A",
+      "lay": "decorrelated_layout1",
+      "task": 6,
+      "ep": 4,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 0.0,
+      "hB": 1.0,
+      "sw": 0.0,
+      "hA8": 0.0,
+      "hB8": 1.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 24.4,
+      "n_exec_8": 1.25
+    },
+    {
+      "f": "expL_s1A_t7_ep0.npz",
+      "horizon": "last",
+      "t_req": 48,
+      "cap_id": "86aa5b55eaa6e0b644f37943db6de85e41f671a58c2f253dc60fcecfdb58c1c0",
+      "cell": "s1A",
+      "lay": "decorrelated_layout1",
+      "task": 7,
+      "ep": 0,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 0.0,
+      "hB": 1.0,
+      "sw": 0.0,
+      "hA8": 0.0,
+      "hB8": 1.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 18.1,
+      "n_exec_8": 8.0
+    },
+    {
+      "f": "expL_s1A_t7_ep1.npz",
+      "horizon": "last",
+      "t_req": 32,
+      "cap_id": "d02841c43919fd13377f408e536f3728d7f242801c48c59a48915c28489055c6",
+      "cell": "s1A",
+      "lay": "decorrelated_layout1",
+      "task": 7,
+      "ep": 1,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 0.0,
+      "hB": 1.0,
+      "sw": 0.0,
+      "hA8": 0.0,
+      "hB8": 1.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 9.6,
+      "n_exec_8": 8.0
+    },
+    {
+      "f": "expL_s1A_t7_ep2.npz",
+      "horizon": "last",
+      "t_req": 32,
+      "cap_id": "90e29caf4065d6eecf224274f94e2f768d97ae9276c5d9ed83f2148c7fc5b2db",
+      "cell": "s1A",
+      "lay": "decorrelated_layout1",
+      "task": 7,
+      "ep": 2,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 0.0,
+      "hB": 1.0,
+      "sw": 0.0,
+      "hA8": 0.0,
+      "hB8": 1.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 19.4,
+      "n_exec_8": 8.0
+    },
+    {
+      "f": "expL_s1A_t7_ep3.npz",
+      "horizon": "last",
+      "t_req": 40,
+      "cap_id": "20c17124236b03f687f9afe35a50b32d420601032beb1aa5366fd5275240bd9e",
+      "cell": "s1A",
+      "lay": "decorrelated_layout1",
+      "task": 7,
+      "ep": 3,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 0.0,
+      "hB": 1.0,
+      "sw": 0.0,
+      "hA8": 0.0,
+      "hB8": 1.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 19.1,
+      "n_exec_8": 5.0
+    },
+    {
+      "f": "expL_s1A_t7_ep4.npz",
+      "horizon": "last",
+      "t_req": 40,
+      "cap_id": "6fcf1204ed621b11a7de88ceda60dd20c1618ae3f8a43186e7a13bcdd0dd38c5",
+      "cell": "s1A",
+      "lay": "decorrelated_layout1",
+      "task": 7,
+      "ep": 4,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 0.0,
+      "hB": 1.0,
+      "sw": 0.0,
+      "hA8": 0.0,
+      "hB8": 1.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 15.6,
+      "n_exec_8": 8.0
+    },
+    {
+      "f": "expL_s1A_t8_ep0.npz",
+      "horizon": "last",
+      "t_req": 96,
+      "cap_id": "0c306d5b258e30d2820de33388b1aa2e1de54e689263a731f0eee8970933ad52",
+      "cell": "s1A",
+      "lay": "decorrelated_layout1",
+      "task": 8,
+      "ep": 0,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 0.0,
+      "hB": 1.0,
+      "sw": 0.0,
+      "hA8": 0.0,
+      "hB8": 0.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 26.0,
+      "n_exec_8": 0.0
+    },
+    {
+      "f": "expL_s1A_t8_ep1.npz",
+      "horizon": "last",
+      "t_req": 32,
+      "cap_id": "bc0aec7998034d243903f0416435e3b7c7837fe2f047710ff9389b350352fbc2",
+      "cell": "s1A",
+      "lay": "decorrelated_layout1",
+      "task": 8,
+      "ep": 1,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 0.0,
+      "hB": 1.0,
+      "sw": 0.0,
+      "hA8": 0.0,
+      "hB8": 0.25,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 21.0,
+      "n_exec_8": 0.5
+    },
+    {
+      "f": "expL_s1A_t8_ep2.npz",
+      "horizon": "last",
+      "t_req": 24,
+      "cap_id": "fd0899e171014afacf6d774397de540f534eb6134ab4aa7c9a417c52c0784be9",
+      "cell": "s1A",
+      "lay": "decorrelated_layout1",
+      "task": 8,
+      "ep": 2,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 1.0,
+      "hB": 0.0,
+      "sw": 0.0,
+      "hA8": 1.0,
+      "hB8": 0.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 24.5,
+      "n_exec_8": 6.0
+    },
+    {
+      "f": "expL_s1A_t8_ep3.npz",
+      "horizon": "last",
+      "t_req": 24,
+      "cap_id": "54b2b6c37924d0bfacb81de2b8aab3edeb3a5694844e8586b1467b7b332afbdc",
+      "cell": "s1A",
+      "lay": "decorrelated_layout1",
+      "task": 8,
+      "ep": 3,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 1.0,
+      "hB": 0.25,
+      "sw": 0.25,
+      "hA8": 1.0,
+      "hB8": 0.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 6.1,
+      "n_exec_8": 8.0
+    },
+    {
+      "f": "expL_s1A_t8_ep4.npz",
+      "horizon": "last",
+      "t_req": 32,
+      "cap_id": "9332ab7474721436a66b52402b783eff328a76385719a6773b7c09e808e15f05",
+      "cell": "s1A",
+      "lay": "decorrelated_layout1",
+      "task": 8,
+      "ep": 4,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 1.0,
+      "hB": 1.0,
+      "sw": 1.0,
+      "hA8": 1.0,
+      "hB8": 1.0,
+      "sw8": 1.0,
+      "sw_per_draw": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "cmd_mm": 20.4,
+      "n_exec_8": 1.12
+    },
+    {
+      "f": "expL_s1A_t9_ep0.npz",
+      "horizon": "last",
+      "t_req": 64,
+      "cap_id": "f206516e71c256aed99db6fbceced4185f77a32db0bb081dc75280073292e538",
+      "cell": "s1A",
+      "lay": "decorrelated_layout1",
+      "task": 9,
+      "ep": 0,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 0.0,
+      "hB": 0.25,
+      "sw": 0.0,
+      "hA8": 0.0,
+      "hB8": 0.25,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 2.3,
+      "n_exec_8": 5.75
+    },
+    {
+      "f": "expL_s1A_t9_ep1.npz",
+      "horizon": "last",
+      "t_req": 40,
+      "cap_id": "87a5c6121e25b8091e59a91ddf1994e07b0767c6fb55f00cc82e3cd41e1b1018",
+      "cell": "s1A",
+      "lay": "decorrelated_layout1",
+      "task": 9,
+      "ep": 1,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 0.0,
+      "hB": 1.0,
+      "sw": 0.0,
+      "hA8": 0.0,
+      "hB8": 1.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 19.8,
+      "n_exec_8": 6.12
+    },
+    {
+      "f": "expL_s1A_t9_ep2.npz",
+      "horizon": "last",
+      "t_req": 88,
+      "cap_id": "787aeca0b5a1ce79698a0e0053191159f303b418157aefec92473497f1af99d1",
+      "cell": "s1A",
+      "lay": "decorrelated_layout1",
+      "task": 9,
+      "ep": 2,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 0.0,
+      "hB": 1.0,
+      "sw": 0.0,
+      "hA8": 0.0,
+      "hB8": 1.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 16.2,
+      "n_exec_8": 8.0
+    },
+    {
+      "f": "expL_s1A_t9_ep3.npz",
+      "horizon": "last",
+      "t_req": 112,
+      "cap_id": "b978d1e26d7143d4a3eff77f38d5560ee9ea602ba0d48125c1c58a6a84948d58",
+      "cell": "s1A",
+      "lay": "decorrelated_layout1",
+      "task": 9,
+      "ep": 3,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 0.0,
+      "hB": 1.0,
+      "sw": 0.0,
+      "hA8": 0.0,
+      "hB8": 1.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 14.3,
+      "n_exec_8": 5.0
+    },
+    {
+      "f": "expL_s1A_t9_ep4.npz",
+      "horizon": "last",
+      "t_req": 72,
+      "cap_id": "db1f8617a700ee838c25a9dd9a84315404dd5f456277c59d1a87cbb1d083bc18",
+      "cell": "s1A",
+      "lay": "decorrelated_layout1",
+      "task": 9,
+      "ep": 4,
+      "i": 2,
+      "seeds": [
+        7000,
+        7001,
+        7002,
+        7003
+      ],
+      "hA": 0.25,
+      "hB": 0.0,
+      "sw": 0.0,
+      "hA8": 0.0,
+      "hB8": 0.0,
+      "sw8": 0.0,
+      "sw_per_draw": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "cmd_mm": 7.0,
+      "n_exec_8": 7.12
+    }
+  ]
+}

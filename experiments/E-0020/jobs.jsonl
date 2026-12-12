@@ -1,40 +1,13 @@
-{"run_id": "E-0020-smoke", "where": "gs09 dlimp", "gpus": 1, "gpu_ids": [4], "gpu_type": "RTX3090", "log": "experiments/E-0020/results/smoke/logs/smoke_cap.log", "cmd": "bash experiments/E-0020/code/smoke_cap.sh", "code_rev": "0573670+uncommitted", "status": "running", "host": "gs09"}
-{"run_id": "E-0020-smoke2", "where": "gs09 dlimp", "gpus": 1, "gpu_ids": [4], "gpu_type": "RTX3090", "log": "experiments/E-0020/results/smoke/logs/smoke_cap.log", "cmd": "bash experiments/E-0020/code/smoke_cap.sh", "code_rev": "0573670+uncommitted", "status": "running", "host": "gs09"}
-{"run_id": "E-0020-smoke3", "where": "gs09 dlimp", "gpus": 2, "gpu_ids": [4,5], "gpu_type": "RTX3090", "log": "experiments/E-0020/results/smoke/logs/smoke_cap.log", "cmd": "bash experiments/E-0020/code/smoke_cap.sh", "code_rev": "0573670+uncommitted", "status": "running", "host": "gs09"}
-{"run_id": "E-0020-smoke-expert", "where": "gs09 dlimp", "gpus": 1, "gpu_ids": [4], "gpu_type": "RTX3090", "log": "experiments/E-0020/results/smoke/logs/expert_run.log", "cmd": "bash experiments/E-0020/code/expert_run.sh results/smoke 4", "code_rev": "0573670+uncommitted", "status": "running", "host": "gs09"}
-{"run_id": "E-0020-smoke", "status": "done", "rc": 0, "start": 1797020916, "end": 1797021122, "note": "from log stamps (gs09 job; v1 code, rt_eval_probe.py, kept as results/smoke/cap_v1_unreplayed)"}
-{"run_id": "E-0020-smoke2", "status": "done", "rc": 0, "start": 1797021194, "end": 1797021392, "note": "from log stamps; superseded by smoke3"}
-{"run_id": "E-0020-smoke3", "status": "done", "rc": 0, "start": 1797021416, "end": 1797021614, "note": "from log stamps; the smoke whose output is results/smoke/cap"}
-{"run_id": "E-0020-smoke-expert", "status": "done", "rc": 0, "start": 1797022965, "end": 1797023067, "note": "from log stamps (first two attempts: timeout at 570 s during pi0.5 compile, then IndexError in expert_gate.py, fixed)"}
-{"run_id": "E-0020-smoke4", "where": "gs09 dlimp", "gpus": 2, "gpu_ids": [4,5], "gpu_type": "RTX3090", "log": "experiments/E-0020/results/smoke/logs/smoke_cap.log", "cmd": "bash experiments/E-0020/code/smoke_cap.sh", "code_rev": "0573670+uncommitted", "status": "running", "host": "gs09"}
-{"run_id": "E-0020-smoke4", "status": "done", "rc": 0, "start": 1797024820, "end": 1797025040, "note": "from log stamps (gs09 job; the smoke whose output is results/smoke/cap)"}
-{"run_id": "E-0020-smoke4-expert", "where": "gs09 dlimp", "gpus": 1, "gpu_ids": [4], "gpu_type": "RTX3090", "log": "experiments/E-0020/results/smoke/logs/expert_run.log", "cmd": "bash experiments/E-0020/code/expert_run.sh results/smoke 4", "code_rev": "0573670+uncommitted", "status": "running", "host": "gs09"}
-{"run_id": "E-0020-smoke4-expert", "status": "done", "rc": 0, "note": "from log stamps (gs09 job)"}
-{"run_id": "E-0020-smoke5", "where": "gs09 dlimp", "gpus": 2, "gpu_ids": [4,5], "gpu_type": "RTX3090", "log": "experiments/E-0020/results/smoke/logs/smoke_cap.log", "cmd": "bash experiments/E-0020/code/smoke_run.sh (capture)", "code_rev": "f2510d3+uncommitted", "status": "running", "host": "gs09"}
-{"run_id": "E-0020-smoke5-expert", "where": "gs09 dlimp", "gpus": 1, "gpu_ids": [4], "gpu_type": "RTX3090", "log": "experiments/E-0020/results/smoke/logs/expert_run.log", "cmd": "bash experiments/E-0020/code/smoke_run.sh (expert, after capture)", "code_rev": "f2510d3+uncommitted", "status": "running", "host": "gs09"}
-{"run_id": "E-0020-smoke5", "event": "submitted", "pid": 52716, "host": "gs09"}
-{"run_id": "E-0020-smoke5", "status": "done", "rc": 0, "start": 1797027314, "end": 1797027518, "note": "from log stamps (gs09 job)"}
-{"run_id": "E-0020-smoke5-expert", "status": "done", "rc": 0, "start": 1797027518, "end": 1797027624, "note": "from log stamps (gs09 job)"}
-{"run_id": "E-0020-smoke6", "where": "gs09 dlimp", "gpus": 2, "gpu_ids": [4,5], "gpu_type": "RTX3090", "log": "experiments/E-0020/results/smoke/logs/smoke_cap.log", "cmd": "bash experiments/E-0020/code/smoke_run.sh (capture then expert gate; step ids E-0020-smoke5/-expert are written by the script)", "code_rev": "8ff02b4+uncommitted", "status": "running", "host": "gs09"}
-{"run_id": "E-0020-smoke7", "where": "gs09 dlimp", "gpus": 2, "gpu_ids": [4,5], "gpu_type": "RTX3090", "log": "experiments/E-0020/results/smoke/logs/smoke_cap.log", "cmd": "bash experiments/E-0020/code/smoke_run.sh (capture then expert gate; step ids E-0020-smoke5/-expert written by the script) after capture-id fix", "code_rev": "b39fcb1+wt", "host": "gs09", "status": "running"}
-{"run_id": "E-0020-smoke7", "event": "submitted", "pid": 69491, "host": "gs09"}
-{"run_id": "E-0020-smoke7", "event": "end", "status": "done", "t": "2026-12-12T07:54", "note": "end per exec_5 report (capture + expert gate exit 0); end line filled by PI"}
-{"run_id": "E-0020-cap-s0B-even", "where": "gs09 dlimp", "gpus": 1, "gpu_ids": [4], "gpu_type": "RTX3090", "log": "experiments/E-0020/results/logs/E-0020-cap-s0B-even.log", "cmd": "experiments/E-0020/code/cap_worker.sh E-0020-cap-s0B-even experiments/E-0020/code/full/cap_s0B_even.jobs 4", "code_rev": "b39fcb1+uncommitted", "status": "running", "host": "gs09"}
-{"run_id": "E-0020-cap-s0B-even", "event": "submitted", "pid": 74048, "host": "gs09"}
-{"run_id": "E-0020-cap-s0B-odd", "where": "gs09 dlimp", "gpus": 1, "gpu_ids": [4], "gpu_type": "RTX3090", "log": "experiments/E-0020/results/logs/E-0020-cap-s0B-odd.log", "cmd": "experiments/E-0020/code/cap_worker.sh E-0020-cap-s0B-odd experiments/E-0020/code/full/cap_s0B_odd.jobs 4", "code_rev": "b39fcb1+uncommitted", "status": "running", "host": "gs09"}
-{"run_id": "E-0020-cap-s0B-odd", "event": "submitted", "pid": 74071, "host": "gs09"}
-{"run_id": "E-0020-cap-s1A-even", "where": "gs09 dlimp", "gpus": 1, "gpu_ids": [5], "gpu_type": "RTX3090", "log": "experiments/E-0020/results/logs/E-0020-cap-s1A-even.log", "cmd": "experiments/E-0020/code/cap_worker.sh E-0020-cap-s1A-even experiments/E-0020/code/full/cap_s1A_even.jobs 5", "code_rev": "b39fcb1+uncommitted", "status": "running", "host": "gs09"}
-{"run_id": "E-0020-cap-s1A-even", "event": "submitted", "pid": 74129, "host": "gs09"}
-{"run_id": "E-0020-cap-s1A-odd", "where": "gs09 dlimp", "gpus": 1, "gpu_ids": [5], "gpu_type": "RTX3090", "log": "experiments/E-0020/results/logs/E-0020-cap-s1A-odd.log", "cmd": "experiments/E-0020/code/cap_worker.sh E-0020-cap-s1A-odd experiments/E-0020/code/full/cap_s1A_odd.jobs 5", "code_rev": "b39fcb1+uncommitted", "status": "running", "host": "gs09"}
-{"run_id": "E-0020-cap-s1A-odd", "event": "submitted", "pid": 74223, "host": "gs09"}
-{"run_id": "E-0020-expert", "where": "gs09 dlimp", "gpus": 1, "gpu_ids": [4], "gpu_type": "RTX3090", "log": "experiments/E-0020/results/logs/E-0020-expert.log", "cmd": "experiments/E-0020/code/expert_driver.sh", "code_rev": "b39fcb1+uncommitted", "status": "running", "host": "gs09"}
-{"run_id": "E-0020-expert", "event": "submitted", "pid": 74349, "host": "gs09"}
-{"run_id": "E-0020-cap-s0B-even", "event": "note", "done_file": "gs09:/NAS/SJ/POSTECH/dl_imp/project/experiments/E-0020/results/cap/done_E-0020-cap-s0B-even"}
-{"run_id": "E-0020-cap-s0B-odd", "event": "note", "done_file": "gs09:/NAS/SJ/POSTECH/dl_imp/project/experiments/E-0020/results/cap/done_E-0020-cap-s0B-odd"}
-{"run_id": "E-0020-cap-s1A-even", "event": "note", "done_file": "gs09:/NAS/SJ/POSTECH/dl_imp/project/experiments/E-0020/results/cap/done_E-0020-cap-s1A-even"}
-{"run_id": "E-0020-cap-s1A-odd", "event": "note", "done_file": "gs09:/NAS/SJ/POSTECH/dl_imp/project/experiments/E-0020/results/cap/done_E-0020-cap-s1A-odd"}
-{"run_id": "E-0020-cap-s0B-even", "event": "note", "where": "ssh:gs02-gs09"}
-{"run_id": "E-0020-cap-s0B-odd", "event": "note", "where": "ssh:gs02-gs09"}
-{"run_id": "E-0020-cap-s1A-even", "event": "note", "where": "ssh:gs02-gs09"}
-{"run_id": "E-0020-cap-s1A-odd", "event": "note", "where": "ssh:gs02-gs09"}
-{"run_id": "E-0020-expert", "event": "note", "where": "ssh:gs02-gs09"}
+{"run_id": "E-0020-smoke", "status": "done", "rc": 0, "start": 1797020916, "end": 1797021122}
+{"run_id": "E-0020-smoke4", "status": "done", "rc": 0, "start": 1797024820, "end": 1797025040}
+{"run_id": "E-0020-smoke5", "status": "done", "rc": 0, "start": 1797027314, "end": 1797027518}
+{"run_id": "E-0020-smoke5-expert", "status": "done", "rc": 0, "start": 1797027518, "end": 1797027624}
+{"run_id": "E-0020-smoke5", "status": "done", "rc": 0, "start": 1797028204, "end": 1797028404}
+{"run_id": "E-0020-smoke5-expert", "status": "done", "rc": 0, "start": 1797028404, "end": 1797028517}
+{"run_id": "E-0020-smoke5", "status": "done", "rc": 0, "start": 1797029211, "end": 1797029415}
+{"run_id": "E-0020-smoke5-expert", "status": "done", "rc": 0, "start": 1797029415, "end": 1797029543}
+{"run_id": "E-0020-cap-s1A-odd", "status": "done", "rc": 0, "start": 1797029706, "end": 1797032299}
+{"run_id": "E-0020-cap-s1A-even", "status": "done", "rc": 0, "start": 1797029703, "end": 1797032379}
+{"run_id": "E-0020-cap-s0B-even", "status": "done", "rc": 0, "start": 1797029696, "end": 1797032444}
+{"run_id": "E-0020-cap-s0B-odd", "status": "done", "rc": 0, "start": 1797029700, "end": 1797032449}
+{"run_id": "E-0020-expert", "status": "done", "rc": 0, "start": 1797029709, "end": 1797032798}

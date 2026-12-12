@@ -1,0 +1,11 @@
+{
+ "verdict": "[redacted]",
+ "problems": [],
+ "notes": [],
+ "units_short": {},
+ "units_required": 0,
+ "checks": [],
+ "prereg_sha256": "08464b38ac71ab9aa356a535c8117fd52125c41f4b66aa3990a87a314d9356d1",
+ "lock_ok": true,
+ "source": "results/smoke/synthetic/contrast/per_unit.jsonl"
+}
