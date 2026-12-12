@@ -50,3 +50,5 @@
 {"run_id": "E-0032-train-C", "event": "submitted", "host": "gs09", "pid": 428161, "note": "8000 iters seed 0; end line in work/E-0032/E-0032-train-C.end on gs09"}
 {"run_id": "E-0032-train-R", "where": "gs09 GPUs 1", "gpus": 1, "gpu_ids": [1], "gpu_type": "?", "log": "/SSD/dl_imp_vla/work/E-0032/E-0032-train-R.log", "cmd": "bash /SSD/dl_imp_vla/work/E-0032/code/train_arm2.sh R 1", "code_rev": "uncommitted", "status": "running"}
 {"run_id": "E-0032-train-R", "event": "submitted", "host": "gs09", "pid": 428235, "note": "8000 iters seed 0; end line in work/E-0032/E-0032-train-R.end on gs09"}
+{"run_id": "E-0032-train-C", "status": "failed", "rc": 1, "start": 1797092340, "end": 1797092348}
+{"run_id": "E-0032-train-R", "status": "failed", "rc": 1, "start": 1797092340, "end": 1797092348}
