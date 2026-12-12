@@ -30,4 +30,5 @@
 - E-0028 · abandoned · Preregistration — E-0046: Open-loop first-chunk command comparison on matched Robot-init states · (metrics) teacher_signed_heading_error_perturbed, teacher_student_heading_sign_agreement_rate, bcall_signed_heading_err…
 - E-0029 · promote · Preregistration — E-0029: does the paraphrase-trained head (E-0019) keep its gains without losses a… · ESTIMAND MISSING
 - E-0030 · - · Preregistration — Blinded human text-only command recovery · (question) On held-out paraphrases, can blinded human readers uniquely justify the intended command, including on items…
-- E-0031 · running · E-0031 — Board throughput and seed determinism (infrastructure; user directives D-016, D-017) · ESTIMAND MISSING
+- E-0031 · done · E-0031 — Board throughput and seed determinism (infrastructure; user directives D-016, D-017) · ESTIMAND MISSING
+- E-0032 · running · E-0032 — LIBERO-10: on-policy distillation with teacher recovery for the 12M Pi head (project track) · ESTIMAND MISSING

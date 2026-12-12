@@ -6,3 +6,15 @@
 {"run_id": "E-0032-smoke2", "event": "submitted", "host": "gs09"}
 {"run_id": "E-0032-base-eval", "where": "gs09 GPUs 4-7", "gpus": 4, "gpu_ids": [4,5,6,7], "gpu_type": "?", "log": "/SSD/dl_imp_vla/work/E-0032/base_eval.log", "cmd": "pool.sh base.jobs 4,5,6,7 10950 0 16", "code_rev": "uncommitted", "status": "running"}
 {"run_id": "E-0032-base-eval", "event": "submitted", "host": "gs09", "note": "end line written to work/E-0032/base_eval.end on gs09 (container cannot see project folder)"}
+{"run_id": "E-0032-pool-g09", "where": "gs09 GPUs 0-3", "gpus": 4, "gpu_ids": [0, 1, 2, 3], "gpu_type": "?", "log": "/SSD/dl_imp_vla/work/E-0032/pool_g09.log", "cmd": "pool.sh pool_g09.jobs 0,1,2,3 10950 1 16 (collection, first 80 of 150 jobs)", "code_rev": "uncommitted", "status": "running"}
+{"run_id": "E-0032-pool-slurm", "where": "slurm RTX3090,RTXA5000", "gpus": 4, "gpu_ids": [], "gpu_type": "RTX3090/RTXA5000", "log": "logs/pi_E-0032-pool-slurm-1763137.out", "cmd": "pool.sh pool_slurm.jobs (collection, last 70 of 150 jobs)", "code_rev": "uncommitted", "status": "running"}
+{"run_id": "E-0032-pool-slurm", "event": "submitted", "job_id": "1763137", "host": "gsai-login-2"}
+{"run_id": "E-0032-pool-g09", "status": "failed", "rc": 1, "note": "jobs file path relative; no job ran; relaunched as E-0032-pool-g09b"}
+{"run_id": "E-0032-pool-slurm", "status": "failed", "rc": 1, "note": "same relative-path bug; scancelled 1763137; relaunched as E-0032-pool-slurmb"}
+{"run_id": "E-0032-pool-g09b", "where": "gs09 GPUs 0-3", "gpus": 4, "gpu_ids": [0, 1, 2, 3], "gpu_type": "?", "log": "/SSD/dl_imp_vla/work/E-0032/pool_g09b.log", "cmd": "pool.sh pool_g09.jobs 0,1,2,3 10950 1 16 (collection, first 80 of 150 jobs)", "code_rev": "uncommitted", "status": "running"}
+{"run_id": "E-0032-pool-g09b", "event": "submitted", "host": "gs09", "note": "end line in work/E-0032/pool_g09b.end on gs09"}
+{"run_id": "E-0032-pool-slurmb", "where": "slurm RTX3090,RTXA5000", "gpus": 4, "gpu_ids": [], "gpu_type": "RTX3090/RTXA5000", "log": "logs/pi_E-0032-pool-slurm-1763171.out", "cmd": "pool.sh pool_slurm.jobs (collection, last 70 of 150 jobs)", "code_rev": "uncommitted", "status": "running"}
+{"run_id": "E-0032-pool-slurmb", "event": "submitted", "job_id": "1763171", "host": "gsai-login-2"}
+{"run_id": "E-0032-pool-slurmb", "status": "failed", "rc": 1, "note": "scancelled: teacher server found no NVIDIA driver (renv.sh clobbers LD_LIBRARY_PATH in singularity); relaunched as -slurmc with /.singularity.d/libs"}
+{"run_id": "E-0032-pool-slurmc", "where": "slurm RTX3090,RTXA5000", "gpus": 4, "gpu_ids": [], "gpu_type": "RTX3090/RTXA5000", "log": "logs/pi_E-0032-pool-slurmc-1763312.out", "cmd": "pool.sh pool_slurm.jobs (collection, last 70 of 150 jobs)", "code_rev": "uncommitted", "status": "running"}
+{"run_id": "E-0032-pool-slurmc", "event": "submitted", "job_id": "1763312", "host": "gsai-login-2"}

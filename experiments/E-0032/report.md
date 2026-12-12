@@ -5,8 +5,9 @@ status: running
 ## Milestones
 - [x] step 1 pipeline: base eval jobs written (code/gen_jobs.py), smoke of eval path, collection and takeover replay done
 - [~] step 1 base eval on 105 plus cells + 10x20 std inits: RUNNING (run E-0032-base-eval, gs09 GPUs 4-7, 115 jobs, 16 parallel; started 2026-12-12 ~20:34 KST)
-- [ ] step 2 data collection (arm C / R): not launched
-- [ ] step 3 train C and R, evaluate, go rule: not launched
+- [~] step 2 data collection (common pool): RUNNING since ~20:44 KST: E-0032-pool-g09b (gs09 GPUs 0-3, 80 of 150 jobs) + E-0032-pool-slurmc (Slurm 4 GPUs, 70 jobs; -slurm and -slurmb failed at start: relative path, then no NVIDIA driver in singularity because renv.sh clobbers LD_LIBRARY_PATH; fixed by Slurm-only copies work/E-0032/pool.sh and rt_run_plus_sl.sh on the Slurm SSD; whether slurmc's teachers came up was not verified before this call ended). 150 jobs = 140 Plus training ids x 2 eps + 10 std tasks x 10 eps (inits 20-29), all disjoint from the 105 eval ids. First attempt (E-0032-pool-g09 / -slurm) failed at once (relative jobs path), nothing ran, relaunched.
+- [~] steps 3-4 (recovery, arm sets, train C/R, eval): chain driver code/chain.py running as kit helper `E-0032/chain` (process/helpers/E-0032-chain.log, time limit 10 h, ends 12-13 06:44). It waits for collection, then runs everything below and writes its own jobs.jsonl lines.
+- [x] step 5 code/analyze.py (rev 3 decision rule, mechanism table) and results/board_manifest.json (100 cells, frozen before any stage-S scoring) written; analyze.py tested on synthetic jsons only.
 - Registered full smoke (rule 7: manifest.md, known-answer contrast on score.py, decision cases): NOT complete, see results/smoke/smoke.md.
 
 ## What was found / built (facts)
@@ -18,7 +19,17 @@ status: running
 - Open problem: train_t2.py loads all frames of --dagger files; the takeover files contain the student prefix frames too, mk_recovery.py keeps only tk frames of successful episodes. Matched steps/teacher budget for C vs R not yet fixed in code.
 - prereg.md has no predictions block, so scripts/score.py has no win/kill rows; the go rule / C-base / R-C bootstraps must come from a script in code/ (not written yet).
 
+## Chain (what code/chain.py does, in order; state in results/chain_state.json, failure in results/chain_FAILED.md)
+1. wait collection ends (gs09 .end file + Slurm jobs.jsonl line); needs >=140 of 150 json files.
+2. tar Slurm pool into gs09 work/E-0032/new/pool; code/recover_plan.py: per failed student episode the rev 3 trigger (first close after which the target object does not rise > 2 cm within 40 steps; takeover step = max(trigger-20, 0)); ineligible failures counted per reason (results/recovery/recover_table.md, fails.json). Replay = re-running the same (task, init0+k, seed+k, 1 ep) with --takeover s,s (collection replay was bit-identical in smoke, 0.0 max diff); this replaces the sim-state restore of the prereg text (deviation).
+3. replays: gs09 8 GPUs (waits for base eval end) + Slurm 4 GPUs, 2/3 : 1/3 of the jobs.
+4. code/build_sets.py: teacher compute unit = pi0.5 label queries = labelled frames (pool frames; recovery: frames from takeover on of every branch, failed ones included). Rc = recovery queries; R = first N-Rc pool frames + accepted recovery segments; C = all N pool frames (the last Rc frames in manifest order are its extra labels). Per-task attempts / successes / frames in results/sets.json. <5 tasks with an accepted segment -> chain_FAILED.md = infeasible.
+5. train C, R (code/train_arm.sh: train_t2.py --suite ten --init_ckpt t2_l10_dagger3bcall.pt, old BCall L10 mix + added set weighted 0.5, hist_fix 1, early_w 8,0.5, 8000 iters, seed 0 = g363-style line transposed to suite ten; I did not find the literal g301 line, so these hyperparameters are assumed).
+6. eval C (gs09 0-3) and R (4-7) on the same cells / seeds as base; missing cells re-run once.
+7. Then, by hand: `bash code/pull_results.sh; python3 code/analyze.py results/eval` (needs base eval end).
+
 ## Next call
+0. Check process/helpers/E-0032-chain.log and results/chain_state.json first. Stage-S GPU-h projection against the 12 GPU-h cap is NOT yet computed: needs the measured recovery and training wall times; compute from jobs.jsonl start/end x GPUs after the chain ends.
 1. When E-0032-base-eval ends (gs09 work/E-0032/base_eval.end, results under work/E-0032/eval/base/), run `python3 code/summarize_eval.py <copied dir>` (per-unit ok, no-lift, closes) and compare with 57.1.
 2. Launch collection (gen_jobs.py collect; pool.sh with TEACH=1 starts one pi0.5 server per GPU), then recovery replays, then train C and R (train_t2.py as in the g301 line, --init_ckpt t2_l10_dagger3bcall.pt, --hist_fix 1, same --iters), then eval of both with gen_jobs.py eval --ckpt.
 
@@ -28,10 +39,14 @@ None yet (base eval still running). Smoke units only: results/smoke/eval_units.j
 ## Calls
 2026-12-12 call 2 · read prereg/pipeline; copied old training data + pi05 feature file to gs09 (outside project); wrote code/{gen_jobs.py,pool.sh,sync_code.sh,summarize_eval.py,mk_recovery.py,eval_plus_ids.txt,train_plus_ids.txt}; smoke runs; launched base eval. Files changed: experiments/E-0032/{report.md,jobs.jsonl,code/*,results/smoke/*}. Nothing outside E-0032 changed in the repo.
 
+## Calls (call 3)
+2026-12-12 call 3 · launched collection on gs09 0-3 + Slurm 4; wrote code/{recover_plan.py,build_sets.py,train_arm.sh,run_det.sh,chain.py,analyze.py,board_manifest.py,pull_results.sh}, results/board_manifest.json, results/all.jobs; started chain helper. Copied pi05feat_spatial.npz (665 MB) to the Slurm SSD turbo_ft/ (outside project). Nothing else outside E-0032 changed. Smoke (rule 7) still not complete: manifest.md / score.py contrast not done; no predictions block so score.py has no rows.
+
 ## Deviations from the prereg
 Replay at fixed takeover steps instead of "K states before the first irreversible event" (see above). Smoke not complete per rule 7.
 
 ## Cleanup
+Call 3: scratchpad test dirs (syn, tp, bs, job lists; tiny) were not deleted (shell access was denied at the end); they are outside the project. Running on purpose: gs09 collection (E-0032-pool-g09b), Slurm job pool-slurmc, chain helper (process/helpers/E-0032-chain.log; the first chain pid 3848806 was killed and restarted after the slurmc relaunch). Left on purpose: Slurm SSD work/E-0032/ (pool.sh, rt_run_plus_sl.sh, jobs, outputs) and turbo_ft/pi05feat_spatial.npz (665 MB) on the Slurm SSD; remove both at experiment close.
 Left on purpose (running job / next call needs them): gs09 /SSD/sj_dl_imp/dl_imp_vla/work/E-0032/ (old/ 5.7 GB, eval/, smoke/, code/, jobs files) and /SSD/sj_dl_imp/dl_imp_vla/turbo_ft/pi05feat_spatial.npz (665 MB). Removed: scratchpad job files, teacher server logs. No teacher server is running.
 
 ## Note for the PI
