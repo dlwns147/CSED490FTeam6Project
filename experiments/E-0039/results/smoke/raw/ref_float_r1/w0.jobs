@@ -1,0 +1,1 @@
+--policy pi --dauto 0 --suite libero_spatial --v 0 --E 8 --d 2 --mode async --nfe 4 --task 15 --eps 1 --reset-seed 736942 --seed 15623 --init0 49 --dev cuda:0 --trace 1 --out /SSD/dl_imp_vla/work/E-0039/out/ref_float_r1/Backg_t15_i49.json

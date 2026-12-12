@@ -1,0 +1,175 @@
+{
+ "n_scenes": 210,
+ "expected_keys": 840,
+ "present_keys": 840,
+ "missing": [],
+ "n_missing": 0,
+ "duplicates": [],
+ "n_dispatch_faults": 0,
+ "dispatch_faults": [],
+ "V_hat": 0.05723356009070295,
+ "mean_D1": 0.009523809523809525,
+ "mean_D2": -0.009523809523809525,
+ "mean_DD": 0.05714285714285714,
+ "ci95_stratified": [
+  -0.00027210884353741496,
+  0.11428571428571428
+ ],
+ "boot_se": 0.02918272813327757,
+ "n_boot": 20000,
+ "boot_seed": 20261201,
+ "degenerate_all_products_zero": false,
+ "degenerate_bound": null,
+ "decision": "inconclusive",
+ "n_both_nonzero": 40,
+ "n_both_nonzero_same_sign": 26,
+ "n_product_neg": 14,
+ "rate_both_nonzero": 0.19047619047619047,
+ "rate_both_nonzero_same_sign": 0.12380952380952381,
+ "ci95_task_cluster_secondary": [
+  0.014648526077097506,
+  0.10158843537414956
+ ],
+ "per_family": {
+  "Backg": {
+   "n": 30,
+   "V_hat": 0.034444444444444444,
+   "mean_D1": 0.03333333333333333,
+   "mean_D2": -0.03333333333333333,
+   "nonzero_D_scenes": 19
+  },
+  "Camer": {
+   "n": 30,
+   "V_hat": 0.015555555555555555,
+   "mean_D1": 0.23333333333333334,
+   "mean_D2": -0.06666666666666667,
+   "nonzero_D_scenes": 23
+  },
+  "Langu": {
+   "n": 30,
+   "V_hat": 0.2,
+   "mean_D1": -0.1,
+   "mean_D2": 0.0,
+   "nonzero_D_scenes": 25
+  },
+  "Light": {
+   "n": 30,
+   "V_hat": -0.027777777777777776,
+   "mean_D1": -0.03333333333333333,
+   "mean_D2": 0.16666666666666666,
+   "nonzero_D_scenes": 19
+  },
+  "Objec": {
+   "n": 30,
+   "V_hat": 0.09,
+   "mean_D1": -0.1,
+   "mean_D2": -0.1,
+   "nonzero_D_scenes": 25
+  },
+  "Robot": {
+   "n": 30,
+   "V_hat": 0.13111111111111112,
+   "mean_D1": 0.06666666666666667,
+   "mean_D2": 0.03333333333333333,
+   "nonzero_D_scenes": 25
+  },
+  "Senso": {
+   "n": 30,
+   "V_hat": -0.035555555555555556,
+   "mean_D1": -0.03333333333333333,
+   "mean_D2": -0.06666666666666667,
+   "nonzero_D_scenes": 26
+  }
+ },
+ "per_base_task": {
+  "between_the_plate_and_the_ramekin": {
+   "n": 21,
+   "V_hat": 0.0022675736961451243,
+   "mean_D1": -0.047619047619047616,
+   "mean_D2": 0.047619047619047616,
+   "nonzero_D_scenes": 14
+  },
+  "from_table_center": {
+   "n": 21,
+   "V_hat": 0.07482993197278912,
+   "mean_D1": 0.14285714285714285,
+   "mean_D2": 0.14285714285714285,
+   "nonzero_D_scenes": 16
+  },
+  "in_the_top_drawer_of_the_wooden_cabinet": {
+   "n": 21,
+   "V_hat": -0.004535147392290249,
+   "mean_D1": -0.09523809523809523,
+   "mean_D2": -0.047619047619047616,
+   "nonzero_D_scenes": 19
+  },
+  "next_to_the_cookie_box": {
+   "n": 21,
+   "V_hat": -0.03401360544217687,
+   "mean_D1": 0.14285714285714285,
+   "mean_D2": -0.09523809523809523,
+   "nonzero_D_scenes": 16
+  },
+  "next_to_the_plate": {
+   "n": 21,
+   "V_hat": 0.024943310657596373,
+   "mean_D1": -0.09523809523809523,
+   "mean_D2": -0.23809523809523808,
+   "nonzero_D_scenes": 14
+  },
+  "next_to_the_ramekin": {
+   "n": 21,
+   "V_hat": 0.04308390022675737,
+   "mean_D1": -0.09523809523809523,
+   "mean_D2": -0.047619047619047616,
+   "nonzero_D_scenes": 18
+  },
+  "on_the_cookie_box": {
+   "n": 21,
+   "V_hat": 0.18367346938775508,
+   "mean_D1": 0.14285714285714285,
+   "mean_D2": 0.047619047619047616,
+   "nonzero_D_scenes": 16
+  },
+  "on_the_ramekin": {
+   "n": 21,
+   "V_hat": -0.011337868480725622,
+   "mean_D1": 0.047619047619047616,
+   "mean_D2": 0.23809523809523808,
+   "nonzero_D_scenes": 18
+  },
+  "on_the_stove": {
+   "n": 21,
+   "V_hat": 0.12244897959183673,
+   "mean_D1": 0.09523809523809523,
+   "mean_D2": -0.2857142857142857,
+   "nonzero_D_scenes": 14
+  },
+  "on_the_wooden_cabinet": {
+   "n": 21,
+   "V_hat": 0.16326530612244897,
+   "mean_D1": -0.14285714285714285,
+   "mean_D2": 0.14285714285714285,
+   "nonzero_D_scenes": 17
+  }
+ },
+ "success": {
+  "hef": {
+   "1": 0.5523809523809524,
+   "2": 0.5142857142857142
+  },
+  "float": {
+   "1": 0.5428571428571428,
+   "2": 0.5238095238095238
+  }
+ },
+ "aggregate_hef_minus_float": 0.0,
+ "within_arm_flip_rate": {
+  "hef": 0.29523809523809524,
+  "float": 0.580952380952381
+ },
+ "cap_terminations": {
+  "hef": 196,
+  "float": 196
+ }
+}

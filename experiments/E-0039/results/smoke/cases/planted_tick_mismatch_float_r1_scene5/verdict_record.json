@@ -1,0 +1,26 @@
+{
+ "n_scenes": 210,
+ "expected_keys": 840,
+ "present_keys": 840,
+ "missing": [],
+ "n_missing": 0,
+ "duplicates": [],
+ "n_dispatch_faults": 2,
+ "dispatch_faults": [
+  [
+   1017,
+   47,
+   1,
+   "float",
+   "applied tick != request tick + 2"
+  ],
+  [
+   1017,
+   47,
+   1,
+   "both",
+   "applied ticks differ across arms over common prefix"
+  ]
+ ],
+ "decision": "no verdict (dispatch fault)"
+}

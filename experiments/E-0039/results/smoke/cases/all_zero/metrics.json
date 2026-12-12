@@ -1,0 +1,41 @@
+{
+ "decision": "KILL",
+ "V_hat": 0.0,
+ "ci95_stratified": [
+  0.0,
+  0.0
+ ],
+ "ci95_task_cluster_secondary": [
+  0.0,
+  0.0
+ ],
+ "n_scenes": 210,
+ "present_keys": 840,
+ "expected_keys": 840,
+ "n_missing": 0,
+ "n_dispatch_faults": 0,
+ "mean_D1": 0.0,
+ "mean_D2": 0.0,
+ "n_both_nonzero": 0,
+ "n_both_nonzero_same_sign": 0,
+ "n_product_neg": 0,
+ "aggregate_hef_minus_float": 0.0,
+ "within_arm_flip_rate": {
+  "hef": 0.0,
+  "float": 0.0
+ },
+ "cap_terminations": {
+  "hef": 0,
+  "float": 0
+ },
+ "success": {
+  "hef": {
+   "1": 1.0,
+   "2": 1.0
+  },
+  "float": {
+   "1": 1.0,
+   "2": 1.0
+  }
+ }
+}

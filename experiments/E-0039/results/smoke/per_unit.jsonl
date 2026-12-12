@@ -1,0 +1,6 @@
+{"metric": "V_hat", "group": "hef_minus_float", "unit": "Backg_t15_i49", "value": 0.0, "by": {"family": "Backg", "base_task": "between_the_plate_and_the_ramekin"}}
+{"metric": "success", "group": "hef", "unit": "Backg_t15_i49", "value": 1.0, "by": {"family": "Backg", "base_task": "between_the_plate_and_the_ramekin"}}
+{"metric": "success", "group": "float", "unit": "Backg_t15_i49", "value": 1.0, "by": {"family": "Backg", "base_task": "between_the_plate_and_the_ramekin"}}
+{"metric": "V_hat", "group": "hef_minus_float", "unit": "Robot_t270_i26", "value": 0.0, "by": {"family": "Robot", "base_task": "between_the_plate_and_the_ramekin"}}
+{"metric": "success", "group": "hef", "unit": "Robot_t270_i26", "value": 1.0, "by": {"family": "Robot", "base_task": "between_the_plate_and_the_ramekin"}}
+{"metric": "success", "group": "float", "unit": "Robot_t270_i26", "value": 1.0, "by": {"family": "Robot", "base_task": "between_the_plate_and_the_ramekin"}}

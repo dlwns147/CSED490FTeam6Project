@@ -1,0 +1,20 @@
+{
+ "decision": "no verdict (dispatch fault)",
+ "V_hat": null,
+ "ci95_stratified": null,
+ "ci95_task_cluster_secondary": null,
+ "n_scenes": 210,
+ "present_keys": 840,
+ "expected_keys": 840,
+ "n_missing": 0,
+ "n_dispatch_faults": 2,
+ "mean_D1": null,
+ "mean_D2": null,
+ "n_both_nonzero": null,
+ "n_both_nonzero_same_sign": null,
+ "n_product_neg": null,
+ "aggregate_hef_minus_float": null,
+ "within_arm_flip_rate": null,
+ "cap_terminations": null,
+ "success": null
+}

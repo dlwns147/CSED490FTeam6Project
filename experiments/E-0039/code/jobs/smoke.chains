@@ -1,0 +1,6 @@
+s_hef_r1 hef smoke
+s_float_r2 float smoke
+s_hef_r2 hef smoke
+s_float_r1 float smoke
+ref_hef_r1 hef ref
+ref_float_r1 float ref

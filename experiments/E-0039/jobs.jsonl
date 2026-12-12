@@ -4,3 +4,11 @@
 {"run_id":"E-0039-p2probe2","where":"gs09 dlimp","gpus":2,"gpu_ids":"0,1","gpu_type":"gs09","log":"experiments/E-0039/results/probes/p2_launch.log","cmd":"bash /SSD/dl_imp_vla/work/E-0039/code/launch_p2probe.sh","code_rev":"uncommitted","status":"running"}
 {"run_id":"E-0039-p2probe2","event":"submitted","host":"gs09-dlimp","pid":"in-container, see work/E-0039/launch.log"}
 {"run_id":"E-0039-p2probe2","status":"done","rc":0,"start":1797116600,"end":1797116903}
+{"run_id":"E-0039-smoke","where":"gs09 dlimp","gpus":2,"gpu_ids":"0,1","gpu_type":"gs09","log":"experiments/E-0039/results/smoke/launch.log","cmd":"docker exec -d dlimp bash /SSD/dl_imp_vla/work/E-0039/code/chains39.sh code/jobs/smoke.chains","code_rev":"uncommitted 9a505885f7ed6894","status":"running"}
+{"run_id":"E-0039-smoke","event":"submitted","host":"gs09-dlimp","pid":"docker exec -d dlimp chains39.sh smoke.chains"}
+{"run_id":"E-0039-smoke","status":"failed","rc":1,"note":"not launched: mkdir of work dir from host denied; relaunched as E-0039-smoke2 via docker exec"}
+{"run_id":"E-0039-smoke2","where":"gs09 dlimp","gpus":2,"gpu_ids":"0,1","gpu_type":"gs09","log":"experiments/E-0039/results/smoke/launch.log","cmd":"docker exec -d dlimp bash /SSD/dl_imp_vla/work/E-0039/code/chains39.sh /SSD/dl_imp_vla/work/E-0039/code/jobs/smoke.chains","code_rev":"uncommitted","status":"running"}
+{"run_id":"E-0039-smoke2","event":"submitted","host":"gs09-dlimp","pid":"docker exec -d dlimp chains39.sh smoke.chains (log work/E-0039/smoke_launch.log)"}
+{"run_id":"E-0039-smoke2","status":"done","rc":0,"start":1797117452,"end":1797117818}
+{"run_id":"E-0039-full","where":"gs09 dlimp","gpus":2,"gpu_ids":"0,1","gpu_type":"gs09","log":"gs09 dlimp /SSD/dl_imp_vla/work/E-0039/full_launch.log","cmd":"chains39.sh code/jobs/full.chains","code_rev":"uncommitted 20b7af09e31e445d","status":"running"}
+{"run_id":"E-0039-full","event":"submitted","host":"gs09-dlimp","pid":"docker exec -d dlimp chains39.sh full.chains"}

@@ -1,0 +1,41 @@
+{
+ "decision": "WIN",
+ "V_hat": 0.0809297052154195,
+ "ci95_stratified": [
+  0.06188208616780046,
+  0.09514739229024943
+ ],
+ "ci95_task_cluster_secondary": [
+  0.0,
+  0.2426530612244898
+ ],
+ "n_scenes": 210,
+ "present_keys": 840,
+ "expected_keys": 840,
+ "n_missing": 0,
+ "n_dispatch_faults": 0,
+ "mean_D1": 0.004761904761904762,
+ "mean_D2": 0.004761904761904762,
+ "n_both_nonzero": 17,
+ "n_both_nonzero_same_sign": 17,
+ "n_product_neg": 0,
+ "aggregate_hef_minus_float": 0.004761904761904745,
+ "within_arm_flip_rate": {
+  "hef": 0.0,
+  "float": 0.0
+ },
+ "cap_terminations": {
+  "hef": 16,
+  "float": 18
+ },
+ "success": {
+  "hef": {
+   "1": 0.9619047619047619,
+   "2": 0.9619047619047619
+  },
+  "float": {
+   "1": 0.9571428571428572,
+   "2": 0.9571428571428572
+  }
+ }
+}

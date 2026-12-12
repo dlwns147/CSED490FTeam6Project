@@ -1,0 +1,144 @@
+[
+ {
+  "case": "noise",
+  "expected": "KILL",
+  "actual": "KILL",
+  "V_hat": 0.009365079365079366,
+  "ci": [
+   -0.00027210884353741496,
+   0.02333333333333333
+  ],
+  "n_missing": 0,
+  "n_faults": 0,
+  "finalize_rc": 0,
+  "score_py_verdict": "none",
+  "score_py_problems": []
+ },
+ {
+  "case": "constant_shift",
+  "expected": "not WIN (KILL or inconclusive)",
+  "actual": "KILL",
+  "V_hat": -0.008843537414965984,
+  "ci": [
+   -0.044786281179138326,
+   0.0272108843537415
+  ],
+  "n_missing": 0,
+  "n_faults": 0,
+  "finalize_rc": 0,
+  "score_py_verdict": "none",
+  "score_py_problems": []
+ },
+ {
+  "case": "diffuse_V0.08",
+  "expected": "WIN or inconclusive (never KILL)",
+  "actual": "inconclusive",
+  "V_hat": 0.05723356009070295,
+  "ci": [
+   -0.00027210884353741496,
+   0.11428571428571428
+  ],
+  "n_missing": 0,
+  "n_faults": 0,
+  "finalize_rc": 0,
+  "score_py_verdict": "none",
+  "score_py_problems": []
+ },
+ {
+  "case": "concentrated_V0.08",
+  "expected": "WIN",
+  "actual": "WIN",
+  "V_hat": 0.0809297052154195,
+  "ci": [
+   0.06188208616780046,
+   0.09514739229024943
+  ],
+  "n_missing": 0,
+  "n_faults": 0,
+  "finalize_rc": 0,
+  "score_py_verdict": "none",
+  "score_py_problems": []
+ },
+ {
+  "case": "all_zero",
+  "expected": "KILL (degenerate bound 3/210)",
+  "actual": "KILL",
+  "V_hat": 0.0,
+  "ci": [
+   0.0,
+   0.0
+  ],
+  "n_missing": 0,
+  "n_faults": 0,
+  "finalize_rc": 0,
+  "score_py_verdict": "none",
+  "score_py_problems": []
+ },
+ {
+  "case": "planted_tick_mismatch_float_r1_scene5",
+  "expected": "no verdict (dispatch fault)",
+  "actual": "no verdict (dispatch fault)",
+  "V_hat": null,
+  "ci": null,
+  "n_missing": 0,
+  "n_faults": 2,
+  "finalize_rc": 2,
+  "score_py_verdict": "none",
+  "score_py_problems": []
+ },
+ {
+  "case": "applied_tick_not_request_plus_2_hef_r2_scene7",
+  "expected": "no verdict (dispatch fault)",
+  "actual": "no verdict (dispatch fault)",
+  "V_hat": null,
+  "ci": null,
+  "n_missing": 0,
+  "n_faults": 2,
+  "finalize_rc": 2,
+  "score_py_verdict": "none",
+  "score_py_problems": []
+ },
+ {
+  "case": "missing_arm_chain_float_r2",
+  "expected": "no verdict (incomplete)",
+  "actual": "no verdict (incomplete)",
+  "V_hat": null,
+  "ci": null,
+  "n_missing": 210,
+  "n_faults": null,
+  "finalize_rc": 2,
+  "score_py_verdict": "none",
+  "score_py_problems": []
+ },
+ {
+  "case": "one_key_missing",
+  "expected": "no verdict (incomplete)",
+  "actual": "no verdict (incomplete)",
+  "V_hat": null,
+  "ci": null,
+  "n_missing": 1,
+  "n_faults": null,
+  "finalize_rc": 2,
+  "score_py_verdict": "none",
+  "score_py_problems": []
+ },
+ {
+  "case": "known_answer_10_scenes_D=+1_both_pairs",
+  "expected": "V_hat = 10/210-(10/210)^2 = 0.045351",
+  "actual": "inconclusive",
+  "V_hat": 0.045351473922902494,
+  "ci": [
+   0.027755102040816326,
+   0.06222222222222222
+  ],
+  "n_missing": 0,
+  "n_faults": 0,
+  "finalize_rc": 0,
+  "score_py_verdict": "none",
+  "score_py_problems": []
+ },
+ {
+  "case": "known_answer_formula",
+  "expected_V_hat": 0.045351473922902494
+ }
+]

@@ -1,0 +1,41 @@
+{
+ "decision": "inconclusive",
+ "V_hat": 0.045351473922902494,
+ "ci95_stratified": [
+  0.027755102040816326,
+  0.06222222222222222
+ ],
+ "ci95_task_cluster_secondary": [
+  0.0,
+  0.12244897959183673
+ ],
+ "n_scenes": 210,
+ "present_keys": 840,
+ "expected_keys": 840,
+ "n_missing": 0,
+ "n_dispatch_faults": 0,
+ "mean_D1": 0.047619047619047616,
+ "mean_D2": 0.047619047619047616,
+ "n_both_nonzero": 10,
+ "n_both_nonzero_same_sign": 10,
+ "n_product_neg": 0,
+ "aggregate_hef_minus_float": 0.04761904761904767,
+ "within_arm_flip_rate": {
+  "hef": 0.0,
+  "float": 0.0
+ },
+ "cap_terminations": {
+  "hef": 0,
+  "float": 20
+ },
+ "success": {
+  "hef": {
+   "1": 1.0,
+   "2": 1.0
+  },
+  "float": {
+   "1": 0.9523809523809523,
+   "2": 0.9523809523809523
+  }
+ }
+}

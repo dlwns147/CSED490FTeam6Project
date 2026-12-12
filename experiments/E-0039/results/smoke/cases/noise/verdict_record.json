@@ -1,0 +1,175 @@
+{
+ "n_scenes": 210,
+ "expected_keys": 840,
+ "present_keys": 840,
+ "missing": [],
+ "n_missing": 0,
+ "duplicates": [],
+ "n_dispatch_faults": 0,
+ "dispatch_faults": [],
+ "V_hat": 0.009365079365079366,
+ "mean_D1": 0.03333333333333333,
+ "mean_D2": 0.004761904761904762,
+ "mean_DD": 0.009523809523809525,
+ "ci95_stratified": [
+  -0.00027210884353741496,
+  0.02333333333333333
+ ],
+ "boot_se": 0.006239745464810452,
+ "n_boot": 20000,
+ "boot_seed": 20261201,
+ "degenerate_all_products_zero": false,
+ "degenerate_bound": null,
+ "decision": "KILL",
+ "n_both_nonzero": 2,
+ "n_both_nonzero_same_sign": 2,
+ "n_product_neg": 0,
+ "rate_both_nonzero": 0.009523809523809525,
+ "rate_both_nonzero_same_sign": 0.009523809523809525,
+ "ci95_task_cluster_secondary": [
+  -0.00031746031746031746,
+  0.02766439909297052
+ ],
+ "per_family": {
+  "Backg": {
+   "n": 30,
+   "V_hat": 0.0033333333333333335,
+   "mean_D1": 0.03333333333333333,
+   "mean_D2": -0.1,
+   "nonzero_D_scenes": 8
+  },
+  "Camer": {
+   "n": 30,
+   "V_hat": 0.0,
+   "mean_D1": 0.03333333333333333,
+   "mean_D2": 0.0,
+   "nonzero_D_scenes": 1
+  },
+  "Langu": {
+   "n": 30,
+   "V_hat": 0.03222222222222222,
+   "mean_D1": 0.03333333333333333,
+   "mean_D2": 0.03333333333333333,
+   "nonzero_D_scenes": 7
+  },
+  "Light": {
+   "n": 30,
+   "V_hat": 0.026666666666666665,
+   "mean_D1": 0.1,
+   "mean_D2": 0.06666666666666667,
+   "nonzero_D_scenes": 6
+  },
+  "Objec": {
+   "n": 30,
+   "V_hat": 0.0011111111111111111,
+   "mean_D1": -0.03333333333333333,
+   "mean_D2": 0.03333333333333333,
+   "nonzero_D_scenes": 4
+  },
+  "Robot": {
+   "n": 30,
+   "V_hat": 0.0022222222222222222,
+   "mean_D1": -0.03333333333333333,
+   "mean_D2": 0.06666666666666667,
+   "nonzero_D_scenes": 7
+  },
+  "Senso": {
+   "n": 30,
+   "V_hat": 0.006666666666666667,
+   "mean_D1": 0.1,
+   "mean_D2": -0.06666666666666667,
+   "nonzero_D_scenes": 5
+  }
+ },
+ "per_base_task": {
+  "between_the_plate_and_the_ramekin": {
+   "n": 21,
+   "V_hat": -0.004535147392290249,
+   "mean_D1": 0.09523809523809523,
+   "mean_D2": 0.047619047619047616,
+   "nonzero_D_scenes": 5
+  },
+  "from_table_center": {
+   "n": 21,
+   "V_hat": 0.009070294784580497,
+   "mean_D1": 0.09523809523809523,
+   "mean_D2": -0.09523809523809523,
+   "nonzero_D_scenes": 4
+  },
+  "in_the_top_drawer_of_the_wooden_cabinet": {
+   "n": 21,
+   "V_hat": -0.0022675736961451243,
+   "mean_D1": 0.047619047619047616,
+   "mean_D2": 0.047619047619047616,
+   "nonzero_D_scenes": 4
+  },
+  "next_to_the_cookie_box": {
+   "n": 21,
+   "V_hat": 0.0,
+   "mean_D1": 0.047619047619047616,
+   "mean_D2": 0.0,
+   "nonzero_D_scenes": 3
+  },
+  "next_to_the_plate": {
+   "n": 21,
+   "V_hat": 0.004535147392290249,
+   "mean_D1": -0.09523809523809523,
+   "mean_D2": 0.047619047619047616,
+   "nonzero_D_scenes": 5
+  },
+  "next_to_the_ramekin": {
+   "n": 21,
+   "V_hat": 0.0,
+   "mean_D1": 0.047619047619047616,
+   "mean_D2": 0.0,
+   "nonzero_D_scenes": 3
+  },
+  "on_the_cookie_box": {
+   "n": 21,
+   "V_hat": 0.0,
+   "mean_D1": 0.0,
+   "mean_D2": -0.09523809523809523,
+   "nonzero_D_scenes": 2
+  },
+  "on_the_ramekin": {
+   "n": 21,
+   "V_hat": 0.08163265306122448,
+   "mean_D1": 0.09523809523809523,
+   "mean_D2": 0.14285714285714285,
+   "nonzero_D_scenes": 5
+  },
+  "on_the_stove": {
+   "n": 21,
+   "V_hat": 0.0,
+   "mean_D1": -0.047619047619047616,
+   "mean_D2": 0.0,
+   "nonzero_D_scenes": 5
+  },
+  "on_the_wooden_cabinet": {
+   "n": 21,
+   "V_hat": 0.0022675736961451243,
+   "mean_D1": 0.047619047619047616,
+   "mean_D2": -0.047619047619047616,
+   "nonzero_D_scenes": 2
+  }
+ },
+ "success": {
+  "hef": {
+   "1": 0.7238095238095238,
+   "2": 0.7
+  },
+  "float": {
+   "1": 0.6904761904761905,
+   "2": 0.6952380952380952
+  }
+ },
+ "aggregate_hef_minus_float": 0.019047619047619035,
+ "within_arm_flip_rate": {
+  "hef": 0.07142857142857142,
+  "float": 0.1
+ },
+ "cap_terminations": {
+  "hef": 121,
+  "float": 129
+ }
+}

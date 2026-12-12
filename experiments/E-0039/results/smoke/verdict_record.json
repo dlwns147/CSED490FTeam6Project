@@ -1,0 +1,77 @@
+{
+ "n_scenes": 2,
+ "expected_keys": 8,
+ "present_keys": 8,
+ "missing": [],
+ "n_missing": 0,
+ "duplicates": [],
+ "n_dispatch_faults": 0,
+ "dispatch_faults": [],
+ "V_hat": 0.0,
+ "mean_D1": 0.0,
+ "mean_D2": 0.0,
+ "mean_DD": 0.0,
+ "ci95_stratified": [
+  0.0,
+  0.0
+ ],
+ "boot_se": 0.0,
+ "n_boot": 20000,
+ "boot_seed": 20261201,
+ "degenerate_all_products_zero": true,
+ "degenerate_bound": 0.014285714285714285,
+ "decision": "inconclusive",
+ "n_both_nonzero": 0,
+ "n_both_nonzero_same_sign": 0,
+ "n_product_neg": 0,
+ "rate_both_nonzero": 0.0,
+ "rate_both_nonzero_same_sign": 0.0,
+ "ci95_task_cluster_secondary": [
+  0.0,
+  0.0
+ ],
+ "per_family": {
+  "Backg": {
+   "n": 1,
+   "V_hat": 0.0,
+   "mean_D1": 0.0,
+   "mean_D2": 0.0,
+   "nonzero_D_scenes": 0
+  },
+  "Robot": {
+   "n": 1,
+   "V_hat": 0.0,
+   "mean_D1": 0.0,
+   "mean_D2": 0.0,
+   "nonzero_D_scenes": 0
+  }
+ },
+ "per_base_task": {
+  "between_the_plate_and_the_ramekin": {
+   "n": 2,
+   "V_hat": 0.0,
+   "mean_D1": 0.0,
+   "mean_D2": 0.0,
+   "nonzero_D_scenes": 0
+  }
+ },
+ "success": {
+  "hef": {
+   "1": 1.0,
+   "2": 1.0
+  },
+  "float": {
+   "1": 1.0,
+   "2": 1.0
+  }
+ },
+ "aggregate_hef_minus_float": 0.0,
+ "within_arm_flip_rate": {
+  "hef": 0.0,
+  "float": 0.0
+ },
+ "cap_terminations": {
+  "hef": 0,
+  "float": 0
+ }
+}

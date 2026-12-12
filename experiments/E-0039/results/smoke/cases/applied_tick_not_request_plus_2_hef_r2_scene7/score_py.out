@@ -1,0 +1,11 @@
+{
+ "verdict": "none",
+ "problems": [],
+ "notes": [],
+ "units_short": {},
+ "units_required": 0,
+ "checks": [],
+ "prereg_sha256": "86433fcd9bc77b9be755c78b8bae11dbbf34d8c530e7f7d6030515601a56cb68",
+ "lock_ok": true,
+ "source": "results/smoke/cases/applied_tick_not_request_plus_2_hef_r2_scene7/per_unit.jsonl"
+}

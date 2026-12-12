@@ -1,0 +1,2 @@
+--policy pi --dauto 0 --suite libero_spatial --v 0 --E 8 --d 2 --mode async --nfe 4 --task 15 --eps 1 --reset-seed 224582 --seed 613759 --init0 49 --dev cuda:0 --trace 1 --out /SSD/dl_imp_vla/work/E-0039/out/s_hef_r2/Backg_t15_i49.json
+--policy pi --dauto 0 --suite libero_spatial --v 0 --E 8 --d 2 --mode async --nfe 4 --task 270 --eps 1 --reset-seed 553977 --seed 503456 --init0 26 --dev cuda:0 --trace 1 --out /SSD/dl_imp_vla/work/E-0039/out/s_hef_r2/Robot_t270_i26.json
