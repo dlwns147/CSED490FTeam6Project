@@ -1,8 +1,8 @@
 # project — history
 
-Updated 2026-12-13 08:24 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-13 08:41 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 39 · closed 15 (abandoned 2, done 3, hold 8, promote 2) · running jobs 29 · measured GPU-h 66.0 · claims 55 · graveyard 14 · open decisions 5
+Experiments 40 · closed 15 (abandoned 2, done 3, hold 8, promote 2) · running jobs 30 · measured GPU-h 66.0 · claims 56 · graveyard 14 · open decisions 5
 
 ## Decisions (newest first)
 
@@ -34,7 +34,8 @@ Experiments 39 · closed 15 (abandoned 2, done 3, hold 8, promote 2) · running 
 
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
-| [E-0039](experiments/E-0039/) | Preregistration — E-0039: does the int8 Hailo encoder redistribute wh… | (question) on a fixed panel of 210 fresh LIBERO-Plus Spatia… |  | ✓ | ✓ | running | – | – | 4 |
+| [E-0040](experiments/E-0040/) | Preregistration — E-0040: feasibility of the post-miss teacher-takeov… |  |  | – | – | – | – | – | 0 |
+| [E-0039](experiments/E-0039/) | Preregistration — E-0039: does the int8 Hailo encoder redistribute wh… | (question) on a fixed panel of 210 fresh LIBERO-Plus Spatia… |  | ✓ | ✓ | running | – | – | 5 (1 running) |
 | [E-0030](experiments/E-0030/) | Preregistration — Blinded human text-only command recovery | (question) On held-out paraphrases, can blinded human reade… |  | – | ✓ | – | – | – | 0 |
 | [E-0026](experiments/E-0026/) | Preregistration — Image-assisted reader panel on ambiguous subset (E-… | (metrics) delta_U_image_minus_U_fresh_text, fraction_resolv… |  | – | ✓ | – | – | – | 0 |
 | [E-0023](experiments/E-0023/) | Preregistration — Reconstruct historical selector scores | (question) Did a traceable mismatch in the source command, … |  | – | ✓ | – | – | ? | 9 |
@@ -63,6 +64,7 @@ Experiments 39 · closed 15 (abandoned 2, done 3, hold 8, promote 2) · running 
 
 | Claim | Kind | Status | Gate class | Title |
 |---|---|---|---|---|
+| C-0056 | hypothesis | hypothesized | not gated | pi0.5 takeover after the first missed release rescues >= 10 pp of F3 |
 | C-0055 | hypothesis | hypothesized | not gated | Int8 Hailo encoder redistributes which scenes succeed despite aggregate parity |
 | C-0054 | hypothesis | hypothesized | not gated | Teacher recovery segments close part of the LIBERO-10 gap |
 | C-0052 | hypothesis | hypothesized | not gated | Deployed inference changes consequential commands |
@@ -105,7 +107,7 @@ Graveyard entries with a revive condition (check whether it is now met): G-0001 
 
 **refuted** (2): C-0004 Within-scene name pairs (same start, both names) add a material (>= 1…; C-0007 Expert-only fine-tuning of the BCall Object head at exact rho retains…
 
-**hypothesized** (35): C-0023 Collect one DAgger round of student trajectories and relabel the firs…; C-0031 Scene facts resolve ambiguous references; C-0032 Similarity scoring misses encoded command distinctions; C-0033 Equivalent object descriptions disrupt command selection; C-0034 Selectors confuse spatial relational roles; C-0035 Paraphrases omit a distinguishing scene detail; C-0036 Record mismatches inflate command-selection errors; C-0037 Opening-command error from unfamiliar start; C-0038 Arm-posture kinematic execution limit; C-0039 Training-init coverage gap (OOD start); C-0040 Shared base-task difficulty confound; C-0041 Episode-horizon exhaustion (eval artifact); C-0042 Single-run family-ranking variance; C-0043 Teacher-inherited behaviour under init shift; C-0044 12M capacity or int8 precision limit; C-0045 Destination-directed transport stall after lift; C-0046 Grasp slip during carry; C-0047 Premature release outside valid region; C-0048 Wrong-object lift miscounted as post-lift failure; C-0049 Success-detector false negative on valid placement; C-0050 Run variation explains Spatial disagreements; C-0051 Execution timing changes Spatial outcomes; C-0052 Deployed inference changes consequential commands; C-0054 Teacher recovery segments close part of the LIBERO-10 gap; C-0055 Int8 Hailo encoder redistributes which scenes succeed despite aggrega…
+**hypothesized** (36): C-0031 Scene facts resolve ambiguous references; C-0032 Similarity scoring misses encoded command distinctions; C-0033 Equivalent object descriptions disrupt command selection; C-0034 Selectors confuse spatial relational roles; C-0035 Paraphrases omit a distinguishing scene detail; C-0036 Record mismatches inflate command-selection errors; C-0037 Opening-command error from unfamiliar start; C-0038 Arm-posture kinematic execution limit; C-0039 Training-init coverage gap (OOD start); C-0040 Shared base-task difficulty confound; C-0041 Episode-horizon exhaustion (eval artifact); C-0042 Single-run family-ranking variance; C-0043 Teacher-inherited behaviour under init shift; C-0044 12M capacity or int8 precision limit; C-0045 Destination-directed transport stall after lift; C-0046 Grasp slip during carry; C-0047 Premature release outside valid region; C-0048 Wrong-object lift miscounted as post-lift failure; C-0049 Success-detector false negative on valid placement; C-0050 Run variation explains Spatial disagreements; C-0051 Execution timing changes Spatial outcomes; C-0052 Deployed inference changes consequential commands; C-0054 Teacher recovery segments close part of the LIBERO-10 gap; C-0055 Int8 Hailo encoder redistributes which scenes succeed despite aggrega…; C-0056 pi0.5 takeover after the first missed release rescues >= 10 pp of F3
 
 **observed** (8): C-0002 The deployed Object heads do not follow the object name when names an…; C-0010 Harness bug (fixed 2026-12-02): SAME_STEP auto-reset advanced LiberoE…; C-0018 With episode-correct history, the motor-retaining mixture (25% decorr…; C-0024 Reset-plan gate can pass with closed-loop failure; C-0026 Teacher and 216M baseline on crossed cells unmeasured; C-0027 Robot-init is the weakest observed board family; C-0029 Is the paraphrase command identifiable from text alone; C-0053 Paraphrase-trained head improves board success without family losses
 
@@ -118,6 +120,16 @@ Graveyard entries with a revive condition (check whether it is now met): G-0001 
 | frontier-261213b | [0 gaps](scouts/frontier-261213b/codex.md) | [0 gaps](scouts/frontier-261213b/claude.md) | – | – | 0 |
 | frontier-261213 | [0 gaps](scouts/frontier-261213/codex.md) | [0 gaps](scouts/frontier-261213/claude.md) | – | – | 0 |
 | frontier-261212 | [0 gaps](scouts/frontier-261212/codex.md) | [0 gaps](scouts/frontier-261212/claude.md) | – | – | 0 |
+| 261213-0830-G7b13 (codex=literature claude=observations | areas: dynamic, moving target, real-time, asynchronous, action chunking, closed-loop, reactive
+Request: G-7 / D2 (dynamic tasks where on-board speed matters; board head-to-head vs pi0.5 and TurboVLA at deployment timing). Resumed after E-0035 (decision D-PI-261213-3). Read process/frontier.md (Goal P and the dynamic-task rows). Deliverable D2; D3 welcome.
+Measured baseline records (sim, deployment timing, LIBERO-Spatial tasks 0-9):
+- E-0035 (audited hold): F3 v10 (receptacle 10 cm/s, random reversals) 200 cells: our head base 54.5%, student-state pi0.5 DAgger fine-tune N 61.5% (+7.0 pp [-2,+16]); gains on 6/10 tasks, losses on 3; failures in transport/place in both arms; release offset and holds unchanged. F2 d8t (target teleported 8 cm): N 51 vs base 53, per-task swings +-50-60 pp that cancel, most failures in approach.
+- E-0034/E-0037: F3 pi0.5 68/100, TurboVLA 62/100, ours 50/100. 38 of our 49 failures make the first lifted release within 0.5 s after a receptacle reversal (pi0.5 18/32, TurboVLA 17/34); object lands where released (<= 5 mm), 10-16 cm off; the receptacle then stops for good; 48/49 failures re-grasp but never place on the static receptacle. No speed-proportional lag.
+- E-0036 probe: 16-18 releases per episode; about 1/3 land within 8 cm.
+- Our loop: async E8 at 50 ms, 27-32 ms per decision on Pi 5 + Hailo-8L; 9.5M int8 encoder + 12M flow head.
+Do not re-propose: release commitment / split-clock release (batch 9), velocity-input or foresight heads (batch 10), recovery DAgger mixes (E-0032), more DAgger data / larger budget for N (E-0035; that is more units), receptacle-tracking auxiliary losses already in the graveyard (check knowledge/graveyard.jsonl).
+Wanted: a mechanism for the measured failure (premature release after reversal; failed re-place on a static receptacle), a rival with an opposite prediction on our units, the strongest eligible comparator at matched Pi cost, a cheap decisive first test (<= 12 GPU-h sim, readable within 4 h). Several candidates welcome.
+WARN: observations.md copied unordered (the PI did not prepare scouts/261213-0830-G7b13/observations.md)) | [1 gaps](scouts/261213-0830-G7b13/codex.md) (bridge 1) | [1 gaps](scouts/261213-0830-G7b13/claude.md) (bridge 1) | [claude](scouts/261213-0830-G7b13/gate_claude.md): 0 / 0 / 1 / 1<br>[codex](scouts/261213-0830-G7b13/gate_codex.md): 0 / 0 / 1 / 1 | claude: moderate 1, incremental 1; codex: moderate 2; split 1 | 0 |
 | 261213-0640-G9b12 (claude=literature codex=observations | areas: edge, Raspberry Pi, NPU, quantization, int8, distillation, on-device, small policy, energy, latency
 Request: R: G-9 (user 2026-12-13: first establish the newest, best work for Pi-class deployment and its gaps, then propose). Read process/frontier.md section "Goal P" (Pi-class leaders: IMPACT/vla.simd, MINERVA, NanoVLA, Ash, RTPolicy, Pi 5 + Hailo-8L depth student arXiv:2611.32718, VLAQuantBench, ActQuant, NPU-offload papers) and its stated gaps. Deliverables D1 (better board head on a harder benchmark) and D3 (one principled idea the board confirms).
 Goal P gaps to start from (pick one, name the frontier row behind it):
@@ -246,12 +258,13 @@ Request: R: G-4 (user 2026-12-12: find the gaps from the project and the latest 
 - B · Goal B, rows 1-3 (LIBERO-Para arXiv:2603.28301; RageVLA pose shuffle; Anchor-Align) · open: object-synonym and counterfactual / crossed-position grounding in a ≤0.3B on-device policy without an LM at inference.
 - C · Goal C, rows 1-2 (our board−sim per-cell flips; A2C2 / LIBERO-Dynamic) · open: paired sim-vs-hardware gap under real, variable (jittered) delay; delay methods assume a fixed integer delay.) | [0 gaps](scouts/261212-0410-G4/codex.md) | [2 gaps](scouts/261212-0410-G4/claude.md) (bridge 2) | [claude](scouts/261212-0410-G4/gate_claude.md): 0 / 0 / 0 / 1<br>[codex](scouts/261212-0410-G4/gate_codex.md): 0 / 0 / 0 / 0 | claude: moderate 1; codex: ; split 0 | 0 |
 
-Last 30 batches: 4 gate verdicts, 0 PASS, 0 candidates the two gates split on, 0 adopted.
+Last 30 batches: 8 gate verdicts, 0 PASS, 1 candidates the two gates split on, 0 adopted.
 
 ## All experiments
 
 | ID | Title | Outcome | Verdict | Audit | GPU-h |
 |---|---|---|---|---|---|
+| [E-0040](experiments/E-0040/) | Preregistration — E-0040: feasibility of the post-miss teacher-takeover contras… | – | – | – | 0.00 |
 | [E-0039](experiments/E-0039/) | Preregistration — E-0039: does the int8 Hailo encoder redistribute which scenes… | – | – | – | 0.37 |
 | [E-0038](experiments/E-0038/) | Preregistration — E-0038: feasibility of the scene-level HEF-vs-float effect te… | done | – | – | 0.91 |
 | [E-0037](experiments/E-0037/) | E-0037 — Anatomy of F3 place failures (measurement, no verdict) | done | – | – | 0.00 |
