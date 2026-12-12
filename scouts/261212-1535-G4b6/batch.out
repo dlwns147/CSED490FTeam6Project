@@ -1,0 +1,6 @@
+grounding, LIBERO-PRO, board timing, distill: 23 papers, newest 2026-12, 30 searches -> scouts/261212-1535-G4b6/literature.md
+searches +5, refs 6, papers 6 -> map 78 rows
+searches +2, refs 2, papers 1 -> map 79 rows
+searches +6, refs 8, papers 5 -> map 83 rows
+searches +3, refs 5, papers 3 -> map 85 rows
+ended 15:37: codex ok, claude ok; next: python3 scripts/candidates.py scouts/261212-1535-G4b6

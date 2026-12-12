@@ -1,0 +1,1 @@
+- 15:40 1 candidate (K1 board-sim cell flips: compiled int8 artifact calibration vs chaos; emulator sim primary, board check). Codex gate started.
