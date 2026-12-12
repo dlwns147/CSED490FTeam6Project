@@ -1,0 +1,3 @@
+{"type":"thread.started","thread_id":"01a26bf1-0f22-7642-87b3-f14b23959a2b"}
+{"type":"item.completed","item":{"id":"item_0","type":"error","message":"This session was recorded with model `gpt-6.3-astra` but is resuming with `gpt-6.2-sol`. Consider switching back to `gpt-6.3-astra` as it may affect Codex performance."}}
+{"type":"turn.started"}
