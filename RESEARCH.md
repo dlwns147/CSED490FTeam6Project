@@ -6,7 +6,6 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 - Method in use: paraphrase-trained head t2_ours_para_t on BCall's 9.5M int8 x4dn3 Hailo-8L encoder (E-0029 PROMOTE 12-12; board 187/210 vs BCall 172/210).
 - Running (D-013..17):
   - G-4 batches 3-5 closed 0 adopted (batch 5: K1 stopped on board precision, K2 dropped as RoG-DAgger transplant). Q-005 to the user: board precision cap (A raise cap, B sim-primary + board for >=15 pp, C Plus variants as clusters); PI default B+C.
-  - E-0025 board done (5.3 board-h): gaps 0/1/4, mean +1.67 [-3.50, 6.84]; reversal Language 3-10%, Robot-init 10-17%. audit_2 said "sim (npu=0)"; PI disputes (pi_ms present, same as E-0029) -> recheck (helper E-0025/audit2r).
   - E-0031 (infra, D-016/17): board throughput + seed determinism; exec_1 (sonnet, pid 3479535) profiles a board episode, keys Pi noise by seed, cuts time; acceptance A1-A3 in prereg.md; board in use by it (<= 6 board-h).
 - Sim-first (D-017); ad-hoc short board checks allowed when they speed iteration (D-018). Idle by choice: gs09 0-7 (E-0031 uses some for A1), Slurm 0/4. Batch 7 (scouts/261212-1745-G4b7, T-2): K1 projection vs paraphrase training: REJECT strong x2 -> re-gate 2 REJECT -> batch 7 closed, 0 adopted (batches 1-7 dry).
 - Kit e8b9708 (12-12 17:35). Codex window reset 12-12 13:02 (0%, next reset 12-19).
@@ -27,7 +26,7 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 (best first; preregs exist and are locked unless noted)
 0. R: G-4 -> batch 1 scouts/261212-0410-G4 done: 0 adopted (K1 stage-cue vs DAgger, K2 grasp tied to training slot: both rejected after two repairs; see dispositions.md). Uncovered frontier rows: A board Plus/PRO + robot-init, B object synonyms w/o LM, C variable delay. Next: batch 2 on A/B/C when the user agrees.
 1. E-0029 paraphrase head, all 7 families x 210 cells, board (retention without losses).
-2. E-0025 Robot-init vs Language repeats on the Pi; audit recheck pending.
+2. E-0025 HOLD: 3 Pi repeats, Language-minus-Robot-init 0/+1/+4 (mean +1.67 [-3.50, 6.84]); Robot-init flips more (10-17% vs 3-10%).
 3. E-0024 paired nominal/perturbed starts (C-0027; interrupted).
 4. E-0020 moving-state name replay; E-0021 π0.5/TurboVLA crossed-object baselines.
 5. E-0027/E-0028 teacher overlap + first-chunk comparison on Robot-init; E-0026/E-0030 reader panels (C-0029).
