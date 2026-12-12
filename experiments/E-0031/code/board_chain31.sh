@@ -15,8 +15,7 @@ timeout 10800 ssh -o BatchMode=yes -o ServerAliveInterval=30 -i $PI_KEY -N -L 99
 export PI_NAMES=/SSD/dl_imp_vla/rt/g339_names.json PI_HEAD=$H
 sed "s#/SSD/dl_imp_vla/rt/g380/#$OUT/#" $JOBS > $OUT/run.jobs
 s0=$(date +%s.%N)
-if [ "$E31_CHAIN_MODE" = persistent ]; then bash $W/code/persistent_driver.sh $OUT $OUT/run.jobs > $OUT/driver.log 2>&1
-else xargs -P 1 -L 1 sh -c 'bash /SSD/dl_imp_vla/work/E-0031/code/run_plus31.sh "$@" > "$(echo "$@" | sed "s/.*--out //;s/json$/log/")" 2>&1' _ < $OUT/run.jobs; fi
+xargs -P ${E31_PAR:-1} -L 1 sh -c 'L="$(echo "$@" | sed "s/.*--out //;s/json$/log/")"; s=$(date +%s.%N); bash /SSD/dl_imp_vla/work/E-0031/code/run_plus31.sh "$@" > "$L" 2>&1; echo "$s $(date +%s.%N) $?" > "$L.t"' _ < $OUT/run.jobs
 echo "chain_wall $(echo "$(date +%s.%N) - $s0" | bc)" > $OUT/chain_wall.txt
 ssh $K 'for n in pi_policy_server31.py pi_policy_server.py npu_server.py; do P=$(pgrep -f "^/home/team6/hailo-venv/bin/python $n"); [ -n "$P" ] && kill $P; done; rm -f ~/llm_cost/npu_server_e31.log ~/llm_cost/vla_rt/pi_policy_server_e31.log ~/llm_cost/vla_rt/t2_ours_dagger3bcall_q39_pi_full.pt; sleep 1; pgrep -fa "^/home/team6/hailo-venv" || echo pi servers stopped' < /dev/null > $OUT/pi_stop.txt 2>&1
 kill $TUN; sleep 2; date > $OUT/done

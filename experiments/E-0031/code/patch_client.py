@@ -16,15 +16,18 @@ rep("pl_=P.plan(pre(preprocess_observation(obs)),pre(preprocess_observation(pend
 rep("json.dump(dict(args=vars(A),","PROF['t_end']=time.time()\nif os.environ.get('E31_ACTS')=='1' and getattr(P,'acts',None): np.save(A.out.replace('.json','.act.npy'),np.stack(P.acts))\njson.dump(dict(prof=PROF,prof_dec=getattr(P,'prof',None),args=vars(A),")
 rep("os.path.dirname(os.path.abspath(__file__))","'/NAS/SJ/POSTECH/dl_imp/project/rt_gate'",2)  # helpers (camframe, cf_query) live next to the original runner
 rep("os.path.dirname(__file__)","'/NAS/SJ/POSTECH/dl_imp/project/rt_gate'")
-rep("maxs=env.call('_max_episode_steps')[0]; w=env.envs[0]; R=w._env.env; R.horizon=10**8\n","maxs=env.call('_max_episode_steps')[0]; w=env.envs[0]; R=w._env.env; R.horizon=10**8\n"+'''LZ=os.environ.get('E31_LAZY','0'); NEED31=[True]; _lzc={}
-if LZ!='0':  # E31_LAZY=1: camera images are rendered only for the steps whose observation a decision can read (t+1 >= nxt-hgap-1, plus the first steps); other steps reuse the cache.
-    _r0=R.sim.render  # E31_LAZY=poison: skipped renders return a constant grey image (a trace equal to the non-lazy one proves skipped frames are never read)
-    def _lz(**kw):
+HOOK='''LZ=os.environ.get('E31_LAZY','0'); NEED31=[True]; _lzc={}
+def _lz_install():  # robosuite builds a new sim on every reset: the render hook is installed after each reset
+    if LZ=='0': return
+    _r0=R.sim.render  # E31_LAZY=1: camera images are rendered only for steps whose observation a decision can read (t+1 >= nxt-hgap-1, plus the first steps); other steps reuse the cache
+    def _lz(**kw):  # E31_LAZY=poison: skipped renders return a constant grey image (a trace equal to the non-lazy one proves skipped frames are never read)
         k=repr(sorted(kw.items()))
         if NEED31[0] or k not in _lzc: out=_r0(**kw); _lzc[k]=out; PROF['rend']=PROF.get('rend',0)+1; return out
         PROF['rend_skip']=PROF.get('rend_skip',0)+1; return np.full_like(_lzc[k],127) if LZ=='poison' else _lzc[k]
     R.sim.render=_lz
-''')
+'''
+rep("maxs=env.call('_max_episode_steps')[0]; w=env.envs[0]; R=w._env.env; R.horizon=10**8\n","maxs=env.call('_max_episode_steps')[0]; w=env.envs[0]; R=w._env.env; R.horizon=10**8\n"+HOOK)
+rep("PROF['reset']+=time.time()-_tr;","PROF['reset']+=time.time()-_tr; NEED31[0]=True; _lzc.clear(); _lz_install();")
 rep("_ts=time.time(); obs,r,term,trunc,info=env.step(act[None]);","NEED31[0]=(t+1>=nxt-A.hgap-1) or t<4; _ts=time.time(); obs,r,term,trunc,info=env.step(act[None]);")
 # class pi policy
 rep("        s.tid=names.index(desc); s.ms=[]\n","        s.tid=names.index(desc); s.ms=[]; s.prof=[]; s.acts=[]; s.n=0; s.lastep=-1\n")

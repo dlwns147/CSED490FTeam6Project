@@ -9,8 +9,8 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
   - G-4 batches 3-5 closed 0 adopted (batch 5: K1 stopped on board precision, K2 dropped as RoG-DAgger transplant). Q-005 to the user: board precision cap (A raise cap, B sim-primary + board for >=15 pp, C Plus variants as clusters); PI default B+C.
   - E-0031 (infra, D-016/17): board throughput + seed determinism; exec_1 (sonnet, pid 3479535) profiles a board episode, keys Pi noise by seed, cuts time; acceptance A1-A3 in prereg.md; board in use by it (<= 6 board-h).
   - E-0032 (project track): LIBERO-10 BCall head (board 62.9, pi0.5 81.0) + pi0.5 labels + recovery segments; rev 1 after exec_1 caught a Spatial-head base; exec_2 (gs09 4-7 + Slurm) running; review_1 5 blocking -> rev 2 (Plus L10 primary, locked trigger, matched C) -> review_2 (helper); next exec call follows rev 2.
-- Sim-first (D-017); ad-hoc short board checks allowed when they speed iteration (D-018). Idle by choice: gs09 0-7 (E-0031 uses some for A1), Slurm 0/4. Batch 7 (scouts/261212-1745-G4b7, T-2): K1 projection vs paraphrase training: REJECT strong x2 -> re-gate 2 REJECT -> batch 7 closed, 0 adopted. Batch 8 (LIBERO-10 / moving) 0 candidates (TILDE answers on-policy distillation). Batches 1-8 dry -> Q-006 answered by G-5/G-6.
-- Kit fc5435a (12-12 19:25). Codex window reset 12-12 13:02 (0%, next reset 12-19).
+- Sim-first (D-017); ad-hoc short board checks allowed when they speed iteration (D-018). Idle by choice: gs09 0-7, Slurm 0/4. Batch 7 (scouts/261212-1745-G4b7, T-2): K1 projection vs paraphrase training: REJECT strong x2 -> re-gate 2 REJECT -> batch 7 closed, 0 adopted. Batch 8 (LIBERO-10 / moving) 0 candidates (TILDE answers on-policy distillation). Batches 1-8 dry -> Q-006 answered by G-5/G-6.
+- Kit fc5435a (12-12 19:25). Codex window resets 12-19.
 - Storage: /data-store1 user quota 1.89 of 2.0 TB (90%) at 13:30; ours 133 GB; rest other projects -> user decides.
 - Open decisions: Q-002 E-0005/E-0009 audited?, Q-003 publish kit code in the public repo, Q-004 confirm theses + CHARTER 2b / Contributions.
 

@@ -93,9 +93,10 @@ desc=env.call('task_description')[0]; PROF['t_env']=time.time()
 if A.paraphrase: desc=json.load(open(A.paraphrase))[str(A.task)]  # --paraphrase f.json: the policy gets a reworded instruction (the env's success check is unchanged)
 maxs=env.call('_max_episode_steps')[0]; w=env.envs[0]; R=w._env.env; R.horizon=10**8
 LZ=os.environ.get('E31_LAZY','0'); NEED31=[True]; _lzc={}
-if LZ!='0':  # E31_LAZY=1: camera images are rendered only for the steps whose observation a decision can read (t+1 >= nxt-hgap-1, plus the first steps); other steps reuse the cache.
-    _r0=R.sim.render  # E31_LAZY=poison: skipped renders return a constant grey image (a trace equal to the non-lazy one proves skipped frames are never read)
-    def _lz(**kw):
+def _lz_install():  # robosuite builds a new sim on every reset: the render hook is installed after each reset
+    if LZ=='0': return
+    _r0=R.sim.render  # E31_LAZY=1: camera images are rendered only for steps whose observation a decision can read (t+1 >= nxt-hgap-1, plus the first steps); other steps reuse the cache
+    def _lz(**kw):  # E31_LAZY=poison: skipped renders return a constant grey image (a trace equal to the non-lazy one proves skipped frames are never read)
         k=repr(sorted(kw.items()))
         if NEED31[0] or k not in _lzc: out=_r0(**kw); _lzc[k]=out; PROF['rend']=PROF.get('rend',0)+1; return out
         PROF['rend_skip']=PROF.get('rend_skip',0)+1; return np.full_like(_lzc[k],127) if LZ=='poison' else _lzc[k]
@@ -484,7 +485,7 @@ for ep in range(A.eps):
     # extra time after every terminated / truncated episode, so episode k used init state init0 + k + (#earlier env-terminated episodes) and
     # arms with different success histories drifted apart. Pin episode k to init state init0 + k (RESET_DRIFT=1 restores the old behaviour).
     if not os.environ.get('RESET_DRIFT'): w.init_state_id=A.init0+ep
-    _tr=time.time(); obs,_=env.reset(seed=[(A.seed if A.reset_seed is None else A.reset_seed)+ep]); PROF['reset']+=time.time()-_tr; z0=R.sim.data.qpos[qa+2]; start=R.sim.data.qpos[qa+A.axis]; sign=(1 if ep%2==0 else -1) if A.belt=='tri' else int(br.choice([-1,1])); off=0.0; held=False; TR=[]; TR2=[]
+    _tr=time.time(); obs,_=env.reset(seed=[(A.seed if A.reset_seed is None else A.reset_seed)+ep]); PROF['reset']+=time.time()-_tr; NEED31[0]=True; _lzc.clear(); _lz_install(); z0=R.sim.data.qpos[qa+2]; start=R.sim.data.qpos[qa+A.axis]; sign=(1 if ep%2==0 else -1) if A.belt=='tri' else int(br.choice([-1,1])); off=0.0; held=False; TR=[]; TR2=[]
     if A.armnom:
         # E-0024 matched-pair control: overwrite only the arm joints with the canonical home pose (objects untouched), then re-render.
         _aq=np.asarray(R.robots[0]._ref_joint_pos_indexes); _av=np.asarray(R.robots[0]._ref_joint_vel_indexes); _home=np.asarray(R.robots[0].init_qpos,dtype=float)

@@ -12,3 +12,9 @@
 {"run_id":"E-0031-cprof1","event":"submitted","host":"gs09","pid":3169119}
 {"run_id": "E-0031-sim-a1", "where": "ssh:gs02-gs09 (dlimp), CPU sim (software EGL), fake-NPU server", "gpus": 0, "gpu_ids": "", "gpu_type": "none (CPU render)", "log": "gs09:/SSD/dl_imp_vla/work/E-0031/sim_a1.log", "cmd": "sim_a1.sh 20 10", "code_rev": "c90ff8d+E-0031 code", "host": "gs09", "status": "running"}
 {"run_id":"E-0031-sim-a1","event":"submitted","host":"gs09","pid":3170865}
+{"run_id": "E-0031-sim-a1", "status": "done", "rc": 0, "note": "A1 variants a1_run1/a1_run2/a1_seed2/lazy_poison done; lazy_poison was vacuous (hook not installed after reset)"}
+{"run_id": "E-0031-sim-lazy", "where": "ssh:gs02-gs09 (dlimp), CPU sim, fake-NPU server", "gpus": 0, "gpu_ids": "", "gpu_type": "none (CPU render)", "log": "gs09:/SSD/dl_imp_vla/work/E-0031/sim_lazy.log", "cmd": "sim_lazy.sh 20 10", "code_rev": "c90ff8d+E-0031 code", "host": "gs09", "status": "running"}
+{"run_id":"E-0031-sim-lazy","event":"submitted","host":"gs09","pid":3185423}
+{"run_id": "E-0031-sim-lazy", "status": "done", "rc": 0}
+{"run_id": "E-0031-board-before", "where": "ssh:gs02-gs09 (dlimp) + Pi", "gpus": 0, "gpu_ids": "0", "gpu_type": "gs09 CPU render + Pi5/Hailo", "log": "gs09:/SSD/dl_imp_vla/work/E-0031/before.log", "cmd": "board_chain31.sh before panel30.jobs (original runner, deployed server, 1 job at a time)", "code_rev": "c90ff8d", "host": "gs09", "status": "running"}
+{"run_id":"E-0031-board-before","event":"submitted","host":"gs09","pid":3191840}
