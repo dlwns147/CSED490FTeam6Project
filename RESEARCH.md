@@ -5,8 +5,8 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 ## Now
 - Method in use: paraphrase-trained head t2_ours_para_t on BCall's 9.5M int8 x4dn3 Hailo-8L encoder (E-0029 PROMOTE 12-12; board 187/210 vs BCall 172/210).
 - Running (user go 12-12, D-013..15: gs09 first, Slurm RTX3090+A5000 <= 4; machine call slots are shared and often full):
-  - G-4 batch 3: K2 dropped by author (ECT replay dominates); K1 recast as method contest (board-distribution TT-RTC vs FIT / upper-bound RTC) -> re-gate 1 running (helper G4b3/regate1 -> regate_1.md).
-  - E-0025 board: recheck 1 cleared 4 of 5; remaining: mean-gap interval (resampling base tasks changes panel sizes) -> exec_5 (t-interval over 3 seed blocks + known answers) -> prep_4.md -> recheck 2 -> launch.sh.
+  - G-4 batch 3: K2 dropped; K1 re-gate 1 REJECT (dispatch-rule gap) -> repair 2 (last; helper G4b3/repair2 -> repair_2_claude.md) -> re-gate 2.
+  - E-0025 board: prep_4 fixed the interval (t over 3 seed blocks, hash f761e572, sanity 28/28); recheck 2 running (helper E-0025/recheck2 -> launch_3.md); ok -> bash experiments/E-0025/code/launch.sh.
   - E-0020 CLOSED HOLD (see Recent). gs09 0-5 free.
   - E-0027 CLOSED HOLD (see Recent). gs09 0-7 free.
 - Idle by choice: gs09 0-7, Slurm 0/4 until batch 3 yields gated work.
