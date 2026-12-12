@@ -1,0 +1,13 @@
+# E-0035 — Teach the on-board head dynamic placement: pi0.5 labels on moving-receptacle and displaced-target tasks (project track, G-7)
+
+- Track: project (G-5/G-6/G-7). Suite: v1 (CHARTER 3b), decision D2; deviations listed below.
+- Why: E-0034 (sim) showed the real TurboVLA is fast enough on dynamic tasks, so speed alone does not win; our head loses on accuracy: F3 failures are mostly place (34 of 54), failed episodes run to the 60 s cap, and pi0.5 at 120.7 ms reaches 68% on F3 vs our 50%. The head never saw moving receptacles or mid-task displacement in training. Hypothesis: on-policy pi0.5 labels on these dynamic states (DAgger, as the deployed heads were trained) fix placing on a moving receptacle and re-approach after displacement; a rival is that the 12M head / int8 encoder cannot track the moving receptacle (then labels will not help, and failures stay in place phase).
+- Base: t2_ours_para_t (method in use, Spatial). New head N: fine-tuned from it (baselines/train_t2.py --suite spatial --init_ckpt, its own old mix + the dynamic set, matched hyperparameters of the E-0032 train line, no per-arm tuning).
+- Dynamic set: student rollouts on F2 d8t and F3 v10 (rt_eval_e33b.py from E-0033/E-0034) on TRAINING seeds disjoint from E-0034's stage-S seeds (LIBERO-Spatial tasks 0-9, init states 20-39), pi0.5 action-chunk labels at every visited state; optionally pi0.5's own successful dynamic rollouts on the same training seeds. Report counts per task.
+- Evaluation (sim): the E-0034 stage-S seeds (tasks 0-9 x init 5-14, 100 per family), arms base and N re-run now on the same code; TurboVLA and pi0.5 from E-0034 (same seeds, stored). Endpoints: throughput (successes / min, one env clock, 60 s cap) and success at 60 s; failure phases.
+- Regression (sim): LIBERO-Spatial static, 10 tasks x 10 inits, base vs N (N must not lose more than 5 pp, task-cluster lower bound > -10 pp).
+- Rule (task-cluster bootstrap 20k, seed 20261201, two-sided 95%, strict bounds):
+  - IMPROVED if N - base success@60 s >= +10 pp with lower bound > 0 on F3 or F2.
+  - BOARD-GO if IMPROVED and throughput N / TV lower bound > 1.0 on that family and the regression holds. Board stage (separate call): 50 new seeds, N on the Pi + Hailo vs TurboVLA on the Pi CPU, throughput ratio, CLAIM if lower bound > 1.0.
+  - Mechanism: place-phase failures on F3 and re-approach after displacement on F2 must fall for N; if success rises but place failures do not, the reading is not "learned dynamic placement".
+- Budget: <= 12 GPU-h sim (collection + teacher labels + training + 400 eval episodes + 200 regression); board <= 4 h later.
