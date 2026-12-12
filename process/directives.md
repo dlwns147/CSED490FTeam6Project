@@ -31,6 +31,7 @@
   - PI reading: the board (Pi 5 + Hailo-8L) may be used ad hoc between registered runs for short checks (profiling, timing probes, server tweaks, smoke episodes) whenever that speeds up iteration; still one board job at a time (never overlap a registered board run), originals backed up, each use logged in the experiment's report.
 
 - D-019 · 2026-12-12 · all · "그런 규칙이 왜있지, 실험마다 Pi 와 서버에서 불필요한 파일들을 지워야 하는데, 그런 규칙 지워도 됨"
+- D-020 · 2026-12-13 · all · "여기 프로세스 제한 한 2개로 걸게" (read: on this login node at most 2 concurrent model calls (Codex / Claude) of this project; others wait in the slot gate; scripts/kit.sh exports RLOOP_MAX_CALLS_PROJECT=2)
   - PI reading: the "never install anything on the Pi" clause of D-006 is removed; Pi changes need no separate ask (still back up originals, log changes). New duty: every experiment that touches the Pi or a server (gs09, Slurm nodes) deletes its unneeded files there when it ends (temp files, copied checkpoints, logs already pulled back, old backups once no longer needed); the experiment report lists what was removed.
 
 ## Retired

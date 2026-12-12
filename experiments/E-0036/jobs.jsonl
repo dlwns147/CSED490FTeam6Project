@@ -1,3 +1,8 @@
 {"run_id": "E-0036-smoke", "where": "gs09 dlimp", "gpus": 4, "gpu_ids": "0,1,2,3", "gpu_type": "RTX 3090", "log": "/SSD/dl_imp_vla/work/E-0036/out/smoke.log (gs09)", "cmd": "code/smoke.sh", "code_rev": "79248caa741f", "host": "gs09", "status": "running"}
 {"run_id": "E-0036-smoke", "event": "submitted", "host": "gs09", "note": "detached docker exec; end = EXIT line in the log"}
 {"run_id": "E-0036-smoke", "status": "done", "rc": 0, "start": 1797105236, "end": 1797105293, "host": "gs09"}
+{"run_id": "E-0036-p1", "where": "gs09 dlimp", "gpus": 4, "gpu_ids": "0,1,2,3", "gpu_type": "RTX 3090", "log": "/SSD/dl_imp_vla/work/E-0036/out/p1.log (gs09)", "cmd": "code/probe_p1.sh", "code_rev": "8501e3bf146a", "host": "gs09", "status": "running"}
+{"run_id": "E-0036-p1", "event": "submitted", "host": "gs09", "note": "detached docker exec; end = EXIT line in log; probe, no end line in jobs.jsonl"}
+{"run_id": "E-0036-p1", "event": "aborted", "host": "gs09", "note": "first launch failed: code not synced (sync run from wrong dir); relaunched as E-0036-p1b"}
+{"run_id": "E-0036-p1b", "where": "gs09 dlimp", "gpus": 4, "gpu_ids": "0,1,2,3", "gpu_type": "RTX 3090", "log": "/SSD/dl_imp_vla/work/E-0036/out/p1.log (gs09)", "cmd": "code/probe_p1.sh", "code_rev": "8501e3bf146a", "host": "gs09", "status": "running"}
+{"run_id": "E-0036-p1b", "event": "submitted", "host": "gs09", "note": "detached docker exec; end = EXIT line in log"}

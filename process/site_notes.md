@@ -22,3 +22,4 @@
 - gs09 root disk and /SSD are ~80% full and shared: delete task-only files at close.
 - Code sync (the login checkout is not visible on gs09): edit code in the login checkout, then copy it with `rsync -a experiments/<E>/code/ gs02-gs09:/SSD/sj_dl_imp/dl_imp_vla/work/<E>/code/` (host path; inside dlimp it is /SSD/dl_imp_vla/work/<E>/code). Run there; copy small results back with rsync into experiments/<E>/results/. Shared repo helpers (scripts/, src/) are read from the gs09 run checkout /NAS/SJ/POSTECH/dl_imp/project (the PI keeps it pulled); a helper you change goes to the PI as a note in report.md, not a silent copy.
 - gs09 /SSD has ~190 GB free: keep any one experiment's work dir under 30 GB.
+- D-020 (2026-12-13): at most 2 concurrent model calls of this project on gsai-login-2: scripts/kit.sh exports RLOOP_MAX_CALLS_PROJECT=2 (kit.sh is a kit copy: reapply this line after every kit upgrade).
