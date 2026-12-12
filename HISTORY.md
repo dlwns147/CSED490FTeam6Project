@@ -1,8 +1,8 @@
 # project — history
 
-Updated 2026-12-13 05:20 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-13 06:57 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 37 · closed 13 (abandoned 2, done 2, hold 7, promote 2) · running jobs 29 · measured GPU-h 64.7 · claims 54 · graveyard 14 · open decisions 5
+Experiments 38 · closed 13 (abandoned 2, done 2, hold 7, promote 2) · running jobs 29 · measured GPU-h 64.7 · claims 55 · graveyard 14 · open decisions 5
 
 ## Decisions (newest first)
 
@@ -32,6 +32,7 @@ Experiments 37 · closed 13 (abandoned 2, done 2, hold 7, promote 2) · running 
 
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
+| [E-0038](experiments/E-0038/) | Preregistration — E-0038: feasibility of the scene-level HEF-vs-float… |  |  | – | – | running | – | – | 0 |
 | [E-0035](experiments/E-0035/) | E-0035 — Teach the on-board head dynamic placement: pi0.5 labels on m… |  |  | ✓ | – | running | – | – | 44 (19 running) |
 | [E-0030](experiments/E-0030/) | Preregistration — Blinded human text-only command recovery | (question) On held-out paraphrases, can blinded human reade… |  | – | ✓ | – | – | – | 0 |
 | [E-0026](experiments/E-0026/) | Preregistration — Image-assisted reader panel on ambiguous subset (E-… | (metrics) delta_U_image_minus_U_fresh_text, fraction_resolv… |  | – | ✓ | – | – | – | 0 |
@@ -61,6 +62,7 @@ Experiments 37 · closed 13 (abandoned 2, done 2, hold 7, promote 2) · running 
 
 | Claim | Kind | Status | Gate class | Title |
 |---|---|---|---|---|
+| C-0055 | hypothesis | hypothesized | not gated | Int8 Hailo encoder redistributes which scenes succeed despite aggregate parity |
 | C-0054 | hypothesis | hypothesized | not gated | Teacher recovery segments close part of the LIBERO-10 gap |
 | C-0052 | hypothesis | hypothesized | not gated | Deployed inference changes consequential commands |
 | C-0051 | hypothesis | hypothesized | not gated | Execution timing changes Spatial outcomes |
@@ -102,7 +104,7 @@ Graveyard entries with a revive condition (check whether it is now met): G-0001 
 
 **refuted** (2): C-0004 Within-scene name pairs (same start, both names) add a material (>= 1…; C-0007 Expert-only fine-tuning of the BCall Object head at exact rho retains…
 
-**hypothesized** (34): C-0021 A specified slot-position penalty may improve behavioral prompt-direc…; C-0023 Collect one DAgger round of student trajectories and relabel the firs…; C-0031 Scene facts resolve ambiguous references; C-0032 Similarity scoring misses encoded command distinctions; C-0033 Equivalent object descriptions disrupt command selection; C-0034 Selectors confuse spatial relational roles; C-0035 Paraphrases omit a distinguishing scene detail; C-0036 Record mismatches inflate command-selection errors; C-0037 Opening-command error from unfamiliar start; C-0038 Arm-posture kinematic execution limit; C-0039 Training-init coverage gap (OOD start); C-0040 Shared base-task difficulty confound; C-0041 Episode-horizon exhaustion (eval artifact); C-0042 Single-run family-ranking variance; C-0043 Teacher-inherited behaviour under init shift; C-0044 12M capacity or int8 precision limit; C-0045 Destination-directed transport stall after lift; C-0046 Grasp slip during carry; C-0047 Premature release outside valid region; C-0048 Wrong-object lift miscounted as post-lift failure; C-0049 Success-detector false negative on valid placement; C-0050 Run variation explains Spatial disagreements; C-0051 Execution timing changes Spatial outcomes; C-0052 Deployed inference changes consequential commands; C-0054 Teacher recovery segments close part of the LIBERO-10 gap
+**hypothesized** (35): C-0023 Collect one DAgger round of student trajectories and relabel the firs…; C-0031 Scene facts resolve ambiguous references; C-0032 Similarity scoring misses encoded command distinctions; C-0033 Equivalent object descriptions disrupt command selection; C-0034 Selectors confuse spatial relational roles; C-0035 Paraphrases omit a distinguishing scene detail; C-0036 Record mismatches inflate command-selection errors; C-0037 Opening-command error from unfamiliar start; C-0038 Arm-posture kinematic execution limit; C-0039 Training-init coverage gap (OOD start); C-0040 Shared base-task difficulty confound; C-0041 Episode-horizon exhaustion (eval artifact); C-0042 Single-run family-ranking variance; C-0043 Teacher-inherited behaviour under init shift; C-0044 12M capacity or int8 precision limit; C-0045 Destination-directed transport stall after lift; C-0046 Grasp slip during carry; C-0047 Premature release outside valid region; C-0048 Wrong-object lift miscounted as post-lift failure; C-0049 Success-detector false negative on valid placement; C-0050 Run variation explains Spatial disagreements; C-0051 Execution timing changes Spatial outcomes; C-0052 Deployed inference changes consequential commands; C-0054 Teacher recovery segments close part of the LIBERO-10 gap; C-0055 Int8 Hailo encoder redistributes which scenes succeed despite aggrega…
 
 **observed** (8): C-0002 The deployed Object heads do not follow the object name when names an…; C-0010 Harness bug (fixed 2026-12-02): SAME_STEP auto-reset advanced LiberoE…; C-0018 With episode-correct history, the motor-retaining mixture (25% decorr…; C-0024 Reset-plan gate can pass with closed-loop failure; C-0026 Teacher and 216M baseline on crossed cells unmeasured; C-0027 Robot-init is the weakest observed board family; C-0029 Is the paraphrase command identifiable from text alone; C-0053 Paraphrase-trained head improves board success without family losses
 
@@ -112,8 +114,56 @@ Graveyard entries with a revive condition (check whether it is now met): G-0001 
 
 | Batch (seats) | Codex | Claude | Gate (PASS / MERGE / PARK / REJECT) | Classes | Adopted |
 |---|---|---|---|---|---|
+| frontier-261213b | [0 gaps](scouts/frontier-261213b/codex.md) | [0 gaps](scouts/frontier-261213b/claude.md) | – | – | 0 |
 | frontier-261213 | [0 gaps](scouts/frontier-261213/codex.md) | [0 gaps](scouts/frontier-261213/claude.md) | – | – | 0 |
 | frontier-261212 | [0 gaps](scouts/frontier-261212/codex.md) | [0 gaps](scouts/frontier-261212/claude.md) | – | – | 0 |
+| 261213-0640-G9b12 (claude=literature codex=observations | areas: edge, Raspberry Pi, NPU, quantization, int8, distillation, on-device, small policy, energy, latency
+Request: R: G-9 (user 2026-12-13: first establish the newest, best work for Pi-class deployment and its gaps, then propose). Read process/frontier.md section "Goal P" (Pi-class leaders: IMPACT/vla.simd, MINERVA, NanoVLA, Ash, RTPolicy, Pi 5 + Hailo-8L depth student arXiv:2611.32718, VLAQuantBench, ActQuant, NPU-offload papers) and its stated gaps. Deliverables D1 (better board head on a harder benchmark) and D3 (one principled idea the board confirms).
+Goal P gaps to start from (pick one, name the frontier row behind it):
+- G-P1 no Pi-class result on held-out robustness families (Plus/PRO, noun swaps, paraphrases) with task-cluster intervals at matched Pi cost.
+- G-P2 no sim-to-board gap analysis of pi0.5 -> NPU-CNN distillation (what the int8 NPU encoder loses, per family).
+- G-P3 no same-board W8A8 vs low-bit flow-head success; INT4 heads collapse in VLAQuantBench (7.0% / 70.5% vs 99.0%).
+- G-P4 no tail latency (p95) / thermal repeatability or energy per decision / per success on Pi + NPU.
+- G-P5 compute allocation between NPU encoder and CPU head (action expert = 67% of time in edge VLAs).
+Measured baseline records (ours, board unless noted):
+- Method in use t2_ours_para_t: LIBERO-Plus Spatial board 187/210 vs prior 172/210 (E-0029); BCall Plus Spatial board 84.8%.
+- 9.5M int8 CNN encoder on Hailo-8L + 12M flow head on Pi 5 CPU, async loop E8 at 50 ms, 27-32 ms per decision.
+- LIBERO-10 (sim, E-0032): base 58.1, C 60.0, R 58.1 (105 Plus cells); recovery DAgger did not help on average (R-C +12.5 on tasks 2,3,7,8, -10.8 on the rest).
+- Dynamic F3 (sim, E-0037): ours 50/100, pi0.5 68/100, TurboVLA 62/100; failures in the place phase.
+Do not re-propose: release commitment / split-clock release (batch 9), velocity-input or foresight heads (batch 10), recovery DAgger mixes (E-0032), paraphrase training (E-0029, done).
+Wanted: a mechanism for a measured Pi-class gap, a rival with an opposite prediction on our units, the strongest eligible comparator at matched Pi cost, a cheap decisive first test (<= 12 GPU-h sim, readable within 4 h), and a board confirmation step. Several candidates welcome.
+WARN: observations.md copied unordered (the PI did not prepare scouts/261213-0640-G9b12/observations.md)) | [1 gaps](scouts/261213-0640-G9b12/codex.md) (bridge 1) | [1 gaps](scouts/261213-0640-G9b12/claude.md) (lit-lit 1) | [claude](scouts/261213-0640-G9b12/gate_claude.md): 0 / 0 / 0 / 2<br>[codex](scouts/261213-0640-G9b12/gate_codex.md): 0 / 0 / 0 / 0 | claude: moderate 1, incremental 1; codex: ; split 0 | 0 |
+| 261213-0540-G8b11c (codex=literature claude=observations | areas: moving, dynamic, event, release, recovery, regrasp, on-policy distillation, chunk, asynchronous
+Request: R: G-8 (user 2026-12-13: propose gaps and hypotheses from the newest, best research relevant to us). Frontier refreshed 2026-12-13 (process/frontier.md). New input: E-0037 F3 failure anatomy (process/observations.md, 2026-12-13). Do not re-propose: release commitment / split-clock release (batch 9), velocity-input or foresight heads for pursuit lag (batch 10: E-0037 shows no speed-proportional lag). Deliverables D2 (board dynamic head-to-head), D3 (one principled idea).
+Wanted: a mechanism for the measured failure, a rival with an opposite prediction on our units, the strongest eligible comparator at matched Pi cost, and a cheap decisive first test (<= 12 GPU-h sim, readable within 4 h). Several candidates welcome.
+
+Measured baseline record (E-0037 from E-0034 traces, F3 v10, LIBERO-Spatial tasks 0-9 x 10 inits, 60 s cap; measurement, not audited; experiments/E-0037/results/anatomy.md):
+- Success at 60 s: ours 50/100, pi0.5 68/100, TurboVLA 62/100.
+- The receptacle stops for good at the first lifted release (environment rule).
+- Our failures: 38 of 49 make the first lifted release within 0.5 s after a receptacle reversal (pi0.5 18/32, TurboVLA 17/34). The object lands where released (<= 5 mm). First-release object-receptacle offset: median 0.095-0.159 m in failures vs 0.045-0.083 m in successes.
+- No speed-proportional lag (slope -0.14 s, |r| <= 0.1); across-belt offset as large as along-belt.
+- After the off-target release the receptacle is static for ~1000 steps; 48 of 49 failing episodes re-grasp but never place. Successes after an earlier release (recovery): ours 16/50, pi0.5 27/68, TurboVLA 13/62.
+- Being tested: E-0035 (DAgger on pi0.5 labels at our own F2/F3 states, includes post-drop states). E-0036 (execute through predicted release) dropped: no effect (probe p1).
+
+Area 1 — release decision at target-motion events. Frontier rows: event-triggered pi0.5 (arXiv:2609.22587: displaced plate 85% vs best fixed gap 60%), reactivity study (arXiv:2611.15491), VLALagBench schedule selection (arXiv:2611.03103), KPE-AC / GRACE-VLA / IGAC adaptive execution (arXiv:2612.10401, 2612.06802, 2612.16123). Open point: why a fast small head releases right after a reversal, and what makes the release decision robust to a sudden change in target motion.
+Area 2 — recovery after an off-target drop (now a static re-grasp-and-place task from an unusual object pose). Frontier rows: on-policy distillation (FastOPD arXiv:2610.02832, multi-teacher velocity OPD arXiv:2610.21522), TILDE recovery states, CoTinyVLA, LIBERO-Plus / PRO robustness (Robot-init family hardest for small students). Open point: a small distilled head re-grasps but never places from post-drop states that pi0.5 recovers from more often; which property of the student (state coverage, single-frame ambiguity, task-phase confusion after a release) causes it.
+Codex co-proposal (kit 463b2d9 CODEX_ONLY) on batch 11's areas: in batch 11 the Codex seat returned no candidate under the old stage 2.
+WARN: observations.md copied unordered (the PI did not prepare scouts/261213-0540-G8b11c/observations.md)) | [1 gaps](scouts/261213-0540-G8b11c/codex.md) (bridge 1) | [0 gaps](scouts/261213-0540-G8b11c/claude.md) | [codex](scouts/261213-0540-G8b11c/gate_codex.md): 0 / 0 / 0 / 0 | codex:  | 0 |
+| 261213-0525-G8b11 (claude=literature codex=observations | areas: moving, dynamic, event, release, recovery, regrasp, on-policy distillation, chunk, asynchronous
+Request: R: G-8 (user 2026-12-13: propose gaps and hypotheses from the newest, best research relevant to us). Frontier refreshed 2026-12-13 (process/frontier.md). New input: E-0037 F3 failure anatomy (process/observations.md, 2026-12-13). Do not re-propose: release commitment / split-clock release (batch 9), velocity-input or foresight heads for pursuit lag (batch 10: E-0037 shows no speed-proportional lag). Deliverables D2 (board dynamic head-to-head), D3 (one principled idea).
+Wanted: a mechanism for the measured failure, a rival with an opposite prediction on our units, the strongest eligible comparator at matched Pi cost, and a cheap decisive first test (<= 12 GPU-h sim, readable within 4 h). Several candidates welcome.
+
+Measured baseline record (E-0037 from E-0034 traces, F3 v10, LIBERO-Spatial tasks 0-9 x 10 inits, 60 s cap; measurement, not audited; experiments/E-0037/results/anatomy.md):
+- Success at 60 s: ours 50/100, pi0.5 68/100, TurboVLA 62/100.
+- The receptacle stops for good at the first lifted release (environment rule).
+- Our failures: 38 of 49 make the first lifted release within 0.5 s after a receptacle reversal (pi0.5 18/32, TurboVLA 17/34). The object lands where released (<= 5 mm). First-release object-receptacle offset: median 0.095-0.159 m in failures vs 0.045-0.083 m in successes.
+- No speed-proportional lag (slope -0.14 s, |r| <= 0.1); across-belt offset as large as along-belt.
+- After the off-target release the receptacle is static for ~1000 steps; 48 of 49 failing episodes re-grasp but never place. Successes after an earlier release (recovery): ours 16/50, pi0.5 27/68, TurboVLA 13/62.
+- Being tested: E-0035 (DAgger on pi0.5 labels at our own F2/F3 states, includes post-drop states). E-0036 (execute through predicted release) dropped: no effect (probe p1).
+
+Area 1 — release decision at target-motion events. Frontier rows: event-triggered pi0.5 (arXiv:2609.22587: displaced plate 85% vs best fixed gap 60%), reactivity study (arXiv:2611.15491), VLALagBench schedule selection (arXiv:2611.03103), KPE-AC / GRACE-VLA / IGAC adaptive execution (arXiv:2612.10401, 2612.06802, 2612.16123). Open point: why a fast small head releases right after a reversal, and what makes the release decision robust to a sudden change in target motion.
+Area 2 — recovery after an off-target drop (now a static re-grasp-and-place task from an unusual object pose). Frontier rows: on-policy distillation (FastOPD arXiv:2610.02832, multi-teacher velocity OPD arXiv:2610.21522), TILDE recovery states, CoTinyVLA, LIBERO-Plus / PRO robustness (Robot-init family hardest for small students). Open point: a small distilled head re-grasps but never places from post-drop states that pi0.5 recovers from more often; which property of the student (state coverage, single-frame ambiguity, task-phase confusion after a release) causes it.
+WARN: observations.md copied unordered (the PI did not prepare scouts/261213-0525-G8b11/observations.md)) | [0 gaps](scouts/261213-0525-G8b11/codex.md) | [1 gaps](scouts/261213-0525-G8b11/claude.md) (bridge 1) | [codex](scouts/261213-0525-G8b11/gate_codex.md): 0 / 0 / 0 / 0 | codex:  | 0 |
 | 261213-0505-G8b10 (codex=literature claude=observations | areas: moving, dynamic, conveyor, latency, asynchronous, delay, chunk, world model, event, on-policy distillation
 Request: R: G-8 (user 2026-12-13: "follow the process: bring the newest, best research relevant to us, and propose gaps and hypotheses from it"). Frontier refreshed 2026-12-13 (process/frontier.md, two blind readers merged). Batch 9 (release postponement) adopted nothing: do not re-propose release commitment / split-clock release (scouts/261213-0450-G7b9/dispositions.md). Deliverable components: D2 (dynamic head-to-head on the board), D3 (one principled idea), D1 (harder benchmark on the board).
 Wanted: gaps that start from what the best current methods cannot do (their stated limits), each with a mechanism, a rival account with an opposite prediction on our units, the strongest eligible comparator at matched Pi cost, and a cheap decisive first test (<= 12 GPU-h sim, readable within 4 h; board only for deployment quantities). Several candidates per area are welcome.
@@ -195,12 +245,13 @@ Request: R: G-4 (user 2026-12-12: find the gaps from the project and the latest 
 - B · Goal B, rows 1-3 (LIBERO-Para arXiv:2603.28301; RageVLA pose shuffle; Anchor-Align) · open: object-synonym and counterfactual / crossed-position grounding in a ≤0.3B on-device policy without an LM at inference.
 - C · Goal C, rows 1-2 (our board−sim per-cell flips; A2C2 / LIBERO-Dynamic) · open: paired sim-vs-hardware gap under real, variable (jittered) delay; delay methods assume a fixed integer delay.) | [0 gaps](scouts/261212-0410-G4/codex.md) | [2 gaps](scouts/261212-0410-G4/claude.md) (bridge 2) | [claude](scouts/261212-0410-G4/gate_claude.md): 0 / 0 / 0 / 1<br>[codex](scouts/261212-0410-G4/gate_codex.md): 0 / 0 / 0 / 0 | claude: moderate 1; codex: ; split 0 | 0 |
 
-Last 30 batches: 2 gate verdicts, 0 PASS, 0 candidates the two gates split on, 0 adopted.
+Last 30 batches: 4 gate verdicts, 0 PASS, 0 candidates the two gates split on, 0 adopted.
 
 ## All experiments
 
 | ID | Title | Outcome | Verdict | Audit | GPU-h |
 |---|---|---|---|---|---|
+| [E-0038](experiments/E-0038/) | Preregistration — E-0038: feasibility of the scene-level HEF-vs-float effect te… | – | – | – | 0.00 |
 | [E-0037](experiments/E-0037/) | E-0037 — Anatomy of F3 place failures (measurement, no verdict) | done | – | – | 0.00 |
 | [E-0036](experiments/E-0036/) | E-0036 — Execute through a predicted release on moving-receptacle placing (VREg… | abandoned | – | – | 0.06 |
 | [E-0035](experiments/E-0035/) | E-0035 — Teach the on-board head dynamic placement: pi0.5 labels on moving-rece… | – | – | – | 7.90 |
