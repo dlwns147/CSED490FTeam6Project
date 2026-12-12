@@ -1,0 +1,71 @@
+# Literature map: TILDE, on-policy distillation, DAgger, recovery, LIBERO-10
+
+10 papers (newest 2026-11); showing 10. Ids listed here need not be searched again.
+
+- arXiv:2611.12286 (2026-11) VLA-MOPD: On-Policy Distillation for Multi-Task VLA Policy Consolidation
+  - result: student rollouts labelled by frozen flow teachers at visited observations and ODE states; LIBERO mean success-once 75.4→98.9; RoboTwin 73.0→89.3; real robot 70→90
+  - assumption: student capacity is enough to absorb the teachers (consolidation, not compression)
+  - endpoint: success-once on LIBERO suites (sim), RoboTwin 2.0, Piper robot
+  - open: no per-suite LIBERO-10 numbers in the abstract; student size not stated; no small or compressed student; no robustness benchmark
+  - contradicts: frontier A2 #1 note ('on-policy = denoising state only')
+- arXiv:2610.02832 (2026-10) FastOPD: On-Policy Distillation for Lightweight VLA Deployment
+  - result: 81.8% two-step vs 71.4% base student
+  - assumption: Frozen backbone and teacher flow access
+  - endpoint: Four-suite clean LIBERO success
+  - open: 59.6% Long; no board robustness
+- arXiv:2610.21522 (2026-10) Multi-Teacher On-Policy Distillation for Flow-Based Vision-Language-Action Models
+  - result: Velocity supervision gains 6.4–9.5 percentage points over action-loss OPD and teacher-rollout SFT on LIBERO-40.
+  - assumption: The trainer can query teacher velocities along student flow paths at student-visited robot states.
+  - endpoint: Closed-loop success on LIBERO-40, with additional CALVIN and Meta-World evaluations.
+  - open: Per-family Plus and PRO outcomes under the deployed student's resource limits.
+  - contradicts: offline BC on teacher rollouts as sufficient
+- arXiv:2610.05745 (2026-10) PIVOT-Q: Think Before You Distill
+  - result: GR00T-N1.5+QuantVLA on Plus: avg 66.43 quantized → 75.65 PIVOT-Q (20% states) vs 74.05 FSD all-states. Init 35.00 → 36.25 vs FSD 39.17 (original 40.83). Ties FSD on π0.5 (93.27)
+  - assumption: full-precision self is the teacher; vulnerable states found by teacher-student discrepancy
+  - endpoint: Plus per-category success, quantized large VLAs, sim
+  - open: recovery and evaluation share perturbation configs (no held-out); Init not recovered
+- arXiv:2610.25376 (2026-10) TILDE: Teacher-in-the-Loop Distillation from Embodied Foundation Models
+  - result: π0.5→SmolVLA 0.45B, LIBERO 4-suite avg: BC 81.2, offline distill 83.5, TILDE 89.6; LIBERO-10: 64.6 / 63.8 / 79.6 (teacher 92.4); real tasks: recovery data > OPD alone, both best
+  - assumption: teacher can recover from student states; single AutoDAgger round, 50 episodes/suite
+  - endpoint: LIBERO per-suite sim success; 3 real tasks
+  - open: irreversible / dynamic tasks out of scope; no matched query budgets; no LIBERO ablation of on-policy labels vs recovery trajectories; no small student or hardware
+  - contradicts: frontier A2 #1 (FastOPD Long 59.6 as the on-policy result)
+- arXiv:2609.39038 (2026-09) Looking Back to Move Forward: Temporal Verification for Generative Robot Policies
+  - result: TeV scored 79.8% on the seven-family average versus 76.0% for TACO and 73.2% for base π0.5. On Robot-init, TeV scored 75.6%, TACO 77.1%, and base π0.5 72.3%.
+  - assumption: The verifier can access recent observations and actions and rank four candidate chunks per decision.
+  - endpoint: Executed success in simulation on the LIBERO-10 portion of LIBERO-Plus, covering 2,519 task instances.
+  - open: Transfer of candidate selection into a single-sample student at matched Pi latency and energy.
+- arXiv:2608.01953 (2026-08) Look Ahead Before You Distill: Future Trajectory Validation of Teacher Guidance for Agentic On-Policy Distillation
+  - result: FutureBridge-OPD gained 16.6 points over vanilla on-policy distillation and 7.6 over TCOD on average.
+  - assumption: A student continuation after a short teacher intervention reveals whether that intervention supplies useful supervision.
+  - endpoint: Benchmark performance across ALFWorld, WebShop and ScienceWorld with a Qwen3-32B teacher and Qwen3-1.7B student.
+  - open: Whether alternative physically successful handoffs reverse rank across continuation policies.
+- arXiv:2605.27095 (2026-05) FA-OPD
+  - result: flow teacher → Gaussian MLP student via RL reward + DAgger-like MSE at student states (numbers not read)
+  - open: no comparison against velocity-path OPD
+  - contradicts: arXiv:2610.02832 (on-policy meaning)
+- arXiv:2603.26666 (2026-03) 
+  - result: reverse-KL on-policy distillation on student trajectories; more sample-efficient than RL and more robust than SFT on LIBERO / RoboTwin (numbers not in the abstract)
+  - assumption: the teacher is reliable on states the student visits
+  - endpoint: LIBERO, RoboTwin 2.0 success
+  - open: no per-suite LIBERO-10 numbers; no compressed student
+- arXiv:2511.09516 (2025-11) MAP-VLA
+  - result: LIBERO-Long 83.4 vs π0 76.4 / OpenVLA 54.0; memoryless π0 shows inconsistent alignment in pick-place phases
+  - assumption: stage-specific demonstration memory
+  - endpoint: LIBERO-Long success
+  - open: whether the deficit is missing information or resolution
+  - contradicts: the paper claiming LIBERO-10 needs no memory
+
+## Searches already made
+
+- LIBERO-10 long-horizon failure subtask boundary state aliasing memoryless policy history repeats first subtask analysis -> no per-subtask failure breakdown for distilled students; a paper claims LIBERO-10 needs no memory (id not resolved)
+- robot initial state robustness VLA out-of-support start states homing recovery LIBERO-Plus 2026 -> no oracle/scripted ceiling on the Robot axis
+- on-policy distillation VLA student robot states DAgger teacher labels vs velocity matching flow policy 2026 -> no comparison of robot-state on-policy labels vs denoising-path velocity at matched teacher queries; no robustness benchmark
+- on-policy distillation robot state action flow teacher student FastOPD LIBERO velocity recovery student observations privileged teacher partial observability VLA distillation -> The papers disagree on the size and direction of the advantage of velocity supervision over action supervision across protocols. None of the retrieved results decides the contest on the deployed head's harder-benchmark failures.
+- robot imitation learning privileged teacher partial observability adaptive teacher policy distillation robot visuomotor DAgger action aliasing expert robot policy -> Observation aliasing is a plausible explanation. The packet supplies no pair of states indistinguishable to the deployed student that require different successful actions.
+- on-policy distillation VLA student DAgger teacher labels robot initial state perturbation LIBERO-Plus December 2026 -> no on-policy vs offline teacher-rollout comparison at matched teacher queries; no ≤20M student; no hardware
+- Spencer Feedback in Imitation Learning: The Three Regimes of Covariate Shift realizability DAgger -> no prediction for how on-policy gain depends on how far the student is from realizing the teacher in VLA distillation
+- LIBERO Long manipulation training subtask transition distribution chaining demonstrations skill handover recovery trajectories 2026 robot imitation learning December -> Downstream-policy success already supplies a training signal in assembly. The paper does not compare teacher-selected and student-selected prefixes for distillation.
+- DAgger on-policy distillation VLA student robot states LIBERO-10 long-horizon compounding error 2026 -> no LIBERO-10 numbers for robot-state on-policy distillation; no compressed (≤20M) student
+- LIBERO-10 failure analysis subtask stage ambiguity memory history VLA small policy 2026 -> HELM: history 8→32 only +5.4 pp; none tests a ≤20M student
+- on-policy distillation small student π0.5 teacher LIBERO-Long noise injection DART vs DAgger action chunk policy December 2026 -> no DART-vs-DAgger comparison for chunked policies; no ≤20M student; budgets not matched
