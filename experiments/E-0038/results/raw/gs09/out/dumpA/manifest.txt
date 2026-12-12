@@ -1,0 +1,8 @@
+6ff9e84f2926090eedf26a939f3a56e528e6cd9d1ff642206127f549fa8f18ac local /SSD/dl_imp_vla/handover/part1/t2_ours_para_t_pi_full.pt
+e68560fc574f8286655c1ac2d9661bd1564d289148b5be5fb5b4d86c3070ec79 local /SSD/dl_imp_vla/handover/part1/x4dn3.hef
+5c2a359c142525fc4e78d7238aafac736063f72ca0b63a8b98652621391b93a6 local /SSD/dl_imp_vla/work/E-0038/code/pi_policy_server38.py
+6ff9e84f2926090eedf26a939f3a56e528e6cd9d1ff642206127f549fa8f18ac pi ~/llm_cost/vla_rt/t2_ours_para_t_pi_full.pt
+e68560fc574f8286655c1ac2d9661bd1564d289148b5be5fb5b4d86c3070ec79 pi ~/llm_cost/hefs/x4dn3.hef
+5c2a359c142525fc4e78d7238aafac736063f72ca0b63a8b98652621391b93a6 pi ~/llm_cost/vla_rt/pi_policy_server38.py
+68ae55ce406f942d3b12043ebbd4786d4cee6b797bbfde8e0a9409336b724390 pi ~/llm_cost/e38/x4dn3_raw.onnx
+enc hef

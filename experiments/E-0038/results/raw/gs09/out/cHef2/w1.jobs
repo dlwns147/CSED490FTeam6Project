@@ -1,0 +1,2 @@
+--policy pi --dauto 0 --suite libero_spatial --v 0 --E 8 --d 2 --mode async --nfe 4 --task 620 --eps 1 --reset-seed 5000 --seed 6302 --init0 40 --dev cuda:0 --trace 1 --out /SSD/dl_imp_vla/work/E-0038/out/cHef2/Camer_t620.json
+--policy pi --dauto 0 --suite libero_spatial --v 0 --E 8 --d 2 --mode async --nfe 4 --task 1419 --eps 1 --reset-seed 5000 --seed 6302 --init0 40 --dev cuda:0 --trace 1 --out /SSD/dl_imp_vla/work/E-0038/out/cHef2/Senso_t1419.json

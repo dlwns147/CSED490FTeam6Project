@@ -1,0 +1,9 @@
+{"run_id": "E-0038-p1-dumpA", "where": "gs09 sim (GPU EGL, gpus 0,1) + Pi5 Hailo board", "gpus": 2, "gpu_ids": "0,1", "gpu_type": "gs09", "log": "gs09:/SSD/dl_imp_vla/work/E-0038/dumpA.log", "cmd": "code/launch_dumpA.sh", "code_rev": "uncommitted", "host": "gs09", "status": "running"}
+{"run_id": "E-0038-p1-dumpA", "event": "submitted", "host": "gs09", "note": "detached in dlimp; driver launch_dumpA.sh"}
+{"run_id": "E-0038-p1-dumpA", "status": "failed", "rc": 0, "note": "chain ended in 90 s; 36 of 42 episodes died at instruction lookup (non-panel task instruction not in g339_names); 6 Language episodes ran; output kept as out/dumpA_failed1 on gs09; fixed by using panel tasks at dev init 40"}
+{"run_id": "E-0038-p1-dumpA2", "where": "gs09 sim (GPU EGL, gpus 0,1) + Pi5 Hailo board", "gpus": 2, "gpu_ids": "0,1", "gpu_type": "gs09", "log": "gs09:/SSD/dl_imp_vla/work/E-0038/dumpA.log", "cmd": "code/launch_dumpA.sh", "code_rev": "uncommitted", "host": "gs09", "status": "running"}
+{"run_id": "E-0038-p1-dumpA2", "status": "done", "rc": 0, "start": 1797113211, "end": 1797113363}
+{"run_id": "E-0038-p1-replay", "where": "Pi5 + Hailo-8L (replay in pi_policy_server38.py E38_REPLAY)", "gpus": 0, "gpu_ids": "", "gpu_type": "none", "log": "pi:~/llm_cost/e38/replay_A.log (pulled to results/probes/)", "cmd": "code/replay_select.sh", "code_rev": "uncommitted", "host": "pi", "status": "running"}
+{"run_id": "E-0038-p1-replay", "status": "done", "rc": 0, "start": 1797113382, "end": 1797113700}
+{"run_id": "E-0038-p1-c", "where": "gs09 sim (GPU EGL gpus 0,1) + Pi5 Hailo board", "gpus": 2, "gpu_ids": "0,1", "gpu_type": "gs09", "log": "gs09:/SSD/dl_imp_vla/work/E-0038/c.log", "cmd": "code/launch_c.sh", "code_rev": "uncommitted", "host": "gs09", "status": "running"}
+{"run_id": "E-0038-p1-c", "status": "done", "rc": 0, "start": 1797113718, "end": 1797114141}
