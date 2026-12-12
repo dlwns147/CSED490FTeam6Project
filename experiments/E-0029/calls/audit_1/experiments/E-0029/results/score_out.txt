@@ -1,0 +1,246 @@
+{
+ "coverage": {
+  "new_cells": 210,
+  "old_cells": 210,
+  "dups_new": [],
+  "dups_old": [],
+  "only_new": [],
+  "only_old": [],
+  "bad_status": [],
+  "per_family_new": {
+   "Backg": 30,
+   "Camer": 30,
+   "Langu": 30,
+   "Light": 30,
+   "Objec": 30,
+   "Robot": 30,
+   "Senso": 30
+  }
+ },
+ "per_family": {
+  "Backg": {
+   "n": 30,
+   "new": 24,
+   "bcall": 25,
+   "net": -1,
+   "new_only": [],
+   "bcall_only": [
+    "Backg_t167_s5000"
+   ]
+  },
+  "Camer": {
+   "n": 30,
+   "new": 27,
+   "bcall": 25,
+   "net": 2,
+   "new_only": [
+    "Camer_t627_s5000",
+    "Camer_t650_s5000",
+    "Camer_t861_s5000"
+   ],
+   "bcall_only": [
+    "Camer_t919_s5000"
+   ]
+  },
+  "Langu": {
+   "n": 30,
+   "new": 29,
+   "bcall": 22,
+   "net": 7,
+   "new_only": [
+    "Langu_t1033_s5000",
+    "Langu_t1053_s5000",
+    "Langu_t1172_s5000",
+    "Langu_t1182_s5000",
+    "Langu_t1189_s5000",
+    "Langu_t1297_s5000",
+    "Langu_t1372_s5000"
+   ],
+   "bcall_only": []
+  },
+  "Light": {
+   "n": 30,
+   "new": 30,
+   "bcall": 29,
+   "net": 1,
+   "new_only": [
+    "Light_t2122_s5000"
+   ],
+   "bcall_only": []
+  },
+  "Objec": {
+   "n": 30,
+   "new": 28,
+   "bcall": 26,
+   "net": 2,
+   "new_only": [
+    "Objec_t1947_s5000",
+    "Objec_t1953_s5000",
+    "Objec_t2003_s5000"
+   ],
+   "bcall_only": [
+    "Objec_t2081_s5000"
+   ]
+  },
+  "Robot": {
+   "n": 30,
+   "new": 21,
+   "bcall": 20,
+   "net": 1,
+   "new_only": [
+    "Robot_t411_s5000",
+    "Robot_t432_s5000",
+    "Robot_t556_s5000"
+   ],
+   "bcall_only": [
+    "Robot_t423_s5000",
+    "Robot_t551_s5000"
+   ]
+  },
+  "Senso": {
+   "n": 30,
+   "new": 28,
+   "bcall": 25,
+   "net": 3,
+   "new_only": [
+    "Senso_t1419_s5000",
+    "Senso_t1577_s5000",
+    "Senso_t1715_s5000"
+   ],
+   "bcall_only": []
+  }
+ },
+ "pooled_equal_family_diff_points": 7.142857142857142,
+ "ci95": [
+  2.857142857142857,
+  11.904761904761903
+ ],
+ "lower_bound_used": 2.857142857142857,
+ "lower_bound_onesided95": 3.3333333333333335,
+ "loss_families_ge4": [],
+ "deployable": true,
+ "improved": true,
+ "fail_split": {
+  "new": {
+   "Backg": {
+    "n": 30,
+    "succ": 24,
+    "fail_before_lift": 3,
+    "fail_after_lift": 3
+   },
+   "Camer": {
+    "n": 30,
+    "succ": 27,
+    "fail_before_lift": 0,
+    "fail_after_lift": 3
+   },
+   "Langu": {
+    "n": 30,
+    "succ": 29,
+    "fail_before_lift": 0,
+    "fail_after_lift": 1
+   },
+   "Light": {
+    "n": 30,
+    "succ": 30,
+    "fail_before_lift": 0,
+    "fail_after_lift": 0
+   },
+   "Objec": {
+    "n": 30,
+    "succ": 28,
+    "fail_before_lift": 1,
+    "fail_after_lift": 1
+   },
+   "Robot": {
+    "n": 30,
+    "succ": 21,
+    "fail_before_lift": 3,
+    "fail_after_lift": 6
+   },
+   "Senso": {
+    "n": 30,
+    "succ": 28,
+    "fail_before_lift": 1,
+    "fail_after_lift": 1
+   }
+  },
+  "bcall": {
+   "Backg": {
+    "n": 30,
+    "succ": 25,
+    "fail_before_lift": 1,
+    "fail_after_lift": 4
+   },
+   "Camer": {
+    "n": 30,
+    "succ": 25,
+    "fail_before_lift": 0,
+    "fail_after_lift": 5
+   },
+   "Langu": {
+    "n": 30,
+    "succ": 22,
+    "fail_before_lift": 2,
+    "fail_after_lift": 6
+   },
+   "Light": {
+    "n": 30,
+    "succ": 29,
+    "fail_before_lift": 0,
+    "fail_after_lift": 1
+   },
+   "Objec": {
+    "n": 30,
+    "succ": 26,
+    "fail_before_lift": 0,
+    "fail_after_lift": 4
+   },
+   "Robot": {
+    "n": 30,
+    "succ": 20,
+    "fail_before_lift": 2,
+    "fail_after_lift": 8
+   },
+   "Senso": {
+    "n": 30,
+    "succ": 25,
+    "fail_before_lift": 0,
+    "fail_after_lift": 5
+   }
+  },
+  "new_all": {
+   "n": 210,
+   "succ": 187,
+   "fail_before_lift": 8,
+   "fail_after_lift": 15
+  },
+  "bcall_all": {
+   "n": 210,
+   "succ": 172,
+   "fail_before_lift": 5,
+   "fail_after_lift": 33
+  }
+ },
+ "latency_ms": {
+  "new": {
+   "n": 3418,
+   "median": 76.39050483703613,
+   "p95": 88.0095601081848
+  },
+  "bcall": {
+   "n": 3752,
+   "median": 78.77421379089355,
+   "p95": 123.38217496871943
+  },
+  "note": "4th column of pi_ms = wall ms per policy call"
+ },
+ "language_g378": {
+  "new_pt": 29,
+  "bcall_bc": 23,
+  "n": 30,
+  "n_bc": 30
+ },
+ "language_g379": 29,
+ "language_e0019_ref": "29/30"
+}
