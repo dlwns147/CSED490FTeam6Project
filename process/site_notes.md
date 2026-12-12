@@ -16,6 +16,7 @@
 - Compute nodes have their own ~/.ssh (not the login node's): ssh from a job uses -F /data-store1/leesangjun/dl_imp_vla/ssh_config (aliases gs02-gs09 etc.).
 
 ## gs09-dlimp
+- Updating the run checkout: dlimp has no GitHub key and plain ssh git trips safe.directory; pull via gs11: `ssh gs02-gs11 docker exec actquant git -C /NAS/SJ/POSTECH/dl_imp/project pull -q --ff-only` (same /NAS share).
 - Run checkout /NAS/SJ/POSTECH/dl_imp/project (network disk, CIFS): code and small results only; large or many-file outputs go to /SSD/dl_imp_vla/<E>/ and are copied home at close.
 - gs09 root disk and /SSD are ~80% full and shared: delete task-only files at close.
 - Code sync (the login checkout is not visible on gs09): edit code in the login checkout, then copy it with `rsync -a experiments/<E>/code/ gs02-gs09:/SSD/sj_dl_imp/dl_imp_vla/work/<E>/code/` (host path; inside dlimp it is /SSD/dl_imp_vla/work/<E>/code). Run there; copy small results back with rsync into experiments/<E>/results/. Shared repo helpers (scripts/, src/) are read from the gs09 run checkout /NAS/SJ/POSTECH/dl_imp/project (the PI keeps it pulled); a helper you change goes to the PI as a note in report.md, not a silent copy.
