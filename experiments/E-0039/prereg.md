@@ -12,7 +12,8 @@ can come from the cheaper float / sim encoder.
 - Source: scouts/261213-0640-G9b12 K2; gates Codex PARK moderate, Claude PARK moderate (dispositions.md there).
 - Gates' shown (quoted, batch 261213-0640-G9b12): Codex: "None of the cited comparisons establishes independently repeated scene-level HEF-minus-float placement probability variance on the current Pi manipulation policy. C-0028's discordance is compatible with both zero and substantial persistent heterogeneity." Claude: "No source estimates Var_i of persistent HEF-minus-float scene success effects. C-0028's 13.3% discordance cannot separate V = 0.04 from 0, because V adds only about V/2 = 2 pp to expected discordance."
 - Gates' open (the contribution): "Is V > 0.04 on fresh incumbent Spatial cells, and does it persist after representative calibration?"
-- Question: is V = Var_i[p_HEF(i) - p_float(i)] above 0.04 on 210 fresh LIBERO-Plus Spatial cells for t2_ours_para_t?
+- Question: on a fixed panel of 210 fresh LIBERO-Plus Spatial scenes, is V = Var_i[p_HEF(i) - p_float(i)] (the across-scene variance of the incumbent's HEF-minus-float success probability, success by the 282-step cap, fixed dispatch) above 0.04?
+- Scope (review 1 issue 3): the verdict updates C-0055 only for t2_ours_para_t, x4dn3.hef vs x4dn3_raw.onnx, fixed dispatch, 282-step cap, this panel. It does not by itself qualify or disqualify float / sim as a corrective-data source: WIN opens a direct comparison of the failures each source finds; KILL removes encoder-level scene redistribution as a reason to run that comparison.
 
 ## Premises (from E-0038, checked by measurement there)
 - Float reference = x4dn3_raw.onnx, the exact input the HEF x4dn3.hef was compiled from (opt level 2, 1,536 LIBERO calibration frames); same preprocessing; cosine to the build reference 0.9999999 (p1 a).
@@ -38,36 +39,45 @@ can come from the cheaper float / sim encoder.
 | Rival (noise + common shift): equal per-scene effect, outcome flips are rollout noise | — | E[D1*D2] = mean shift^2 only (about 0 at aggregate parity) |
 
 ## Design
-- Units: 210 fresh cells = LIBERO-Plus Spatial panel tasks x 7 families x 30 (3 per base task per family where the panel allows; balanced over the 10 base tasks as clusters), at inits never used before in E-0029, E-0038 or the board panel (state the init list in the run manifest before running; no init 0, no init 40).
+- Units: a fixed panel of 210 eligible scenes (variant task, init), 30 per family, 21 per base task, frozen in `manifest/panel.json` by probe p1 before lock (inits never used in E-0029, E-0038 or the board panel; no init 0 or 40), equal weights. Every scene needs all four outcomes (HEF r1, float r1, HEF r2, float r2); missing keys and cap terminations are recorded separately; any missing outcome -> no verdict (rerun only the missing keys, same seeds).
 - Arms: HEF (x4dn3.hef on the Hailo-8L) vs float (x4dn3_raw.onnx, onnxruntime CPU on the Pi), same head t2_ours_para_t, NFE 4, E8, same server (E-0038 pi_policy_server38.py), fixed dispatch clock --dauto 0 --d 2 (isolates the encoder from its compute time; this experiment makes no timing claim).
 - Pairs: per cell 2 independent pairs r = 1, 2; pair r uses its own client seed and its own reset seed, identical across the two arms within the pair; seeds per (cell, pair) derived from seed 20261213 and written in the manifest before running. Chain order and cell order randomized (seed 20261213). One board job at a time; the 4 chains (HEF r1, float r1, HEF r2, float r2) run one after another.
 - Chain: E-0031 round-2 screening chain (GPU EGL render on gs09, persistent workers), both arms on it.
-- Stage 2 (only if WIN): the same 210 cells x 2 pairs with a HEF rebuilt with representative policy-visited calibration frames (the gates' "persists after representative calibration"), vs the same float draws; budget charged below. Not run on KILL or inconclusive.
-- Strongest simple baseline / rival: noise plus a common shift (above). Known-answer test: simulate cells with planted persistent flips (V = 0.08) and with pure noise (rate 0.05) through the scorer; it must return lower bound > 0.04 and upper bound < 0.04 respectively.
+- No stage 2 (review 1 issue 4: removed). The calibration-persistence half of the gates' open question stays open; it needs its own held-out paired comparison with a rebuild matched to the original build (1,536 frames, opt level 2) and is not part of this prereg.
+- Strongest simple baseline / rival: noise plus a common shift (above). Fixtures for the locked analyzer `code/score39.py` (built and run in probe p1, results in results/probes/p1.md, before lock): homogeneous noise (rate 0.05, V = 0) -> KILL; constant nonzero shift (every scene d = -0.2, V = 0) -> not WIN; diffuse V = 0.08 -> WIN; concentrated V = 0.08 (17 deterministic flips in one task, balanced signs) -> report its WIN rate; all-zero products -> KILL by the stated bound; (+1,-1) gives a negative product, (+1,0) zero; incomplete data -> no verdict; interval touching 0.04 -> inconclusive. Each fixture over 200 simulated panels: report WIN / KILL / inconclusive rates and interval coverage.
+- Timing check (review 1 issue 5): every execution logs request tick, applied-action tick, executed chunk length, holds, cap termination, first-chunk actions, gripper and placement events; the smoke shows identical applied-action tick schedules for HEF and float on the same scene and seed; probe p1 reads the p2 traces of the capped cases (Objec_t1947, Robot_t432, Senso_t1463) for the same fields.
 - Seeds: as above (the unit of replication is the cell, 210 cells x 2 pairs).
 
 ## Metrics
-- Primary: V_hat = mean over cells of D_i1 * D_i2, D_ir = Y_HEF,ir - Y_float,ir (binary success at the 282-step cap); 95% interval by task-cluster bootstrap (10 base tasks, 20,000 draws, seed 20261201; all four outcomes of a cell kept together).
+- Primary (review 1 issue 1, centered): V_hat = mean_i(D_i1 D_i2) - mean_i(D_i1) * mean_i(D_i2), D_ir = Y_HEF,ir - Y_float,ir (success by step 282). 95% interval (review 1 issue 2: fixed panel, not sampled tasks): bootstrap of scenes stratified by base task (21 per task resampled within task, all four outcomes of a scene together), 20,000 draws, seed 20261201, both terms recomputed per draw. The charter's task-cluster bootstrap is reported as a secondary interval (population over tasks), not the decision.
 - Secondary: rate of cells with both D nonzero, and with both nonzero and the same sign; per family and per task V_hat; aggregate HEF - float success; within-arm flip rates between pairs; for every cell with both D nonzero: step counts, first divergent decision, gripper and placement events.
 - Breakdown: family, base task.
 
 ## Decision rule (outcome -> next action)
 | Outcome | Interpretation | C-0055 | Next |
 |---|---|---|---|
-| lower 95% bound of V_hat > 0.04 | int8 deployment reshuffles solvable scenes | supported (stage 1) | stage 2 (calibrated HEF); corrective-data qualification moves to the deployed HEF |
-| upper 95% bound < 0.04 | no large persistent scene effect | refuted | keep sim / float failure mining (E-0032 practice); T-3 records that the encoder is not a source of scene-level board-sim gap |
+| lower 95% bound of V_hat > 0.04 | int8 deployment reshuffles solvable scenes on this panel | supported | scout a direct comparison of failures mined under HEF vs float; calibration persistence prereg |
+| upper 95% bound < 0.04 | no large persistent scene effect | refuted | encoder-level redistribution retired as a reason for HEF-specific failure mining; T-3 records it |
 | interval spans 0.04 | inconclusive | stays open | report; no further runs without a new reason |
-If the bootstrap is degenerate (every cell product 0), report V_hat = 0, the rule-of-three upper bound on the both-nonzero rate, and the bound V <= P(both D nonzero); the decision uses the bootstrap upper bound only if it is non-degenerate, else the analytic bound (stated here before data): V_upper = 3/210 = 0.0143 when 0 cells have both D nonzero.
+If the bootstrap is degenerate (every scene product 0), the KILL uses the bound V <= E[d^2] <= P(both D nonzero) with the rule-of-three upper bound 3/210 = 0.0143 (valid because the two pairs use independent client and reset seeds per scene, the conditional independence the smoke checks).
 
 ## Budget
-- Board: stage 1 840 executions, about 1.3 h (screening chain) plus startup; stage 2 about 0.9 h more. Cap 4 board-h in all.
+- Board: 840 executions, about 1.3 h at measured mean lengths, up to 2.75 h if all reach the cap (review 1 projection), plus startup. Cap 4 board-h.
 - GPU: gs09 GPUs for render only (2 GPUs, < 4 GPU-h). Wall: within 4 h for stage 1.
 
 ## Pseudocode
 ```
-cells = fresh_cells(seed=20261213)  # 210, manifest written first
+cells = load('manifest/panel.json')  # frozen by probe p1 before lock
 for (arm, r) in shuffled([(hef,1),(float,1),(hef,2),(float,2)]):
     run_chain(arm, cells, client_seed[cell,r], reset_seed[cell,r], dauto=0, d=2)
 D[i,r] = Y[hef,i,r] - Y[float,i,r]
-V_hat = mean(D[:,1]*D[:,2]); CI = cluster_bootstrap(task, 20000, 20261201)
+V_hat = mean(D1*D2) - mean(D1)*mean(D2); CI = stratified_bootstrap(by=task, 20000, 20261201)  # code/score39.py -> results/verdict_record.json
 ```
+
+## Review dispositions
+- Review 1 issue 1: accepted — centered estimand in Metrics; constant-shift fixture must not WIN.
+- Review 1 issue 2: accepted — fixed panel, bootstrap stratified by base task; concentrated and diffuse fixtures with WIN/KILL rates and coverage run in probe p1 before lock.
+- Review 1 issue 3: accepted — Scope line: the verdict is about encoder heterogeneity on this panel; data-source qualification needs its own comparison.
+- Review 1 issue 4: removed — stage 2 deleted.
+- Review 1 issue 5: accepted — tick and event logging, smoke shows identical applied-action schedules; p1 reads the capped p2 traces.
+- Review 1 issue 6: accepted — panel frozen in manifest/panel.json by p1 (counts by base task x family, unique keys, 840 result keys), scorer score39.py and results/verdict_record.json named, incomplete data -> no verdict.
