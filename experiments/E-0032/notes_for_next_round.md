@@ -1,0 +1,1 @@
+- 2026-12-12 20:15 prereg rev 2 (after review_1): exec_3 must follow rev 2 — locked recovery trigger (first no-lift close, rewind 20 steps, accept only successful completion), matched allocation C vs R, Plus L10 105 cells primary, feasibility probes first.

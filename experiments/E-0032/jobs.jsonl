@@ -1,1 +1,4 @@
 {"run_id": "E-0032-setup", "note": "project track; exec_1 stage S"}
+{"run_id": "E-0032-smoke1", "where": "gs09 GPU5", "gpus": 1, "gpu_ids": [5], "gpu_type": "?", "log": "/SSD/dl_imp_vla/work/E-0032/smoke1.log", "cmd": "pool.sh sm1.jobs 5 10950 1 3", "code_rev": "uncommitted", "status": "running"}
+{"run_id": "E-0032-smoke1", "event": "submitted", "host": "gs09", "pid": "docker exec -d (container dlimp)"}
+{"run_id": "E-0032-smoke1b", "event": "submitted", "host": "gs09", "note": "relaunch of smoke1 after copying pi05feat_spatial.npz"}
