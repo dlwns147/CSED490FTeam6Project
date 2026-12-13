@@ -7,3 +7,6 @@ Round 1 (11:56):
 Round 2 (12:00):
 - K1 value split resolved: Codex R2 PARK moderate, Claude R2 PARK moderate (same clearing census: f >= 6 contact-free C failures over >= 4 tasks, schedule within 12 GPU-h / 4 h) -> ADOPTED as PARK: C-0058, E-0044 feasibility.
 - K2: author repair done (method contest vs max(C', A, K1) at matched steps; label-loss mechanism read; K1 and Fh arms); re-gates running (Codex cxr, Claude clr). Last repair: adoption needs accept_if from both.
+Round 3 (12:02, last repair):
+- K2: Codex R2 REJECT moderate (accept_if empty); Claude R2 REJECT moderate with accept_if (deterministic-chunk L2 mechanism metric; stage-swapped history donor; within-task held-out split; Pi timing first). Rule: after the last repair adoption needs accept_if from both -> NOT ADOPTED; stops.
+Batch result: 1 adopted (K1 -> C-0058, E-0044), K2 not adopted.
