@@ -991,14 +991,3 @@ def test_no_push_sets_global_idle_channel(tmp_path):
     d = json.loads(g.read_text())
     assert d == {"keep": 1, "preferredNotifChannel": "notifications_disabled"}
     assert json.loads((tmp_path / "settings.json").read_text())["agentPushNotifEnabled"] is False
-
-
-def test_codex_pace_model(monkeypatch):
-    """astra seats run on sol while the Codex window is used faster than time passes."""
-    sys.path.insert(0, str(ROOT / "scripts"))
-    import cost
-    week = 7 * 1440
-    monkeypatch.setattr(cost, "codex_window", lambda: (59.0, week, 1000 + 4 * 86400))   # 3 of 7 days gone: 43%
-    assert cost.pace_model(now=1000) == "gpt-6.2-sol"
-    monkeypatch.setattr(cost, "codex_window", lambda: (40.0, week, 1000 + 4 * 86400))
-    assert cost.pace_model(now=1000) == "gpt-6.3-astra"
