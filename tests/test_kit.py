@@ -767,6 +767,8 @@ def test_scout_batch_runs_both_seats_with_stub_calls(tmp_path):
             'cx() { printf "```gaps\\ngaps:\\n- {title: a, question: q}\\n```\\n" > "$2"; echo "{\\"thread_id\\": \\"t\\"}" > "$3"; }\n'
             'cxm() { cx "$@"; }\n'
             'cxr() { cp "$(dirname "$4")/codex_1.md" "$2"; : > "$3"; }\n'
+            'cxmr() { cxr "$@"; }\n'
+            'codex() { echo "real codex called in a test" >&2; return 1; }\n'   # 12-13: an unstubbed cxmr spent real calls
             'cl() { printf "```gaps\\ngaps: []\\n```\\n" > "$2"; : > "$3"; }\n'
             'clr() { : ; }\n')
     with open(p / "scripts/kit.sh", "a") as f:
