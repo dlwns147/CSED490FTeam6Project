@@ -1055,3 +1055,17 @@ def test_lock_ok_and_followups(tmp_path, monkeypatch):
     assert any("PARK" in x for x in watch.followups())
     (b / "dispositions.md").write_text("- K1: parked; feasibility check E-0002 assigned\n")
     assert watch.followups() == []
+
+
+def test_install_hook_refuses_project_copy(tmp_path):
+    """A project's copy of install_hook.py never installs the user-level hook or the cron wake."""
+    import shutil as _sh
+    (tmp_path / "scripts").mkdir()
+    (tmp_path / "hooks").mkdir()
+    (tmp_path / "CHARTER.md").write_text("x\n")
+    _sh.copy(ROOT / "scripts" / "install_hook.py", tmp_path / "scripts" / "install_hook.py")
+    s = tmp_path / "settings.json"
+    r = subprocess.run([sys.executable, str(tmp_path / "scripts" / "install_hook.py"), "--settings", str(s), "--no-cron",
+                        "--ssh-dir", str(tmp_path / "ssh"), "--global-config", str(tmp_path / "g.json")],
+                       capture_output=True, text=True)
+    assert r.returncode == 1 and "refused" in r.stdout and not s.exists()
