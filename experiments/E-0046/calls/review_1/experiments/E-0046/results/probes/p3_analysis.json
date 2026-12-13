@@ -1,0 +1,1404 @@
+{
+ "inrun_checks": {
+  "n": 13555,
+  "all_true": true
+ },
+ "plan_landing_equals_expected_decoded_chunk": {
+  "n": 10771,
+  "all_true": true
+ },
+ "arm_dims_equal_z": {
+  "n": 10771,
+  "all_true": true
+ },
+ "unique_keys_joint_arm": {
+  "keys": 10636,
+  "distinct": 10636
+ },
+ "first_exec_diff": {
+  "cells_with_ctrl_diff": 113,
+  "cells_total": 116,
+  "all_pre_div_state_arm_equal": true,
+  "all_pre_div_chunks_equal": true,
+  "all_pre_div_keys_equal": true,
+  "arm_ctrl_diff_same_tick_as_gripper_ctrl_diff_cells": 110,
+  "arm_ctrl_diff_before_gripper_ctrl_diff_cells": [],
+  "first_state_diff_is_next_tick_after_ctrl_diff": 110,
+  "first_raw_act_diff_arm_dims_before_ctrl": [],
+  "first_ctrl_diff_vs_first_sign_diff_equal": 116,
+  "near_zero_cells": []
+ },
+ "pilot_score": {
+  "n_cells": 116,
+  "n_tasks": 10,
+  "delta": 0.04310344827586207,
+  "L": -0.018527253668763094,
+  "U": 0.1076923076923077,
+  "joint_only": 10,
+  "product_only": 5,
+  "both": 58,
+  "neither": 43,
+  "action": "EXCLUDE_LARGE"
+ },
+ "cell_paired_sd": 0.3585536495981876,
+ "cell_mean_diff": 0.04310344827586207,
+ "joint_only": 10,
+ "product_only": 5,
+ "both": 58,
+ "neither": 43,
+ "joint_comp": 0.5862068965517241,
+ "product_comp": 0.5431034482758621,
+ "by_task": {
+  "0": {
+   "cells": [
+    7,
+    27,
+    754,
+    768,
+    1175,
+    1202,
+    1585,
+    1599,
+    1949,
+    1957,
+    2256,
+    2279
+   ],
+   "joint": 9,
+   "product": 9,
+   "joint_only": 0,
+   "product_only": 0,
+   "mean_diff": 0.0
+  },
+  "1": {
+   "cells": [
+    40,
+    41,
+    431,
+    438,
+    801,
+    812,
+    1232,
+    1250,
+    1626,
+    1645,
+    1961,
+    1971,
+    2305,
+    2330
+   ],
+   "joint": 9,
+   "product": 8,
+   "joint_only": 1,
+   "product_only": 0,
+   "mean_diff": 0.07142857142857142
+  },
+  "2": {
+   "cells": [
+    91,
+    95,
+    662,
+    672,
+    1064,
+    1093,
+    1898,
+    1900,
+    1986,
+    1995,
+    2353,
+    2357
+   ],
+   "joint": 7,
+   "product": 7,
+   "joint_only": 2,
+   "product_only": 2,
+   "mean_diff": 0.0
+  },
+  "3": {
+   "cells": [
+    120,
+    121,
+    1037,
+    1050,
+    1859,
+    1875,
+    2380,
+    2387
+   ],
+   "joint": 2,
+   "product": 1,
+   "joint_only": 1,
+   "product_only": 0,
+   "mean_diff": 0.125
+  },
+  "4": {
+   "cells": [
+    577,
+    601,
+    968,
+    1008,
+    1802,
+    1803,
+    2049,
+    2051
+   ],
+   "joint": 3,
+   "product": 4,
+   "joint_only": 0,
+   "product_only": 1,
+   "mean_diff": -0.125
+  },
+  "5": {
+   "cells": [
+    297,
+    303,
+    683,
+    701,
+    1126,
+    1141,
+    1491,
+    1498,
+    2062,
+    2076,
+    2404,
+    2413
+   ],
+   "joint": 8,
+   "product": 9,
+   "joint_only": 0,
+   "product_only": 1,
+   "mean_diff": -0.08333333333333333
+  },
+  "6": {
+   "cells": [
+    183,
+    188,
+    333,
+    360,
+    1156,
+    1163,
+    1533,
+    1545,
+    2105,
+    2120
+   ],
+   "joint": 8,
+   "product": 6,
+   "joint_only": 2,
+   "product_only": 0,
+   "mean_diff": 0.2
+  },
+  "7": {
+   "cells": [
+    223,
+    232,
+    461,
+    481,
+    1263,
+    1285,
+    1693,
+    1702,
+    2135,
+    2149,
+    2438,
+    2441
+   ],
+   "joint": 5,
+   "product": 3,
+   "joint_only": 2,
+   "product_only": 0,
+   "mean_diff": 0.16666666666666666
+  },
+  "8": {
+   "cells": [
+    244,
+    251,
+    534,
+    561,
+    923,
+    937,
+    1351,
+    1353,
+    1769,
+    1791,
+    2166,
+    2193,
+    2474,
+    2483
+   ],
+   "joint": 8,
+   "product": 6,
+   "joint_only": 2,
+   "product_only": 0,
+   "mean_diff": 0.14285714285714285
+  },
+  "9": {
+   "cells": [
+    279,
+    287,
+    506,
+    513,
+    893,
+    903,
+    1297,
+    1307,
+    1711,
+    1727,
+    2231,
+    2233,
+    2508,
+    2514
+   ],
+   "joint": 9,
+   "product": 10,
+   "joint_only": 0,
+   "product_only": 1,
+   "mean_diff": -0.07142857142857142
+  }
+ },
+ "by_family": {
+  "Background Textures": {
+   "cells": 16,
+   "joint": 7,
+   "product": 7,
+   "joint_only": 1,
+   "product_only": 1,
+   "mean_diff": 0.0
+  },
+  "Camera Viewpoints": {
+   "cells": 16,
+   "joint": 2,
+   "product": 3,
+   "joint_only": 0,
+   "product_only": 1,
+   "mean_diff": -0.0625
+  },
+  "Language Instructions": {
+   "cells": 14,
+   "joint": 12,
+   "product": 12,
+   "joint_only": 0,
+   "product_only": 0,
+   "mean_diff": 0.0
+  },
+  "Light Conditions": {
+   "cells": 16,
+   "joint": 12,
+   "product": 9,
+   "joint_only": 3,
+   "product_only": 0,
+   "mean_diff": 0.1875
+  },
+  "Objects Layout": {
+   "cells": 18,
+   "joint": 11,
+   "product": 11,
+   "joint_only": 1,
+   "product_only": 1,
+   "mean_diff": 0.0
+  },
+  "Robot Initial States": {
+   "cells": 16,
+   "joint": 10,
+   "product": 9,
+   "joint_only": 3,
+   "product_only": 2,
+   "mean_diff": 0.0625
+  },
+  "Sensor Noise": {
+   "cells": 20,
+   "joint": 14,
+   "product": 12,
+   "joint_only": 2,
+   "product_only": 0,
+   "mean_diff": 0.1
+  }
+ },
+ "cells_with_ctrl_diff_by_family": {
+  "Background Textures": [
+   16,
+   16
+  ],
+  "Camera Viewpoints": [
+   16,
+   16
+  ],
+  "Language Instructions": [
+   14,
+   14
+  ],
+  "Light Conditions": [
+   16,
+   16
+  ],
+  "Objects Layout": [
+   17,
+   18
+  ],
+  "Robot Initial States": [
+   16,
+   16
+  ],
+  "Sensor Noise": [
+   18,
+   20
+  ]
+ },
+ "strata": [
+  {
+   "task": 0,
+   "family": "Background Textures",
+   "n_tf": 2,
+   "dev_cells": [
+    7,
+    27
+   ],
+   "diffs": [
+    0,
+    0
+   ],
+   "joint_only": 0,
+   "product_only": 0,
+   "zero_discordance": true,
+   "sparse": false
+  },
+  {
+   "task": 0,
+   "family": "Camera Viewpoints",
+   "n_tf": 2,
+   "dev_cells": [
+    754,
+    768
+   ],
+   "diffs": [
+    0,
+    0
+   ],
+   "joint_only": 0,
+   "product_only": 0,
+   "zero_discordance": true,
+   "sparse": false
+  },
+  {
+   "task": 0,
+   "family": "Language Instructions",
+   "n_tf": 3,
+   "dev_cells": [
+    1175,
+    1202
+   ],
+   "diffs": [
+    0,
+    0
+   ],
+   "joint_only": 0,
+   "product_only": 0,
+   "zero_discordance": true,
+   "sparse": false
+  },
+  {
+   "task": 0,
+   "family": "Light Conditions",
+   "n_tf": 1,
+   "dev_cells": [
+    2256,
+    2279
+   ],
+   "diffs": [
+    0,
+    0
+   ],
+   "joint_only": 0,
+   "product_only": 0,
+   "zero_discordance": true,
+   "sparse": false
+  },
+  {
+   "task": 0,
+   "family": "Objects Layout",
+   "n_tf": 2,
+   "dev_cells": [
+    1949,
+    1957
+   ],
+   "diffs": [
+    0,
+    0
+   ],
+   "joint_only": 0,
+   "product_only": 0,
+   "zero_discordance": true,
+   "sparse": false
+  },
+  {
+   "task": 0,
+   "family": "Sensor Noise",
+   "n_tf": 1,
+   "dev_cells": [
+    1585,
+    1599
+   ],
+   "diffs": [
+    0,
+    0
+   ],
+   "joint_only": 0,
+   "product_only": 0,
+   "zero_discordance": true,
+   "sparse": false
+  },
+  {
+   "task": 1,
+   "family": "Background Textures",
+   "n_tf": 2,
+   "dev_cells": [
+    40,
+    41
+   ],
+   "diffs": [
+    0,
+    0
+   ],
+   "joint_only": 0,
+   "product_only": 0,
+   "zero_discordance": true,
+   "sparse": false
+  },
+  {
+   "task": 1,
+   "family": "Camera Viewpoints",
+   "n_tf": 3,
+   "dev_cells": [
+    801,
+    812
+   ],
+   "diffs": [
+    0,
+    0
+   ],
+   "joint_only": 0,
+   "product_only": 0,
+   "zero_discordance": true,
+   "sparse": false
+  },
+  {
+   "task": 1,
+   "family": "Language Instructions",
+   "n_tf": 1,
+   "dev_cells": [
+    1232,
+    1250
+   ],
+   "diffs": [
+    0,
+    0
+   ],
+   "joint_only": 0,
+   "product_only": 0,
+   "zero_discordance": true,
+   "sparse": false
+  },
+  {
+   "task": 1,
+   "family": "Light Conditions",
+   "n_tf": 3,
+   "dev_cells": [
+    2305,
+    2330
+   ],
+   "diffs": [
+    1,
+    0
+   ],
+   "joint_only": 1,
+   "product_only": 0,
+   "zero_discordance": false,
+   "sparse": false
+  },
+  {
+   "task": 1,
+   "family": "Objects Layout",
+   "n_tf": 1,
+   "dev_cells": [
+    1961,
+    1971
+   ],
+   "diffs": [
+    0,
+    0
+   ],
+   "joint_only": 0,
+   "product_only": 0,
+   "zero_discordance": true,
+   "sparse": false
+  },
+  {
+   "task": 1,
+   "family": "Robot Initial States",
+   "n_tf": 2,
+   "dev_cells": [
+    431,
+    438
+   ],
+   "diffs": [
+    0,
+    0
+   ],
+   "joint_only": 0,
+   "product_only": 0,
+   "zero_discordance": true,
+   "sparse": false
+  },
+  {
+   "task": 1,
+   "family": "Sensor Noise",
+   "n_tf": 1,
+   "dev_cells": [
+    1626,
+    1645
+   ],
+   "diffs": [
+    0,
+    0
+   ],
+   "joint_only": 0,
+   "product_only": 0,
+   "zero_discordance": true,
+   "sparse": false
+  },
+  {
+   "task": 2,
+   "family": "Background Textures",
+   "n_tf": 3,
+   "dev_cells": [
+    91,
+    95
+   ],
+   "diffs": [
+    0,
+    -1
+   ],
+   "joint_only": 0,
+   "product_only": 1,
+   "zero_discordance": false,
+   "sparse": false
+  },
+  {
+   "task": 2,
+   "family": "Camera Viewpoints",
+   "n_tf": 1,
+   "dev_cells": [
+    1064,
+    1093
+   ],
+   "diffs": [
+    0,
+    0
+   ],
+   "joint_only": 0,
+   "product_only": 0,
+   "zero_discordance": true,
+   "sparse": false
+  },
+  {
+   "task": 2,
+   "family": "Light Conditions",
+   "n_tf": 4,
+   "dev_cells": [
+    2353,
+    2357
+   ],
+   "diffs": [
+    1,
+    0
+   ],
+   "joint_only": 1,
+   "product_only": 0,
+   "zero_discordance": false,
+   "sparse": false
+  },
+  {
+   "task": 2,
+   "family": "Objects Layout",
+   "n_tf": 3,
+   "dev_cells": [
+    1986,
+    1995
+   ],
+   "diffs": [
+    0,
+    0
+   ],
+   "joint_only": 0,
+   "product_only": 0,
+   "zero_discordance": true,
+   "sparse": false
+  },
+  {
+   "task": 2,
+   "family": "Robot Initial States",
+   "n_tf": 1,
+   "dev_cells": [
+    662,
+    672
+   ],
+   "diffs": [
+    -1,
+    1
+   ],
+   "joint_only": 1,
+   "product_only": 1,
+   "zero_discordance": false,
+   "sparse": false
+  },
+  {
+   "task": 2,
+   "family": "Sensor Noise",
+   "n_tf": 2,
+   "dev_cells": [
+    1898,
+    1900
+   ],
+   "diffs": [
+    0,
+    0
+   ],
+   "joint_only": 0,
+   "product_only": 0,
+   "zero_discordance": true,
+   "sparse": false
+  },
+  {
+   "task": 3,
+   "family": "Background Textures",
+   "n_tf": 3,
+   "dev_cells": [
+    120,
+    121
+   ],
+   "diffs": [
+    1,
+    0
+   ],
+   "joint_only": 1,
+   "product_only": 0,
+   "zero_discordance": false,
+   "sparse": false
+  },
+  {
+   "task": 3,
+   "family": "Camera Viewpoints",
+   "n_tf": 1,
+   "dev_cells": [
+    1037,
+    1050
+   ],
+   "diffs": [
+    0,
+    0
+   ],
+   "joint_only": 0,
+   "product_only": 0,
+   "zero_discordance": true,
+   "sparse": false
+  },
+  {
+   "task": 3,
+   "family": "Light Conditions",
+   "n_tf": 1,
+   "dev_cells": [
+    2380,
+    2387
+   ],
+   "diffs": [
+    0,
+    0
+   ],
+   "joint_only": 0,
+   "product_only": 0,
+   "zero_discordance": true,
+   "sparse": false
+  },
+  {
+   "task": 3,
+   "family": "Sensor Noise",
+   "n_tf": 2,
+   "dev_cells": [
+    1859,
+    1875
+   ],
+   "diffs": [
+    0,
+    0
+   ],
+   "joint_only": 0,
+   "product_only": 0,
+   "zero_discordance": true,
+   "sparse": false
+  },
+  {
+   "task": 4,
+   "family": "Camera Viewpoints",
+   "n_tf": 3,
+   "dev_cells": [
+    968,
+    1008
+   ],
+   "diffs": [
+    0,
+    0
+   ],
+   "joint_only": 0,
+   "product_only": 0,
+   "zero_discordance": true,
+   "sparse": false
+  },
+  {
+   "task": 4,
+   "family": "Objects Layout",
+   "n_tf": 1,
+   "dev_cells": [
+    2049,
+    2051
+   ],
+   "diffs": [
+    -1,
+    0
+   ],
+   "joint_only": 0,
+   "product_only": 1,
+   "zero_discordance": false,
+   "sparse": false
+  },
+  {
+   "task": 4,
+   "family": "Robot Initial States",
+   "n_tf": 3,
+   "dev_cells": [
+    577,
+    601
+   ],
+   "diffs": [
+    0,
+    0
+   ],
+   "joint_only": 0,
+   "product_only": 0,
+   "zero_discordance": true,
+   "sparse": false
+  },
+  {
+   "task": 4,
+   "family": "Sensor Noise",
+   "n_tf": 1,
+   "dev_cells": [
+    1802,
+    1803
+   ],
+   "diffs": [
+    0,
+    0
+   ],
+   "joint_only": 0,
+   "product_only": 0,
+   "zero_discordance": true,
+   "sparse": false
+  },
+  {
+   "task": 5,
+   "family": "Camera Viewpoints",
+   "n_tf": 1,
+   "dev_cells": [
+    683,
+    701
+   ],
+   "diffs": [
+    0,
+    -1
+   ],
+   "joint_only": 0,
+   "product_only": 1,
+   "zero_discordance": false,
+   "sparse": false
+  },
+  {
+   "task": 5,
+   "family": "Language Instructions",
+   "n_tf": 1,
+   "dev_cells": [
+    1126,
+    1141
+   ],
+   "diffs": [
+    0,
+    0
+   ],
+   "joint_only": 0,
+   "product_only": 0,
+   "zero_discordance": true,
+   "sparse": false
+  },
+  {
+   "task": 5,
+   "family": "Light Conditions",
+   "n_tf": 2,
+   "dev_cells": [
+    2404,
+    2413
+   ],
+   "diffs": [
+    0,
+    0
+   ],
+   "joint_only": 0,
+   "product_only": 0,
+   "zero_discordance": true,
+   "sparse": false
+  },
+  {
+   "task": 5,
+   "family": "Objects Layout",
+   "n_tf": 1,
+   "dev_cells": [
+    2062,
+    2076
+   ],
+   "diffs": [
+    0,
+    0
+   ],
+   "joint_only": 0,
+   "product_only": 0,
+   "zero_discordance": true,
+   "sparse": false
+  },
+  {
+   "task": 5,
+   "family": "Robot Initial States",
+   "n_tf": 2,
+   "dev_cells": [
+    297,
+    303
+   ],
+   "diffs": [
+    0,
+    0
+   ],
+   "joint_only": 0,
+   "product_only": 0,
+   "zero_discordance": true,
+   "sparse": false
+  },
+  {
+   "task": 5,
+   "family": "Sensor Noise",
+   "n_tf": 2,
+   "dev_cells": [
+    1491,
+    1498
+   ],
+   "diffs": [
+    0,
+    0
+   ],
+   "joint_only": 0,
+   "product_only": 0,
+   "zero_discordance": true,
+   "sparse": false
+  },
+  {
+   "task": 6,
+   "family": "Background Textures",
+   "n_tf": 2,
+   "dev_cells": [
+    183,
+    188
+   ],
+   "diffs": [
+    0,
+    0
+   ],
+   "joint_only": 0,
+   "product_only": 0,
+   "zero_discordance": true,
+   "sparse": false
+  },
+  {
+   "task": 6,
+   "family": "Language Instructions",
+   "n_tf": 2,
+   "dev_cells": [
+    1156,
+    1163
+   ],
+   "diffs": [
+    0,
+    0
+   ],
+   "joint_only": 0,
+   "product_only": 0,
+   "zero_discordance": true,
+   "sparse": false
+  },
+  {
+   "task": 6,
+   "family": "Objects Layout",
+   "n_tf": 2,
+   "dev_cells": [
+    2105,
+    2120
+   ],
+   "diffs": [
+    1,
+    0
+   ],
+   "joint_only": 1,
+   "product_only": 0,
+   "zero_discordance": false,
+   "sparse": false
+  },
+  {
+   "task": 6,
+   "family": "Robot Initial States",
+   "n_tf": 2,
+   "dev_cells": [
+    333,
+    360
+   ],
+   "diffs": [
+    0,
+    0
+   ],
+   "joint_only": 0,
+   "product_only": 0,
+   "zero_discordance": true,
+   "sparse": false
+  },
+  {
+   "task": 6,
+   "family": "Sensor Noise",
+   "n_tf": 2,
+   "dev_cells": [
+    1533,
+    1545
+   ],
+   "diffs": [
+    0,
+    1
+   ],
+   "joint_only": 1,
+   "product_only": 0,
+   "zero_discordance": false,
+   "sparse": false
+  },
+  {
+   "task": 7,
+   "family": "Background Textures",
+   "n_tf": 1,
+   "dev_cells": [
+    223,
+    232
+   ],
+   "diffs": [
+    0,
+    0
+   ],
+   "joint_only": 0,
+   "product_only": 0,
+   "zero_discordance": true,
+   "sparse": false
+  },
+  {
+   "task": 7,
+   "family": "Language Instructions",
+   "n_tf": 2,
+   "dev_cells": [
+    1263,
+    1285
+   ],
+   "diffs": [
+    0,
+    0
+   ],
+   "joint_only": 0,
+   "product_only": 0,
+   "zero_discordance": true,
+   "sparse": false
+  },
+  {
+   "task": 7,
+   "family": "Light Conditions",
+   "n_tf": 1,
+   "dev_cells": [
+    2438,
+    2441
+   ],
+   "diffs": [
+    0,
+    1
+   ],
+   "joint_only": 1,
+   "product_only": 0,
+   "zero_discordance": false,
+   "sparse": false
+  },
+  {
+   "task": 7,
+   "family": "Objects Layout",
+   "n_tf": 1,
+   "dev_cells": [
+    2135,
+    2149
+   ],
+   "diffs": [
+    0,
+    0
+   ],
+   "joint_only": 0,
+   "product_only": 0,
+   "zero_discordance": true,
+   "sparse": false
+  },
+  {
+   "task": 7,
+   "family": "Robot Initial States",
+   "n_tf": 1,
+   "dev_cells": [
+    461,
+    481
+   ],
+   "diffs": [
+    1,
+    0
+   ],
+   "joint_only": 1,
+   "product_only": 0,
+   "zero_discordance": false,
+   "sparse": false
+  },
+  {
+   "task": 7,
+   "family": "Sensor Noise",
+   "n_tf": 1,
+   "dev_cells": [
+    1693,
+    1702
+   ],
+   "diffs": [
+    0,
+    0
+   ],
+   "joint_only": 0,
+   "product_only": 0,
+   "zero_discordance": true,
+   "sparse": false
+  },
+  {
+   "task": 8,
+   "family": "Background Textures",
+   "n_tf": 1,
+   "dev_cells": [
+    244,
+    251
+   ],
+   "diffs": [
+    0,
+    0
+   ],
+   "joint_only": 0,
+   "product_only": 0,
+   "zero_discordance": true,
+   "sparse": false
+  },
+  {
+   "task": 8,
+   "family": "Camera Viewpoints",
+   "n_tf": 2,
+   "dev_cells": [
+    923,
+    937
+   ],
+   "diffs": [
+    0,
+    0
+   ],
+   "joint_only": 0,
+   "product_only": 0,
+   "zero_discordance": true,
+   "sparse": false
+  },
+  {
+   "task": 8,
+   "family": "Language Instructions",
+   "n_tf": 2,
+   "dev_cells": [
+    1351,
+    1353
+   ],
+   "diffs": [
+    0,
+    0
+   ],
+   "joint_only": 0,
+   "product_only": 0,
+   "zero_discordance": true,
+   "sparse": false
+  },
+  {
+   "task": 8,
+   "family": "Light Conditions",
+   "n_tf": 2,
+   "dev_cells": [
+    2474,
+    2483
+   ],
+   "diffs": [
+    0,
+    0
+   ],
+   "joint_only": 0,
+   "product_only": 0,
+   "zero_discordance": true,
+   "sparse": false
+  },
+  {
+   "task": 8,
+   "family": "Objects Layout",
+   "n_tf": 2,
+   "dev_cells": [
+    2166,
+    2193
+   ],
+   "diffs": [
+    0,
+    0
+   ],
+   "joint_only": 0,
+   "product_only": 0,
+   "zero_discordance": true,
+   "sparse": false
+  },
+  {
+   "task": 8,
+   "family": "Robot Initial States",
+   "n_tf": 1,
+   "dev_cells": [
+    534,
+    561
+   ],
+   "diffs": [
+    1,
+    0
+   ],
+   "joint_only": 1,
+   "product_only": 0,
+   "zero_discordance": false,
+   "sparse": false
+  },
+  {
+   "task": 8,
+   "family": "Sensor Noise",
+   "n_tf": 2,
+   "dev_cells": [
+    1769,
+    1791
+   ],
+   "diffs": [
+    1,
+    0
+   ],
+   "joint_only": 1,
+   "product_only": 0,
+   "zero_discordance": false,
+   "sparse": false
+  },
+  {
+   "task": 9,
+   "family": "Background Textures",
+   "n_tf": 1,
+   "dev_cells": [
+    279,
+    287
+   ],
+   "diffs": [
+    0,
+    0
+   ],
+   "joint_only": 0,
+   "product_only": 0,
+   "zero_discordance": true,
+   "sparse": false
+  },
+  {
+   "task": 9,
+   "family": "Camera Viewpoints",
+   "n_tf": 2,
+   "dev_cells": [
+    893,
+    903
+   ],
+   "diffs": [
+    0,
+    0
+   ],
+   "joint_only": 0,
+   "product_only": 0,
+   "zero_discordance": true,
+   "sparse": false
+  },
+  {
+   "task": 9,
+   "family": "Language Instructions",
+   "n_tf": 4,
+   "dev_cells": [
+    1297,
+    1307
+   ],
+   "diffs": [
+    0,
+    0
+   ],
+   "joint_only": 0,
+   "product_only": 0,
+   "zero_discordance": true,
+   "sparse": false
+  },
+  {
+   "task": 9,
+   "family": "Light Conditions",
+   "n_tf": 1,
+   "dev_cells": [
+    2508,
+    2514
+   ],
+   "diffs": [
+    0,
+    0
+   ],
+   "joint_only": 0,
+   "product_only": 0,
+   "zero_discordance": true,
+   "sparse": false
+  },
+  {
+   "task": 9,
+   "family": "Objects Layout",
+   "n_tf": 2,
+   "dev_cells": [
+    2231,
+    2233
+   ],
+   "diffs": [
+    0,
+    0
+   ],
+   "joint_only": 0,
+   "product_only": 0,
+   "zero_discordance": true,
+   "sparse": false
+  },
+  {
+   "task": 9,
+   "family": "Robot Initial States",
+   "n_tf": 3,
+   "dev_cells": [
+    506,
+    513
+   ],
+   "diffs": [
+    0,
+    -1
+   ],
+   "joint_only": 0,
+   "product_only": 1,
+   "zero_discordance": false,
+   "sparse": false
+  },
+  {
+   "task": 9,
+   "family": "Sensor Noise",
+   "n_tf": 1,
+   "dev_cells": [
+    1711,
+    1727
+   ],
+   "diffs": [
+    0,
+    0
+   ],
+   "joint_only": 0,
+   "product_only": 0,
+   "zero_discordance": true,
+   "sparse": false
+  }
+ ],
+ "task_sizes": [
+  11,
+  13,
+  14,
+  7,
+  8,
+  9,
+  10,
+  7,
+  12,
+  14
+ ],
+ "projection": {
+  "draws": 20000,
+  "seed": 20261201,
+  "ratio_mean_before_centering": 0.05354991740596895,
+  "ratio_sd": 0.04927512799868224,
+  "q025": -0.09387249805113024,
+  "q20": -0.04336645007964446,
+  "q80": 0.04020008259403105,
+  "q975": 0.10108925785176301,
+  "win_distance": 0.1372389481307747,
+  "kill_distance": 0.14128934044579405,
+  "max_distance": 0.14128934044579405,
+  "gate_15pp": true,
+  "wholly_tied": false
+ },
+ "leave_one_task_out": {
+  "0": 0.04807692307692308,
+  "1": 0.0392156862745098,
+  "2": 0.04807692307692308,
+  "3": 0.037037037037037035,
+  "4": 0.05555555555555555,
+  "5": 0.057692307692307696,
+  "6": 0.02830188679245283,
+  "7": 0.028846153846153848,
+  "8": 0.029411764705882353,
+  "9": 0.058823529411764705
+ },
+ "timing_concurrent": {
+  "head_z_ms": {
+   "median": 10.84,
+   "p95": 11.96,
+   "n": 10539
+  },
+  "head_w_ms": {
+   "median": 7.1,
+   "p95": 10.41,
+   "n": 10539
+  },
+  "encoder_ms": {
+   "median": 34.57,
+   "p95": 40.641000000000005,
+   "n": 10539
+  },
+  "note": "16 jobs shared 4 GPUs (4 per GPU): inflated vs solo"
+ },
+ "plans_per_episode": {
+  "median": 42.0,
+  "p95": 65.0,
+  "n": 232
+ },
+ "ticks_per_episode": {
+  "median": 334.5,
+  "p95": 522.0,
+  "n": 232
+ },
+ "ran_on_distinct": 1,
+ "per_episode_wall_s": null
+}

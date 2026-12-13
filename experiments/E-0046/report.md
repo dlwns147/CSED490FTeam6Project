@@ -32,3 +32,11 @@ arm (a win, a loss) with their signals -->
 - Deleted: gs09 /SSD/dl_imp_vla/work/E-0046 (14 MB, after pulling cited results; smoke jobs, 80-episode run, solo run), scratchpad smoke copies, results/probes/raw (packed into p2_raw.tar.gz, 9 MB), code/__pycache__.
 - Left on purpose: code/, results/probes/*, jobs.jsonl (audit). The p2 development namespace `dev46` keys are not reused by the scored run.
 <!-- deleted (paths, size); left on purpose (path, why) -->
+
+
+# Call p3 (probe, 2026-12-14)
+Result: `results/probes/p3.md`. 116 dev cells (2 per occupied stratum, 58 strata), 232 episodes. Joint 68/116, product 63/116, joint-only 10, product-only 5. Projection max distance 14.13 pp (WIN side 13.72, KILL side 14.13) < 15 pp; coverage, parity and budget checks pass (about 5.3 GPU-h, estimated: unstamped pool). Rests on 15 discordant pairs (14 strata nonzero).
+## Calls
+- 2026-12-14 p3: ran roster and 232 rollouts on gs09 GPUs 0-5, analysis. Files: code/{select_p3.py,gen_p3.py,analyze_p3.py,p3_cells.json,dev_cells_p3.json}, results/probes/{p3.md,p3_pairs.jsonl,p3_analysis.json,p3_analysis.out,p3_raw.tar.gz}, jobs.jsonl. No file outside experiments/E-0046.
+## Cleanup
+Deleted gs09 /SSD/dl_imp_vla/work/E-0046 and scratchpad raw copies; kept p3_raw.tar.gz (28 MB) for audit.

@@ -1,0 +1,197 @@
+{'joint': 116, 'product': 116}
+{
+ "inrun_checks": {
+  "n": 13555,
+  "all_true": true
+ },
+ "plan_landing_equals_expected_decoded_chunk": {
+  "n": 10771,
+  "all_true": true
+ },
+ "arm_dims_equal_z": {
+  "n": 10771,
+  "all_true": true
+ },
+ "unique_keys_joint_arm": {
+  "keys": 10636,
+  "distinct": 10636
+ },
+ "first_exec_diff": {
+  "cells_with_ctrl_diff": 113,
+  "cells_total": 116,
+  "all_pre_div_state_arm_equal": true,
+  "all_pre_div_chunks_equal": true,
+  "all_pre_div_keys_equal": true,
+  "arm_ctrl_diff_same_tick_as_gripper_ctrl_diff_cells": 110,
+  "arm_ctrl_diff_before_gripper_ctrl_diff_cells": [],
+  "first_state_diff_is_next_tick_after_ctrl_diff": 110,
+  "first_raw_act_diff_arm_dims_before_ctrl": [],
+  "first_ctrl_diff_vs_first_sign_diff_equal": 116,
+  "near_zero_cells": []
+ },
+ "pilot_score": {
+  "n_cells": 116,
+  "n_tasks": 10,
+  "delta": 0.04310344827586207,
+  "L": -0.018527253668763094,
+  "U": 0.1076923076923077,
+  "joint_only": 10,
+  "product_only": 5,
+  "both": 58,
+  "neither": 43,
+  "action": "EXCLUDE_LARGE"
+ },
+ "cell_paired_sd": 0.3585536495981876,
+ "cell_mean_diff": 0.04310344827586207,
+ "joint_only": 10,
+ "product_only": 5,
+ "both": 58,
+ "neither": 43,
+ "joint_comp": 0.5862068965517241,
+ "product_comp": 0.5431034482758621,
+ "by_family": {
+  "Background Textures": {
+   "cells": 16,
+   "joint": 7,
+   "product": 7,
+   "joint_only": 1,
+   "product_only": 1,
+   "mean_diff": 0.0
+  },
+  "Camera Viewpoints": {
+   "cells": 16,
+   "joint": 2,
+   "product": 3,
+   "joint_only": 0,
+   "product_only": 1,
+   "mean_diff": -0.0625
+  },
+  "Language Instructions": {
+   "cells": 14,
+   "joint": 12,
+   "product": 12,
+   "joint_only": 0,
+   "product_only": 0,
+   "mean_diff": 0.0
+  },
+  "Light Conditions": {
+   "cells": 16,
+   "joint": 12,
+   "product": 9,
+   "joint_only": 3,
+   "product_only": 0,
+   "mean_diff": 0.1875
+  },
+  "Objects Layout": {
+   "cells": 18,
+   "joint": 11,
+   "product": 11,
+   "joint_only": 1,
+   "product_only": 1,
+   "mean_diff": 0.0
+  },
+  "Robot Initial States": {
+   "cells": 16,
+   "joint": 10,
+   "product": 9,
+   "joint_only": 3,
+   "product_only": 2,
+   "mean_diff": 0.0625
+  },
+  "Sensor Noise": {
+   "cells": 20,
+   "joint": 14,
+   "product": 12,
+   "joint_only": 2,
+   "product_only": 0,
+   "mean_diff": 0.1
+  }
+ },
+ "cells_with_ctrl_diff_by_family": {
+  "Background Textures": [
+   16,
+   16
+  ],
+  "Camera Viewpoints": [
+   16,
+   16
+  ],
+  "Language Instructions": [
+   14,
+   14
+  ],
+  "Light Conditions": [
+   16,
+   16
+  ],
+  "Objects Layout": [
+   17,
+   18
+  ],
+  "Robot Initial States": [
+   16,
+   16
+  ],
+  "Sensor Noise": [
+   18,
+   20
+  ]
+ },
+ "task_sizes": [
+  11,
+  13,
+  14,
+  7,
+  8,
+  9,
+  10,
+  7,
+  12,
+  14
+ ],
+ "projection": {
+  "draws": 20000,
+  "seed": 20261201,
+  "ratio_mean_before_centering": 0.05354991740596895,
+  "ratio_sd": 0.04927512799868224,
+  "q025": -0.09387249805113024,
+  "q20": -0.04336645007964446,
+  "q80": 0.04020008259403105,
+  "q975": 0.10108925785176301,
+  "win_distance": 0.1372389481307747,
+  "kill_distance": 0.14128934044579405,
+  "max_distance": 0.14128934044579405,
+  "gate_15pp": true,
+  "wholly_tied": false
+ },
+ "timing_concurrent": {
+  "head_z_ms": {
+   "median": 10.84,
+   "p95": 11.96,
+   "n": 10539
+  },
+  "head_w_ms": {
+   "median": 7.1,
+   "p95": 10.41,
+   "n": 10539
+  },
+  "encoder_ms": {
+   "median": 34.57,
+   "p95": 40.641000000000005,
+   "n": 10539
+  },
+  "note": "16 jobs shared 4 GPUs (4 per GPU): inflated vs solo"
+ },
+ "plans_per_episode": {
+  "median": 42.0,
+  "p95": 65.0,
+  "n": 232
+ },
+ "ticks_per_episode": {
+  "median": 334.5,
+  "p95": 522.0,
+  "n": 232
+ },
+ "ran_on_distinct": 1,
+ "per_episode_wall_s": null
+}

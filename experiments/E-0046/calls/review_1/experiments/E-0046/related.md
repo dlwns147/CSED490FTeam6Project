@@ -1,0 +1,105 @@
+# Literature map: arXiv:2612.11015,arXiv:2610.32102,arXiv:2606.05737,arXiv:2610.07696,arXiv:2603.00926,W-MoE,gripper
+
+15 papers (newest 2026-12); showing 15. Ids listed here need not be searched again.
+
+- arXiv:2612.01298 (2026-12) Consecutive Action Chunks Generation for Vision-Language-Action Models
+  - result: The fixed-context analysis uses 20 independently initialized action chunks per observation and finds localized dispersion peaks near grasping and placement. Attention predicts when to invoke history-guided candidate selection.
+  - assumption: Large conditional arm-action dispersion identifies contexts where history-guided selection improves continuity.
+  - endpoint: Action dispersion along LIBERO rollouts and history-guided candidate selection.
+  - open: The effect of coupling arm motion with the gripper sequence at fixed marginal distributions.
+- arXiv:2612.16123 (2026-12) How Far Next: Interaction-Guided Adaptive Action Chunking for Vision-Language-Action Policies
+  - result: Frontier Tables 1–4 report 93.2% clean LIBERO versus 92.6% AAC and 90.9% default, with physical success 48/60 versus 47/60 AutoHorizon.
+  - assumption: Candidate disagreement, gripper feedback and wrist-view information can identify when execution should be interrupted.
+  - endpoint: Closed-loop manipulation success and query latency, including 177.5 ms versus 69.0 ms for a standard GR00T query on H100.
+  - open: Whether interaction-dependent timing alone captures the moving-target benefit of visual event-triggering at equal query cost.
+- arXiv:2612.06802 (2026-12) GRACE-VLA: Geometry-Guided Rapid and Adaptive Contact-Aware Execution for Flow-Matching Vision-Language-Action Models
+  - result: ToolHang SmolVLA at NFE 2 scores 28.25% with geometry-based routing versus 14.75% with fixed horizon, while using 36.1% fewer calls.
+  - assumption: Predicted gripper geometry can identify when a fresh observation helps near contact.
+  - endpoint: Simulated precision-task success over four seeds and inference calls.
+  - open: Whether a camera-conditioned Pi head is correcting toward the right location in the first place.
+- arXiv:2612.16579 (2026-12) REUSE: REgrasping for USE in Task-Conditioned In-Hand Manipulation
+  - result: Teacher-delivered pencil starts yield 46.7% direct-use success, 89.7% with judgment and teacher regrasp, and 75.9% with autonomous VLA execution.
+  - assumption: Grasp suitability is conditioned on the downstream use and current attachment.
+  - endpoint: Simulated dexterous tool use on three tools.
+  - open: Whether a parallel-gripper compact policy compensates across feasible first grasps.
+- arXiv:2612.11015 (2026-12) W-MoE: Predictive World-Model-Grounded Routing for Residual Flow Skill Experts
+  - result: Independent gripper head predicts binary event timing from policy context. Residual experts modify only six motion coordinates.
+  - assumption: Gripper prediction remains separate from residual routing and uses thresholded outputs.
+  - endpoint: Architecture and manipulation policy design.
+  - open: Whether conditional independence itself reduces completion when both stochastic trajectory marginals are preserved on the distilled Pi policy.
+- arXiv:2611.03103v2 (2026-11) VLALagBench: Understanding When and Why VLA Inference Latency Matters
+  - result: At 10 cm/s, adding 100 ms cut π0.5 set-down success from 71.5% to 40.5%. In Appendix E, near-static DynamicVLA release reached 73.0% with 120 ms continuous execution versus 99.5% with lazy execution. In 36 of 54 continuous-execution failures the gripper was commanded open while the can was more than 3 cm high and 20 cm from the box.
+  - assumption: Its fitted latency account uses target speed, observation staleness and pauses.
+  - endpoint: Simulated episode success and attempt-level release geometry at controlled speeds and imposed delays.
+  - open: The release fit overpredicts measured success by 20–26 pp in the low-speed 120 ms continuous regime. The origin of the premature open command is unresolved.
+- arXiv:2611.31452 (2026-11) Ground, Guide, Act (MFM-VLA)
+  - result: +14.9 pp LIBERO-PRO, +74.0 ALOHA-Sim-PRO, +3.6 RoboCasa365, +30.9 real; pi0.5 Lower/Place assistance raises PRO Task 77.7->86.9
+  - assumption: failures stem from target grounding and spatial routing; local skills usable
+  - endpoint: sim and real success with foundation-model grounding
+  - open: premature gripper opening (>8 cm from place target) is handled by a takeover rule; its frequency and cause are not reported; static targets only
+- arXiv:2611.01390 (2026-11) Same Path, Less Time: Training-Free Fast Execution of Vision-Language-Action Models under Inference Latency
+  - result: The abstract reports throughput gains of 33% for π0.5 and 104% for SmolVLA over its strongest deployable baseline on LIBERO under injected latency, with matching or improved success.
+  - assumption: Execution speed can be changed while preserving reference-path progress and maintaining nominal speed during gripper movement.
+  - endpoint: LIBERO completion and throughput with two frozen policies under injected latency.
+  - open: The reported aggregate throughput comparison does not resolve whether visual evidence causes an inappropriate gripper transition at fixed arm progress.
+- arXiv:2610.32102 (2026-10) Coupling Execution Horizon and Sampling Depth in Flow-Matching VLA Policies
+  - result: On π0 LIBERO-Long, reducing sampling depth from ten to two changed success from 81.2% to 78.5% at horizon five and from 86.9% to 90.5% at horizon twenty. Freezing noise reduced deep short-horizon success to 42.3%. Scaling input noise failed to reproduce the interaction.
+  - assumption: Solver depth regulates conditional dispersion, and the execution horizon determines whether dispersion helps recovery or produces drift.
+  - endpoint: Closed-loop LIBERO and RoboTwin success, physical manipulation and fixed-observation action-cloud geometry.
+  - open: Which dependence structure inside a sampled trajectory makes redraw diversity valuable, and whether a compact distilled policy preserves it.
+- arXiv:2610.07696 (2026-10) ESP: Energy-Score Policy for One-Step Multimodal Action Generation
+  - result: With the same action-head architecture and frozen π0.5 backbone, one-step ESP scored 91.8% average and 81.3% Long10 versus ten-step flow at 89.1% and 80.2%. Three training seeds and 2,400 rollouts per head.
+  - assumption: A strictly proper distributional score can learn multimodal action generation in a single evaluation.
+  - endpoint: Clean LIBERO closed-loop success at five executed actions per ten-action chunk, with separate A100 latency.
+  - open: Whether preserving specific cross-channel dependencies is necessary for the one-step result or transfers to a 12M Pi head.
+- arXiv:2606.05737 (2026-06) Let It Be Simple: One-Step Action Generation for VLAs
+  - result: noise-biased timestep sampling gives one-step policies comparable to multi-step on LIBERO/CALVIN/SimplerEnv
+  - assumption: rich observations constrain compact action targets (small R_v near noise)
+  - endpoint: sim success at 1 vs multi-step
+  - open: weak or aliased conditions (small students, 2-frame inputs); board latency
+- arXiv:2603.00926 (2026-03) 
+  - result: VLM routes each step to an arm-movement or a gripper-manipulation diffusion model; motivated by gripper data being scarce yet critical (search summary)
+  - assumption: arm and gripper phases benefit from separate generators selected per step
+  - endpoint: manipulation success
+  - open: no within-chunk independent arm/gripper sampling; no edge cost
+- arXiv:2602.12032 (2026-02) When would Vision-Proprioception Policies Fail in Robotic Manipulation?
+  - result: vision contributes little in sub-phases with motion transitions that need target localization; GAP (phase-guided down-scaling of the proprioception gradient) improves sim and real, one- and dual-arm, and VLA policies (abstract gives no numbers)
+  - assumption: proprioception dominates optimization because it lowers the loss faster
+  - endpoint: task success, sim + real
+  - open: no moving targets, no gripper-event timing, no small on-device student
+- arXiv:2511.11298 (2025-11) Experiences from Benchmarking VLA Models for Robotic Manipulation
+  - result: qualitative: premature or late gripper opening near receptacles, attributed to latency and perception-actuation synchronisation
+  - assumption: release errors come from timing
+  - endpoint: failure-mode taxonomy
+  - open: no intervention separating timing from visual phase cues
+- arXiv:2508.20072 (2025-08) 
+  - result: discrete diffusion action decoding with 3 translation, 3 rotation and 1 binary gripper token in one joint decoder (search summary)
+  - assumption: discrete tokens suit the gripper
+  - endpoint: LIBERO success
+  - open: arm-gripper dependence is not isolated
+
+## Searches already made
+
+- VLA asynchronous moving target grasp stale proprioception gripper closes action chunk premature closure contact latency replay state robot moving object benchmark December 2026 gripper timing -> Trajectory continuity and a fresh pre-commit observation are both credible explanations for improved success. Neither reported comparison isolates robot-pose freshness from target-pose freshness at the same chunk boundary.
+- delay sensitivity depends on task phase grasp lift manipulation policy stale observation gripper re-open drop -> phase-dependent delay failure in manipulation unstudied
+- robot manipulation dynamic action chunk gripper tip displacing object frequent chunk merging disrupts fine grasp motion LIBERO moving object inference -> The study establishes continuity as a rival explanation for a feedback-switch rescue. It does not replay identical post-lift commands while changing grasp stability.
+- robot language policy grounding target switch after motion underway physically reachable counterfactual intervention manipulation recover gripper object named moving state LIBERO noun wrong lift -> The controlled target replacements start from a fixed initial robot state. They do not certify that both named lifts remain achievable from the project's moving pre-close states.
+- action chunking frequent replanning never commits gripper release postponed receding horizon indecision moving target placement policy -> release postponement shown only on a static task; no adaptive-horizon method tested on a moving receptacle or against velocity compensation
+- arXiv December 2026 moving receptacle placement VLA premature gripper release replanning frequency -> premature opening is handled by a controller takeover rule (>8 cm from place target) with no frequency or cause reported; no post-2026-12-13 paper on moving-receptacle release
+- robot manipulation vision language action post grasp object in gripper transform regrasp placement object gripper relative pose visual occlusion recovery distillation 2026 -> REUSE leaves downstream execution to a specialist teacher and does not test a distilled placement controller across feasible grasps.
+- policy distillation grasp-conditioned placement object in gripper regrasp held grasp policy compatibility coverage corrective pick and place 2026 -> Explicit pose tracking and phase-specific recovery are established. Neither result separates grasp-transform compensation from recovery supervision in a distilled student.
+- robot manipulation post grasp recovery placement object in gripper grasp conditioned arbitrary attachment transform after:2026-12-13 -> No directly relevant result newer than the frontier refresh was verified.
+- 2026 robot imitation learning policies post grasp placement offset gripper object frame compensate grasp variation equivariance placement learned policy local frame arxiv -> Hand perturbations establish slow correction. They leave the relative contribution of carried-object and destination feedback unresolved.
+- object goal perturbations VLA causal sensitivity target vs gripper position translation equivariance LIBERO manipulation counterfactual closed loop 2026 -> No verified comparison of opposite attachment and destination displacements at the same post-drop lift.
+- VLA action denoising conditional dispersion, centroid displacement, independent action noise and gripper transition timing -> Noise-sensitive gripper timing and candidate dispersion are measured. No retrieved experiment independently redraws the complete gripper sequence while preserving both conditional trajectory marginals and scoring task completion.
+- robot imitation diffusion gripper head separate binary gripper prediction conditioned on observation arm diffusion policy LIBERO decoupled gripper -> 
+- VLA separate gripper head binary classification while arm actions from diffusion flow head decoupled gripper prediction 2026 -> 
+- robot moving receptacle set-down reversal vision language action arXiv dynamic placement latency VLALagBench 2026 December 13 14 15 target reversals gripper release -> The papers establish costs of staleness. VLALagBench Appendix E also documents premature opening with little target motion and leaves its cause unresolved.
+- December 2026 robot motion VLA premature release placement phase state aliasing gripper counterfactual arxiv December 13 2026 -> Found same-state phase interventions, explicit release verification and controller-side correction. Their reported tests leave reversal-triggered release in a compact policy unresolved.
+- site:arxiv.org VLA gripper motion coupling joint sampled arm gripper action chunks independent sampling gripper noise timing manipulation diffusion binary 2026 -> Adaptive horizon and path-preserving execution can alter continuity. Neither retrieved abstract establishes the sign of target-image influence on release with executed arm commands held fixed.
+- site:arxiv.org robot VLA action chunk noise gripper timing opening coordinated motion seed coupling sampling gripper transition 2026 -> Subskill transition prediction addresses long-chunk reliability. Its reported results leave the cause of premature release after an external event open.
+- site:arxiv.org VLA robot visual perturbation counterfactual gripper pose intervention proprioception placement reliance target position arm height role manipulation 2026 -> Visual verification, camera correction and controller correction are existing remedies. The retrieved evidence does not establish the controlled post-reversal effect.
+- imitation policy gripper release triggered by end-effector stopping proprioception shortcut causal confusion manipulation -> no paper links release timing to the end-effector's own deceleration; no tests on moving targets
+- action chunk inpainting prefix conflict sudden target direction change gripper artifact real-time chunking failure 2026 -> prefix conflict is not tied to gripper events or target reversals
+- VLA moving target placement premature gripper release direction reversal proprioception vision imbalance December 2026 -> no source covers release at a reversal; premature release is listed but not explained
+- copycat problem action history conditioning imitation learning gripper transition lag previous actions 2026 VLA chunk prefix -> copycat is about copying previous actions at transitions; none ties gripper release to the end-effector's own slowdown or to prefix conflict under target reversal
