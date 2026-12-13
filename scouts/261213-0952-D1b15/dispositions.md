@@ -8,3 +8,7 @@ Round 2 (10:06):
 - K2 Claude value re-gate: REJECT incremental ("Decision-free by derivation ... eleven pairs on starts C already completes ... fire WIN while adding 0 of C's 42 natural failures") -> value not cleared -> NOT ADOPTED (Codex value re-gate recorded when it returns).
 - K1 repaired (last repair); re-gates: Claude running, Codex after its K2 re-gate.
 - K2 Codex value re-gate:  verdict: PARK  class: moderate 
+Round 3 (10:09, K1 last repair):
+- K1: Codex R2 REJECT strong (budget: 12.6 GPU-h before Stage A, 15.4-16.8 GPU-h with Stage A continuations, > 12 cap; pool charging), accept_if empty. Claude R2 PARK moderate with accept_if (charge PAD-lite V's teacher seconds; register total from measured t; stop before Stage B if > 12). Rule: after the last repair adoption needs accept_if from both -> NOT ADOPTED.
+- Open (both): whether teacher-value targets beat teacher-action labels, teacher-filtered labels and best-of-5 teacher chunks for L10 on-policy distillation at a cost that fits 12 GPU-h.
+Batch result: 0 adopted.
