@@ -1,0 +1,3 @@
+--policy sp --ckpt t2_l10_dagger3bcall.pt --suite libero_10 --v 0 --E 8 --d 2 --mode async --nfe 4 --task 3 --eps 1 --seed 5000 --init0 0 --dev cuda:0 --trace 1 --e45 1 --out /SSD/dl_imp_vla/work/E-0045/eval/e_p3.json
+--policy sp --ckpt t2_l10_dagger3bcall.pt --suite libero_10 --v 0 --E 8 --d 2 --mode async --nfe 4 --task 72 --eps 1 --seed 5000 --init0 0 --dev cuda:0 --trace 1 --e45 1 --out /SSD/dl_imp_vla/work/E-0045/eval/e_p72.json
+--policy sp --ckpt t2_l10_dagger3bcall.pt --suite libero_10 --v 0 --E 8 --d 2 --mode async --nfe 4 --task 30 --eps 1 --seed 5000 --init0 0 --dev cuda:0 --trace 1 --e45 1 --out /SSD/dl_imp_vla/work/E-0045/eval/e_p30.json

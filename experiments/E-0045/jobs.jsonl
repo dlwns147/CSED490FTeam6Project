@@ -1,0 +1,5 @@
+{"run_id": "E-0045-p1-smoke", "where": "gs09 GPU 0", "gpus": 1, "gpu_ids": [0], "gpu_type": "RTX3090", "log": "/SSD/dl_imp_vla/work/E-0045/smoke.log", "cmd": "pool_p1.sh smoke.jobs 3 (cells 3,72,30)", "code_rev": "uncommitted", "host": "gs09", "status": "running"}
+{"event":"result","run_id": "E-0045-p1-smoke", "status": "done", "rc": 0, "start": 1797170190, "end": 1797170446}
+{"run_id": "E-0045-p1-full", "where": "gs09 GPUs 0-3", "gpus": 4, "gpu_ids": [0,1,2,3], "gpu_type": "RTX3090", "log": "/SSD/dl_imp_vla/work/E-0045/full.log", "cmd": "pool_p1.sh full.jobs 20 (105 cells)", "code_rev": "uncommitted", "host": "gs09", "status": "running"}
+{"run_id": "E-0045-p1-full", "event": "submitted", "host": "gs09", "note": "detached docker exec -d; end stamps in work/E-0045/full.log on gs09"}
+{"run_id": "E-0045-p1-full", "status": "done", "rc": 0, "start": 1797170464, "end": 1797171918}

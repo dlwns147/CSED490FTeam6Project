@@ -1,0 +1,81 @@
+{
+ "n_cells": 105,
+ "native_succ": 61,
+ "native_succ_base": 61,
+ "exposed": 61,
+ "exposed_ge3ticks": 56,
+ "by_task": {
+  "0": {
+   "cells": 11,
+   "succ": 8,
+   "exposed": 8
+  },
+  "1": {
+   "cells": 13,
+   "succ": 9,
+   "exposed": 9
+  },
+  "2": {
+   "cells": 14,
+   "succ": 13,
+   "exposed": 13
+  },
+  "3": {
+   "cells": 7,
+   "succ": 1,
+   "exposed": 1
+  },
+  "4": {
+   "cells": 8,
+   "succ": 4,
+   "exposed": 4
+  },
+  "5": {
+   "cells": 9,
+   "succ": 7,
+   "exposed": 7
+  },
+  "6": {
+   "cells": 10,
+   "succ": 8,
+   "exposed": 8
+  },
+  "7": {
+   "cells": 7,
+   "succ": 1,
+   "exposed": 1
+  },
+  "8": {
+   "cells": 12,
+   "succ": 5,
+   "exposed": 5
+  },
+  "9": {
+   "cells": 14,
+   "succ": 5,
+   "exposed": 5
+  }
+ },
+ "cp_upper_E_over_n": 0.6623832153981959,
+ "cp_upper_cells": 69.55023761681056,
+ "boot_upper_E_over_n": 0.7068965517241379,
+ "boot_upper_cells": 74.45454545454545,
+ "cp_upper_ge3": 64.7491790599127,
+ "phase_first": {
+  "approach": 19,
+  "grasp": 35,
+  "release": 3,
+  "transport": 4
+ },
+ "repro_ok_same": 105,
+ "repro_t_same": 105,
+ "repro_ninf_same": 105,
+ "ident_all": true,
+ "natdec_ne": 0,
+ "replay_checked": 315,
+ "replay_all": true,
+ "ms_native": 11.941201359250675,
+ "ms_alt": 8.142591764817677,
+ "ticks_succ": 15397,
+ "diff_ticks_succ": 665
+}
