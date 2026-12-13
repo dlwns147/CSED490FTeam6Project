@@ -5,9 +5,8 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 ## Now
 - Method in use: paraphrase-trained head t2_ours_para_t on BCall's 9.5M int8 Hailo-8L encoder (E-0029 PROMOTE; board 187/210 vs 172/210).
 - Focus G-7 (D2): dynamic tasks vs pi0.5 / TurboVLA at deployment timing. E-0033/E-0034 HOLD: speed alone does not win; our head loses on F3 placing (34/54 failures in place phase). Tracks G-5/G-6: project track gets GPUs first.
-- 08:30 E-0035 CLOSED hold: F3 +7.0 [-2,+16]; keep incumbent. Batch 13 K1 -> C-0056 -> E-0040 feasibility -> E-0041 (200-cell crossover, locked 09:35) scored 10:45, not final: KILL. pi0.5 takeover after N's first missed release +3.0 pp [-2.0, +8.5] (< 10); 121/200 eligible; restore check 242/242; c-vs-a agree 0.975; teacher-only 18 vs N-only 12. Audit_1 running (cx astra, pid 1563559). On pass: C-0056 refuted -> graveyard, close. Batch 16 (scouts/261213-1100-G7b16, D2: what happens before the first release) running pid 1564978; gs09 idle until a gated first test exists (no filler).
+- 08:30 E-0035 CLOSED hold: F3 +7.0 [-2,+16]; keep incumbent. 10:55 E-0041 CLOSED kill (C-0056 refuted): after a missed first release nobody re-places, so D2 must act at or before the first release. Batch 16 (scouts/261213-1100-G7b16, D2: why the first release follows a reversal) running pid 1564978; gs09 idle until a gated first test exists (no filler). Next: gate batch 16.
 - G-9: batch 14 closed, 0 adopted (K1 incremental: KeyStone selector; K2 superficial). Batch 15 (D1) closed, 0 adopted (K1 teacher-value targets: over 12 GPU-h cap, Codex no accept_if; K2 info-acquisition: decision-free). Goal P section heads process/frontier.md; theses T-1..T-3 match gaps G-P1/P2/P4; uncovered: low-bit head, energy, NPU/CPU split (possible T-4, user decides).
-- E-0039 (C-0055) scored, not final (audit pending): KILL. V_hat -0.014, stratified 95% [-0.033, +0.00002] (< 0.04); 840/840 keys, 0 dispatch faults; both-D-nonzero 3/210, all opposite sign; HEF 0.862/0.838 vs float 0.838/0.852; within-arm flip 0.148/0.129. Audit_1 running (cx astra).
 - Kit 463b2d9 (both models must propose: Codex stage 2 develops a lead; directives consolidated 2.3 KB; D-020 line reapplied in kit.sh). Codex window 33% of 7 d, full in ~41 h at this rate, resets 12-19 (told user 05:00).
 - Storage: /data-store1 quota 90% (ours 133 GB) -> user decides. Open decisions: Q-007 (moot: E-0032 closed), Q-002, Q-003, Q-004.
 
@@ -26,6 +25,8 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 2. E-0025 HOLD: 3 Pi repeats, Language-minus-Robot-init 0/+1/+4 (mean +1.67 [-3.50, 6.84]); Robot-init flips more (10-17% vs 3-10%).
 
 ## Recent
+- 2026-12-13 E-0039 KILL (audit pass): int8 HEF vs float encoder scene redistribution V -0.014 [-0.033,+0.00002] < 0.04 on the fixed 210-scene panel (family-level open); C-0055 refuted.
+- 2026-12-13 E-0041 KILL (audit pass): pi0.5 takeover after N's first missed F3 release +3.0 pp [-2.0,+8.5] < 10 (200 sim cells; no claim on selective recovery or board); C-0056 refuted.
 - 2026-12-13 E-0035 HOLD (audit_2 pass): student-state pi0.5 DAgger on F3 +7.0 pp [-2,+16], inconclusive sim screen; keep incumbent.
 - 2026-12-12 E-0029 PROMOTE (audit pass): board paraphrase head 187/210 vs g339 BCall 172/210, +7.14 [+2.86,+11.90]; Language +7 only resolved family; post-lift failures 33->15; now the method in use. C-0053.
 - 2026-12-12 E-0027 HOLD (audit pass): pi0.5 fails 3/8 of BCall's board Robot-init failures, solves 5 (student-side gap); teacher nominal failure 39% [14,58]; no inheritance/difficulty rule met.

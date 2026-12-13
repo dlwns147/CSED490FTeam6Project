@@ -13,6 +13,7 @@ status: done        # verdict KILL (results/verdict_record.json)
 ## Against published work
 <!-- PI, at close, from the audit's `published` lines: published vs our value, difference and tolerance,
 reproduction status; for settings that cannot be compared, the difference and the claim still open -->
+From audit_1 (pass): no published target (published: []). RoboRecover (arXiv:2609.28952) evaluates recovery from replayed deviation states, not this endogenous trigger; pi0.5 and LIBERO report no moving-receptacle takeover contrast -> not comparable. Open: selective recovery, board deployment, native pi0.5 on F3.
 
 ## Calls
 - 2026-12-13 · call 1: copied E-0040 code, wrote make_e41.py (episode index = init state so seeds are E-0035's 8000+100*task; branch-state check at the first request after restore for b and c; per-request delay log; snapshot info), score41.py (analyzer of record), job lists, launch/finalize scripts; ran fixtures, E-0040 re-score, smoke (12 cells) and the N reference run, launched the 200-cell run detached. Changed files: only under experiments/E-0041/ (code/, results/, jobs.jsonl, report.md). Nothing outside it changed; no kit, project code or shared helper edited.

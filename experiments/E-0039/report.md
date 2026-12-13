@@ -27,7 +27,7 @@ Code hash (experiments/E-0039/code, 16 hex): 20b7af09e31e445d (smoke and full ru
 - Decision cases: noise KILL; constant shift KILL (not WIN); diffuse inconclusive; concentrated WIN; all-zero KILL; planted tick mismatch and applied tick = request+3 -> "no verdict (dispatch fault)"; missing arm chain and one missing key -> "no verdict (incomplete)". All as expected.
 
 ## Against published work
-(not applicable at this stage)
+From audit_1 (pass): no published value matches this estimand. NPU Offloading of a Frozen Visual Encoder (arXiv:2608.15002): 91.44-92.89% NPU vs 93.33% GPU, training-time offloading on another NPU and policy -> not comparable (ours HEF 85.00% vs float 84.52%). Same Policy, Different Artifacts (workshop, unverified): not comparable. Claim scope: C-0055 refuted only for the fixed panel and configuration; family-level exclusion, calibration persistence and corrective-data equivalence stay open.
 
 ## Breakdown and outputs
 Result (results/verdict_record.json, verdict.json): decision **KILL**. 840/840 keys present, 0 missing, 0 duplicates, 0 dispatch faults. V_hat = -0.01395, stratified bootstrap 95% CI [-0.03259, +0.00002] (20k draws, seed 20261201); task-cluster secondary CI [-0.02807, -0.00036]. mean D1 = +0.0238, mean D2 = -0.0143. Scenes with both D nonzero: 3 of 210 (1.4%), all with opposite signs (0 same sign).

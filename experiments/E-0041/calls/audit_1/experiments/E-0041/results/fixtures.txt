@@ -1,7 +1,0 @@
-PASS 20 planted rescues, 2 per task | got WIN | expected WIN | 0.1 0.1
-PASS 20 concentrated, 10 each in 2 tasks | got inconclusive | expected inconclusive | 0.0 0.25
-PASS one missing eligible b row | got no verdict (incomplete) | expected no verdict (incomplete) |
-PASS c-vs-a agreement 72/85 with lower >= 0.10 | got no verdict (c vs a agreement 0.847 < 0.85) | expected no verdict (c vs a agreement 0.847 < 0.85) | 72/85
-PASS interval [0.08,0.10] -> inconclusive (not KILL) | got inconclusive | expected inconclusive |
-PASS interval [0.0999,0.0999999] -> KILL strict | got KILL | expected KILL |
-PASS lower exactly 0.10 -> WIN inclusive | got WIN | expected WIN |

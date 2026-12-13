@@ -54,8 +54,8 @@
 - C-0052 · hypothesized ·  · 
 - C-0053 · observed ·  · 
 - C-0054 · hypothesized ·  · 
-- C-0055 · hypothesized ·  · 
-- C-0056 · hypothesized ·  · 
+- C-0055 · refuted ·  · 
+- C-0056 · refuted ·  · 
 - G-0001 · graveyard · board stage 1: NFE1 - NFE4 -8.6 [-18.1, +1.0] on LIBERO-10 (keep NFE4); adaptive NFE withdrawn · revive_if: a timing-matched decomposition shows the delivery benefit exceeds the solver co…
 - G-0002 · graveyard · stage A: crossings come from unpredictable CPU head-time jitter (lag-1 autocorrelation -0.01); nothing to condition on · revive_if: a pre-dispatch signal predicts deadline crossings (AUC > 0.6) on held-out tasks
 - G-0003 · graveyard · no advance: Delta_2 = -4 [-14, +5] at ~13% dose; belt moves 1 cm in 2 steps vs 5.7 cm close error; failures post-pickup · revive_if: an undiluted dose on a task where target displacement during the delay dominate…
@@ -70,3 +70,5 @@
 - G-0012 · graveyard · sim gate failed / nothing usable at 7x7 · revive_if: —
 - G-0013 · graveyard · closed by the PI · revive_if: PI reopens it
 - G-0014 · graveyard · D_0 = +0.02 [-0.03, +0.08] closed-loop switch increment; readout name-dependent but behaviour unchanged; same motor loss on/off · revive_if: a target-conditioned architecture whose action path demonstrably reads the supe…
+- G-0015 · graveyard · V_hat -0.014, stratified 95% [-0.033, +0.00002] < 0.04; 3/210 scenes with both pairs nonzero, all opposite sign; zero same-sign repeats (on… · revive_if: a family-level or recalibrated HEF shows repeated same-sign disagreements on a …
+- G-0016 · graveyard · +3.0 pp [-2.0, +8.5] < +10 on 200 cells (121 eligible); teacher-only 18 vs N-only 12; task 6 carries 4 of 6 net; both arms fail to re-place… · revive_if: a selective trigger that identifies teacher-only cells prospectively, or a sett…
