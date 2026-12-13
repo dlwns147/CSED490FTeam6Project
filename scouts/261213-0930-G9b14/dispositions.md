@@ -10,3 +10,4 @@ Round 2 (09:47):
 Round 3 (09:49, K1 last repair):
 - K1: Claude R2 REJECT incremental ("the selector is KeyStone's published method ... only a choice among existing configurations survives"; power ~20% at the published 5-7 pp), accept_if empty -> NOT ADOPTED regardless of the Codex re-gate (recorded when it returns).
 Batch result: 0 adopted.
+- K1 Codex R2:  verdict: REJECT  class: incremental 
