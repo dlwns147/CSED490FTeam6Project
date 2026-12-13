@@ -2,9 +2,9 @@
 
 **In plain words**: on the moving-receptacle task (F3) our dynamic head N fails mostly after its first off-target
 release, then keeps retrying without placing. We save each episode at that moment and continue it twice: once with N
-and once with pi0.5 at its real 120.7 ms timing. If pi0.5 rescues at least 10 points of the whole panel, recovery
-control is the part worth teaching the small head; if not, teacher imitation after the miss is retired as a route to a
-10-point gain on this task, and D2 effort goes elsewhere.
+and once with pi0.5 at its real 120.7 ms timing. If pi0.5 rescues at least 10 points of the whole panel net, recovery
+control is the part worth teaching the small head (transfer needs its own experiment); if not, this unconditional
+takeover is abandoned as a D2 route, and its gross rescues are reported as headroom for other recovery methods.
 
 - Type: discriminative (simulation diagnostic; no deployment claim)
 - Target claims: C-0056 (D2)
@@ -25,6 +25,8 @@ control is the part worth teaching the small head; if not, teacher imitation aft
   group: teacher_minus_N
   direction: above
   threshold: 0.10
+  role: win
+  note: "inclusive: WIN iff the lower 95% bound >= 0.10 (score41.py is the verdict of record; score.py rows are not the decision)"
   why: "lower 95% bound >= +10 pp = pi0.5 post-miss control rescues a tenth of the panel; upper < +10 pp retires the route"
 ```
 
@@ -34,7 +36,7 @@ control is the part worth teaching the small head; if not, teacher imitation aft
 - Branch (E-0040 code, rt_eval_e40.py, unchanged): first request boundary at which the receptacle has stopped after the first lifted release, target speed < 0.02 m/s for 5 steps, no success; in-process snapshot of sim, controller, loop and RNG state.
 - Arms (review 1 issue 3): both primary suffixes start from the same restored snapshot: (b) pi0.5 from the snapshot, delay law of E-0034 (2 or 3 steps, mean 120.7 ms, applied at plan arrival), same async / hold rule; (c) N from the snapshot. (a) the uninterrupted N episode is the reconstruction check only. Cells without a branch point: b = c = a (contribute 0).
 - Branch-state check (smoke and every eligible cell): at the first request after restore, the policy inputs (images, state, instruction), simulator state (qpos, qvel, time) and scheduler state (pending / active plan indices, next request tick) equal the snapshot's for both b and c; logged per cell; any mismatch -> that cell is invalid -> no verdict until rerun.
-- Rival: post-miss states are equally hard for either controller (pi0.5's native advantage comes from reaching better states): b - a < +10 pp.
+- Rival: post-miss states are equally hard for either controller (pi0.5's native advantage comes from reaching better states): b - c < +10 pp.
 - Known-answer / sanity: re-score E-0040's 40 dev cells with score41.py (b - c run 1: 0/40); fixtures as listed under the analyzer.
 
 ## Metrics
@@ -65,3 +67,4 @@ diff = mean(Y_b - Y_c) (0 without branch); CI = task_cluster_bootstrap(20000, 20
 - Review 1 issue 2: accepted — Setting line registers E-0035's release-stopped motion contract and limits every action to it (no change of protocol).
 - Review 1 issue 3: accepted — primary contrast b - c, both from the same restored snapshot; a is the reconstruction check; per-cell branch-state check.
 - Review 1 issue 4: accepted — analyzer of record score41.py / verdict_record.json with completeness, validity precedence, inclusive WIN / strict KILL and the listed fixtures.
+- Fix check 1: issue 1 log-only -> the plain-words paragraph now states the narrowed KILL action; new conflicts -> rival uses b - c; the predictions row says inclusive and names score41.py as the verdict of record.
