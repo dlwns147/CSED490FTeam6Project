@@ -1,0 +1,250 @@
+# Literature map: grasp, placement, precision, object pose, initial state, contact
+
+43 papers (newest 2026-12); showing 40. Ids listed here need not be searched again.
+
+- arXiv:2612.01298 (2026-12) Consecutive Action Chunks Generation for Vision-Language-Action Models
+  - result: The fixed-context analysis uses 20 independently initialized action chunks per observation and finds localized dispersion peaks near grasping and placement. Attention predicts when to invoke history-guided candidate selection.
+  - assumption: Large conditional arm-action dispersion identifies contexts where history-guided selection improves continuity.
+  - endpoint: Action dispersion along LIBERO rollouts and history-guided candidate selection.
+  - open: The effect of coupling arm motion with the gripper sequence at fixed marginal distributions.
+- arXiv:2612.03212 (2026-12) Not Where You Think: Which Steps Matter to Robot Policies
+  - result: In LIBERO-Spatial, matching realized hand displacements gave a pooled success cost of 17.6 pp at approach and 17.6 pp at release. For π0.5, release cost 6.4 pp more than approach in that pooled comparison.
+  - assumption: The cost of a push depends on the phase and on how much it actually displaces the hand before replanning.
+  - endpoint: Paired closed-loop success from saved simulation states with brief horizontal hand pushes.
+  - open: Supports controlled branching before release. Its push experiments do not identify what prompts an open command when the placement target reverses.
+- arXiv:2612.06802 (2026-12) GRACE-VLA: Geometry-Guided Rapid and Adaptive Contact-Aware Execution for Flow-Matching Vision-Language-Action Models
+  - result: 98.25% clean LIBERO with 5.52× inference-time speedup
+  - assumption: Geometry-conditioned routing and denoising reduction
+  - endpoint: Success and reported inference seconds per episode
+  - open: Moving targets and closed-loop Pi timing
+- arXiv:2612.09961 (2026-12) Between Policy and Controller: Post-Training Position Correction for a Frozen VLA
+  - result: Abstract reports 195/300 to 215/300 successes, paired +6.67 pp [4.33,9.33].
+  - assumption: Previous commanded versus realized motion provides useful corrective information.
+  - endpoint: Three LIBERO-Spatial bowl-placement tasks with frozen SmolVLA and a low-gain controller.
+  - open: Transfer to normal controller gains and persistent post-drop placement errors.
+- arXiv:2612.08215 (2026-12) From a Few Demos to the Whole Table: Active Noise Maps for Spatial Generalization of VLA Policies
+  - result: AIMS-VLA: noise tickets steer a frozen π0.5 toward a good interaction state; a Gaussian-process reachability map picks base policy or ticket per placement; +56.00 pp full-task success in simulation and +52.22 pp on a real robot
+  - assumption: placement shifts mainly break the early approach phase and are fixable by steering plus fewer than six new demos per task
+  - endpoint: full-task success on dense LIBERO placement grids and a real disassembly task
+  - open: receptacle or goal displacement, small distilled students, per-step intervention cost
+- arXiv:2612.16579 (2026-12) REUSE: REgrasping for USE in Task-Conditioned In-Hand Manipulation
+  - result: Pencil-use success was 46.7% with direct use, 89.7% with two-view judgment and teacher regrasp, and 75.9% when the VLA judged and regrasped.
+  - assumption: A teacher delivers the initial grasp and executes downstream use.
+  - endpoint: Functional task success on 698 simulated pencil starts in Table 1.
+  - open: Whether a compact downstream policy adapts to a stable grasp whose geometry differs from its training grasps.
+- arXiv:2612.13613 (2026-12) VLA-HIL: Hardware-Aware Closed-Loop Evaluation of VLA Policies on Embedded Platforms
+  - result: Orin NX 47% grasping and 10% pushing vs RTX 5090 67% and 45%
+  - assumption: Matched SmolVLA checkpoint and Isaac Sim starts
+  - endpoint: 100 episodes/task/platform; ms/query and successful-episode J
+  - open: Physical trial parity; timing mechanism under DVFS
+- arXiv:2612.08038 (2026-12) LAGEN: Are Vision-Language Agents Latency Aware?
+  - result: Temporal replay reduced normalized mean absolute error against hardware-timed performance from 8.93 to 3.81 points versus fixed-mean replay.
+  - assumption: Worker timing distributions and transitions between normal and slow periods capture the relevant deployment timing structure.
+  - endpoint: Hardware-timed return replay across five GPU types, three tasks and two models.
+  - open: Whether the same sequence of slow calls has a different cost when it falls at a contact or target reversal.
+- arXiv:2612.01383 (2026-12) CUE-VLA: Adaptive Reuse and Grounded Refinement for Efficient and Reliable Manipulation
+  - result: The 0.437B model adds 2.96M trainable parameters, preserves 30/30 original LIBERO-Object completions and reaches 26/30 switched-target completions versus 0/30 for TurboVLA.
+  - assumption: Explicit referent binding, geometric plans and short history supply sufficient information for bounded action corrections.
+  - endpoint: Matched instruction-switch completion and first reliable grasp on 30 LIBERO-Object scenes.
+  - open: Target-switch performance under the smaller Pi budget when target evidence is initially occluded.
+- arXiv:2612.03777 (2026-12) Where Should VLA Policies Take Over? Learning Capability Regions for Handoff State Selection
+  - result: Capability-guided handoff achieved 86.2%, 55.0%, and 37.0% full-task success for π0.5, OpenVLA-OFT, and GR00T N1.7, respectively, above fixed-center handoff and pure VLA execution.
+  - assumption: Grasp outcomes from verified arrival poses reveal where the downstream policy can take over reliably.
+  - endpoint: Grasp and executed full-task success across ten fixed LIBERO-Object swap scenes.
+  - open: Grasp-supervised pose ranking does not identify the cause of failure when both handoff arms start at the same pose with a prior goal already satisfied.
+- doi:10.3390/robotics15110228 (2026-11) Multilevel Evaluation of Reactive Velocity Control for Moving Targets in Conveyor-Based Construction and Demolition Waste Sorting
+  - result: Acquisition requires three geometric contacts. Mean grip durations range from 0.14 to 0.29 s under a 1.0 s maximum. The acquired object remains kinematically attached until release.
+  - assumption: Geometric acquisition and rigid attachment approximate successful transport.
+  - endpoint: Conveyor acquisition and bin recovery in Unity simulation.
+  - open: Transport stability under free contact dynamics and moving-destination retention.
+- arXiv:2611.41679 (2026-11) Adapting Vision-Language-Action Policies to Moving Objects with Kinematic Residuals (KRA)
+  - result: constant-acceleration displacement forecast subtracted from chunk targets, then fine-tuned on the residuals; velocity-conditioned DynamicVLA 25.9 -> 30.8% avg on low-clutter Dynamic Object Manipulation; gains on three other backbones (abstract, no numbers)
+  - assumption: object velocity is observable (headline uses simulator-state velocity); target motion is near constant-acceleration
+  - endpoint: sim success on moving-object manipulation
+  - open: privileged velocity; no failure counts by phase; per the search snippet a constant-velocity variant grasps but misses placement
+  - contradicts: arXiv:2611.03103 (latency as the main cause)
+- arXiv:2611.07272 (2026-11) VREgo
+  - result: cube placement 67/74/60 of 100 (PICO, 3 seeds); stacking both-placements 2/100 → 93.8% after adapted trajectories + task-specific execution rules; replanning deferred release beyond 8 executed steps
+  - assumption: static scene; rules use simulator object positions
+  - endpoint: sim placement criteria
+  - open: release postponement on moving targets; a rule without privileged state
+- arXiv:2611.27011 (2026-11) FoRe: A Force-Guided Framework for Autonomous Grasp Recovery in Vision-Language-Action Models
+  - result: Abstract reports absolute LIBERO-SUCTION gains of 18.4% and 6.5% for VLA-Adapter and π0.5, and real-world gains of 25.0% and 21.7%.
+  - assumption: Force feedback can distinguish unsuccessful grasps from legitimate stage progression.
+  - endpoint: Grasp recovery on LIBERO-SUCTION, LIBERO and hardware.
+  - open: Persistent placement failure after a successful retry.
+- arXiv:2609.05178 (2026-11) LIBERO-RECOVER: Beyond Task Success Towards Failure Recovery in Robotic Manipulation Models
+  - result: The v4 results report temporal context raising OpenVLA-OFT recovery from 20.8% to 26.8% and GR00T N1.5 from 17.8% to 18.9%.
+  - assumption: Prior observations help identify deviations from the intended task state.
+  - endpoint: Original-task completion from reconstructed LIBERO failure states.
+  - open: Whether recovery context helps because it reveals the changed grasp or provides a broader reference for what failed.
+  - contradicts: arXiv:2610.25376 (teacher-state coverage as sufficient for recovery)
+- arXiv:2611.04226 (2026-11) DiMuRe: Diagnosis-Guided Multilevel Recovery for Robotic Task Execution
+  - result: Local recovery improved success from 58.68% to 77.65% under the same physical-step allowance.
+  - assumption: The agent can reuse a task program and invoke predefined recovery skills using phase-specific checks.
+  - endpoint: Complete-task success over 801 scheduled disturbed Encore development cases.
+  - open: Whether a verified re-grasp leaves a geometry-specific placement deficit in an end-to-end student.
+- arXiv:2605.24011 (2026-11) ActQuant: Sub-4-bit Action-Guided Backbone Weight-Only Quantization for Vision-Language-Action Models
+  - result: π0.5 85.7% vs QVLA 79.2% at 2.5 backbone bits/weight
+  - assumption: Mixed-precision backbone, higher-precision projector and head
+  - endpoint: Clean LIBERO and physical UR3 success; separate per-token Mac timing
+  - open: Pi end-to-end speed and head quantization
+- arXiv:2611.30178 (2026-11) Quantizing in the Loop: Drift-Aware Ultra-Low-Bit Vision-Language-Action Models
+  - result: Two-bit π0.5 reached 74.9% on LIBERO-Plus versus 76.5% full precision and 72.6% with QTIP. Closed-loop calibration alone reached 73.4%.
+  - assumption: Calibration on quantized rollouts and teacher readout alignment address distinct errors.
+  - endpoint: LIBERO-Plus success with all 414 π0.5 linear layers quantized, supplemented by physical robot trials.
+  - open: Whether comparable remedies preserve success and reduce energy for a compact, separately hosted Pi action head.
+- arXiv:2611.25614 (2026-11) Don't Lose the Future: Latent-Aware 4-Bit Quantization of World Action Models
+  - result: keeps interface layers (0.01% of weights) in BF16 and timestep-conditioning layers as exact per-step tables (snippet)
+  - assumption: the timestep path is precision-critical
+  - endpoint: WAM success at 4 bits
+  - open: no test of why the timestep path is critical
+- arXiv:2610.24579 (2026-10) LIBERO-Dynamic
+  - result: π0.5 dynamic 57.8 (speed-0 96.9); same-checkpoint async 48.4 / sync 43.1 / RTC 37.8; VLASH 55.4 (other checkpoint); fine-tuned π0.5 69.3 mixed
+  - assumption: simulated clock with calibrated per-model latency (RTX 5090); three trajectory families; contact-friction motion
+  - endpoint: success rate over 1,800 episodes per config; retention vs speed-0
+  - open: deployment-time latency fluctuation and unpredictable motion not covered; small physical study only
+  - contradicts: RTC as a strong async default (37.8 < async 48.4)
+- OpenHorizon:async-chunking-edge-cpus (2026-10) When Does Asynchronous Action Chunking Help? Latency, Precision and Stalls for VLAs on Edge CPUs
+  - result: At 0.64 chunk delay, 4/30 async vs 14/30 sync
+  - assumption: Delay injected in task experiment
+  - endpoint: Paired Spatial task success and stall fraction
+  - open: Task success measured separately from Pi timing
+  - contradicts: Fewer stalls imply higher success.
+- arXiv:2610.05745 (2026-10) PIVOT-Q: Think Before You Distill
+  - result: GR00T-N1.5+QuantVLA on Plus: avg 66.43 quantized → 75.65 PIVOT-Q (20% states) vs 74.05 FSD all-states. Init 35.00 → 36.25 vs FSD 39.17 (original 40.83). Ties FSD on π0.5 (93.27)
+  - assumption: full-precision self is the teacher; vulnerable states found by teacher-student discrepancy
+  - endpoint: Plus per-category success, quantized large VLAs, sim
+  - open: recovery and evaluation share perturbation configs (no held-out); Init not recovered
+- MERL:TR2026-146 (2026-10) DYNAMIT: Dynamic Zero-Shot Manipulation via Instruction-Grounded Visual Tracking and Interception in Industrial Conveyor Environments
+  - result: Indexed Table II passage reports 0.667 moving-receptacle task success and 0.836 Q-score versus CaP at 0.093 and 0.431.
+  - assumption: Visual tracking and velocity-informed interception support moving-destination placement.
+  - endpoint: Placement of three static objects into distinct moving receptacles.
+  - open: Independent terminal velocity intervention at fixed placement geometry. Evidence limited to indexed PDF passages because direct retrieval failed.
+- arXiv:2609.22587 (2026-09) React When You Need To: Event-Triggered Asynchronous Inference for VLA Policies
+  - result: Physical displaced-plate placement reached 85% with event-triggered inference, 60% with the best fixed gap and 40% with RTC, over 20 trials per arm. In the illustrated trial, an update redirected the hand after a plate displacement.
+  - assumption: A detected change can trigger a new plan soon enough to improve placement.
+  - endpoint: Placement of a pregrasped object onto an operator-displaced plate.
+  - open: The reported comparison does not independently manipulate the evidence for release and the freshness of the target observation.
+- arXiv:2609.19946 (2026-09) Execution-Aware Pre-Execution Ranking for Grasp-Conditioned Robotic Placement
+  - result: For the designated checkpoint, joint ranking raised top-1 success from 72.84% to 85.78% against full-pool cuMotion.
+  - assumption: The ranker receives grasp-placement candidates and explicit pose and geometry descriptors.
+  - endpoint: Top-1 placement success on covered held-out scene groups.
+  - open: Whether a policy fails even when a grasp admits a feasible placement trajectory.
+- arXiv:2609.24433 (2026-09) FoldQuantVLA: Native Low-Bit Quantization of Vision-Language-Action Models via Consistent Folding
+  - result: Selective INT8 increased GR00T N1.7 physical success from 80.0% to 92.5% over 80 trials per configuration, adding 1 ms to the reported Orin latency.
+  - assumption: Consistent folding enables native W4A4, with selective precision retained where action fidelity warrants it.
+  - endpoint: Physical success and native observation-to-action timing on Orin, plus simulator comparisons.
+  - open: A same-board comparison on Cortex-A76 with a compact action expert and whole-chain energy.
+- MERL TR2026-146 (2026-09) DYNAMIT: Dynamic Zero-Shot Manipulation via Instruction-Grounded Visual Tracking and Interception in Industrial Conveyor Environments
+  - result: Moving-receptacle full-task success was 50/75, versus 7/75 for the strongest reported baseline, CaP. At 12.5 cm/s it reached 23/25.
+  - assumption: Tracked RGB-D motion and arm travel time yield a feasible placement interception that can be updated until release.
+  - endpoint: Three correct placements per simulated episode, at three conveyor speeds, with 25 matched starts per speed.
+  - open: Continuous belt motion and an explicit execution controller leave unexpected reversals and the Pi cost boundary untested.
+- arXiv:2608.15002 (2026-08) NPU Offloading of a Frozen Visual Encoder for Robot Policy Training
+  - result: A8W8 NPU encoder: sim ALOHA transfer 91.4-92.9% vs 93.3% GPU; training energy -27.9% per sample, +37.7% time
+  - assumption: frozen 28.8M encoder; same NPU precision in training and eval
+  - endpoint: AlohaTransferCube-v0 success; per-sample training energy (J) and time (ms)
+  - open: confounded factors; board power only; compiler cannot emit per-layer K/V; no real robot, no inference latency
+- arXiv:2608.26645 (2026-08) FLARE: A Failure-Aware Framework for Autonomous Correction and Recovery in Visual-Language Robotic Manipulation
+  - result: Retry and reset reach 84.0% versus 72.2% for π0.5 across nine RoboMimic tasks, 50 trials per task.
+  - assumption: Unfamiliar robot configurations can be handled by retry while invalid scene states require reset.
+  - endpoint: Closed-loop task success in contact-rich manipulation.
+  - open: Whether a re-grasp yields a physically valid state that still requires a different wrist trajectory because the object is held differently.
+- arXiv:2607.16506 (2026-07) Foresight Residual RL for Long-Horizon Robot Manipulation with Vision-Language-Action Models
+  - result: Constant-reward residual RL raised isolated insertion from 45.7% to 92.2%. Full-task success reached 54.5% versus 54.9% for end-to-end π0, and the reported downstream score at the grasp terminal fell from 0.64 to 0.32.
+  - assumption: Repeated continuations from a saved successful terminal state estimate handoff quality for the downstream policy used to label it.
+  - endpoint: Isolated skill success and executed completion of a multi-stage assembly task.
+  - open: Whether a teacher's and student's continuation values select different demonstrations, and whether that choice survives distillation into a single fixed-cost head.
+- arXiv:2606.02277 (2026-06) RoboSemanticBench
+  - result: policies grasp some candidate but the correct one at near-random rates once grasp success is controlled for
+  - endpoint: correct-object grasp vs any grasp
+  - open: cause; small policies
+- arXiv:2606.16458 (2026-06) RHO
+  - result: coding-agent manipulation; Molmo/SAM localise relocated targets with high confidence; failures from a fixed grasp schedule
+  - assumption: off-board agent
+  - endpoint: LIBERO-PRO
+  - open: out of scope (off-board); informs the reach-vs-success gap
+- arXiv:2606.11408 (2026-06) Dynamic Execution Horizon Prediction (DEHP)
+  - result: RL-trained branch predicts how many actions to execute; 'large margin' gains (no numbers in the abstract)
+  - assumption: frozen chunk policy; online RL
+  - endpoint: high-precision / long-horizon success
+  - open: moving targets; release events
+- arXiv:2604.11572 (2026-04) DA-PTQ
+  - result: claims quantization perturbations at the VL-to-action interface amplify over closed-loop rollouts into kinematic drift; motion-error-driven mixed precision; no numbers in abstract
+  - assumption: drift is systematic, not chaotic
+  - endpoint: unstated in abstract
+  - open: calibration-set sensitivity; NPU deployment; measurement of amplification
+- arXiv:2603.16218 (2026-03) (velocity feedforward for VLAs)
+  - result: adds finite-difference / B-spline velocity feedforward to the low-level controller, no retraining; argues position-only feedback has built-in lag
+  - assumption: velocity from consecutive policy predictions, not from the scene
+  - endpoint: dynamic tracking and contact safety
+  - open: target (scene) velocity, moving-object tasks
+- arXiv:2603.20659 (2026-03) StageCraft: Execution Aware Mitigation of Distractor and Obstruction Failures in VLA Models
+  - result: The authors report a 40-percentage-point absolute improvement across three physical task domains through VLM-directed initial scene manipulation.
+  - assumption: Rollout videos and outcomes reveal which environmental impediments to remove before execution.
+  - endpoint: Executed manipulation success in three real-world domains and RLBench simulation.
+  - open: Whether a completed placement that must remain physically intact can be corrected through its visual representation alone.
+- arXiv:2602.06556 (2026-02) LIBERO-X
+  - result: graded robustness levels; the third level swaps target and placement locations (numbers not read)
+  - assumption: topology swaps break learned spatial associations
+  - endpoint: sim success
+  - open: no dynamic or small-student results seen
+- arXiv:2510.03827 (2025-10) LIBERO-PRO
+  - result: position and task perturbations collapse LIBERO policies (π0 reported at 0.00 on position vs 90.5 on object perturbation in a follow-up); trajectories stay nearly unchanged when the target is changed or removed
+  - assumption: initial-position swaps probe memorization
+  - endpoint: sim success on LIBERO suites
+  - open: goal-receptacle displacement during the episode; whether failures follow position or history
+- arXiv:2503.05189 (2025-03) Persistent Object Gaussian Splat (POGS) for Tracking Human and Robot Manipulation of Irregularly Shaped Objects
+  - result: Recovered from 80% of in-grasp tool perturbations up to 30 degrees.
+  - assumption: Initial multiview scene capture and subsequent stereo pose tracking.
+  - endpoint: Physical tool-pose recovery following in-grasp perturbations.
+  - open: Whether equivalent compensation is learned by a compact RGB policy through recovery distillation.
+- arXiv:2408.00178 (2024-07) Adapting Skills to Novel Grasps: A Self-Supervised Approach
+  - result: Reports 28.5% higher average success than the strongest baseline across a study of 1,360 physical evaluations.
+  - assumption: The object stays rigidly grasped and the skill can be retargeted by estimating a corrective transform.
+  - endpoint: Physical execution of learned manipulation skills with novel deployment grasps.
+  - open: Whether changed grasps account for deployment-timed re-placement failures and can be corrected within the Pi budget.
+
+## Searches already made
+
+- site:github.com/Lifelong-Robot-Learning/LIBERO On top check_contact check_ontop predicates.py object_states.py -> The upstream object-on-object predicate has no duration requirement. The project's F3 scorer, custom object classes and success polling frequency remain unverified.
+- VLALagBench v2 set-down attempt contact hit task completes during contact -> The attempt definition does not establish an independent post-contact retention endpoint or a position-controlled velocity effect.
+- site:arxiv.org VLA placing object on moving surface relative velocity slip contact set down post release after:2026-12-12 -> No newer primary result resolving this contrast surfaced.
+- action chunking frequent replanning never commits gripper release postponed receding horizon indecision moving target placement policy -> release postponement shown only on a static task; no adaptive-horizon method tested on a moving receptacle or against velocity compensation
+- VLA moving target placement failure single-frame velocity history frames dynamic manipulation 2026 -> no study isolates placement-phase failures against single-frame vs velocity / foresight input under the same conditions; KRA headline uses privileged sim velocity
+- privileged future observation oracle ablation moving target lag compensation visuomotor policy placement moving receptacle forecast vs replanning rate 2026 -> no oracle-future-observation test on a moving receptacle; no separation of tracking lag from latency
+- after:2026-12-12 VLA moving receptacle robot recovery regrasp chunk asynchronous distillation -> No newer directly relevant result surfaced. The energy study predates the frontier refresh.
+- VLA LIBERO "placement" position bias shortcut target location spatial priors 2026 arxiv -> Controller tracking and approach reachability are credible alternatives. The reported interventions do not isolate static destination location after a moving-target miss.
+- VLA "recovery" regrasp grasp pose in hand object placement policy 2026 manipulation after drop -> FoRe addresses failed grasp detection and inappropriate transport. Here 48/49 failing episodes already re-grasp.
+- "VLA" robot manipulation placement goal position intervention target relocation post grasp spatial bias fixed goal LIBERO placement destination generalization -> Spatial interventions and rollback already address related failures. Neither separates destination support from recovery supervision in the proposed contrast.
+- after:2026-12-12 robot manipulation VLA state restoration recovery target placement policy branching -> ADAPT already compares corrective actions from identical restored states. No newer directly decisive result was verified.
+- robot policy drops object regrasp recovery fails to place after failed placement small policy distillation 2026 arXiv -> no study separates receptacle-position novelty from post-drop state coverage or phase memory as the cause of failed re-placement
+- arXiv December 2026 moving receptacle placement VLA premature gripper release replanning frequency -> premature opening is handled by a controller takeover rule (>8 cm from place target) with no frequency or cause reported; no post-2026-12-13 paper on moving-receptacle release
+- LIBERO-Spatial plate position fixed across tasks policy memorizes placement location ... LIBERO-PRO position perturbation place target -> no source states whether the place target is fixed in LIBERO-Spatial or tests place-location memorization separately from pick
+- robot manipulation vision language action post grasp object in gripper transform regrasp placement object gripper relative pose visual occlusion recovery distillation 2026 -> REUSE leaves downstream execution to a specialist teacher and does not test a distilled placement controller across feasible grasps.
+- site:arxiv.org visuomotor robot placement causal intervention grasp choice downstream placement success transport object frame 2026 task oriented grasp -> Candidate ranking shows that grasp affects execution feasibility. It does not isolate a learned controller's response among feasible grasps.
+- policy distillation grasp-conditioned placement object in gripper regrasp held grasp policy compatibility coverage corrective pick and place 2026 -> Explicit pose tracking and phase-specific recovery are established. Neither result separates grasp-transform compensation from recovery supervision in a distilled student.
+- robot manipulation post grasp recovery placement object in gripper grasp conditioned arbitrary attachment transform after:2026-12-13 -> No directly relevant result newer than the frontier refresh was verified.
+- 2026 robot imitation learning policies post grasp placement offset gripper object frame compensate grasp variation equivariance placement learned policy local frame arxiv -> Hand perturbations establish slow correction. They leave the relative contribution of carried-object and destination feedback unresolved.
+- 2026 LIBERO Spatial placement bowl plate success on predicate repeated fails after grasp inside on top robosuite contact stable placement -> The upstream issue raises a scoring concern. Its applicability to the project's modified F3 environment is unverified.
+- object in hand placement 2026 robot visuomotor policy grasp variation grasp-aware end effector object-centric control transport error policy compensation object pose goal -> No verified study resolving teacher-to-student transfer of attachment feedback on these units.
+- robot manipulation recovery regrasp placing same object failed placement recrossing phase progress state ambiguity action history recovery behavior cloning 2026 arxiv corrective policy -> Neither crosses wrist approach with object-in-gripper pose during a retry after the target stops.
+- robot learning adapting skills novel grasps object pose transform self supervised Johns grasp pose placing arxiv -> Already establishes a rigid-transform remedy for learned skills under novel grasps. It leaves open whether the transform explains repeated failures in deployment-timed moving-target policies.
+- arxiv robotic placement "grasp transform" "policy" grasped object place learned 2026 "closed-loop" after:2026-12-13 -> No verified result newer than the frontier refresh resolved the grasp-versus-timing comparison.
+- robot manipulation causal decomposition policy switching prefix suffix VLA reset states handoff failures cross-play recovery after grasp 2026 arxiv -> The surfaced accounts concern changed instructions or recovery interventions in history-conditioned models. Neither search result established the proposed endogenous first-miss comparison.
+- LIBERO-PRO policies memorize trajectories ignore object position perturbation placement target -> position-memorization tests use initial-position swaps, never a goal receptacle displaced mid-episode then static
+- imitation policy retry loop after failed placement goal position out of training distribution memorized goal location visuomotor 2026 -> none separates a goal position outside the training data from a post-failure start state as the cause of failed retries
+- robot VLA LIBERO placement mirror displacement undershoot gain spatial generalization goal receptacle symmetric offsets dec 2026 -> 
+- Pi 5 Hailo VLA deadline misses, temporal latency replay, contact phase and moving-target success -> Temporal replay preserves bursts and the speed-scaling model includes mean observation age and idle time. The reported experiments leave open whether relocating the same burst relative to a task event changes success.
+- VLA action denoising conditional dispersion, centroid displacement, independent action noise and gripper transition timing -> Noise-sensitive gripper timing and candidate dispersion are measured. No retrieved experiment independently redraws the complete gripper sequence while preserving both conditional trajectory marginals and scoring task completion.
+- Exogenous target reversal, observation forecasting, action handoff continuity and robot placement under asynchronous inference -> Forecasting, continuity and live velocity correction each provide a plausible alternative explanation of a reversal-aligned timing effect.
+- robot moving receptacle set-down reversal vision language action arXiv dynamic placement latency VLALagBench 2026 December 13 14 15 target reversals gripper release -> The papers establish costs of staleness. VLALagBench Appendix E also documents premature opening with little target motion and leaves its cause unresolved.
+- robot moving target release false alignment relative velocity displacement phase causality arxiv dynamic robot manipulation phase moving receptacle DYNAMIT TEMPO Aegis VLA -> Phase history and interception are established alternatives. The retrieved passages leave the cause of first release after a reversal open.
+- December 2026 robot motion VLA premature release placement phase state aliasing gripper counterfactual arxiv December 13 2026 -> Found same-state phase interventions, explicit release verification and controller-side correction. Their reported tests leave reversal-triggered release in a compact policy unresolved.
+- site:arxiv.org after:2026-12-13 robot VLA dynamic moving target placement release interception temporal reversal December 2026 -> No returned paper dated after the frontier refresh addressed the comparison.
+- site:arxiv.org dynamic VLA direction reversal moving object changes direction counterfactual motion reversal robot action chunking displacement reactive policy LIBERO-MAX -> Cadence and displacement compensation are established comparisons. The controlled contribution of post-reversal imagery to an executed opening remains unresolved.
+- site:arxiv.org VLA robot visual perturbation counterfactual gripper pose intervention proprioception placement reliance target position arm height role manipulation 2026 -> Visual verification, camera correction and controller correction are existing remedies. The retrieved evidence does not establish the controlled post-reversal effect.
+- VLA moving target placement premature gripper release direction reversal proprioception vision imbalance December 2026 -> no source covers release at a reversal; premature release is listed but not explained
+- 2026 December VLA manipulation visual distractors colliders ghost rendering counterfactual masking skill seam object shift BOSS VLA occlusion robot placement LIBERO long -> The retrieved work does not bound the gain from visual correction after granting the collision explanation every exposed baseline failure.
+- LIBERO visual physical distractor obstruction robot VLA paired same simulator state counterfactual masking object relevance contact 2026 December StageCraft -> Initial scene modification and manipulation-region occlusion do not settle the effect of retaining a completed goal while changing only its appearance.

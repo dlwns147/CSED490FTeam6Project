@@ -1,0 +1,8 @@
+{"run_id":"E-0044-p1-smoke","where":"gs09","gpus":1,"gpu_ids":"0","gpu_type":"gs09","log":"gs09:/SSD/dl_imp_vla/work/E-0044/out/smoke.log","cmd":"run44.sh --policy sp --ckpt t2_E32_C.pt ... --task 100 --ptrace","code_rev":"582206e","status":"running","host":"gs09"}
+{"run_id":"E-0044-p1-native","where":"gs09","gpus":4,"gpu_ids":"0,1,2,3","gpu_type":"gs09","log":"gs09:/SSD/dl_imp_vla/work/E-0044/out/native.log","cmd":"bash code/native.sh (105 cells, 16 clients)","code_rev":"582206e","status":"running","host":"gs09"}
+{"run_id":"E-0044-p1-native","event":"submitted","host":"gs09","note":"docker exec -d dlimp native.sh"}
+{"run_id":"E-0044-p1-native","status":"done","rc":0,"start":1797131444,"end":1797133093}
+{"run_id":"E-0044-p1-fid","where":"gs09","gpus":2,"gpu_ids":"0,1","gpu_type":"gs09","log":"gs09:/SSD/dl_imp_vla/work/E-0044/out/fid.log","cmd":"bash code/fid44.sh (8 eligible cells re-run)","code_rev":"582206e","status":"running","host":"gs09"}
+{"run_id":"E-0044-p1-fid","event":"submitted","host":"gs09"}
+{"run_id":"E-0044-p1-smoke","status":"done","rc":0,"start":1797131238,"end":1797131419}
+{"run_id":"E-0044-p1-fid","status":"done","rc":0,"start":1797133154,"end":1797133806}

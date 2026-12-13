@@ -1,0 +1,2383 @@
+{
+"p100": {
+"goals": [
+"in white_yellow_mug_1 microwave_1_heating_region",
+"close microwave_1"
+],
+"T": 522,
+"ok": false,
+"stable": null,
+"why": {
+"in white_yellow_mug_1 microwave_1_heating_region": "predicate never true"
+}
+},
+"p1012": {
+"goals": [
+"in alphabet_soup_1 basket_1_contain_region",
+"in cream_cheese_1 basket_1_contain_region"
+],
+"T": 225,
+"ok": true,
+"stable": {
+"tick": 112,
+"goal": "in alphabet_soup_1 basket_1_contain_region",
+"obj": "alphabet_soup_1"
+},
+"other_goals_true_at_end": [
+false
+],
+"pred_stays_true": true,
+"pred_true_at_end": true,
+"supports": [
+"basket_1"
+],
+"direct_first": null,
+"n_direct": 0,
+"indirect_first": [
+223,
+"basket_1",
+"cream_cheese_1"
+],
+"n_indirect": 2,
+"exposed_direct": false,
+"exposed_any": true
+},
+"p1047": {
+"goals": [
+"on moka_pot_1 flat_stove_1_cook_region",
+"on moka_pot_2 flat_stove_1_cook_region",
+"turnon flat_stove_1"
+],
+"T": 522,
+"ok": false,
+"stable": {
+"tick": 290,
+"goal": "on moka_pot_2 flat_stove_1_cook_region",
+"obj": "moka_pot_2"
+},
+"other_goals_true_at_end": [
+false,
+true
+],
+"pred_stays_true": true,
+"pred_true_at_end": true,
+"supports": [
+"flat_stove_1"
+],
+"direct_first": null,
+"n_direct": 0,
+"indirect_first": null,
+"n_indirect": 0,
+"exposed_direct": false,
+"exposed_any": false
+},
+"p1090": {
+"goals": [
+"in white_yellow_mug_1 microwave_1_heating_region",
+"close microwave_1"
+],
+"T": 249,
+"ok": true,
+"stable": {
+"tick": 166,
+"goal": "in white_yellow_mug_1 microwave_1_heating_region",
+"obj": "white_yellow_mug_1"
+},
+"other_goals_true_at_end": [
+false
+],
+"pred_stays_true": true,
+"pred_true_at_end": true,
+"supports": [
+"microwave_1"
+],
+"direct_first": null,
+"n_direct": 0,
+"indirect_first": [
+229,
+"microwave_1",
+"robot0_base"
+],
+"n_indirect": 17,
+"exposed_direct": false,
+"exposed_any": true
+},
+"p1130": {
+"goals": [
+"in alphabet_soup_1 basket_1_contain_region",
+"in tomato_sauce_1 basket_1_contain_region"
+],
+"T": 277,
+"ok": true,
+"stable": {
+"tick": 161,
+"goal": "in alphabet_soup_1 basket_1_contain_region",
+"obj": "alphabet_soup_1"
+},
+"other_goals_true_at_end": [
+false
+],
+"pred_stays_true": true,
+"pred_true_at_end": true,
+"supports": [
+"basket_1"
+],
+"direct_first": null,
+"n_direct": 0,
+"indirect_first": null,
+"n_indirect": 0,
+"exposed_direct": false,
+"exposed_any": false
+},
+"p1146": {
+"goals": [
+"in cream_cheese_1 basket_1_contain_region",
+"in butter_1 basket_1_contain_region"
+],
+"T": 244,
+"ok": true,
+"stable": {
+"tick": 139,
+"goal": "in cream_cheese_1 basket_1_contain_region",
+"obj": "cream_cheese_1"
+},
+"other_goals_true_at_end": [
+false
+],
+"pred_stays_true": true,
+"pred_true_at_end": true,
+"supports": [
+"basket_1"
+],
+"direct_first": null,
+"n_direct": 0,
+"indirect_first": null,
+"n_indirect": 0,
+"exposed_direct": false,
+"exposed_any": false
+},
+"p1149": {
+"goals": [
+"in cream_cheese_1 basket_1_contain_region",
+"in butter_1 basket_1_contain_region"
+],
+"T": 522,
+"ok": false,
+"stable": null,
+"why": {
+"in cream_cheese_1 basket_1_contain_region": "predicate never true",
+"in butter_1 basket_1_contain_region": "predicate never true"
+}
+},
+"p118": {
+"goals": [
+"on moka_pot_1 flat_stove_1_cook_region",
+"on moka_pot_2 flat_stove_1_cook_region",
+"turnon flat_stove_1"
+],
+"T": 522,
+"ok": false,
+"stable": {
+"tick": 179,
+"goal": "on moka_pot_2 flat_stove_1_cook_region",
+"obj": "moka_pot_2"
+},
+"other_goals_true_at_end": [
+false,
+true
+],
+"pred_stays_true": true,
+"pred_true_at_end": true,
+"supports": [
+"flat_stove_1"
+],
+"direct_first": null,
+"n_direct": 0,
+"indirect_first": null,
+"n_indirect": 0,
+"exposed_direct": false,
+"exposed_any": false
+},
+"p119": {
+"goals": [
+"on moka_pot_1 flat_stove_1_cook_region",
+"on moka_pot_2 flat_stove_1_cook_region",
+"turnon flat_stove_1"
+],
+"T": 522,
+"ok": false,
+"stable": {
+"tick": 173,
+"goal": "on moka_pot_2 flat_stove_1_cook_region",
+"obj": "moka_pot_2"
+},
+"other_goals_true_at_end": [
+false,
+true
+],
+"pred_stays_true": true,
+"pred_true_at_end": true,
+"supports": [
+"flat_stove_1"
+],
+"direct_first": null,
+"n_direct": 0,
+"indirect_first": null,
+"n_indirect": 0,
+"exposed_direct": false,
+"exposed_any": false
+},
+"p1194": {
+"goals": [
+"turnon flat_stove_1",
+"on moka_pot_1 flat_stove_1_cook_region"
+],
+"T": 223,
+"ok": true,
+"stable": null,
+"why": {
+"on moka_pot_1 flat_stove_1_cook_region": "predicate never true"
+}
+},
+"p1205": {
+"goals": [
+"turnon flat_stove_1",
+"on moka_pot_1 flat_stove_1_cook_region"
+],
+"T": 223,
+"ok": true,
+"stable": null,
+"why": {
+"on moka_pot_1 flat_stove_1_cook_region": "predicate never true"
+}
+},
+"p1206": {
+"goals": [
+"turnon flat_stove_1",
+"on moka_pot_1 flat_stove_1_cook_region"
+],
+"T": 220,
+"ok": true,
+"stable": null,
+"why": {
+"on moka_pot_1 flat_stove_1_cook_region": "predicate never true"
+}
+},
+"p1229": {
+"goals": [
+"close white_cabinet_1_bottom_region",
+"in akita_black_bowl_1 white_cabinet_1_bottom_region"
+],
+"T": 222,
+"ok": true,
+"stable": {
+"tick": 187,
+"goal": "in akita_black_bowl_1 white_cabinet_1_bottom_region",
+"obj": "akita_black_bowl_1"
+},
+"other_goals_true_at_end": [
+false
+],
+"pred_stays_true": true,
+"pred_true_at_end": true,
+"supports": [
+"white_cabinet_1"
+],
+"direct_first": null,
+"n_direct": 0,
+"indirect_first": [
+202,
+"white_cabinet_1",
+"robot0_base"
+],
+"n_indirect": 8,
+"exposed_direct": false,
+"exposed_any": true
+},
+"p1266": {
+"goals": [
+"on porcelain_mug_1 plate_1",
+"on white_yellow_mug_1 plate_2"
+],
+"T": 214,
+"ok": true,
+"stable": {
+"tick": 103,
+"goal": "on porcelain_mug_1 plate_1",
+"obj": "porcelain_mug_1"
+},
+"other_goals_true_at_end": [
+false
+],
+"pred_stays_true": true,
+"pred_true_at_end": true,
+"supports": [
+"plate_1"
+],
+"direct_first": null,
+"n_direct": 0,
+"indirect_first": null,
+"n_indirect": 0,
+"exposed_direct": false,
+"exposed_any": false
+},
+"p128": {
+"goals": [
+"on moka_pot_1 flat_stove_1_cook_region",
+"on moka_pot_2 flat_stove_1_cook_region",
+"turnon flat_stove_1"
+],
+"T": 522,
+"ok": false,
+"stable": {
+"tick": 204,
+"goal": "on moka_pot_2 flat_stove_1_cook_region",
+"obj": "moka_pot_2"
+},
+"other_goals_true_at_end": [
+true,
+true
+],
+"pred_stays_true": false,
+"pred_true_at_end": false,
+"supports": [
+"flat_stove_1"
+],
+"direct_first": [
+423,
+"moka_pot_1"
+],
+"n_direct": 6,
+"indirect_first": [
+414,
+"flat_stove_1",
+"moka_pot_1"
+],
+"n_indirect": 108,
+"exposed_direct": true,
+"exposed_any": true
+},
+"p1282": {
+"goals": [
+"on porcelain_mug_1 plate_1",
+"on white_yellow_mug_1 plate_2"
+],
+"T": 218,
+"ok": true,
+"stable": {
+"tick": 105,
+"goal": "on porcelain_mug_1 plate_1",
+"obj": "porcelain_mug_1"
+},
+"other_goals_true_at_end": [
+false
+],
+"pred_stays_true": true,
+"pred_true_at_end": true,
+"supports": [
+"plate_1"
+],
+"direct_first": null,
+"n_direct": 0,
+"indirect_first": null,
+"n_indirect": 0,
+"exposed_direct": false,
+"exposed_any": false
+},
+"p1301": {
+"goals": [
+"in black_book_1 desk_caddy_1_back_contain_region"
+],
+"T": 522,
+"ok": false,
+"stable": null,
+"why": {
+"in black_book_1 desk_caddy_1_back_contain_region": "predicate never true"
+}
+},
+"p1305": {
+"goals": [
+"in black_book_1 desk_caddy_1_back_contain_region"
+],
+"T": 165,
+"ok": true,
+"stable": null,
+"why": {
+"in black_book_1 desk_caddy_1_back_contain_region": "predicate never true"
+}
+},
+"p1317": {
+"goals": [
+"in black_book_1 desk_caddy_1_back_contain_region"
+],
+"T": 522,
+"ok": false,
+"stable": null,
+"why": {
+"in black_book_1 desk_caddy_1_back_contain_region": "predicate never true"
+}
+},
+"p1321": {
+"goals": [
+"in black_book_1 desk_caddy_1_back_contain_region"
+],
+"T": 199,
+"ok": true,
+"stable": null,
+"why": {
+"in black_book_1 desk_caddy_1_back_contain_region": "predicate never true"
+}
+},
+"p1343": {
+"goals": [
+"on porcelain_mug_1 plate_1",
+"on chocolate_pudding_1 living_room_table_plate_right_region"
+],
+"T": 522,
+"ok": false,
+"stable": {
+"tick": 402,
+"goal": "on chocolate_pudding_1 living_room_table_plate_right_region",
+"obj": "chocolate_pudding_1"
+},
+"other_goals_true_at_end": [
+false
+],
+"pred_stays_true": true,
+"pred_true_at_end": true,
+"supports": [
+"living_room_table"
+],
+"direct_first": [
+425,
+"robot0_base"
+],
+"n_direct": 50,
+"indirect_first": null,
+"n_indirect": 0,
+"exposed_direct": true,
+"exposed_any": true
+},
+"p1346": {
+"goals": [
+"on porcelain_mug_1 plate_1",
+"on chocolate_pudding_1 living_room_table_plate_right_region"
+],
+"T": 522,
+"ok": false,
+"stable": null,
+"why": {
+"on porcelain_mug_1 plate_1": "predicate never true",
+"on chocolate_pudding_1 living_room_table_plate_right_region": "predicate never true"
+}
+},
+"p1492": {
+"goals": [
+"in alphabet_soup_1 basket_1_contain_region",
+"in tomato_sauce_1 basket_1_contain_region"
+],
+"T": 248,
+"ok": true,
+"stable": {
+"tick": 137,
+"goal": "in alphabet_soup_1 basket_1_contain_region",
+"obj": "alphabet_soup_1"
+},
+"other_goals_true_at_end": [
+false
+],
+"pred_stays_true": true,
+"pred_true_at_end": true,
+"supports": [
+"basket_1"
+],
+"direct_first": null,
+"n_direct": 0,
+"indirect_first": null,
+"n_indirect": 0,
+"exposed_direct": false,
+"exposed_any": false
+},
+"p1519": {
+"goals": [
+"in alphabet_soup_1 basket_1_contain_region",
+"in tomato_sauce_1 basket_1_contain_region"
+],
+"T": 295,
+"ok": true,
+"stable": {
+"tick": 189,
+"goal": "in alphabet_soup_1 basket_1_contain_region",
+"obj": "alphabet_soup_1"
+},
+"other_goals_true_at_end": [
+false
+],
+"pred_stays_true": true,
+"pred_true_at_end": true,
+"supports": [
+"basket_1"
+],
+"direct_first": null,
+"n_direct": 0,
+"indirect_first": null,
+"n_indirect": 0,
+"exposed_direct": false,
+"exposed_any": false
+},
+"p1546": {
+"goals": [
+"in cream_cheese_1 basket_1_contain_region",
+"in butter_1 basket_1_contain_region"
+],
+"T": 267,
+"ok": true,
+"stable": {
+"tick": 141,
+"goal": "in cream_cheese_1 basket_1_contain_region",
+"obj": "cream_cheese_1"
+},
+"other_goals_true_at_end": [
+false
+],
+"pred_stays_true": true,
+"pred_true_at_end": true,
+"supports": [
+"basket_1"
+],
+"direct_first": null,
+"n_direct": 0,
+"indirect_first": null,
+"n_indirect": 0,
+"exposed_direct": false,
+"exposed_any": false
+},
+"p1559": {
+"goals": [
+"in cream_cheese_1 basket_1_contain_region",
+"in butter_1 basket_1_contain_region"
+],
+"T": 267,
+"ok": true,
+"stable": {
+"tick": 139,
+"goal": "in cream_cheese_1 basket_1_contain_region",
+"obj": "cream_cheese_1"
+},
+"other_goals_true_at_end": [
+false
+],
+"pred_stays_true": true,
+"pred_true_at_end": true,
+"supports": [
+"basket_1"
+],
+"direct_first": null,
+"n_direct": 0,
+"indirect_first": null,
+"n_indirect": 0,
+"exposed_direct": false,
+"exposed_any": false
+},
+"p1568": {
+"goals": [
+"turnon flat_stove_1",
+"on moka_pot_1 flat_stove_1_cook_region"
+],
+"T": 522,
+"ok": false,
+"stable": null,
+"why": {
+"on moka_pot_1 flat_stove_1_cook_region": "predicate never true"
+}
+},
+"p1659": {
+"goals": [
+"close white_cabinet_1_bottom_region",
+"in akita_black_bowl_1 white_cabinet_1_bottom_region"
+],
+"T": 261,
+"ok": true,
+"stable": {
+"tick": 210,
+"goal": "in akita_black_bowl_1 white_cabinet_1_bottom_region",
+"obj": "akita_black_bowl_1"
+},
+"other_goals_true_at_end": [
+false
+],
+"pred_stays_true": true,
+"pred_true_at_end": true,
+"supports": [
+"white_cabinet_1"
+],
+"direct_first": null,
+"n_direct": 0,
+"indirect_first": [
+239,
+"white_cabinet_1",
+"robot0_base"
+],
+"n_indirect": 22,
+"exposed_direct": false,
+"exposed_any": true
+},
+"p1707": {
+"goals": [
+"on porcelain_mug_1 plate_1",
+"on white_yellow_mug_1 plate_2"
+],
+"T": 522,
+"ok": false,
+"stable": {
+"tick": 229,
+"goal": "on porcelain_mug_1 plate_1",
+"obj": "porcelain_mug_1"
+},
+"other_goals_true_at_end": [
+false
+],
+"pred_stays_true": true,
+"pred_true_at_end": true,
+"supports": [
+"plate_1"
+],
+"direct_first": null,
+"n_direct": 0,
+"indirect_first": null,
+"n_indirect": 0,
+"exposed_direct": false,
+"exposed_any": false
+},
+"p1734": {
+"goals": [
+"in black_book_1 desk_caddy_1_back_contain_region"
+],
+"T": 230,
+"ok": true,
+"stable": null,
+"why": {
+"in black_book_1 desk_caddy_1_back_contain_region": "predicate never true"
+}
+},
+"p1764": {
+"goals": [
+"on porcelain_mug_1 plate_1",
+"on chocolate_pudding_1 living_room_table_plate_right_region"
+],
+"T": 219,
+"ok": true,
+"stable": {
+"tick": 134,
+"goal": "on porcelain_mug_1 plate_1",
+"obj": "porcelain_mug_1"
+},
+"other_goals_true_at_end": [
+false
+],
+"pred_stays_true": true,
+"pred_true_at_end": true,
+"supports": [
+"plate_1"
+],
+"direct_first": null,
+"n_direct": 0,
+"indirect_first": null,
+"n_indirect": 0,
+"exposed_direct": false,
+"exposed_any": false
+},
+"p1788": {
+"goals": [
+"on porcelain_mug_1 plate_1",
+"on chocolate_pudding_1 living_room_table_plate_right_region"
+],
+"T": 522,
+"ok": false,
+"stable": null,
+"why": {
+"on porcelain_mug_1 plate_1": "predicate never true",
+"on chocolate_pudding_1 living_room_table_plate_right_region": "predicate never true"
+}
+},
+"p182": {
+"goals": [
+"in cream_cheese_1 basket_1_contain_region",
+"in butter_1 basket_1_contain_region"
+],
+"T": 264,
+"ok": true,
+"stable": {
+"tick": 140,
+"goal": "in cream_cheese_1 basket_1_contain_region",
+"obj": "cream_cheese_1"
+},
+"other_goals_true_at_end": [
+false
+],
+"pred_stays_true": true,
+"pred_true_at_end": true,
+"supports": [
+"basket_1"
+],
+"direct_first": null,
+"n_direct": 0,
+"indirect_first": null,
+"n_indirect": 0,
+"exposed_direct": false,
+"exposed_any": false
+},
+"p1820": {
+"goals": [
+"in alphabet_soup_1 basket_1_contain_region",
+"in cream_cheese_1 basket_1_contain_region"
+],
+"T": 263,
+"ok": true,
+"stable": {
+"tick": 126,
+"goal": "in alphabet_soup_1 basket_1_contain_region",
+"obj": "alphabet_soup_1"
+},
+"other_goals_true_at_end": [
+false
+],
+"pred_stays_true": true,
+"pred_true_at_end": true,
+"supports": [
+"basket_1"
+],
+"direct_first": null,
+"n_direct": 0,
+"indirect_first": null,
+"n_indirect": 0,
+"exposed_direct": false,
+"exposed_any": false
+},
+"p1879": {
+"goals": [
+"on moka_pot_1 flat_stove_1_cook_region",
+"on moka_pot_2 flat_stove_1_cook_region",
+"turnon flat_stove_1"
+],
+"T": 522,
+"ok": false,
+"stable": null,
+"why": {
+"on moka_pot_1 flat_stove_1_cook_region": "predicate never true",
+"on moka_pot_2 flat_stove_1_cook_region": "predicate never true"
+}
+},
+"p1880": {
+"goals": [
+"on moka_pot_1 flat_stove_1_cook_region",
+"on moka_pot_2 flat_stove_1_cook_region",
+"turnon flat_stove_1"
+],
+"T": 522,
+"ok": false,
+"stable": null,
+"why": {
+"on moka_pot_1 flat_stove_1_cook_region": "predicate never true",
+"on moka_pot_2 flat_stove_1_cook_region": "predicate never true"
+}
+},
+"p189": {
+"goals": [
+"in cream_cheese_1 basket_1_contain_region",
+"in butter_1 basket_1_contain_region"
+],
+"T": 249,
+"ok": true,
+"stable": {
+"tick": 139,
+"goal": "in cream_cheese_1 basket_1_contain_region",
+"obj": "cream_cheese_1"
+},
+"other_goals_true_at_end": [
+false
+],
+"pred_stays_true": true,
+"pred_true_at_end": true,
+"supports": [
+"basket_1"
+],
+"direct_first": null,
+"n_direct": 0,
+"indirect_first": null,
+"n_indirect": 0,
+"exposed_direct": false,
+"exposed_any": false
+},
+"p1907": {
+"goals": [
+"in white_yellow_mug_1 microwave_1_heating_region",
+"close microwave_1"
+],
+"T": 522,
+"ok": false,
+"stable": null,
+"why": {
+"in white_yellow_mug_1 microwave_1_heating_region": "predicate never true"
+}
+},
+"p1910": {
+"goals": [
+"in white_yellow_mug_1 microwave_1_heating_region",
+"close microwave_1"
+],
+"T": 243,
+"ok": true,
+"stable": {
+"tick": 160,
+"goal": "in white_yellow_mug_1 microwave_1_heating_region",
+"obj": "white_yellow_mug_1"
+},
+"other_goals_true_at_end": [
+false
+],
+"pred_stays_true": true,
+"pred_true_at_end": true,
+"supports": [
+"microwave_1"
+],
+"direct_first": null,
+"n_direct": 0,
+"indirect_first": [
+219,
+"microwave_1",
+"robot0_base"
+],
+"n_indirect": 19,
+"exposed_direct": false,
+"exposed_any": true
+},
+"p1938": {
+"goals": [
+"turnon flat_stove_1",
+"on moka_pot_1 flat_stove_1_cook_region"
+],
+"T": 226,
+"ok": true,
+"stable": null,
+"why": {
+"on moka_pot_1 flat_stove_1_cook_region": "predicate never true"
+}
+},
+"p1941": {
+"goals": [
+"turnon flat_stove_1",
+"on moka_pot_1 flat_stove_1_cook_region"
+],
+"T": 522,
+"ok": false,
+"stable": null,
+"why": {
+"on moka_pot_1 flat_stove_1_cook_region": "predicate never true"
+}
+},
+"p1967": {
+"goals": [
+"close white_cabinet_1_bottom_region",
+"in akita_black_bowl_1 white_cabinet_1_bottom_region"
+],
+"T": 225,
+"ok": true,
+"stable": {
+"tick": 159,
+"goal": "in akita_black_bowl_1 white_cabinet_1_bottom_region",
+"obj": "akita_black_bowl_1"
+},
+"other_goals_true_at_end": [
+false
+],
+"pred_stays_true": true,
+"pred_true_at_end": true,
+"supports": [
+"white_cabinet_1"
+],
+"direct_first": null,
+"n_direct": 0,
+"indirect_first": [
+203,
+"white_cabinet_1",
+"robot0_base"
+],
+"n_indirect": 14,
+"exposed_direct": false,
+"exposed_any": true
+},
+"p1985": {
+"goals": [
+"in white_yellow_mug_1 microwave_1_heating_region",
+"close microwave_1"
+],
+"T": 259,
+"ok": true,
+"stable": {
+"tick": 162,
+"goal": "in white_yellow_mug_1 microwave_1_heating_region",
+"obj": "white_yellow_mug_1"
+},
+"other_goals_true_at_end": [
+false
+],
+"pred_stays_true": true,
+"pred_true_at_end": true,
+"supports": [
+"microwave_1"
+],
+"direct_first": null,
+"n_direct": 0,
+"indirect_first": [
+227,
+"microwave_1",
+"robot0_base"
+],
+"n_indirect": 22,
+"exposed_direct": false,
+"exposed_any": true
+},
+"p1992": {
+"goals": [
+"in white_yellow_mug_1 microwave_1_heating_region",
+"close microwave_1"
+],
+"T": 275,
+"ok": true,
+"stable": {
+"tick": 173,
+"goal": "in white_yellow_mug_1 microwave_1_heating_region",
+"obj": "white_yellow_mug_1"
+},
+"other_goals_true_at_end": [
+false
+],
+"pred_stays_true": true,
+"pred_true_at_end": true,
+"supports": [
+"microwave_1"
+],
+"direct_first": null,
+"n_direct": 0,
+"indirect_first": [
+241,
+"microwave_1",
+"robot0_base"
+],
+"n_indirect": 27,
+"exposed_direct": false,
+"exposed_any": true
+},
+"p1996": {
+"goals": [
+"in white_yellow_mug_1 microwave_1_heating_region",
+"close microwave_1"
+],
+"T": 271,
+"ok": true,
+"stable": {
+"tick": 179,
+"goal": "in white_yellow_mug_1 microwave_1_heating_region",
+"obj": "white_yellow_mug_1"
+},
+"other_goals_true_at_end": [
+false
+],
+"pred_stays_true": true,
+"pred_true_at_end": true,
+"supports": [
+"microwave_1"
+],
+"direct_first": null,
+"n_direct": 0,
+"indirect_first": [
+243,
+"microwave_1",
+"robot0_base"
+],
+"n_indirect": 28,
+"exposed_direct": false,
+"exposed_any": true
+},
+"p2048": {
+"goals": [
+"in alphabet_soup_1 basket_1_contain_region",
+"in cream_cheese_1 basket_1_contain_region"
+],
+"T": 321,
+"ok": true,
+"stable": {
+"tick": 164,
+"goal": "in alphabet_soup_1 basket_1_contain_region",
+"obj": "alphabet_soup_1"
+},
+"other_goals_true_at_end": [
+false
+],
+"pred_stays_true": true,
+"pred_true_at_end": true,
+"supports": [
+"basket_1"
+],
+"direct_first": null,
+"n_direct": 0,
+"indirect_first": null,
+"n_indirect": 0,
+"exposed_direct": false,
+"exposed_any": false
+},
+"p2085": {
+"goals": [
+"in alphabet_soup_1 basket_1_contain_region",
+"in tomato_sauce_1 basket_1_contain_region"
+],
+"T": 300,
+"ok": true,
+"stable": {
+"tick": 176,
+"goal": "in alphabet_soup_1 basket_1_contain_region",
+"obj": "alphabet_soup_1"
+},
+"other_goals_true_at_end": [
+false
+],
+"pred_stays_true": true,
+"pred_true_at_end": true,
+"supports": [
+"basket_1"
+],
+"direct_first": null,
+"n_direct": 0,
+"indirect_first": null,
+"n_indirect": 0,
+"exposed_direct": false,
+"exposed_any": false
+},
+"p2109": {
+"goals": [
+"in cream_cheese_1 basket_1_contain_region",
+"in butter_1 basket_1_contain_region"
+],
+"T": 289,
+"ok": true,
+"stable": {
+"tick": 139,
+"goal": "in cream_cheese_1 basket_1_contain_region",
+"obj": "cream_cheese_1"
+},
+"other_goals_true_at_end": [
+false
+],
+"pred_stays_true": true,
+"pred_true_at_end": true,
+"supports": [
+"basket_1"
+],
+"direct_first": null,
+"n_direct": 0,
+"indirect_first": null,
+"n_indirect": 0,
+"exposed_direct": false,
+"exposed_any": false
+},
+"p211": {
+"goals": [
+"on porcelain_mug_1 plate_1",
+"on white_yellow_mug_1 plate_2"
+],
+"T": 522,
+"ok": false,
+"stable": {
+"tick": 114,
+"goal": "on porcelain_mug_1 plate_1",
+"obj": "porcelain_mug_1"
+},
+"other_goals_true_at_end": [
+false
+],
+"pred_stays_true": true,
+"pred_true_at_end": true,
+"supports": [
+"plate_1"
+],
+"direct_first": null,
+"n_direct": 0,
+"indirect_first": null,
+"n_indirect": 0,
+"exposed_direct": false,
+"exposed_any": false
+},
+"p2113": {
+"goals": [
+"in cream_cheese_1 basket_1_contain_region",
+"in butter_1 basket_1_contain_region"
+],
+"T": 280,
+"ok": true,
+"stable": {
+"tick": 139,
+"goal": "in cream_cheese_1 basket_1_contain_region",
+"obj": "cream_cheese_1"
+},
+"other_goals_true_at_end": [
+false
+],
+"pred_stays_true": true,
+"pred_true_at_end": true,
+"supports": [
+"basket_1"
+],
+"direct_first": null,
+"n_direct": 0,
+"indirect_first": null,
+"n_indirect": 0,
+"exposed_direct": false,
+"exposed_any": false
+},
+"p2151": {
+"goals": [
+"on porcelain_mug_1 plate_1",
+"on white_yellow_mug_1 plate_2"
+],
+"T": 219,
+"ok": true,
+"stable": {
+"tick": 110,
+"goal": "on porcelain_mug_1 plate_1",
+"obj": "porcelain_mug_1"
+},
+"other_goals_true_at_end": [
+false
+],
+"pred_stays_true": true,
+"pred_true_at_end": true,
+"supports": [
+"plate_1"
+],
+"direct_first": null,
+"n_direct": 0,
+"indirect_first": null,
+"n_indirect": 0,
+"exposed_direct": false,
+"exposed_any": false
+},
+"p2175": {
+"goals": [
+"on porcelain_mug_1 plate_1",
+"on chocolate_pudding_1 living_room_table_plate_right_region"
+],
+"T": 224,
+"ok": true,
+"stable": {
+"tick": 131,
+"goal": "on porcelain_mug_1 plate_1",
+"obj": "porcelain_mug_1"
+},
+"other_goals_true_at_end": [
+false
+],
+"pred_stays_true": true,
+"pred_true_at_end": true,
+"supports": [
+"plate_1"
+],
+"direct_first": null,
+"n_direct": 0,
+"indirect_first": null,
+"n_indirect": 0,
+"exposed_direct": false,
+"exposed_any": false
+},
+"p2188": {
+"goals": [
+"on porcelain_mug_1 plate_1",
+"on chocolate_pudding_1 living_room_table_plate_right_region"
+],
+"T": 522,
+"ok": false,
+"stable": {
+"tick": 234,
+"goal": "on chocolate_pudding_1 living_room_table_plate_right_region",
+"obj": "chocolate_pudding_1"
+},
+"other_goals_true_at_end": [
+false
+],
+"pred_stays_true": true,
+"pred_true_at_end": true,
+"supports": [
+"living_room_table"
+],
+"direct_first": [
+248,
+"robot0_base"
+],
+"n_direct": 136,
+"indirect_first": null,
+"n_indirect": 0,
+"exposed_direct": true,
+"exposed_any": true
+},
+"p2202": {
+"goals": [
+"in black_book_1 desk_caddy_1_back_contain_region"
+],
+"T": 522,
+"ok": false,
+"stable": null,
+"why": {
+"in black_book_1 desk_caddy_1_back_contain_region": "predicate never true"
+}
+},
+"p2221": {
+"goals": [
+"in black_book_1 desk_caddy_1_back_contain_region"
+],
+"T": 156,
+"ok": true,
+"stable": null,
+"why": {
+"in black_book_1 desk_caddy_1_back_contain_region": "predicate never true"
+}
+},
+"p2255": {
+"goals": [
+"turnon flat_stove_1",
+"on moka_pot_1 flat_stove_1_cook_region"
+],
+"T": 522,
+"ok": false,
+"stable": null,
+"why": {
+"on moka_pot_1 flat_stove_1_cook_region": "predicate never true"
+}
+},
+"p2313": {
+"goals": [
+"close white_cabinet_1_bottom_region",
+"in akita_black_bowl_1 white_cabinet_1_bottom_region"
+],
+"T": 209,
+"ok": true,
+"stable": {
+"tick": 152,
+"goal": "in akita_black_bowl_1 white_cabinet_1_bottom_region",
+"obj": "akita_black_bowl_1"
+},
+"other_goals_true_at_end": [
+false
+],
+"pred_stays_true": true,
+"pred_true_at_end": true,
+"supports": [
+"white_cabinet_1"
+],
+"direct_first": null,
+"n_direct": 0,
+"indirect_first": [
+189,
+"white_cabinet_1",
+"robot0_base"
+],
+"n_indirect": 7,
+"exposed_direct": false,
+"exposed_any": true
+},
+"p2314": {
+"goals": [
+"close white_cabinet_1_bottom_region",
+"in akita_black_bowl_1 white_cabinet_1_bottom_region"
+],
+"T": 209,
+"ok": true,
+"stable": {
+"tick": 153,
+"goal": "in akita_black_bowl_1 white_cabinet_1_bottom_region",
+"obj": "akita_black_bowl_1"
+},
+"other_goals_true_at_end": [
+false
+],
+"pred_stays_true": true,
+"pred_true_at_end": true,
+"supports": [
+"white_cabinet_1"
+],
+"direct_first": null,
+"n_direct": 0,
+"indirect_first": [
+191,
+"white_cabinet_1",
+"robot0_base"
+],
+"n_indirect": 10,
+"exposed_direct": false,
+"exposed_any": true
+},
+"p2323": {
+"goals": [
+"close white_cabinet_1_bottom_region",
+"in akita_black_bowl_1 white_cabinet_1_bottom_region"
+],
+"T": 228,
+"ok": true,
+"stable": {
+"tick": 169,
+"goal": "in akita_black_bowl_1 white_cabinet_1_bottom_region",
+"obj": "akita_black_bowl_1"
+},
+"other_goals_true_at_end": [
+false
+],
+"pred_stays_true": true,
+"pred_true_at_end": true,
+"supports": [
+"white_cabinet_1"
+],
+"direct_first": null,
+"n_direct": 0,
+"indirect_first": [
+205,
+"white_cabinet_1",
+"robot0_base"
+],
+"n_indirect": 15,
+"exposed_direct": false,
+"exposed_any": true
+},
+"p2348": {
+"goals": [
+"in white_yellow_mug_1 microwave_1_heating_region",
+"close microwave_1"
+],
+"T": 255,
+"ok": true,
+"stable": {
+"tick": 165,
+"goal": "in white_yellow_mug_1 microwave_1_heating_region",
+"obj": "white_yellow_mug_1"
+},
+"other_goals_true_at_end": [
+false
+],
+"pred_stays_true": true,
+"pred_true_at_end": true,
+"supports": [
+"microwave_1"
+],
+"direct_first": null,
+"n_direct": 0,
+"indirect_first": [
+233,
+"microwave_1",
+"robot0_base"
+],
+"n_indirect": 17,
+"exposed_direct": false,
+"exposed_any": true
+},
+"p2352": {
+"goals": [
+"in white_yellow_mug_1 microwave_1_heating_region",
+"close microwave_1"
+],
+"T": 522,
+"ok": false,
+"stable": null,
+"why": {
+"in white_yellow_mug_1 microwave_1_heating_region": "predicate never true"
+}
+},
+"p2360": {
+"goals": [
+"in white_yellow_mug_1 microwave_1_heating_region",
+"close microwave_1"
+],
+"T": 255,
+"ok": true,
+"stable": {
+"tick": 165,
+"goal": "in white_yellow_mug_1 microwave_1_heating_region",
+"obj": "white_yellow_mug_1"
+},
+"other_goals_true_at_end": [
+false
+],
+"pred_stays_true": true,
+"pred_true_at_end": true,
+"supports": [
+"microwave_1"
+],
+"direct_first": null,
+"n_direct": 0,
+"indirect_first": [
+236,
+"microwave_1",
+"robot0_base"
+],
+"n_indirect": 16,
+"exposed_direct": false,
+"exposed_any": true
+},
+"p2365": {
+"goals": [
+"in white_yellow_mug_1 microwave_1_heating_region",
+"close microwave_1"
+],
+"T": 242,
+"ok": true,
+"stable": {
+"tick": 153,
+"goal": "in white_yellow_mug_1 microwave_1_heating_region",
+"obj": "white_yellow_mug_1"
+},
+"other_goals_true_at_end": [
+false
+],
+"pred_stays_true": true,
+"pred_true_at_end": true,
+"supports": [
+"microwave_1"
+],
+"direct_first": null,
+"n_direct": 0,
+"indirect_first": [
+223,
+"microwave_1",
+"robot0_base"
+],
+"n_indirect": 15,
+"exposed_direct": false,
+"exposed_any": true
+},
+"p2374": {
+"goals": [
+"on moka_pot_1 flat_stove_1_cook_region",
+"on moka_pot_2 flat_stove_1_cook_region",
+"turnon flat_stove_1"
+],
+"T": 522,
+"ok": false,
+"stable": {
+"tick": 187,
+"goal": "on moka_pot_2 flat_stove_1_cook_region",
+"obj": "moka_pot_2"
+},
+"other_goals_true_at_end": [
+false,
+true
+],
+"pred_stays_true": true,
+"pred_true_at_end": true,
+"supports": [
+"flat_stove_1"
+],
+"direct_first": null,
+"n_direct": 0,
+"indirect_first": null,
+"n_indirect": 0,
+"exposed_direct": false,
+"exposed_any": false
+},
+"p2405": {
+"goals": [
+"in alphabet_soup_1 basket_1_contain_region",
+"in tomato_sauce_1 basket_1_contain_region"
+],
+"T": 255,
+"ok": true,
+"stable": {
+"tick": 142,
+"goal": "in alphabet_soup_1 basket_1_contain_region",
+"obj": "alphabet_soup_1"
+},
+"other_goals_true_at_end": [
+false
+],
+"pred_stays_true": true,
+"pred_true_at_end": true,
+"supports": [
+"basket_1"
+],
+"direct_first": null,
+"n_direct": 0,
+"indirect_first": null,
+"n_indirect": 0,
+"exposed_direct": false,
+"exposed_any": false
+},
+"p2407": {
+"goals": [
+"in alphabet_soup_1 basket_1_contain_region",
+"in tomato_sauce_1 basket_1_contain_region"
+],
+"T": 261,
+"ok": true,
+"stable": {
+"tick": 140,
+"goal": "in alphabet_soup_1 basket_1_contain_region",
+"obj": "alphabet_soup_1"
+},
+"other_goals_true_at_end": [
+false
+],
+"pred_stays_true": true,
+"pred_true_at_end": true,
+"supports": [
+"basket_1"
+],
+"direct_first": null,
+"n_direct": 0,
+"indirect_first": null,
+"n_indirect": 0,
+"exposed_direct": false,
+"exposed_any": false
+},
+"p2449": {
+"goals": [
+"on porcelain_mug_1 plate_1",
+"on white_yellow_mug_1 plate_2"
+],
+"T": 522,
+"ok": false,
+"stable": {
+"tick": 109,
+"goal": "on porcelain_mug_1 plate_1",
+"obj": "porcelain_mug_1"
+},
+"other_goals_true_at_end": [
+false
+],
+"pred_stays_true": true,
+"pred_true_at_end": true,
+"supports": [
+"plate_1"
+],
+"direct_first": null,
+"n_direct": 0,
+"indirect_first": null,
+"n_indirect": 0,
+"exposed_direct": false,
+"exposed_any": false
+},
+"p2477": {
+"goals": [
+"on porcelain_mug_1 plate_1",
+"on chocolate_pudding_1 living_room_table_plate_right_region"
+],
+"T": 224,
+"ok": true,
+"stable": {
+"tick": 133,
+"goal": "on porcelain_mug_1 plate_1",
+"obj": "porcelain_mug_1"
+},
+"other_goals_true_at_end": [
+false
+],
+"pred_stays_true": true,
+"pred_true_at_end": true,
+"supports": [
+"plate_1"
+],
+"direct_first": null,
+"n_direct": 0,
+"indirect_first": null,
+"n_indirect": 0,
+"exposed_direct": false,
+"exposed_any": false
+},
+"p2490": {
+"goals": [
+"on porcelain_mug_1 plate_1",
+"on chocolate_pudding_1 living_room_table_plate_right_region"
+],
+"T": 219,
+"ok": true,
+"stable": {
+"tick": 131,
+"goal": "on porcelain_mug_1 plate_1",
+"obj": "porcelain_mug_1"
+},
+"other_goals_true_at_end": [
+false
+],
+"pred_stays_true": true,
+"pred_true_at_end": true,
+"supports": [
+"plate_1"
+],
+"direct_first": null,
+"n_direct": 0,
+"indirect_first": null,
+"n_indirect": 0,
+"exposed_direct": false,
+"exposed_any": false
+},
+"p2504": {
+"goals": [
+"in black_book_1 desk_caddy_1_back_contain_region"
+],
+"T": 171,
+"ok": true,
+"stable": null,
+"why": {
+"in black_book_1 desk_caddy_1_back_contain_region": "predicate never true"
+}
+},
+"p259": {
+"goals": [
+"on porcelain_mug_1 plate_1",
+"on chocolate_pudding_1 living_room_table_plate_right_region"
+],
+"T": 403,
+"ok": true,
+"stable": {
+"tick": 150,
+"goal": "on porcelain_mug_1 plate_1",
+"obj": "porcelain_mug_1"
+},
+"other_goals_true_at_end": [
+false
+],
+"pred_stays_true": true,
+"pred_true_at_end": true,
+"supports": [
+"plate_1"
+],
+"direct_first": null,
+"n_direct": 0,
+"indirect_first": null,
+"n_indirect": 0,
+"exposed_direct": false,
+"exposed_any": false
+},
+"p288": {
+"goals": [
+"in black_book_1 desk_caddy_1_back_contain_region"
+],
+"T": 317,
+"ok": true,
+"stable": null,
+"why": {
+"in black_book_1 desk_caddy_1_back_contain_region": "predicate never true"
+}
+},
+"p3": {
+"goals": [
+"turnon flat_stove_1",
+"on moka_pot_1 flat_stove_1_cook_region"
+],
+"T": 522,
+"ok": false,
+"stable": null,
+"why": {
+"on moka_pot_1 flat_stove_1_cook_region": "predicate never true"
+}
+},
+"p30": {
+"goals": [
+"turnon flat_stove_1",
+"on moka_pot_1 flat_stove_1_cook_region"
+],
+"T": 522,
+"ok": false,
+"stable": null,
+"why": {
+"on moka_pot_1 flat_stove_1_cook_region": "predicate never true"
+}
+},
+"p307": {
+"goals": [
+"in alphabet_soup_1 basket_1_contain_region",
+"in tomato_sauce_1 basket_1_contain_region"
+],
+"T": 234,
+"ok": true,
+"stable": {
+"tick": 138,
+"goal": "in alphabet_soup_1 basket_1_contain_region",
+"obj": "alphabet_soup_1"
+},
+"other_goals_true_at_end": [
+false
+],
+"pred_stays_true": true,
+"pred_true_at_end": true,
+"supports": [
+"basket_1"
+],
+"direct_first": null,
+"n_direct": 0,
+"indirect_first": null,
+"n_indirect": 0,
+"exposed_direct": false,
+"exposed_any": false
+},
+"p309": {
+"goals": [
+"in alphabet_soup_1 basket_1_contain_region",
+"in tomato_sauce_1 basket_1_contain_region"
+],
+"T": 287,
+"ok": true,
+"stable": {
+"tick": 187,
+"goal": "in alphabet_soup_1 basket_1_contain_region",
+"obj": "alphabet_soup_1"
+},
+"other_goals_true_at_end": [
+false
+],
+"pred_stays_true": true,
+"pred_true_at_end": true,
+"supports": [
+"basket_1"
+],
+"direct_first": null,
+"n_direct": 0,
+"indirect_first": null,
+"n_indirect": 0,
+"exposed_direct": false,
+"exposed_any": false
+},
+"p336": {
+"goals": [
+"in cream_cheese_1 basket_1_contain_region",
+"in butter_1 basket_1_contain_region"
+],
+"T": 242,
+"ok": true,
+"stable": {
+"tick": 136,
+"goal": "in cream_cheese_1 basket_1_contain_region",
+"obj": "cream_cheese_1"
+},
+"other_goals_true_at_end": [
+false
+],
+"pred_stays_true": true,
+"pred_true_at_end": true,
+"supports": [
+"basket_1"
+],
+"direct_first": null,
+"n_direct": 0,
+"indirect_first": null,
+"n_indirect": 0,
+"exposed_direct": false,
+"exposed_any": false
+},
+"p348": {
+"goals": [
+"in cream_cheese_1 basket_1_contain_region",
+"in butter_1 basket_1_contain_region"
+],
+"T": 393,
+"ok": true,
+"stable": {
+"tick": 244,
+"goal": "in butter_1 basket_1_contain_region",
+"obj": "butter_1"
+},
+"other_goals_true_at_end": [
+false
+],
+"pred_stays_true": true,
+"pred_true_at_end": true,
+"supports": [
+"basket_1"
+],
+"direct_first": null,
+"n_direct": 0,
+"indirect_first": [
+303,
+"basket_1",
+"robot0_base"
+],
+"n_indirect": 9,
+"exposed_direct": false,
+"exposed_any": true
+},
+"p409": {
+"goals": [
+"close white_cabinet_1_bottom_region",
+"in akita_black_bowl_1 white_cabinet_1_bottom_region"
+],
+"T": 208,
+"ok": true,
+"stable": {
+"tick": 152,
+"goal": "in akita_black_bowl_1 white_cabinet_1_bottom_region",
+"obj": "akita_black_bowl_1"
+},
+"other_goals_true_at_end": [
+false
+],
+"pred_stays_true": true,
+"pred_true_at_end": true,
+"supports": [
+"white_cabinet_1"
+],
+"direct_first": null,
+"n_direct": 0,
+"indirect_first": [
+187,
+"white_cabinet_1",
+"robot0_base"
+],
+"n_indirect": 9,
+"exposed_direct": false,
+"exposed_any": true
+},
+"p410": {
+"goals": [
+"close white_cabinet_1_bottom_region",
+"in akita_black_bowl_1 white_cabinet_1_bottom_region"
+],
+"T": 208,
+"ok": true,
+"stable": {
+"tick": 151,
+"goal": "in akita_black_bowl_1 white_cabinet_1_bottom_region",
+"obj": "akita_black_bowl_1"
+},
+"other_goals_true_at_end": [
+false
+],
+"pred_stays_true": true,
+"pred_true_at_end": true,
+"supports": [
+"white_cabinet_1"
+],
+"direct_first": null,
+"n_direct": 0,
+"indirect_first": [
+191,
+"white_cabinet_1",
+"robot0_base"
+],
+"n_indirect": 6,
+"exposed_direct": false,
+"exposed_any": true
+},
+"p42": {
+"goals": [
+"close white_cabinet_1_bottom_region",
+"in akita_black_bowl_1 white_cabinet_1_bottom_region"
+],
+"T": 522,
+"ok": false,
+"stable": {
+"tick": 279,
+"goal": "in akita_black_bowl_1 white_cabinet_1_bottom_region",
+"obj": "akita_black_bowl_1"
+},
+"other_goals_true_at_end": [
+false
+],
+"pred_stays_true": true,
+"pred_true_at_end": true,
+"supports": [
+"white_cabinet_1"
+],
+"direct_first": null,
+"n_direct": 0,
+"indirect_first": [
+318,
+"white_cabinet_1",
+"robot0_base"
+],
+"n_indirect": 192,
+"exposed_direct": false,
+"exposed_any": true
+},
+"p486": {
+"goals": [
+"on porcelain_mug_1 plate_1",
+"on white_yellow_mug_1 plate_2"
+],
+"T": 522,
+"ok": false,
+"stable": null,
+"why": {
+"on porcelain_mug_1 plate_1": "predicate never true",
+"on white_yellow_mug_1 plate_2": "predicate never true"
+}
+},
+"p497": {
+"goals": [
+"in black_book_1 desk_caddy_1_back_contain_region"
+],
+"T": 522,
+"ok": false,
+"stable": null,
+"why": {
+"in black_book_1 desk_caddy_1_back_contain_region": "predicate never true"
+}
+},
+"p508": {
+"goals": [
+"in black_book_1 desk_caddy_1_back_contain_region"
+],
+"T": 522,
+"ok": false,
+"stable": null,
+"why": {
+"in black_book_1 desk_caddy_1_back_contain_region": "predicate never true"
+}
+},
+"p524": {
+"goals": [
+"in black_book_1 desk_caddy_1_back_contain_region"
+],
+"T": 522,
+"ok": false,
+"stable": null,
+"why": {
+"in black_book_1 desk_caddy_1_back_contain_region": "predicate never true"
+}
+},
+"p552": {
+"goals": [
+"on porcelain_mug_1 plate_1",
+"on chocolate_pudding_1 living_room_table_plate_right_region"
+],
+"T": 522,
+"ok": false,
+"stable": {
+"tick": 396,
+"goal": "on chocolate_pudding_1 living_room_table_plate_right_region",
+"obj": "chocolate_pudding_1"
+},
+"other_goals_true_at_end": [
+false
+],
+"pred_stays_true": true,
+"pred_true_at_end": true,
+"supports": [
+"living_room_table"
+],
+"direct_first": [
+488,
+"robot0_base"
+],
+"n_direct": 5,
+"indirect_first": null,
+"n_indirect": 0,
+"exposed_direct": true,
+"exposed_any": true
+},
+"p594": {
+"goals": [
+"in alphabet_soup_1 basket_1_contain_region",
+"in cream_cheese_1 basket_1_contain_region"
+],
+"T": 522,
+"ok": false,
+"stable": {
+"tick": 100,
+"goal": "in cream_cheese_1 basket_1_contain_region",
+"obj": "cream_cheese_1"
+},
+"other_goals_true_at_end": [
+false
+],
+"pred_stays_true": true,
+"pred_true_at_end": true,
+"supports": [
+"basket_1"
+],
+"direct_first": null,
+"n_direct": 0,
+"indirect_first": null,
+"n_indirect": 0,
+"exposed_direct": false,
+"exposed_any": false
+},
+"p596": {
+"goals": [
+"in alphabet_soup_1 basket_1_contain_region",
+"in cream_cheese_1 basket_1_contain_region"
+],
+"T": 522,
+"ok": false,
+"stable": {
+"tick": 155,
+"goal": "in cream_cheese_1 basket_1_contain_region",
+"obj": "cream_cheese_1"
+},
+"other_goals_true_at_end": [
+false
+],
+"pred_stays_true": true,
+"pred_true_at_end": true,
+"supports": [
+"basket_1"
+],
+"direct_first": null,
+"n_direct": 0,
+"indirect_first": [
+460,
+"basket_1",
+"robot0_base"
+],
+"n_indirect": 8,
+"exposed_direct": false,
+"exposed_any": true
+},
+"p600": {
+"goals": [
+"in alphabet_soup_1 basket_1_contain_region",
+"in cream_cheese_1 basket_1_contain_region"
+],
+"T": 323,
+"ok": true,
+"stable": {
+"tick": 182,
+"goal": "in cream_cheese_1 basket_1_contain_region",
+"obj": "cream_cheese_1"
+},
+"other_goals_true_at_end": [
+false
+],
+"pred_stays_true": true,
+"pred_true_at_end": true,
+"supports": [
+"basket_1"
+],
+"direct_first": null,
+"n_direct": 0,
+"indirect_first": null,
+"n_indirect": 0,
+"exposed_direct": false,
+"exposed_any": false
+},
+"p646": {
+"goals": [
+"in white_yellow_mug_1 microwave_1_heating_region",
+"close microwave_1"
+],
+"T": 236,
+"ok": true,
+"stable": {
+"tick": 157,
+"goal": "in white_yellow_mug_1 microwave_1_heating_region",
+"obj": "white_yellow_mug_1"
+},
+"other_goals_true_at_end": [
+false
+],
+"pred_stays_true": true,
+"pred_true_at_end": true,
+"supports": [
+"microwave_1"
+],
+"direct_first": null,
+"n_direct": 0,
+"indirect_first": [
+220,
+"microwave_1",
+"robot0_base"
+],
+"n_indirect": 16,
+"exposed_direct": false,
+"exposed_any": true
+},
+"p685": {
+"goals": [
+"in alphabet_soup_1 basket_1_contain_region",
+"in tomato_sauce_1 basket_1_contain_region"
+],
+"T": 522,
+"ok": false,
+"stable": null,
+"why": {
+"in alphabet_soup_1 basket_1_contain_region": "predicate never true",
+"in tomato_sauce_1 basket_1_contain_region": "predicate never true"
+}
+},
+"p72": {
+"goals": [
+"close white_cabinet_1_bottom_region",
+"in akita_black_bowl_1 white_cabinet_1_bottom_region"
+],
+"T": 415,
+"ok": true,
+"stable": {
+"tick": 188,
+"goal": "in akita_black_bowl_1 white_cabinet_1_bottom_region",
+"obj": "akita_black_bowl_1"
+},
+"other_goals_true_at_end": [
+false
+],
+"pred_stays_true": true,
+"pred_true_at_end": true,
+"supports": [
+"white_cabinet_1"
+],
+"direct_first": null,
+"n_direct": 0,
+"indirect_first": [
+227,
+"white_cabinet_1",
+"robot0_base"
+],
+"n_indirect": 184,
+"exposed_direct": false,
+"exposed_any": true
+},
+"p736": {
+"goals": [
+"turnon flat_stove_1",
+"on moka_pot_1 flat_stove_1_cook_region"
+],
+"T": 255,
+"ok": true,
+"stable": null,
+"why": {
+"on moka_pot_1 flat_stove_1_cook_region": "predicate never true"
+}
+},
+"p744": {
+"goals": [
+"turnon flat_stove_1",
+"on moka_pot_1 flat_stove_1_cook_region"
+],
+"T": 251,
+"ok": true,
+"stable": null,
+"why": {
+"on moka_pot_1 flat_stove_1_cook_region": "predicate never true"
+}
+},
+"p800": {
+"goals": [
+"close white_cabinet_1_bottom_region",
+"in akita_black_bowl_1 white_cabinet_1_bottom_region"
+],
+"T": 522,
+"ok": false,
+"stable": {
+"tick": 290,
+"goal": "in akita_black_bowl_1 white_cabinet_1_bottom_region",
+"obj": "akita_black_bowl_1"
+},
+"other_goals_true_at_end": [
+false
+],
+"pred_stays_true": true,
+"pred_true_at_end": true,
+"supports": [
+"white_cabinet_1"
+],
+"direct_first": null,
+"n_direct": 0,
+"indirect_first": [
+318,
+"white_cabinet_1",
+"robot0_base"
+],
+"n_indirect": 198,
+"exposed_direct": false,
+"exposed_any": true
+},
+"p817": {
+"goals": [
+"close white_cabinet_1_bottom_region",
+"in akita_black_bowl_1 white_cabinet_1_bottom_region"
+],
+"T": 522,
+"ok": false,
+"stable": {
+"tick": 460,
+"goal": "in akita_black_bowl_1 white_cabinet_1_bottom_region",
+"obj": "akita_black_bowl_1"
+},
+"other_goals_true_at_end": [
+false
+],
+"pred_stays_true": false,
+"pred_true_at_end": false,
+"supports": [
+"white_cabinet_1"
+],
+"direct_first": [
+494,
+"robot0_base"
+],
+"n_direct": 28,
+"indirect_first": [
+500,
+"white_cabinet_1",
+"robot0_base"
+],
+"n_indirect": 22,
+"exposed_direct": true,
+"exposed_any": true
+},
+"p827": {
+"goals": [
+"close white_cabinet_1_bottom_region",
+"in akita_black_bowl_1 white_cabinet_1_bottom_region"
+],
+"T": 384,
+"ok": true,
+"stable": {
+"tick": 309,
+"goal": "in akita_black_bowl_1 white_cabinet_1_bottom_region",
+"obj": "akita_black_bowl_1"
+},
+"other_goals_true_at_end": [
+false
+],
+"pred_stays_true": true,
+"pred_true_at_end": true,
+"supports": [
+"white_cabinet_1"
+],
+"direct_first": null,
+"n_direct": 0,
+"indirect_first": [
+344,
+"white_cabinet_1",
+"robot0_base"
+],
+"n_indirect": 40,
+"exposed_direct": false,
+"exposed_any": true
+},
+"p877": {
+"goals": [
+"in black_book_1 desk_caddy_1_back_contain_region"
+],
+"T": 522,
+"ok": false,
+"stable": null,
+"why": {
+"in black_book_1 desk_caddy_1_back_contain_region": "predicate never true"
+}
+},
+"p920": {
+"goals": [
+"in black_book_1 desk_caddy_1_back_contain_region"
+],
+"T": 522,
+"ok": false,
+"stable": null,
+"why": {
+"in black_book_1 desk_caddy_1_back_contain_region": "predicate never true"
+}
+},
+"p934": {
+"goals": [
+"on porcelain_mug_1 plate_1",
+"on chocolate_pudding_1 living_room_table_plate_right_region"
+],
+"T": 522,
+"ok": false,
+"stable": null,
+"why": {
+"on porcelain_mug_1 plate_1": "predicate never true",
+"on chocolate_pudding_1 living_room_table_plate_right_region": "predicate never true"
+}
+},
+"p94": {
+"goals": [
+"in white_yellow_mug_1 microwave_1_heating_region",
+"close microwave_1"
+],
+"T": 282,
+"ok": true,
+"stable": {
+"tick": 200,
+"goal": "in white_yellow_mug_1 microwave_1_heating_region",
+"obj": "white_yellow_mug_1"
+},
+"other_goals_true_at_end": [
+false
+],
+"pred_stays_true": true,
+"pred_true_at_end": true,
+"supports": [
+"microwave_1"
+],
+"direct_first": null,
+"n_direct": 0,
+"indirect_first": [
+213,
+"microwave_1",
+"robot0_base"
+],
+"n_indirect": 24,
+"exposed_direct": false,
+"exposed_any": true
+},
+"p950": {
+"goals": [
+"on porcelain_mug_1 plate_1",
+"on chocolate_pudding_1 living_room_table_plate_right_region"
+],
+"T": 522,
+"ok": false,
+"stable": null,
+"why": {
+"on porcelain_mug_1 plate_1": "predicate never true",
+"on chocolate_pudding_1 living_room_table_plate_right_region": "predicate never true"
+}
+},
+"p971": {
+"goals": [
+"in alphabet_soup_1 basket_1_contain_region",
+"in cream_cheese_1 basket_1_contain_region"
+],
+"T": 346,
+"ok": true,
+"stable": {
+"tick": 180,
+"goal": "in alphabet_soup_1 basket_1_contain_region",
+"obj": "alphabet_soup_1"
+},
+"other_goals_true_at_end": [
+false
+],
+"pred_stays_true": true,
+"pred_true_at_end": true,
+"supports": [
+"basket_1"
+],
+"direct_first": null,
+"n_direct": 0,
+"indirect_first": null,
+"n_indirect": 0,
+"exposed_direct": false,
+"exposed_any": false
+},
+"p982": {
+"goals": [
+"in alphabet_soup_1 basket_1_contain_region",
+"in cream_cheese_1 basket_1_contain_region"
+],
+"T": 522,
+"ok": false,
+"stable": null,
+"why": {
+"in alphabet_soup_1 basket_1_contain_region": "predicate never true",
+"in cream_cheese_1 basket_1_contain_region": "predicate never true"
+}
+},
+"p99": {
+"goals": [
+"in white_yellow_mug_1 microwave_1_heating_region",
+"close microwave_1"
+],
+"T": 260,
+"ok": true,
+"stable": null,
+"why": {
+"in white_yellow_mug_1 microwave_1_heating_region": "predicate never true"
+}
+}
+}
