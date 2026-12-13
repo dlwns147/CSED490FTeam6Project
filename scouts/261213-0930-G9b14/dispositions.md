@@ -4,3 +4,6 @@ Round 1 (09:42):
 |---|---|---|---|---|---|
 | K1 few-step flow student: sample-recoverable success; spare head compute to candidates vs steps | claude #1 | REJECT moderate (strawman-rival) | REJECT moderate (cannot-fail: slice-1 WIN occurs under pure outcome stochasticity; repair: per-decision branch-rollout separability AUROC vs random pick) | REJECT for design | author repair (clsr), then re-gate both |
 | K2 joint arm-gripper timing in few-step policy | codex #1 | PARK strong (missing: exposure of native successes to an independent gripper redraw) | REJECT superficial (product arm is a policy no method deploys; G-0001 one-step gap -8.6 [-18.1,+1.0] includes 0; repair: ESP-style joint vs channel-summed energy score contest) | value split | both threads re-gate on value |
+Round 2 (09:47):
+- K2 value split re-gates: Codex PARK strong ("Separately predicted gripper timing is a published architectural choice ... still open: exposure"); Claude REJECT superficial ("neither outcome changes a decision ... No published or internal policy draws arm and gripper sequences independently"). Rule (value split): a decision left open clears value; Claude shows none depends on the answer and Codex names no decision either -> value not cleared -> NOT ADOPTED, stops.
+- K1 last repair: re-gates by both running.
