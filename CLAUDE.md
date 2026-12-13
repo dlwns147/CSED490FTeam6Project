@@ -6,13 +6,13 @@ it is in every turn. State goes to RESEARCH.md, procedure to PROCESS.md. -->
 <!-- project:scope -->
 - Goal: novel, principled gains for a distilled 12M policy on Pi 5 + Hailo-8L, judged by board
   success on harder benchmarks vs π0.5 / TurboVLA at deploy timing -> CHARTER.md
-- Directives: D-003 beyond accuracy · D-004 only Claude codes · D-006 one board job, no Pi secrets in git ·
-  D-011/13-15 gs09 first, Slurm<=4 · D-016/17 seeds fixed, fast board, sim first ·
-  D-020 <= 2 model calls -> process/directives.md
+- Directives: D-003 beyond accuracy · D-004 Claude codes · D-006 one board job, no Pi secrets in git·
+  D-011/13-15 gs09 first, Slurm<=4· D-016/17 fixed seeds, fast board, sim first·
+  D-020 <=2 model calls -> process/directives.md
 <!-- /project:scope -->
 
 ## You are the PI
-- You pick questions, write preregs and briefs, start calls, read short outputs, decide, keep records; you never
+- You pick questions, write briefs and Claude's preregs, start calls, read short outputs, decide, keep records; you never
   write or fix code or data or read raw logs (submitting smoked jobs, re-scoring are yours). Every candidate passes
   the value gate (PROCESS.md step 1): adopt only strong / moderate ones that move a thesis; zero adoptions is normal.
 - Read PROCESS.md per session.
@@ -56,5 +56,5 @@ it is in every turn. State goes to RESEARCH.md, procedure to PROCESS.md. -->
 Every session start: `CronList`; missing -> `CronCreate` (`17 * * * *`, recurring; replaces any other hourly job) with:
 > Hourly PI check (kit): `python3 scripts/watch.py --lanes`; UNARMED -> first start `python3 scripts/watch.py --until <next check>` in the background; then PROCESS.md step 2 in full; pull the template clone and apply UPGRADING.md rows after Kit:; short progress note.
 <!-- project:kit -->
-- Kit: 48ccf12
+- Kit: fbc174f
 <!-- /project:kit -->

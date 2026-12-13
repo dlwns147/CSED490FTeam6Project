@@ -242,7 +242,8 @@ def test_standing_rules_in_every_prompt():
     assert set(text) == {"Proposal", "Review", "Analysis"}
     need = {"scout.md": ["Proposal"], "scout_stage2.md": ["Proposal"], "value_gate.md": ["Proposal", "Review"],
             "reviewer.md": ["Proposal", "Review", "Analysis"], "auditor.md": ["Review", "Analysis"],
-            "cross_review.md": ["Proposal", "Review", "Analysis"], "executor.md": ["Analysis"]}
+            "cross_review.md": ["Proposal", "Review", "Analysis"], "executor.md": ["Analysis"],
+            "prereg_author.md": ["Proposal", "Analysis"]}
     for f, ks in need.items():
         body = norm((ROOT / "prompts" / f).read_text())
         for k in ks:
@@ -993,3 +994,64 @@ def test_no_push_sets_global_idle_channel(tmp_path):
     d = json.loads(g.read_text())
     assert d == {"keep": 1, "preferredNotifChannel": "notifications_disabled"}
     assert json.loads((tmp_path / "settings.json").read_text())["agentPushNotifEnabled"] is False
+
+
+def test_packet_refuses_review_without_dispositions_or_probe(tmp_path):
+    """Review N+1 waits for a disposition per issue of review N and for a probe result the review asked for."""
+    import os, time
+    ed = tmp_path / "experiments" / "E-0001"
+    (ed / "calls").mkdir(parents=True)
+    (ed / "prereg.md").write_text("# E-0001\n- Sample size: x\n")
+    (ed / "review_1.md").write_text('```review\nok_to_lock: false\nissues:\n'
+                                    '  - {class: D, flip: "a", bound: "b", issue: "c", closure: "d", severity: blocking}\n'
+                                    '  - {class: D, flip: "a", bound: "b", issue: "c", closure: "d", probe: "SE", severity: blocking}\n```\n')
+    out = ed / "calls" / "review_2"
+    assert len(packet.review_ready(out, tmp_path)) == 2
+    (ed / "prereg.md").write_text("# E-0001\n- Review 1 issue 1: rejected — x\n- Review 1 issue 2: accepted — wider\n")
+    bad = packet.review_ready(out, tmp_path)
+    assert len(bad) == 1 and "probe" in bad[0]
+    (ed / "results" / "probes").mkdir(parents=True)
+    p = ed / "results" / "probes" / "p1.md"
+    p.write_text("SE 1.1\n")
+    t = (ed / "review_1.md").stat().st_mtime + 5
+    os.utime(p, (t, t))
+    assert packet.review_ready(out, tmp_path) == []
+    assert packet.review_ready(ed / "calls" / "review_1", tmp_path) == []
+    with pytest.raises(SystemExit):
+        p.unlink()
+        packet.main([str(out), "experiments/E-0001/prereg.md", "--root", str(tmp_path)])
+
+
+def test_lock_ok_and_followups(tmp_path, monkeypatch):
+    """Runs need a lock that names a passing review; gate outcomes nobody acted on are listed."""
+    import hashlib, time as _t
+    ed = tmp_path / "experiments" / "E-0001"
+    ed.mkdir(parents=True)
+    (ed / "prereg.md").write_text("# E\n")
+    assert packet.lock_ok(ed) == ""
+    (ed / "review_1.md").write_text("```review\nok_to_lock: false\nissues: []\n```\n")
+    assert "in review" in packet.lock_ok(ed)
+    (ed / "prereg.md").write_text("# E\n- Reviewed: review_1, sha256 x\n")
+    (ed / "prereg.lock").write_text(hashlib.sha256((ed / "prereg.md").read_bytes()).hexdigest() + "  prereg.md\n")
+    assert "without a passing" in packet.lock_ok(ed)
+    (ed / "review_1.md").write_text("```review\nok_to_lock: true\nissues: []\n```\n")
+    assert packet.lock_ok(ed) == ""
+    (ed / "prereg.md").write_text("# E\n- Reviewed: review_1, sha256 x\nedit\n")
+    assert "changed after" in packet.lock_ok(ed)
+    assert packet.main(["--lock-ok", str(ed)]) == 1
+    import watch
+    b = tmp_path / "scouts" / "b1"
+    b.mkdir(parents=True)
+    (b / "candidates.md").write_text("## K1\n")
+    g = '```gate\ngate:\n- {id: "K1", verdict: %s, class: strong, accept_if: ""}\n```\n'
+    (b / "gate_codex.md").write_text(g % "PARK")
+    (b / "gate_claude.md").write_text(g % "PASS")
+    old = _t.time() - 3 * 3600
+    for f in b.iterdir():
+        os.utime(f, (old, old))
+    monkeypatch.chdir(tmp_path)
+    assert any("no dispositions" in x for x in watch.followups())
+    (b / "dispositions.md").write_text("- K1: parked, waiting\n")
+    assert any("PARK" in x for x in watch.followups())
+    (b / "dispositions.md").write_text("- K1: parked; feasibility check E-0002 assigned\n")
+    assert watch.followups() == []

@@ -1,0 +1,35 @@
+# Re-gate of a revised candidate
+
+You judged this candidate earlier in this conversation. `candidate.md` in this folder is its revision: the new
+`## K<n>` section and what changed, with the reason it answers. Judge the revision, not your earlier verdict:
+
+1. Does the change remove the reason you gave (quote your earlier reason and the clause of the revision that answers
+   it)? A rewording that leaves the same rival able to satisfy WIN, or the same missing fact unmeasured, does not.
+2. What the change makes new: search only for what the revision adds (a new component, operation, comparator or
+   setting); reuse the searches and records you already opened in this conversation, citing them.
+3. Any new reason the revision itself creates (a narrower claim that is now shown, a cheaper rival).
+4. For each objection that decides your verdict, mark it `still open`, `created by this revision` or `present
+   earlier, first raised now`; for the last two quote the changed clause or the earlier clause that already exposed
+   it, and say which decision the counterexample reverses. Name the single objection that would still block if the
+   others were fixed.
+5. When `candidate.md` says this is the last repair and you rate the question strong or moderate: if a correction that
+   preserves the field decision and its decisive rival, on the same arms, units, endpoint and budget, would meet every
+   objection, write it verbatim in `accept_if` (empty otherwise). It adds no arm, unit or run. Compare the surviving
+   question with the original candidate: a changed question is rated on its own contribution under the ordinary value
+   rubric; if only a choice among existing configurations survives, rate it incremental and leave `accept_if` empty.
+6. **Design route.** After a repair, if you rate the surviving question strong or moderate and every objection that
+   still decides your verdict is about the test (a rival that can satisfy WIN, a missing comparator, an unproven cost
+   or precision, a wrong selection rule), not the question (no cited result, derivation or unit-level record shows it
+   settled or unresolvable), fill `design`: "decision: <the field decision>; rival: <the decisive rival>; estimand:
+   <...>; contrast: <the arms and budget that could decide it>". Your verdict and objections stay as they are; the
+   prereg must answer each of them before its first review. Leave `design` empty when the revision changed the
+   question, when a cheap fact decides it (PARK), or when the question itself fails.
+
+On a value split, the gate that rates it incremental or superficial answers the other gate's named field decision and
+its evidence directly (quote both): show why that decision is not changed by either outcome, or that a cited result
+already settles it on these units; if you cannot, rate it moderate and keep your design objections as they are (PARK
+on the fact that would decide). On a value split between the gates, test the cited deciding result against this candidate's population,
+comparator, cost and outcome: a shown duplicate retires it (`repair: settled`); a decision it leaves open clears
+value; unresolved stays PARK. Design objections keep their own verdict.
+Answer every objection in `objections.md` when it is there, not only yours. Be as strict as on a new candidate: judging it again in this conversation is no reason to pass it. End with the gate
+block in the same format as before, one row for this candidate, then a ```searches block for papers not yet filed.
