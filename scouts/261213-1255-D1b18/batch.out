@@ -1,1 +1,6 @@
 grasp, placement, precision, object pose, initial state, contact: 43 papers, newest 2026-12, 40 searches -> scouts/261213-1255-D1b18/literature.md
+searches +3, refs 6, papers 6 -> map 227 rows
+searches +5, refs 9, papers 5 -> map 228 rows
+searches +5, refs 9, papers 5 -> map 231 rows
+searches +2, refs 4, papers 1 -> map 232 rows
+ended 12:58: codex ok, claude ok; next: python3 scripts/candidates.py scouts/261213-1255-D1b18
