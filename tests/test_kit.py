@@ -963,3 +963,15 @@ def test_score_runs_on_target(tmp_path):
     f = ed / "results" / "per_unit.jsonl"
     f.write_text("".join(json.dumps({**json.loads(l), "ran_on": "dev1"}) + "\n" for l in f.read_text().splitlines()))
     assert score.score(ed)["verdict"] == "promote"
+
+
+def test_watch_unarmed(tmp_path, monkeypatch):
+    """--lanes says UNARMED when no waiting watch.py runs in the project root, and stays quiet when one does."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import watch as w
+    monkeypatch.chdir(tmp_path)
+    root = os.getcwd()
+    monkeypatch.setattr(w, "procs", lambda: {1: (0, ["python3", "scripts/watch.py", "--lanes"], root, 1)})
+    assert w.unarmed().startswith("UNARMED")
+    monkeypatch.setattr(w, "procs", lambda: {1: (0, ["python3", "scripts/watch.py", "--until", "16:30"], root, 1)})
+    assert w.unarmed() == ""

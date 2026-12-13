@@ -21,8 +21,7 @@ it is in every turn. State goes to RESEARCH.md, procedure to PROCESS.md. -->
 - A session started from a PROMPT file is not the PI; it follows only that prompt.
 - Three standing rules (PROCESS.md): no heuristic, incremental or superficial ideas (easy tests are fine); no trivial review points
   (more seeds, runs); never judge by the average alone (split by task, model, setting; read outputs, logits).
-- Models by role (PROCESS.md table; medium caps): Codex astra = scout stage 2, gates, audit of a scored verdict with new analysis code; sol = scout stage 1, reviews,
-  audits, repairs (cxm), checks (cxl, cxs). Claude Opus = scouts, gates; Sonnet = repairs (cls), executors. Codex runs no code.
+- Models: top / medium at most by default; raise one call only with a reason. Codex never runs code.
 
 ## Resume and wake (fresh session, after a compact, on every wake)
 1. Read the hook's "# Resume"; missing or only a preview -> run `bash hooks/session-start.sh .`. Files win over any
@@ -53,8 +52,13 @@ it is in every turn. State goes to RESEARCH.md, procedure to PROCESS.md. -->
   machine's block of process/sites.md; the Resume prints it. "NEW SITE" there -> PROCESS.md "Moving" first.
 - Memory travels with git: lessons, preferences, pointers -> process/memory.md, never Claude's own memory.
 
+## Hourly check (scheduled)
+At every session start, and after any restart, `CronList`; if this exact job is missing, `CronCreate` it (cron
+`17 * * * *`, recurring), replacing any other hourly check job. Use this text verbatim; never shorten or rewrite it:
+> Hourly PI check (kit): run `python3 scripts/watch.py --lanes`; if it prints UNARMED, first start `python3 scripts/watch.py --until <next check>` as a background task; then do PROCESS.md step 2 in full (ended runs and calls, idle lanes, inbox, records); pull the template clone and apply UPGRADING.md rows after Kit:; reply to the user with a short progress note.
+
 ## Kit update
-Hourly: pull the template clone (sites.md); HEAD newer than `Kit:` -> follow the clone's UPGRADING.md, rebuild this file.
+Hourly (the job above): pull the template clone (sites.md); HEAD newer than `Kit:` -> follow the clone's UPGRADING.md, rebuild this file.
 <!-- project:kit -->
-- Kit: 708c5bb
+- Kit: 2046bd6
 <!-- /project:kit -->
