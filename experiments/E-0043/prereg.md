@@ -67,3 +67,4 @@ necessity = mean_task(mean(Y_S - Y_C)); CI = task_cluster_bootstrap(20000, 20261
 
 ## Review dispositions
 (none yet)
+- review_1 (11:23, cxm) blocking D: WIN and KILL share the 20 pp boundary (0 pp gap); precision for release-conditioned units unmeasured; gate asked for off-support releases. Accepted. Action: E-0042 probe p3 (dev cells 300-319) measures off-support yield, fidelity, two-way discordance and cost; the prereg will then be rewritten: primary population = off-support post-reversal-request first releases (on-support as control population), WIN iff lower >= 0.10 and point >= 0.30, KILL iff upper < 0.30, sample size from p3.

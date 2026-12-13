@@ -38,3 +38,10 @@ Project: task-cluster half-width for 200 pairs from measured discordance and tas
 
 ## Budget
 p0, p1: CPU / logs (a re-run with added logging, if needed, counts inside p2's cap). p2 <= 1 GPU-h on gs09 GPUs; no board.
+
+## Probe p3 (added 11:30 after E-0043 review_1 blocking issue; <= 1.5 GPU-h, development cells only)
+Review_1 of E-0043 (quoted): "Replay the native, truthful-render and continued-motion arms on existing development episodes selected by the two-frame rule. Log support at release, executed gripper values and both directions of paired discordance by task. Measure fresh-cell yield and GPU time including rejected starts at the intended native rollout cap, then project decision precision under the registered episode and GPU caps."
+Cells: tasks 0-9 x inits 300-319 (200 dev episodes; never used elsewhere), N head, F3 v10 flags as E-0042. Native run with logged request ticks and the request k* that produced the first lifted open command; stop the native run 10 ticks after the first lifted release (or success / 1200 ticks).
+Eligible: k*'s two history frames after the latest reversal before the release, release within 10 ticks of that reversal. Split: off-support (object xy >= 0.07 m from the receptacle at release) vs on-support.
+Arms at the restored k* snapshot (same flow noise): Nat (no render, native plan), S (truthful re-render, both frames), C (continued-motion re-render, both frames; arm dims from S, gripper dim from C), V (native frames, state frame r-1 := r; arm dims from S, gripper from V).
+Record per unit: support class, Y per arm (lifted open executed in the plan window), min executed gripper value per arm, task. Report: eligible yield per task and by support class per episode started; Nat and S reproduction of the native release; S-C and S-V discordance in both directions by support class and task; GPU-s per episode incl. rejected; projected task-cluster half-width for necessity among off-support units at 1500 episodes / 6 GPU-h.
