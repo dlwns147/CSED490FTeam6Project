@@ -26,3 +26,4 @@
 - (2026-12-13 09:20) kit 463b2d9 -> 708c5bb: install_hook.py leaves github.com out of ssh connection reuse (hung master stalled git fetch); no action beyond copy.
 - (2026-12-13 16:15) kit 708c5bb -> 2046bd6: watch.py --lanes prints UNARMED; fixed hourly cron job (17 * * * *) from templates/CLAUDE.md, created in this session; CLAUDE.md 5.1 KB > 4.5 KB because the template itself is 4.9 KB (issue 261213-1613-project-9490).
 - (2026-12-13 16:36) kit 2046bd6 -> 60f1ce4: CLAUDE.md rebuilt (4.5 KB; hourly job text changed, cron re-created); Codex scout stage 2 now sol medium (cxmr), astra only for gates and new-code audits; D-020 line reapplied in kit.sh.
+- (2026-12-13 17:42) kit 60f1ce4 -> 9c4fb1e: astra seats (cx/cxr) fall back to sol while the Codex window is used faster than time passes (cost.py --pace); install_hook turns off the idle alert; D-020 line reapplied.

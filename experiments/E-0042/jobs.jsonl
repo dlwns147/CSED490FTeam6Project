@@ -45,3 +45,9 @@
 {"run_id": "E-0042-p3-lane2", "event": "submitted", "host": "gs09-dlimp"}
 {"run_id": "E-0042-p3-lane3", "where": "gs09", "gpus": 1, "gpu_ids": [3], "gpu_type": "RTX3090", "log": "/SSD/dl_imp_vla/work/E-0042/out/lane3.log (host /SSD/sj_dl_imp/dl_imp_vla/work/E-0042/out)", "cmd": "p3_lane.sh 3 full \"3 7\" 20 300", "code_rev": "p3-make_e42b", "status": "running"}
 {"run_id": "E-0042-p3-lane3", "event": "submitted", "host": "gs09-dlimp"}
+{"run_id": "E-0042-p2-smoke-t0", "status": "abandoned", "note": "reconciled 2026-12-13 17:45: experiment closed, no process remains"}
+{"run_id": "E-0042-p3-sm", "status": "abandoned", "note": "reconciled 2026-12-13 17:45: experiment closed, no process remains"}
+{"run_id": "E-0042-p3-lane0", "status": "abandoned", "note": "reconciled 2026-12-13 17:45: experiment closed, no process remains"}
+{"run_id": "E-0042-p3-lane1", "status": "abandoned", "note": "reconciled 2026-12-13 17:45: experiment closed, no process remains"}
+{"run_id": "E-0042-p3-lane2", "status": "abandoned", "note": "reconciled 2026-12-13 17:45: experiment closed, no process remains"}
+{"run_id": "E-0042-p3-lane3", "status": "abandoned", "note": "reconciled 2026-12-13 17:45: experiment closed, no process remains"}

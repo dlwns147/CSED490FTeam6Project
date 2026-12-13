@@ -6,3 +6,5 @@
 {"run_id": "E-0036-p1", "event": "aborted", "host": "gs09", "note": "first launch failed: code not synced (sync run from wrong dir); relaunched as E-0036-p1b"}
 {"run_id": "E-0036-p1b", "where": "gs09 dlimp", "gpus": 4, "gpu_ids": "0,1,2,3", "gpu_type": "RTX 3090", "log": "/SSD/dl_imp_vla/work/E-0036/out/p1.log (gs09)", "cmd": "code/probe_p1.sh", "code_rev": "8501e3bf146a", "host": "gs09", "status": "running"}
 {"run_id": "E-0036-p1b", "event": "submitted", "host": "gs09", "note": "detached docker exec; end = EXIT line in log"}
+{"run_id": "E-0036-p1", "status": "abandoned", "note": "reconciled 2026-12-13 17:45: experiment closed, no process remains"}
+{"run_id": "E-0036-p1b", "status": "abandoned", "note": "reconciled 2026-12-13 17:45: experiment closed, no process remains"}

@@ -36,3 +36,9 @@
 {"run_id":"E-0031-r2-simgl","event":"submitted","host":"gs09","pid":254158}
 {"run_id": "E-0031-r2-gpumulti", "where": "ssh:gs02-gs09 (dlimp) + Pi", "gpus": 4, "gpu_ids": "0,1,2,3", "gpu_type": "gs09 GPU0-3 EGL render only (shared with E-0032) + Pi5/Hailo", "log": "gs09:/SSD/dl_imp_vla/work/E-0031/gpumulti.log", "cmd": "code/r2_step4.sh -> board_chain31b.sh gpumulti panel30.jobs (8 persistent workers, GPU EGL, lazy render); starts after step 1 and the sim check end", "code_rev": "9ec31f9+r2 code", "host": "gs09", "status": "running"}
 {"run_id":"E-0031-r2-gpumulti","event":"submitted","host":"gs09","pid":256531}
+{"run_id": "E-0031-setup", "status": "abandoned", "note": "reconciled 2026-12-13 17:45: experiment closed, no process remains"}
+{"run_id": "E-0031-cprof1", "status": "abandoned", "note": "reconciled 2026-12-13 17:45: experiment closed, no process remains"}
+{"run_id": "E-0031-r2-before2", "status": "abandoned", "note": "reconciled 2026-12-13 17:45: experiment closed, no process remains"}
+{"run_id": "E-0031-r2-par1", "status": "abandoned", "note": "reconciled 2026-12-13 17:45: experiment closed, no process remains"}
+{"run_id": "E-0031-r2-simgl", "status": "abandoned", "note": "reconciled 2026-12-13 17:45: experiment closed, no process remains"}
+{"run_id": "E-0031-r2-gpumulti", "status": "abandoned", "note": "reconciled 2026-12-13 17:45: experiment closed, no process remains"}

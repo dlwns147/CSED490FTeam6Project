@@ -76,3 +76,6 @@
 {"run_id": "E-0032-eval-R", "event": "submitted", "host": "gs09", "pid": 437467, "note": "evaluation of arm R; end line in work/E-0032/E-0032-eval-R.end on gs09"}
 {"run_id": "E-0032-eval-C", "status": "done", "rc": 0, "start": 1797097525, "end": 1797103021}
 {"run_id": "E-0032-eval-R", "status": "done", "rc": 0, "start": 1797097526, "end": 1797103123}
+{"run_id": "E-0032-setup", "status": "abandoned", "note": "reconciled 2026-12-13 17:45: experiment closed, no process remains"}
+{"run_id": "E-0032-base-eval", "status": "abandoned", "note": "reconciled 2026-12-13 17:45: experiment closed, no process remains"}
+{"run_id": "E-0032-pool-g09b", "status": "abandoned", "note": "reconciled 2026-12-13 17:45: experiment closed, no process remains"}

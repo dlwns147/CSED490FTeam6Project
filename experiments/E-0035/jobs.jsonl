@@ -117,3 +117,32 @@
 {"run_id": "E-0035-basefull-e3a", "event": "submitted", "host": "gs09"}
 {"run_id": "E-0035-basefull-e3b", "where": "gs09 dlimp", "gpus": 1, "gpu_ids": "3", "gpu_type": "RTX 3090", "log": "/SSD/dl_imp_vla/work/E-0035/basefull/lane_E-0035-basefull-e3b.log (gs09)", "cmd": "code/gs09_base_lane5.sh E-0035-basefull-e3b 3 (unfinished base jobs, mkdir-locked)", "status": "running", "host": "gs09"}
 {"run_id": "E-0035-basefull-e3b", "event": "submitted", "host": "gs09"}
+{"run_id": "E-0035-setup", "status": "abandoned", "note": "reconciled 2026-12-13 17:45: experiment closed, no process remains"}
+{"run_id": "E-0035-smoke1", "status": "abandoned", "note": "reconciled 2026-12-13 17:45: experiment closed, no process remains"}
+{"run_id": "E-0035-smoke3", "status": "abandoned", "note": "reconciled 2026-12-13 17:45: experiment closed, no process remains"}
+{"run_id": "E-0035-smoke4", "status": "abandoned", "note": "reconciled 2026-12-13 17:45: experiment closed, no process remains"}
+{"run_id": "E-0035-smoke5", "status": "abandoned", "note": "reconciled 2026-12-13 17:45: experiment closed, no process remains"}
+{"run_id": "E-0035-basefull-s4", "status": "abandoned", "note": "reconciled 2026-12-13 17:45: experiment closed, no process remains"}
+{"run_id": "E-0035-basefull-s5", "status": "abandoned", "note": "reconciled 2026-12-13 17:45: experiment closed, no process remains"}
+{"run_id": "E-0035-basefull-s6", "status": "abandoned", "note": "reconciled 2026-12-13 17:45: experiment closed, no process remains"}
+{"run_id": "E-0035-basefull-s7", "status": "abandoned", "note": "reconciled 2026-12-13 17:45: experiment closed, no process remains"}
+{"run_id": "E-0035-basefull-s8", "status": "abandoned", "note": "reconciled 2026-12-13 17:45: experiment closed, no process remains"}
+{"run_id": "E-0035-basefull-s9", "status": "abandoned", "note": "reconciled 2026-12-13 17:45: experiment closed, no process remains"}
+{"run_id": "E-0035-basefull-s10", "status": "abandoned", "note": "reconciled 2026-12-13 17:45: experiment closed, no process remains"}
+{"run_id": "E-0035-basefull-s11", "status": "abandoned", "note": "reconciled 2026-12-13 17:45: experiment closed, no process remains"}
+{"run_id": "E-0035-smoke6", "status": "abandoned", "note": "reconciled 2026-12-13 17:45: experiment closed, no process remains"}
+{"run_id": "E-0035-smoke7", "status": "abandoned", "note": "reconciled 2026-12-13 17:45: experiment closed, no process remains"}
+{"run_id": "E-0035-smoke7b", "status": "abandoned", "note": "reconciled 2026-12-13 17:45: experiment closed, no process remains"}
+{"run_id": "E-0035-chain2", "status": "abandoned", "note": "reconciled 2026-12-13 17:45: experiment closed, no process remains"}
+{"run_id": "E-0035-basefull-g6a3", "status": "abandoned", "note": "reconciled 2026-12-13 17:45: experiment closed, no process remains"}
+{"run_id": "E-0035-basefull-g6b3", "status": "abandoned", "note": "reconciled 2026-12-13 17:45: experiment closed, no process remains"}
+{"run_id": "E-0035-basefull-g7a3", "status": "abandoned", "note": "reconciled 2026-12-13 17:45: experiment closed, no process remains"}
+{"run_id": "E-0035-basefull-g7b3", "status": "abandoned", "note": "reconciled 2026-12-13 17:45: experiment closed, no process remains"}
+{"run_id": "E-0035-basefull-e0a", "status": "abandoned", "note": "reconciled 2026-12-13 17:45: experiment closed, no process remains"}
+{"run_id": "E-0035-basefull-e0b", "status": "abandoned", "note": "reconciled 2026-12-13 17:45: experiment closed, no process remains"}
+{"run_id": "E-0035-basefull-e1a", "status": "abandoned", "note": "reconciled 2026-12-13 17:45: experiment closed, no process remains"}
+{"run_id": "E-0035-basefull-e1b", "status": "abandoned", "note": "reconciled 2026-12-13 17:45: experiment closed, no process remains"}
+{"run_id": "E-0035-basefull-e2a", "status": "abandoned", "note": "reconciled 2026-12-13 17:45: experiment closed, no process remains"}
+{"run_id": "E-0035-basefull-e2b", "status": "abandoned", "note": "reconciled 2026-12-13 17:45: experiment closed, no process remains"}
+{"run_id": "E-0035-basefull-e3a", "status": "abandoned", "note": "reconciled 2026-12-13 17:45: experiment closed, no process remains"}
+{"run_id": "E-0035-basefull-e3b", "status": "abandoned", "note": "reconciled 2026-12-13 17:45: experiment closed, no process remains"}
