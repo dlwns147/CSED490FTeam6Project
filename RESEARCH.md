@@ -3,7 +3,7 @@
 Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archive/engine/RESEARCH_engine.md)
 
 ## Now
-- PAUSED (D-021, 12-14 04:35, user): watch and hourly job stopped, nothing running; resume only on the user's word.
+- PAUSED (D-021, 12-14 04:35): watch + hourly job off; resume on user word.
 - Method in use: paraphrase-trained head t2_ours_para_t on BCall's 9.5M int8 Hailo-8L encoder (E-0029 PROMOTE; board 187/210 vs 172/210).
 - Focus G-7 (D2): dynamic tasks vs pi0.5 / TurboVLA at deployment timing. E-0033/E-0034 HOLD: speed alone does not win; our head loses on F3 placing (34/54 failures in place phase). Tracks G-5/G-6: project track gets GPUs first.
 - 08:30 E-0035 CLOSED hold: F3 +7.0 [-2,+16]; keep incumbent. 10:55 E-0041 CLOSED kill (C-0056 refuted): after a missed first release nobody re-places. Batch 16: K2 -> C-0057 -> E-0042 feasibility (p0-p3, dev): off-support releases 3.5% of episodes -> C-0057 parked, E-0043 abandoned (11:50). D-PI-261213-5: D2 scouting paused (needs new input). Batch 17 (D1): K1 -> C-0058 -> E-0044 census: 8 contact-free failures in 3 tasks -> parked (12:55); K2 not adopted. 26/42 C failures never finish the first placement. Batch 18 (D1): 0 adopted (K1: design repair waits for Codex). b14 K2 -> C-0059 (arm-gripper joint law): E-0045 exposure 61/61; E-0046 closed unscored 01:00 (105 cells cannot resolve; dev +4.3 [-1.9,+10.8]) -> parked. D-PI-261213-6: scouting paused (Codex).
