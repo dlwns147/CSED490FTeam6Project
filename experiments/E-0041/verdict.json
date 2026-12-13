@@ -1,0 +1,134 @@
+{
+ "verdict": "hold",
+ "problems": [],
+ "notes": [],
+ "units_short": {},
+ "units_required": 0,
+ "checks": [
+  {
+   "role": "win",
+   "metric": "rescue_diff",
+   "group": "teacher_minus_N",
+   "vs": null,
+   "direction": "above",
+   "threshold": 0.1,
+   "value": 0.03,
+   "status": "not met",
+   "n": {
+    "teacher_minus_N": 200
+   },
+   "paired": false,
+   "ci95": [
+    -0.025,
+    0.08
+   ],
+   "by": {
+    "task": {
+     "0": {
+      "value": -0.1,
+      "ci95": [
+       -0.25,
+       0.0
+      ],
+      "n": {
+       "teacher_minus_N": 20
+      }
+     },
+     "1": {
+      "value": 0.1,
+      "ci95": [
+       -0.1,
+       0.3
+      ],
+      "n": {
+       "teacher_minus_N": 20
+      }
+     },
+     "2": {
+      "value": 0.1,
+      "ci95": [
+       0.0,
+       0.25
+      ],
+      "n": {
+       "teacher_minus_N": 20
+      }
+     },
+     "3": {
+      "value": 0.0,
+      "ci95": [
+       -0.2,
+       0.2
+      ],
+      "n": {
+       "teacher_minus_N": 20
+      }
+     },
+     "4": {
+      "value": -0.05,
+      "ci95": [
+       -0.15,
+       0.0
+      ],
+      "n": {
+       "teacher_minus_N": 20
+      }
+     },
+     "5": {
+      "value": 0.1,
+      "ci95": [
+       -0.1,
+       0.3
+      ],
+      "n": {
+       "teacher_minus_N": 20
+      }
+     },
+     "6": {
+      "value": 0.2,
+      "ci95": [
+       0.0,
+       0.4
+      ],
+      "n": {
+       "teacher_minus_N": 20
+      }
+     },
+     "7": {
+      "value": 0.0,
+      "ci95": [
+       -0.15,
+       0.15
+      ],
+      "n": {
+       "teacher_minus_N": 20
+      }
+     },
+     "8": {
+      "value": -0.05,
+      "ci95": [
+       -0.15,
+       0.0
+      ],
+      "n": {
+       "teacher_minus_N": 20
+      }
+     },
+     "9": {
+      "value": 0.0,
+      "ci95": [
+       -0.2,
+       0.2
+      ],
+      "n": {
+       "teacher_minus_N": 20
+      }
+     }
+    }
+   }
+  }
+ ],
+ "prereg_sha256": "96f72eb793a12860baf1b585db8b45254b2721280c8bb891ec22c2d6a62f866f",
+ "lock_ok": true,
+ "source": "results/per_unit.jsonl"
+}

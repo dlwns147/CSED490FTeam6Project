@@ -1,0 +1,9 @@
+{
+ "verdict": "[redacted]",
+ "stage": "decision",
+ "mean": 0.03,
+ "lower": -0.02,
+ "upper": 0.085,
+ "eligible": 121,
+ "agree": "118/121"
+}

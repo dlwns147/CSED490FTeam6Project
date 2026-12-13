@@ -1,0 +1,27 @@
+{
+ "sched": 200,
+ "eligible": 121,
+ "missing_a": [],
+ "missing_bc": [],
+ "chk_bad": [],
+ "agree": 0.9752066115702479,
+ "agree_n": "118/121",
+ "stage": "decision",
+ "mean": 0.03,
+ "lower": -0.02,
+ "upper": 0.085,
+ "verdict": "KILL",
+ "per_task": {
+  "0": -2,
+  "1": 2,
+  "2": 2,
+  "3": 0,
+  "4": -1,
+  "5": 2,
+  "6": 4,
+  "7": 0,
+  "8": -1,
+  "9": 0
+ },
+ "secondary_n": 30
+}

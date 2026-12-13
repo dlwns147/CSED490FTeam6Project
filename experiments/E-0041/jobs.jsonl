@@ -7,3 +7,4 @@
 {"run_id": "E-0041-smokeref", "status": "done", "rc": 0, "note": "added by executor; run finished, json read"}
 {"run_id": "E-0041-full", "where": "gs09 dlimp", "gpus": 4, "gpu_ids": "4,5,6,7", "gpu_type": "gs09", "log": "/SSD/dl_imp_vla/work/E-0041/out/*.log, /SSD/dl_imp_vla/work/E-0041/out/full.log", "cmd": "bash code/pool.sh jobs_full.txt", "code_rev": "9dc012d", "status": "running", "host": "gs09"}
 {"run_id": "E-0041-full", "event": "submitted", "pid": 688467, "host": "gs09"}
+{"run_id": "E-0041-full", "status": "done", "rc": 0, "start": 1797122987, "end": 1797125895, "note": "added by finalize.sh"}
