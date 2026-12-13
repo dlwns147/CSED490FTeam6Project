@@ -44,3 +44,4 @@
 - E-0042 · done · Preregistration — E-0042: feasibility of the controlled post-reversal imagery contrast (C-0057) · ESTIMAND MISSING
 - E-0043 · abandoned · Preregistration — E-0043: is the image of the turned receptacle necessary for N's post-reversal rel… · (metrics) necessity
 - E-0044 · done · Preregistration — E-0044: feasibility of the completed-placement appearance contrast (C-0058) · ESTIMAND MISSING
+- E-0045 · running · Preregistration — E-0045: feasibility of the arm-gripper dependence contrast (C-0059) · ESTIMAND MISSING

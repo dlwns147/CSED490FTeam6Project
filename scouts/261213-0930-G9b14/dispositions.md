@@ -11,3 +11,5 @@ Round 3 (09:49, K1 last repair):
 - K1: Claude R2 REJECT incremental ("the selector is KeyStone's published method ... only a choice among existing configurations survives"; power ~20% at the published 5-7 pp), accept_if empty -> NOT ADOPTED regardless of the Codex re-gate (recorded when it returns).
 Batch result: 0 adopted.
 - K1 Codex R2:  verdict: REJECT  class: incremental 
+Round 4 (22:50, kit b74ed7c once-step: Claude value veto re-gated under the new rule, Claude only):
+- K2 Claude R3: PARK moderate (value veto withdrawn: W-MoE arXiv:2612.11015 App. A.3 predicts the gripper with an independent binary head, so "no method deploys it" is refuted and the other gate's decision is live; missing: native-success exposure to an independent gripper redraw, >= 16 of 105 needed for a 15-pp effect). With Codex R2 PARK strong (same missing fact) -> both strong/moderate, PARK -> ADOPTED as PARK: C-0059, feasibility E-0045 (exposure replay, no product arm).

@@ -10,3 +10,5 @@ Round 2 (13:07):
 Round 3 (13:11, last repair):
 - K2: Codex R2 REJECT moderate, accept_if empty -> NOT ADOPTED (after the last repair adoption needs accept_if from both); Claude re-gate stopped as moot (process group ended by pid).
 Batch result: 0 adopted.
+Round 4 (22:50, kit b74ed7c once-step: Claude value veto re-gated under the new rule, Claude only):
+- K1 Claude R3: REJECT moderate (pattern strawman-rival; value veto withdrawn: no cited result settles it and a WIN changes the other gate's decision). Design still open: candidates are one approach rollout per policy, so own-state familiarity yields D>0 and WIN on mixed pairs even when teacher and student share their ordering. Rule: value cleared (Codex PARK moderate, Claude moderate); REJECT for design -> one author repair (source codex #1: Codex repair) then re-gate both. Deferred: needs Codex (D-PI-261213-6, window ~72%); do when the Codex window allows.
