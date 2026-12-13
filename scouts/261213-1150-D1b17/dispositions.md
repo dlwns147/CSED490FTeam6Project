@@ -1,0 +1,6 @@
+# Dispositions — batch 261213-1150-D1b17 (D1: memory / stage / long-horizon, action representation)
+Round 1 (11:56):
+| K | source | Codex R1 | Claude R1 | rule | next |
+|---|---|---|---|---|---|
+| K1 completed-subgoal appearance derails the next skill (contact-free failures) | codex #1 | PARK strong (census of 105 E-0032 C trajectories: >= 6 contact-free failures, attainable simultaneous bounds, priced replay) | REJECT incremental (no decision changes: canonical render not deployable, no invariance method exists; max() oracle; few clusters; pi0.5 hide-displaced +1.7 pp vs restore +10.0 pp, arXiv:2611.32245) | value split | both threads re-gate on value |
+| K2 own-action history makes DAgger labels learnable (stage aliasing) | claude #1 | REJECT moderate (WIN can adopt H when a history-free recipe is better; extra optimisation confound; history encodes execution continuity) | PARK moderate (step 0: linear stage probe on student features +/- history, < 1 GPU-h; AND rule; matched dims; cached-feature arm) | split, different clearing results -> repair | author repair (clsr), then re-gate both |
