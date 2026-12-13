@@ -29,24 +29,27 @@ control is the part worth teaching the small head; if not, teacher imitation aft
 ```
 
 ## Design
+- Setting (review 1 issue 2): the registered motion contract is E-0035's release-stopped F3 v10 (receptacle 10 cm/s within +-10 cm, random reversals, stops for good at the first lifted release; flags exactly as E-0035 prereg.md / code), not the charter's two-second resting endpoint; every verdict and action below is limited to this setting.
 - Units: 200 fresh F3 v10 cells, LIBERO-Spatial tasks 0-9 x 20, inits 20-29 and 34-43 (never used: E-0034 5-14, E-0035 0-19, E-0040 30-33), seeds 8000+100*task+init (as E-0035), 60 s clock (1200 steps), E-0035 F3 flags.
 - Branch (E-0040 code, rt_eval_e40.py, unchanged): first request boundary at which the receptacle has stopped after the first lifted release, target speed < 0.02 m/s for 5 steps, no success; in-process snapshot of sim, controller, loop and RNG state.
-- Arms: (a) N continued (the uninterrupted episode); (b) pi0.5 from the snapshot, delay law of E-0034 (2 or 3 steps, mean 120.7 ms), same async / hold rule; (c) N from the snapshot (fidelity check only). Cells without a branch point: b = a (contribute 0).
+- Arms (review 1 issue 3): both primary suffixes start from the same restored snapshot: (b) pi0.5 from the snapshot, delay law of E-0034 (2 or 3 steps, mean 120.7 ms, applied at plan arrival), same async / hold rule; (c) N from the snapshot. (a) the uninterrupted N episode is the reconstruction check only. Cells without a branch point: b = c = a (contribute 0).
+- Branch-state check (smoke and every eligible cell): at the first request after restore, the policy inputs (images, state, instruction), simulator state (qpos, qvel, time) and scheduler state (pending / active plan indices, next request tick) equal the snapshot's for both b and c; logged per cell; any mismatch -> that cell is invalid -> no verdict until rerun.
 - Rival: post-miss states are equally hard for either controller (pi0.5's native advantage comes from reaching better states): b - a < +10 pp.
-- Known-answer / sanity: re-score E-0040's 40 dev cells with the production scorer and reproduce +2.5 pp; a fixture with 20 planted teacher-only rescues of 200 must give WIN-side lower bound > 0.
+- Known-answer / sanity: re-score E-0040's 40 dev cells with score41.py (b - c run 1: 0/40); fixtures as listed under the analyzer.
 
 ## Metrics
-- Primary: rescue_diff = mean over 200 cells of (Y_b - Y_a), success by 1200 steps; 95% interval by task-cluster bootstrap (10 tasks, 20,000 draws, seed 20261201).
+- Primary: rescue_diff = mean over 200 cells of (Y_b - Y_c), success by 1200 steps (b and c both restored; ineligible cells 0); 95% percentile interval by task-cluster bootstrap (10 tasks, 20,000 draws, seed 20261201), on unrounded bounds.
+- Analyzer of record (review 1 issue 4): code/score41.py writes results/verdict_record.json. Order: (1) completeness: all 200 scheduled cells have arm a; every eligible cell has rows b and c -> else no verdict (incomplete); (2) validity: branch-state check passes for every eligible cell and c-vs-a final-success agreement >= 0.85 -> else no verdict; (3) decision: WIN iff lower >= 0.10 (inclusive), KILL iff upper < 0.10 (strict), else inconclusive. Locked fixtures run in the smoke: 20 planted rescues two per task -> WIN; 20 concentrated ten each in two tasks -> report (expected inconclusive); one missing eligible b row -> no verdict; c-vs-a agreement 72/85 with lower bound 0.10 -> no verdict; interval [0.08, 0.10] -> inconclusive (not KILL); E-0040 dev cells re-scored.
 - Secondary: eligible count; teacher-only and N-only completions; per-task differences; c vs a agreement; teacher plan arrivals; successes per minute; for every teacher-only rescue: steps from branch to success, re-grasp count, release offset.
 - Breakdown: task.
 
 ## Decision rule
 | Outcome | Interpretation | C-0056 | Next |
 |---|---|---|---|
-| lower 95% bound >= +0.10 | teacher post-miss control rescues >= 10 pp | supported | scout a matched-cost method that teaches post-miss recovery to the small head (vs E-0035 N) |
-| upper 95% bound < +0.10 | post-miss teacher control cannot give 10 pp on F3 | refuted -> graveyard | retire post-miss teacher imitation as a 10 pp route; D2 effort to the moving phase (before the first release) |
+| lower 95% bound >= +0.10 | teacher post-miss control rescues >= 10 pp net | supported | scout a matched-cost method that teaches post-miss recovery to the small head (vs E-0035 N); transfer to N needs its own experiment |
+| upper 95% bound < +0.10 | unconditional pi0.5 takeover at this trigger cannot give 10 pp net | refuted -> graveyard | abandon this takeover policy as a D2 route (review 1 issue 1); gross teacher-only rescues are reported as headroom for a selective or learned recovery method, which needs its own experiment |
 | otherwise | inconclusive | open | report; no more units |
-| c vs a final-success agreement < 0.85 on eligible cells | branch not faithful | no verdict | tooling fix |
+| incomplete panel, a branch-state mismatch, or c vs a agreement < 0.85 | not scorable (checked first) | no verdict | rerun missing / invalid cells or fix tooling |
 
 ## Budget
 - <= 4 GPU-h on gs09 GPUs 4-7 (sim + pi0.5 servers); wall <= 2 h. No board.
@@ -54,5 +57,11 @@ control is the part worth teaching the small head; if not, teacher imitation aft
 ## Pseudocode
 ```
 for cell in cells: run a (N) with snapshot at the branch; if branch: restore -> run b (pi0.5), restore -> run c (N)
-diff = mean(Y_b - Y_a) (b = a without branch); CI = task_cluster_bootstrap(20000, 20261201)
+diff = mean(Y_b - Y_c) (0 without branch); CI = task_cluster_bootstrap(20000, 20261201)  # code/score41.py -> results/verdict_record.json
 ```
+
+## Review dispositions
+- Review 1 issue 1: accepted — KILL action narrowed to abandoning this unconditional takeover; gross rescues reported as headroom.
+- Review 1 issue 2: accepted — Setting line registers E-0035's release-stopped motion contract and limits every action to it (no change of protocol).
+- Review 1 issue 3: accepted — primary contrast b - c, both from the same restored snapshot; a is the reconstruction check; per-cell branch-state check.
+- Review 1 issue 4: accepted — analyzer of record score41.py / verdict_record.json with completeness, validity precedence, inclusive WIN / strict KILL and the listed fixtures.
