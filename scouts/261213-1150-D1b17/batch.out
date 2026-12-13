@@ -1,1 +1,6 @@
 memory, history, subgoal, progress, stage, long-horizon, action head, flow matching: 29 papers, newest 2026-12, 31 searches -> scouts/261213-1150-D1b17/literature.md
+searches +3, refs 4, papers 2 -> map 217 rows
+searches +5, refs 3, papers 2 -> map 219 rows
+searches +4, refs 6, papers 5 -> map 223 rows
+searches +2, refs 3, papers 2 -> map 225 rows
+ended 11:50: codex ok, claude ok; next: python3 scripts/candidates.py scouts/261213-1150-D1b17
