@@ -1,13 +1,15 @@
 # project — history
 
-Updated 2026-12-13 11:22 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-13 11:44 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 43 · closed 19 (abandoned 2, done 5, hold 8, kill 2, promote 2) · running jobs 29 · measured GPU-h 75.8 · claims 57 · graveyard 16 · open decisions 5
+Experiments 43 · closed 20 (abandoned 3, done 5, hold 8, kill 2, promote 2) · running jobs 34 · measured GPU-h 75.8 · claims 57 · graveyard 16 · open decisions 5
 
 ## Decisions (newest first)
 
 | Date | Experiment | Outcome | Computed / auditor | Note |
 |---|---|---|---|---|
+| 2026-12-13T11:50 | [E-0043](experiments/E-0043/) | **abandoned** |  /  | review_1 blocking (0 pp gap; off-support units; precision) -> p3 showed off-support eligible units 3.5% of episodes from 4 of 10 tasks and necessity ~1/7: no r… |
+| 2026-12-13T11:50 | [E-0042](experiments/E-0042/) | **done** |  /  | p3 (200 dev episodes): 117 first lifted releases, 23 eligible (11.5%), off-support 7 (3.5%, tasks 1,5,8,9 only); Nat and S reproduce 23/23; S-C discordance off… |
 | 2026-12-13T11:30 | [E-0042](experiments/E-0042/) | **done** |  /  | p0: N sees 2 frames of state and images (velocity available), no prefix input. p1: 65/119 first lifted releases within 10 ticks after a reversal, 35 from post-… |
 | 2026-12-13T10:55 | [E-0041](experiments/E-0041/) | **kill** | kill / kill | +3.0 pp [-2.0,+8.5]; eligible 121/200; teacher 37/121 vs restored N 31/121; per task net -10..+20 pp, task 6 +20 carries 4 of 6 (without it +1.1 pp); 3 tasks l… |
 | 2026-12-13T10:55 | [E-0039](experiments/E-0039/) | **kill** | kill / kill | V_hat -0.0139 [-0.0326,+0.00002]; no family or task has V_hat > 0.04 (Robot +0.007 the only positive); repeated disagreements 3/210 all reversed (Camera, Langu… |
@@ -38,7 +40,6 @@ Experiments 43 · closed 19 (abandoned 2, done 5, hold 8, kill 2, promote 2) · 
 
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
-| [E-0043](experiments/E-0043/) | Preregistration — E-0043: is the image of the turned receptacle neces… | (metrics) necessity |  | ✓ | – | – | – | – | 0 |
 | [E-0030](experiments/E-0030/) | Preregistration — Blinded human text-only command recovery | (question) On held-out paraphrases, can blinded human reade… |  | – | ✓ | – | – | – | 0 |
 | [E-0026](experiments/E-0026/) | Preregistration — Image-assisted reader panel on ambiguous subset (E-… | (metrics) delta_U_image_minus_U_fresh_text, fraction_resolv… |  | – | ✓ | – | – | – | 0 |
 | [E-0023](experiments/E-0023/) | Preregistration — Reconstruct historical selector scores | (question) Did a traceable mismatch in the source command, … |  | – | ✓ | – | – | ? | 9 |
@@ -67,7 +68,7 @@ Experiments 43 · closed 19 (abandoned 2, done 5, hold 8, kill 2, promote 2) · 
 
 | Claim | Kind | Status | Gate class | Title |
 |---|---|---|---|---|
-| C-0057 | hypothesis | hypothesized | not gated | Truthful post-reversal imagery causes premature off-support release |
+| C-0057 | hypothesis | open | not gated | Truthful post-reversal imagery causes premature off-support release |
 | C-0054 | hypothesis | hypothesized | not gated | Teacher recovery segments close part of the LIBERO-10 gap |
 | C-0052 | hypothesis | hypothesized | not gated | Deployed inference changes consequential commands |
 | C-0051 | hypothesis | hypothesized | not gated | Execution timing changes Spatial outcomes |
@@ -109,11 +110,11 @@ Graveyard entries with a revive condition (check whether it is now met): G-0001 
 
 **refuted** (4): C-0004 Within-scene name pairs (same start, both names) add a material (>= 1…; C-0007 Expert-only fine-tuning of the BCall Object head at exact rho retains…; C-0055 Int8 Hailo encoder redistributes which scenes succeed despite aggrega…; C-0056 pi0.5 takeover after the first missed release rescues >= 10 pp of F3
 
-**hypothesized** (35): C-0023 Collect one DAgger round of student trajectories and relabel the firs…; C-0031 Scene facts resolve ambiguous references; C-0032 Similarity scoring misses encoded command distinctions; C-0033 Equivalent object descriptions disrupt command selection; C-0034 Selectors confuse spatial relational roles; C-0035 Paraphrases omit a distinguishing scene detail; C-0036 Record mismatches inflate command-selection errors; C-0037 Opening-command error from unfamiliar start; C-0038 Arm-posture kinematic execution limit; C-0039 Training-init coverage gap (OOD start); C-0040 Shared base-task difficulty confound; C-0041 Episode-horizon exhaustion (eval artifact); C-0042 Single-run family-ranking variance; C-0043 Teacher-inherited behaviour under init shift; C-0044 12M capacity or int8 precision limit; C-0045 Destination-directed transport stall after lift; C-0046 Grasp slip during carry; C-0047 Premature release outside valid region; C-0048 Wrong-object lift miscounted as post-lift failure; C-0049 Success-detector false negative on valid placement; C-0050 Run variation explains Spatial disagreements; C-0051 Execution timing changes Spatial outcomes; C-0052 Deployed inference changes consequential commands; C-0054 Teacher recovery segments close part of the LIBERO-10 gap; C-0057 Truthful post-reversal imagery causes premature off-support release
+**hypothesized** (34): C-0021 A specified slot-position penalty may improve behavioral prompt-direc…; C-0023 Collect one DAgger round of student trajectories and relabel the firs…; C-0031 Scene facts resolve ambiguous references; C-0032 Similarity scoring misses encoded command distinctions; C-0033 Equivalent object descriptions disrupt command selection; C-0034 Selectors confuse spatial relational roles; C-0035 Paraphrases omit a distinguishing scene detail; C-0036 Record mismatches inflate command-selection errors; C-0037 Opening-command error from unfamiliar start; C-0038 Arm-posture kinematic execution limit; C-0039 Training-init coverage gap (OOD start); C-0040 Shared base-task difficulty confound; C-0041 Episode-horizon exhaustion (eval artifact); C-0042 Single-run family-ranking variance; C-0043 Teacher-inherited behaviour under init shift; C-0044 12M capacity or int8 precision limit; C-0045 Destination-directed transport stall after lift; C-0046 Grasp slip during carry; C-0047 Premature release outside valid region; C-0048 Wrong-object lift miscounted as post-lift failure; C-0049 Success-detector false negative on valid placement; C-0050 Run variation explains Spatial disagreements; C-0051 Execution timing changes Spatial outcomes; C-0052 Deployed inference changes consequential commands; C-0054 Teacher recovery segments close part of the LIBERO-10 gap
 
 **observed** (8): C-0002 The deployed Object heads do not follow the object name when names an…; C-0010 Harness bug (fixed 2026-12-02): SAME_STEP auto-reset advanced LiberoE…; C-0018 With episode-correct history, the motor-retaining mixture (25% decorr…; C-0024 Reset-plan gate can pass with closed-loop failure; C-0026 Teacher and 216M baseline on crossed cells unmeasured; C-0027 Robot-init is the weakest observed board family; C-0029 Is the paraphrase command identifiable from text alone; C-0053 Paraphrase-trained head improves board success without family losses
 
-**open** (6): C-0008 Does BC-adapted TurboVLA (216M, Pi CPU, deployment timing) beat or ma…; C-0020 On common held-out pre-close states, does the decorrelated donor supp…; C-0022 At fixed reset mass and total expert share, how does redistributing l…; C-0025 Does the name still steer after motion starts; C-0028 Do board and sim disagree reproducibly per cell; C-0030 Why the 2-step belt delay costs 9-11 points
+**open** (7): C-0008 Does BC-adapted TurboVLA (216M, Pi CPU, deployment timing) beat or ma…; C-0020 On common held-out pre-close states, does the decorrelated donor supp…; C-0022 At fixed reset mass and total expert share, how does redistributing l…; C-0025 Does the name still steer after motion starts; C-0028 Do board and sim disagree reproducibly per cell; C-0030 Why the 2-step belt delay costs 9-11 points; C-0057 Truthful post-reversal imagery causes premature off-support release
 
 ## Scout batches and the value gate
 
@@ -299,7 +300,7 @@ Last 30 batches: 14 gate verdicts, 0 PASS, 1 candidates the two gates split on, 
 
 | ID | Title | Outcome | Verdict | Audit | GPU-h |
 |---|---|---|---|---|---|
-| [E-0043](experiments/E-0043/) | Preregistration — E-0043: is the image of the turned receptacle necessary for N… | – | – | – | 0.00 |
+| [E-0043](experiments/E-0043/) | Preregistration — E-0043: is the image of the turned receptacle necessary for N… | abandoned | – | – | 0.00 |
 | [E-0042](experiments/E-0042/) | Preregistration — E-0042: feasibility of the controlled post-reversal imagery c… | done | – | – | 0.08 |
 | [E-0041](experiments/E-0041/) | Preregistration — E-0041: does pi0.5 taking over after N's first missed release… | kill | hold | pass (kill) | 3.51 |
 | [E-0040](experiments/E-0040/) | Preregistration — E-0040: feasibility of the post-miss teacher-takeover contras… | done | – | – | 2.40 |

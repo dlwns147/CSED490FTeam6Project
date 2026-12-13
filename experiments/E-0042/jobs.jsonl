@@ -36,3 +36,12 @@
 {"run_id": "E-0042-p2v2-lane2", "task": 6, "status": "done", "rc": 0, "start": 1797128049, "end": 1797128085}
 {"run_id": "E-0042-p2v2-lane3", "task": 3, "status": "done", "rc": 0, "start": 1797128019, "end": 1797128050}
 {"run_id": "E-0042-p2v2-lane3", "task": 7, "status": "done", "rc": 0, "start": 1797128050, "end": 1797128087}
+{"run_id": "E-0042-p3-sm", "where": "gs09", "gpus": 1, "gpu_ids": [0], "gpu_type": "RTX3090", "log": "/SSD/dl_imp_vla/work/E-0042/out/sm_t0.log", "cmd": "p3_lane.sh 0 sm 0 3 300", "code_rev": "p3-make_e42b", "status": "running"}
+{"run_id": "E-0042-p3-lane0", "where": "gs09", "gpus": 1, "gpu_ids": [0], "gpu_type": "RTX3090", "log": "/SSD/dl_imp_vla/work/E-0042/out/lane0.log (host /SSD/sj_dl_imp/dl_imp_vla/work/E-0042/out)", "cmd": "p3_lane.sh 0 full \"0 4 8\" 20 300", "code_rev": "p3-make_e42b", "status": "running"}
+{"run_id": "E-0042-p3-lane0", "event": "submitted", "host": "gs09-dlimp"}
+{"run_id": "E-0042-p3-lane1", "where": "gs09", "gpus": 1, "gpu_ids": [1], "gpu_type": "RTX3090", "log": "/SSD/dl_imp_vla/work/E-0042/out/lane1.log (host /SSD/sj_dl_imp/dl_imp_vla/work/E-0042/out)", "cmd": "p3_lane.sh 1 full \"1 5 9\" 20 300", "code_rev": "p3-make_e42b", "status": "running"}
+{"run_id": "E-0042-p3-lane1", "event": "submitted", "host": "gs09-dlimp"}
+{"run_id": "E-0042-p3-lane2", "where": "gs09", "gpus": 1, "gpu_ids": [2], "gpu_type": "RTX3090", "log": "/SSD/dl_imp_vla/work/E-0042/out/lane2.log (host /SSD/sj_dl_imp/dl_imp_vla/work/E-0042/out)", "cmd": "p3_lane.sh 2 full \"2 6\" 20 300", "code_rev": "p3-make_e42b", "status": "running"}
+{"run_id": "E-0042-p3-lane2", "event": "submitted", "host": "gs09-dlimp"}
+{"run_id": "E-0042-p3-lane3", "where": "gs09", "gpus": 1, "gpu_ids": [3], "gpu_type": "RTX3090", "log": "/SSD/dl_imp_vla/work/E-0042/out/lane3.log (host /SSD/sj_dl_imp/dl_imp_vla/work/E-0042/out)", "cmd": "p3_lane.sh 3 full \"3 7\" 20 300", "code_rev": "p3-make_e42b", "status": "running"}
+{"run_id": "E-0042-p3-lane3", "event": "submitted", "host": "gs09-dlimp"}

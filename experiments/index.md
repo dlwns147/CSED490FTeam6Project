@@ -42,4 +42,4 @@
 - E-0040 · done · Preregistration — E-0040: feasibility of the post-miss teacher-takeover contrast (C-0056) · ESTIMAND MISSING
 - E-0041 · kill · Preregistration — E-0041: does pi0.5 taking over after N's first missed release rescue >= 10 pp of … · (metrics) rescue_diff
 - E-0042 · done · Preregistration — E-0042: feasibility of the controlled post-reversal imagery contrast (C-0057) · ESTIMAND MISSING
-- E-0043 · - · Preregistration — E-0043: is the image of the turned receptacle necessary for N's post-reversal rel… · (metrics) necessity
+- E-0043 · abandoned · Preregistration — E-0043: is the image of the turned receptacle necessary for N's post-reversal rel… · (metrics) necessity

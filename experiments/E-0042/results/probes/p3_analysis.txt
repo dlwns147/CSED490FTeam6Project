@@ -1,0 +1,63 @@
+episodes started 200 | native released 117 | kinfo eligible 23 | rejects Counter({'inelig': 94, 'norel': 82, 'ok-elig': 23, 'cap': 1})
+ineligible released reasons {'rel-rev>10': 49, 'frames_not_post': 38, 'nosnap': 7}
+
+per task: started | released | eligible (off/on) | yield per episode started | Y_N Y_S Y_C Y_V (eligible)
+0 20 14 1 (0/1) 0.05 {'N': 1, 'S': 1, 'C': 1, 'V': 1}
+1 20 14 5 (2/3) 0.25 {'N': 5, 'S': 5, 'C': 5, 'V': 5}
+2 20 13 0 (0/0) 0.00 {'N': 0, 'S': 0, 'C': 0, 'V': 0}
+3 20 11 2 (0/2) 0.10 {'N': 2, 'S': 2, 'C': 1, 'V': 2}
+4 20 7 1 (0/1) 0.05 {'N': 1, 'S': 1, 'C': 1, 'V': 1}
+5 20 11 2 (1/1) 0.10 {'N': 2, 'S': 2, 'C': 1, 'V': 2}
+6 20 7 4 (0/4) 0.20 {'N': 4, 'S': 4, 'C': 3, 'V': 4}
+7 20 10 3 (0/3) 0.15 {'N': 3, 'S': 3, 'C': 2, 'V': 3}
+8 20 17 4 (3/1) 0.20 {'N': 4, 'S': 4, 'C': 4, 'V': 4}
+9 20 13 1 (1/0) 0.05 {'N': 1, 'S': 1, 'C': 1, 'V': 1}
+
+reproduction of native release (all eligible): N 23 / 23 ; S 23 / 23  (by support off/on): N [7, 16] S [7, 16]
+native release tick == N release tick: 23 / 23
+discord S-C support=off: n=7 S=1&C=0: 1  S=0&C=1: 0
+discord S-C support=on: n=16 S=1&C=0: 3  S=0&C=1: 0
+discord S-C support=all: n=23 S=1&C=0: 4  S=0&C=1: 0
+discord S-V support=off: n=7 S=1&V=0: 0  S=0&V=1: 0
+discord S-V support=on: n=16 S=1&V=0: 0  S=0&V=1: 0
+discord S-V support=all: n=23 S=1&V=0: 0  S=0&V=1: 0
+discord N-S support=off: n=7 N=1&S=0: 0  N=0&S=1: 0
+discord N-S support=on: n=16 N=1&S=0: 0  N=0&S=1: 0
+discord N-S support=all: n=23 N=1&S=0: 0  N=0&S=1: 0
+
+per-task discordance S-C / S-V (S=1,X=0 ; S=0,X=1), off|on support
+0 {'off': ((0, 0), (0, 0)), 'on': ((0, 0), (0, 0))}
+1 {'off': ((0, 0), (0, 0)), 'on': ((0, 0), (0, 0))}
+2 {'off': ((0, 0), (0, 0)), 'on': ((0, 0), (0, 0))}
+3 {'off': ((0, 0), (0, 0)), 'on': ((1, 0), (0, 0))}
+4 {'off': ((0, 0), (0, 0)), 'on': ((0, 0), (0, 0))}
+5 {'off': ((1, 0), (0, 0)), 'on': ((0, 0), (0, 0))}
+6 {'off': ((0, 0), (0, 0)), 'on': ((1, 0), (0, 0))}
+7 {'off': ((0, 0), (0, 0)), 'on': ((1, 0), (0, 0))}
+8 {'off': ((0, 0), (0, 0)), 'on': ((0, 0), (0, 0))}
+9 {'off': ((0, 0), (0, 0)), 'on': ((0, 0), (0, 0))}
+
+min executed gripper value (plan-k* commands in window): per arm, by support: median [min,max] and count with value<0
+off N n 7 median -1.005 min -1.012 max -0.958 n<0: 7
+off S n 7 median -1.004 min -1.016 max -0.961 n<0: 7
+off C n 7 median -1.006 min -1.025 max 0.984 n<0: 6
+off V n 7 median -1.000 min -1.004 max -0.985 n<0: 7
+on N n 16 median -0.904 min -1.101 max -0.001 n<0: 16
+on S n 16 median -0.899 min -1.103 max -0.015 n<0: 16
+on C n 16 median -0.914 min -1.103 max 0.996 n<0: 13
+on V n 16 median -0.900 min -1.101 max -0.051 n<0: 16
+native_vs_N n 23 median 0.0000 max 0.0000
+N_vs_S_arm n 23 median 0.0060 max 0.0376
+N_vs_S_grip n 23 median 0.0212 max 0.4006
+S_vs_C_arm n 23 median 0.1064 max 1.1741
+S_vs_C_grip n 23 median 0.3732 max 2.0423
+S_vs_V_grip n 23 median 0.1454 max 1.7796
+simhash equal before/after R renders: 23 / 23
+rel_t - t_rev (eligible): Counter({6: 5, 10: 5, 8: 4, 7: 3, 9: 3, 5: 2, 3: 1})
+kstar idx in plan (release command index): Counter({1: 10, 2: 3, 7: 3, 4: 2, 5: 2, 8: 1, 3: 1, 6: 1})
+
+GPU: per-task process wall (s, incl. startup) {0: 158, 1: 212, 2: 297, 3: 172, 4: 220, 5: 226, 6: 198, 7: 209, 8: 108, 9: 169} sum 1969 s; sum of per-row loop wall 1842 s
+GPU-s per episode started 9.8 ; per eligible unit incl. rejected 85.6 ; per off-support eligible unit 281.3
+
+projection: episodes by 1500 cap / by 6 GPU-h cap = 1500 / 2194 -> episodes 1500 ; off-support eligible per episode started 0.035 -> n_off at cap = 53
+half-width (t9, SE=sqrt(pd/N)) S-C necessity off-support: (0.10924222423976596, 'observed discordance 0.143') ; S-V: (0.19980282095167298, 'CP95 upper bound of discordance 0.410')
