@@ -1,0 +1,2 @@
+# PI note for this revision
+rev_2/ holds review_1.md (Claude, Sonnet; ok_to_lock false, 3 blocking + 1 minor) and the p3 record (rev_1/ was the PI's P2-gate note, before any review). Dispose each review 1 issue first (rejected / measure / redesign / drop), then give the full prereg with "- Review 1 issue k: ..." lines. Budget left: about 5.8 of 12 GPU-h. If you name a probe, it must fit that balance.
