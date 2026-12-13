@@ -45,4 +45,4 @@
 - E-0043 · abandoned · Preregistration — E-0043: is the image of the turned receptacle necessary for N's post-reversal rel… · (metrics) necessity
 - E-0044 · done · Preregistration — E-0044: feasibility of the completed-placement appearance contrast (C-0058) · ESTIMAND MISSING
 - E-0045 · done · Preregistration — E-0045: feasibility of the arm-gripper dependence contrast (C-0059) · ESTIMAND MISSING
-- E-0046 · prereg · Preregistration — E-0046: joint vs product arm-gripper law on Plus L10 (C-0059) · author codex
+- E-0046 · infeasible · E-0046 — Does preserving the arm–gripper joint distribution matter for closed-loop completion? · Δ, the mean over the 105 registered evaluation cells of expected joint minus product completion under the registered re…

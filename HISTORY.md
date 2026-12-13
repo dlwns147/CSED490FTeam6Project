@@ -1,13 +1,15 @@
 # project — history
 
-Updated 2026-12-13 21:42 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-14 00:59 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 44 · closed 21 (abandoned 3, done 6, hold 8, kill 2, promote 2) · running jobs 0 · measured GPU-h 78.1 · claims 58 · graveyard 16 · open decisions 6
+Experiments 46 · closed 23 (abandoned 3, done 7, hold 8, infeasible 1, kill 2, promote 2) · running jobs 0 · measured GPU-h 86.0 · claims 59 · graveyard 16 · open decisions 6
 
 ## Decisions (newest first)
 
 | Date | Experiment | Outcome | Computed / auditor | Note |
 |---|---|---|---|---|
+| 2026-12-14T01:00 | [E-0045](experiments/E-0045/) | **done** |  /  | Exposure: 61/61 native successes on 105 Plus L10 cells have an executed gripper sign change under an independent redraw; 10/10 tasks; identity bit-exact -> all… |
+| 2026-12-14T01:00 | [E-0046](experiments/E-0046/) | **infeasible** |  /  | Joint vs product arm-gripper law (frozen t2_l10_dagger3bcall, E8, NFE4, Plus L10). Parity exact (pre-divergence state bit-equal 116/116). Dev P3 116 pairs over… |
 | 2026-12-13T12:55 | [E-0044](experiments/E-0044/) | **done** |  /  | C on 105 Plus L10 cells reproduced 63/105 exactly. Strict rule f=8 in 3 tasks, optimistic LB +0.00 -> row 1 (stop, parked). Direct-contact-only rule (not regis… |
 | 2026-12-13T11:50 | [E-0043](experiments/E-0043/) | **abandoned** |  /  | review_1 blocking (0 pp gap; off-support units; precision) -> p3 showed off-support eligible units 3.5% of episodes from 4 of 10 tasks and necessity ~1/7: no r… |
 | 2026-12-13T11:50 | [E-0042](experiments/E-0042/) | **done** |  /  | p3 (200 dev episodes): 117 first lifted releases, 23 eligible (11.5%), off-support 7 (3.5%, tasks 1,5,8,9 only); Nat and S reproduce 23/23; S-C discordance off… |
@@ -69,6 +71,7 @@ Experiments 44 · closed 21 (abandoned 3, done 6, hold 8, kill 2, promote 2) · 
 
 | Claim | Kind | Status | Gate class | Title |
 |---|---|---|---|---|
+| C-0059 | hypothesis | open | not gated | Joint arm-gripper dependence of the 4-step flow head is worth >=15 pp on Plus L10 |
 | C-0058 | hypothesis | open | not gated | Appearance of a completed first placement derails the 12M student beyond collisions on Plus L10 |
 | C-0057 | hypothesis | open | not gated | Truthful post-reversal imagery causes premature off-support release |
 | C-0054 | hypothesis | hypothesized | not gated | Teacher recovery segments close part of the LIBERO-10 gap |
@@ -116,7 +119,7 @@ Graveyard entries with a revive condition (check whether it is now met): G-0001 
 
 **observed** (8): C-0002 The deployed Object heads do not follow the object name when names an…; C-0010 Harness bug (fixed 2026-12-02): SAME_STEP auto-reset advanced LiberoE…; C-0018 With episode-correct history, the motor-retaining mixture (25% decorr…; C-0024 Reset-plan gate can pass with closed-loop failure; C-0026 Teacher and 216M baseline on crossed cells unmeasured; C-0027 Robot-init is the weakest observed board family; C-0029 Is the paraphrase command identifiable from text alone; C-0053 Paraphrase-trained head improves board success without family losses
 
-**open** (8): C-0008 Does BC-adapted TurboVLA (216M, Pi CPU, deployment timing) beat or ma…; C-0020 On common held-out pre-close states, does the decorrelated donor supp…; C-0022 At fixed reset mass and total expert share, how does redistributing l…; C-0025 Does the name still steer after motion starts; C-0028 Do board and sim disagree reproducibly per cell; C-0030 Why the 2-step belt delay costs 9-11 points; C-0057 Truthful post-reversal imagery causes premature off-support release; C-0058 Appearance of a completed first placement derails the 12M student bey…
+**open** (9): C-0008 Does BC-adapted TurboVLA (216M, Pi CPU, deployment timing) beat or ma…; C-0020 On common held-out pre-close states, does the decorrelated donor supp…; C-0022 At fixed reset mass and total expert share, how does redistributing l…; C-0025 Does the name still steer after motion starts; C-0028 Do board and sim disagree reproducibly per cell; C-0030 Why the 2-step belt delay costs 9-11 points; C-0057 Truthful post-reversal imagery causes premature off-support release; C-0058 Appearance of a completed first placement derails the 12M student bey…; C-0059 Joint arm-gripper dependence of the 4-step flow head is worth >=15 pp…
 
 ## Scout batches and the value gate
 
@@ -327,6 +330,8 @@ Last 30 batches: 18 gate verdicts, 0 PASS, 1 candidates the two gates split on, 
 
 | ID | Title | Outcome | Verdict | Audit | GPU-h |
 |---|---|---|---|---|---|
+| [E-0046](experiments/E-0046/) | E-0046 — Does preserving the arm–gripper joint distribution matter for closed-l… | infeasible | – | – | 6.25 |
+| [E-0045](experiments/E-0045/) | Preregistration — E-0045: feasibility of the arm-gripper dependence contrast (C… | done | – | – | 1.69 |
 | [E-0044](experiments/E-0044/) | Preregistration — E-0044: feasibility of the completed-placement appearance con… | done | – | – | 2.24 |
 | [E-0043](experiments/E-0043/) | Preregistration — E-0043: is the image of the turned receptacle necessary for N… | abandoned | – | – | 0.00 |
 | [E-0042](experiments/E-0042/) | Preregistration — E-0042: feasibility of the controlled post-reversal imagery c… | done | – | – | 0.08 |

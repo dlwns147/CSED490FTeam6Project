@@ -1,4 +1,4 @@
-status: probed         # running | smoke_pending | ready | done | failed | infeasible | blocked
+status: infeasible         # running | smoke_pending | ready | done | failed | infeasible | blocked
 
 # Report E-0046 — call p2 (probe)
 <!-- Created at the start of the executor call and updated at every milestone; the PI reads only this page. -->
@@ -40,3 +40,13 @@ Result: `results/probes/p3.md`. 116 dev cells (2 per occupied stratum, 58 strata
 - 2026-12-14 p3: ran roster and 232 rollouts on gs09 GPUs 0-5, analysis. Files: code/{select_p3.py,gen_p3.py,analyze_p3.py,p3_cells.json,dev_cells_p3.json}, results/probes/{p3.md,p3_pairs.jsonl,p3_analysis.json,p3_analysis.out,p3_raw.tar.gz}, jobs.jsonl. No file outside experiments/E-0046.
 ## Cleanup
 Deleted gs09 /SSD/dl_imp_vla/work/E-0046 and scratchpad raw copies; kept p3_raw.tar.gz (28 MB) for audit.
+
+# Call p4 (probe, 2026-12-14)
+Result: `results/probes/p4.md`. CPU only. P3 projection reproduced exactly. Four scenarios, 20,000 replicates, seed 20261201. Max distance (pp): A fitted 13.49, A stress 17.55, B fitted 13.91, B stress 17.69. Check 1 (all < 15 pp): FAIL. P(U<0.15) at delta 0.0431 / 0.0535: 0.604/0.517, 0.393/0.321, 0.568/0.481, 0.389/0.322. Check 2 (>= 0.80 everywhere): FAIL. Numbers meet Actions row 1 (fails either authorization check). The PI decides. status: probed
+## Calls
+- 2026-12-14 p4: wrote and ran `code/p4.py`; wrote `results/probes/{p4.md,p4_analysis.json,p4_analysis.out}`. No file outside experiments/E-0046. 
+## Cleanup
+Deleted code/__pycache__. Nothing else created.
+
+## PI close (2026-12-14 01:00)
+Closed by the prereg's Actions row 1 (P4 fails both authorization checks: stress-scenario precision 17.6-17.7 pp > 15; P(U<0.15) at pilot-like effects 0.32-0.60 < 0.80). The 105 evaluation cells were never run. C-0059 stays unresolved on the registered panel. Development evidence (not audited): P3 116 disjoint pairs over 58 task-by-family strata, joint 68 vs product 63, +4.3 pp [-1.9,+10.8]; P2 30 pairs 22 vs 22. GPU-h spent about 6.2 (P2 0.95, P3 5.3).
