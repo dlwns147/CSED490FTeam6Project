@@ -1,0 +1,188 @@
+# Literature map: memory, history, subgoal, progress, stage, long-horizon, action head, flow matching
+
+29 papers (newest 2026-12); showing 29. Ids listed here need not be searched again.
+
+- arXiv:2612.01298 (2026-12) Consecutive Action Chunks Generation for Vision-Language-Action Models
+  - result: The fixed-context analysis uses 20 independently initialized action chunks per observation and finds localized dispersion peaks near grasping and placement. Attention predicts when to invoke history-guided candidate selection.
+  - assumption: Large conditional arm-action dispersion identifies contexts where history-guided selection improves continuity.
+  - endpoint: Action dispersion along LIBERO rollouts and history-guided candidate selection.
+  - open: The effect of coupling arm motion with the gripper sequence at fixed marginal distributions.
+- arXiv:2612.04051 (2026-12) PACE: Progress Actively-internalized Conditioning Execution for Long-horizon Manipulation
+  - result: Full conditioning reached 98.7% LIBERO and 74.0% real-world success versus 97.2% and 64.0% with current progress alone.
+  - assumption: Progress and realized and committed increments provide useful conditioning for task execution.
+  - endpoint: Closed-loop success across four LIBERO suites and physical manipulation tasks.
+  - open: Whether the full progress summary distinguishes branches with equal progress and different remaining subgoals.
+- arXiv:2612.01383 (2026-12) CUE-VLA: Adaptive Reuse and Grounded Refinement for Efficient and Reliable Manipulation
+  - result: The 0.437B model adds 2.96M trainable parameters, preserves 30/30 original LIBERO-Object completions and reaches 26/30 switched-target completions versus 0/30 for TurboVLA.
+  - assumption: Explicit referent binding, geometric plans and short history supply sufficient information for bounded action corrections.
+  - endpoint: Matched instruction-switch completion and first reliable grasp on 30 LIBERO-Object scenes.
+  - open: Target-switch performance under the smaller Pi budget when target evidence is initially occluded.
+- arXiv:2611.37109 (2026-11) TEEM
+  - result: gains on Long-10 from keeping target-region evidence as the subtask changes (numbers not read)
+  - assumption: subtask ambiguity limits memoryless policies
+  - endpoint: LIBERO-Long success
+  - open: small / distilled students
+- arXiv:2611.11854 (2026-11) Decoupled Asynchronous System for Humanoids (DASH): Latency-Agnostic Scaling of Vision-Language-Action Models for Humanoid Manipulation
+  - result: DASH maintained 20 Hz as backbone size grew from 0.8B to 8B. Synchronous control fell from 9.7 to 4.1 Hz.
+  - assumption: A fast action head receives fresh visual features independently of the slower semantic backbone.
+  - endpoint: Control rate and task success on latency-charged RoboTwin, plus humanoid pick-and-place.
+  - open: Pi-scale deployment and effects of delay ordering with architecture fixed.
+- arXiv:2611.32245 (2026-11) VLAs Execute, Code Recovers: 3D Skill Envelopes Bridge the Compositional Gap in Agentic Manipulation
+  - result: Across 640 handoffs, mean success was 98.0% in isolation, 14.2% under direct chaining, 82.8% after re-homing, and 92.8% when residual objects were also physically restored.
+  - assumption: The ordered LIBERO-Goal skills involve disjoint objects or parts, making physical restoration an interpretable intervention.
+  - endpoint: Executed successor-skill success for frozen π0.5 across 64 ordered pairs, with ten handoffs per pair.
+  - open: Native long-horizon tasks can require preserving the first skill's effect. Which successful handoff a small student can finish remains unmeasured.
+- arXiv:2611.27011 (2026-11) FoRe: A Force-Guided Framework for Autonomous Grasp Recovery in Vision-Language-Action Models
+  - result: Abstract reports absolute LIBERO-SUCTION gains of 18.4% and 6.5% for VLA-Adapter and π0.5, and real-world gains of 25.0% and 21.7%.
+  - assumption: Force feedback can distinguish unsuccessful grasps from legitimate stage progression.
+  - endpoint: Grasp recovery on LIBERO-SUCTION, LIBERO and hardware.
+  - open: Persistent placement failure after a successful retry.
+- arXiv:2611.30178 (2026-11) Quantizing in the Loop: Drift-Aware Ultra-Low-Bit Vision-Language-Action Models
+  - result: Two-bit π0.5 reached 74.9% on LIBERO-Plus versus 76.5% full precision and 72.6% with QTIP. Closed-loop calibration alone reached 73.4%.
+  - assumption: Calibration on quantized rollouts and teacher readout alignment address distinct errors.
+  - endpoint: LIBERO-Plus success with all 414 π0.5 linear layers quantized, supplemented by physical robot trials.
+  - open: Whether comparable remedies preserve success and reduce energy for a compact, separately hosted Pi action head.
+- arXiv:2611.13311 (2026-11) One Trajectory, Two Requirements: Accuracy and Local Stability in Euler Sampling for Flow Matching Policies
+  - result: No sampled contracting mode violated the local non-expansion condition across 30 π0.5 inputs. Five accuracy sweeps required 4–9 Euler steps for 5% terminal error and 87–112 for 1%.
+  - assumption: Terminal deviation from a numerical reference defines the accuracy requirement.
+  - endpoint: Local Jacobian estimates and terminal numerical error on frozen π0.5 LIBERO-10 inputs.
+  - open: Whether smaller terminal error improves executed task success.
+- arXiv:2611.01390 (2026-11) Same Path, Less Time: Training-Free Fast Execution of Vision-Language-Action Models under Inference Latency
+  - result: The abstract reports throughput gains of 33% for π0.5 and 104% for SmolVLA over its strongest deployable baseline on LIBERO under injected latency, with matching or improved success.
+  - assumption: Execution speed can be changed while preserving reference-path progress and maintaining nominal speed during gripper movement.
+  - endpoint: LIBERO completion and throughput with two frozen policies under injected latency.
+  - open: The reported aggregate throughput comparison does not resolve whether visual evidence causes an inappropriate gripper transition at fixed arm progress.
+- arXiv:2609.24274 (2026-09) vla.simd: Efficient CPU Inference for Language-Conditioned Manipulation
+  - result: 81.2 INT8 vs 33.5 FP32 actions/s on Pi after soak; separate GPU LIBERO 76.4%
+  - assumption: 50-action chunks, cached text and passively cooled Pi 5
+  - endpoint: Supply and engine latency; physical success pooled across hosts
+  - open: Pi-only success, energy, long-horizon INT8 and full timing tails
+  - contradicts: SmolVLA docs that say a Pi CPU alone is too slow (different endpoint)
+- arXiv:2609.23048 (2026-09) Anatomy of a Closed-Loop Collapse
+  - result: Octo 12->8-layer distilled student passes offline gates (0.996/1.000) but 0/72 vs teacher 40/72; fails at transport; 50% teacher rollouts recorded in the deployment environment restore parity 18/36 vs 17/36
+  - assumption: covariate shift (interpretation, not measured); rerun ±1 attributed to FP nondeterminism
+  - endpoint: staged success, SimplerEnv eggplant task, WidowX
+  - open: which ingredient of the rollout bundle acts; one task; hardware untested
+- arXiv:2609.39198 (2026-09) DSDyn-VLA
+  - result: >76% failure-rate reduction vs an unnamed SOTA at high latency on Kinetix; ~6x pi0.5 real dynamic success; ~5x on DynBench (abstract). Snippet: removing optical flow drops success to 30.5%; RTC 18.0 -> 24.0 and VLASH 26.5 -> 32.5 with two history frames plus PPO
+  - assumption: motion cues must be supplied explicitly (optical flow)
+  - endpoint: success on Kinetix, DynBench, real dynamic tasks
+  - open: model size and latency unreported; ablation details unverified
+- arXiv:2609.37307 (2026-09) Remember What You Did: Action-History Memory with Dual-Expert Denoising for Long-Horizon Vision-Language-Action Policies
+  - result: ActMem-VLA scored 80.8% versus 65.2% for π0.5 and 49.5% for MemoryVLA, with 3.45% additional parameters relative to its base.
+  - assumption: Executed actions carry information about task stage when current observations are ambiguous.
+  - endpoint: Closed-loop success on ten LIBERO-Mem tasks with demonstration-derived step limits.
+  - open: Whether those ambiguities explain a meaningful share of standard Plus LIBERO-10 failures at Pi cost.
+- arXiv:2609.38886 (2026-09) Benchmarking and Enhancing Skill-Level Memory for Partially Observable Robotic Manipulation
+  - result: Introduces 15 partially observable manipulation tasks spanning repetition counting, historical-state recall and execution-progress tracking. The combined SEEK memory mechanisms achieved the highest average among evaluated configurations.
+  - assumption: Interaction history resolves intentionally constructed hidden-state ambiguities.
+  - endpoint: HIDE manipulation task success and physical experiments. Abstract checked.
+  - open: Whether naturally occurring ambiguity on conventional LIBERO-10 accounts for enough failures to justify a memory intervention.
+- arXiv:2609.16864 (2026-09) TEMPO: Learning Temporal Context for Dynamic Robot Manipulation
+  - result: On untrimmed Flick Catch and Wine Pour, TEMPO reached 68% and 97.6%. RTC and VLASH scored 0% on both. The untrimmed versions retain the release-and-retract phase.
+  - assumption: Recent actions can distinguish manipulation phases that look similar in a single frame. Visual motion history supplies separate evidence about target movement.
+  - endpoint: Physical task completion with separate analyses of motion ambiguity and phase ambiguity.
+  - open: The untrimmed comparison does not establish which cue triggers release into a reversing receptacle in a Pi-sized student.
+- arXiv:2607.16506 (2026-07) Foresight Residual RL for Long-Horizon Robot Manipulation with Vision-Language-Action Models
+  - result: Constant-reward residual RL raised isolated insertion from 45.7% to 92.2%. Full-task success reached 54.5% versus 54.9% for end-to-end π0, and the reported downstream score at the grasp terminal fell from 0.64 to 0.32.
+  - assumption: Repeated continuations from a saved successful terminal state estimate handoff quality for the downstream policy used to label it.
+  - endpoint: Isolated skill success and executed completion of a multi-stage assembly task.
+  - open: Whether a teacher's and student's continuation values select different demonstrations, and whether that choice survives distillation into a single fixed-cost head.
+- arXiv:2608.00337 (2026-07) Action Chunk Scheduling for Batched Robot Policy Serving
+  - result: control-aware MDP scheduler (Armory) for batched serving; up to 18% throughput gain on real robots; naive heuristics fail when robots consume chunks at different rates
+  - assumption: server-side mirror of robot execution progress
+  - endpoint: system throughput
+  - open: task success under jitter not in abstract; cloud serving, not on-device
+- arXiv:2606.11408 (2026-06) Dynamic Execution Horizon Prediction (DEHP)
+  - result: RL-trained branch predicts how many actions to execute; 'large margin' gains (no numbers in the abstract)
+  - assumption: frozen chunk policy; online RL
+  - endpoint: high-precision / long-horizon success
+  - open: moving targets; release events
+- arXiv:2606.25985 (2026-06) Action ControlNet
+  - result: smoother async trajectories and higher robustness than chunk stitching; no numbers read
+  - assumption: mostly frozen action head
+  - endpoint: Kinetix, Meta-World, SO-ARM101
+  - open: no numbers
+- arXiv:2605.08638 (2026-05) Geometry Guided Self-Consistency for Physical AI
+  - result: K parallel action chunks, cluster in action space, execute medoid of largest cluster; up to +13.3% task success over single-trajectory sampling; on par with model-based selectors; negligible latency claimed (memory-bound diffusion inference); code dywsjtu/keystone
+  - assumption: Euclidean distance between chunks tracks physical similarity; spare compute in memory-bound decoding makes K free
+  - endpoint: task success across VLAs and WAMs (models not named on abstract page)
+  - open: arithmetic-bound edge CPUs where K is not free; distilled few-step students; Plus/PRO
+- arXiv:2604.24447 (2026-04) Characterizing Vision-Language-Action Models across XPUs
+  - result: pi0 latency 102.3 ms (4090) to 920.6 ms (AGX Orin); action expert memory-bound and about 2× VLM latency
+  - assumption: training-free optimizations
+  - endpoint: ms per inference; end-to-end energy on Franka
+  - open: estimated FP16 throughput for Thor/B60; bandwidth optimization future
+  - contradicts: the prefill-dominates view, along with the NeurIPS workshop paper
+- arXiv:2604.18791 (2026-04) HELM: Harness-Enhanced Long-horizon Memory for Vision-Language-Action Manipulation
+  - result: OpenVLA LIBERO-LONG success rose from 58.4% to 81.5% with the combined framework. Extending history to 32 observations gained 5.4 points.
+  - assumption: Memory retrieval, verification and recovery jointly address long-horizon execution failures.
+  - endpoint: Closed-loop LIBERO-LONG success. Abstract checked.
+  - open: How much improvement is specifically attributable to completed-subgoal identity at the budget of a small on-device student.
+- arXiv:2603.12480 (2026-03) One-Step Flow Policy
+  - result: consistency-style distillation averages modes, score distillation collapses modes; one-step OFP beats the 10-step policy on RoboTwin 2.0
+  - assumption: teacher-free self-distillation
+  - endpoint: RoboTwin success
+  - open: long-horizon, state-dependent multimodality
+- arXiv:2602.20309 (2026-02) QuantVLA: Scale-Calibrated Post-Training Quantization for Vision-Language-Action Models
+  - result: training-free selective PTQ with attention temperature matching and output-head energy balancing; about 70% relative memory savings on quantized modules (abstract)
+  - assumption: head fragility comes from scale drift in logits temperature and residual energy
+  - endpoint: sim success of VLA models
+  - open: not tested against a signed-bias repair; numbers not read
+  - contradicts: arXiv:2605.28803 (uniform W4A4 of the full head)
+- arXiv:2511.09516 (2025-11) MAP-VLA
+  - result: LIBERO-Long 83.4 vs π0 76.4 / OpenVLA 54.0; memoryless π0 shows inconsistent alignment in pick-place phases
+  - assumption: stage-specific demonstration memory
+  - endpoint: LIBERO-Long success
+  - open: whether the deficit is missing information or resolution
+  - contradicts: the paper claiming LIBERO-10 needs no memory
+- arXiv:2510.03827 (2025-10) LIBERO-PRO
+  - result: position and task perturbations collapse LIBERO policies (π0 reported at 0.00 on position vs 90.5 on object perturbation in a follow-up); trajectories stay nearly unchanged when the target is changed or removed
+  - assumption: initial-position swaps probe memorization
+  - endpoint: sim success on LIBERO suites
+  - open: goal-receptacle displacement during the episode; whether failures follow position or history
+- AFI-CVPR2026 () AFI: Affordance Field Intervention for VLAs
+  - result: Project page reports +23.5% average success-rate gain in real-world out-of-distribution scenes with π0 and π0.5.
+  - assumption: Stage monitoring, rollback and affordance-guided waypoints can restore useful execution states.
+  - endpoint: Real-world out-of-distribution manipulation.
+  - open: Recovery after a release that permanently changes the destination, under a fully on-board inference budget.
+- NeurIPS2026-166121 () LIBERO-MAX: Do Robot Policies Adapt When the World Changes?
+  - result: 14 policies, 8,000 paired Base/Dynamic scenarios, 224k simulations; mid-task events cost 11-25.7 pp; higher observation frequency does not close the gap (aggregator); Lite subset of 800 pairs within 2.4 pp
+  - assumption: a single persistent event after a shared action prefix isolates adaptation
+  - endpoint: paired success, LIBERO-derived tasks, sim
+  - open: whether the loss is position generalisation (a static displaced control) or event history
+  - contradicts: the latency-as-main-cause reading of arXiv:2611.03103 (partly)
+
+## Searches already made
+
+- LIBERO-PRO position perturbation policy reaches target but grasp location biased toward training position memorization action head analysis -> no grasp-endpoint bias toward training coordinates measured
+- LIBERO-10 long-horizon failure subtask boundary state aliasing memoryless policy history repeats first subtask analysis -> no per-subtask failure breakdown for distilled students; a paper claims LIBERO-10 needs no memory (id not resolved)
+- few-step flow matching policy one step fails multimodal states long-horizon distillation mode averaging robot 2026 -> whether 1-step cost concentrates at state-ambiguous (subtask boundary) states
+- LIBERO moving-object latency, jitter, grasp and release stages, asynchronous queues, edge CPU stalls -> The papers distinguish staleness, pauses and queue underflow. The stage counts located do not isolate what the delayed approach carried into a successful pickup.
+- LIBERO long-horizon flow integration steps, teacher robustness, TurboVLA and Raspberry Pi deployment -> Model- and horizon-dependent integration effects already have direct tests. The project's one-versus-four-step interval includes zero.
+- flow matching robot policy number of integration steps one-step vs multi-step long-horizon success -> long-horizon effect of step count not isolated
+- DAgger on-policy distillation VLA student robot states LIBERO-10 long-horizon compounding error 2026 -> no LIBERO-10 numbers for robot-state on-policy distillation; no compressed (≤20M) student
+- LIBERO-10 failure analysis subtask stage ambiguity memory history VLA small policy 2026 -> HELM: history 8→32 only +5.4 pp; none tests a ≤20M student
+- small distilled student long-horizon LIBERO-Long gap capacity vs covariate shift teacher labels on student states flow policy -> no decomposition of drift vs capacity for distilled VLA students
+- VLA dynamic manipulation moving target placement velocity history anticipation action chunking moving receptacle benchmark -> Motion information, execution horizon and kinematic compensation are established alternatives. Their success does not identify which terminal physical variable limits placement.
+- visuomotor policy moving target tracking lag error velocity unobservable single frame observation history frame stacking VLA dynamic manipulation 2026 -> none separates speed blindness (lag) from inference latency on the same units; no on-device velocity source
+- VLA moving target placement failure single-frame velocity history frames dynamic manipulation 2026 -> no study isolates placement-phase failures against single-frame vs velocity / foresight input under the same conditions; KRA headline uses privileged sim velocity
+- 2026 VLA policy repeated failures stochastic retries noise correlation repeated same mistake reset robot policy history recovery diffusion manipulation -> Both supply existing remedies for repeated failures. Whether either applies when an agent repeatedly completes substantial re-grasp motions is unresolved.
+- tiny VLA CPU-only microcontroller robot policy flow matching one-step distillation edge -> none reports microcontroller, CPU or Pi timing; several PDFs unreadable
+- INT4 vision language action quantization action head VLA LIBERO; token frame caching early exit LIBERO; one step consistency distillation robot policy -> Followed dense, matched-retention, same-size, alternative-quantizer and same-bit-budget comparisons. Native Pi INT4 flow-head success unverified.
+- LIBERO-Plus long-horizon progress conditioning, perceptual aliasing, action-history memory and student-state velocity distillation -> Which subgoals remain unfinished may matter at the same progress and current observation. The retrieved comparisons leave that intervention open on the Pi student.
+- Raspberry Pi Hailo edge VLA manipulation and LIBERO-Plus memory or distillation results newer than the 2026-12-13 frontier refresh -> The refresh-day search found no newer eligible result that resolves either comparison.
+- LIBERO long tasks order invariant unordered subtasks BDDL memory necessary Markov paired interventions history HELM manipulation progress -> The existence and frequency of naturally ambiguous decision pairs on the project's native LIBERO-10 starts remain unverified.
+- flow matching distillation robot policies different action normalization heterogeneous coordinates noise bridge velocity distillation physical action PAD noise preserving VLA -> The tested affine bridge fails under mismatched normalization. A transport that preserves the teacher's intermediate probability law at small-student cost remains unresolved.
+- robot manipulation recovery regrasp placing same object failed placement recrossing phase progress state ambiguity action history recovery behavior cloning 2026 arxiv corrective policy -> Neither crosses wrist approach with object-in-gripper pose during a retry after the target stops.
+- after:2026-12-13 VLA manipulation cross-policy intervention recovery benchmark stage attribution -> No verified newer result superseding the frontier or answering the proposed intervention surfaced.
+- Robot flow matching numerical solver truncation error, policy bias, convergence, execution horizon and closed-loop sampling depth -> The paper establishes a solver–horizon interaction and tests noise rescaling and freezing. Its interventions leave the conditional dependence between arm and gripper trajectories intact.
+- VLAQuantBench W4A16 weight-only action head flow matching quantization sensitivity activation -> No head-only W4A16 / W8A8 table. The non-additive W4A4 head-subset collapse is left unexplained.
+- timestep-aware quantization flow matching action expert few-step robot policy int8 2026 -> WAM quantizers keep timestep-conditioning layers as exact per-step tables. No closed-loop test of why the adaRMS / time path is the fragile part.
+- memory-bandwidth bound action head batch candidates free best-of-N sampling edge CPU robot policy latency -> No measurement of batch-K head latency on an edge CPU. TapSampling reports k=16 at about 8x latency on GPU.
+- quantization error accumulation number of sampling steps flow matching few-step vs many-step low-bit -> Image generation only. No few-step vs many-step comparison under low-bit weights for action heads.
+- QuantVLA scale drift DiT action head upstream quantization fragile arXiv -> Scale-matching repair only. No test against a signed-bias repair.
+- Raspberry Pi 5 Cortex-A76 int8 GEMM batch size latency memory bandwidth bound small transformer energy per inference -> No Pi 5 batch-scaling or joules-per-inference data for small transformers.
+- quantized action head signed bias correction flow matching VLA closed-loop success systematic bias versus error magnitude December 2026 -> No source compares signed bias against error magnitude as a predictor of closed-loop success. Quantizing in the Loop: on-policy output error falls in 427/432 layers, most strongly in the action head (median 14%).
+- LIBERO-10 long-horizon small policy failure subtask transition distillation gap teacher student 2026 arXiv -> no small student on Plus-L10; no teacher-student gap localization by subtask
+- copycat problem action history conditioning imitation learning gripper transition lag previous actions 2026 VLA chunk prefix -> copycat is about copying previous actions at transitions; none ties gripper release to the end-effector's own slowdown or to prefix conflict under target reversal
