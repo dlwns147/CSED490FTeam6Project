@@ -7,3 +7,4 @@ Round 1 (10:03):
 Round 2 (10:06):
 - K2 Claude value re-gate: REJECT incremental ("Decision-free by derivation ... eleven pairs on starts C already completes ... fire WIN while adding 0 of C's 42 natural failures") -> value not cleared -> NOT ADOPTED (Codex value re-gate recorded when it returns).
 - K1 repaired (last repair); re-gates: Claude running, Codex after its K2 re-gate.
+- K2 Codex value re-gate:  verdict: PARK  class: moderate 
