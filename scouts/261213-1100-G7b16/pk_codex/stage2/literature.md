@@ -1,0 +1,254 @@
+# Literature map: moving target, conveyor, intercept, timing, prediction, handover, dynamic
+
+55 papers (newest 2026-12); showing 40. Ids listed here need not be searched again.
+
+- arXiv:2612.03212 (2026-12) Not Where You Think: Which Steps Matter to Robot Policies
+  - result: Approach pushes cost 7.4–34.1 pp versus 4.4–13.6 pp at grasp across eight suites. Recovery removes at most 3.9% of offset per control step.
+  - assumption: Closed-loop correction rate and the timing of gripper commitment jointly determine susceptibility to disturbance.
+  - endpoint: Success after paired simulator interventions and phase-restricted corrective learning.
+  - open: Whether terminal tangential motion independently determines placement once inherited spatial error is removed.
+- arXiv:2612.17132 (2026-12) Real-Time VLAs with World Model Foresight
+  - result: Fixed-schedule Meta-World success averaged 47.56% with stale observations, 55.91% with forecasts and 60.53% with oracle observations. Physical conveyor picking scored 31/50 versus RTC at 26/50.
+  - assumption: Predicting the observation at execution time reduces consequential visual staleness.
+  - endpoint: Controlled simulation observation substitutions and physical conveyor picking.
+  - open: Visual information versus continuity effects when a measured Pi delay coincides with a reversal.
+- arXiv:2612.16123 (2026-12) How Far Next: Interaction-Guided Adaptive Action Chunking for Vision-Language-Action Policies
+  - result: Frontier Tables 1–4 report 93.2% clean LIBERO versus 92.6% AAC and 90.9% default, with physical success 48/60 versus 47/60 AutoHorizon.
+  - assumption: Candidate disagreement, gripper feedback and wrist-view information can identify when execution should be interrupted.
+  - endpoint: Closed-loop manipulation success and query latency, including 177.5 ms versus 69.0 ms for a standard GR00T query on H100.
+  - open: Whether interaction-dependent timing alone captures the moving-target benefit of visual event-triggering at equal query cost.
+- arXiv:2612.14717 (2026-12) FlashVLA: Wiener-Gated Asynchronous Event-VLA for High-Speed, Extreme Low-Light, and 3D Dynamic Manipulation
+  - result: 73.3% at 0.70 m/s in seed-42 SigLIP setting
+  - assumption: Simulated events and controlled MuJoCo
+  - endpoint: Interception success %
+  - open: Physical sensor, alignment and jitter validation, §6
+- arXiv:2612.06802 (2026-12) GRACE-VLA: Geometry-Guided Rapid and Adaptive Contact-Aware Execution for Flow-Matching Vision-Language-Action Models
+  - result: 98.25% clean LIBERO with 5.52× inference-time speedup
+  - assumption: Geometry-conditioned routing and denoising reduction
+  - endpoint: Success and reported inference seconds per episode
+  - open: Moving targets and closed-loop Pi timing
+- HF:MultiverseComputingCAI/Ash-LIBERO (2026-12) Ash-LIBERO
+  - result: 58.1% full PRO; 221 ms on Jetson Orin Nano Super
+  - assumption: Compressed and variation-tuned π0.5
+  - endpoint: Simulated success and separate edge latency
+  - open: Paired live timing and success
+- arXiv:2612.13613 (2026-12) VLA-HIL: Hardware-Aware Closed-Loop Evaluation of VLA Policies on Embedded Platforms
+  - result: Orin NX 47% grasping and 10% pushing vs RTX 5090 67% and 45%
+  - assumption: Matched SmolVLA checkpoint and Isaac Sim starts
+  - endpoint: 100 episodes/task/platform; ms/query and successful-episode J
+  - open: Physical trial parity; timing mechanism under DVFS
+- arXiv:2612.13120 (2026-12) vla-hip: Real-Time Vision-Language-Action Inference on an AMD APU with HIP Kernels and Reference-Gated Numerics
+  - result: Action cosine was at least 0.9999 where a C++ reference existed, and the authors report matching reference-engine success in simulated closed loops.
+  - assumption: Reference checks and closed-loop evaluation establish parity for the evaluated backends.
+  - endpoint: Reference action agreement and simulated task success for VLA engines on an AMD APU.
+  - open: Whether fidelity checks predict paired head rankings for a compiled INT8 NPU encoder under live dispatch timing.
+- hf:MultiverseComputingCAI/Ash-LIBERO (2026-12) Ash-LIBERO
+  - result: Ash-LIBERO 58.1% PRO and 221 ms Nano profiling; Ash-Droid INT8 7.1 s vs 16.9 s on Pi
+  - assumption: Publisher reruns, distinct checkpoints and timing setups
+  - endpoint: PRO success; board ms or s per decision
+  - open: Paired success and energy under actual board timing
+- arXiv:2612.08038 (2026-12) LAGEN: Are Vision-Language Agents Latency Aware?
+  - result: Temporal replay reduced normalized mean absolute error against hardware-timed performance from 8.93 to 3.81 points versus fixed-mean replay.
+  - assumption: Worker timing distributions and transitions between normal and slow periods capture the relevant deployment timing structure.
+  - endpoint: Hardware-timed return replay across five GPU types, three tasks and two models.
+  - open: Whether the same sequence of slow calls has a different cost when it falls at a contact or target reversal.
+- arXiv:2612.11015 (2026-12) W-MoE: Predictive World-Model-Grounded Routing for Residual Flow Skill Experts
+  - result: Independent gripper head predicts binary event timing from policy context. Residual experts modify only six motion coordinates.
+  - assumption: Gripper prediction remains separate from residual routing and uses thresholded outputs.
+  - endpoint: Architecture and manipulation policy design.
+  - open: Whether conditional independence itself reduces completion when both stochastic trajectory marginals are preserved on the distilled Pi policy.
+- arXiv:2611.03103 (2026-11) VLALagBench: Understanding When and Why VLA Inference Latency Matters
+  - result: The calibrated speed-scaling account achieved 5.7-point held-out RMS error for π0.5 in Appendix C. At 0.125 m/s, continuous async set-down at 50 ms scored 70.0%, versus 51.5% for the zero-latency synchronous reference.
+  - assumption: The per-task success curve can be transferred across timing contracts by scaling target speed using mean staleness and idle time.
+  - endpoint: Simulated moving-target task success at controlled speeds, fixed delays and execution contracts.
+  - open: Replay conditions with equal summary statistics and different alignment to a change in target motion.
+  - contradicts: Measured fastest-target results reverse the paper's predicted ordering.
+- arXiv:2611.32206 (2026-11) Seeing Is Not Reaching
+  - result: grounding path guides reaches but a direct instruction-to-action path sends the arm to the training location; training-free PSG raises PRO Object-Position reach 22.0->52.6 and success 16.6->40.8 (π0.5)
+  - assumption: VLA exposes separable image-mediated and direct instruction paths
+  - endpoint: target-reach and success, LIBERO-PRO Object Position, 6 VLAs
+  - open: small / distilled policies; per-phase dynamics; on-device cost
+  - contradicts: arXiv:2602.17659 (scene vs instruction shortcut as the main failure)
+- arXiv:2611.15491 (2026-11) What Makes a VLA Reactive? A Study of Execution Strategies for Dynamic Manipulation
+  - result: The study reports a preferred prediction horizon near one second and finds that continuity-preserving approaches lead. Its static-cylinder timing table reports time to first action of 0.244 s for ABPolicy and 0.339 s for RTC in the listed short-horizon configurations.
+  - assumption: Frequent replanning benefits execution when successive chunks join smoothly.
+  - endpoint: Dynamic manipulation simulation, three physical tasks and execution timing across scheduling strategies.
+  - open: A phase-aligned delay intervention that independently controls visual age and the command discontinuity.
+  - contradicts: implies latency reduction alone is insufficient; continuity matters (abstract)
+- doi:10.3390/robotics15110228 (2026-11) Multilevel Evaluation of Reactive Velocity Control for Moving Targets in Conveyor-Based Construction and Demolition Waste Sorting
+  - result: Acquisition requires three geometric contacts. Mean grip durations range from 0.14 to 0.29 s under a 1.0 s maximum. The acquired object remains kinematically attached until release.
+  - assumption: Geometric acquisition and rigid attachment approximate successful transport.
+  - endpoint: Conveyor acquisition and bin recovery in Unity simulation.
+  - open: Transport stability under free contact dynamics and moving-destination retention.
+- arXiv:2611.30534 (2026-11) 
+  - result: async student matches its synchronous self on its own rollouts; SmolVLA at 10-step delay 70.4 (naive async) → 78.7; real robot 46→62
+  - assumption: one delay value; self-teacher sees execution-time observation
+  - endpoint: LIBERO, Kinetix, real-robot success
+  - open: jittered delay; moving targets; no RTC / A2C2 / VLASH numbers on the abstract page
+- arXiv:2611.41679 (2026-11) Adapting Vision-Language-Action Policies to Moving Objects with Kinematic Residuals (KRA)
+  - result: constant-acceleration displacement forecast subtracted from chunk targets, then fine-tuned on the residuals; velocity-conditioned DynamicVLA 25.9 -> 30.8% avg on low-clutter Dynamic Object Manipulation; gains on three other backbones (abstract, no numbers)
+  - assumption: object velocity is observable (headline uses simulator-state velocity); target motion is near constant-acceleration
+  - endpoint: sim success on moving-object manipulation
+  - open: privileged velocity; no failure counts by phase; per the search snippet a constant-velocity variant grasps but misses placement
+  - contradicts: arXiv:2611.03103 (latency as the main cause)
+- arXiv:2611.07272 (2026-11) VREgo
+  - result: cube placement 67/74/60 of 100 (PICO, 3 seeds); stacking both-placements 2/100 → 93.8% after adapted trajectories + task-specific execution rules; replanning deferred release beyond 8 executed steps
+  - assumption: static scene; rules use simulator object positions
+  - endpoint: sim placement criteria
+  - open: release postponement on moving targets; a rule without privileged state
+- report:Motubrain-2.0 (2026-11) Motubrain 2.0: An Agentic World Action Model with Aligned and Scaled Data
+  - result: 95.1% pooled LIBERO-Plus, 9,538/10,030
+  - assumption: About 20B WAM, two views
+  - endpoint: Simulated pooled success %
+  - open: Matched edge timing and energy
+- arXiv:2611.28256 (2026-11) FlowPAC: Flow-Guided Visual Pruning and Action Caching for Efficient VLA Inference
+  - result: 95.80% average at 30% visual retention; 2.13× speedup vs dense
+  - assumption: A100 BF16; optical-flow-conditioned cache control
+  - endpoint: Clean LIBERO success and policy speedup
+  - open: Dynamic targets and cache overhead on Pi
+- arXiv:2605.24011 (2026-11) ActQuant: Sub-4-bit Action-Guided Backbone Weight-Only Quantization for Vision-Language-Action Models
+  - result: π0.5 85.7% vs QVLA 79.2% at 2.5 backbone bits/weight
+  - assumption: Mixed-precision backbone, higher-precision projector and head
+  - endpoint: Clean LIBERO and physical UR3 success; separate per-token Mac timing
+  - open: Pi end-to-end speed and head quantization
+- arXiv:2610.24579 (2026-10) LIBERO-Dynamic
+  - result: π0.5 dynamic 57.8 (speed-0 96.9); same-checkpoint async 48.4 / sync 43.1 / RTC 37.8; VLASH 55.4 (other checkpoint); fine-tuned π0.5 69.3 mixed
+  - assumption: simulated clock with calibrated per-model latency (RTX 5090); three trajectory families; contact-friction motion
+  - endpoint: success rate over 1,800 episodes per config; retention vs speed-0
+  - open: deployment-time latency fluctuation and unpredictable motion not covered; small physical study only
+  - contradicts: RTC as a strong async default (37.8 < async 48.4)
+- OpenHorizon:async-chunking-edge-cpus (2026-10) When Does Asynchronous Action Chunking Help? Latency, Precision and Stalls for VLAs on Edge CPUs
+  - result: At 0.64 chunk delay, 4/30 async vs 14/30 sync
+  - assumption: Delay injected in task experiment
+  - endpoint: Paired Spatial task success and stall fraction
+  - open: Task success measured separately from Pi timing
+  - contradicts: Fewer stalls imply higher success.
+- arXiv:2610.41625 (2026-10) RTPolicy: Real-Time (32.9 Hz) Multi-View Visuomotor Policy for Robotic Manipulation on Edge Devices
+  - result: 86.56 ms S100 INT8; physical stack-and-cover 94/88/70% at 10/5/2 Hz
+  - assumption: Three views, four flow steps, asynchronous streaming
+  - endpoint: Board forward time and separately measured physical success
+  - open: Board-specific dynamic success, language and energy
+- arXiv:2610.10270 (2026-10) Video Prediction Policy 2
+  - result: LIBERO-Pro 45.0 vs π0.5 11.0
+  - assumption: own aggregation
+  - endpoint: %
+  - open: protocol unverified
+- MERL:TR2026-146 (2026-10) DYNAMIT: Dynamic Zero-Shot Manipulation via Instruction-Grounded Visual Tracking and Interception in Industrial Conveyor Environments
+  - result: Indexed Table II passage reports 0.667 moving-receptacle task success and 0.836 Q-score versus CaP at 0.093 and 0.431.
+  - assumption: Visual tracking and velocity-informed interception support moving-destination placement.
+  - endpoint: Placement of three static objects into distinct moving receptacles.
+  - open: Independent terminal velocity intervention at fixed placement geometry. Evidence limited to indexed PDF passages because direct retrieval failed.
+- arXiv:2610.07949 (2026-10) Commit While Futures Agree (CA³C)
+  - result: up to 71.8% relative failure-rate reduction over base chunking policies; world-model consensus picks the execution horizon
+  - assumption: action-conditioned world model available at inference
+  - endpoint: sim + real manipulation success
+  - open: overhead, dynamic tasks not stated in the abstract; unusable on Pi CPU budget
+- arXiv:2610.24587 (2026-10) LIBERO-Pro2.0: A Benchmark for Evaluating the Robustness of Embodied Foundation Models
+  - result: Figure 6 reports average success of 21.6%, 24.1% and 19.2% at execution ratios 1, 1/2 and 1/8 respectively.
+  - assumption: The prediction horizon remains fixed while the number of actions executed before re-observation changes.
+  - endpoint: Simulation success across five dynamic perturbation types covering target, goal, feasibility, path and recovery replanning.
+  - open: Whether the timing of external changes adds useful information beyond interaction state and prediction disagreement at fixed inference cost.
+- arXiv:2610.05025 (2026-10) Triggering Generalist Reasoning via Predictive Uncertainty for Dual-System VLA
+  - result: Table 4 reports 86.7% success at 17.8 generalist calls and 82.8% at 9.0 calls. Physical experiments report 75% fewer generalist calls than the strongest fixed-interval baseline.
+  - assumption: The specialist already produces predictions from which uncertainty can be computed without an additional uncertainty model.
+  - endpoint: Closed-loop task success versus expensive generalist calls in a dual-system architecture.
+  - open: Whether an independently moving target requires external-motion sensing beyond action-prediction changes, and whether either signal is available cheaply enough on the Pi student.
+- arXiv:2609.24274 (2026-09) vla.simd: Efficient CPU Inference for Language-Conditioned Manipulation
+  - result: 81.2 INT8 vs 33.5 FP32 actions/s on Pi after soak; separate GPU LIBERO 76.4%
+  - assumption: 50-action chunks, cached text and passively cooled Pi 5
+  - endpoint: Supply and engine latency; physical success pooled across hosts
+  - open: Pi-only success, energy, long-horizon INT8 and full timing tails
+  - contradicts: SmolVLA docs that say a Pi CPU alone is too slow (different endpoint)
+- arXiv:2609.03715 (2026-09) MINERVA: How Small Can a Manipulation Policy Be and Still Solve LIBERO?
+  - result: 0.54M model 95.05% clean and 46.7% Plus; rotating 0.99M task IDs cuts 96.75% to 6.5%
+  - assumption: Closed task IDs and stratified Plus variants
+  - endpoint: Episode success and laptop CPU query latency
+  - open: Open language, lighting transfer and Pi board timing
+  - contradicts: implies LIBERO success without language grounding
+- arXiv:2609.22587 (2026-09) React When You Need To: Event-Triggered Asynchronous Inference for VLA Policies
+  - result: Moving plate 85% versus 60% best fixed gap, 40% RTC and 5% synchronous. Dynamic-obstacle full-task success 100% versus at most 15% for alternatives.
+  - assumption: Operator relocation is triggered by robot approach. Fixed-gap ablations retain the other execution components.
+  - endpoint: Physical Franka, 20 trials per method per condition, pregrasped moving-plate placement and full obstacle task.
+  - open: Whether external-event alignment contributes independently of robot-phase scheduling under exogenously timed disturbances.
+- arXiv:2609.30913 (2026-09) Causeway: Restoring Task Accessibility for Instruction Switching in VLA Policies
+  - result: Across 71 cross-object pairs, three switch timings and three architectures, reported success rose from 3–26% for a bare switch to 47–65% with Causeway.
+  - assumption: A prior task can move the robot into a state from which the newly requested task is hard for the policy to access.
+  - endpoint: Closed-loop completion after changing the requested object on LIBERO-Goal.
+  - open: The task changes at the switch. Equivalent paraphrases preserve the intended object.
+- arXiv:2609.39198 (2026-09) DSDyn-VLA
+  - result: >76% failure-rate reduction vs an unnamed SOTA at high latency on Kinetix; ~6x pi0.5 real dynamic success; ~5x on DynBench (abstract). Snippet: removing optical flow drops success to 30.5%; RTC 18.0 -> 24.0 and VLASH 26.5 -> 32.5 with two history frames plus PPO
+  - assumption: motion cues must be supplied explicitly (optical flow)
+  - endpoint: success on Kinetix, DynBench, real dynamic tasks
+  - open: model size and latency unreported; ablation details unverified
+- arXiv:2609.24433 (2026-09) FoldQuantVLA: Native Low-Bit Quantization of Vision-Language-Action Models via Consistent Folding
+  - result: Selective INT8 increased GR00T N1.7 physical success from 80.0% to 92.5% over 80 trials per configuration, adding 1 ms to the reported Orin latency.
+  - assumption: Consistent folding enables native W4A4, with selective precision retained where action fidelity warrants it.
+  - endpoint: Physical success and native observation-to-action timing on Orin, plus simulator comparisons.
+  - open: A same-board comparison on Cortex-A76 with a compact action expert and whole-chain energy.
+- arXiv:2608.20735 (2026-08) ForeTime-VLA
+  - result: real conveyor 44/90 vs π0.5 23/90 (fast belt 11/30 vs 2/30)
+  - assumption: single conveyor embodiment; fixed offline video backbone
+  - endpoint: real success counts, 30 trials per speed
+  - open: one embodiment only; no RTC or VLASH comparison
+- arXiv:2607.01111 (2026-07) FAR: Failure-Aware Retry
+  - result: value-based selection of failure-inducing chunks plus test-time perturbation improves retries (numbers not extracted)
+  - assumption: failure states are out of distribution and critics overestimate there
+  - endpoint: retry success
+  - open: not tested on small on-device heads or dynamic tasks
+- arXiv:2607.15641 (2026-07) IMBench
+  - result: policies follow a target's direction of motion but not its speed; very low intercept success
+  - endpoint: sim intercept tasks
+  - open: effect of direction reversals on phase transitions such as release
+- project:DreamActVLA (2026-06) DreamActVLA: Temporally Aligned Asynchronous Inference for Vision-Language-Action Models
+  - result: On drifting LIBERO-Object at 0.4 mm per control step, success was 40% with naive asynchronous execution, 69% with predicted observations and 71% with zero delay. At 1.0 mm per step the corresponding rates were 14%, 22% and 46%.
+  - assumption: The predictor receives one stale frame and the queued robot actions. These convey self-motion but provide no direct measurement of independent object velocity.
+  - endpoint: Task completion over 100 simulated episodes per drift condition.
+  - open: The naive baseline starts each arriving chunk at its first action. Its deficit combines visual staleness and action timing. The authors also report 50 ms of extra prediction time on their hardware; matched Pi latency and energy remain unverified.
+- arXiv:2606.11408 (2026-06) Dynamic Execution Horizon Prediction (DEHP)
+  - result: RL-trained branch predicts how many actions to execute; 'large margin' gains (no numbers in the abstract)
+  - assumption: frozen chunk policy; online RL
+  - endpoint: high-precision / long-horizon success
+  - open: moving targets; release events
+
+## Searches already made
+
+- robot manipulation dynamic action chunk gripper tip displacing object frequent chunk merging disrupts fine grasp motion LIBERO moving object inference -> The study establishes continuity as a rival explanation for a feedback-switch rescue. It does not replay identical post-lift commands while changing grasp stability.
+- "Multilevel Evaluation of Reactive Velocity Control" RMSE acquisition results conveyor mm 228 -> The completion-rate gains are verified for a simulator with kinematic attachment after acquisition. They do not estimate slip.
+- latency variance versus mean delay robot policy success asynchronous action chunk timing jitter same mean delay -> no equal-mean, different-variance comparison published
+- PAD arXiv:2612.14407 LIBERO-Long β ablation, BC/DART baselines, failure timing, small students -> L10: β=1 87.8 vs PAD 91.9; velocity OPD 67.9; no offline BC/DART/DAgger, no capacity sweep, no student <100M, no failure-timing analysis
+- "consecutive" inference latency moving target action chunk jitter manipulation burst deadline temporal correlation VLA robot success trace permutation arXiv -> Adapting requests to scene changes and reducing discontinuities between predicted chunks both affect execution. The proposed comparison holds the request rule and policy fixed within each mode and intervenes on service-time order.
+- arXiv VLALagBench post grasp moving conveyor placement task delay idle time throughput model asynchronous inference jitter distribution consecutive queue depleted measured hardware -> The model accounts for staleness and idle time, and the benchmark includes moving-surface placement. Its predictions on the project's natural Pi traces could not be verified.
+- same policy simulation vs embedded hardware int8 NPU closed-loop success discrepancy timing jitter quantization 2026 -> no per-episode decomposition of a hardware-vs-sim gap into chaos / int8 artifact / delay
+- LIBERO Long robot manipulation policy failed handovers between subtasks training boundary state distribution reset chaining skill initiation set robot manipulation handoff imitation learning policy sequencing transition state distributions -> Skill chaining already addresses mismatched terminal and initial states. The unresolved comparison is whose continuation success should select the demonstration when teacher and student share a task but differ in capability.
+- LIBERO Long manipulation training subtask transition distribution chaining demonstrations skill handover recovery trajectories 2026 robot imitation learning December -> Downstream-policy success already supplies a training signal in assembly. The paper does not compare teacher-selected and student-selected prefixes for distillation.
+- arxiv 2610.24579 LIBERO Dynamic moving placement failure chunk -> Displacement compensation and asynchronous execution do not isolate contact velocity at matched landing position.
+- VLA dynamic manipulation moving target placement velocity history anticipation action chunking moving receptacle benchmark -> Motion information, execution horizon and kinematic compensation are established alternatives. Their success does not identify which terminal physical variable limits placement.
+- robot on policy distillation VLA corrective DAgger dynamics velocity matching student FastOPD 2610.02832 -> Teacher flow supervision does not establish whether terminal physical velocity is transferred. No separate OPD proposal is justified by the current observations.
+- robot policy moving target placement post grasp slip transport acceleration dynamic VLAs placement object relative grasp errors -> Earlier approach errors can persist through contact. A placement-phase failure label alone cannot locate its cause.
+- moving robot dynamic placement velocity matching at contact VLA placing moving receptacle arxiv 2026 impact -> Moving-receptacle interception already exists. The accessible passages do not establish a position-controlled causal test of terminal velocity.
+- robot manipulation moving targets placement VLA dynamic prediction after:2026-12-12 -> No verified post-refresh result resolving the proposed comparison surfaced.
+- arxiv VLA dynamic placement latency jitter on policy distillation after:2026-12-12 -> Both papers predate the frontier refresh. Forecasting and timeout accounting strengthen the alternatives to a terminal-control explanation.
+- Multilevel Evaluation of Reactive Velocity Control conveyor acquisition attachment release payload -> The payload is kinematically attached after acquisition and becomes dynamic at release. This design cannot establish a carried-object slip mechanism for F3.
+- visuomotor policy moving target tracking lag error velocity unobservable single frame observation history frame stacking VLA dynamic manipulation 2026 -> none separates speed blindness (lag) from inference latency on the same units; no on-device velocity source
+- VLA dynamic object manipulation velocity estimation feedforward compensation placing on moving receptacle conveyor arXiv 2026 -> no paper on placing onto a moving receptacle; velocity comes from 3D tracking / depth / GT
+- action chunking frequent replanning never commits gripper release postponed receding horizon indecision moving target placement policy -> release postponement shown only on a static task; no adaptive-horizon method tested on a moving receptacle or against velocity compensation
+- GRACE-VLA RoboLive December 2026 robotic manipulation arXiv; event VLA conveyor displaced target KPE-AC -> Physical comparisons use different trajectories, sensing or energy boundaries.
+- LIBERO-Dynamic 2610.24579 VLALagBench 2611.03103 What Makes a VLA Reactive -> No measured Pi jitter crossover or paired 60-second throughput.
+- LIBERO-Dynamic VLA moving target benchmark asynchronous action execution -> no limitations passage for DynamicVLA, DOMINO, FlashVLA, SAVE-WAM or FASTER; I did not open them
+- VLALagBench delay VLA latency moving target benchmark -> Delay-vs-OOD (π0.5, 200 ms): no extra drop under OOD per the listing; not opened. LIBERO-LQ and Realtime-VLA V2 not opened.
+- arXiv 2612 VLA asynchronous action chunking delay compensation dynamic manipulation -> ACNet, RAVEL, TIDAL, Pace-and-Path read as abstracts only; no numbers for ACNet or RAVEL
+- small VLA edge device moving target conveyor real-time on-device policy December 2026 -> no conveyor result below 300M parameters; FLASH and NanoVLA not opened
+- robot VLA moving destination reversal timing randomized disturbance replan success phase conditioned external motion benchmark 2026 after:2026-09-01 -> Replanning frequency is non-monotonic. Independent value of causal external-event detection at matched inference count remains unresolved.
+- VLA asynchronous manipulation 2026 timeout throughput failures task completion deadline success moving target stop and think TurboVLA tail -> Timeout accounting explains why faster successful episodes need not improve aggregate resource efficiency. It does not locate the cause of F3 timeouts.
+- VLA moving target placement failure single-frame velocity history frames dynamic manipulation 2026 -> no study isolates placement-phase failures against single-frame vs velocity / foresight input under the same conditions; KRA headline uses privileged sim velocity
+- oracle future observation vs execution timing ablation dynamic object manipulation world model forecasting VLA conveyor -> no oracle-foresight vs timing ablation on a conveyor / moving-receptacle task
+- robot policy evaluation nondeterminism rollout outcome flips repeated trials sensitivity small perturbation timing sim-to-real VLA 2026 -> variance split excludes timing jitter and hardware; LIBERO only
+- place object on moving receptacle tracking release timing learned policy repeated release attempts chunk -> nothing on learned chunked policies releasing onto moving receptacles
+- privileged future observation oracle ablation moving target lag compensation visuomotor policy placement moving receptacle forecast vs replanning rate 2026 -> no oracle-future-observation test on a moving receptacle; no separation of tracking lag from latency
+- site:arxiv.org after:2026-12-12 "VLA" recovery manipulation on-policy dynamic -> No indexed post-refresh replacement found.
+- LIBERO-Dynamic moving target success confounded distance from training location memorization vs latency 2026 -> LIBERO-MAX finds relocation losses that query cadence does not close, but no static displaced-receptacle control separates position generalization from event effects
+- VLA place on moving receptacle failure analysis release timing dynamic manipulation 2026 -> release errors near receptacles are attributed to latency or synchronisation without an intervention; no paper separates reversal-triggered release from latency
+- LIBERO-MAX benchmark relocation dynamic VLA query cadence -> 8,000 paired Base/Dynamic rollouts with one persistent mid-task event; losses of 11-25.7 pp that higher observation rates do not recover (aggregator); no static displaced-target control separating position generalisation from event history
+- VLA action denoising conditional dispersion, centroid displacement, independent action noise and gripper transition timing -> Noise-sensitive gripper timing and candidate dispersion are measured. No retrieved experiment independently redraws the complete gripper sequence while preserving both conditional trajectory marginals and scoring task completion.
+- robot imitation diffusion gripper head separate binary gripper prediction conditioned on observation arm diffusion policy LIBERO decoupled gripper -> 
+- VLA separate gripper head binary classification while arm actions from diffusion flow head decoupled gripper prediction 2026 -> 
