@@ -1,0 +1,260 @@
+# Literature map: quantization, int4, low-bit, latency, energy, NPU, flow matching, few-step, edge
+
+58 papers (newest 2026-12); showing 40. Ids listed here need not be searched again.
+
+- release:Ash (2026-12) Ash: a leading Physical AI model built for the edge
+  - result: 58.1% vs 53.7%; 221 ms on Jetson
+  - assumption: Separately timed Ash-Libero checkpoint
+  - endpoint: Full PRO %, ms/decision
+  - open: Pi measurement belongs to Ash-Droid
+  - contradicts: Compression alone accounts for the gain; compression and healing yielded 53.9%.
+- NeurIPS2026-WS-170031 (2026-12) Same Policy, Different Artifacts: Paired Task Audits for On-Device Neural Control
+  - result: only the calibration states changed on a fixed Hailo-8 path: terminal success 96.6% vs 21.4% over 1,024 paired starts; 7 of 8 FetchReach policies; 70 configurations on Edge TPU / Hailo-8; at opt levels 0-1, 256-row builds equal first-64-row builds
+  - assumption: the deployment instance (artifact plus runtime) is the unit of evidence
+  - endpoint: terminal success and return, simulated FetchReach with the accelerator in the loop
+  - open: visuomotor / manipulation policies; which calibration states help; CNN vs MLP sensitivity
+  - contradicts: arXiv:2611.32718 (CNN chip ≈ float); Go1 quant-control-bench
+- arXiv:2612.17132 (2026-12) Real-Time VLAs with World Model Foresight
+  - result: world-model forecast at acting horizon; 4.18 s→31.3 ms on an RTX 4090; beats async baselines on Kinetix, Meta-World and a Franka conveyor (no numbers read)
+  - assumption: forecast accuracy adequate at the scheduled horizon
+  - endpoint: success (abstract only)
+  - open: forecast accuracy vs latency coupling; not on LIBERO
+- arXiv:2612.12567 (2026-12) Task-Level Compute Energy of Asynchronous VLA Execution: A Preregistered Real-Robot Study
+  - result: 204 completions per contract across 246 paired blocks. Timeouts represent approximately 17% of attempts and half of compute energy. Aggregate energy ratio 0.92 [0.82,1.04].
+  - assumption: Both execution contracts share a 120-second timeout and whole-kit compute-energy boundary.
+  - endpoint: Physical SO-101 task completion and compute energy, including timeouts.
+  - open: Whether intervention on the cause of moving-receptacle failures changes throughput under the project's 60-second deployment contract.
+- arXiv:2612.16123 (2026-12) How Far Next: Interaction-Guided Adaptive Action Chunking for Vision-Language-Action Policies
+  - result: Frontier Tables 1–4 report 93.2% clean LIBERO versus 92.6% AAC and 90.9% default, with physical success 48/60 versus 47/60 AutoHorizon.
+  - assumption: Candidate disagreement, gripper feedback and wrist-view information can identify when execution should be interrupted.
+  - endpoint: Closed-loop manipulation success and query latency, including 177.5 ms versus 69.0 ms for a standard GR00T query on H100.
+  - open: Whether interaction-dependent timing alone captures the moving-target benefit of visual event-triggering at equal query cost.
+- arXiv:2612.10401 (2026-12) KPE-AC: Kinetic Path Energy for Adaptive Chunking in Vision-Language-Action Models
+  - result: RoboCasa overall success 49.62% versus 46.94% for independently sampled horizons matched to the empirical selection histogram.
+  - assumption: A marginally matched random schedule controls the benefit of the selected horizon distribution.
+  - endpoint: π0.5 on 28 RoboCasa tasks, three environment seeds, 50 episodes per task and seed.
+  - open: Independent sampling also breaks the schedule's temporal structure and dependence on task phase. The comparison cannot identify the contribution of unexpected external motion.
+- HF:MultiverseComputingCAI/Ash-LIBERO (2026-12) Ash-LIBERO
+  - result: 58.1% full PRO; 221 ms on Jetson Orin Nano Super
+  - assumption: Compressed and variation-tuned π0.5
+  - endpoint: Simulated success and separate edge latency
+  - open: Paired live timing and success
+- NeurIPS2026-WS:170711 (2026-12) Where Edge VLA Latency Actually Goes
+  - result: 450M VLA: action expert 67% of budget; caching worse than INT8 in 24 of 24 moving conditions; INT4 6.9× INT8 action error
+  - assumption: synthetic motion stimuli
+  - endpoint: action error as a fraction of action std; ms
+  - open: no arXiv id or code; synthetic stimuli
+  - contradicts: VLA-Cache's static-scene assumption in moving scenes
+- arXiv:2612.15996 (2026-12) Edge-Expert VLA: Efficient Multi-View Integration for Vision-Language-Action Models
+  - result: 66.3% vs 66.1% conventional five-view RoboCasa-GR1; 368 vs 961 ms on AGX Orin at 640×640
+  - assumption: Host VLM retained; concurrent experts on same AGX device
+  - endpoint: Simulation success and separately profiled ms/chunk
+  - open: Pi-class accelerator mapping and energy
+- arXiv:2612.13120 (2026-12) vla-hip: Real-Time Vision-Language-Action Inference on an AMD APU with HIP Kernels and Reference-Gated Numerics
+  - result: Action cosine was at least 0.9999 where a C++ reference existed, and the authors report matching reference-engine success in simulated closed loops.
+  - assumption: Reference checks and closed-loop evaluation establish parity for the evaluated backends.
+  - endpoint: Reference action agreement and simulated task success for VLA engines on an AMD APU.
+  - open: Whether fidelity checks predict paired head rankings for a compiled INT8 NPU encoder under live dispatch timing.
+- hf:MultiverseComputingCAI/Ash-LIBERO (2026-12) Ash-LIBERO
+  - result: Ash-LIBERO 58.1% PRO and 221 ms Nano profiling; Ash-Droid INT8 7.1 s vs 16.9 s on Pi
+  - assumption: Publisher reruns, distinct checkpoints and timing setups
+  - endpoint: PRO success; board ms or s per decision
+  - open: Paired success and energy under actual board timing
+- hf:GensPI/Motubrain2.0-LIBERO-Plus (2026-11) Motubrain 2.0 · LIBERO-Plus
+  - result: 9,538/10,030 = 95.1%
+  - assumption: Two camera histories, four denoising steps, 12 executed actions
+  - endpoint: Pooled Plus success
+  - open: No edge latency or energy
+- arXiv:2611.03103 (2026-11) VLALagBench
+  - result: π0.5 set-down at 0.1 m/s 71.5→40.5 with +100 ms; lazy async at 200 ms lifts release 48.5→81.5 (π0.5); GR00T N1.7 30→32
+  - assumption: constant-speed elliptical targets; fixed injected latency; policies first succeed at zero latency
+  - endpoint: success rate (%) by latency, speed, mode
+  - open: MuJoCo primary; GR00T outlier; extrapolation beyond 0.2 m/s
+  - contradicts: Measured fastest-target results reverse the paper's predicted ordering.
+- arXiv:2611.15491 (2026-11) What Makes a VLA Reactive?
+  - result: real conveyor: sync 20% vs async 60-75% at s=10; ABPolicy 13→93% on the fast belt; DSRL 0→60% on the hardest condition, 4-20 point change on average
+  - assumption: π0.5-based; 15-20 trials per setting
+  - endpoint: success rate
+  - open: small trial counts; manually moved objects on can and cup tasks; DOM/DOMINO figures not legible in the extract
+  - contradicts: implies latency reduction alone is insufficient; continuity matters (abstract)
+- arXiv:2611.11854 (2026-11) Decoupled Asynchronous System for Humanoids (DASH): Latency-Agnostic Scaling of Vision-Language-Action Models for Humanoid Manipulation
+  - result: DASH maintained 20 Hz as backbone size grew from 0.8B to 8B. Synchronous control fell from 9.7 to 4.1 Hz.
+  - assumption: A fast action head receives fresh visual features independently of the slower semantic backbone.
+  - endpoint: Control rate and task success on latency-charged RoboTwin, plus humanoid pick-and-place.
+  - open: Pi-scale deployment and effects of delay ordering with architecture fixed.
+- arXiv:2611.41679 (2026-11) Adapting Vision-Language-Action Policies to Moving Objects with Kinematic Residuals (KRA)
+  - result: constant-acceleration displacement forecast subtracted from chunk targets, then fine-tuned on the residuals; velocity-conditioned DynamicVLA 25.9 -> 30.8% avg on low-clutter Dynamic Object Manipulation; gains on three other backbones (abstract, no numbers)
+  - assumption: object velocity is observable (headline uses simulator-state velocity); target motion is near constant-acceleration
+  - endpoint: sim success on moving-object manipulation
+  - open: privileged velocity; no failure counts by phase; per the search snippet a constant-velocity variant grasps but misses placement
+  - contradicts: arXiv:2611.03103 (latency as the main cause)
+- arXiv:2611.03103v2 (2026-11) VLALagBench
+  - result: lazy async (start the next call when L of H actions remain, skip L on arrival) lifts release at 0.1 m/s, 200 ms: pi0.5 48.5 -> 81.5, MolmoAct2 57.0 -> 92.0, GR00T N1.7 30 -> 32; gain attributed to removing pauses (same mean staleness as sync); sync pauses cut pi0.5 approach speed by 34%, so the arm falls behind the basket
+  - assumption: failure = staleness x target speed plus pauses; official checkpoints unchanged
+  - endpoint: release/set-down success by latency, speed, mode (MuJoCo, 12.2 cm basket)
+  - open: no input-side intervention (future position / velocity); no retry counts; lag of a low-latency policy not addressed
+- report:Motubrain-2.0 (2026-11) Motubrain 2.0: An Agentic World Action Model with Aligned and Scaled Data
+  - result: 95.1% pooled LIBERO-Plus, 9,538/10,030
+  - assumption: About 20B WAM, two views
+  - endpoint: Simulated pooled success %
+  - open: Matched edge timing and energy
+- arXiv:2611.25667 (2026-11) CauSyncVLA: Causal Latent World Modeling for Asynchronous Robot Control
+  - result: 91% within 26 s vs π0.5 86%; p50 83.04 vs 176.73 ms
+  - assumption: One RTX 5090, shared rendering and inference
+  - endpoint: Deadline success and observation-to-action latency
+  - open: Moving-target transfer and native paired significance
+- arXiv:2605.24011 (2026-11) ActQuant: Sub-4-bit Action-Guided Backbone Weight-Only Quantization for Vision-Language-Action Models
+  - result: π0.5 85.7% vs QVLA 79.2% at 2.5 backbone bits/weight
+  - assumption: Mixed-precision backbone, higher-precision projector and head
+  - endpoint: Clean LIBERO and physical UR3 success; separate per-token Mac timing
+  - open: Pi end-to-end speed and head quantization
+- arXiv:2611.05093 (2026-11) LoopQ: Fair, Closed-Loop Evaluation of Quantized Vision-Language-Action Models
+  - result: ActQuant at 3 bits lost 5.3 points against its engine's F16 reference on LIBERO-Plus. Same-engine round-to-nearest was 0.5 points higher than ActQuant, p=0.56.
+  - assumption: Matched-engine comparisons and paired shifted tasks reveal losses that clean LIBERO or offline action error can miss.
+  - endpoint: Closed-loop LIBERO and LIBERO-Plus success and batch-one GPU profiling.
+  - open: Whether a matched-engine robustness difference follows encoder arithmetic or the dispatch schedule in a CPU/NPU policy.
+  - contradicts: ["arXiv:2605.24011, on whether specialized bit allocation gives a measurable advantage over plain rounding in LoopQ's matched 3-bit comparison"]
+- arXiv:2611.30178 (2026-11) Quantizing in the Loop: Drift-Aware Ultra-Low-Bit Vision-Language-Action Models
+  - result: LoopQ: on-policy calibration states plus readout-aligned fine-tuning; GR00T N1.7 at 2 bits 60.4% LIBERO-Plus vs 61.8% full precision; π0.5 at 1 bit 80.0%; real Piper arm within one success per task
+  - assumption: calibration states from the quantized policy's own rollouts reduce shift
+  - endpoint: LIBERO-Plus and LIBERO success; Jetson AGX Thor kernels
+  - open: no NPU compiler; the calibration ablation was not visible on the abstract page; no photometric-family breakdown
+- arXiv:2610.24579 (2026-10) LIBERO-Dynamic
+  - result: π0.5 dynamic 57.8 (speed-0 96.9); same-checkpoint async 48.4 / sync 43.1 / RTC 37.8; VLASH 55.4 (other checkpoint); fine-tuned π0.5 69.3 mixed
+  - assumption: simulated clock with calibrated per-model latency (RTX 5090); three trajectory families; contact-friction motion
+  - endpoint: success rate over 1,800 episodes per config; retention vs speed-0
+  - open: deployment-time latency fluctuation and unpredictable motion not covered; small physical study only
+  - contradicts: RTC as a strong async default (37.8 < async 48.4)
+- arXiv:2610.34717 (2026-10) VLA-HWBench: Where the Time Goes When VLA Models Run on Edge Hardware
+  - result: 10/19 Jetson and 9/19 AMD reference configurations sustain control rate
+  - assumption: Released models, native chunk sizes, specified backends
+  - endpoint: Observation-to-action latency and action supply
+  - open: No Pi/Hailo hardware
+- OpenHorizon:async-chunking-edge-cpus (2026-10) When Does Asynchronous Action Chunking Help? Latency, Precision and Stalls for VLAs on Edge CPUs
+  - result: At 0.64 chunk delay, 4/30 async vs 14/30 sync
+  - assumption: Delay injected in task experiment
+  - endpoint: Paired Spatial task success and stall fraction
+  - open: Task success measured separately from Pi timing
+  - contradicts: Fewer stalls imply higher success.
+- arXiv:2610.21522 (2026-10) Multi-Teacher On-Policy Distillation for Flow-Based Vision-Language-Action Models
+  - result: Velocity Loss OPD led joint SFT by 22.55 points, Action Loss OPD by 9.50 and teacher-rollout velocity SFT by 6.4 on LIBERO-40.
+  - assumption: Teacher velocity labels along student flow paths improve transfer from student-visited states.
+  - endpoint: LIBERO-40 task success for the shared student.
+  - open: How much improvement remains when the student's input cannot distinguish states that require different actions.
+  - contradicts: offline BC on teacher rollouts as sufficient
+- arXiv:2611.01011 (2026-10) Leap-VLA
+  - result: LIBERO 95.2 at 1 s cache refresh; 97.1 with soft-nudge
+  - assumption: cache age as input
+  - endpoint: %
+  - open: no hardware or LIBERO-Plus
+- arXiv:2610.41625 (2026-10) RTPolicy: Real-Time (32.9 Hz) Multi-View Visuomotor Policy for Robotic Manipulation on Edge Devices
+  - result: 86.56 ms S100 INT8; physical stack-and-cover 94/88/70% at 10/5/2 Hz
+  - assumption: Three views, four flow steps, asynchronous streaming
+  - endpoint: Board forward time and separately measured physical success
+  - open: Board-specific dynamic success, language and energy
+- arXiv:2610.14997 (2026-10) Barrier-Constrained Guidance (FreeBar)
+  - result: +10-15% over naive async; more than 45% lower per-chunk latency than RTC (abstract)
+  - assumption: Kinetix, RoboCasa, real VLA backbones
+  - endpoint: success and latency
+  - open: no limitations stated on the page
+- arXiv:2610.00311 (2026-10) EdgeDAE
+  - result: Octo-Small on Orin Nano 104.18 ms at 9.26 W; FPGA offload -52.5% (49.50 ms); 1.467 it/J (search summary)
+  - assumption: FPGA-GPU system
+  - endpoint: ms total; it/J
+  - open: no task success found; PDF unreadable
+- arXiv:2609.24274 (2026-09) vla.simd: Efficient CPU Inference for Language-Conditioned Manipulation
+  - result: 81.2 INT8 vs 33.5 FP32 actions/s on Pi after soak; separate GPU LIBERO 76.4%
+  - assumption: 50-action chunks, cached text and passively cooled Pi 5
+  - endpoint: Supply and engine latency; physical success pooled across hosts
+  - open: Pi-only success, energy, long-horizon INT8 and full timing tails
+  - contradicts: SmolVLA docs that say a Pi CPU alone is too slow (different endpoint)
+- arXiv:2609.03715 (2026-09) MINERVA: How Small Can a Manipulation Policy Be and Still Solve LIBERO?
+  - result: 0.54M model 95.05% clean and 46.7% Plus; rotating 0.99M task IDs cuts 96.75% to 6.5%
+  - assumption: Closed task IDs and stratified Plus variants
+  - endpoint: Episode success and laptop CPU query latency
+  - open: Open language, lighting transfer and Pi board timing
+  - contradicts: implies LIBERO success without language grounding
+- Entropy:28(9):975 (2026-09) Restoring the Right Stream: Training-Free OOD Robustness for VLA Policies (G-PSMR)
+  - result: Frozen OpenVLA-OFT on LIBERO-Plus. Robot-init 26.3→32.2 (+5.8, CI [3.2, 8.5]) with proprio orientation debiasing on 600 gated instances. Blind test 23.8→28.7, not significant after Holm correction. Overall 71.4→72.1. Latency +1.9 ms.
+  - assumption: Robot-init perturbation acts through the proprioceptive token
+  - endpoint: LIBERO-Plus per-factor success, OpenVLA-OFT
+  - open: Gain shrinks to +2.0 at ≥0.35 rad with no dose-response, so most Robot-init loss is unexplained. Single policy, sim only.
+  - contradicts: data-coverage account as the only route (training-free gain)
+- arXiv:2609.39038 (2026-09) Looking Back to Move Forward: Temporal Verification for Generative Robot Policies
+  - result: TeV scored 79.8% on the seven-family average versus 76.0% for TACO and 73.2% for base π0.5. On Robot-init, TeV scored 75.6%, TACO 77.1%, and base π0.5 72.3%.
+  - assumption: The verifier can access recent observations and actions and rank four candidate chunks per decision.
+  - endpoint: Executed success in simulation on the LIBERO-10 portion of LIBERO-Plus, covering 2,519 task instances.
+  - open: Transfer of candidate selection into a single-sample student at matched Pi latency and energy.
+- arXiv:2609.18374 (2026-09) Decoupling Vision, Language, and Action for Efficient Multi-Task Robot Policies (DEM)
+  - result: 417M (195M active): frozen NeoBERT tokens, cached per instruction, + DINOv3 + MeanFlow head. RoboCasa held-out paraphrases 55.6 vs GR00T N1.7 56.9 vs π0.5 54.6; real robot 66.0 vs TurboVLA 53.3. One-hot task code 37.4 vs 55.6 with language; 6.1 ms vs π0.5 103.3 ms on GPU
+  - assumption: A frozen text encoder cached per instruction suffices for paraphrase robustness
+  - endpoint: RoboCasa / real-robot success with unseen paraphrases
+  - open: no LIBERO / LIBERO-Para; no edge device; single training run; no unseen objects
+- arXiv:2609.34170 (2026-09) RAVEL
+  - result: lower response latency, task capability maintained (abstract; no numbers)
+  - assumption: flow-based VLA
+  - endpoint: latency
+  - open: no numbers read
+- arXiv:2609.39198 (2026-09) DSDyn-VLA
+  - result: >76% failure-rate reduction vs an unnamed SOTA at high latency on Kinetix; ~6x pi0.5 real dynamic success; ~5x on DynBench (abstract). Snippet: removing optical flow drops success to 30.5%; RTC 18.0 -> 24.0 and VLASH 26.5 -> 32.5 with two history frames plus PPO
+  - assumption: motion cues must be supplied explicitly (optical flow)
+  - endpoint: success on Kinetix, DynBench, real dynamic tasks
+  - open: model size and latency unreported; ablation details unverified
+- arXiv:2609.29382 (2026-09) Decoupled Early Exits for Task-Dependent Compute Allocation in Flow-Matching VLAs
+  - result: Selected joint settings average 79.2% less latency and 31.8% fewer FLOPs
+  - assumption: Exit operating points selected per model and benchmark
+  - endpoint: LIBERO and Meta-World success, inference latency and FLOPs
+  - open: Threshold transfer and board tail latency
+- arXiv:2609.25376 (2026-09) VLAQuantBench: Closed-Loop Evaluation of Post-Training Quantization for Vision-Language-Action Models
+  - result: Expanding the W4A4 π0.5 head subset raises Spatial success from 7.0% to 70.5%
+  - assumption: Uncalibrated round-to-nearest for this contrast
+  - endpoint: Closed-loop success and fixed-observation numerical replay
+  - open: Native INT4 Pi latency and generalization across models and calibrations
+- arXiv:2608.15002 (2026-08) NPU Offloading of a Frozen Visual Encoder for Robot Policy Training
+  - result: A8W8 NPU encoder: sim ALOHA transfer 91.4-92.9% vs 93.3% GPU; training energy -27.9% per sample, +37.7% time
+  - assumption: frozen 28.8M encoder; same NPU precision in training and eval
+  - endpoint: AlohaTransferCube-v0 success; per-sample training energy (J) and time (ms)
+  - open: confounded factors; board power only; compiler cannot emit per-layer K/V; no real robot, no inference latency
+
+## Searches already made
+
+- few-step flow matching policy one step fails multimodal states long-horizon distillation mode averaging robot 2026 -> whether 1-step cost concentrates at state-ambiguous (subtask boundary) states
+- LIBERO moving-object latency, jitter, grasp and release stages, asynchronous queues, edge CPU stalls -> The papers distinguish staleness, pauses and queue underflow. The stage counts located do not isolate what the delayed approach carried into a successful pickup.
+- after:2026-12-11 VLA robot LIBERO paraphrase grounding jitter latency grasp delay benchmark -> No newer primary study resolving the matched-lift comparison surfaced.
+- action chunking stochastic variable inference latency jitter robust real-time chunking 2026 -> no method trained/evaluated on delay distributions
+- latency variance versus mean delay robot policy success asynchronous action chunk timing jitter same mean delay -> no equal-mean, different-variance comparison published
+- robot action chunking variable latency burst jitter same mean temporal correlation inference delay manipulation closed loop replay stale actions -> DASH already handles variable latency, narrowing frontier C2. Randomized observation delays can also benefit a chunked policy. Neither finding identifies the effect of consecutive service delays at matched throughput.
+- "consecutive" inference latency moving target action chunk jitter manipulation burst deadline temporal correlation VLA robot success trace permutation arXiv -> Adapting requests to scene changes and reducing discontinuities between predicted chunks both affect execution. The proposed comparison holds the request rule and policy fixed within each mode and intervenes on service-time order.
+- after:2026-12-11 robot action chunk latency correlated jitter observation timestamp delay manipulation deadline misses -> No newer primary result resolving the schedule-order comparison surfaced.
+- distilled small VLA student inherits teacher grounding failure crossed object positions knowledge distillation counterfactual 2026 -> no counterfactual test of whether a teacher-distilled student inherits the teacher's grounding
+- flow matching robot policy number of integration steps one-step vs multi-step long-horizon success -> long-horizon effect of step count not isolated
+- same policy simulation vs embedded hardware int8 NPU closed-loop success discrepancy timing jitter quantization 2026 -> no per-episode decomposition of a hardware-vs-sim gap into chaos / int8 artifact / delay
+- post-training quantization calibration set vision-language-action closed-loop success sensitivity NPU deployment 2026 -> no study measures closed-loop VLA success against the calibration set; no NPU deployment
+- DASH variable latency asynchronous action chunking VLA arXiv -> DASH method not read
+- VLA variable jitter latency async delay A2C2 chunking 2026 -> Fresh feedback can correct stale chunks but cannot reverse a completed release.
+- arxiv VLA dynamic placement latency jitter on policy distillation after:2026-12-12 -> Both papers predate the frontier refresh. Forecasting and timeout accounting strengthen the alternatives to a terminal-control explanation.
+- December 2026 arXiv asynchronous action chunking moving objects inference latency VLA new method -> no December 2026 paper newer than the frontier refresh found
+- VLALagBench delay VLA latency moving target benchmark -> Delay-vs-OOD (π0.5, 200 ms): no extra drop under OOD per the listing; not opened. LIBERO-LQ and Realtime-VLA V2 not opened.
+- small VLA edge device moving target conveyor real-time on-device policy December 2026 -> no conveyor result below 300M parameters; FLASH and NanoVLA not opened
+- distilling pi0.5 into small policy on-device VLA edge NPU latency LIBERO 2026 arXiv 2611 2612 -> repos only for the SnapFlow and Shallow-π students; the arXiv ids they cite (2604.05656, 2601.20262) were not opened
+- variable latency jitter asynchronous action chunking robot policy deployment delay distribution robustness arXiv 2026 -> no paper measures task success under replayed measured delay traces vs fixed delay on an edge board
+- Action Chunk Scheduling batched robot policy serving jitter median latency -> jitter results not in abstract
+- LIBERO-Dynamic moving target success confounded distance from training location memorization vs latency 2026 -> LIBERO-MAX finds relocation losses that query cadence does not close, but no static displaced-receptacle control separates position generalization from event effects
+- Hailo-8 OR Coral Edge TPU OR NPU robot manipulation policy int8 quantization LIBERO -> no Hailo or Coral policy paper; NPU offload is training-time and sim-only
+- Jetson Orin Nano vision-language-action model real-time latency energy 2026 -> EdgeDAE task success not found; Orin Nano VLA numbers are sparse
+- tiny VLA CPU-only microcontroller robot policy flow matching one-step distillation edge -> none reports microcontroller, CPU or Pi timing; several PDFs unreadable
+- Hailo-8L robot policy Raspberry Pi 5 NPU encoder distilled VLA arXiv -> vla2npu PDF unreadable, so its NPU limits are not verified; no Hailo-specific paper
+- TurboVLA lightweight VLA edge CPU 0.2B LIBERO -> no CPU numbers; edge claims are GPU measurements
+- VLA early exit token caching frame reuse edge deployment 2026 arXiv robot latency Jetson -> no 2026 early-exit VLA paper found
+- Hailo NPU robot learning policy deployment imitation learning Hailo-8 ACT diffusion policy -> no Hailo robot-policy result
+- INT4 vision language action quantization action head VLA LIBERO; token frame caching early exit LIBERO; one step consistency distillation robot policy -> Followed dense, matched-retention, same-size, alternative-quantizer and same-bit-budget comparisons. Native Pi INT4 flow-head success unverified.
+- Raspberry Pi Hailo edge VLA manipulation and LIBERO-Plus memory or distillation results newer than the 2026-12-13 frontier refresh -> The refresh-day search found no newer eligible result that resolves either comparison.
+- robot policy quantization control calibration closed loop temporal error systematic perturbation persistent bias versus iid VLA LIBERO action quantization December 2026 -> The calibration and low-bit results leave persistent scene-specific effects under an actual compiled INT8 encoder unresolved.
+- Hailo-8 96.6 21.4 robot calibration states 64 quantization control arxiv -> Could not independently identify the primary record behind literature.md line 18. Its numerical result is excluded from the proposed effect-size calculation.
+- robot policies quantization perturbation per-instance paired seed variance repeatability LIBERO noise flip VLA success reproduction -> No retrieved primary result estimates the independent-repeat covariance of encoder-induced success differences on a Pi deployment.
+- flow matching distillation robot policies different action normalization heterogeneous coordinates noise bridge velocity distillation physical action PAD noise preserving VLA -> The tested affine bridge fails under mismatched normalization. A transport that preserves the teacher's intermediate probability law at small-student cost remains unresolved.
+- int8 post-training quantization calibration data distribution shift corruption robustness lighting activation clipping 2026 -> open-loop perception only; no closed-loop policy under perturbation families
+- quantization calibration states closed-loop policy compounding error on-policy calibration data robot int8 2026 -> no study of calibration-state choice for an NPU-compiled visuomotor encoder under distribution shift
+- Hailo-8L OR "Raspberry Pi 5" visuomotor policy manipulation int8 NPU arXiv December 2026 -> still no Hailo robot-policy paper
+- arXiv 2611.30178 Quantizing in the Loop drift-aware ultra-low-bit VLA -> the abstract page does not show the calibration ablation; weights and calibration are GPU kernels, not an NPU compiler
+- Hailo Dataflow Compiler optimization level 2 3 quantization-aware fine-tuning bias correction equalization calibration set size 1024 accuracy -> official DFC guide not retrieved; the defaults in the community sources conflict (1,024 / 2,048 / 256); no robustness-under-shift data
