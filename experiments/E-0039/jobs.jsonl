@@ -12,3 +12,4 @@
 {"run_id":"E-0039-smoke2","status":"done","rc":0,"start":1797117452,"end":1797117818}
 {"run_id":"E-0039-full","where":"gs09 dlimp","gpus":2,"gpu_ids":"0,1","gpu_type":"gs09","log":"gs09 dlimp /SSD/dl_imp_vla/work/E-0039/full_launch.log","cmd":"chains39.sh code/jobs/full.chains","code_rev":"uncommitted 20b7af09e31e445d","status":"running"}
 {"run_id":"E-0039-full","event":"submitted","host":"gs09-dlimp","pid":"docker exec -d dlimp chains39.sh full.chains"}
+{"run_id":"E-0039-full","status":"done","rc":0,"start":1797117900,"end":1797124817}
