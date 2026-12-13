@@ -1,0 +1,26 @@
+python: /SSD/dl_imp_vla/env_plus/bin/python
+3.11.10 torch 2.7.1+cu126 cuda 12.6 numpy 2.2.6 mujoco 3.8.1 robosuite 1.4.0 open_clip 4.2.1
+lerobot 0.4.4 /SSD/dl_imp_vla/env_plus/lib/python3.11/site-packages/lerobot/__init__.py
+ckpt keys: {'Is': 3.1700730323791504, 'smean': '..', 'sstd': '..', 'amin': '..', 'amax': '..', 'feat': 'x4dn3', 'suite': 'ten', 'grid': 7, 'H': 16, 'w': 1024, 'blocks': 4, 'tsa': 0, 't2': '..'}
+48327990 /SSD/dl_imp_vla/ckpt/t2_l10_dagger3bcall.pt
+ed6903b6afd11bc2
+ls: cannot access '/SSD/dl_imp_vla/feat/rn50sp_pca.npz': No such file or directory
+sha256sum: /SSD/dl_imp_vla/feat/rn50sp_pca.npz: No such file or directory
+340 /SSD/dl_imp_vla/libero_cfg_plus/config.yaml
+4002f45e0792cdff
+1994795 /SSD/dl_imp_vla/bench/libero_plus/libero/libero/benchmark/task_classification.json
+faa87cce3e3ba434
+open_clip RN50 weights (HF/torch cache):
+/root/.cache/huggingface/hub/.locks/models--timm--resnet50_clip.openai
+/root/.cache/huggingface/hub/models--timm--resnet50_clip.openai
+libero_cfg:
+host: 46b9340cfd1f image: 46b9340cfd1f
+NVIDIA GeForce RTX 3090, 535.309.01
+image sha256:158717019a378ae6a11dd1474a7e27aad3f6a30b0cc954bd3526d7cdf93dd7ba actquant:261212slim
+--- added (second command) ---
+encoder assets (ckpt 'feat'='x4dn3', grid 7, H 16): /SSD/dl_imp_vla/feat/x4dn3_pca.npz 17132 B sha256[:16]=226b36b83c65fea6 ; /SSD/dl_imp_vla/sp_npu_map.npz 17624 B sha256[:16]=27ba2726692766ae (path exists; used only with --npu, not in these runs)
+open_clip RN50 trunk/text: /root/.cache/huggingface/hub/models--timm--resnet50_clip.openai/snapshots/ec3d92cf63a5f9d591f0d611b736895966c73076/open_clip_model.safetensors 408291932 B sha256[:16]=da0baa37fb2211ee
+checkpoint: /SSD/dl_imp_vla/ckpt/t2_l10_dagger3bcall.pt 48327990 B sha256[:16]=ed6903b6afd11bc2 (normalisation smean/sstd/amin/amax stored inside)
+note: the line above for /SSD/dl_imp_vla/feat/rn50sp_pca.npz is a wrong guess (file absent); the loaded file is x4dn3_pca.npz (code: f'{S}/feat/{fe}_pca.npz', fe=ckpt['feat'])
+Plus catalog: /SSD/dl_imp_vla/bench/libero_plus/libero/libero/benchmark/task_classification.json 1994795 B sha256[:16]=faa87cce3e3ba434 (2519 libero_10 entries, vid = id-1); LIBERO_CONFIG_PATH=/SSD/dl_imp_vla/libero_cfg_plus (config.yaml sha256[:16]=4002f45e0792cdff)
+image: actquant:261212slim sha256:158717019a378ae6a11dd1474a7e27aad3f6a30b0cc954bd3526d7cdf93dd7ba (docker container dlimp on gs09); python /SSD/dl_imp_vla/env_plus/bin/python 3.11.10, torch 2.7.1+cu126 (NOT the 2.5.1+cu121 of the site note), numpy 2.2.6, mujoco 3.8.1, robosuite 1.4.0, open_clip 4.2.1, lerobot 0.4.4; GPU RTX 3090, driver 535.309.01

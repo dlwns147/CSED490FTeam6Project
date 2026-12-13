@@ -1,0 +1,120 @@
+{
+ "zero_discordance": {
+  "expected": "ok",
+  "actual": "ok",
+  "score": {
+   "n_cells": 20,
+   "n_tasks": 10,
+   "delta": 0.0,
+   "L": 0.0,
+   "U": 0.0,
+   "joint_only": 0,
+   "product_only": 0,
+   "both": 10,
+   "neither": 10,
+   "action": "EXCLUDE_LARGE"
+  },
+  "pass_": true,
+  "known_delta": 0.0,
+  "expected_action": "EXCLUDE_LARGE"
+ },
+ "joint_better_all": {
+  "expected": "ok",
+  "actual": "ok",
+  "score": {
+   "n_cells": 20,
+   "n_tasks": 10,
+   "delta": 1.0,
+   "L": 1.0,
+   "U": 1.0,
+   "joint_only": 20,
+   "product_only": 0,
+   "both": 0,
+   "neither": 0,
+   "action": "WIN"
+  },
+  "pass_": true,
+  "known_delta": 1.0,
+  "expected_action": "WIN"
+ },
+ "product_better_all": {
+  "expected": "ok",
+  "actual": "ok",
+  "score": {
+   "n_cells": 20,
+   "n_tasks": 10,
+   "delta": -1.0,
+   "L": -1.0,
+   "U": -1.0,
+   "joint_only": 0,
+   "product_only": 20,
+   "both": 0,
+   "neither": 0,
+   "action": "KILL"
+  },
+  "pass_": true,
+  "known_delta": -1.0,
+  "expected_action": "KILL"
+ },
+ "both_directions": {
+  "expected": "ok",
+  "actual": "ok",
+  "score": {
+   "n_cells": 50,
+   "n_tasks": 10,
+   "delta": 0.4,
+   "L": 0.4,
+   "U": 0.4,
+   "joint_only": 30,
+   "product_only": 10,
+   "both": 10,
+   "neither": 0,
+   "action": "WIN"
+  },
+  "pass_": true,
+  "known_delta": 0.4
+ },
+ "known_contrast": {
+  "expected": "ok",
+  "actual": "ok",
+  "score": {
+   "n_cells": 100,
+   "n_tasks": 10,
+   "delta": 0.15,
+   "L": 0.06,
+   "U": 0.24,
+   "joint_only": 20,
+   "product_only": 5,
+   "both": 40,
+   "neither": 35,
+   "action": "INCONCLUSIVE"
+  },
+  "pass_": true,
+  "known_delta": 0.15
+ },
+ "missing_pair": {
+  "expected": "rejected",
+  "actual": "rejected: missing pair for cell 3",
+  "pass_": true
+ },
+ "duplicate_row": {
+  "expected": "rejected",
+  "actual": "rejected: duplicate row (0, 'joint')",
+  "pass_": true
+ },
+ "runtime_mismatch": {
+  "expected": "rejected",
+  "actual": "rejected: runtime mismatch cell 0 field device",
+  "pass_": true
+ },
+ "nonbinary": {
+  "expected": "rejected",
+  "actual": "rejected: non-binary outcome cell 0",
+  "pass_": true
+ },
+ "manifest_missing_cell": {
+  "expected": "rejected",
+  "actual": "rejected: cell set differs from manifest: missing [20] extra []",
+  "pass_": true
+ }
+}
