@@ -975,3 +975,8 @@ def test_watch_unarmed(tmp_path, monkeypatch):
     assert w.unarmed().startswith("UNARMED")
     monkeypatch.setattr(w, "procs", lambda: {1: (0, ["python3", "scripts/watch.py", "--until", "16:30"], root, 1)})
     assert w.unarmed() == ""
+
+
+def test_template_claude_md_leaves_room():
+    """templates/CLAUDE.md with empty fields stays well under the 4.5 KB limit of the rebuilt file (issue 261213-1613)."""
+    assert len((ROOT / "templates" / "CLAUDE.md").read_bytes()) <= 4300
