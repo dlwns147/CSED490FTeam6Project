@@ -515,6 +515,18 @@ def test_ssh_reuse_added_once(tmp_path):
         assert (d / f).read_text().count("ControlPersist 30m") == 1
     assert "ControlPersist" not in (d / "own.conf").read_text() + (d / "notes.conf").read_text()
     assert (d / "cm").is_dir()
+    assert "Host * !github.com" in (d / "config").read_text()
+
+
+def test_ssh_reuse_old_block_migrated(tmp_path):
+    """An old block that multiplexed GitHub too is rewritten to leave git hosts out."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import install_hook as ih
+    d = tmp_path / ".ssh"; d.mkdir()
+    (d / "config").write_text("Host a\n" + ih.OLD_BLOCK)
+    ih.ssh_reuse(d, quiet=True)
+    t = (d / "config").read_text()
+    assert ih.BLOCK in t and t.count("ControlPersist") == 1
 
 
 def test_watch_ssh_job_id_is_not_slurm(tmp_path, monkeypatch):
