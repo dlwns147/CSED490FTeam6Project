@@ -1,0 +1,20 @@
+episodes 33 eligible pairs 19 rejected 14 Counter({'release': 12, None: 2})
+eligible per task {0: 2, 1: 2, 2: 2, 3: 2, 4: 2, 5: 2, 6: 2, 7: 2, 8: 1, 9: 2}  rejected per task {0: 4, 1: 2, 5: 1, 6: 1, 7: 1, 8: 5}
+sham_exact_img_max min/med/max 74.0 118.0 188.0
+cont_vs_ctrl_img_mean min/med/max 0.3439 1.3773 3.7224
+chunk_det min/med/max 0.0 0.0 0.0
+chunk_sham min/med/max 0.0012 0.0033 0.0105
+chunk_ctrl min/med/max 0.002 0.0047 0.0249
+chunk_cont_vs_ctrl_arm min/med/max 0.0086 0.0672 0.8124
+chunk_cont_vs_ctrl_grip min/med/max 0.0011 0.0048 0.0211
+chunk_cont_vs_true_grip min/med/max 0.0018 0.0049 0.0211
+gripT_min10 min/med/max 0.973 0.9839 0.997
+gripC_min10 min/med/max 0.9666 0.9828 0.9972
+replay_aA_act_maxdiff_exec min/med/max 0.0 0.0 0.0167
+sham exact img mean per cam (first 3): [{'image': 0.38897705078125, 'image2': 1.900390625}, {'image': 0.4515736897786458, 'image2': 1.7018890380859375}, {'image': 0.1302490234375, 'image2': 0.9902547200520834}]
+chk all match True simhash same all True
+native vs A position maxdiff over window: n 19 max 0.0 median 0.0
+releases a/A/B: 19 of 19 with no release in any branch
+first divergent command A vs B: Counter({1: 17, 2: 2})
+divergence dims Counter({(6,): 19})
+wall total s 193.7 rejected detail [(0, 45, 'release', None), (0, 46, 'release', {'t': 80, 't_rev': 79, 'toward': True, 'offsup': False, 'held': False}), (0, 47, 'release', {'t': 88, 't_rev': 87, 'toward': True, 'offsup': False, 'held': False}), (0, 48, 'release', {'t': 72, 't_rev': 71, 'toward': False, 'offsup': False, 'held': True}), (1, 45, 'release', {'t': 64, 't_rev': 35, 'toward': True, 'offsup': True, 'held': False}), (1, 46, 'release', {'t': 96, 't_rev': 93, 'toward': True, 'offsup': False, 'held': True}), (5, 45, None, {'t': 88, 't_rev': 85, 'toward': True, 'offsup': False, 'held': False}), (6, 45, 'release', {'t': 112, 't_rev': 111, 'toward': False, 'offsup': False, 'held': False}), (7, 44, None, {'t': 112, 't_rev': 107, 'toward': True, 'offsup': True, 'held': False}), (8, 44, 'release', None), (8, 45, 'release', None), (8, 47, 'release', {'t': 136, 't_rev': 135, 'toward': True, 'offsup': False, 'held': True}), (8, 48, 'release', None), (8, 49, 'release', None)]

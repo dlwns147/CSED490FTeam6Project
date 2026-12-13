@@ -1,0 +1,38 @@
+{"run_id": "E-0042-p2-smoke-t0", "where": "gs09", "gpus": 1, "gpu_ids": "0", "gpu_type": "gs09", "log": "/SSD/dl_imp_vla/work/E-0042/out/smoke_lane.log", "cmd": "p2_lane.sh 0 smoke 0 4 44 1", "code_rev": "make_e42.py", "status": "running", "host": "gs09"}
+{"run_id": "E-0042-p2-smoke-t0", "event": "submitted", "host": "gs09"}
+{"run_id": "E-0042-p2-lane0", "where": "gs09", "gpus": 1, "gpu_ids": "0", "gpu_type": "RTX3090", "log": "/SSD/dl_imp_vla/work/E-0042/out/lane0.log", "cmd": "p2_lane.sh 0 full '0 4 8' 6 44 2", "code_rev": "make_e42.py", "status": "running", "host": "gs09"}
+{"run_id": "E-0042-p2-lane0", "event": "submitted", "host": "gs09"}
+{"run_id": "E-0042-p2-lane1", "where": "gs09", "gpus": 1, "gpu_ids": "1", "gpu_type": "RTX3090", "log": "/SSD/dl_imp_vla/work/E-0042/out/lane1.log", "cmd": "p2_lane.sh 1 full '1 5 9' 6 44 2", "code_rev": "make_e42.py", "status": "running", "host": "gs09"}
+{"run_id": "E-0042-p2-lane1", "event": "submitted", "host": "gs09"}
+{"run_id": "E-0042-p2-lane2", "where": "gs09", "gpus": 1, "gpu_ids": "2", "gpu_type": "RTX3090", "log": "/SSD/dl_imp_vla/work/E-0042/out/lane2.log", "cmd": "p2_lane.sh 2 full '2 6' 6 44 2", "code_rev": "make_e42.py", "status": "running", "host": "gs09"}
+{"run_id": "E-0042-p2-lane2", "event": "submitted", "host": "gs09"}
+{"run_id": "E-0042-p2-lane3", "where": "gs09", "gpus": 1, "gpu_ids": "3", "gpu_type": "RTX3090", "log": "/SSD/dl_imp_vla/work/E-0042/out/lane3.log", "cmd": "p2_lane.sh 3 full '3 7' 6 44 2", "code_rev": "make_e42.py", "status": "running", "host": "gs09"}
+{"run_id": "E-0042-p2-lane3", "event": "submitted", "host": "gs09"}
+{"run_id": "E-0042-p2-lane0", "task": 0, "status": "done", "rc": 0, "start": 1797127791, "end": 1797127832}
+{"run_id": "E-0042-p2-lane0", "task": 4, "status": "done", "rc": 0, "start": 1797127832, "end": 1797127862}
+{"run_id": "E-0042-p2-lane0", "task": 8, "status": "done", "rc": 0, "start": 1797127862, "end": 1797127896}
+{"run_id": "E-0042-p2-lane1", "task": 1, "status": "done", "rc": 0, "start": 1797127791, "end": 1797127828}
+{"run_id": "E-0042-p2-lane1", "task": 5, "status": "done", "rc": 0, "start": 1797127828, "end": 1797127862}
+{"run_id": "E-0042-p2-lane1", "task": 9, "status": "done", "rc": 0, "start": 1797127862, "end": 1797127890}
+{"run_id": "E-0042-p2-lane2", "task": 2, "status": "done", "rc": 0, "start": 1797127792, "end": 1797127819}
+{"run_id": "E-0042-p2-lane2", "task": 6, "status": "done", "rc": 0, "start": 1797127819, "end": 1797127853}
+{"run_id": "E-0042-p2-lane3", "task": 3, "status": "done", "rc": 0, "start": 1797127792, "end": 1797127821}
+{"run_id": "E-0042-p2-lane3", "task": 7, "status": "done", "rc": 0, "start": 1797127821, "end": 1797127857}
+{"run_id": "E-0042-p2v2-lane0", "where": "gs09", "gpus": 1, "gpu_ids": "0", "gpu_type": "RTX3090", "log": "/SSD/dl_imp_vla/work/E-0042/out/lane0.log", "cmd": "p2_lane.sh 0 full '0 4 8' 6 44 2 (arms RAB)", "code_rev": "make_e42.py v2", "status": "running", "host": "gs09"}
+{"run_id": "E-0042-p2v2-lane0", "event": "submitted", "host": "gs09"}
+{"run_id": "E-0042-p2v2-lane1", "where": "gs09", "gpus": 1, "gpu_ids": "1", "gpu_type": "RTX3090", "log": "/SSD/dl_imp_vla/work/E-0042/out/lane1.log", "cmd": "p2_lane.sh 1 full '1 5 9' 6 44 2 (arms RAB)", "code_rev": "make_e42.py v2", "status": "running", "host": "gs09"}
+{"run_id": "E-0042-p2v2-lane1", "event": "submitted", "host": "gs09"}
+{"run_id": "E-0042-p2v2-lane2", "where": "gs09", "gpus": 1, "gpu_ids": "2", "gpu_type": "RTX3090", "log": "/SSD/dl_imp_vla/work/E-0042/out/lane2.log", "cmd": "p2_lane.sh 2 full '2 6' 6 44 2 (arms RAB)", "code_rev": "make_e42.py v2", "status": "running", "host": "gs09"}
+{"run_id": "E-0042-p2v2-lane2", "event": "submitted", "host": "gs09"}
+{"run_id": "E-0042-p2v2-lane3", "where": "gs09", "gpus": 1, "gpu_ids": "3", "gpu_type": "RTX3090", "log": "/SSD/dl_imp_vla/work/E-0042/out/lane3.log", "cmd": "p2_lane.sh 3 full '3 7' 6 44 2 (arms RAB)", "code_rev": "make_e42.py v2", "status": "running", "host": "gs09"}
+{"run_id": "E-0042-p2v2-lane3", "event": "submitted", "host": "gs09"}
+{"run_id": "E-0042-p2v2-lane0", "task": 0, "status": "done", "rc": 0, "start": 1797128018, "end": 1797128062}
+{"run_id": "E-0042-p2v2-lane0", "task": 4, "status": "done", "rc": 0, "start": 1797128062, "end": 1797128093}
+{"run_id": "E-0042-p2v2-lane0", "task": 8, "status": "done", "rc": 0, "start": 1797128093, "end": 1797128129}
+{"run_id": "E-0042-p2v2-lane1", "task": 1, "status": "done", "rc": 0, "start": 1797128018, "end": 1797128057}
+{"run_id": "E-0042-p2v2-lane1", "task": 5, "status": "done", "rc": 0, "start": 1797128057, "end": 1797128094}
+{"run_id": "E-0042-p2v2-lane1", "task": 9, "status": "done", "rc": 0, "start": 1797128094, "end": 1797128124}
+{"run_id": "E-0042-p2v2-lane2", "task": 2, "status": "done", "rc": 0, "start": 1797128019, "end": 1797128049}
+{"run_id": "E-0042-p2v2-lane2", "task": 6, "status": "done", "rc": 0, "start": 1797128049, "end": 1797128085}
+{"run_id": "E-0042-p2v2-lane3", "task": 3, "status": "done", "rc": 0, "start": 1797128019, "end": 1797128050}
+{"run_id": "E-0042-p2v2-lane3", "task": 7, "status": "done", "rc": 0, "start": 1797128050, "end": 1797128087}

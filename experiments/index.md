@@ -41,4 +41,5 @@
 - E-0039 · kill · Preregistration — E-0039: does the int8 Hailo encoder redistribute which scenes succeed? (C-0055 co… · (question) on a fixed panel of 210 fresh LIBERO-Plus Spatial scenes, is V = Var_i[p_HEF(i) - p_float(i)] (the across-sc…
 - E-0040 · done · Preregistration — E-0040: feasibility of the post-miss teacher-takeover contrast (C-0056) · ESTIMAND MISSING
 - E-0041 · kill · Preregistration — E-0041: does pi0.5 taking over after N's first missed release rescue >= 10 pp of … · (metrics) rescue_diff
-- E-0042 · - · Preregistration — E-0042: feasibility of the controlled post-reversal imagery contrast (C-0057) · ESTIMAND MISSING
+- E-0042 · done · Preregistration — E-0042: feasibility of the controlled post-reversal imagery contrast (C-0057) · ESTIMAND MISSING
+- E-0043 · - · Preregistration — E-0043: is the image of the turned receptacle necessary for N's post-reversal rel… · (metrics) necessity

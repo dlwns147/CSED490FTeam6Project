@@ -1,13 +1,14 @@
 # project — history
 
-Updated 2026-12-13 10:57 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-13 11:22 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 42 · closed 18 (abandoned 2, done 4, hold 8, kill 2, promote 2) · running jobs 28 · measured GPU-h 75.7 · claims 57 · graveyard 16 · open decisions 5
+Experiments 43 · closed 19 (abandoned 2, done 5, hold 8, kill 2, promote 2) · running jobs 29 · measured GPU-h 75.8 · claims 57 · graveyard 16 · open decisions 5
 
 ## Decisions (newest first)
 
 | Date | Experiment | Outcome | Computed / auditor | Note |
 |---|---|---|---|---|
+| 2026-12-13T11:30 | [E-0042](experiments/E-0042/) | **done** |  /  | p0: N sees 2 frames of state and images (velocity available), no prefix input. p1: 65/119 first lifted releases within 10 ticks after a reversal, 35 from post-… |
 | 2026-12-13T10:55 | [E-0041](experiments/E-0041/) | **kill** | kill / kill | +3.0 pp [-2.0,+8.5]; eligible 121/200; teacher 37/121 vs restored N 31/121; per task net -10..+20 pp, task 6 +20 carries 4 of 6 (without it +1.1 pp); 3 tasks l… |
 | 2026-12-13T10:55 | [E-0039](experiments/E-0039/) | **kill** | kill / kill | V_hat -0.0139 [-0.0326,+0.00002]; no family or task has V_hat > 0.04 (Robot +0.007 the only positive); repeated disagreements 3/210 all reversed (Camera, Langu… |
 | 2026-12-13T09:30 | [E-0040](experiments/E-0040/) | **done** |  /  | Feasibility for C-0056 (40 dev F3 cells): eligible N failures 12/40 (CP upper 46.5%); restored replay agrees 16/17 in success, diverges at the independent-reru… |
@@ -37,7 +38,7 @@ Experiments 42 · closed 18 (abandoned 2, done 4, hold 8, kill 2, promote 2) · 
 
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
-| [E-0042](experiments/E-0042/) | Preregistration — E-0042: feasibility of the controlled post-reversal… |  |  | – | – | – | – | – | 0 |
+| [E-0043](experiments/E-0043/) | Preregistration — E-0043: is the image of the turned receptacle neces… | (metrics) necessity |  | ✓ | – | – | – | – | 0 |
 | [E-0030](experiments/E-0030/) | Preregistration — Blinded human text-only command recovery | (question) On held-out paraphrases, can blinded human reade… |  | – | ✓ | – | – | – | 0 |
 | [E-0026](experiments/E-0026/) | Preregistration — Image-assisted reader panel on ambiguous subset (E-… | (metrics) delta_U_image_minus_U_fresh_text, fraction_resolv… |  | – | ✓ | – | – | – | 0 |
 | [E-0023](experiments/E-0023/) | Preregistration — Reconstruct historical selector scores | (question) Did a traceable mismatch in the source command, … |  | – | ✓ | – | – | ? | 9 |
@@ -298,7 +299,8 @@ Last 30 batches: 14 gate verdicts, 0 PASS, 1 candidates the two gates split on, 
 
 | ID | Title | Outcome | Verdict | Audit | GPU-h |
 |---|---|---|---|---|---|
-| [E-0042](experiments/E-0042/) | Preregistration — E-0042: feasibility of the controlled post-reversal imagery c… | – | – | – | 0.00 |
+| [E-0043](experiments/E-0043/) | Preregistration — E-0043: is the image of the turned receptacle necessary for N… | – | – | – | 0.00 |
+| [E-0042](experiments/E-0042/) | Preregistration — E-0042: feasibility of the controlled post-reversal imagery c… | done | – | – | 0.08 |
 | [E-0041](experiments/E-0041/) | Preregistration — E-0041: does pi0.5 taking over after N's first missed release… | kill | hold | pass (kill) | 3.51 |
 | [E-0040](experiments/E-0040/) | Preregistration — E-0040: feasibility of the post-miss teacher-takeover contras… | done | – | – | 2.40 |
 | [E-0039](experiments/E-0039/) | Preregistration — E-0039: does the int8 Hailo encoder redistribute which scenes… | kill | none | pass (kill) | 4.21 |
