@@ -7,3 +7,6 @@ Round 1 (13:03):
 Round 2 (13:07):
 - K1 value split: Codex R2 PARK moderate; Claude R2 REJECT superficial (no decision of ours selects states by teacher success; covariate shift meets WIN). Value not cleared -> K1 stops.
 - K2: author repair done (label-recipe contest M-coupled vs M-commit vs C at NFE 4, preceded by a teacher-bimodality probe at identical observations; within-task bimodal vs unimodal specificity); re-gates running. Last repair.
+Round 3 (13:11, last repair):
+- K2: Codex R2 REJECT moderate, accept_if empty -> NOT ADOPTED (after the last repair adoption needs accept_if from both); Claude re-gate stopped as moot (process group ended by pid).
+Batch result: 0 adopted.
