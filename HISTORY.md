@@ -1,8 +1,8 @@
 # project — history
 
-Updated 2026-12-13 12:52 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-13 21:42 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 44 · closed 21 (abandoned 3, done 6, hold 8, kill 2, promote 2) · running jobs 34 · measured GPU-h 78.1 · claims 58 · graveyard 16 · open decisions 5
+Experiments 44 · closed 21 (abandoned 3, done 6, hold 8, kill 2, promote 2) · running jobs 0 · measured GPU-h 78.1 · claims 58 · graveyard 16 · open decisions 6
 
 ## Decisions (newest first)
 
@@ -137,7 +137,7 @@ Do not re-propose: recovery DAgger mixes (E-0032), paraphrase training (E-0029, 
 - Batch 15 (not adopted): teacher-value targets for on-policy distillation (over the 12 GPU-h cap); information-acquisition behaviour (decision-free).
 - E-0044 p1 (census, not audited): on the 105 Plus L10 cells the E-0032 C head scores 63/105 (reproduced exactly). Of 42 failures, 26 never reach a stable completed placement (the first sub-goal is not done or is not a placement), 16 complete one, 14 keep it; only 8 are contact-free afterwards (tasks 3, 4, 7). Per task C ok/cells: t0 6/11, t1 10/13, t2 11/14, t3 0/7 (two moka pots on the stove), t4 5/8, t5 8/9, t6 9/10, t7 3/7, t8 5/12, t9 6/14. pi0.5 sim on the same L10 cells: 81.0 vs our head 62.9 on the board.
 Do not re-propose also: teacher-value distillation targets (batch 15 K1), information-acquisition behaviour (batch 15 K2), completed-subgoal appearance (batch 17 K1, parked: C-0058), action-history heads (batch 17 K2), dynamic-task release mechanisms (batches 9, 10, 13, 16).
-Wanted: a mechanism for why the L10 head fails before or at its first sub-goal on specific tasks (task 3 0/7, tasks 8 and 9 ~40%) where pi0.5 succeeds, a rival with an opposite prediction on our units, the strongest eligible comparator at matched Pi cost, a cheap decisive first test (<= 12 GPU-h sim, readable within 4 h).) | – | – | – | – | 0 |
+Wanted: a mechanism for why the L10 head fails before or at its first sub-goal on specific tasks (task 3 0/7, tasks 8 and 9 ~40%) where pi0.5 succeeds, a rival with an opposite prediction on our units, the strongest eligible comparator at matched Pi cost, a cheap decisive first test (<= 12 GPU-h sim, readable within 4 h).) | [1 gaps](scouts/261213-1255-D1b18/codex.md) (bridge 1) | [1 gaps](scouts/261213-1255-D1b18/claude.md) (bridge 1) | [claude](scouts/261213-1255-D1b18/gate_claude.md): 0 / 0 / 0 / 2<br>[codex](scouts/261213-1255-D1b18/gate_codex.md): 0 / 0 / 0 / 0 | claude: moderate 1, superficial 1; codex: ; split 0 | 0 |
 | 261213-1150-D1b17 (codex=literature claude=observations | areas: memory, history, subgoal, progress, stage, long-horizon, action head, flow matching
 Request: D1 (a head that runs well on the Pi + Hailo on a harder benchmark than clean LIBERO-Spatial; board-measured success above the incumbent) with G-9 (Pi-class frontier, process/frontier.md "Goal P"). Theses T-1 name grounding, T-2 paraphrase robustness, T-3 board-vs-sim gap.
 Measured baseline records:
@@ -321,7 +321,7 @@ Request: R: G-4 (user 2026-12-12: find the gaps from the project and the latest 
 - B · Goal B, rows 1-3 (LIBERO-Para arXiv:2603.28301; RageVLA pose shuffle; Anchor-Align) · open: object-synonym and counterfactual / crossed-position grounding in a ≤0.3B on-device policy without an LM at inference.
 - C · Goal C, rows 1-2 (our board−sim per-cell flips; A2C2 / LIBERO-Dynamic) · open: paired sim-vs-hardware gap under real, variable (jittered) delay; delay methods assume a fixed integer delay.) | [0 gaps](scouts/261212-0410-G4/codex.md) | [2 gaps](scouts/261212-0410-G4/claude.md) (bridge 2) | [claude](scouts/261212-0410-G4/gate_claude.md): 0 / 0 / 0 / 1<br>[codex](scouts/261212-0410-G4/gate_codex.md): 0 / 0 / 0 / 0 | claude: moderate 1; codex: ; split 0 | 0 |
 
-Last 30 batches: 16 gate verdicts, 0 PASS, 1 candidates the two gates split on, 0 adopted.
+Last 30 batches: 18 gate verdicts, 0 PASS, 1 candidates the two gates split on, 0 adopted.
 
 ## All experiments
 
