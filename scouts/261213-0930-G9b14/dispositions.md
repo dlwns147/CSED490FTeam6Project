@@ -7,3 +7,6 @@ Round 1 (09:42):
 Round 2 (09:47):
 - K2 value split re-gates: Codex PARK strong ("Separately predicted gripper timing is a published architectural choice ... still open: exposure"); Claude REJECT superficial ("neither outcome changes a decision ... No published or internal policy draws arm and gripper sequences independently"). Rule (value split): a decision left open clears value; Claude shows none depends on the answer and Codex names no decision either -> value not cleared -> NOT ADOPTED, stops.
 - K1 last repair: re-gates by both running.
+Round 3 (09:49, K1 last repair):
+- K1: Claude R2 REJECT incremental ("the selector is KeyStone's published method ... only a choice among existing configurations survives"; power ~20% at the published 5-7 pp), accept_if empty -> NOT ADOPTED regardless of the Codex re-gate (recorded when it returns).
+Batch result: 0 adopted.
