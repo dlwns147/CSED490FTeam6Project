@@ -6,3 +6,4 @@ Round 1 (13:03):
 | K2 NFE-4 head averages the teacher's duplicate-instance choice (task 3 0/7) | claude #1 | REJECT moderate (single-target undershoot satisfies WIN; method contest cannot separate choice preservation from reach precision) | REJECT moderate (probe reads end-of-chunk xy at pre-grasp states; commitment between requests; PAD Tab. 11 both moka pots 8.7 vs 82.0) | REJECT for design -> one author repair | clsr repair, re-gate both |
 Round 2 (13:07):
 - K1 value split: Codex R2 PARK moderate; Claude R2 REJECT superficial (no decision of ours selects states by teacher success; covariate shift meets WIN). Value not cleared -> K1 stops.
+- K2: author repair done (label-recipe contest M-coupled vs M-commit vs C at NFE 4, preceded by a teacher-bimodality probe at identical observations; within-task bimodal vs unimodal specificity); re-gates running. Last repair.
