@@ -1,0 +1,20 @@
+# E-0041 smoke (gs09 GPUs 4-7, run ids E-0041-smoke, E-0041-smokeref)
+Code hash (find code -type f | sort | xargs sha256sum | sha256sum, inside experiments/E-0041): bc4f85946bba66f39ecd22c611371749ec1a1f055be47d0e22b5fa71eb42936f. rt_eval_e41.py sha256 22d2c510eee2df14b8742e48b67e9f6751c4cf157aa43a2a8b70eda960acf256 (the runner is the file the smoke ran; after the smoke only launch.sh, finalize.sh, build_outputs.py, ref_run.sh were added and score41.py got a `smoke` schedule option and a tolerant `arr` read; no runner / decision-logic change).
+
+## Sanity
+- Smoke cells: tasks 0,5,6,7 x init 20-22 (12 cells), arms a (all), b and c (4 eligible cells: t5_i22, t6_i20, t6_i22, t7_i22). Branch-state check: expected match=true, actual 8/8 (b and c of 4 eligible cells) match=true, diff=[] (tolerance: exact equality of sha1 of obs, qpos, qvel, instruction; float sim time; integer t / nxt / plan index). 
+- Fixtures (results/fixtures.txt, expected = actual, 7/7 PASS): 20 planted rescues 2 per task -> WIN (interval [0.10, 0.10]); 20 concentrated 10 each in 2 tasks -> inconclusive ([0.0, 0.25]); one missing eligible b row -> no verdict (incomplete); c-vs-a 72/85 -> no verdict (agreement 0.847 < 0.85); interval [0.08, 0.10] -> inconclusive; [0, 0.0999999] -> KILL; lower exactly 0.10 -> WIN.
+- E-0040 dev cells re-scored (code/score41.py --sched dev --no-chk, results/e40_rescore/): rescue_diff b - c = 0.0 (0/40; expected 0/40 from E-0040 run 1), eligible 17/40, c-vs-a agreement 16/17, teacher-only (task 5, cell 3) and N-only (task 4, cell 3) as in E-0040 p1 (those rows have no chk field, so the validity check was switched off for this re-score only).
+- score.py: `python scripts/score.py experiments/E-0041 --results results/smoke` -> problems [], lock_ok true, row rescue_diff / teacher_minus_N value -0.0833 (12 units, per-task breakdown present; verdict hold, mechanical on 12 smoke cells, not a result) (results/smoke/score_py.json). score41.py on the smoke cells: stage decision, mean -0.0833, agreement 4/4 (results/smoke/verdict_record.json).
+
+## Reference match
+- Arm a / c (N): unmodified E-0035 evaluator (experiments/E-0035/code/rt_eval_e35.py, same flags, seed 8000+100*7, init0 0, 23 episodes, run E-0041-smokeref, code/ref_run.sh) vs our arm a on task 7 inits 20, 21, 22 (3 cells; init 22 has a branch point): ok, t, t_ok, executed actions (acts) and queries (ninf) identical: 114/114/113/15, 127/127/126/16, 223/223/222/28; per-request delays identical; receptacle offset identical. N checkpoint /SSD/dl_imp_vla/ckpt/t2_ours_E35_N.pt (48328224 bytes); torch 2.5.1+cu121, python 3.11 env /SSD/dl_imp_vla/env; same runtime (dlimp container, gs09, EGL on the lane's GPU). Restored c vs a in t7_i22: identical success and end step (223).
+- Arm b (pi0.5): served by baselines/serve_pi05.py (sha256 63817b59...6d70d6874, unchanged repo file, bfloat16 autocast image embedding, pi0.5 weights as E-0034 / E-0040) through the RemoteP client; the RemoteP class source is identical to E-0035's rt_eval_e35.py (diff of the class body: empty). No separate unmodified whole-episode pi0.5 run was made in this smoke (arm b only exists after a restored branch); its delays logged: 2 or 3 steps (first requests 2,3,3,3,2,2,2,2 ...).
+- Token ids of rendered input: not applicable to N (image features -> flow head; no tokenizer); the policy-input equality is the sha1 of the observation dict passed to the policy (chk.obs).
+- Stored bytes per value / budget: not applicable (no quantised store in this experiment).
+
+## Known-answer contrast
+t7_i22: Y_b = 0, Y_c = 1 (b: no success in 1200 steps, 9 re-grasps; c: success at step 223) -> registered difference Y_b - Y_c = -1 for the cell; per-task mean over the 3 smoke cells of task 7 = -1/3: score.py shows -0.3333 for task 7 (sign and size as the formula predicts); pooled 12 cells -1/12 = -0.0833 (matches).
+
+## Decision cases through the same score41.py (the analyzer of record)
+See Sanity / Fixtures: all expected = actual. (finalize.sh is a thin wrapper around score41.py; the missing-arm and agreement cases run through verdict(), which finalize.sh calls.)

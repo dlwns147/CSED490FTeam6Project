@@ -1,0 +1,9 @@
+{
+ "verdict": "KILL",
+ "stage": "decision",
+ "mean": -0.08333333333333333,
+ "lower": -0.25,
+ "upper": 0.0,
+ "eligible": 4,
+ "agree": "4/4"
+}

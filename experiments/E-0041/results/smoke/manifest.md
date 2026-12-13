@@ -1,0 +1,12 @@
+# E-0041 smoke manifest
+Quantity / rule -> where computed (code in experiments/E-0041/code/, copied to gs09 /SSD/dl_imp_vla/work/E-0041/code)
+- Y_b, Y_c, Y_a (success by 1200 steps): rt_eval_e41.py row field `ok` (loop `acts<maxs and t<A.wallcap`, ok set by the LIBERO success check); rows per (task, init=ep, mode a|b|c).
+- Branch point: rt_eval_e41.py:719 (first request boundary, receptacle stopped after first lifted release, target speed < 0.02 m/s for 5 steps, no success; unchanged from E-0040) -> `_snap()` rt_eval_e41.py:~520-540.
+- Restore: `_restore` (rt_eval_e41.py ~548); arms b (pi0.5, delay 2/3 steps, p=0.414; rt_eval_e41.py:704) and c (N) both restore the same snapshot; a = uninterrupted episode.
+- Branch-state check: `_chk()` rt_eval_e41.py:514 (sha1 of policy-input obs dict, instruction string, sha1 qpos / qvel, sim time, pend / plan / plan index / t_plan / nxt); taken at snapshot (:536) and at the first request after restore (:787); row field `chk` {snap, now, match, diff}.
+- Teacher delay at plan arrival: row field `dlog` = (request step, delay steps) per request (rt_eval_e41.py:794 DLOG.append); `arr` = (request, arrival) pairs.
+- rescue_diff = mean over 200 cells of Y_b - Y_c, task-cluster bootstrap 20000 draws seed 20261201: score41.py:boot (l.13) and verdict (l.20); decision() l.10 (WIN iff lower >= 0.10 inclusive, KILL iff upper < 0.10 strict). Order completeness -> validity (chk match for every eligible b and c row; c-vs-a agreement >= 0.85) -> decision: verdict().
+- Secondary (teacher-only / N-only, steps from branch, re-grasps, release offset): score41.py:secondary (l.50), grasps (l.47) -> results/secondary.json.
+- Scorer rows: scripts/score.py reads results/<dir>/per_unit.jsonl written by score41.py (metric rescue_diff, group teacher_minus_N, unit t<task>_i<init>, by {task}); score.py rows are not the decision (prereg).
+- Units: 200 cells = tasks 0-9 x init 20-29, 34-43 (full); smoke = tasks 0,5,6,7 x init 20-22 (12 cells). Split: none.
+- Launch commands: smoke `bash code/pool.sh jobs_smoke.txt` in dlimp on gs09 GPUs 4-7 (jobs.jsonl E-0041-smoke); full `bash code/launch.sh` (jobs_full.txt, 20 jobs). Configuration: no config files; every flag in jobs_*.txt (E-0035 F3 v10: --recbelt 1 --belt rand --v 10 --amp 10 --rel 0.03, --E 8 --nfe 4 --d 2 --dauto 1 --dd_mix 0.07 --mode async --wallcap 1200, ckpt /SSD/dl_imp_vla/ckpt/t2_ours_E35_N.pt, pi0.5 servers baselines/serve_pi05.py ports 10441/10451/10461/10471).

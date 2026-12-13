@@ -1,0 +1,70 @@
+[
+ {
+  "cell": [
+   4,
+   3
+  ],
+  "kind": "N-only",
+  "gross_teacher_rescue_vs_a": false,
+  "t_branch": 144,
+  "snap": null,
+  "a": {
+   "ok": false,
+   "steps_from_branch": null,
+   "regrasps": 7,
+   "roff_end": 0.08000000000000004,
+   "tgt_rec_xy": 0.05496271463455929,
+   "plan_arrivals_after": 0
+  },
+  "b": {
+   "ok": false,
+   "steps_from_branch": null,
+   "regrasps": 23,
+   "roff_end": 0.08000000000000004,
+   "tgt_rec_xy": 0.05827949896833362,
+   "plan_arrivals_after": 0
+  },
+  "c": {
+   "ok": true,
+   "steps_from_branch": 270,
+   "regrasps": 1,
+   "roff_end": 0.08000000000000004,
+   "tgt_rec_xy": 0.3429193491187104,
+   "plan_arrivals_after": 0
+  }
+ },
+ {
+  "cell": [
+   5,
+   3
+  ],
+  "kind": "teacher-only",
+  "gross_teacher_rescue_vs_a": true,
+  "t_branch": 112,
+  "snap": null,
+  "a": {
+   "ok": false,
+   "steps_from_branch": null,
+   "regrasps": 10,
+   "roff_end": -0.009999999999999998,
+   "tgt_rec_xy": 0.04113514312604248,
+   "plan_arrivals_after": 0
+  },
+  "b": {
+   "ok": true,
+   "steps_from_branch": 524,
+   "regrasps": 7,
+   "roff_end": -0.009999999999999998,
+   "tgt_rec_xy": 0.2726504722167193,
+   "plan_arrivals_after": 0
+  },
+  "c": {
+   "ok": false,
+   "steps_from_branch": null,
+   "regrasps": 11,
+   "roff_end": -0.009999999999999998,
+   "tgt_rec_xy": 0.042901864761336415,
+   "plan_arrivals_after": 0
+  }
+ }
+]

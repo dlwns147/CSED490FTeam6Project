@@ -1,0 +1,49 @@
+[
+ {
+  "cell": [
+   7,
+   22
+  ],
+  "kind": "N-only",
+  "gross_teacher_rescue_vs_a": false,
+  "t_branch": 136,
+  "snap": {
+   "tobj": [
+    0.0594,
+    0.1777,
+    0.9083
+   ],
+   "trec": [
+    0.0559,
+    0.2351,
+    0.914
+   ],
+   "roff": 0.02500000000000001,
+   "n_arr": 17
+  },
+  "a": {
+   "ok": true,
+   "steps_from_branch": 87,
+   "regrasps": 1,
+   "roff_end": 0.02500000000000001,
+   "tgt_rec_xy": 0.46769892024677584,
+   "plan_arrivals_after": 11
+  },
+  "b": {
+   "ok": false,
+   "steps_from_branch": null,
+   "regrasps": 9,
+   "roff_end": 0.02500000000000001,
+   "tgt_rec_xy": 0.10299058209370408,
+   "plan_arrivals_after": 133
+  },
+  "c": {
+   "ok": true,
+   "steps_from_branch": 87,
+   "regrasps": 1,
+   "roff_end": 0.02500000000000001,
+   "tgt_rec_xy": 0.46769892024677584,
+   "plan_arrivals_after": 11
+  }
+ }
+]
