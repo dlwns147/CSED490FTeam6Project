@@ -1,13 +1,14 @@
 # project — history
 
-Updated 2026-12-13 08:41 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-13 09:24 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 40 · closed 15 (abandoned 2, done 3, hold 8, promote 2) · running jobs 30 · measured GPU-h 66.0 · claims 56 · graveyard 14 · open decisions 5
+Experiments 41 · closed 16 (abandoned 2, done 4, hold 8, promote 2) · running jobs 30 · measured GPU-h 68.4 · claims 56 · graveyard 14 · open decisions 5
 
 ## Decisions (newest first)
 
 | Date | Experiment | Outcome | Computed / auditor | Note |
 |---|---|---|---|---|
+| 2026-12-13T09:30 | [E-0040](experiments/E-0040/) | **done** |  /  | Feasibility for C-0056 (40 dev F3 cells): eligible N failures 12/40 (CP upper 46.5%); restored replay agrees 16/17 in success, diverges at the independent-reru… |
 | 2026-12-13T08:30 | [E-0035](experiments/E-0035/) | **hold** | inconclus… / hold | Student-state pi0.5 DAgger fine-tune N vs base on F3 v10 (200 cells): +7.0 pp [-2,+16] (N 61.5, base 54.5; pi0.5 68, TurboVLA 62 from E-0034); static +1 [0,+3]… |
 | 2026-12-13T07:50 | [E-0038](experiments/E-0038/) | **done** |  /  | Feasibility (PARK check) for C-0055: float encoder x4dn3_raw.onnx runs on the Pi in the deployed loop; HEF-vs-float replay median 0.018 action std; dev 30 cell… |
 | 2026-12-13T05:25 | [E-0037](experiments/E-0037/) | **done** |  /  | F3 failure anatomy: first lifted release within 0.5 s after reversal in 38/49 of our failures; lands 10-16 cm off; receptacle then static ~1000 steps; 48/49 re… |
@@ -34,7 +35,7 @@ Experiments 40 · closed 15 (abandoned 2, done 3, hold 8, promote 2) · running 
 
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
-| [E-0040](experiments/E-0040/) | Preregistration — E-0040: feasibility of the post-miss teacher-takeov… |  |  | – | – | – | – | – | 0 |
+| [E-0041](experiments/E-0041/) | Preregistration — E-0041: does pi0.5 taking over after N's first miss… | (metrics) rescue_diff |  | ✓ | – | – | – | – | 0 |
 | [E-0039](experiments/E-0039/) | Preregistration — E-0039: does the int8 Hailo encoder redistribute wh… | (question) on a fixed panel of 210 fresh LIBERO-Plus Spatia… |  | ✓ | ✓ | running | – | – | 5 (1 running) |
 | [E-0030](experiments/E-0030/) | Preregistration — Blinded human text-only command recovery | (question) On held-out paraphrases, can blinded human reade… |  | – | ✓ | – | – | – | 0 |
 | [E-0026](experiments/E-0026/) | Preregistration — Image-assisted reader panel on ambiguous subset (E-… | (metrics) delta_U_image_minus_U_fresh_text, fraction_resolv… |  | – | ✓ | – | – | – | 0 |
@@ -264,7 +265,8 @@ Last 30 batches: 8 gate verdicts, 0 PASS, 1 candidates the two gates split on, 0
 
 | ID | Title | Outcome | Verdict | Audit | GPU-h |
 |---|---|---|---|---|---|
-| [E-0040](experiments/E-0040/) | Preregistration — E-0040: feasibility of the post-miss teacher-takeover contras… | – | – | – | 0.00 |
+| [E-0041](experiments/E-0041/) | Preregistration — E-0041: does pi0.5 taking over after N's first missed release… | – | – | – | 0.00 |
+| [E-0040](experiments/E-0040/) | Preregistration — E-0040: feasibility of the post-miss teacher-takeover contras… | done | – | – | 2.40 |
 | [E-0039](experiments/E-0039/) | Preregistration — E-0039: does the int8 Hailo encoder redistribute which scenes… | – | – | – | 0.37 |
 | [E-0038](experiments/E-0038/) | Preregistration — E-0038: feasibility of the scene-level HEF-vs-float effect te… | done | – | – | 0.91 |
 | [E-0037](experiments/E-0037/) | E-0037 — Anatomy of F3 place failures (measurement, no verdict) | done | – | – | 0.00 |

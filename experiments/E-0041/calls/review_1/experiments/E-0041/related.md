@@ -1,0 +1,242 @@
+# Literature map: recovery, DAgger, teacher, takeover, handoff
+
+38 papers (newest 2026-12); showing 38. Ids listed here need not be searched again.
+
+- arXiv:2612.14407 (2026-12) Physical-Action Distillation: Learning VLA Policies from Heterogeneous Black-Box Teachers
+  - result: Table 10 reports 94.8% versus 91.9% for velocity versus physical-action targets with shared coordinates, and 8.0% versus 90.4% with different coordinates inside the PAD pipeline. Table 3 reports 21.4% with the open-source student's backbone frozen.
+  - assumption: Physical-action supervision avoids dependence on compatible teacher and student internal flow coordinates.
+  - endpoint: Executed LIBERO-Long success under controlled distillation pipelines and checkpoint settings.
+  - open: Whether coordinate-compatible velocity supervision or physical-action supervision can preserve capabilities with a frozen Pi-class encoder.
+  - contradicts: arXiv:2610.02832
+- arXiv:2612.03212 (2026-12) Not Where You Think: Which Steps Matter to Robot Policies
+  - result: Approach pushes cost 7.4–34.1 pp versus 4.4–13.6 pp at grasp across eight suites. Recovery removes at most 3.9% of offset per control step.
+  - assumption: Closed-loop correction rate and the timing of gripper commitment jointly determine susceptibility to disturbance.
+  - endpoint: Success after paired simulator interventions and phase-restricted corrective learning.
+  - open: Whether terminal tangential motion independently determines placement once inherited spatial error is removed.
+- arXiv:2612.13296 (2026-12) Knowing Where It Matters: Branching Off Demonstrations for On-Policy and Corrective Preferences in VLA Post-Training
+  - result: Reports gains over post-training baselines for two VLA policies. Table 1 evaluates ten seeds and 10,030 LIBERO-Plus perturbation instances. Exact treatment effects unverified.
+  - assumption: Demonstration-anchored corrective actions and continuation success identify consequential deviations.
+  - endpoint: LIBERO, LIBERO-Plus and physical e-waste disassembly.
+  - open: Whether an irreversible environment transition makes the demonstrated recovery route unavailable to both student and teacher.
+- arXiv:2612.16579 (2026-12) REUSE: REgrasping for USE in Task-Conditioned In-Hand Manipulation
+  - result: Pencil-use success was 46.7% with direct use, 89.7% with two-view judgment and teacher regrasp, and 75.9% when the VLA judged and regrasped.
+  - assumption: A teacher delivers the initial grasp and executes downstream use.
+  - endpoint: Functional task success on 698 simulated pencil starts in Table 1.
+  - open: Whether a compact downstream policy adapts to a stable grasp whose geometry differs from its training grasps.
+- arXiv:2612.16143 (2026-12) Visual State-Attention Stagnation for Detecting and Escaping VLA Failures
+  - result: Evaluates failure detection with four VLA policies and introduces training-free amplification of visual state changes. Numerical recovery gains were not verified.
+  - assumption: Ineffective loops exhibit small changes in visual state and action-related attention across decisions.
+  - endpoint: Failure detection and escape from stagnating VLA actions.
+  - open: Whether the detector covers repeated full-motion re-grasp cycles with substantial intervening visual changes.
+- doi:10.3390/robotics15110228 (2026-11) Multilevel Evaluation of Reactive Velocity Control for Moving Targets in Conveyor-Based Construction and Demolition Waste Sorting
+  - result: Acquisition requires three geometric contacts. Mean grip durations range from 0.14 to 0.29 s under a 1.0 s maximum. The acquired object remains kinematically attached until release.
+  - assumption: Geometric acquisition and rigid attachment approximate successful transport.
+  - endpoint: Conveyor acquisition and bin recovery in Unity simulation.
+  - open: Transport stability under free contact dynamics and moving-destination retention.
+- arXiv:2611.12286 (2026-11) VLA-MOPD: On-Policy Distillation for Multi-Task VLA Policy Consolidation
+  - result: student rollouts labelled by frozen flow teachers at visited observations and ODE states; LIBERO mean success-once 75.4→98.9; RoboTwin 73.0→89.3; real robot 70→90
+  - assumption: student capacity is enough to absorb the teachers (consolidation, not compression)
+  - endpoint: success-once on LIBERO suites (sim), RoboTwin 2.0, Piper robot
+  - open: no per-suite LIBERO-10 numbers in the abstract; student size not stated; no small or compressed student; no robustness benchmark
+  - contradicts: frontier A2 #1 note ('on-policy = denoising state only')
+- arXiv:2611.32245 (2026-11) VLAs Execute, Code Recovers: 3D Skill Envelopes Bridge the Compositional Gap in Agentic Manipulation
+  - result: Across 640 handoffs, mean success was 98.0% in isolation, 14.2% under direct chaining, 82.8% after re-homing, and 92.8% when residual objects were also physically restored.
+  - assumption: The ordered LIBERO-Goal skills involve disjoint objects or parts, making physical restoration an interpretable intervention.
+  - endpoint: Executed successor-skill success for frozen π0.5 across 64 ordered pairs, with ten handoffs per pair.
+  - open: Native long-horizon tasks can require preserving the first skill's effect. Which successful handoff a small student can finish remains unmeasured.
+- arXiv:2611.30534 (2026-11) 
+  - result: async student matches its synchronous self on its own rollouts; SmolVLA at 10-step delay 70.4 (naive async) → 78.7; real robot 46→62
+  - assumption: one delay value; self-teacher sees execution-time observation
+  - endpoint: LIBERO, Kinetix, real-robot success
+  - open: jittered delay; moving targets; no RTC / A2C2 / VLASH numbers on the abstract page
+- arXiv:2611.27011 (2026-11) FoRe: A Force-Guided Framework for Autonomous Grasp Recovery in Vision-Language-Action Models
+  - result: Abstract reports absolute LIBERO-SUCTION gains of 18.4% and 6.5% for VLA-Adapter and π0.5, and real-world gains of 25.0% and 21.7%.
+  - assumption: Force feedback can distinguish unsuccessful grasps from legitimate stage progression.
+  - endpoint: Grasp recovery on LIBERO-SUCTION, LIBERO and hardware.
+  - open: Persistent placement failure after a successful retry.
+- arXiv:2609.05178 (2026-11) LIBERO-RECOVER: Beyond Task Success Towards Failure Recovery in Robotic Manipulation Models
+  - result: The v4 results report temporal context raising OpenVLA-OFT recovery from 20.8% to 26.8% and GR00T N1.5 from 17.8% to 18.9%.
+  - assumption: Prior observations help identify deviations from the intended task state.
+  - endpoint: Original-task completion from reconstructed LIBERO failure states.
+  - open: Whether recovery context helps because it reveals the changed grasp or provides a broader reference for what failed.
+  - contradicts: arXiv:2610.25376 (teacher-state coverage as sufficient for recovery)
+- arXiv:2611.31452 (2026-11) Ground, Guide, Act (MFM-VLA)
+  - result: +14.9 pp LIBERO-PRO, +74.0 ALOHA-Sim-PRO, +3.6 RoboCasa365, +30.9 real; pi0.5 Lower/Place assistance raises PRO Task 77.7->86.9
+  - assumption: failures stem from target grounding and spatial routing; local skills usable
+  - endpoint: sim and real success with foundation-model grounding
+  - open: premature gripper opening (>8 cm from place target) is handled by a takeover rule; its frequency and cause are not reported; static targets only
+- arXiv:2611.04226 (2026-11) DiMuRe: Diagnosis-Guided Multilevel Recovery for Robotic Task Execution
+  - result: Local recovery improved success from 58.68% to 77.65% under the same physical-step allowance.
+  - assumption: The agent can reuse a task program and invoke predefined recovery skills using phase-specific checks.
+  - endpoint: Complete-task success over 801 scheduled disturbed Encore development cases.
+  - open: Whether a verified re-grasp leaves a geometry-specific placement deficit in an end-to-end student.
+- arXiv:2610.02832 (2026-10) FastOPD: Fast On-Policy Distillation for Vision-Language-Action Models
+  - result: Two-step 451M student 81.8% vs 71.4% initialization and 72.2% iMF
+  - assumption: Teacher flow-state velocity and student self-consistency
+  - endpoint: Clean LIBERO success and GPU ms/query
+  - open: Pi-scale student and student-visited environment recovery
+- arXiv:2610.21522 (2026-10) Multi-Teacher On-Policy Distillation for Flow-Based Vision-Language-Action Models
+  - result: Velocity Loss OPD led joint SFT by 22.55 points, Action Loss OPD by 9.50 and teacher-rollout velocity SFT by 6.4 on LIBERO-40.
+  - assumption: Teacher velocity labels along student flow paths improve transfer from student-visited states.
+  - endpoint: LIBERO-40 task success for the shared student.
+  - open: How much improvement remains when the student's input cannot distinguish states that require different actions.
+  - contradicts: offline BC on teacher rollouts as sufficient
+- arXiv:2610.05745 (2026-10) PIVOT-Q: Think Before You Distill
+  - result: GR00T-N1.5+QuantVLA on Plus: avg 66.43 quantized → 75.65 PIVOT-Q (20% states) vs 74.05 FSD all-states. Init 35.00 → 36.25 vs FSD 39.17 (original 40.83). Ties FSD on π0.5 (93.27)
+  - assumption: full-precision self is the teacher; vulnerable states found by teacher-student discrepancy
+  - endpoint: Plus per-category success, quantized large VLAs, sim
+  - open: recovery and evaluation share perturbation configs (no held-out); Init not recovered
+- arXiv:2610.00317 (2026-10) DriftOPD
+  - result: teacher-free, rollout-free one-step distillation (drift loss plus frozen Q critic). Per the search summary, success on Plus tracks perturbation type more than distillation method (camera ~71, lighting ~98)
+  - assumption: offline demos plus approximate critic
+  - endpoint: LIBERO-Plus 10,030 instances × 1 episode; RoboCasa; real kit
+  - open: per-family table not read; λ=1 collapses
+- arXiv:2610.25376 (2026-10) TILDE: Teacher-in-the-Loop Distillation from Embodied Foundation Models
+  - result: on-policy distillation at student states plus teacher recovery trajectories via AutoDAgger (reward-model-triggered intervention, >2x faster collection than human-in-the-loop); up to 4.1x over BC on three real tasks (abstract)
+  - assumption: teacher can recover from student states
+  - endpoint: real-task success; LIBERO numbers per the project map
+  - open: student-capacity dependence untested
+  - contradicts: frontier A2 #1 (FastOPD Long 59.6 as the on-policy result)
+- arXiv:2610.37196 (2026-10) Selectable Headroom: How Much Best-of-N Can Gain in World Action Models and Where to Find It
+  - result: With 17 continuations, an in-sample oracle retained 52–66% of the original estimated gain from selecting native samples. A learned selector raised success from 62.6% to 69.8% on tasks excluded from selector training.
+  - assumption: The simulator can restore a branch point and score candidates under held-out continuations.
+  - endpoint: Candidate-selection gain across four world action models and two benchmarks; executed episode success for the learned selector.
+  - open: Whether the identity of the continuation policy changes which successful multi-action handoff is preferable.
+- arXiv:2610.32941 (2026-10) If at First You Don't Succeed, Backtrack: Lightweight Recovery for Frozen VLAs
+  - result: Abstract reports 19–48% relative failure reduction on LIBERO-Long, up to 7.4 pp success gain, with 0.48–0.88% additional parameters.
+  - assumption: Retracing achieved arm motion can restore a state suitable for another attempt.
+  - endpoint: LIBERO and MetaWorld closed-loop success with frozen policies.
+  - open: Retracing the arm cannot itself undo an irreversible change in the target's location.
+- arXiv:2610.24587 (2026-10) LIBERO-Pro2.0: A Benchmark for Evaluating the Robustness of Embodied Foundation Models
+  - result: Figure 6 reports average success of 21.6%, 24.1% and 19.2% at execution ratios 1, 1/2 and 1/8 respectively.
+  - assumption: The prediction horizon remains fixed while the number of actions executed before re-observation changes.
+  - endpoint: Simulation success across five dynamic perturbation types covering target, goal, feasibility, path and recovery replanning.
+  - open: Whether the timing of external changes adds useful information beyond interaction state and prediction disagreement at fixed inference cost.
+- arXiv:2609.39971 (2026-09) When Instructions Retrieve Trajectories (ECT)
+  - result: π0.5 LIBERO-PRO position-swap 36→59 with ECT data+loss; UR5e unseen position 8→88; loss alone helps on CALVIN
+  - assumption: valid counterfactual demonstrations available
+  - endpoint: position-swap success, LIBERO-PRO / CALVIN / real UR5e
+  - open: small or distilled students; teacher-sourced counterfactual data; held-out pairings
+  - contradicts: the 'policies ignore language' account (instructions select trajectory families)
+- arXiv:2609.23048 (2026-09) Anatomy of a Closed-Loop Collapse
+  - result: Octo 12->8-layer distilled student passes offline gates (0.996/1.000) but 0/72 vs teacher 40/72; fails at transport; 50% teacher rollouts recorded in the deployment environment restore parity 18/36 vs 17/36
+  - assumption: covariate shift (interpretation, not measured); rerun ±1 attributed to FP nondeterminism
+  - endpoint: staged success, SimplerEnv eggplant task, WidowX
+  - open: which ingredient of the rollout bundle acts; one task; hardware untested
+- arXiv:2609.31048 (2026-09) Kintsugi-VLA: Turning Failed Robot Rollouts into Recovery Data through Interventional Recoverability
+  - result: Abstract reports SmolVLA recovery 34.6% and 38.4%, respectively 5.8 and 6.7 pp above uniform sampling under difficulty and frame matching. Clean success falls from 76.8% to 74.7%.
+  - assumption: A fixed privileged expert's continuation probability identifies useful recovery training states.
+  - endpoint: Restored simulated Franka failure states, recovery and disturbed execution.
+  - open: Cross-policy recoverability and which physical consequence of an earlier action determines it.
+- arXiv:2609.28952 (2026-09) RoboRecover: Benchmarking Robot Policy Recovery under Execution Deviations
+  - result: Section 5.2 reports π0.5 declining from 94.17% initial-state success to 64.40% recovery on LIBERO, and UnifoLM from 98.83% to 48.00%.
+  - assumption: Replaying an executed action prefix reconstructs intermediate states on which different policies can be compared using the original task criterion.
+  - endpoint: Scenario-averaged closed-loop recovery success from reconstructed execution deviations.
+  - open: How much a different successor controller can recover on a compact policy's own moving-destination errors when the original deadline and deployment costs remain active.
+- arXiv:2608.01953 (2026-08) Look Ahead Before You Distill: Future Trajectory Validation of Teacher Guidance for Agentic On-Policy Distillation
+  - result: FutureBridge-OPD gained 16.6 points over vanilla on-policy distillation and 7.6 over TCOD on average.
+  - assumption: A student continuation after a short teacher intervention reveals whether that intervention supplies useful supervision.
+  - endpoint: Benchmark performance across ALFWorld, WebShop and ScienceWorld with a Qwen3-32B teacher and Qwen3-1.7B student.
+  - open: Whether alternative physically successful handoffs reverse rank across continuation policies.
+- arXiv:2608.26645 (2026-08) FLARE: A Failure-Aware Framework for Autonomous Correction and Recovery in Visual-Language Robotic Manipulation
+  - result: Retry and reset reach 84.0% versus 72.2% for π0.5 across nine RoboMimic tasks, 50 trials per task.
+  - assumption: Unfamiliar robot configurations can be handled by retry while invalid scene states require reset.
+  - endpoint: Closed-loop task success in contact-rich manipulation.
+  - open: Whether a re-grasp yields a physically valid state that still requires a different wrist trajectory because the object is held differently.
+- arXiv:2607.16506 (2026-07) Foresight Residual RL for Long-Horizon Robot Manipulation with Vision-Language-Action Models
+  - result: Constant-reward residual RL raised isolated insertion from 45.7% to 92.2%. Full-task success reached 54.5% versus 54.9% for end-to-end π0, and the reported downstream score at the grasp terminal fell from 0.64 to 0.32.
+  - assumption: Repeated continuations from a saved successful terminal state estimate handoff quality for the downstream policy used to label it.
+  - endpoint: Isolated skill success and executed completion of a multi-stage assembly task.
+  - open: Whether a teacher's and student's continuation values select different demonstrations, and whether that choice survives distillation into a single fixed-cost head.
+- arXiv:2605.16241 (2026-05) VLA-AD
+  - result: 158M student 94.5 vs π0.5 teacher 90.5 (3 suites); 13.2 Hz on 4090
+  - assumption: VLM labels offline
+  - endpoint: %
+  - open: no OOD; single seed; no edge latency
+- arXiv:2605.27095 (2026-05) FA-OPD
+  - result: flow teacher → Gaussian MLP student via RL reward + DAgger-like MSE at student states (numbers not read)
+  - open: no comparison against velocity-path OPD
+  - contradicts: arXiv:2610.02832 (on-policy meaning)
+- princeton-thesis-2026 (2026-04) Princeton thesis on π0.5 distillation
+  - result: BC-T 51.8→63.9, SmolVLA 84.25→86.5 with teacher rollouts
+  - assumption: equal data
+  - endpoint: %
+  - open: unverified
+- arXiv:2604.18791 (2026-04) HELM: Harness-Enhanced Long-horizon Memory for Vision-Language-Action Manipulation
+  - result: OpenVLA LIBERO-LONG success rose from 58.4% to 81.5% with the combined framework. Extending history to 32 observations gained 5.4 points.
+  - assumption: Memory retrieval, verification and recovery jointly address long-horizon execution failures.
+  - endpoint: Closed-loop LIBERO-LONG success. Abstract checked.
+  - open: How much improvement is specifically attributable to completed-subgoal identity at the budget of a small on-device student.
+- arXiv:2603.12480 (2026-03) One-Step Flow Policy
+  - result: consistency-style distillation averages modes, score distillation collapses modes; one-step OFP beats the 10-step policy on RoboTwin 2.0
+  - assumption: teacher-free self-distillation
+  - endpoint: RoboTwin success
+  - open: long-horizon, state-dependent multimodality
+- arXiv:2603.09415 (2026-03) IMLE single-step flow policy distillation
+  - result: naive single-step truncation and consistency distillation collapse modes; Chamfer objective restores coverage
+  - assumption: multimodal teacher
+  - endpoint: success
+  - open: where in a task multimodality matters
+- arXiv:2603.26666 (2026-03) 
+  - result: reverse-KL on-policy distillation on student trajectories; more sample-efficient than RL and more robust than SFT on LIBERO / RoboTwin (numbers not in the abstract)
+  - assumption: the teacher is reliable on states the student visits
+  - endpoint: LIBERO, RoboTwin 2.0 success
+  - open: no per-suite LIBERO-10 numbers; no compressed student
+- arXiv:2512.01031 (2025-12) VLASH: Real-Time VLAs via Future-State-Aware Asynchronous Inference
+  - result: Conditions the next chunk on robot state advanced through queued actions. Combined with action quantization, the authors report 1.5–2.0× faster task completion with minimal accuracy loss.
+  - assumption: Queued actions contain enough information to estimate the robot state at handoff.
+  - endpoint: Robot task completion time and success under asynchronous execution.
+  - open: Does self-motion compensation account for the execution-mode reversal at high target speed?
+- arXiv:2503.05189 (2025-03) Persistent Object Gaussian Splat (POGS) for Tracking Human and Robot Manipulation of Irregularly Shaped Objects
+  - result: Recovered from 80% of in-grasp tool perturbations up to 30 degrees.
+  - assumption: Initial multiview scene capture and subsequent stereo pose tracking.
+  - endpoint: Physical tool-pose recovery following in-grasp perturbations.
+  - open: Whether equivalent compensation is learned by a compact RGB policy through recovery distillation.
+- AFI-CVPR2026 () AFI: Affordance Field Intervention for VLAs
+  - result: Project page reports +23.5% average success-rate gain in real-world out-of-distribution scenes with π0 and π0.5.
+  - assumption: Stage monitoring, rollback and affordance-guided waypoints can restore useful execution states.
+  - endpoint: Real-world out-of-distribution manipulation.
+  - open: Recovery after a release that permanently changes the destination, under a fully on-board inference budget.
+
+## Searches already made
+
+- LIBERO long-horizon flow integration steps, teacher robustness, TurboVLA and Raspberry Pi deployment -> Model- and horizon-dependent integration effects already have direct tests. The project's one-versus-four-step interval includes zero.
+- robot initial state robustness VLA out-of-support start states homing recovery LIBERO-Plus 2026 -> no oracle/scripted ceiling on the Robot axis
+- on-policy distillation VLA student robot states DAgger teacher labels vs velocity matching flow policy 2026 -> no comparison of robot-state on-policy labels vs denoising-path velocity at matched teacher queries; no robustness benchmark
+- on-policy distillation robot state action flow teacher student FastOPD LIBERO velocity recovery student observations privileged teacher partial observability VLA distillation -> The papers disagree on the size and direction of the advantage of velocity supervision over action supervision across protocols. None of the retrieved results decides the contest on the deployed head's harder-benchmark failures.
+- LIBERO-PRO Robot-init distillation student teacher robustness December 2026 after:2026-12-11 LIBERO Plus -> No qualifying newer board comparison surfaced. The December 9 physical-action paper predates the refresh but is missing from its distillation row.
+- robot imitation learning privileged teacher partial observability adaptive teacher policy distillation robot visuomotor DAgger action aliasing expert robot policy -> Observation aliasing is a plausible explanation. The packet supplies no pair of states indistinguishable to the deployed student that require different successful actions.
+- robot flow policy distillation distinguish mode coverage from incompatible action chunks matching temporal consistency between replans held-out imitation policy teacher robot LIBERO temporal consistency action modes -> The overall ranking reverses on Robot-init. The paper does not establish whether a single deployed student can inherit the benefit of ranking multiple teacher candidates.
+- on-policy distillation VLA student DAgger teacher labels robot initial state perturbation LIBERO-Plus December 2026 -> no on-policy vs offline teacher-rollout comparison at matched teacher queries; no ≤20M student; no hardware
+- LIBERO-Plus robot initial state failure analysis early trajectory compounding error distillation student teacher 2026 -> no work links Robot-init failures to distillation or compounding error
+- Spencer Feedback in Imitation Learning: The Three Regimes of Covariate Shift realizability DAgger -> no prediction for how on-policy gain depends on how far the student is from realizing the teacher in VLA distillation
+- distilled small VLA student inherits teacher grounding failure crossed object positions knowledge distillation counterfactual 2026 -> no counterfactual test of whether a teacher-distilled student inherits the teacher's grounding
+- LIBERO Long robot manipulation policy failed handovers between subtasks training boundary state distribution reset chaining skill initiation set robot manipulation handoff imitation learning policy sequencing transition state distributions -> Skill chaining already addresses mismatched terminal and initial states. The unresolved comparison is whose continuation success should select the demonstration when teacher and student share a task but differ in capability.
+- LIBERO Long manipulation training subtask transition distribution chaining demonstrations skill handover recovery trajectories 2026 robot imitation learning December -> Downstream-policy success already supplies a training signal in assembly. The paper does not compare teacher-selected and student-selected prefixes for distillation.
+- robot imitation learning distill teacher choose actions downstream student continuation success teacher student feasible actions imitation expert learner capability manipulation teacher coaching weak student policy -> Prior work already adapts supervision to the learner under privileged information. The proposed test asks whether physically different handoffs satisfying the same predicate reverse the preferred demonstration under teacher and student continuations.
+- after:2026-12-12 "LIBERO" "handoff" distillation skill terminal state successor policy -> No post-refresh primary result surfaced for the proposed comparison.
+- LIBERO Plus Long teacher student continuation rollout ranking teacher action candidates student success best of N policy distillation long horizon December 2026 pi0.5 LIBERO verifier preference -> Independent continuation scoring and mixed teacher–student rollout training both have direct precedents. Neither result establishes a teacher–student handoff rank reversal on the project’s cells.
+- DAgger on-policy distillation VLA student robot states LIBERO-10 long-horizon compounding error 2026 -> no LIBERO-10 numbers for robot-state on-policy distillation; no compressed (≤20M) student
+- small distilled student long-horizon LIBERO-Long gap capacity vs covariate shift teacher labels on student states flow policy -> no decomposition of drift vs capacity for distilled VLA students
+- on-policy distillation small student π0.5 teacher LIBERO-Long noise injection DART vs DAgger action chunk policy December 2026 -> no DART-vs-DAgger comparison for chunked policies; no ≤20M student; budgets not matched
+- robot on policy distillation VLA corrective DAgger dynamics velocity matching student FastOPD 2610.02832 -> Teacher flow supervision does not establish whether terminal physical velocity is transferred. No separate OPD proposal is justified by the current observations.
+- VLA manipulation recovery stuck failure attractor object displacement perturbation action chunk mid execution LIBERO 2026 -> Existing recovery methods could explain F2 improvements. E-0034 supplies no decisive F2 failure localization beyond the throughput interval.
+- FastOPD multi-teacher π0.5 VLA velocity on-policy distillation; CoBoVLA LIBERO-Para MINERVA permutation -> Robustness transfer at Pi student size and counterfactual board grounding remain unverified.
+- site:arxiv.org VLA imitation learning student recoverability teacher takeover handback handoff DAgger intervention recovery continuation 2026 TILDE -> Teacher-executed recovery is established. I found insufficient evidence for a distinct field-level question beyond the recovery comparisons already represented in the map.
+- after:2026-12-13 visuomotor distillation recovery teacher takeover handoff student robot -> No indexed post-refresh result surfaced.
+- after:2026-12-12 VLA moving receptacle robot recovery regrasp chunk asynchronous distillation -> No newer directly relevant result surfaced. The energy study predates the frontier refresh.
+- site:arxiv.org after:2026-12-12 "VLA" recovery manipulation on-policy dynamic -> No indexed post-refresh replacement found.
+- VLA robot "recovery" repeated mistakes retries manipulation failure loops arxiv 2026 policy -> Retry and backtracking can repair failures, but neither abstract establishes whether an action-dependent final destination defeats multiple policies after repeated successful re-grasps.
+- robot manipulation VLA "recoverability" same failure states cross-policy recovery benchmark 2026 arxiv -> Kintsugi supplies the closest intervention. Its fixed-expert recoverability does not identify which policy-induced physical variable changes recoverability across policies.
+- VLA "recovery" regrasp grasp pose in hand object placement policy 2026 manipulation after drop -> FoRe addresses failed grasp detection and inappropriate transport. Here 48/49 failing episodes already re-grasp.
+- after:2026-12-12 robot manipulation VLA state restoration recovery target placement policy branching -> ADAPT already compares corrective actions from identical restored states. No newer directly decisive result was verified.
+- robot policy drops object regrasp recovery fails to place after failed placement small policy distillation 2026 arXiv -> no study separates receptacle-position novelty from post-drop state coverage or phase memory as the cause of failed re-placement
+- robot manipulation vision language action post grasp object in gripper transform regrasp placement object gripper relative pose visual occlusion recovery distillation 2026 -> REUSE leaves downstream execution to a specialist teacher and does not test a distilled placement controller across feasible grasps.
+- robot manipulation post grasp recovery placement object in gripper grasp conditioned arbitrary attachment transform after:2026-12-13 -> No directly relevant result newer than the frontier refresh was verified.
+- 2026 VLA policy repeated failures stochastic retries noise correlation repeated same mistake reset robot policy history recovery diffusion manipulation -> Both supply existing remedies for repeated failures. Whether either applies when an agent repeatedly completes substantial re-grasp motions is unresolved.
+- does distilled student inherit teacher robustness held-out perturbation LIBERO-Plus small student policy distillation per-family 2026 -> no leave-family-out distillation result for robot policies
+- DAgger on perturbed observations versus image augmentation held-out visual perturbation generalization imitation learning policy distillation 2026 -> no head-to-head of on-policy teacher relabelling under perturbation vs augmentation on held-out perturbation families
+- robot manipulation recovery regrasp placing same object failed placement recrossing phase progress state ambiguity action history recovery behavior cloning 2026 arxiv corrective policy -> Neither crosses wrist approach with object-in-gripper pose during a retry after the target stops.
+- robot manipulation recovery benchmark off diagonal cross policy failures states generated by other models LIBERO recover transfer policy handoff failed rollouts 2026 -> Recovery from replayed states is established. The checked passages leave open the full-episode value of replacing only the controller after a student-generated moving-target miss under the original deployment deadline.
+- robot manipulation causal decomposition policy switching prefix suffix VLA reset states handoff failures cross-play recovery after grasp 2026 arxiv -> The surfaced accounts concern changed instructions or recovery interventions in history-conditioned models. Neither search result established the proposed endogenous first-miss comparison.
+- after:2026-12-13 VLA manipulation cross-policy intervention recovery benchmark stage attribution -> No verified newer result superseding the frontier or answering the proposed intervention surfaced.

@@ -1,0 +1,8 @@
+{"run_id": "E-0040-servers", "where": "gs09", "gpus": 4, "gpu_ids": "4,5,6,7", "gpu_type": "gs09", "log": "gs09 /SSD/dl_imp_vla/work/E-0040/out/srv/pi_*.log", "cmd": "code/servers.sh start (pi0.5 ports 10401-10471)", "code_rev": "35ffcfd", "status": "running", "host": "gs09"}
+{"run_id": "E-0040-p1smoke", "where": "gs09", "gpus": 1, "gpu_ids": "4", "gpu_type": "gs09", "log": "gs09 work/E-0040/out/smoke.log", "cmd": "run_job.sh jobs_smoke.txt line", "code_rev": "35ffcfd", "status": "running", "host": "gs09"}
+{"run_id": "E-0040-p1run", "where": "gs09", "gpus": 4, "gpu_ids": "4,5,6,7", "gpu_type": "gs09", "log": "gs09 work/E-0040/out/p1_t*.log", "cmd": "pool.sh jobs_p1.txt", "code_rev": "35ffcfd", "status": "running", "host": "gs09"}
+{"run_id": "E-0040-p1b", "where": "gs09", "gpus": 4, "gpu_ids": "4,5,6,7", "gpu_type": "gs09", "log": "gs09 work/E-0040/out/p1b_t*.log", "cmd": "pool.sh jobs_p1b.txt (arms b,c,d: second N replay as determinism control)", "code_rev": "35ffcfd", "status": "running", "host": "gs09"}
+{"run_id": "E-0040-servers", "status": "done", "rc": 0, "start": 1797119183, "end": 1797121340, "note": "stopped by pid list; 4 GPUs x 0.60 h"}
+{"run_id": "E-0040-p1smoke", "status": "done", "rc": 0, "note": "2 episodes task 0, no branch point; EXIT 0 in gs09 smoke.log"}
+{"run_id": "E-0040-p1run", "status": "done", "rc": 0, "end": 1797119947, "note": "4 lanes, arms a,b,c; lane ends 1797119563/1797119732/1797119738/<=1797119947"}
+{"run_id": "E-0040-p1b", "status": "done", "rc": 0, "end": 1797121051, "note": "arms a,b,c,d; lane ends 1797120821/1797121041/1797121051/lane5 later"}

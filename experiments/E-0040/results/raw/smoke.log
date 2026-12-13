@@ -1,0 +1,14 @@
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+WARNING:robosuite_logs:No private macro file found!
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+WARNING:robosuite_logs:It is recommended to use a private macro file
+[robosuite WARNING] To setup, run: python /SSD/dl_imp_vla/env/lib/python3.11/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)
+WARNING:robosuite_logs:To setup, run: python /SSD/dl_imp_vla/env/lib/python3.11/site-packages/robosuite/scripts/setup_macros.py
+Creating LIBERO envs | suites=['libero_spatial'] | n_envs(per task)=1 | init_states=True
+Restricting to task_ids=[0]
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+Built vec env | suite=libero_spatial | task_id=0 | n_envs=1
+sp 0 0 {'mode': 'a', 't_branch': None, 'n_q_after': None, 'loop_s': 3.45, 'actlog': [], 'tobj': [-0.0687, 0.201, 0.8984], 'trec': [0.0708, 0.1954, 0.9025], 'e33': {'t_near15': 32, 'fired': None, 't_ev': None, 'f2_cm': 0.0, 't_arr0': 1, 'close_t': 38, 'sw_t': None, 'sw_obj': None, 'ok_new': False, 'geom_orig': False, 'zrise': 0.12077991390924658, 'drmin': 0.027491905967148615, 'disp_tgt_mean': 0.002114618492513935, 'disp_rec_mean': 0.005973364187543224, 'disp_close': {'tgt': 0.0, 'rec': 0.005525997590333791}, 'n_dec': 10, 'roff': 0.025, 'tfin': [0.1008, 0.2284, 0.9196], 'rfin': [0.0733, 0.2284, 0.9025]}, 'takeover': None, 'retries': 0, 'ep': 0, 'v': 0.0, 'dd': [1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 2], 'clear': None, 'ok': True, 't_ok': 81, 't_lift': 50, 't': 81, 'acts': 80, 'holds': 1, 'ninf': 10, 'dmin': 0.04179146930542742, 'hyb': None, 'sel': None, 'camth': None} 5
+sp 0 1 {'mode': 'a', 't_branch': None, 'n_q_after': None, 'loop_s': 3.31, 'actlog': [], 'tobj': [-0.0541, 0.1982, 0.8984], 'trec': [0.0745, 0.2051, 0.9025], 'e33': {'t_near15': 29, 'fired': None, 't_ev': None, 'f2_cm': 0.0, 't_arr0': 1, 'close_t': 36, 'sw_t': None, 'sw_obj': None, 'ok_new': False, 'geom_orig': False, 'zrise': 0.11109601879131048, 'drmin': 0.018664755973079053, 'disp_tgt_mean': 0.0020106433479232665, 'disp_rec_mean': 0.005857802483977858, 'disp_close': {'tgt': 0.0, 'rec': 0.005525940160125519}, 'n_dec': 11, 'roff': -0.015, 'tfin': [0.0713, 0.1833, 0.9218], 'rfin': [0.0763, 0.2073, 0.9025]}, 'takeover': None, 'retries': 0, 'ep': 1, 'v': 0.0, 'dd': [1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1], 'clear': None, 'ok': True, 't_ok': 89, 't_lift': 48, 't': 89, 'acts': 88, 'holds': 1, 'ninf': 11, 'dmin': 0.03444255090531603, 'hyb': None, 'sel': None, 'camth': None} 9
+RATE 1.0 SKIPPED []
+EXIT 0

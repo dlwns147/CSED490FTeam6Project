@@ -1,0 +1,45 @@
+cells 40; N(a) success 28/40; eligible (branch point exists) 17/40
+eligible: N continues to fail 12, N recovers 5
+N fails without a branch point (no settled lifted release): 0; N success without branch point: 23
+eligible cells: a 5, b(pi0.5) 6, c(N replay) 6; teacher-only completions 1, N-only completions 0
+40-cell success: a 28/40=0.700; switched policy (b where eligible, a elsewhere) 29/40=0.725; diff +2.5 pp
+replay outcome agreement a vs c: 16/17
+replay detail (cell, len a, len c, max|dact|, first step |dact|>1e-3, end t a, end t c, t_ok a, t_ok c):
+  ((0, 2), 23, 23, np.float64(0.0), None, 159, 159, 159, 159)
+  ((1, 2), 1032, 1032, np.float64(0.0), None, 1200, 1200, None, None)
+  ((2, 1), 275, 275, np.float64(0.0), None, 387, 387, 387, 387)
+  ((2, 3), 1032, 1032, np.float64(0.0), None, 1200, 1200, None, None)
+  ((3, 0), 115, 115, np.float64(0.0), None, 235, 235, 235, 235)
+  ((3, 3), 1096, 1096, np.float64(2.160399), 169, 1200, 1200, None, None)
+  ((4, 3), 1056, 270, np.float64(1.611537), 153, 1200, 414, None, 414)
+  ((5, 2), 1048, 1048, np.float64(2.103536), 593, 1200, 1200, None, None)
+  ((5, 3), 1088, 1088, np.float64(0.965235), 705, 1200, 1200, None, None)
+  ((6, 1), 1080, 1080, np.float64(0.0), None, 1200, 1200, None, None)
+  ((6, 2), 1080, 1080, np.float64(0.0), None, 1200, 1200, None, None)
+  ((7, 0), 1024, 1024, np.float64(0.0), None, 1200, 1200, None, None)
+  ((7, 3), 1064, 1064, np.float64(0.0), None, 1200, 1200, None, None)
+  ((8, 1), 81, 81, np.float64(0.0), None, 97, 97, 97, 97)
+  ((8, 2), 46, 46, np.float64(0.0), None, 94, 94, 94, 94)
+  ((9, 0), 1072, 1072, np.float64(0.009849000000000004), 569, 1200, 1200, None, None)
+  ((9, 3), 1048, 1048, np.float64(0.15134799999999993), 817, 1200, 1200, None, None)
+exact action replay in 11/17 cells
+per task: task, cells, eligible, a succ (elig), b succ (elig), c succ (elig), teacher-only, N-only
+  0: 4, 1, 1, 1, 1, 0, 0
+  1: 4, 1, 0, 0, 0, 0, 0
+  2: 4, 2, 1, 1, 1, 0, 0
+  3: 4, 2, 1, 1, 1, 0, 0
+  4: 4, 1, 0, 0, 1, 0, 0
+  5: 4, 2, 0, 1, 0, 1, 0
+  6: 4, 2, 0, 0, 0, 0, 0
+  7: 4, 2, 0, 0, 0, 0, 0
+  8: 4, 2, 2, 2, 2, 0, 0
+  9: 4, 2, 0, 0, 0, 0, 0
+arm a: rows 40, loop_s sum 493, mean 12.3; mean queries after branch 97.6
+arm b: rows 17, loop_s sum 599, mean 35.3; mean queries after branch 94.2
+arm c: rows 17, loop_s sum 317, mean 18.7; mean queries after branch 91.8
+total episode-loop wall (sum over arms, 4 lanes concurrent) 1409 s = 0.39 lane-h
+branch t: [16, 48, 104, 112, 112, 120, 120, 120, 128, 136, 136, 144, 152, 152, 168, 168, 176]
+end reasons eligible a/b/c: t at end [(159, 161, 159), (1200, 1200, 1200), (387, 548, 387), (1200, 1200, 1200), (235, 184, 235), (1200, 1200, 1200), (1200, 1200, 414), (1200, 1200, 1200), (1200, 636, 1200), (1200, 1200, 1200), (1200, 1200, 1200), (1200, 1200, 1200)]
+per-task diff (b-a, fraction of 4 cells): [0.0, 0.0, 0.0, 0.0, 0.0, 0.25, 0.0, 0.0, 0.0, 0.0]; mean +2.5 pp; task-bootstrap 95% [+0.0, +7.5] (n=10 tasks, 4 cells each)
+task-level SD of per-task diff 7.9 pp -> projected 200-cell (20 cells/task) half-width ~ 2.2 pp if within-task variance scales (see md)
+eligible N-failure cells (branch exists, N does not succeed afterwards): 12/40 = 0.300; Clopper-Pearson 95% upper 0.465; eligible incl. recoveries 17/40, upper 0.591
