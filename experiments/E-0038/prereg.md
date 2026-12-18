@@ -38,7 +38,17 @@
   (4) Base seed 13000 + 100*task replaces 12000 (exec_1's smoke had touched registered units of task 1, inits 0-1).
   (5) Sanity (c) held: pass means no success is scored while a finger touches the bowl; a bowl that slipped out and rests on the plate is a valid placement.
 
+- Revision after review_2 (2026-12-18, before any registered data; it overrides every conflicting line above):
+  (1) DECISION ESTIMAND: D = (OURS - TV success@60 s, moving) - (OURS - TV success@60 s, static), in pp, per family, as the mean over tasks of per-task values. Reason: I is biased against OURS by construction (static success costs about 6.8 s vs 20.2 s but a failure costs 60 s in both arms, so an equal fall from 100% to 50% gives I = 0.40). I is reported, never decides. Eligible tasks: both arms >= 50% at speed 0. A family with < 4 eligible tasks, or with both arms <= 10% moving, is UNDECIDED.
+  (2) INTERVALS: t interval over per-task values (df = eligible tasks - 1) for D and the success margin; task jackknife pseudo-values with the same t for log R_move (+0.5 smoothing kept). Two-sided 95%; for the GO conditions 97.5% when two families are gated in (GO needs only one of them).
+  (3) RULE over the families that passed every gate, checked in this order: GO if on at least one family D lower bound > 0, R_move lower bound > 1.25 and the moving success margin OURS - TV lower bound > -10 pp; RIVAL if no GO and D upper bound < +10 pp on every gated family, none UNDECIDED; else INCONCLUSIVE. A family that fails a gate is reported as failed and not run as a decision family; if both fail, the experiment stops with no verdict. If M2 still fails its gates after exec_3, M1 runs alone: no further M2 repair round.
+  (4) BELT PHYSICS: while any gripper part touches the bowl the M2 belt sets only the bowl's velocity along the belt (no position write) and stops on the two-finger latch; a belt step that would create a new bowl-scene contact is undone and the belt reverses; a bowl dropped back is driven only inside the collision-free range of where it lies. No rule frees a bowl stuck to a finger: "stuck" (bowl touching one finger with the gripper commanded open for >= 20 consecutive steps) is logged for every arm and belt condition.
+  (5) GATES, fixed before the rerun, on 20 moving episodes each of OURS and TV per family (off-panel inits): (g1) 0 launches before gripper contact; (g2) episodes with any launch or stuck event <= 10% per arm; (g3, M2) belt-driven steps during two-finger contact = 0; (g4, M2) >= 15 settled holds per arm, >= 90% of them within 1 cm over 1.2 s; (g5, M2) <= 10% of failed closures show a launch, a stuck event or a belt position write during contact. Speed-0 rates are reported beside each gate.
+  (6) SENSITIVITY: the decision is recomputed without pairs that had a launch or stuck event in either arm; if it differs, the verdict is INCONCLUSIVE.
+  (7) M2 success also needs the lift-and-release condition of M1.
+- Review 2 (Claude Opus subagent, review_2.md): issues 1, 3, 4, 5 accepted; issue 2 accepted except the rule that frees stuck bowls (it would add an unphysical intervention; stuck events are gated and tested by the sensitivity rule instead).
+
 ```predictions
-- {role: win, metric: motion_interaction_I, group: OURS, vs: TV, direction: above, threshold: 1.0}
-- {role: kill, metric: motion_interaction_I, group: OURS, vs: TV, direction: below, threshold: 1.0}
+- {role: win, metric: rule_go, group: OURS, vs: TV, direction: above, threshold: 0.5}
+- {role: kill, metric: rule_rival, group: OURS, vs: TV, direction: above, threshold: 0.5}
 ```
