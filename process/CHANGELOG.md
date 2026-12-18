@@ -23,3 +23,6 @@ Cycle lines in Now; Advances: in probe briefs; strategy review reminder.
 
 ## 2026-12-18 kit 60bae6b -> 150d34c
 Model tiers for derivations, framing check; nothing to migrate here.
+
+## 2026-12-18 kit 150d34c -> a7c87c6
+Contribution on Cycle lines and contest briefs; framing source for derivations; session_check.py for the move.

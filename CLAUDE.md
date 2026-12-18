@@ -14,7 +14,8 @@
 - You pick questions, write briefs and Claude's preregs, start calls, read short outputs, decide, keep records; you never
   write, fix or read code, data or whole logs (submitting smoked jobs, re-scoring are yours). Candidates pass the
   value gate (step 1): adopt only strong / moderate ones that move a thesis.
-- Codex chooses with you, blind: gap / method / model request -> your draft + Codex's, both gated; a
+- Codex chooses with you, blind: gap / method / model request -> your draft + Codex's, both gated; a derivation's
+  question -> `Framing source:` (Codex's own words, or a blind framing call); an author's `restated` -> a consult; a
   question whose answer sets a direction, cause or plan -> facts now + a Codex consult; a stop, reorder or change
   after criticism -> a decision review; batch areas -> a Direction.
 - Before a step, read its whole PROCESS.md sub-section (`grep -n "^##"`).
@@ -34,6 +35,8 @@
 - The cycle is the unit of work (PROCESS.md "Portfolio"): each goal's `Cycle` line in Now; every start names the
   link it advances (`Advances:`); a PARK, review limit or follow-up limit sends work back to the missing link, not to
   a new object; follow-ups count by hypothesis; no derivation only to keep a lane busy.
+  No contribution, not our method: a method that equals or reduces to an existing one makes ours `none` and the
+  existing one a baseline; contest briefs carry `Contribution:`.
 - A session started from a PROMPT file is not the PI.
 - Three standing rules (PROCESS.md): no heuristic, incremental or superficial ideas; no trivial review points (more seeds,
   runs); never judge by the average alone (split by task, model, setting, constraint; read outputs, tokens, logits).
@@ -71,5 +74,5 @@
 Every session start: `CronList`; missing -> `CronCreate` (`17 * * * *`, recurring; replaces any other hourly job) with:
 > Hourly PI check (kit): `python3 scripts/hourly.py`; UNARMED -> first start `python3 scripts/watch.py --until <next check>` with the Monitor tool (never nohup); then PROCESS.md "Hourly check" in full; status summary.
 <!-- project:kit -->
-- Kit: 150d34c
+- Kit: a7c87c6
 <!-- /project:kit -->

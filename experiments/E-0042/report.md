@@ -1,4 +1,4 @@
-Status: rebuilt after "Decisions after exec_1" and checked, not locked, registered run not started (2026-12-18). Ready to lock.
+status: done
 
 No registered unit was run in any arm. All checks use initial states 10-13 and seed 7000. No success figure by arm was computed.
 
@@ -113,3 +113,15 @@ I looked at about 12 picture pairs: only texture, viewpoint or corruption differ
 - Coverage probe: the command is printed by `finalize.sh`
 
 Evidence kept in `/SSD/dl_imp_vla/work/E-0042/out`: `smoke3` (2 clients), `smoke5` (5 clients), `smoke2` (old rule), `noforce`, `ref`, `san_final2`, `pics`, `picsK`, `picsS`.
+
+## Full run (PI, 2026-12-18)
+EXIT 0, 360/360 episodes. 30 appearance cells OPEN, 45 cells BOTH, so no common action (results/full/stage.md). Audit pass.
+
+## Breakdown and outputs
+Family, task, first failure, offsets: results/full/stage.md; per-cell reading, the missing gap and the camera cells: audit.md. Image probe: 0.23 cm beyond noise, 8% of the 3 cm limit.
+
+## Against published work
+Not compared: no published view swap of this kind is in the repository's files.
+
+## Cleanup
+Raw logs kept on gs09 work/E-0042/out/full (cited by the audit); smoke output can go at the next cleanup.

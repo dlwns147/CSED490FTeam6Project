@@ -1,14 +1,16 @@
 # project — history
 
-Updated 2026-12-18 11:06 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-18 12:42 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 42 · closed 17 (abandoned 3, done 2, hold 8, kill 1, promote 3) · running jobs 21 · measured GPU-h 76.7 · claims 54 · graveyard 15 · open decisions 5
+Experiments 43 · closed 19 (abandoned 3, done 3, hold 9, kill 1, promote 3) · running jobs 20 · measured GPU-h 83.9 · claims 54 · graveyard 15 · open decisions 6
 
 ## Decisions (newest first)
 
 | Date | Experiment | Outcome | Computed / auditor | Note |
 |---|---|---|---|---|
-| 2026-12-18T11:15 | [E-0040](experiments/E-0040/) | **promote** | promote (… / HOLDS | Moving targets until touched, 5 tasks, 97 units: success on the Pi 5 + Hailo-8L 88/97 vs sim 89/97, -1.0 pp [-5.2,+3.1] (margin 10); first grasp +2.1 [-3.1,+7.… |
+| 2026-12-18T12:45 | [E-0042](experiments/E-0042/) | **hold** | hold (ana… / OPEN / BO… | View swap, LIBERO-10 head, sim, 45 cells x 2. Background + Sensor: clean minus perturbed +11.7 pp [-3.3,+26.7], near +7.5 [-1.7,+16.7], far +4.2 [-5.0,+13.3]. … |
+| 2026-12-18T11:11 | [E-0041](experiments/E-0041/) | **done** |  /  | Feasibility build, gates g1, g2, g3c, g4 pass; g3 failed twice before Revision 1. Moving receptacle only; the bowl is still until grasped. |
+| 2026-12-18T11:08 | [E-0040](experiments/E-0040/) | **promote** | promote (… / HOLDS | Moving targets until touched, 5 tasks, 97 units: success on the Pi 5 + Hailo-8L 88/97 vs sim 89/97, -1.0 pp [-5.2,+3.1] (margin 10); first grasp +2.1 [-3.1,+7.… |
 | 2026-12-18T09:40 | [E-0039](experiments/E-0039/) | **kill** | kill (ana… / KILL | Sim, M2 (bowl moves 10 cm/s until touched), tasks 0,1,2,6,8, 150 units: a 24-step hold against a 1-step hold. Motion-specific cost of the pause on first grasps… |
 | 2026-12-18T08:40 | [E-0038](experiments/E-0038/) | **hold** | hold (ana… / INCONCLUS… | M2 only (target moves until touched), 97 units, 5 tasks: D +6.7 pp [-28.0,+41.5]; R_move 2.71 [0.98,7.68] vs R_static 3.17 [2.69,3.74]; moving success OURS 89,… |
 | 2026-12-18T06:00 | [E-0035](experiments/E-0035/) | **abandoned** |  /  | superseded by E-0038: base arm incomplete (14/30), code and results not in git (login2 only), F3 panel stops after release (G-10) |
@@ -36,8 +38,7 @@ Experiments 42 · closed 17 (abandoned 3, done 2, hold 8, kill 1, promote 3) · 
 
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
-| [E-0042](experiments/E-0042/) | E-0042 — Why does the LIBERO-10 head place and grasp off target when … |  |  | ✓ | – | – | – | – | 3 |
-| [E-0041](experiments/E-0041/) | E-0041 — A moving-target task whose motion continues until the succes… | (question) can a LIBERO-Spatial placement task keep its rec… |  | – | – | done | – | – | 11 (1 running) |
+| [E-0043](experiments/E-0043/) | E-0043 — Our on-board head against TurboVLA on the same Pi, placing o… | (question) on the same board, does our head complete more p… |  | ✓ | – | – | – | – | 7 |
 | [E-0030](experiments/E-0030/) | Preregistration — Blinded human text-only command recovery | (question) On held-out paraphrases, can blinded human reade… |  | – | ✓ | – | – | – | 0 |
 | [E-0026](experiments/E-0026/) | Preregistration — Image-assisted reader panel on ambiguous subset (E-… | (metrics) delta_U_image_minus_U_fresh_text, fraction_resolv… |  | – | ✓ | – | – | – | 0 |
 | [E-0023](experiments/E-0023/) | Preregistration — Reconstruct historical selector scores | (question) Did a traceable mismatch in the source command, … |  | – | ✓ | – | – | ? | 9 |
@@ -117,6 +118,7 @@ Graveyard entries with a revive condition (check whether it is now met): G-0001 
 
 | Batch (seats) | Codex | Claude | Gate (PASS / MERGE / PARK / REJECT) | Classes | Adopted |
 |---|---|---|---|---|---|
+| frontier-261218 | – | – | – | – | 0 |
 | frontier-261213b | – | – | – | – | 0 |
 | frontier-261213 | [0 gaps](scouts/frontier-261213/codex.md) | [0 gaps](scouts/frontier-261213/claude.md) | – | – | 0 |
 | frontier-261212 | [0 gaps](scouts/frontier-261212/codex.md) | [0 gaps](scouts/frontier-261212/claude.md) | – | – | 0 |
@@ -238,8 +240,9 @@ Last 30 batches: 2 gate verdicts, 0 PASS, 0 candidates the two gates split on, 0
 
 | ID | Title | Outcome | Verdict | Audit | GPU-h |
 |---|---|---|---|---|---|
-| [E-0042](experiments/E-0042/) | E-0042 — Why does the LIBERO-10 head place and grasp off target when the scene … | – | – | – | 1.64 |
-| [E-0041](experiments/E-0041/) | E-0041 — A moving-target task whose motion continues until the success check (f… | – | – | – | 1.07 |
+| [E-0043](experiments/E-0043/) | E-0043 — Our on-board head against TurboVLA on the same Pi, placing on a plate … | – | – | – | 3.02 |
+| [E-0042](experiments/E-0042/) | E-0042 — Why does the LIBERO-10 head place and grasp off target when the scene … | hold | – | ? | 5.77 |
+| [E-0041](experiments/E-0041/) | E-0041 — A moving-target task whose motion continues until the success check (f… | done | – | – | 1.07 |
 | [E-0040](experiments/E-0040/) | E-0040 — Moving targets with the real Pi 5 + Hailo-8L in the loop: does the sim… | promote | – | ? | 1.51 |
 | [E-0039](experiments/E-0039/) | E-0039 — Does the decision pause itself cost grasps on a moving target? Timing … | kill | – | ? | 4.89 |
 | [E-0038](experiments/E-0038/) | E-0038 — Continuous-motion dynamic benchmark: on-board head vs TurboVLA and pi0… | hold | hold | ? | 2.88 |
