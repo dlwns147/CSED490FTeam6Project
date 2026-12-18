@@ -9,7 +9,7 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 - Method in use: t2_ours_para_t on BCall's 9.5M int8 Hailo-8L encoder.
 - Math target: none.
 - Reply owed (user): do the two evaluations measure what they want (D1: average over seven perturbation families, 520 actions; D2: bowl at rest, plate reversing, 3 s on it); the machine-level install, Q-003, Q-008.
-- Running: (a) E-0058 p1, gs09 GPUs 0-3 -> reading -> S2; E-0043 still to be closed. (b) E-0057 p2: revised registration (208 + 100 pairs), same precision check, 360 development episodes done 03:53, analysis running, gs09 GPUs 4-7 -> Claude review 1 -> fix check -> lock (waits for the user's answer on the measure) -> run.
+- Running: (a) E-0058 p1, gs09 GPUs 0-3 -> reading -> S2. (b) E-0057 p2: revised registration (208 + 100 pairs), same precision check, 360 development episodes done 03:53, analysis running, gs09 GPUs 4-7 -> Claude review 1 -> fix check -> lock (waits for the user's answer on the measure) -> run.
 - Next: as above; the board comparison once at the end (D-022). D1's missing piece is still a contribution.
 - Ruled out: the pause as the cause (E-0039); more of E-0032's labels; belts that drive a grasped bowl (E-0038).
 - Armed wait: watch.py; hourly job.
@@ -34,6 +34,7 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 2. E-0025 HOLD: 3 Pi repeats, Language-minus-Robot-init 0/+1/+4 (mean +1.67 [-3.50, 6.84]); Robot-init flips more (10-17% vs 3-10%).
 
 ## Recent
+- 2026-12-19 E-0043 closed, hold (audit pass): moving plate, simulation with Pi-measured delays, ours against released TurboVLA OPEN on both panels; no throughput win, no noninferiority, no board claim.
 - 2026-12-13 (login2, merged 12-18) E-0035 INCONCLUSIVE, hold: dynamic-trained head N - base on F3 v10 +7.0 pp [-2,+16] (200 cells); the panel stops moving after release (G-10), so it does not answer D2. E-0049 (was E-0039) int8 vs float encoder KILL; E-0051 (was E-0041) pi0.5 takeover after a missed release KILL, +3.0 pp [-2.0,+8.5].
 - 2026-12-18 E-0042 HOLD (audit pass, sim): swapping the picture does not explain Background and Sensor failures (OPEN); Camera cells go from 30 to 87% with the clean view (descriptive, 15 cells).
 - 2026-12-18 E-0040 HOLDS (audit pass, board in the loop, target moves until touched, 5 tasks): our head's success on the board is within 10 pp of sim (-1.0 [-5.2,+3.1]); throughput unresolved; every board decision takes 2 steps.

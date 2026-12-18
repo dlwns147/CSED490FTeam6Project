@@ -1,4 +1,23 @@
-status: failed (p3, 2026-12-19; p4 closed launch_2's four points, see results/probes/p4.md: smoke --from-dry PASS, code hash 2c6b9130…8e5): launch_1 issues 2-6 closed with evidence (results/probes/p3.md, results/smoke/), but step 6's gate failed: OURS is not trace-identical between dry4 and dry5 (6 of 8), and the runner without the p3 logging varies the same way (results/probes/p3_diag.txt), so the logging is not the cause and p1's "OURS repeats exactly" does not hold. PI decides the gate. Code hash b5b19a76cec593e813109c66f29d559a05393be1cb28b7d8bb68947995eb3dcd (login node = gs09 checkout). No registered unit run; prereg.md / prereg.lock not edited; nothing committed.
+status: done (2026-12-19). Stage S run, scored and audited (audit_1.md, pass): **hold, OPEN on both panels**. No board run and no more units follow (registered action). Text below the first two sections is the build log, kept as written.
+
+# Breakdown and outputs
+Moving plate, 150 paired units per arm; simulation with delays measured on the board. Source: results/full/stage.md, audit_1.md.
+
+| level | our head | released TurboVLA | pi0.5 (our runtime) |
+|---|---|---|---|
+| all tasks, solved | 113 (1.92 per min) | 112 (1.40) | 132 (3.55) |
+| by task 0-9, of 15 | 9 11 15 9 10 13 12 8 12 14 | 13 14 14 14 11 5 11 10 10 10 | 10 12 15 13 12 13 15 13 14 15 |
+| without task 5, of 135 | 100 | 107 | 119 |
+| plate at rest, of 50 | 50 (7.79 per min) | 50 (3.21) | 50 (7.71) |
+| never lifted / lifted, not released on the plate / did not stay 3 s | 0 / 1 / 36 | 6 / 11 / 21 | 2 / 1 / 15 |
+
+- Verdict contrast, ours against TurboVLA: rate 1.37 times [0.81, 2.47], success +0.7 pp [-16.7, +18.7]; without task 5 1.14 [0.72, 1.82] and -5.2 pp [-20.7, +9.6]. Open on both, and open whichever task is left out. The level totals hide opposite tasks: ours leads by 8 units on task 5 and trails by 4 to 5 on tasks 0, 3.
+- At rest (descriptive) ours is 2.43 times faster [1.89, 3.09] at equal success; the lead is gone when the plate moves.
+- Against pi0.5 (descriptive) ours trails on the moving plate: -12.7 pp [-22.7, -3.3], rate 0.54 [0.38, 0.77].
+- After the run, on the logs (p6, p7; post hoc, one panel): the two heads need the same time up to the first release; our loss is 37 timeouts after it. Release error does not follow the plate's movement since the observation (slope -0.02 [-0.25, 0.19]). Why the placements fail is not established. p6's counts of how stays ended are wrong and replaced by p7's.
+
+# Against published work
+TurboVLA, clean LIBERO-Spatial: published 99.2% (arXiv:2607.27205, Table 1), here 44 of 50 (E-0038), -11.2 pp [-23.0, -4.8]: not reproduced; task 5 fails 0 of 5. The moving plate has no published number. pi0.5 and TurboVLA-BC are local variants. Audit scope: "Stage S GPU simulation with Pi-measured delays, fixed bowl and continuously moving plate, registered OURS and released FP32 TurboVLA configurations. Both moving panels are OPEN. No demonstrated throughput win, success noninferiority, board advantage or causal attribution." E-0058 p1 checks both references; a fault found there in our TurboVLA runner would also touch this comparison.
 
 Work dir on gs09: /SSD/dl_imp_vla/work/E-0043/out (`$W`). Paths below are relative to experiments/E-0043 unless absolute.
 

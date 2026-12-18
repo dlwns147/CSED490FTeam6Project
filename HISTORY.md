@@ -1,13 +1,14 @@
 # project — history
 
-Updated 2026-12-19 03:40 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-19 04:06 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 53 · closed 28 (abandoned 4, done 8, hold 9, infeasible 1, kill 3, promote 3) · running jobs 9 · measured GPU-h 128.0 · claims 59 · graveyard 17 · open decisions 7
+Experiments 54 · closed 29 (abandoned 4, done 8, hold 10, infeasible 1, kill 3, promote 3) · running jobs 8 · measured GPU-h 130.5 · claims 59 · graveyard 17 · open decisions 7
 
 ## Decisions (newest first)
 
 | Date | Experiment | Outcome | Computed / auditor | Note |
 |---|---|---|---|---|
+| 2026-12-19T04:15 | [E-0043](experiments/E-0043/) | **hold** | hold (OPE… / OPEN | Moving plate, sim with board-measured delays, 150 paired units: ours 113 vs released TurboVLA 112; rate 1.37x [0.81, 2.47], success +0.7 pp [-16.7, +18.7]; wit… |
 | 2026-12-18T12:45 | [E-0042](experiments/E-0042/) | **hold** | hold (ana… / OPEN / BO… | View swap, LIBERO-10 head, sim, 45 cells x 2. Background + Sensor: clean minus perturbed +11.7 pp [-3.3,+26.7], near +7.5 [-1.7,+16.7], far +4.2 [-5.0,+13.3]. … |
 | 2026-12-18T11:11 | [E-0041](experiments/E-0041/) | **done** |  /  | Feasibility build, gates g1, g2, g3c, g4 pass; g3 failed twice before Revision 1. Moving receptacle only; the bowl is still until grasped. |
 | 2026-12-18T11:08 | [E-0040](experiments/E-0040/) | **promote** | promote (… / HOLDS | Moving targets until touched, 5 tasks, 97 units: success on the Pi 5 + Hailo-8L 88/97 vs sim 89/97, -1.0 pp [-5.2,+3.1] (margin 10); first grasp +2.1 [-3.1,+7.… |
@@ -49,8 +50,8 @@ Experiments 53 · closed 28 (abandoned 4, done 8, hold 9, infeasible 1, kill 3, 
 
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
-| [E-0057](experiments/E-0057/) | E-0057 — Paired-view and incumbent LIBERO-10 checkpoints at board-mea… | Candidate minus incumbent in mean environment episode succe… | small. Adapt the p4 runner to native perturbed and nominal observations, disable forced replans, guard units against the locked manifest, extend logging, and add the registered analyzer. | – | – | failed | – | – | 1 (1 running) |
-| [E-0043](experiments/E-0043/) | E-0043 — Our on-board head against TurboVLA at Pi timing, placing on … | (question) at the decision time each policy has on the Pi, … |  | ✓ | ✓ | failed | hold | pass (hold) | 17 |
+| [E-0058](experiments/E-0058/) |  |  |  | – | – | running | – | – | 0 |
+| [E-0057](experiments/E-0057/) | E-0057 — Paired-view and incumbent LIBERO-10 checkpoints at board-mea… | Candidate minus incumbent in mean environment episode succe… | small. Adapt the p4 runner to native perturbed and nominal observations, disable forced replans, guard units against the locked manifest, extend logging, and add the registered analyzer. | – | – | failed | – | – | 3 |
 | [E-0030](experiments/E-0030/) | Preregistration — Blinded human text-only command recovery | (question) On held-out paraphrases, can blinded human reade… |  | – | ✓ | – | – | – | 0 |
 | [E-0026](experiments/E-0026/) | Preregistration — Image-assisted reader panel on ambiguous subset (E-… | (metrics) delta_U_image_minus_U_fresh_text, fraction_resolv… |  | – | ✓ | – | – | – | 0 |
 | [E-0023](experiments/E-0023/) | Preregistration — Reconstruct historical selector scores | (question) Did a traceable mismatch in the source command, … |  | – | ✓ | – | – | ? | 9 |
@@ -339,7 +340,8 @@ Last 30 batches: 18 gate verdicts, 0 PASS, 1 candidates the two gates split on, 
 
 | ID | Title | Outcome | Verdict | Audit | GPU-h |
 |---|---|---|---|---|---|
-| [E-0057](experiments/E-0057/) | E-0057 — Paired-view and incumbent LIBERO-10 checkpoints at board-measured delay | – | – | – | 0.00 |
+| [E-0058](experiments/E-0058/) |  | – | – | – | 0.00 |
+| [E-0057](experiments/E-0057/) | E-0057 — Paired-view and incumbent LIBERO-10 checkpoints at board-measured delay | – | – | – | 2.53 |
 | [E-0056](experiments/E-0056/) | E-0046 — Does preserving the arm–gripper joint distribution matter for closed-l… | infeasible | – | – | 6.25 |
 | [E-0055](experiments/E-0055/) | Preregistration — E-0045: feasibility of the arm-gripper dependence contrast (C… | done | – | – | 1.69 |
 | [E-0054](experiments/E-0054/) | Preregistration — E-0044: feasibility of the completed-placement appearance con… | done | – | – | 2.24 |
@@ -349,7 +351,7 @@ Last 30 batches: 18 gate verdicts, 0 PASS, 1 candidates the two gates split on, 
 | [E-0050](experiments/E-0050/) | Preregistration — E-0040: feasibility of the post-miss teacher-takeover contras… | done | – | – | 2.40 |
 | [E-0049](experiments/E-0049/) | Preregistration — E-0039: does the int8 Hailo encoder redistribute which scenes… | kill | none | pass (kill) | 4.21 |
 | [E-0048](experiments/E-0048/) | Preregistration — E-0038: feasibility of the scene-level HEF-vs-float effect te… | done | – | – | 0.91 |
-| [E-0043](experiments/E-0043/) | E-0043 — Our on-board head against TurboVLA at Pi timing, placing on a plate th… | – | hold | pass (hold) | 6.93 |
+| [E-0043](experiments/E-0043/) | E-0043 — Our on-board head against TurboVLA at Pi timing, placing on a plate th… | hold | hold | pass (hold) | 6.93 |
 | [E-0042](experiments/E-0042/) | E-0042 — Why does the LIBERO-10 head place and grasp off target when the scene … | hold | – | ? | 10.04 |
 | [E-0041](experiments/E-0041/) | E-0041 — A moving-target task whose motion continues until the success check (f… | done | – | – | 1.07 |
 | [E-0040](experiments/E-0040/) | E-0040 — Moving targets with the real Pi 5 + Hailo-8L in the loop: does the sim… | promote | – | ? | 1.51 |
