@@ -9,7 +9,7 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 - Method in use: t2_ours_para_t on BCall's 9.5M int8 Hailo-8L encoder.
 - Math target: none.
 - Reply owed: the user decides the machine-level install, Q-003, Q-008.
-- Running (Opus subagents): E-0042 exec_1, phase-rule edit and 20 clients, GPUs 4-7. E-0043 exec_1, plate that never stops, Pi timing of TurboVLA, checkpoint pilot, GPUs 1-3 and the Pi. Demo videos of the current head (user request), GPU 0 -> demo/videos/2026-12-18, docs/final/demo/new_*.
+- Running (Opus subagents): E-0042 exec_1, phase-rule edit and 20 clients, GPUs 4-7. E-0043 exec_1, plate that never stops, Pi timing of TurboVLA, checkpoint pilot, GPUs 1-3 and the Pi.
 - Next: E-0042 report -> fix check -> lock -> run (about 20 min) -> audit -> design for the cause. E-0043 report -> fix check -> lock -> stage S in sim; the board once at the end (D-022).
 - Ruled out: the pause as the cause (E-0039); more of E-0032's labels; belts that drive a grasped bowl (E-0038).
 - Just finished: E-0039 KILL, E-0040 HOLDS (audits pass); E-0041 gates pass.
