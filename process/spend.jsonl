@@ -15,3 +15,4 @@
 {"t": "2026-12-13T05:20", "hours": 24, "claude_usd": {"executor": 34.8, "scout": 13.51, "repair": 17.9, "gate": 0.98}, "pi_usd": 107.43, "codex_fresh": {"review": 1156975, "audit": 414425, "scout": 779609, "gate": 973927}, "codex_cached": 30293376, "codex_window_pct": 34.0}
 {"t": "2026-12-18T08:36", "hours": 24, "claude_usd": {}, "pi_usd": 40.03, "codex_fresh": {}, "codex_cached": 0}
 {"t": "2026-12-18T09:38", "hours": 24, "claude_usd": {}, "pi_usd": 53.42, "codex_fresh": {}, "codex_cached": 0}
+{"t": "2026-12-18T11:06", "hours": 24, "claude_usd": {}, "pi_usd": 85.68, "codex_fresh": {}, "codex_cached": 0}

@@ -1,13 +1,14 @@
 # project — history
 
-Updated 2026-12-18 09:35 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-18 11:06 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 40 · closed 16 (abandoned 3, done 2, hold 8, kill 1, promote 2) · running jobs 21 · measured GPU-h 72.8 · claims 54 · graveyard 15 · open decisions 5
+Experiments 42 · closed 17 (abandoned 3, done 2, hold 8, kill 1, promote 3) · running jobs 21 · measured GPU-h 76.7 · claims 54 · graveyard 15 · open decisions 5
 
 ## Decisions (newest first)
 
 | Date | Experiment | Outcome | Computed / auditor | Note |
 |---|---|---|---|---|
+| 2026-12-18T11:15 | [E-0040](experiments/E-0040/) | **promote** | promote (… / HOLDS | Moving targets until touched, 5 tasks, 97 units: success on the Pi 5 + Hailo-8L 88/97 vs sim 89/97, -1.0 pp [-5.2,+3.1] (margin 10); first grasp +2.1 [-3.1,+7.… |
 | 2026-12-18T09:40 | [E-0039](experiments/E-0039/) | **kill** | kill (ana… / KILL | Sim, M2 (bowl moves 10 cm/s until touched), tasks 0,1,2,6,8, 150 units: a 24-step hold against a 1-step hold. Motion-specific cost of the pause on first grasps… |
 | 2026-12-18T08:40 | [E-0038](experiments/E-0038/) | **hold** | hold (ana… / INCONCLUS… | M2 only (target moves until touched), 97 units, 5 tasks: D +6.7 pp [-28.0,+41.5]; R_move 2.71 [0.98,7.68] vs R_static 3.17 [2.69,3.74]; moving success OURS 89,… |
 | 2026-12-18T06:00 | [E-0035](experiments/E-0035/) | **abandoned** |  /  | superseded by E-0038: base arm incomplete (14/30), code and results not in git (login2 only), F3 panel stops after release (G-10) |
@@ -35,7 +36,8 @@ Experiments 40 · closed 16 (abandoned 3, done 2, hold 8, kill 1, promote 2) · 
 
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
-| [E-0040](experiments/E-0040/) | E-0040 — Moving targets with the real Pi 5 + Hailo-8L in the loop: do… | B = success@60 s (board) - success@60 s (sim) for the metho… | small: E-0038's environment and success check joined to the E-0031 board client and seeded threaded server. | ✓ | – | running | – | – | 4 (1 running) |
+| [E-0042](experiments/E-0042/) | E-0042 — Why does the LIBERO-10 head place and grasp off target when … |  |  | ✓ | – | – | – | – | 3 |
+| [E-0041](experiments/E-0041/) | E-0041 — A moving-target task whose motion continues until the succes… | (question) can a LIBERO-Spatial placement task keep its rec… |  | – | – | done | – | – | 11 (1 running) |
 | [E-0030](experiments/E-0030/) | Preregistration — Blinded human text-only command recovery | (question) On held-out paraphrases, can blinded human reade… |  | – | ✓ | – | – | – | 0 |
 | [E-0026](experiments/E-0026/) | Preregistration — Image-assisted reader panel on ambiguous subset (E-… | (metrics) delta_U_image_minus_U_fresh_text, fraction_resolv… |  | – | ✓ | – | – | – | 0 |
 | [E-0023](experiments/E-0023/) | Preregistration — Reconstruct historical selector scores | (question) Did a traceable mismatch in the source command, … |  | – | ✓ | – | – | ? | 9 |
@@ -236,7 +238,9 @@ Last 30 batches: 2 gate verdicts, 0 PASS, 0 candidates the two gates split on, 0
 
 | ID | Title | Outcome | Verdict | Audit | GPU-h |
 |---|---|---|---|---|---|
-| [E-0040](experiments/E-0040/) | E-0040 — Moving targets with the real Pi 5 + Hailo-8L in the loop: does the sim… | – | – | – | 0.33 |
+| [E-0042](experiments/E-0042/) | E-0042 — Why does the LIBERO-10 head place and grasp off target when the scene … | – | – | – | 1.64 |
+| [E-0041](experiments/E-0041/) | E-0041 — A moving-target task whose motion continues until the success check (f… | – | – | – | 1.07 |
+| [E-0040](experiments/E-0040/) | E-0040 — Moving targets with the real Pi 5 + Hailo-8L in the loop: does the sim… | promote | – | ? | 1.51 |
 | [E-0039](experiments/E-0039/) | E-0039 — Does the decision pause itself cost grasps on a moving target? Timing … | kill | – | ? | 4.89 |
 | [E-0038](experiments/E-0038/) | E-0038 — Continuous-motion dynamic benchmark: on-board head vs TurboVLA and pi0… | hold | hold | ? | 2.88 |
 | [E-0037](experiments/E-0037/) | E-0037 — Anatomy of F3 place failures (measurement, no verdict) | done | – | – | 0.00 |

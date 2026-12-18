@@ -1,4 +1,4 @@
-status: running (full run launched 2026-12-18)
+status: done
 
 # Report E-0040 — exec_1 (prereg "Revision after review_1" and the decisions after the interim report)
 
@@ -104,3 +104,15 @@ None in the registered arms, formula, units or rule. Notes:
 ## Cleanup
 - Board: servers and tunnel stopped, folder ~/llm_cost/e40 removed, 3199 MB free as before. Nothing was copied to it. The full run uses files that were already there (head t2_ours_para_t_pi_full.pt, x4dn3.hef, pi_policy_server31.py, npu_server.py); launch.sh checks the hashes of the first three and starts the servers itself. HailoRT appended to its own existing log in the home folder.
 - gs09, /SSD/dl_imp_vla/work/E-0040/: gl_nv (93 MB, needed by every run), out/dump (103 MB, stored frames behind parity.json), out/sanity, out/dry, logs. No process of mine is left.
+
+## Full run (PI, 2026-12-18)
+EXIT 0, 485/485 episodes. HOLDS (results/full/stage.md), audit pass. Correction from the audit: all board decisions take 2 steps for any resize constant from 9.3 to 35.5 ms, not only above 11.4 ms as written above; at 7.5 ms 46% of moving decisions would take one step.
+
+## Breakdown and outputs
+By cell, task and delay part: results/full/stage.md and audit.md. Board-only failures (moving): task 0 unit 9, task 2 units 2 and 10.
+
+## Against published work
+Not compared: no published board-in-the-loop result on this task family.
+
+## Cleanup (full run)
+Board: servers stopped, nothing added. gs09 work/E-0040/out/full kept (cited by the audit). The board's own server logs were deleted at stop; the next board run keeps them.
