@@ -1,0 +1,291 @@
+{
+ "decision": "INCONCLUSIVE",
+ "go_families": [],
+ "families": {
+  "M1": {
+   "tasks": [
+    1
+   ],
+   "thr": {
+    "mov|OURS": 0.78125,
+    "mov|N": 0.8895478131949592,
+    "mov|TV": 2.8004667444574096,
+    "mov|PI0": 7.766990291262136,
+    "s0|OURS": 0.0,
+    "s0|TV": 0.0
+   },
+   "succ": {
+    "mov|OURS": 0.5,
+    "mov|N": 0.5,
+    "mov|TV": 1.0,
+    "mov|PI0": 1.0,
+    "s0|OURS": 0.0,
+    "s0|TV": 0.0
+   },
+   "mean_s": {
+    "mov|OURS": 38.4,
+    "mov|N": 33.725,
+    "mov|TV": 21.425,
+    "mov|PI0": 7.725,
+    "s0|OURS": 60.0,
+    "s0|TV": 60.0
+   },
+   "R_mov": {
+    "est": 0.2789713541666667,
+    "lo": 0.2789713541666667,
+    "hi": 0.2789713541666667,
+    "nboot_finite": 200
+   },
+   "R_s0": {
+    "est": NaN,
+    "lo": null,
+    "hi": null,
+    "nboot_finite": 0
+   },
+   "I": {
+    "est": NaN,
+    "lo": null,
+    "hi": null,
+    "nboot_finite": 0
+   },
+   "dsucc_mov": {
+    "est": -0.5,
+    "lo": -0.5,
+    "hi": -0.5,
+    "nboot_finite": 200
+   },
+   "sec": {
+    "N_minus_OURS_succ": {
+     "est": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "nboot_finite": 200
+    },
+    "N_over_OURS_thr": {
+     "est": 1.1386212008895478,
+     "lo": 1.1386212008895478,
+     "hi": 1.1386212008895478,
+     "nboot_finite": 200
+    },
+    "N_over_TV_thr": {
+     "est": 0.31764269829503333,
+     "lo": 0.31764269829503333,
+     "hi": 0.31764269829503333,
+     "nboot_finite": 200
+    },
+    "N_minus_TV_succ": {
+     "est": -0.5,
+     "lo": -0.5,
+     "hi": -0.5,
+     "nboot_finite": 200
+    },
+    "PI0_over_OURS_thr": {
+     "est": 9.941747572815535,
+     "lo": 9.941747572815535,
+     "hi": 9.941747572815535,
+     "nboot_finite": 200
+    },
+    "PI0_minus_OURS_succ": {
+     "est": 0.5,
+     "lo": 0.5,
+     "hi": 0.5,
+     "nboot_finite": 200
+    },
+    "OURS_mov_over_s0_thr": {
+     "est": Infinity,
+     "lo": null,
+     "hi": null,
+     "nboot_finite": 0
+    },
+    "TV_mov_over_s0_thr": {
+     "est": Infinity,
+     "lo": null,
+     "hi": null,
+     "nboot_finite": 0
+    }
+   },
+   "go": false,
+   "rival": false
+  },
+  "M2": {
+   "tasks": [
+    1
+   ],
+   "thr": {
+    "mov|OURS": 0.8955223880597015,
+    "mov|N": 0.8935219657483245,
+    "mov|TV": 0.0,
+    "mov|PI0": 0.0,
+    "s0|OURS": 0.0,
+    "s0|TV": 0.0
+   },
+   "succ": {
+    "mov|OURS": 0.5,
+    "mov|N": 0.5,
+    "mov|TV": 0.0,
+    "mov|PI0": 0.0,
+    "s0|OURS": 0.0,
+    "s0|TV": 0.0
+   },
+   "mean_s": {
+    "mov|OURS": 33.5,
+    "mov|N": 33.575,
+    "mov|TV": 60.0,
+    "mov|PI0": 60.0,
+    "s0|OURS": 60.0,
+    "s0|TV": 60.0
+   },
+   "R_mov": {
+    "est": Infinity,
+    "lo": null,
+    "hi": null,
+    "nboot_finite": 0
+   },
+   "R_s0": {
+    "est": NaN,
+    "lo": null,
+    "hi": null,
+    "nboot_finite": 0
+   },
+   "I": {
+    "est": NaN,
+    "lo": null,
+    "hi": null,
+    "nboot_finite": 0
+   },
+   "dsucc_mov": {
+    "est": 0.5,
+    "lo": 0.5,
+    "hi": 0.5,
+    "nboot_finite": 200
+   },
+   "sec": {
+    "N_minus_OURS_succ": {
+     "est": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "nboot_finite": 200
+    },
+    "N_over_OURS_thr": {
+     "est": 0.997766195085629,
+     "lo": 0.997766195085629,
+     "hi": 0.997766195085629,
+     "nboot_finite": 200
+    },
+    "N_over_TV_thr": {
+     "est": Infinity,
+     "lo": null,
+     "hi": null,
+     "nboot_finite": 0
+    },
+    "N_minus_TV_succ": {
+     "est": 0.5,
+     "lo": 0.5,
+     "hi": 0.5,
+     "nboot_finite": 200
+    },
+    "PI0_over_OURS_thr": {
+     "est": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "nboot_finite": 200
+    },
+    "PI0_minus_OURS_succ": {
+     "est": -0.5,
+     "lo": -0.5,
+     "hi": -0.5,
+     "nboot_finite": 200
+    },
+    "OURS_mov_over_s0_thr": {
+     "est": Infinity,
+     "lo": null,
+     "hi": null,
+     "nboot_finite": 0
+    },
+    "TV_mov_over_s0_thr": {
+     "est": NaN,
+     "lo": null,
+     "hi": null,
+     "nboot_finite": 0
+    }
+   },
+   "go": false,
+   "rival": false
+  }
+ },
+ "missing": [
+  [
+   "M1",
+   "s0",
+   "OURS",
+   1,
+   0
+  ],
+  [
+   "M1",
+   "s0",
+   "OURS",
+   1,
+   1
+  ],
+  [
+   "M1",
+   "s0",
+   "TV",
+   1,
+   0
+  ],
+  [
+   "M1",
+   "s0",
+   "TV",
+   1,
+   1
+  ],
+  [
+   "M2",
+   "mov",
+   "PI0",
+   1,
+   0
+  ],
+  [
+   "M2",
+   "mov",
+   "PI0",
+   1,
+   1
+  ],
+  [
+   "M2",
+   "s0",
+   "OURS",
+   1,
+   0
+  ],
+  [
+   "M2",
+   "s0",
+   "OURS",
+   1,
+   1
+  ],
+  [
+   "M2",
+   "s0",
+   "TV",
+   1,
+   0
+  ],
+  [
+   "M2",
+   "s0",
+   "TV",
+   1,
+   1
+  ]
+ ],
+ "m1_dropped": [
+  8
+ ]
+}

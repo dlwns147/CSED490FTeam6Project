@@ -13,7 +13,7 @@
 - Arms (all on the same code and chain): OURS = t2_ours_para_t (method in use), async E8, board delay mix (E-0035 flags: --d 2 --dauto 1 --dd_mix 0.07 --mode async --E 8 --nfe 4). N = t2_ours_E35_N (E-0035 head: pi0.5 labels on F2/F3 student states), same flags. TV = TurboVLA official checkpoint in E-0034's parity-checked deployment (stop-and-think 1.2 s, 12-action chunk). PI0 = pi0.5 async at measured 120.7 ms (reference; cannot run on the Pi).
 - Code change: new (Opus executor)
 - Inputs: /SSD/dl_imp_vla/ckpt/t2_ours_para_t.pt, /SSD/dl_imp_vla/ckpt/t2_ours_E35_N.pt, experiments/E-0033/code/rt_eval_e33b.py, experiments/E-0034/code/* (TV / PI0 runners, analyze.py throughput), E-0034 prereg/report for TV parity config.
-- Units: seed = (family, task 0-9, init 0-9), new seeds (base seed 12000 + 100*task), paired across arms. Units per arm: 100 per family.
+- Units: seed = (family, task, init), new seeds (base seed 12000 + 100*task), paired across arms; panels per the revision below (M1 90, M2 100 seeds).
 - Scorer: code/analyze.py (from E-0034's throughput analyzer), task-cluster bootstrap 20k, seed 20261201, two-sided 95%, inclusive bounds.
 - Rule (per family; bootstrap resamples task clusters jointly across moving and static runs): GO to board if, on at least one family, I lower bound > 1.0 and R_move lower bound > 1.25 and OURS - TV success@60 s (moving) lower bound > -10 pp; RIVAL (kill) if I upper bound < 1.0 on both families (motion hurts OURS at least as much as TV); else INCONCLUSIVE. A missing seed is re-run once, then a failure for that arm.
 - Secondary (reported, no decision): N - OURS success@60 s and throughput per family (does E-0035's recipe help when motion continues?); PI0 rows; the same contrasts for N vs TV.
@@ -28,6 +28,8 @@
 - Review: no Codex on this site (sites.md 12-18); review_1 by a Claude Opus subagent (deviation from D-004's cross-model review, user wrap-up timeline).
 
 - Review 1 (Claude Opus subagent, review_1.md): issue 1 accepted (S0 static control, estimand I = R_move / R_static; OURS stop-and-think arm not added, the static control answers the same flip at lower cost); issue 2 accepted (custom M1 success check, scripted tests); issue 3 accepted (belt off during a two-finger grasp); issue 4 accepted (clearance-limited range, contact log, drop rule fixed before arms run). Note: TV parity record cited or measured.
+
+- Revision after exec_1 (2026-12-18, before any registered data): (1) M2 panel = the tasks whose bowl starts on the table (0, 1, 2, 6, 8; in 3, 4, 5, 7, 9 the bowl starts on a box / drawer / ramekin / stove / cabinet and the belt would never drive it), inits 0-19 (100 seeds); M1 panel = tasks 0-7, 9 (task 8 dropped by the clearance rule, results/m1_ranges.json), inits 0-9 (90 seeds). (2) When the M2 belt stops driving the bowl (grasp latch), the belt-imposed velocity is removed (the bowl keeps no belt momentum); sanity (d) is re-run on that. (3) Accepted exec_1 deviations: M1 plate on a frictionless gravity-compensated carriage (the E-0033 plate mover did not carry a resting bowl); "lifted" also counts 5 steps of two-finger grasp touching nothing else; on-plate tolerance 1 cm below the plate reference; the M2 latch holds while either finger still touches; the 5 cm drop rule on total travel. (4) TV parity measured: 44/50 = 88% clean Spatial vs paper 97.0 (within 10 pp; task 5 0/5).
 
 ```predictions
 - {role: win, metric: motion_interaction_I, group: OURS, vs: TV, direction: above, threshold: 1.0}

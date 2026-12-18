@@ -1,75 +1,155 @@
-# E-0038 continuous-motion families, shared by rt_eval_e38.py and the sanity tests (same code path).
-#  M1: the receptacle rides the random-reversal belt for the whole episode (E-0033 --recbelt without the release stop).
-#      Success = target contained in the receptacle for --m_hold steps in a row: LIBERO's own goal predicate (On(target, receptacle):
-#      contact, target above, xy centres < 3 cm) AND the target is not grasped by the gripper (a held object is not "contained").
-#  M2: the target rides the belt until it is >= --m_lift above its rest height; it rides again once it is back near rest height
-#      (< --m_drop above it) and not grasped. Success = the original LIBERO goal (unchanged env check).
+# E-0038 continuous-motion families (prereg rev after review_1), shared by rt_eval_e38.py and the sanity scripts (same code path).
+#  Belt: random-reversal 1-D drive along the y axis by a qpos write + matching qvel each env step (as E-0033), within [lo, hi] of the start.
+#  M1: the plate rides the belt for the whole episode (never stops). Success = REST for m_hold steps in a row:
+#      bowl-plate contact, bowl origin not below the plate origin by > 1 cm (the bowl origin sits ~at the plate origin height when resting on it), no bowl-gripper contact (any gripper geom), no bowl-table contact,
+#      AND provenance: before the window the bowl was lifted >= m_lift above its start height, or carried for 5 steps in a two-finger grasp
+#      touching nothing else (needed for bowls that start above the plate: cabinet top, drawer, stove, ramekin, cookie box).
+#  M2: the bowl is driven by the belt only while (on the table [m2_on=table] or anywhere [m2_on=rest]) and not two-finger grasped
+#      (both finger bodies touch it) and its rise above its start height is < m_lift. Success = LIBERO goal predicate (On(bowl, plate))
+#      AND no bowl-gripper contact AND no bowl-table contact, m_hold steps in a row.
+#  The env's own success latch / termination is replaced by this check (R._check_success and the wrapper's check_success are patched),
+#  so an episode ends only when the custom check passes (t_ok = last step of the window) or at the cap.
 import numpy as np, mujoco
 
 
-def gripper(R):
-    g = R.robots[0].gripper
-    return g['right'] if isinstance(g, dict) else g
+def body_names(R):
+    m = R.sim.model
+    return [m.body_id2name(i) for i in range(m.nbody)]
 
 
-def grasped(R, name):
-    return bool(R._check_grasp(gripper=gripper(R), object_geoms=R.get_object(name)))
+class Contacts:
+    """Per-step contact flags between groups of geoms, memoised per R.timestep."""
+
+    def __init__(s, R, name, rname):
+        s.R, s.name, s.rname = R, name, rname; s.build()
+
+    def build(s):
+        R = s.R; m = R.sim.model; bn = body_names(R)
+        gb = np.asarray(m.geom_bodyid)
+        def grp(pred): return set(int(g) for g in range(m.ngeom) if pred(bn[gb[g]]))
+        s.G = dict(bowl=grp(lambda b: b.startswith(s.name + '_')), plate=grp(lambda b: b.startswith(s.rname + '_')),
+                   table=grp(lambda b: b == 'table'), grip=grp(lambda b: b.startswith('gripper0_')),
+                   lf=grp(lambda b: b in ('gripper0_leftfinger', 'gripper0_finger_joint1_tip')),
+                   rf=grp(lambda b: b in ('gripper0_rightfinger', 'gripper0_finger_joint2_tip')))
+        others = [k for k in R.obj_body_id if k not in (s.name, s.rname)]
+        s.G['other'] = grp(lambda b: any(b.startswith(o + '_') for o in others))
+        s.ts = None; s.f = {}
+
+    def flags(s):
+        R = s.R
+        if s.ts == R.timestep and s.f: return s.f
+        s.ts = R.timestep; d = R.sim.data; G = s.G
+        f = dict(bp=False, bg=False, bt=False, lf=False, rf=False, pg=False, po=False, bsup=False)
+        for i in range(d.ncon):
+            c = d.contact[i]; a, b = int(c.geom1), int(c.geom2)
+            for x, y in ((a, b), (b, a)):
+                if x in G['bowl']:
+                    if y in G['plate']: f['bp'] = True
+                    if y in G['grip']: f['bg'] = True
+                    if y in G['table']: f['bt'] = True
+                    if y in G['lf']: f['lf'] = True
+                    if y in G['rf']: f['rf'] = True
+                    if y not in G['grip'] and y not in G['bowl']: f['bsup'] = True  # bowl touches anything but the gripper (a support)
+                if x in G['plate']:
+                    if y in G['grip']: f['pg'] = True
+                    if y in G['other']: f['po'] = True
+        f['grasp2'] = f['lf'] and f['rf']
+        s.f = f; return f
 
 
-def touch(R, a, b):
-    """True if any geom of MujocoModel / name a touches any geom of b."""
-    try:
-        return bool(R.check_contact(a, b))
-    except Exception:
-        return False
+def make_carriage(R, bid, gids_body, gids_table, mass_k=20.0):
+    """M1 plate carriage: the plate floats on a frictionless invisible carriage. Gravity compensated (Belt.step applies an upward force
+    m g to the plate body through xfrc_applied; MuJoCo's body_gravcomp is ignored when set at run time), no plate-table
+    contact (collision bit 2: the plate geoms get contype = conaffinity = 2, every other non-table geom gets bit 2 added, the table keeps bit 1),
+    mass and inertia x mass_k (it is not shoved by light objects between control steps). Contacts with the bowl, other objects and the robot
+    stay physical. Re-applied after every env.reset (robosuite may rebuild the model)."""
+    m = R.sim.model
+    if m.body_gravcomp[bid] == 1.0: return False  # already applied to this model (body_gravcomp used only as the marker)
+    m.body_gravcomp[bid] = 1.0; m.body_mass[bid] *= mass_k; m.body_inertia[bid] *= mass_k
+    for g in range(m.ngeom):
+        if m.geom_contype[g] == 0 and m.geom_conaffinity[g] == 0: continue  # visual-only geoms stay non-colliding
+        if g in gids_body: m.geom_contype[g] = 2; m.geom_conaffinity[g] = 2
+        elif g not in gids_table: m.geom_contype[g] |= 2; m.geom_conaffinity[g] |= 2
+    return True
 
 
-def quat(R, bid):
-    return [round(float(x), 4) for x in R.sim.data.body_xquat[bid]]
+class Belt:
+    """Random-reversal belt for one free body (qpos address qa, qvel address va).
+    carriage=False (M2 bowl, as E-0033): each env step writes qpos += v dt along the axis and sets that velocity.
+    carriage=True (M1 plate, with make_carriage): each env step re-pins the pose (start x, z, orientation; y = start + offset) and sets the
+    body velocity to (0, v, 0, 0, 0, 0); the physics step then carries the plate (and, by friction, what rests on it) by v dt."""
+
+    def __init__(s, R, qa, va, axis, v_cms, lo, hi, tau, dt, rng, carriage=False, bid=None):
+        s.R, s.qa, s.va, s.axis, s.v, s.lo, s.hi, s.tau, s.dt, s.rng, s.car = R, qa, va, axis, v_cms / 100.0, lo, hi, tau, dt, rng, carriage
+        s.sign = int(rng.choice([-1, 1])); s.off = 0.0; s.nrev = 0; s.q0 = R.sim.data.qpos[qa:qa + 7].copy(); s.bid = bid
+
+    def step(s, drive=True):
+        """Advance one env step; returns the commanded velocity (m/s), 0 when not driven."""
+        if s.rng.rand() < s.dt / s.tau: s.sign = -s.sign; s.nrev += 1  # reversal draw every step (driven or not), so the stream stays aligned
+        d = s.R.sim.data
+        ds = s.v * s.dt * s.sign if (drive and s.v > 0) else 0.0
+        if ds and not (s.lo <= s.off + ds <= s.hi): s.sign = -s.sign; ds = -ds; s.nrev += 1
+        if ds and not (s.lo <= s.off + ds <= s.hi): ds = 0.0
+        if s.car:
+            q = s.q0.copy(); q[s.axis] += s.off; d.qpos[s.qa:s.qa + 7] = q; d.qvel[s.va:s.va + 6] = 0; d.qvel[s.va + s.axis] = ds / s.dt
+            d.xfrc_applied[s.bid, :] = 0; d.xfrc_applied[s.bid, 2] = float(s.R.sim.model.body_mass[s.bid]) * 9.81  # gravity compensation
+            s.off += ds; s.R.sim.forward(); return ds / s.dt
+        if not ds: return 0.0
+        s.off += ds; d.qpos[s.qa + s.axis] += ds; d.qvel[s.va + s.axis] = ds / s.dt; s.R.sim.forward()
+        return ds / s.dt
 
 
-def site_quat(R, sid):
-    q = np.zeros(4)
-    mujoco.mju_mat2Quat(q, np.asarray(R.sim.data.site_xmat[sid], dtype=np.float64).reshape(9))
-    return [round(float(x), 4) for x in q]
+class Success:
+    """Custom success check for M1 / M2 (see header). Patches the env; call reset() after every env.reset()."""
 
+    def __init__(s, R, w, fam, name, rname, qa, hold, lift, C):
+        s.R, s.w, s.fam, s.name, s.rname, s.qa, s.hold, s.lift, s.C = R, w, fam, name, rname, qa, hold, lift, C
+        s.orig = type(R)._check_success
+        R._check_success = s.check; w._env.check_success = s.check
+        s.reset(None)
 
-class M1Success:
-    """Patches the env so that its success (termination) is the M1 criterion. The robosuite step calls R._check_success
-    several times per step (reward, done, wrapper); the run counter advances once per R.timestep."""
-
-    def __init__(s, R, w, name, rname, hold):
-        s.R, s.w, s.name, s.rname, s.hold = R, w, name, rname, hold
-        s.orig = type(R)._check_success  # LIBERO goal predicate (Spatial: On(target, receptacle))
-        s.reset()
-        R._check_success = s.check
-        w._env.check_success = s.check
-
-    def reset(s):
-        s.run = 0; s.ts = None; s.ok = False; s.t_first_on = None; s.n_on = 0; s.n_on_held = 0; s.goal = False; s.cont = False; s.held = False
+    def reset(s, z0):
+        s.z0 = z0; s.run = 0; s.ts = None; s.ok = False; s.lifted = False; s.t_lifted = None; s.carry = 0
+        s.n_goal = 0; s.n_goal_held = 0; s.t_goal = None; s.n_rest = 0; s.t_ok = None; s.goal = False; s.rest = False
 
     def check(s):
         R = s.R
+        if s.z0 is None: return False  # during env.reset, before reset(z0)
         if s.ts != R.timestep:  # once per env step, on the post-physics state
-            s.ts = R.timestep
-            s.goal = bool(s.orig(R)); s.held = grasped(R, s.name) if s.goal else False
-            s.cont = s.goal and not s.held
-            s.n_on += int(s.goal); s.n_on_held += int(s.goal and s.held)
-            if s.goal and s.t_first_on is None: s.t_first_on = int(R.timestep)
-            s.run = s.run + 1 if s.cont else 0
-            s.ok = s.ok or s.run >= s.hold
+            s.ts = R.timestep; f = s.C.flags(); d = R.sim.data
+            bz = float(d.body_xpos[R.obj_body_id[s.name]][2]); pz = float(d.body_xpos[R.obj_body_id[s.rname]][2])
+            s.carry = s.carry + 1 if (f['grasp2'] and not f['bsup']) else 0
+            if not s.lifted and (bz - s.z0 >= s.lift or s.carry >= 5): s.lifted = True; s.t_lifted = int(R.timestep)  # lift: >= m_lift above start, or carried in a two-finger grasp with no support contact for 5 steps (bowls that start above the plate height)
+            s.goal = bool(s.orig(R))  # LIBERO goal predicate On(bowl, plate)
+            s.n_goal += int(s.goal); s.n_goal_held += int(s.goal and f['bg'])
+            if s.goal and s.t_goal is None: s.t_goal = int(R.timestep)
+            if s.fam == 'M1': s.rest = f['bp'] and bz >= pz - 0.01 and not f['bg'] and not f['bt'] and s.lifted
+            else: s.rest = s.goal and not f['bg'] and not f['bt']
+            s.n_rest += int(s.rest)
+            s.run = s.run + 1 if s.rest else 0
+            if not s.ok and s.run >= s.hold: s.ok = True; s.t_ok = int(R.timestep)
         return s.ok
 
 
-class M2State:
-    """Riding state of the target in M2. riding -> lifted when rise >= lift; lifted -> riding when rise < drop and not grasped."""
-
-    def __init__(s, lift, drop):
-        s.lift, s.drop = lift, drop; s.riding = True; s.lifts = []; s.drops = []
-
-    def update(s, R, name, rise, t):
-        if s.riding and rise >= s.lift:
-            s.riding = False; s.lifts.append(t)
-        elif not s.riding and rise < s.drop and not grasped(R, name):
-            s.riding = True; s.drops.append(t)
-        return s.riding
+def free_range(R, env, qa, va, bid, C, axis=1, amax=0.10, step=0.0025, back=3, noop=None, settle=10):
+    """Clearance dry run (no arm motion; the plate on the M1 carriage, make_carriage applied by the caller): move the plate along +-axis in
+    `step` increments (pose pinned as Belt does, gravity compensated, one no-op env step each); stop at the first contact of the plate with
+    another object (C.G['other']) or the target bowl, or a > 3 mm move of any other object. Returns (lo, hi, info); state restored."""
+    sI = R.sim.get_state().flatten().copy(); q0 = R.sim.data.qpos[qa:qa + 7].copy(); mg = float(R.sim.model.body_mass[bid]) * 9.81
+    def pin(off):
+        d = R.sim.data; q = q0.copy(); q[axis] += off; d.qpos[qa:qa + 7] = q; d.qvel[va:va + 6] = 0; d.xfrc_applied[bid, :] = 0; d.xfrc_applied[bid, 2] = mg; R.sim.forward()
+    for _ in range(settle): pin(0.0); env.step(noop)  # let resting objects settle first, so settling is not read as a plate push
+    s0 = R.sim.get_state().flatten().copy()
+    others = {k: b for k, b in R.obj_body_id.items() if b != bid}; ref = {k: R.sim.data.body_xpos[b].copy() for k, b in others.items()}
+    lim = []; info = {}
+    for sg in (1, -1):
+        R.sim.set_state_from_flattened(s0); R.sim.forward(); L = amax; why = None
+        for k in range(1, int(round(amax / step)) + back + 1):
+            pin(sg * k * step); env.step(noop)
+            C.ts = None; f = C.flags(); moved = max((np.linalg.norm(R.sim.data.body_xpos[b] - ref[o]), o) for o, b in others.items())
+            if f['po'] or f['bp'] or moved[0] > 0.003:
+                why = 'contact_other' if f['po'] else 'contact_target' if f['bp'] else 'moved:' + moved[1]
+                L = max((k - back) * step, 0.0); break
+        lim.append(min(L, amax)); info['+' if sg > 0 else '-'] = why
+    R.sim.set_state_from_flattened(sI); R.sim.data.xfrc_applied[bid, :] = 0; R.sim.forward()
+    return -lim[1], lim[0], info

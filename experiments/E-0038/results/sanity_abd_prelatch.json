@@ -1,0 +1,252 @@
+{
+ "a_M1": {
+  "n_eps": 0,
+  "eps_with_contact": 0,
+  "eps_with_release": 0,
+  "frac_moving_after_contact": null,
+  "n_steps_after_contact": 0,
+  "frac_moving_after_release": null,
+  "n_steps_after_release": 0,
+  "median_speed_cms": null,
+  "p10_speed_cms": null,
+  "m2_driven_frac_after_contact": null,
+  "success": null,
+  "pass": true
+ },
+ "a_M2": {
+  "n_eps": 20,
+  "eps_with_contact": 19,
+  "eps_with_release": 20,
+  "frac_moving_after_contact": 0.9945054945054945,
+  "n_steps_after_contact": 182,
+  "frac_moving_after_release": 1.0,
+  "n_steps_after_release": 204,
+  "median_speed_cms": 11.000000000000004,
+  "p10_speed_cms": 7.849935730584616,
+  "m2_driven_frac_after_contact": 0.04754440961337513,
+  "success": 0.85,
+  "pass": true
+ },
+ "b_M1": {
+  "n": 0,
+  "success_v0": null,
+  "success_static": null,
+  "diff_pp": null,
+  "pass_": null,
+  "both": 0,
+  "static_only": 0,
+  "v0_only": 0,
+  "static_only_eps": []
+ },
+ "b_M2": {
+  "n": 0,
+  "success_v0": null,
+  "success_static": null,
+  "diff_pp": null,
+  "pass_": null,
+  "both": 0,
+  "static_only": 0,
+  "v0_only": 0,
+  "static_only_eps": []
+ },
+ "c_held": {
+  "n": 9,
+  "successes": 1,
+  "eps_goal_while_held": 9,
+  "steps_goal_while_held": 168,
+  "eps_bowl_plate_contact": 9,
+  "pass": false
+ },
+ "d": {
+  "n": 20,
+  "n_holds": 17,
+  "max_offset_change_cm": 11.363225774400508,
+  "median_cm": 1.0967679791095288,
+  "n_over_1cm": 10,
+  "max_after5_cm": 10.044346668648986,
+  "n_steps_belt_drove": 42,
+  "per_ep": [
+   [
+    0,
+    0,
+    0.41,
+    0.17,
+    25,
+    25,
+    0
+   ],
+   [
+    0,
+    1,
+    1.1,
+    0.46,
+    25,
+    25,
+    0
+   ],
+   [
+    1,
+    0,
+    11.36,
+    10.04,
+    4,
+    25,
+    21
+   ],
+   [
+    1,
+    1,
+    4.38,
+    1.23,
+    19,
+    25,
+    6
+   ],
+   [
+    2,
+    0,
+    4.2,
+    3.81,
+    10,
+    25,
+    15
+   ],
+   [
+    2,
+    1,
+    0.19,
+    0.07,
+    25,
+    25,
+    0
+   ],
+   [
+    3,
+    0,
+    1.06,
+    0.47,
+    25,
+    25,
+    0
+   ],
+   [
+    3,
+    1,
+    0.55,
+    0.38,
+    25,
+    25,
+    0
+   ],
+   [
+    4,
+    0,
+    1.24,
+    0.65,
+    25,
+    25,
+    0
+   ],
+   [
+    4,
+    1,
+    1.61,
+    0.89,
+    25,
+    25,
+    0
+   ],
+   [
+    5,
+    0,
+    0.93,
+    0.33,
+    25,
+    25,
+    0
+   ],
+   [
+    5,
+    1,
+    0.28,
+    0.17,
+    25,
+    25,
+    0
+   ],
+   [
+    6,
+    0,
+    null
+   ],
+   [
+    6,
+    1,
+    1.55,
+    0.11,
+    24,
+    25,
+    0
+   ],
+   [
+    7,
+    0,
+    0.78,
+    0.4,
+    25,
+    25,
+    0
+   ],
+   [
+    7,
+    1,
+    0.79,
+    0.49,
+    25,
+    25,
+    0
+   ],
+   [
+    8,
+    0,
+    null
+   ],
+   [
+    8,
+    1,
+    null
+   ],
+   [
+    9,
+    0,
+    1.46,
+    1.08,
+    25,
+    25,
+    0
+   ],
+   [
+    9,
+    1,
+    1.72,
+    1.17,
+    25,
+    25,
+    0
+   ]
+  ],
+  "cols": "task, ep, max offset change cm (from hold start), same from hold step 5 (after the fingers settle), steps with two-finger contact, hold steps, steps the belt drove",
+  "pass": false
+ },
+ "d0_static": {
+  "n": 0,
+  "n_holds": 0,
+  "max_offset_change_cm": null,
+  "median_cm": null,
+  "n_over_1cm": 0,
+  "max_after5_cm": null,
+  "n_steps_belt_drove": 0,
+  "per_ep": [],
+  "cols": "task, ep, max offset change cm (from hold start), same from hold step 5 (after the fingers settle), steps with two-finger contact, hold steps, steps the belt drove"
+ }
+}
