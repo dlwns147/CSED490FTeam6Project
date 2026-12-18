@@ -9,7 +9,7 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 - Method in use: t2_ours_para_t on BCall's 9.5M int8 Hailo-8L encoder.
 - Math target: none.
 - Reply owed (user): asked 12-19 06:42, 07:42, 08:20: (1) D1 scoring (same fresh starts, success within 280 actions, speed apart), (2) up to 19 board-hours for the D1 run instead of 12 (12 h holds only 70 pairs); the machine-level install, Q-008. Storage: do not ask until needed (D-037).
-- Running: (a) E-0058 p2-frozen (released TurboVLA in its own environment: 183 of the first 185 at 08:12, line 179 of 200; task 5 20 of 20; gs09 GPUs 0-3, eta 08:45), p2-settle (CPU, eta 09:30) -> p3 (tables, shared simulator, clock). (b) Codex's reading of E-0059 p3 (process/readings/E-0059-p3) -> D1 S2.
+- Running: (a) E-0058 p2-frozen (released TurboVLA in its own environment: 191 of the first 193 at 08:26, line 179 of 200; task 5 20 of 20; gs09 GPUs 0-3, eta 08:45), p2-settle (CPU, eta 09:30) -> p3 (tables, shared simulator, clock). (b) E-0059 p3 read: both readings agree (D-PI-261219-E59p3) -> S2 after parity.
 - Next: as above; the board comparison once at the end (D-022). Novelty is not required (G-14).
 - Ruled out: the pause as the cause (E-0039); more of E-0032's labels; belts that drive a grasped bowl (E-0038).
 - Armed wait: watch.py; hourly job.
@@ -29,7 +29,7 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 ## Queue
 - R: G-9 frontier refresh: merged into process/frontier.md (done); its theses check and research batch served D3, dropped with it (G-14). STAR (arXiv:2612.23995) stays a required comparison to name for D1.
 (best first; preregs exist and are locked unless noted)
-0. E-0058 p2 runs -> p3 -> D2 S2; E-0059 p3 (done, reading) -> D1 S2.
+0. E-0058 p2 runs -> p3 -> D2 S2; E-0059 p3 (read) -> D1 S2.
 - Storage: /data-store1 user quota 1804 of 2000 GB. Measured 12-18 23:45: this project's largest folders sum to about 75 GB (ckpt 15, huggingface 14, dfc3 13, image 8, es 7.5, dfc4 7), so most of the use is outside it: the user decides. process/site_cleanup.sh stays off: renumbered login2 experiments keep their old names on disk (E-0038 there = E-0048 here).
 2. E-0025 HOLD: 3 Pi repeats, Language-minus-Robot-init 0/+1/+4 (mean +1.67 [-3.50, 6.84]); Robot-init flips more (10-17% vs 3-10%).
 
