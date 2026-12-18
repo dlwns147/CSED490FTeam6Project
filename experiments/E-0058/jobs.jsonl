@@ -18,3 +18,15 @@
 {"run_id": "E-0058-c-cache", "where": "gs09 dlimp", "gpus": 2, "gpu_ids": "0,1", "gpu_type": "RTX3090", "log": "/SSD/dl_imp_vla/work/E-0058/c/cache_all.log", "cmd": "code/c_cache.sh", "code_rev": "p1", "status": "running", "host": "gs09", "eta": "2026-12-19T05:45"}
 {"run_id": "E-0058-c-cache2", "where": "gs09 dlimp", "gpus": 2, "gpu_ids": "0,1", "gpu_type": "RTX3090", "log": "/SSD/dl_imp_vla/work/E-0058/c/cache2_all.log", "cmd": "code/c_cache2.sh", "code_rev": "p1", "status": "running", "host": "gs09", "eta": "2026-12-19T05:50"}
 {"exp": "E-0058", "event": "release", "lanes": "gs09:0, gs09:1, gs09:2, gs09:3", "call": "exec_p1", "at": "2026-12-19T05:32"}
+{"run_id": "E-0058-b-openpi-setup", "status": "done", "rc": 0, "end": 1797622415, "by": "PI check", "from": "log"}
+{"run_id": "E-0058-a3-render-sw", "status": "done", "rc": 0, "end": 1797624332, "by": "PI check", "from": "log"}
+{"run_id": "E-0058-a2-ours", "status": "done", "end": 1797624003, "note": "no EXIT stamp: end = last log write; no process of it is left and p1.md reports its result", "by": "PI check", "from": "log"}
+{"run_id": "E-0058-b-clean", "status": "done", "end": 1797623305, "note": "no EXIT stamp: end = last log write; no process of it is left and p1.md reports its result", "by": "PI check", "from": "log"}
+{"run_id": "E-0058-c-repeat", "status": "done", "rc": 0, "end": 1797624248, "by": "PI check", "from": "log"}
+{"run_id": "E-0058-d-after", "status": "done", "rc": 0, "end": 1797623403, "by": "PI check", "from": "log"}
+{"run_id": "E-0058-a2-ours-rest", "status": "done", "end": 1797624042, "note": "no EXIT stamp: end = last log write; no process of it is left and p1.md reports its result", "by": "PI check", "from": "log"}
+{"run_id": "E-0058-c-fixed", "status": "done", "rc": 0, "end": 1797624256, "by": "PI check", "from": "log"}
+{"run_id": "E-0058-b-official", "status": "done", "rc": 0, "end": 1797624526, "by": "PI check", "from": "log"}
+{"run_id": "E-0058-c-repeat2", "status": "done", "rc": 0, "end": 1797624596, "by": "PI check", "from": "log"}
+{"run_id": "E-0058-c-cache", "status": "unknown", "by": "PI check", "from": "log"}
+{"run_id": "E-0058-c-cache2", "status": "done", "rc": 0, "end": 1797625779, "by": "PI check", "from": "log"}
