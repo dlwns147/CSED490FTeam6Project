@@ -29,3 +29,4 @@
 - D-010 · 2026-12-11 · PI · "cluster 에서 진행하게 좀 정리해봐 github 에도 업데이트 하고" — retired 2026-12-12: done 2026-12-11; superseded by D-011 (cluster login node + gs09 + Slurm RTX3090)
 - 2026-12-02 · "adopt the ai-research-loop-template (claims ledger, graveyard, hash-locked preregs, independent → blind review → synthesis → votes)" — superseded by D-009 (kit replaces the engine; ledger and preregs kept).
 - 2026-12-02 · "Budget raised to $150" — superseded by D-007.
+- D-021 · 2026-12-18 · all · "아니 여기서 슬라이드 신경쓰지말고 진행이나 해" (read: leave the slides alone in this session and keep the experiments going; replaces the PI's wrap-up-only plan of the same day)
