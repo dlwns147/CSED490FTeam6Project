@@ -12,6 +12,7 @@ ap.add_argument('--tasks1', default='0,1,2,3,4,5,6,7,9'); ap.add_argument('--eps
 A = ap.parse_args(); os.makedirs(A.out, exist_ok=True)
 CAP = 1200; DT = 0.05; ARMS = ('OURS', 'N', 'TV', 'PI0'); FAMS = ('M1', 'M2'); CONDS = {'mov': ARMS, 's0': ('OURS', 'TV')}
 TK = {'M1': [int(x) for x in A.tasks1.split(',')], 'M2': [int(x) for x in A.tasks2.split(',')]}; NE = {'M1': A.eps1, 'M2': A.eps2}; EP = {f: range(A.init0, A.init0 + NE[f]) for f in FAMS}
+NU = {f: len(TK[f]) * NE[f] for f in FAMS}
 TASKS = sorted(set(TK['M1']) | set(TK['M2']))
 if glob.glob(os.path.join(A.res, 'GPU_LOST*')) and not os.environ.get('E38_ALLOW_LOST'): sys.exit('GPU_LOST marker in ' + A.res + ': unfinished run, resume it first (launch.sh)')
 extra = []
@@ -107,7 +108,7 @@ json.dump(dict(decision=dec, **{f'motion_interaction_I_{f}': res[f]['I']['est'] 
 # ---- report tables ----
 F = lambda d: '-' if d is None or d.get('est') is None else (f"{d['est']:.2f} [{d['lo']:.2f}, {d['hi']:.2f}]" if d['lo'] is not None else f"{d['est']:.2f}")
 Fp = lambda d: '-' if d is None or d.get('est') is None else (f"{100*d['est']:+.1f} [{100*d['lo']:+.1f}, {100*d['hi']:+.1f}]" if d['lo'] is not None else f"{100*d['est']:+.1f}")
-L = [f'Decision: **{dec}**   (GO families: {[f for f in fams if res[f]["go"]]}; units M1 {len(TK['M1'])*NE['M1']}, M2 {len(TK['M2'])*NE['M2']} per arm and condition; units outside the panel ignored: {len(extra)}; missing units scored as 60 s failures: {len(missing)})', '',
+L = [f'Decision: **{dec}**   (GO families: {[f for f in fams if res[f]["go"]]}; units M1 {NU["M1"]}, M2 {NU["M2"]} per arm and condition; units outside the panel ignored: {len(extra)}; missing units scored as 60 s failures: {len(missing)})', '',
      '| family | I = R_mov / R_s0 | R_mov OURS/TV | R_s0 OURS/TV | OURS-TV success@60 s mov (pp) | GO | RIVAL |', '|---|---|---|---|---|---|---|']
 for f in fams: R = res[f]; L.append(f"| {f} | {F(R['I'])} | {F(R['R_mov'])} | {F(R['R_s0'])} | {Fp(R['dsucc_mov'])} | {R['go']} | {R['rival']} |")
 L += ['', '| family | cond | arm | success@60 s | mean episode s | successes / min |', '|---|---|---|---|---|---|']

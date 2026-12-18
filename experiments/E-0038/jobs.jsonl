@@ -19,3 +19,20 @@
 {"run_id": "E-0038-sanity4", "where": "gs09 dlimp", "gpu_ids": "0,1,2,3,4", "log": "/SSD/dl_imp_vla/work/E-0038/out/sanity4.log", "cmd": "code/pool.py /SSD/dl_imp_vla/work/E-0038/out/sanity.jobs (exec_2: M2 a/b/d + M1 held with the velocity fix)", "status": "running", "start": 1797576518}
 {"run_id": "E-0038-test_c5", "where": "gs09 dlimp", "gpu_ids": "6", "log": "/SSD/dl_imp_vla/work/E-0038/out/test_c.log", "cmd": "code/test_c.py results/m1_ranges.json results/sanity_c.json", "status": "running", "start": 1797576518}
 {"run_id": "E-0038-table_check", "where": "gs09 dlimp", "gpu_ids": "7", "log": "/SSD/dl_imp_vla/work/E-0038/out/table_check.log", "cmd": "code/table_check.py results/table_check.json", "status": "running", "start": 1797576518}
+{"run_id": "E-0038-sanity4", "event": "killed", "end": 1797576540, "note": "killed by a manual container restart (~06:49); relaunched"}
+{"run_id": "E-0038-test_c5", "event": "killed", "end": 1797576540, "note": "killed by a manual container restart (~06:49); relaunched"}
+{"run_id": "E-0038-table_check", "event": "killed", "end": 1797576540, "note": "killed by a manual container restart (~06:49); relaunched"}
+{"run_id": "E-0038-sanity5", "where": "gs09 dlimp", "gpu_ids": "0,1,2,3", "log": "/SSD/dl_imp_vla/work/E-0038/out/sanity5.log", "cmd": "code/pool.py /SSD/dl_imp_vla/work/E-0038/out/sanity.jobs (missing outputs of sanity4)", "status": "running", "start": 1797576719}
+{"run_id": "E-0038-test_c6", "where": "gs09 dlimp", "gpu_ids": "6", "log": "/SSD/dl_imp_vla/work/E-0038/out/test_c.log", "cmd": "code/test_c.py results/m1_ranges.json results/sanity_c.json", "status": "running", "start": 1797576719}
+{"run_id": "E-0038-table_check2", "where": "gs09 dlimp", "gpu_ids": "6", "log": "/SSD/dl_imp_vla/work/E-0038/out/table_check.log", "cmd": "code/table_check.py results/table_check.json", "status": "running", "start": 1797576719}
+{"run_id": "E-0038-smoke3", "where": "gs09 dlimp", "gpu_ids": "4,5,7", "log": "/SSD/dl_imp_vla/work/E-0038/out/smoke.log", "cmd": "code/run_smoke.sh '4 5 7' 2", "status": "running", "start": 1797576719}
+{"run_id": "E-0038-clear_m2", "where": "gs09 dlimp", "gpu_ids": "0", "log": "/SSD/dl_imp_vla/work/E-0038/out/clear_m2.log", "cmd": "code/clearance_m2.py results/m2_clearance.json", "status": "running", "start": 1797576939}
+{"run_id": "E-0038-resume_test", "where": "gs09 dlimp", "gpu_ids": "4,5,7", "log": "/SSD/dl_imp_vla/work/E-0038/out/smoke_r1.log", "cmd": "code/run_smoke.sh '4 5 7' 2 with one json removed and a simulated GPU loss (E38_FAKE_LOST), then again without", "status": "running", "start": 1797576951}
+{"run_id": "E-0038-sanity5", "event": "end", "end": 1797576895, "status": "EXIT 0"}
+{"run_id": "E-0038-test_c6", "event": "end", "end": 1797577026, "status": "EXIT 0"}
+{"run_id": "E-0038-table_check2", "event": "end", "end": 1797577451, "status": "EXIT 0"}
+{"run_id": "E-0038-smoke3", "event": "end", "end": 1797576910, "status": "EXIT 0"}
+{"run_id": "E-0038-clear_m2", "event": "end", "end": 1797577238, "status": "EXIT 0"}
+{"run_id": "E-0038-resume_test", "event": "end", "end": 1797577002, "status": "EXIT 0 (first pass EXIT 4 as intended: simulated loss)"}
+{"run_id": "E-0038-clear_m2b", "where": "gs09 dlimp", "gpu_ids": "0", "log": "/SSD/dl_imp_vla/work/E-0038/out/clear_m2.log", "cmd": "code/clearance_m2.py results/m2_clearance.json (first version missed contacts the solver had already resolved)", "status": "running", "start": 1797577508}
+{"run_id": "E-0038-clear_m2b", "event": "end", "end": 1797577772, "status": "EXIT 0"}
