@@ -1,0 +1,3 @@
+{"run_id": "E-0058-a2-rel", "where": "gs09 dlimp", "gpus": 4, "gpu_ids": "0,1,2,3", "gpu_type": "RTX3090", "log": "/SSD/dl_imp_vla/work/E-0058/rel/a2_batch.log", "cmd": "code/a2_rel_batch.sh", "code_rev": "p1", "status": "running", "host": "gs09", "eta": "2026-12-19T00:00"}
+{"run_id": "E-0058-a2-rel", "event": "eta", "eta": "2026-12-19T04:45", "why": "10 procs, ~2 min per episode"}
+{"run_id": "E-0058-a3-f237", "where": "gs09 dlimp", "gpus": 4, "gpu_ids": "0,1,2,3", "gpu_type": "RTX3090", "log": "/SSD/dl_imp_vla/work/E-0058/rel/f237_batch.log", "cmd": "code/a3_full.sh f237 mj237", "code_rev": "p1", "status": "running", "host": "gs09", "eta": "2026-12-19T04:35"}
