@@ -1,0 +1,424 @@
+{
+ "n": 182,
+ "scenes": 40,
+ "near": 89,
+ "by_source": {
+  "scripted:near_drop": 40,
+  "scripted:near_hand": 42,
+  "scripted:gate_drop": 60,
+  "scripted:gate_hand": 40
+ },
+ "half": {
+  "A": {
+   "W2": {
+    "all": {
+     "n": 91,
+     "agree": 91,
+     "pct": 100.0,
+     "accepted": 87,
+     "stable": 87,
+     "falls_among_accepted": 0,
+     "rejected_but_stable": 0,
+     "false_accept": [],
+     "false_reject": []
+    },
+    "near": {
+     "n": 43,
+     "agree": 43,
+     "pct": 100.0,
+     "accepted": 39,
+     "stable": 39,
+     "falls_among_accepted": 0,
+     "rejected_but_stable": 0,
+     "false_accept": [],
+     "false_reject": []
+    },
+    "hard": {
+     "n": 90,
+     "agree": 90,
+     "pct": 100.0,
+     "accepted": 87,
+     "stable": 87,
+     "falls_among_accepted": 0,
+     "rejected_but_stable": 0,
+     "false_accept": [],
+     "false_reject": []
+    },
+    "policy": {
+     "n": 0,
+     "agree": 0,
+     "pct": 0.0,
+     "accepted": 0,
+     "stable": 0,
+     "falls_among_accepted": 0,
+     "rejected_but_stable": 0,
+     "false_accept": [],
+     "false_reject": []
+    }
+   },
+   "W3": {
+    "all": {
+     "n": 91,
+     "agree": 91,
+     "pct": 100.0,
+     "accepted": 87,
+     "stable": 87,
+     "falls_among_accepted": 0,
+     "rejected_but_stable": 0,
+     "false_accept": [],
+     "false_reject": []
+    },
+    "near": {
+     "n": 43,
+     "agree": 43,
+     "pct": 100.0,
+     "accepted": 39,
+     "stable": 39,
+     "falls_among_accepted": 0,
+     "rejected_but_stable": 0,
+     "false_accept": [],
+     "false_reject": []
+    },
+    "hard": {
+     "n": 90,
+     "agree": 90,
+     "pct": 100.0,
+     "accepted": 87,
+     "stable": 87,
+     "falls_among_accepted": 0,
+     "rejected_but_stable": 0,
+     "false_accept": [],
+     "false_reject": []
+    },
+    "policy": {
+     "n": 0,
+     "agree": 0,
+     "pct": 0.0,
+     "accepted": 0,
+     "stable": 0,
+     "falls_among_accepted": 0,
+     "rejected_but_stable": 0,
+     "false_accept": [],
+     "false_reject": []
+    }
+   },
+   "W4": {
+    "all": {
+     "n": 91,
+     "agree": 91,
+     "pct": 100.0,
+     "accepted": 87,
+     "stable": 87,
+     "falls_among_accepted": 0,
+     "rejected_but_stable": 0,
+     "false_accept": [],
+     "false_reject": []
+    },
+    "near": {
+     "n": 43,
+     "agree": 43,
+     "pct": 100.0,
+     "accepted": 39,
+     "stable": 39,
+     "falls_among_accepted": 0,
+     "rejected_but_stable": 0,
+     "false_accept": [],
+     "false_reject": []
+    },
+    "hard": {
+     "n": 90,
+     "agree": 90,
+     "pct": 100.0,
+     "accepted": 87,
+     "stable": 87,
+     "falls_among_accepted": 0,
+     "rejected_but_stable": 0,
+     "false_accept": [],
+     "false_reject": []
+    },
+    "policy": {
+     "n": 0,
+     "agree": 0,
+     "pct": 0.0,
+     "accepted": 0,
+     "stable": 0,
+     "falls_among_accepted": 0,
+     "rejected_but_stable": 0,
+     "false_accept": [],
+     "false_reject": []
+    }
+   }
+  },
+  "B": {
+   "W2": {
+    "all": {
+     "n": 91,
+     "agree": 91,
+     "pct": 100.0,
+     "accepted": 89,
+     "stable": 89,
+     "falls_among_accepted": 0,
+     "rejected_but_stable": 0,
+     "false_accept": [],
+     "false_reject": []
+    },
+    "near": {
+     "n": 46,
+     "agree": 46,
+     "pct": 100.0,
+     "accepted": 44,
+     "stable": 44,
+     "falls_among_accepted": 0,
+     "rejected_but_stable": 0,
+     "false_accept": [],
+     "false_reject": []
+    },
+    "hard": {
+     "n": 89,
+     "agree": 89,
+     "pct": 100.0,
+     "accepted": 89,
+     "stable": 89,
+     "falls_among_accepted": 0,
+     "rejected_but_stable": 0,
+     "false_accept": [],
+     "false_reject": []
+    },
+    "policy": {
+     "n": 0,
+     "agree": 0,
+     "pct": 0.0,
+     "accepted": 0,
+     "stable": 0,
+     "falls_among_accepted": 0,
+     "rejected_but_stable": 0,
+     "false_accept": [],
+     "false_reject": []
+    }
+   },
+   "W3": {
+    "all": {
+     "n": 91,
+     "agree": 91,
+     "pct": 100.0,
+     "accepted": 89,
+     "stable": 89,
+     "falls_among_accepted": 0,
+     "rejected_but_stable": 0,
+     "false_accept": [],
+     "false_reject": []
+    },
+    "near": {
+     "n": 46,
+     "agree": 46,
+     "pct": 100.0,
+     "accepted": 44,
+     "stable": 44,
+     "falls_among_accepted": 0,
+     "rejected_but_stable": 0,
+     "false_accept": [],
+     "false_reject": []
+    },
+    "hard": {
+     "n": 89,
+     "agree": 89,
+     "pct": 100.0,
+     "accepted": 89,
+     "stable": 89,
+     "falls_among_accepted": 0,
+     "rejected_but_stable": 0,
+     "false_accept": [],
+     "false_reject": []
+    },
+    "policy": {
+     "n": 0,
+     "agree": 0,
+     "pct": 0.0,
+     "accepted": 0,
+     "stable": 0,
+     "falls_among_accepted": 0,
+     "rejected_but_stable": 0,
+     "false_accept": [],
+     "false_reject": []
+    }
+   },
+   "W4": {
+    "all": {
+     "n": 91,
+     "agree": 91,
+     "pct": 100.0,
+     "accepted": 89,
+     "stable": 89,
+     "falls_among_accepted": 0,
+     "rejected_but_stable": 0,
+     "false_accept": [],
+     "false_reject": []
+    },
+    "near": {
+     "n": 46,
+     "agree": 46,
+     "pct": 100.0,
+     "accepted": 44,
+     "stable": 44,
+     "falls_among_accepted": 0,
+     "rejected_but_stable": 0,
+     "false_accept": [],
+     "false_reject": []
+    },
+    "hard": {
+     "n": 89,
+     "agree": 89,
+     "pct": 100.0,
+     "accepted": 89,
+     "stable": 89,
+     "falls_among_accepted": 0,
+     "rejected_but_stable": 0,
+     "false_accept": [],
+     "false_reject": []
+    },
+    "policy": {
+     "n": 0,
+     "agree": 0,
+     "pct": 0.0,
+     "accepted": 0,
+     "stable": 0,
+     "falls_among_accepted": 0,
+     "rejected_but_stable": 0,
+     "false_accept": [],
+     "false_reject": []
+    }
+   }
+  }
+ },
+ "artefacts_left_out": 0,
+ "W_chosen_on_A": 2,
+ "confirmed_on_B": true,
+ "gate": true,
+ "pooled_W2": {
+  "all": {
+   "n": 182,
+   "agree": 182,
+   "pct": 100.0,
+   "accepted": 176,
+   "stable": 176,
+   "falls_among_accepted": 0,
+   "rejected_but_stable": 0,
+   "false_accept": [],
+   "false_reject": []
+  },
+  "near": {
+   "n": 89,
+   "agree": 89,
+   "pct": 100.0,
+   "accepted": 83,
+   "stable": 83,
+   "falls_among_accepted": 0,
+   "rejected_but_stable": 0,
+   "false_accept": [],
+   "false_reject": []
+  },
+  "hard": {
+   "n": 179,
+   "agree": 179,
+   "pct": 100.0,
+   "accepted": 176,
+   "stable": 176,
+   "falls_among_accepted": 0,
+   "rejected_but_stable": 0,
+   "false_accept": [],
+   "false_reject": []
+  }
+ },
+ "pooled_W3": {
+  "all": {
+   "n": 182,
+   "agree": 182,
+   "pct": 100.0,
+   "accepted": 176,
+   "stable": 176,
+   "falls_among_accepted": 0,
+   "rejected_but_stable": 0,
+   "false_accept": [],
+   "false_reject": []
+  },
+  "near": {
+   "n": 89,
+   "agree": 89,
+   "pct": 100.0,
+   "accepted": 83,
+   "stable": 83,
+   "falls_among_accepted": 0,
+   "rejected_but_stable": 0,
+   "false_accept": [],
+   "false_reject": []
+  },
+  "hard": {
+   "n": 179,
+   "agree": 179,
+   "pct": 100.0,
+   "accepted": 176,
+   "stable": 176,
+   "falls_among_accepted": 0,
+   "rejected_but_stable": 0,
+   "false_accept": [],
+   "false_reject": []
+  }
+ },
+ "pooled_W4": {
+  "all": {
+   "n": 182,
+   "agree": 182,
+   "pct": 100.0,
+   "accepted": 176,
+   "stable": 176,
+   "falls_among_accepted": 0,
+   "rejected_but_stable": 0,
+   "false_accept": [],
+   "false_reject": []
+  },
+  "near": {
+   "n": 89,
+   "agree": 89,
+   "pct": 100.0,
+   "accepted": 83,
+   "stable": 83,
+   "falls_among_accepted": 0,
+   "rejected_but_stable": 0,
+   "false_accept": [],
+   "false_reject": []
+  },
+  "hard": {
+   "n": 179,
+   "agree": 179,
+   "pct": 100.0,
+   "accepted": 176,
+   "stable": 176,
+   "falls_among_accepted": 0,
+   "rejected_but_stable": 0,
+   "false_accept": [],
+   "false_reject": []
+  }
+ },
+ "episode_passes": {
+  "W2": {
+   "n": 0,
+   "fell_within_10s": []
+  },
+  "W3": {
+   "n": 0,
+   "fell_within_10s": []
+  },
+  "W4": {
+   "n": 0,
+   "fell_within_10s": []
+  }
+ },
+ "fall_time_s": [
+  0.3,
+  0.55,
+  1.45,
+  2.35,
+  2.4,
+  2.75
+ ]
+}

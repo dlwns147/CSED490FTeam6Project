@@ -1,0 +1,669 @@
+{
+ "estimates": {
+  "45": {
+   "cells": 45,
+   "tasks": 10,
+   "PP_tag": [
+    52.2,
+    40.0,
+    64.4,
+    35.4,
+    69.2
+   ],
+   "PP_plain": [
+    46.7,
+    35.6,
+    57.8,
+    26.7,
+    65.5
+   ],
+   "CC_tag": [
+    78.9,
+    68.9,
+    87.8,
+    57.0,
+    95.3
+   ],
+   "CC_plain": [
+    80.0,
+    68.9,
+    90.0,
+    52.8,
+    100.0
+   ],
+   "T_P": [
+    -5.6,
+    -18.9,
+    6.7,
+    -15.8,
+    2.9
+   ],
+   "T_C": [
+    1.1,
+    -6.7,
+    10.0,
+    -13.0,
+    15.5
+   ],
+   "gap_tag": [
+    26.7,
+    14.4,
+    38.9,
+    13.2,
+    41.7
+   ],
+   "gap_plain": [
+    33.3,
+    22.2,
+    44.4,
+    17.6,
+    51.1
+   ],
+   "gap_change": [
+    6.7,
+    -8.9,
+    22.2,
+    -11.3,
+    24.4
+   ]
+  },
+  "30": {
+   "cells": 30,
+   "tasks": 10,
+   "PP_tag": [
+    63.3,
+    48.3,
+    78.3,
+    44.1,
+    80.6
+   ],
+   "PP_plain": [
+    53.3,
+    40.0,
+    66.7,
+    29.2,
+    74.1
+   ],
+   "CC_tag": [
+    75.0,
+    61.7,
+    86.7,
+    51.7,
+    93.9
+   ],
+   "CC_plain": [
+    78.3,
+    63.3,
+    91.7,
+    47.9,
+    100.0
+   ],
+   "T_P": [
+    -10.0,
+    -26.7,
+    6.7,
+    -25.0,
+    4.8
+   ],
+   "T_C": [
+    3.3,
+    -6.7,
+    13.3,
+    -8.3,
+    16.7
+   ],
+   "gap_tag": [
+    11.7,
+    -3.3,
+    26.7,
+    1.9,
+    21.2
+   ],
+   "gap_plain": [
+    25.0,
+    15.0,
+    36.7,
+    12.8,
+    40.4
+   ],
+   "gap_change": [
+    13.3,
+    -5.0,
+    33.3,
+    -2.2,
+    32.1
+   ]
+  },
+  "Background": {
+   "cells": 15,
+   "tasks": 8,
+   "PP_tag": [
+    56.7,
+    33.3,
+    80.0,
+    36.7,
+    77.3
+   ],
+   "PP_plain": [
+    53.3,
+    33.3,
+    73.3,
+    25.0,
+    75.0
+   ],
+   "CC_tag": [
+    80.0,
+    63.3,
+    93.3,
+    57.7,
+    97.2
+   ],
+   "CC_plain": [
+    76.7,
+    53.3,
+    93.3,
+    41.2,
+    100.0
+   ],
+   "T_P": [
+    -3.3,
+    -33.3,
+    26.7,
+    -29.4,
+    21.9
+   ],
+   "T_C": [
+    -3.3,
+    -13.3,
+    6.7,
+    -16.7,
+    10.0
+   ],
+   "gap_tag": [
+    23.3,
+    3.3,
+    43.3,
+    9.4,
+    38.5
+   ],
+   "gap_plain": [
+    23.3,
+    10.0,
+    40.0,
+    11.1,
+    41.7
+   ],
+   "gap_change": [
+    0.0,
+    -30.0,
+    30.0,
+    -16.7,
+    22.7
+   ]
+  },
+  "Camera": {
+   "cells": 15,
+   "tasks": 8,
+   "PP_tag": [
+    30.0,
+    10.0,
+    50.0,
+    8.3,
+    53.1
+   ],
+   "PP_plain": [
+    33.3,
+    13.3,
+    56.7,
+    15.4,
+    50.0
+   ],
+   "CC_tag": [
+    86.7,
+    70.0,
+    100.0,
+    64.3,
+    100.0
+   ],
+   "CC_plain": [
+    83.3,
+    66.7,
+    96.7,
+    61.4,
+    100.0
+   ],
+   "T_P": [
+    3.3,
+    -16.7,
+    20.0,
+    -14.7,
+    17.9
+   ],
+   "T_C": [
+    -3.3,
+    -16.7,
+    10.0,
+    -26.3,
+    20.0
+   ],
+   "gap_tag": [
+    56.7,
+    36.7,
+    76.7,
+    33.3,
+    78.1
+   ],
+   "gap_plain": [
+    50.0,
+    23.3,
+    73.3,
+    25.0,
+    75.0
+   ],
+   "gap_change": [
+    -6.7,
+    -30.0,
+    20.0,
+    -36.7,
+    25.0
+   ]
+  },
+  "Sensor": {
+   "cells": 15,
+   "tasks": 10,
+   "PP_tag": [
+    70.0,
+    50.0,
+    90.0,
+    46.2,
+    91.2
+   ],
+   "PP_plain": [
+    53.3,
+    33.3,
+    73.3,
+    31.8,
+    75.0
+   ],
+   "CC_tag": [
+    70.0,
+    50.0,
+    90.0,
+    46.4,
+    92.9
+   ],
+   "CC_plain": [
+    80.0,
+    60.0,
+    96.7,
+    53.1,
+    100.0
+   ],
+   "T_P": [
+    -16.7,
+    -33.3,
+    -3.3,
+    -35.3,
+    0.0
+   ],
+   "T_C": [
+    10.0,
+    -6.7,
+    26.7,
+    -7.7,
+    27.8
+   ],
+   "gap_tag": [
+    0.0,
+    -23.3,
+    20.0,
+    -12.5,
+    14.3
+   ],
+   "gap_plain": [
+    26.7,
+    13.3,
+    43.3,
+    10.0,
+    42.3
+   ],
+   "gap_change": [
+    26.7,
+    3.3,
+    53.3,
+    3.1,
+    50.0
+   ]
+  }
+ },
+ "changed": {
+  "PP": [
+   [
+    3,
+    0,
+    "Background",
+    "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+    "lost"
+   ],
+   [
+    30,
+    0,
+    "Background",
+    "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+    "solved"
+   ],
+   [
+    42,
+    0,
+    "Background",
+    "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it",
+    "solved"
+   ],
+   [
+    42,
+    1,
+    "Background",
+    "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it",
+    "solved"
+   ],
+   [
+    94,
+    1,
+    "Background",
+    "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it",
+    "lost"
+   ],
+   [
+    99,
+    0,
+    "Background",
+    "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it",
+    "solved"
+   ],
+   [
+    99,
+    1,
+    "Background",
+    "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it",
+    "solved"
+   ],
+   [
+    119,
+    0,
+    "Background",
+    "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove",
+    "lost"
+   ],
+   [
+    119,
+    1,
+    "Background",
+    "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove",
+    "lost"
+   ],
+   [
+    182,
+    1,
+    "Background",
+    "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket",
+    "lost"
+   ],
+   [
+    211,
+    1,
+    "Background",
+    "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate",
+    "solved"
+   ],
+   [
+    259,
+    0,
+    "Background",
+    "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate",
+    "lost"
+   ],
+   [
+    259,
+    1,
+    "Background",
+    "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate",
+    "solved"
+   ],
+   [
+    288,
+    0,
+    "Background",
+    "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+    "lost"
+   ],
+   [
+    288,
+    1,
+    "Background",
+    "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+    "lost"
+   ],
+   [
+    744,
+    0,
+    "Camera",
+    "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+    "solved"
+   ],
+   [
+    800,
+    0,
+    "Camera",
+    "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it",
+    "lost"
+   ],
+   [
+    800,
+    1,
+    "Camera",
+    "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it",
+    "lost"
+   ],
+   [
+    817,
+    1,
+    "Camera",
+    "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it",
+    "solved"
+   ],
+   [
+    827,
+    1,
+    "Camera",
+    "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it",
+    "lost"
+   ],
+   [
+    877,
+    1,
+    "Camera",
+    "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+    "solved"
+   ],
+   [
+    1012,
+    1,
+    "Camera",
+    "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket",
+    "solved"
+   ],
+   [
+    1492,
+    0,
+    "Sensor",
+    "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket",
+    "solved"
+   ],
+   [
+    1492,
+    1,
+    "Sensor",
+    "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket",
+    "lost"
+   ],
+   [
+    1519,
+    0,
+    "Sensor",
+    "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket",
+    "lost"
+   ],
+   [
+    1546,
+    1,
+    "Sensor",
+    "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket",
+    "lost"
+   ],
+   [
+    1559,
+    0,
+    "Sensor",
+    "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket",
+    "lost"
+   ],
+   [
+    1707,
+    0,
+    "Sensor",
+    "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate",
+    "lost"
+   ],
+   [
+    1707,
+    1,
+    "Sensor",
+    "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate",
+    "lost"
+   ]
+  ],
+  "CC": [
+   [
+    72,
+    0,
+    "Background",
+    "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it",
+    "solved"
+   ],
+   [
+    118,
+    1,
+    "Background",
+    "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove",
+    "lost"
+   ],
+   [
+    119,
+    0,
+    "Background",
+    "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove",
+    "lost"
+   ],
+   [
+    211,
+    0,
+    "Background",
+    "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate",
+    "solved"
+   ],
+   [
+    211,
+    1,
+    "Background",
+    "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate",
+    "lost"
+   ],
+   [
+    934,
+    1,
+    "Camera",
+    "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate",
+    "solved"
+   ],
+   [
+    950,
+    0,
+    "Camera",
+    "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate",
+    "solved"
+   ],
+   [
+    971,
+    1,
+    "Camera",
+    "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket",
+    "lost"
+   ],
+   [
+    982,
+    1,
+    "Camera",
+    "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket",
+    "lost"
+   ],
+   [
+    1012,
+    1,
+    "Camera",
+    "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket",
+    "lost"
+   ],
+   [
+    1519,
+    0,
+    "Sensor",
+    "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket",
+    "solved"
+   ],
+   [
+    1519,
+    1,
+    "Sensor",
+    "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket",
+    "solved"
+   ],
+   [
+    1707,
+    0,
+    "Sensor",
+    "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate",
+    "solved"
+   ],
+   [
+    1707,
+    1,
+    "Sensor",
+    "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate",
+    "lost"
+   ],
+   [
+    1764,
+    0,
+    "Sensor",
+    "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate",
+    "solved"
+   ],
+   [
+    1788,
+    0,
+    "Sensor",
+    "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate",
+    "solved"
+   ],
+   [
+    1820,
+    1,
+    "Sensor",
+    "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket",
+    "lost"
+   ]
+  ]
+ },
+ "clean_scene_same_for_two_cells": "10 of 10",
+ "same_start": "180 of 180"
+}

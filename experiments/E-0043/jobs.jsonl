@@ -1,0 +1,18 @@
+{"run_id": "E-0043-clearance", "where": "gs09 dlimp + pi5-hailo8l", "gpus": 1, "log": "/SSD/dl_imp_vla/work/E-0043/out/clear.log", "cmd": "code/clearance.sh", "status": "running", "start": 1797592789}
+{"run_id": "E-0043-tv-bc", "where": "gs09 dlimp + pi5-hailo8l", "gpus": 1, "log": "/SSD/dl_imp_vla/work/E-0043/out/tv_bc.log", "cmd": "code/tv_board_test.py bc cuda:1 (parity, 20 min steady, 5 min back to back)", "status": "running", "start": 1797593025}
+{"run_id": "E-0043-clearance", "event": "end", "end": 1797593073, "status": "EXIT 0, 10 of 10 tasks"}
+{"run_id": "E-0043-gates", "where": "gs09 dlimp + pi5-hailo8l", "gpus": 1, "log": "/SSD/dl_imp_vla/work/E-0043/out/gates.log", "cmd": "code/gate_scripted.sh (tasks 0 1 2 6 8, inits 34-41)", "status": "running", "start": 1797593309}
+{"run_id": "E-0043-bench", "where": "gs09 dlimp", "gpus": 3, "log": "/SSD/dl_imp_vla/work/E-0043/out/b1.log", "cmd": "code/pool.py: 12 off-panel jobs with 1 client per GPU, then 60 jobs with 7 per GPU", "status": "running", "start": 1797594140}
+{"run_id": "E-0043-gates", "event": "end", "end": 1797594425, "status": "EXIT 0 1797594310"}
+{"run_id": "E-0043-tv-bc", "event": "end", "end": 1797595022, "status": "EXIT 0"}
+{"run_id": "E-0043-bench", "event": "end", "end": 1797595826, "status": "EXIT 0"}
+{"run_id": "E-0043-pilot-1797595832", "where": "gs09 dlimp", "gpus": 3, "log": "/SSD/dl_imp_vla/work/E-0043/out/pilot.log", "cmd": "code/launch.sh pilot --pilot 1 (stage S, code_rev 704a23fb1812be3e)", "status": "running", "start": 1797595832}
+{"run_id": "E-0043-pilot-1797595832", "event": "end", "end": 1797596137, "status": "EXIT 0"}
+{"run_id": "E-0043-dry-1797596203", "where": "gs09 dlimp", "gpus": 3, "log": "/SSD/dl_imp_vla/work/E-0043/out/dry.log", "cmd": "code/launch.sh dry --dry 1 --tasks 1,6 (stage S, code_rev ff268cfb6bb12ba1)", "status": "running", "start": 1797596203}
+{"run_id": "E-0043-dry-1797596203", "event": "end", "end": 1797596360, "status": "EXIT 143"}
+{"run_id": "E-0043-dry-1797596371", "where": "gs09 dlimp", "gpus": 3, "log": "/SSD/dl_imp_vla/work/E-0043/out/dry.log", "cmd": "code/launch.sh dry --dry 1 --tasks 1,6 (stage S, code_rev ff268cfb6bb12ba1)", "status": "running", "start": 1797596371}
+{"run_id": "E-0043-dry-1797596371", "event": "end", "end": 1797596720, "status": "EXIT 0"}
+{"run_id": "E-0043-dry2-1797598236", "where": "gs09 dlimp", "gpus": 3, "log": "/SSD/dl_imp_vla/work/E-0043/out/dry2.log", "cmd": "code/launch.sh dry2 --dry 1 --tasks 1,6 (stage S, code_rev 56ba2ad694d39403)", "status": "running", "start": 1797598236}
+{"run_id": "E-0043-dry2-1797598236", "event": "end", "end": 1797598518, "status": "EXIT 0"}
+{"run_id": "E-0043-dry2-1797598531", "where": "gs09 dlimp", "gpus": 3, "log": "/SSD/dl_imp_vla/work/E-0043/out/dry2.log", "cmd": "code/launch.sh dry2 --dry 1 --tasks 1,6 (stage S, code_rev 56ba2ad694d39403)", "status": "running", "start": 1797598531}
+{"run_id": "E-0043-dry2-1797598531", "event": "end", "end": 1797598705, "status": "EXIT 0"}

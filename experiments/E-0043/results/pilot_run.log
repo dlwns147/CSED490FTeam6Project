@@ -1,0 +1,27 @@
+START 1797595832 gpus 1,2,3 k 7
+servers ready 9
+done 1 of 20 TVX_mov_t0_i35.json 87 s gpu 2 at 89
+done 2 of 20 TVX_mov_t3_i35.json 95 s gpu 2 at 97
+done 3 of 20 TV_mov_t0_i35.json 101 s gpu 1 at 101
+done 4 of 20 TVX_mov_t2_i35.json 100 s gpu 1 at 102
+done 5 of 20 TV_mov_t3_i35.json 111 s gpu 1 at 111
+done 6 of 20 TV_mov_t2_i35.json 112 s gpu 3 at 112
+done 7 of 20 TV_mov_t9_i35.json 118 s gpu 1 at 119
+done 8 of 20 TV_mov_t8_i35.json 121 s gpu 3 at 122
+done 9 of 20 TV_mov_t6_i35.json 135 s gpu 1 at 136
+done 10 of 20 TVX_mov_t8_i35.json 133 s gpu 1 at 136
+done 11 of 20 TV_mov_t4_i35.json 141 s gpu 2 at 141
+done 12 of 20 TV_mov_t1_i35.json 143 s gpu 2 at 143
+done 13 of 20 TVX_mov_t6_i35.json 140 s gpu 2 at 143
+done 14 of 20 TVX_mov_t4_i35.json 142 s gpu 3 at 144
+done 15 of 20 TV_mov_t7_i35.json 146 s gpu 2 at 147
+done 16 of 20 TVX_mov_t7_i35.json 144 s gpu 3 at 147
+done 17 of 20 TVX_mov_t5_i35.json 153 s gpu 1 at 156
+done 18 of 20 TVX_mov_t9_i35.json 156 s gpu 2 at 159
+done 19 of 20 TVX_mov_t1_i35.json 158 s gpu 3 at 159
+done 20 of 20 TV_mov_t5_i35.json 169 s gpu 3 at 169
+wall 169 s 20 jobs
+stopped
+STAGE cont 20 of 20 wall 50 s
+stopped
+EXIT 0 1797596137

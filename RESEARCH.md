@@ -4,19 +4,19 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 
 ## Now
 - Goal status: no deliverable met. D1 (harder benchmark, board): not met; LIBERO-Plus LIBERO-10 board 66/105 vs pi0.5 85/105 sim; 210-cell panel 187/210 vs 172/210 for the predecessor (E-0029). D2 (dynamic vs TurboVLA / pi0.5, board): not met. D3 (novel idea): none adopted. Cycles completed: 0. Closed without meeting the goal: D1 1, D2 0 since the strategy review (D-PI-261218-D2).
-- Cycle D1: theory: the LIBERO-10 head loses to pi0.5 mainly when the camera viewpoint changes (E-0042, descriptive: 30 -> 87% with the clean view), not through background or noise -> method: none (contribution: none yet; closest existing: paired-view velocity agreement, arXiv:2608.06965, a baseline) -> baseline t2_l10_dagger3bcall -> prediction: none -> last result: E-0042 OPEN on appearance -> missing link: is it the view or the instruction tag (p1), then a design. Budget 8 GPU-h, 2 spent.
+- Cycle D1: theory: the LIBERO-10 head loses to pi0.5 mainly when the camera viewpoint changes (E-0042, descriptive: 30 -> 87% with the clean view); probe p1 (unaudited): the benchmark's instruction tag is not shown to lower success (plain minus tag -5.6 [-18.9, +6.7]), Camera gap stays +50.0 [+23.3, +73.3] with plain text -> method: none (contribution: none yet; closest existing: paired-view velocity agreement, arXiv:2608.06965, a baseline) -> baseline t2_l10_dagger3bcall -> prediction: none -> missing link: a design for viewpoint change through the gate. Budget 8 GPU-h, about 2.6 spent.
 - Cycle D2: theory "the pause costs moving grasps" refuted (E-0039); the board matches sim for our head (E-0040) -> method: head in use (contribution: none, a system comparison) -> baseline TurboVLA at Pi timing -> prediction: E-0043 prereg -> missing link: test. Budget 20 GPU-h, then 8 board-h.
 - Method in use: t2_ours_para_t on BCall's 9.5M int8 Hailo-8L encoder.
 - Math target: none.
 - Reply owed: the user decides the machine-level install, Q-003, Q-008.
-- Running (Opus subagents): E-0042 probe p1 (Opus subagent, GPUs 4-7, about 0.6 GPU-h): cost of the benchmark's instruction tag. E-0043 exec_1, plate that never stops, Pi timing of TurboVLA, checkpoint pilot, GPUs 1-3 and the Pi.
-- Next: p1 -> D1 design for viewpoint change through the gate. E-0043 report -> fix check -> lock -> stage S in sim; the board once at the end (D-022).
-- Moving (D-023, D-025): gsai-login-2 merged the gs09 line locally on 2026-12-18 (not pushed; backup branch backup/login2-pre-merge-261218). One PI at a time: login2 starts no run, call or push until the gs09 session has committed, pushed and ended. Then: pull, `bash cluster/preflight.sh`, asset sync, smokes (cluster/README.md steps 3-6).
+- Running: Slurm job 1834608 asset copy (CPU only). Then two smokes on Slurm, 1 GPU each: pi_E-0042-sl1, then pi_E-0043-sl1 (cluster/README.md steps 5-6). Each ends -> compare with the gs09 episode lengths / outcomes; same -> Slurm runs may be used, different -> no pooling with gs09.
+- Next: smokes -> E-0043: settle the 4 decisions in its report.md, fix check, lock, stage S in sim; the board once at the end (D-022). In parallel: probe p1 (experiments/E-0042/results/probes/p1.md) needs its Result reading -> D1 design for viewpoint change through the gate.
+- Moved (D-023, D-025): the PI is this session on gsai-login-2; the gs09 session ended 2026-12-18 22:03 KST after its last push; nothing of ours runs on gs09 and the Pi is free.
 - Ruled out: the pause as the cause (E-0039); more of E-0032's labels; belts that drive a grasped bowl (E-0038).
 - Just finished: E-0039 KILL, E-0040 HOLDS, E-0042 hold (audits pass); E-0041 gates pass.
-- Armed wait: subagent notifications; watch.py; hourly job. Idle GPUs are assigned to the builds.
+- Armed wait: watch.py on gsai-login-2; hourly job.
 - Open decisions: Q-002, Q-003, Q-004, Q-008.
-- Push (D-006, Q-008): checked 2026-12-18, no unpushed file or commit holds the Pi address or key path; the user name (12 files) and the port digits (129 files, may be chance) match, and both already match files on the public main. User decides before login2's commits are pushed. Keep experiments/E-0031/code/board_chain31b.sh untracked until it is checked.
+- Push: approved by the user 2026-12-18 (D-026). Keep experiments/E-0031/code/board_chain31b.sh untracked until it is checked.
 - Site: login2 and Slurm reachable again (checked 2026-12-18 21:56); Codex CLI is here. Login2's own 12-13 experiments are now E-0048..E-0056 (experiments/RENUMBERED.md).
 
 ## Standing

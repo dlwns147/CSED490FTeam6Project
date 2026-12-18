@@ -1,0 +1,14 @@
+ok rule table
+ok win              WIN   ratio 2.40 [2.09, 2.77] diff +6.7 [+2.7, +10.7] without task 5: ratio 2.08 diff +3.0
+ok win_not_cause    WIN   ratio 2.40 [2.09, 2.77] diff +6.7 [+2.7, +10.7] without task 5: ratio 2.08 diff +3.0
+ok loss_success     LOSS  ratio 0.79 [0.61, 1.00] diff -26.7 [-34.0, -20.0] without task 5: ratio 0.61 diff -34.1
+ok loss_rate        LOSS  ratio 0.56 [0.53, 0.60] diff +0.0 [+0.0, +0.0] without task 5: ratio 0.53 diff +0.0
+ok open_success     OPEN  ratio 1.47 [1.09, 1.99] diff +0.0 [-10.0, +10.0] without task 5: ratio 1.07 diff -11.1
+ok win_only_task5   OPEN  ratio 1.93 [1.17, 3.94] diff +10.0 [-7.3, +34.0] without task 5: ratio 1.07 diff -11.1
+ok refused: missing_job
+ok refused: missing_unit
+ok refused: extra_unit
+ok refused: delay_rule
+ok refused: wrong_checkpoint
+ok refused: not_on_board
+ALL PASS

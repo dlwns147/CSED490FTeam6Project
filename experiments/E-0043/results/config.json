@@ -1,0 +1,1 @@
+{"stage": "S", "board_checkpoint": "rel", "clients_per_gpu": 7, "note": "checkpoint from results/pilot_tv.json (released 1.32 completions/min, BC 1.17); 7 clients per GPU measured, 8 did not leave enough GPU memory"}

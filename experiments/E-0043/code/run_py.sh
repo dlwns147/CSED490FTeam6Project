@@ -1,0 +1,3 @@
+#!/bin/bash
+# One python script in the E-0043 environment. Usage: E38_GL=<gpu> run_py.sh SCRIPT.py args...
+. /NAS/SJ/POSTECH/dl_imp/project/experiments/E-0043/code/env.sh; cd /tmp; s=$1; shift; exec $PY -W ignore $C/$s "$@"

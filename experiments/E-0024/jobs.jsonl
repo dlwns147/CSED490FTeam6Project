@@ -12,3 +12,4 @@
 {"run_id": "E-0024-panel-gs09", "event": "note", "done_file": "gs09:/NAS/SJ/POSTECH/dl_imp/project/experiments/E-0024/results/panel.done.*", "note": "end line is written to the gs09 run checkout jobs.jsonl; copy it here at the end"}
 {"run_id": "E-0024-panel-gs09", "event": "end", "status": "done", "rc": 0, "start": 1797024472, "end": 1797030134, "gpu_h": 6.29, "note": "values from the run log (START/EXIT lines); the gs09 end line had unexpanded $rc/$s/$e (launch.sh quoting)"}
 {"run_id": "E-0024-smoke2", "status": "abandoned", "note": "E-0024 closed; no process remains (reconciled 2026-12-13)"}
+{"run_id": "E-0024-smoke2", "exp": "E-0024", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "done", "rc": 0, "end": 1797024215, "from": "log", "start": 1797024064, "gpu_h": 0.1258}

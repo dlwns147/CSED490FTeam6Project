@@ -1,8 +1,8 @@
 # project — history
 
-Updated 2026-12-18 21:56 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-18 22:04 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 52 · closed 28 (abandoned 4, done 8, hold 9, infeasible 1, kill 3, promote 3) · running jobs 10 · measured GPU-h 102.1 · claims 59 · graveyard 17 · open decisions 7
+Experiments 52 · closed 28 (abandoned 4, done 8, hold 9, infeasible 1, kill 3, promote 3) · running jobs 8 · measured GPU-h 120.9 · claims 59 · graveyard 17 · open decisions 7
 
 ## Decisions (newest first)
 
@@ -49,7 +49,7 @@ Experiments 52 · closed 28 (abandoned 4, done 8, hold 9, infeasible 1, kill 3, 
 
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
-| [E-0043](experiments/E-0043/) | E-0043 — Our on-board head against TurboVLA on the same Pi, placing o… | (question) on the same board, does our head complete more p… |  | ✓ | – | – | – | – | 0 |
+| [E-0043](experiments/E-0043/) | E-0043 — Our on-board head against TurboVLA on the same Pi, placing o… | (question) on the same board, does our head complete more p… |  | ✓ | – | build | – | – | 9 |
 | [E-0030](experiments/E-0030/) | Preregistration — Blinded human text-only command recovery | (question) On held-out paraphrases, can blinded human reade… |  | – | ✓ | – | – | – | 0 |
 | [E-0026](experiments/E-0026/) | Preregistration — Image-assisted reader panel on ambiguous subset (E-… | (metrics) delta_U_image_minus_U_fresh_text, fraction_resolv… |  | – | ✓ | – | – | – | 0 |
 | [E-0023](experiments/E-0023/) | Preregistration — Reconstruct historical selector scores | (question) Did a traceable mismatch in the source command, … |  | – | ✓ | – | – | ? | 9 |
@@ -347,18 +347,18 @@ Last 30 batches: 18 gate verdicts, 0 PASS, 1 candidates the two gates split on, 
 | [E-0050](experiments/E-0050/) | Preregistration — E-0040: feasibility of the post-miss teacher-takeover contras… | done | – | – | 2.40 |
 | [E-0049](experiments/E-0049/) | Preregistration — E-0039: does the int8 Hailo encoder redistribute which scenes… | kill | none | pass (kill) | 4.21 |
 | [E-0048](experiments/E-0048/) | Preregistration — E-0038: feasibility of the scene-level HEF-vs-float effect te… | done | – | – | 0.91 |
-| [E-0043](experiments/E-0043/) | E-0043 — Our on-board head against TurboVLA on the same Pi, placing on a plate … | – | – | – | 0.00 |
-| [E-0042](experiments/E-0042/) | E-0042 — Why does the LIBERO-10 head place and grasp off target when the scene … | hold | – | ? | 5.77 |
+| [E-0043](experiments/E-0043/) | E-0043 — Our on-board head against TurboVLA on the same Pi, placing on a plate … | – | – | – | 3.40 |
+| [E-0042](experiments/E-0042/) | E-0042 — Why does the LIBERO-10 head place and grasp off target when the scene … | hold | – | ? | 6.50 |
 | [E-0041](experiments/E-0041/) | E-0041 — A moving-target task whose motion continues until the success check (f… | done | – | – | 1.07 |
 | [E-0040](experiments/E-0040/) | E-0040 — Moving targets with the real Pi 5 + Hailo-8L in the loop: does the sim… | promote | – | ? | 1.51 |
-| [E-0039](experiments/E-0039/) | E-0039 — Does the decision pause itself cost grasps on a moving target? Timing … | kill | – | ? | 4.89 |
+| [E-0039](experiments/E-0039/) | E-0039 — Does the decision pause itself cost grasps on a moving target? Timing … | kill | – | ? | 4.68 |
 | [E-0038](experiments/E-0038/) | E-0038 — Continuous-motion dynamic benchmark: on-board head vs TurboVLA and pi0… | hold | hold | ? | 2.88 |
 | [E-0037](experiments/E-0037/) | E-0037 — Anatomy of F3 place failures (measurement, no verdict) | done | – | – | 0.00 |
 | [E-0036](experiments/E-0036/) | E-0036 — Execute through a predicted release on moving-receptacle placing (VREg… | abandoned | – | – | 0.06 |
 | [E-0035](experiments/E-0035/) | E-0035 — Teach the on-board head dynamic placement: pi0.5 labels on moving-rece… | abandoned | none | pass (hold) | 7.90 |
 | [E-0034](experiments/E-0034/) | E-0034 — Deadline matchup on dynamic tasks: our on-board head vs TurboVLA and p… | hold | – | – | 2.95 |
 | [E-0033](experiments/E-0033/) | E-0033 — Which hard tasks make on-board speed count? (dynamic-task screen; proj… | hold | – | – | 3.28 |
-| [E-0032](experiments/E-0032/) | E-0032 — LIBERO-10: on-policy distillation with teacher recovery for the 12M Pi… | hold | none | pass (hold) | 16.92 |
+| [E-0032](experiments/E-0032/) | E-0032 — LIBERO-10: on-policy distillation with teacher recovery for the 12M Pi… | hold | none | pass (hold) | 31.67 |
 | [E-0031](experiments/E-0031/) | E-0031 — Board throughput and seed determinism (infrastructure; user directives… | done | – | – | 0.00 |
 | [E-0030](experiments/E-0030/) | Preregistration — Blinded human text-only command recovery | – | – | – | 0.00 |
 | [E-0029](experiments/E-0029/) | Preregistration — E-0029: does the paraphrase-trained head (E-0019) keep its ga… | promote | – | pass (promote) | 0.01 |
@@ -366,7 +366,7 @@ Last 30 batches: 18 gate verdicts, 0 PASS, 1 candidates the two gates split on, 
 | [E-0027](experiments/E-0027/) | Preregistration — E-0045: Teacher behavioral overlap and nominal-start paired r… | hold | – | pass (hold) | 5.47 |
 | [E-0026](experiments/E-0026/) | Preregistration — Image-assisted reader panel on ambiguous subset (E-0026) | – | – | – | 0.00 |
 | [E-0025](experiments/E-0025/) | Preregistration — Repeat Robot-init and Language on the Pi | hold | none | pass (hold) | 0.00 |
-| [E-0024](experiments/E-0024/) | Preregistration — Paired nominal and perturbed starts | hold | none | pass (hold) | 6.60 |
+| [E-0024](experiments/E-0024/) | Preregistration — Paired nominal and perturbed starts | hold | none | pass (hold) | 6.73 |
 | [E-0023](experiments/E-0023/) | Preregistration — Reconstruct historical selector scores | – | – | ? | 0.00 |
 | [E-0022](experiments/E-0022/) | Preregistration — Does student steering weaken away from expert examples? | – | – | ? | 0.00 |
 | [E-0021](experiments/E-0021/) | Preregistration — Which policies lift and place the named object? | promote | – | pass (promote) | 2.27 |

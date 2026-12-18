@@ -1,0 +1,1163 @@
+{
+ "a": "/SSD/dl_imp_vla/work/E-0043/out/dry",
+ "b": "/SSD/dl_imp_vla/work/E-0043/out/dry2",
+ "summary": {
+  "OURS": {
+   "episodes": 8,
+   "identical": 7,
+   "same_outcome": 8
+  },
+  "PI0": {
+   "episodes": 8,
+   "identical": 0,
+   "same_outcome": 7
+  },
+  "TV0": {
+   "episodes": 8,
+   "identical": 8,
+   "same_outcome": 8
+  },
+  "TV7": {
+   "episodes": 8,
+   "identical": 8,
+   "same_outcome": 8
+  },
+  "TVX": {
+   "episodes": 8,
+   "identical": 8,
+   "same_outcome": 8
+  },
+  "TV": {
+   "episodes": 8,
+   "identical": 8,
+   "same_outcome": 8
+  }
+ },
+ "episodes": [
+  {
+   "file": "OURS_mov_t1_i40",
+   "ep": 0,
+   "identical": false,
+   "first_difference": 19,
+   "steps": [
+    243,
+    245
+   ],
+   "solved": [
+    true,
+    true
+   ],
+   "start": [
+    [
+     184,
+     243
+    ],
+    [
+     186,
+     245
+    ]
+   ]
+  },
+  {
+   "file": "OURS_mov_t1_i40",
+   "ep": 1,
+   "identical": true,
+   "first_difference": null,
+   "steps": [
+    244,
+    244
+   ],
+   "solved": [
+    true,
+    true
+   ],
+   "start": [
+    [
+     185,
+     244
+    ],
+    [
+     185,
+     244
+    ]
+   ]
+  },
+  {
+   "file": "OURS_mov_t6_i40",
+   "ep": 0,
+   "identical": true,
+   "first_difference": null,
+   "steps": [
+    188,
+    188
+   ],
+   "solved": [
+    true,
+    true
+   ],
+   "start": [
+    [
+     129,
+     188
+    ],
+    [
+     129,
+     188
+    ]
+   ]
+  },
+  {
+   "file": "OURS_mov_t6_i40",
+   "ep": 1,
+   "identical": true,
+   "first_difference": null,
+   "steps": [
+    193,
+    193
+   ],
+   "solved": [
+    true,
+    true
+   ],
+   "start": [
+    [
+     134,
+     193
+    ],
+    [
+     134,
+     193
+    ]
+   ]
+  },
+  {
+   "file": "OURS_s0_t1_i40",
+   "ep": 0,
+   "identical": true,
+   "first_difference": null,
+   "steps": [
+    173,
+    173
+   ],
+   "solved": [
+    true,
+    true
+   ],
+   "start": [
+    [
+     114,
+     173
+    ],
+    [
+     114,
+     173
+    ]
+   ]
+  },
+  {
+   "file": "OURS_s0_t1_i40",
+   "ep": 1,
+   "identical": true,
+   "first_difference": null,
+   "steps": [
+    343,
+    343
+   ],
+   "solved": [
+    true,
+    true
+   ],
+   "start": [
+    [
+     284,
+     343
+    ],
+    [
+     284,
+     343
+    ]
+   ]
+  },
+  {
+   "file": "OURS_s0_t6_i40",
+   "ep": 0,
+   "identical": true,
+   "first_difference": null,
+   "steps": [
+    170,
+    170
+   ],
+   "solved": [
+    true,
+    true
+   ],
+   "start": [
+    [
+     111,
+     170
+    ],
+    [
+     111,
+     170
+    ]
+   ]
+  },
+  {
+   "file": "OURS_s0_t6_i40",
+   "ep": 1,
+   "identical": true,
+   "first_difference": null,
+   "steps": [
+    176,
+    176
+   ],
+   "solved": [
+    true,
+    true
+   ],
+   "start": [
+    [
+     117,
+     176
+    ],
+    [
+     117,
+     176
+    ]
+   ]
+  },
+  {
+   "file": "PI0_mov_t1_i40",
+   "ep": 0,
+   "identical": false,
+   "first_difference": 3,
+   "steps": [
+    213,
+    201
+   ],
+   "solved": [
+    true,
+    true
+   ],
+   "start": [
+    [
+     154,
+     213
+    ],
+    [
+     142,
+     201
+    ]
+   ]
+  },
+  {
+   "file": "PI0_mov_t1_i40",
+   "ep": 1,
+   "identical": false,
+   "first_difference": 3,
+   "steps": [
+    173,
+    274
+   ],
+   "solved": [
+    true,
+    true
+   ],
+   "start": [
+    [
+     114,
+     173
+    ],
+    [
+     215,
+     274
+    ]
+   ]
+  },
+  {
+   "file": "PI0_mov_t6_i40",
+   "ep": 0,
+   "identical": false,
+   "first_difference": 3,
+   "steps": [
+    1200,
+    339
+   ],
+   "solved": [
+    false,
+    true
+   ],
+   "start": [
+    null,
+    [
+     280,
+     339
+    ]
+   ]
+  },
+  {
+   "file": "PI0_mov_t6_i40",
+   "ep": 1,
+   "identical": false,
+   "first_difference": 3,
+   "steps": [
+    214,
+    592
+   ],
+   "solved": [
+    true,
+    true
+   ],
+   "start": [
+    [
+     155,
+     214
+    ],
+    [
+     533,
+     592
+    ]
+   ]
+  },
+  {
+   "file": "PI0_s0_t1_i40",
+   "ep": 0,
+   "identical": false,
+   "first_difference": 3,
+   "steps": [
+    179,
+    179
+   ],
+   "solved": [
+    true,
+    true
+   ],
+   "start": [
+    [
+     120,
+     179
+    ],
+    [
+     120,
+     179
+    ]
+   ]
+  },
+  {
+   "file": "PI0_s0_t1_i40",
+   "ep": 1,
+   "identical": false,
+   "first_difference": 3,
+   "steps": [
+    193,
+    184
+   ],
+   "solved": [
+    true,
+    true
+   ],
+   "start": [
+    [
+     134,
+     193
+    ],
+    [
+     125,
+     184
+    ]
+   ]
+  },
+  {
+   "file": "PI0_s0_t6_i40",
+   "ep": 0,
+   "identical": false,
+   "first_difference": 3,
+   "steps": [
+    180,
+    178
+   ],
+   "solved": [
+    true,
+    true
+   ],
+   "start": [
+    [
+     121,
+     180
+    ],
+    [
+     119,
+     178
+    ]
+   ]
+  },
+  {
+   "file": "PI0_s0_t6_i40",
+   "ep": 1,
+   "identical": false,
+   "first_difference": 3,
+   "steps": [
+    182,
+    180
+   ],
+   "solved": [
+    true,
+    true
+   ],
+   "start": [
+    [
+     123,
+     182
+    ],
+    [
+     121,
+     180
+    ]
+   ]
+  },
+  {
+   "file": "TV0_mov_t1_i40",
+   "ep": 0,
+   "identical": true,
+   "first_difference": null,
+   "steps": [
+    298,
+    298
+   ],
+   "solved": [
+    true,
+    true
+   ],
+   "start": [
+    [
+     239,
+     298
+    ],
+    [
+     239,
+     298
+    ]
+   ]
+  },
+  {
+   "file": "TV0_mov_t1_i40",
+   "ep": 1,
+   "identical": true,
+   "first_difference": null,
+   "steps": [
+    213,
+    213
+   ],
+   "solved": [
+    true,
+    true
+   ],
+   "start": [
+    [
+     154,
+     213
+    ],
+    [
+     154,
+     213
+    ]
+   ]
+  },
+  {
+   "file": "TV0_mov_t6_i40",
+   "ep": 0,
+   "identical": true,
+   "first_difference": null,
+   "steps": [
+    200,
+    200
+   ],
+   "solved": [
+    true,
+    true
+   ],
+   "start": [
+    [
+     141,
+     200
+    ],
+    [
+     141,
+     200
+    ]
+   ]
+  },
+  {
+   "file": "TV0_mov_t6_i40",
+   "ep": 1,
+   "identical": true,
+   "first_difference": null,
+   "steps": [
+    1200,
+    1200
+   ],
+   "solved": [
+    false,
+    false
+   ],
+   "start": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "TV0_s0_t1_i40",
+   "ep": 0,
+   "identical": true,
+   "first_difference": null,
+   "steps": [
+    180,
+    180
+   ],
+   "solved": [
+    true,
+    true
+   ],
+   "start": [
+    [
+     121,
+     180
+    ],
+    [
+     121,
+     180
+    ]
+   ]
+  },
+  {
+   "file": "TV0_s0_t1_i40",
+   "ep": 1,
+   "identical": true,
+   "first_difference": null,
+   "steps": [
+    1203,
+    1203
+   ],
+   "solved": [
+    false,
+    false
+   ],
+   "start": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "TV0_s0_t6_i40",
+   "ep": 0,
+   "identical": true,
+   "first_difference": null,
+   "steps": [
+    295,
+    295
+   ],
+   "solved": [
+    true,
+    true
+   ],
+   "start": [
+    [
+     236,
+     295
+    ],
+    [
+     236,
+     295
+    ]
+   ]
+  },
+  {
+   "file": "TV0_s0_t6_i40",
+   "ep": 1,
+   "identical": true,
+   "first_difference": null,
+   "steps": [
+    186,
+    186
+   ],
+   "solved": [
+    true,
+    true
+   ],
+   "start": [
+    [
+     127,
+     186
+    ],
+    [
+     127,
+     186
+    ]
+   ]
+  },
+  {
+   "file": "TV7_mov_t1_i40",
+   "ep": 0,
+   "identical": true,
+   "first_difference": null,
+   "steps": [
+    316,
+    316
+   ],
+   "solved": [
+    true,
+    true
+   ],
+   "start": [
+    [
+     257,
+     316
+    ],
+    [
+     257,
+     316
+    ]
+   ]
+  },
+  {
+   "file": "TV7_mov_t1_i40",
+   "ep": 1,
+   "identical": true,
+   "first_difference": null,
+   "steps": [
+    362,
+    362
+   ],
+   "solved": [
+    true,
+    true
+   ],
+   "start": [
+    [
+     303,
+     362
+    ],
+    [
+     303,
+     362
+    ]
+   ]
+  },
+  {
+   "file": "TV7_mov_t6_i40",
+   "ep": 0,
+   "identical": true,
+   "first_difference": null,
+   "steps": [
+    488,
+    488
+   ],
+   "solved": [
+    true,
+    true
+   ],
+   "start": [
+    [
+     429,
+     488
+    ],
+    [
+     429,
+     488
+    ]
+   ]
+  },
+  {
+   "file": "TV7_mov_t6_i40",
+   "ep": 1,
+   "identical": true,
+   "first_difference": null,
+   "steps": [
+    474,
+    474
+   ],
+   "solved": [
+    true,
+    true
+   ],
+   "start": [
+    [
+     415,
+     474
+    ],
+    [
+     415,
+     474
+    ]
+   ]
+  },
+  {
+   "file": "TV7_s0_t1_i40",
+   "ep": 0,
+   "identical": true,
+   "first_difference": null,
+   "steps": [
+    658,
+    658
+   ],
+   "solved": [
+    true,
+    true
+   ],
+   "start": [
+    [
+     599,
+     658
+    ],
+    [
+     599,
+     658
+    ]
+   ]
+  },
+  {
+   "file": "TV7_s0_t1_i40",
+   "ep": 1,
+   "identical": true,
+   "first_difference": null,
+   "steps": [
+    1207,
+    1207
+   ],
+   "solved": [
+    false,
+    false
+   ],
+   "start": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "TV7_s0_t6_i40",
+   "ep": 0,
+   "identical": true,
+   "first_difference": null,
+   "steps": [
+    414,
+    414
+   ],
+   "solved": [
+    true,
+    true
+   ],
+   "start": [
+    [
+     355,
+     414
+    ],
+    [
+     355,
+     414
+    ]
+   ]
+  },
+  {
+   "file": "TV7_s0_t6_i40",
+   "ep": 1,
+   "identical": true,
+   "first_difference": null,
+   "steps": [
+    252,
+    252
+   ],
+   "solved": [
+    true,
+    true
+   ],
+   "start": [
+    [
+     193,
+     252
+    ],
+    [
+     193,
+     252
+    ]
+   ]
+  },
+  {
+   "file": "TVX_mov_t1_i40",
+   "ep": 0,
+   "identical": true,
+   "first_difference": null,
+   "steps": [
+    600,
+    600
+   ],
+   "solved": [
+    true,
+    true
+   ],
+   "start": [
+    [
+     541,
+     600
+    ],
+    [
+     541,
+     600
+    ]
+   ]
+  },
+  {
+   "file": "TVX_mov_t1_i40",
+   "ep": 1,
+   "identical": true,
+   "first_difference": null,
+   "steps": [
+    1200,
+    1200
+   ],
+   "solved": [
+    false,
+    false
+   ],
+   "start": [
+    null,
+    null
+   ]
+  },
+  {
+   "file": "TVX_mov_t6_i40",
+   "ep": 0,
+   "identical": true,
+   "first_difference": null,
+   "steps": [
+    440,
+    440
+   ],
+   "solved": [
+    true,
+    true
+   ],
+   "start": [
+    [
+     381,
+     440
+    ],
+    [
+     381,
+     440
+    ]
+   ]
+  },
+  {
+   "file": "TVX_mov_t6_i40",
+   "ep": 1,
+   "identical": true,
+   "first_difference": null,
+   "steps": [
+    533,
+    533
+   ],
+   "solved": [
+    true,
+    true
+   ],
+   "start": [
+    [
+     474,
+     533
+    ],
+    [
+     474,
+     533
+    ]
+   ]
+  },
+  {
+   "file": "TVX_s0_t1_i40",
+   "ep": 0,
+   "identical": true,
+   "first_difference": null,
+   "steps": [
+    419,
+    419
+   ],
+   "solved": [
+    true,
+    true
+   ],
+   "start": [
+    [
+     360,
+     419
+    ],
+    [
+     360,
+     419
+    ]
+   ]
+  },
+  {
+   "file": "TVX_s0_t1_i40",
+   "ep": 1,
+   "identical": true,
+   "first_difference": null,
+   "steps": [
+    417,
+    417
+   ],
+   "solved": [
+    true,
+    true
+   ],
+   "start": [
+    [
+     358,
+     417
+    ],
+    [
+     358,
+     417
+    ]
+   ]
+  },
+  {
+   "file": "TVX_s0_t6_i40",
+   "ep": 0,
+   "identical": true,
+   "first_difference": null,
+   "steps": [
+    421,
+    421
+   ],
+   "solved": [
+    true,
+    true
+   ],
+   "start": [
+    [
+     362,
+     421
+    ],
+    [
+     362,
+     421
+    ]
+   ]
+  },
+  {
+   "file": "TVX_s0_t6_i40",
+   "ep": 1,
+   "identical": true,
+   "first_difference": null,
+   "steps": [
+    421,
+    421
+   ],
+   "solved": [
+    true,
+    true
+   ],
+   "start": [
+    [
+     362,
+     421
+    ],
+    [
+     362,
+     421
+    ]
+   ]
+  },
+  {
+   "file": "TV_mov_t1_i40",
+   "ep": 0,
+   "identical": true,
+   "first_difference": null,
+   "steps": [
+    420,
+    420
+   ],
+   "solved": [
+    true,
+    true
+   ],
+   "start": [
+    [
+     361,
+     420
+    ],
+    [
+     361,
+     420
+    ]
+   ]
+  },
+  {
+   "file": "TV_mov_t1_i40",
+   "ep": 1,
+   "identical": true,
+   "first_difference": null,
+   "steps": [
+    639,
+    639
+   ],
+   "solved": [
+    true,
+    true
+   ],
+   "start": [
+    [
+     580,
+     639
+    ],
+    [
+     580,
+     639
+    ]
+   ]
+  },
+  {
+   "file": "TV_mov_t6_i40",
+   "ep": 0,
+   "identical": true,
+   "first_difference": null,
+   "steps": [
+    440,
+    440
+   ],
+   "solved": [
+    true,
+    true
+   ],
+   "start": [
+    [
+     381,
+     440
+    ],
+    [
+     381,
+     440
+    ]
+   ]
+  },
+  {
+   "file": "TV_mov_t6_i40",
+   "ep": 1,
+   "identical": true,
+   "first_difference": null,
+   "steps": [
+    595,
+    595
+   ],
+   "solved": [
+    true,
+    true
+   ],
+   "start": [
+    [
+     536,
+     595
+    ],
+    [
+     536,
+     595
+    ]
+   ]
+  },
+  {
+   "file": "TV_s0_t1_i40",
+   "ep": 0,
+   "identical": true,
+   "first_difference": null,
+   "steps": [
+    417,
+    417
+   ],
+   "solved": [
+    true,
+    true
+   ],
+   "start": [
+    [
+     358,
+     417
+    ],
+    [
+     358,
+     417
+    ]
+   ]
+  },
+  {
+   "file": "TV_s0_t1_i40",
+   "ep": 1,
+   "identical": true,
+   "first_difference": null,
+   "steps": [
+    420,
+    420
+   ],
+   "solved": [
+    true,
+    true
+   ],
+   "start": [
+    [
+     361,
+     420
+    ],
+    [
+     361,
+     420
+    ]
+   ]
+  },
+  {
+   "file": "TV_s0_t6_i40",
+   "ep": 0,
+   "identical": true,
+   "first_difference": null,
+   "steps": [
+    420,
+    420
+   ],
+   "solved": [
+    true,
+    true
+   ],
+   "start": [
+    [
+     361,
+     420
+    ],
+    [
+     361,
+     420
+    ]
+   ]
+  },
+  {
+   "file": "TV_s0_t6_i40",
+   "ep": 1,
+   "identical": true,
+   "first_difference": null,
+   "steps": [
+    450,
+    450
+   ],
+   "solved": [
+    true,
+    true
+   ],
+   "start": [
+    [
+     391,
+     450
+    ],
+    [
+     391,
+     450
+    ]
+   ]
+  }
+ ]
+}

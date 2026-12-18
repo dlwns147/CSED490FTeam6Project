@@ -21,6 +21,7 @@
 - D-022 · 2026-12-18 · all · "보드는 최종적으로 측정하면되잖아" (read: develop and compare in simulation with board-measured delays; use the board once at the end to confirm the final comparison, plus short timing measurements a simulation needs; refines D-017)
 - D-023 · 2026-12-18 · all · "slurm 에서 진행하게 정리ㅓ해봐" (read: prepare the move of the PI session and the runs back to gsai-login-2 / Slurm; limits of D-013, D-014, D-015, D-020 apply there)
 - D-025 · 2026-12-18 · all · "slurm 연결이 끊겨서 ssh server 에서 진행했었고 최신 업데이트 받아서 다시 진행해 GS09 @/NAS/SJ/POSTECH/dl_imp/project 에서 진행했었음" (read: merge the gs09 line into the gsai-login-2 checkout and continue the project from here)
+- D-026 · 2026-12-18 · all · "1껏고 2 3 해도됨" (read: the gs09 session is closed; the CPU partition cpu-max10 may be used for file copies, no GPU; the gsai-login-2 commits may be pushed to the public GitHub repository, whose Pi user name / port matches were already public; the Pi address and key are still never committed)
 
 ## Retired
 - D-024 · 2026-12-14 · all · "잠깐 프로세스 정지" + 16:42 "그니까 프로세스를 정지하라고" (read: pause the loop now: no watch, no hourly job, no new calls / runs / scouts until the user resumes; nothing was running at 04:35; 16:42 cron wake off for this project: kit.json {"wake": false}; remove it to resume) — retired 2026-12-18: the user resumed here (D-025). Was D-021 on the login2 line.
