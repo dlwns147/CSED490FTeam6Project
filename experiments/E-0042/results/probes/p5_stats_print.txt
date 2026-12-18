@@ -1,0 +1,110 @@
+t2_l10_dagger3bcall.pt|float|nominal                         0.2596 [0.2111, 0.3140]
+t2_l10_dagger3bcall.pt|float|moved                           0.3626 [0.2843, 0.4507]
+t2_l10_dagger3bcall.pt|float|floor                           0.2227 [0.1673, 0.2846]
+t2_l10_dagger3bcall.pt|float|moved|azimuth {"mean": 0.36322522472460567, "n_rows": 303, "n_tasks": 7}
+t2_l10_dagger3bcall.pt|float|moved|elevation {"mean": 0.34477791663224266, "n_rows": 223, "n_tasks": 7}
+t2_l10_dagger3bcall.pt|float|moved|distance {"mean": 0.3790987426390456, "n_rows": 207, "n_tasks": 7}
+t2_l10_p4_plain.pt|float|nominal                             0.2505 [0.2103, 0.2919]
+t2_l10_p4_plain.pt|float|moved                               0.2757 [0.2320, 0.3224]
+t2_l10_p4_plain.pt|float|floor                               0.1894 [0.1486, 0.2362]
+t2_l10_p4_plain.pt|float|moved|azimuth {"mean": 0.2771300146366011, "n_rows": 303, "n_tasks": 7}
+t2_l10_p4_plain.pt|float|moved|elevation {"mean": 0.28366136267569736, "n_rows": 223, "n_tasks": 7}
+t2_l10_p4_plain.pt|float|moved|distance {"mean": 0.26062493987453483, "n_rows": 207, "n_tasks": 7}
+gain|float|nominal                                           -0.0091 [-0.0268, 0.0074]
+gain|float|moved                                             -0.0869 [-0.1317, -0.0483]
+t2_l10_dagger3bcall.pt|u8float|nominal                       0.2598 [0.2111, 0.3143]
+t2_l10_dagger3bcall.pt|u8float|moved                         0.3626 [0.2842, 0.4506]
+t2_l10_dagger3bcall.pt|u8float|floor                         0.2228 [0.1675, 0.2846]
+t2_l10_dagger3bcall.pt|u8float|moved|azimuth {"mean": 0.3633905384258545, "n_rows": 303, "n_tasks": 7}
+t2_l10_dagger3bcall.pt|u8float|moved|elevation {"mean": 0.3448134253248575, "n_rows": 223, "n_tasks": 7}
+t2_l10_dagger3bcall.pt|u8float|moved|distance {"mean": 0.3788141175781767, "n_rows": 207, "n_tasks": 7}
+t2_l10_p4_plain.pt|u8float|nominal                           0.2506 [0.2105, 0.2920]
+t2_l10_p4_plain.pt|u8float|moved                             0.2757 [0.2320, 0.3223]
+t2_l10_p4_plain.pt|u8float|floor                             0.1896 [0.1486, 0.2364]
+t2_l10_p4_plain.pt|u8float|moved|azimuth {"mean": 0.2771206194845642, "n_rows": 303, "n_tasks": 7}
+t2_l10_p4_plain.pt|u8float|moved|elevation {"mean": 0.2836337483543689, "n_rows": 223, "n_tasks": 7}
+t2_l10_p4_plain.pt|u8float|moved|distance {"mean": 0.26071487085564077, "n_rows": 207, "n_tasks": 7}
+gain|u8float|nominal                                         -0.0092 [-0.0271, 0.0075]
+gain|u8float|moved                                           -0.0869 [-0.1316, -0.0483]
+t2_l10_dagger3bcall.pt|hef|nominal                           0.2600 [0.2126, 0.3130]
+t2_l10_dagger3bcall.pt|hef|moved                             0.3655 [0.2878, 0.4514]
+t2_l10_dagger3bcall.pt|hef|floor                             0.2227 [0.1686, 0.2835]
+t2_l10_dagger3bcall.pt|hef|moved|azimuth {"mean": 0.36709445674148034, "n_rows": 303, "n_tasks": 7}
+t2_l10_dagger3bcall.pt|hef|moved|elevation {"mean": 0.3466737944581757, "n_rows": 223, "n_tasks": 7}
+t2_l10_dagger3bcall.pt|hef|moved|distance {"mean": 0.38308033882573056, "n_rows": 207, "n_tasks": 7}
+t2_l10_p4_plain.pt|hef|nominal                               0.2536 [0.2129, 0.2954]
+t2_l10_p4_plain.pt|hef|moved                                 0.2784 [0.2361, 0.3242]
+t2_l10_p4_plain.pt|hef|floor                                 0.1896 [0.1502, 0.2335]
+t2_l10_p4_plain.pt|hef|moved|azimuth {"mean": 0.2814113236467349, "n_rows": 303, "n_tasks": 7}
+t2_l10_p4_plain.pt|hef|moved|elevation {"mean": 0.28477728738456365, "n_rows": 223, "n_tasks": 7}
+t2_l10_p4_plain.pt|hef|moved|distance {"mean": 0.26237447178213347, "n_rows": 207, "n_tasks": 7}
+gain|hef|nominal                                             -0.0064 [-0.0228, 0.0093]
+gain|hef|moved                                               -0.0870 [-0.1306, -0.0492]
+gain_path_diff|hef-float|nominal                             0.0028 [0.0008, 0.0052]
+gain_path_diff|u8float-float|nominal                         -0.0001 [-0.0003, 0.0001]
+gain_path_diff|hef-float|moved                               -0.0001 [-0.0038, 0.0028]
+gain_path_diff|u8float-float|moved                           -0.0000 [-0.0001, 0.0001]
+ratio_hef_over_float_gain_moved {"value": 1.0013710216897287, "lo": 0.9701939663009274, "hi": 1.0614943180148602, "per_task": {"0": 1.1797807377857448, "1": 0.9845885005069703, "2": 1.0409429566914896, "4": 0.934446951929437, "5": 1.0165268490486492, "6": 0.9742718929232634, "7": 0.9863338210554068}, "loo": {"0": 0.984210298300073
+gain|float|moved|azimuth                                     -0.0861
+gain|float|moved|elevation                                   -0.0611
+gain|float|moved|distance                                    -0.1185
+gain|float|moved|pre-close                                   -0.0815
+gain|float|moved|close                                       -0.0956
+gain|hef|moved|azimuth                                       -0.0857
+gain|hef|moved|elevation                                     -0.0619
+gain|hef|moved|distance                                      -0.1207
+gain|hef|moved|pre-close                                     -0.0814
+gain|hef|moved|close                                         -0.0960
+cmd_shift_float_to_hef|t2_l10_dagger3bcall.pt|moved          0.0325 [0.0255, 0.0407]
+cmd_shift_float_to_hef|t2_l10_dagger3bcall.pt|nominal        0.0285 [0.0209, 0.0373]
+cmd_shift_float_to_hef|t2_l10_p4_plain.pt|moved              0.0306 [0.0251, 0.0362]
+cmd_shift_float_to_hef|t2_l10_p4_plain.pt|nominal            0.0264 [0.0212, 0.0325]
+share_plain_closer|float|moved                               0.7637
+share_plain_closer|hef|moved                                 0.7665
+n_rows_main                                                  364.0000
+tasks_main [0, 1, 2, 4, 5, 6, 7]
+rows_per_task {"0": 52, "1": 52, "2": 52, "4": 52, "5": 52, "6": 52, "7": 52}
+t8 {
+ "t2_l10_dagger3bcall.pt|float": {
+  "nominal": 0.21124854511939561,
+  "moved": 0.3566140538224808,
+  "n_rows": 26
+ },
+ "t2_l10_p4_plain.pt|float": {
+  "nominal": 0.43247019528196406,
+  "moved": 0.4904593571256368,
+  "n_rows": 26
+ },
+ "gain|float": {
+  "nominal": 0.22122165016256845,
+  "moved": 0.13384530330315603
+ },
+ "t2_l10_dagger3bcall.pt|u8float": {
+  "nominal": 0.21039508627011225,
+  "moved": 0.3585949214414144,
+  "n_rows": 26
+ },
+ "t2_l10_p4_plain.pt|u8float": {
+  "nominal": 0.43463600083039355,
+  "moved": 0.4933327512863355,
+  "n_rows": 26
+ },
+ "gain|u8float": {
+  "nominal": 0.2242409145602813,
+  "moved": 0.1347378298449211
+ },
+ "t2_l10_dagger3bcall.pt|hef": {
+  "nominal": 0.20915888163905877,
+  "moved": 0.36326860588712573,
+  "n_rows": 26
+ },
+ "t2_l10_p4_plain.pt|hef": {
+  "nominal": 0.4394337334311925,
+  "moved": 0.5011814330250789,
+  "n_rows": 26
+ },
+ "gain|hef": {
+  "nominal": 0.23027485179213375,
+  "moved": 0.13791282713795316
+ }
+}

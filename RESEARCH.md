@@ -5,16 +5,16 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 ## Now
 - Goal status: no deliverable met. D1 (harder benchmark, board): not met; LIBERO-Plus LIBERO-10 board 66/105 vs pi0.5 85/105 sim; 210-cell panel 187/210 vs 172/210 for the predecessor (E-0029). D2 (dynamic vs TurboVLA / pi0.5, board): not met. D3 (novel idea): none adopted. Cycles completed: 0. Closed without meeting the goal: D1 1, D2 0 since the strategy review (D-PI-261218-D2).
 - Cycle D1: theory: the LIBERO-10 head loses success when the camera moves; the frozen features hold enough (E-0042 p4, unaudited, one seed, 60 development units: plain training on paired camera views 33 -> 65%, +26.9 pp [+8.0, +46.5]; agreement term +3.6 [-4.3, +15.0]; no gain on 3 tasks without training states) -> method: none (both arms existing: arXiv:2608.06965, 2611.24455; STAR 2612.23995 to compare) -> baseline now: the plain paired-view head -> missing link: what is left to explain, all families on untouched cells. Budget 8 GPU-h, about 6.4 spent.
-- Cycle D2: theory "the pause costs moving grasps" refuted (E-0039); the board matches sim for our head (E-0040) -> method: head in use (contribution: none, a system comparison) -> baseline TurboVLA at Pi timing -> prediction: E-0043 prereg -> missing link: test. Budget 20 GPU-h, then 8 board-h.
+- Cycle D2: theory "the pause costs moving grasps" refuted (E-0039) -> method: head in use (contribution: none) -> test E-0043 (sim, unaudited): moving plate vs TurboVLA 1.37x rate [0.81, 2.47], +0.7 pp [-16.7, +18.7] = OPEN; vs pi0.5 -12.7 pp [-22.7, -3.3]; all our failures but one come after release -> missing link: theory, why the released bowl does not stay. Budget 20 GPU-h, about 2 spent.
 - Method in use: t2_ours_para_t on BCall's 9.5M int8 Hailo-8L encoder.
 - Math target: none.
 - Reply owed: the user decides the machine-level install, Q-003, Q-008.
-- Running: (a) E-0043 stage S: 238 of 240 jobs done, 2 ran out of GPU memory at model load and run again since 01:40 (same code, done jobs kept), then the 10 s continuations -> EXIT 0: `bash experiments/E-0043/code/finalize.sh full` in dlimp, copy results here, score, Codex audit and reading; no pull on gs09 (local copies there). (b) E-0042 exec_p5 (gs09 GPU 4 + the Pi, <= 1 GPU-h, 40 board-min): does the paired-view head's gain survive the real Hailo features and timing; also contact sheets of 8 episode pairs -> survives: registered simulation screen, plain head vs incumbent, all families on untouched LIBERO-10 cells; lost: fix feature compatibility first (D-PI-261219-D1p4).
+- Running: (a) E-0043 stage S done, score hold = OPEN, not final: Codex audit_1 runs -> pass: Codex reading, then D2's missing link. No board run (registered action). (b) E-0042 exec_p5 (gs09 GPU 4 + the Pi, <= 1 GPU-h, 40 board-min): does the paired-view head's gain survive the real Hailo features and timing; also contact sheets of 8 episode pairs -> survives: registered simulation screen, plain head vs incumbent, all families on untouched LIBERO-10 cells; lost: fix feature compatibility first (D-PI-261219-D1p4).
 - Next: as above; the board comparison once at the end (D-022). D1's missing piece is still a contribution.
 - Ruled out: the pause as the cause (E-0039); more of E-0032's labels; belts that drive a grasped bowl (E-0038).
 - Armed wait: watch.py; hourly job.
 - Open decisions: Q-002, Q-003, Q-004, Q-008.
-- Push: approved by the user 2026-12-18 (D-026). Keep experiments/E-0031/code/board_chain31b.sh untracked until it is checked.
+- Push: approved by the user 2026-12-18 (D-026). E-0031/code/board_chain31b.sh stays untracked.
 - Site: Slurm works (RTX3090 checked 12-18, A5000 not); login2's own 12-13 experiments are E-0048..E-0056 (experiments/RENUMBERED.md).
 
 ## Standing

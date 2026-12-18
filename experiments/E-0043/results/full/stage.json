@@ -1,0 +1,1538 @@
+{
+ "stage": "S",
+ "verdict": "OPEN",
+ "rule_win": 0,
+ "rule_loss": 0,
+ "without_task5": {
+  "ratio": 1.1424870386228942,
+  "ratio_ci": [
+   0.7208282423481216,
+   1.8179055629694514
+  ],
+  "diff": -0.05185185185185185,
+  "diff_ci": [
+   -0.2074074074074074,
+   0.0962962962962963
+  ],
+  "win_condition": false,
+  "verdict_alone": "OPEN"
+ },
+ "all_tasks_win_condition": false,
+ "panel_verdicts": {
+  "full": "OPEN",
+  "without_task5": "OPEN"
+ },
+ "ratios_moving": {
+  "TV0 / TV": {
+   "ratio": 1.2529252572265293,
+   "ci": [
+    0.8237748343474599,
+    1.9298681807137654
+   ]
+  },
+  "OURS / TV0": {
+   "ratio": 1.0936755973470143,
+   "ci": [
+    0.6870528665254462,
+    1.766613574142952
+   ]
+  }
+ },
+ "board_checkpoint": "rel",
+ "contrasts": {
+  "OURS / TV | mov": {
+   "ratio": 1.3702937791283858,
+   "ratio_ci": [
+    0.8104199260521032,
+    2.4651060761211783
+   ],
+   "diff": 0.006666666666666667,
+   "diff_ci": [
+    -0.16666666666666666,
+    0.18666666666666668
+   ]
+  },
+  "OURS / TV | s0": {
+   "ratio": 2.4262167423750816,
+   "ratio_ci": [
+    1.886183979241087,
+    3.086802743453923
+   ],
+   "diff": 0.0,
+   "diff_ci": [
+    0.0,
+    0.0
+   ]
+  },
+  "OURS / PI0 | mov": {
+   "ratio": 0.5409067503927344,
+   "ratio_ci": [
+    0.37540949822446723,
+    0.7665657208677026
+   ],
+   "diff": -0.12666666666666668,
+   "diff_ci": [
+    -0.22666666666666666,
+    -0.03333333333333333
+   ]
+  },
+  "OURS / PI0 | s0": {
+   "ratio": 1.009474367293965,
+   "ratio_ci": [
+    0.741209485183875,
+    1.3459764911866872
+   ],
+   "diff": 0.0,
+   "diff_ci": [
+    0.0,
+    0.0
+   ]
+  },
+  "OURS / TV0 | mov": {
+   "ratio": 1.0936755973470143,
+   "ratio_ci": [
+    0.6870528665254462,
+    1.766613574142952
+   ],
+   "diff": 0.006666666666666667,
+   "diff_ci": [
+    -0.14,
+    0.15333333333333332
+   ]
+  },
+  "OURS / TV0 | s0": {
+   "ratio": 1.7689535670399164,
+   "ratio_ci": [
+    1.0005067381297472,
+    3.6646518018904843
+   ],
+   "diff": 0.06,
+   "diff_ci": [
+    0.0,
+    0.2
+   ]
+  },
+  "TV0 / TV | mov": {
+   "ratio": 1.2529252572265293,
+   "ratio_ci": [
+    0.8237748343474599,
+    1.9298681807137654
+   ],
+   "diff": 0.0,
+   "diff_ci": [
+    -0.14666666666666667,
+    0.14666666666666667
+   ]
+  },
+  "TV0 / TV | s0": {
+   "ratio": 1.3715547923821418,
+   "ratio_ci": [
+    0.7460945681790232,
+    2.284943515307053
+   ],
+   "diff": -0.06,
+   "diff_ci": [
+    -0.2,
+    0.0
+   ]
+  },
+  "OURS / TV7 | mov": {
+   "ratio": 1.5775192029704377,
+   "ratio_ci": [
+    0.9517886560069083,
+    2.920261330945546
+   ],
+   "diff": 0.08666666666666667,
+   "diff_ci": [
+    -0.07333333333333333,
+    0.2733333333333333
+   ]
+  },
+  "OURS / TV7 | s0": {
+   "ratio": 2.5476116581553474,
+   "ratio_ci": [
+    1.4908718681639452,
+    4.28221619017806
+   ],
+   "diff": 0.08,
+   "diff_ci": [
+    0.0,
+    0.18
+   ]
+  },
+  "TV7 / TV | mov": {
+   "ratio": 0.8686384143838943,
+   "ratio_ci": [
+    0.6204511350588241,
+    1.2153299940894264
+   ],
+   "diff": -0.08,
+   "diff_ci": [
+    -0.2,
+    0.04666666666666667
+   ]
+  },
+  "TV7 / TV | s0": {
+   "ratio": 0.9523495210144529,
+   "ratio_ci": [
+    0.6226280724328785,
+    1.4534448261452064
+   ],
+   "diff": -0.08,
+   "diff_ci": [
+    -0.18,
+    0.0
+   ]
+  },
+  "OURS / TVX | mov": {
+   "ratio": 1.4502536776168478,
+   "ratio_ci": [
+    0.8692587581554599,
+    2.638300351123727
+   ],
+   "diff": 0.02,
+   "diff_ci": [
+    -0.14666666666666667,
+    0.2
+   ]
+  },
+  "OURS / TVX | s0": {
+   "ratio": 2.607478909798832,
+   "ratio_ci": [
+    1.8363282972201487,
+    3.8444860265605687
+   ],
+   "diff": 0.04,
+   "diff_ci": [
+    0.0,
+    0.12
+   ]
+  },
+  "TV / TVX | mov": {
+   "ratio": 1.058352376480409,
+   "ratio_ci": [
+    0.754286355917591,
+    1.4301325114919734
+   ],
+   "diff": 0.013333333333333334,
+   "diff_ci": [
+    -0.11333333333333333,
+    0.12666666666666668
+   ]
+  },
+  "TV / TVX | s0": {
+   "ratio": 1.074709799935808,
+   "ratio_ci": [
+    0.9196983933020928,
+    1.3691118319099636
+   ],
+   "diff": 0.04,
+   "diff_ci": [
+    0.0,
+    0.12
+   ]
+  }
+ },
+ "leave_one_task_out": {
+  "0": {
+   "ratio": 1.5119087196029082,
+   "ratio_ci": [
+    0.889441406692963,
+    2.76545057478052
+   ],
+   "diff": 0.037037037037037035,
+   "diff_ci": [
+    -0.14074074074074075,
+    0.2222222222222222
+   ],
+   "verdict": "OPEN"
+  },
+  "1": {
+   "ratio": 1.456477005009967,
+   "ratio_ci": [
+    0.8271290797097559,
+    2.745346625899033
+   ],
+   "diff": 0.02962962962962963,
+   "diff_ci": [
+    -0.15555555555555556,
+    0.2222222222222222
+   ],
+   "verdict": "OPEN"
+  },
+  "2": {
+   "ratio": 1.3490644021943339,
+   "ratio_ci": [
+    0.7659106373312147,
+    2.558286631482953
+   ],
+   "diff": 0.0,
+   "diff_ci": [
+    -0.18518518518518517,
+    0.2
+   ],
+   "verdict": "OPEN"
+  },
+  "3": {
+   "ratio": 1.5316531866151746,
+   "ratio_ci": [
+    0.9095948582082811,
+    2.7889450345244464
+   ],
+   "diff": 0.044444444444444446,
+   "diff_ci": [
+    -0.1259259259259259,
+    0.22962962962962963
+   ],
+   "verdict": "OPEN"
+  },
+  "4": {
+   "ratio": 1.389245885734551,
+   "ratio_ci": [
+    0.787091577709681,
+    2.645930874547037
+   ],
+   "diff": 0.014814814814814815,
+   "diff_ci": [
+    -0.17037037037037037,
+    0.21481481481481482
+   ],
+   "verdict": "OPEN"
+  },
+  "5": {
+   "ratio": 1.1424870386228942,
+   "ratio_ci": [
+    0.7208282423481216,
+    1.8179055629694514
+   ],
+   "diff": -0.05185185185185185,
+   "diff_ci": [
+    -0.2074074074074074,
+    0.0962962962962963
+   ],
+   "verdict": "OPEN"
+  },
+  "6": {
+   "ratio": 1.3186890565922202,
+   "ratio_ci": [
+    0.7548994915553252,
+    2.458596730518011
+   ],
+   "diff": 0.0,
+   "diff_ci": [
+    -0.18518518518518517,
+    0.2
+   ],
+   "verdict": "OPEN"
+  },
+  "7": {
+   "ratio": 1.456536490114718,
+   "ratio_ci": [
+    0.8262440733768653,
+    2.7212261403052924
+   ],
+   "diff": 0.022222222222222223,
+   "diff_ci": [
+    -0.17037037037037037,
+    0.21481481481481482
+   ],
+   "verdict": "OPEN"
+  },
+  "8": {
+   "ratio": 1.3568345945297995,
+   "ratio_ci": [
+    0.7616297548121922,
+    2.6115398203610343
+   ],
+   "diff": -0.007407407407407408,
+   "diff_ci": [
+    -0.1925925925925926,
+    0.1925925925925926
+   ],
+   "verdict": "OPEN"
+  },
+  "9": {
+   "ratio": 1.2452472792395648,
+   "ratio_ci": [
+    0.7342220767898536,
+    2.2728994970738055
+   ],
+   "diff": -0.022222222222222223,
+   "diff_ci": [
+    -0.2,
+    0.17037037037037037
+   ],
+   "verdict": "OPEN"
+  }
+ },
+ "secondary": {
+  "ratio_of_ratios": {
+   "est": 0.5647862184756719,
+   "ci": [
+    0.33080870042136645,
+    0.9803648001101071
+   ]
+  },
+  "window_charged": {
+   "mov": {
+    "ratio": 1.3378328675604088,
+    "ratio_ci": [
+     0.8220316301649656,
+     2.2944914123834024
+    ]
+   },
+   "s0": {
+    "ratio": 2.0265296590378323,
+    "ratio_ci": [
+     1.6775442507907927,
+     2.4138015389186833
+    ]
+   }
+  }
+ },
+ "claim": {
+  "rule": "SIM-WIN licenses the success-margin claim against released TurboVLA (TV) only; OURS against TVX is descriptive",
+  "ours_over_tvx_ci": [
+   0.8692587581554599,
+   2.638300351123727
+  ],
+  "ours_over_tvx_ratio": 1.4502536776168478,
+  "ours_minus_tvx_success_pp": 2.0,
+  "ours_minus_tvx_success_ci_pp": [
+   -14.666666666666666,
+   20.0
+  ],
+  "tvx_interval_reaches_1": true,
+  "claim_scope": "no claim (verdict is not a WIN)"
+ },
+ "inputs": {
+  "units_json_sha256": "4a5c57bfb1318ad01a98b9d3f2baf8d9cbdd971384a15788a0e7c9f0e0758b15",
+  "config_json_sha256": "d7431ed23a8316c4977b40f0152ca8dc44456852677f7b7fd48ecb9c63c8161e",
+  "delay_files_sha256": {
+   "tv_pi_ms_rel.json": "3cc4216e5fddb3989cb7d3cb6922567d5391fa66b22029a254f00ad6d96fc614",
+   "tv_pi_ms.json": "df12b2cf5031adb811e343b0e016c3987de1cb343cfcd8f7724cb3c9dc4795bb"
+  },
+  "board_checkpoint": "rel"
+ },
+ "runtime": {
+  "OURS": [
+   {
+    "ckpt_sha256": "5735f2a9581d937d58fd7e0339225f77e9d89eacc3aeb58f6a95c8c10a1bed3f+226b36b83c65fea6ca2274338a4a69065f47dd12f292523ad5c0e9a9b65eb50c",
+    "device": "cuda:1",
+    "dtype": "torch.float32",
+    "gpu_name": "NVIDIA GeForce RTX 3090",
+    "gpu_uuid": "39bbebd8-a574-78ed-6d49-d8ea8a4d25f8",
+    "gpu_uuid_nvml": "GPU-39bbebd8-a574-78ed-6d49-d8ea8a4d25f8",
+    "server": "rt_eval_e43.py (in process)",
+    "stored_bytes": 48308680
+   },
+   {
+    "ckpt_sha256": "5735f2a9581d937d58fd7e0339225f77e9d89eacc3aeb58f6a95c8c10a1bed3f+226b36b83c65fea6ca2274338a4a69065f47dd12f292523ad5c0e9a9b65eb50c",
+    "device": "cuda:2",
+    "dtype": "torch.float32",
+    "gpu_name": "NVIDIA GeForce RTX 3090",
+    "gpu_uuid": "6b7254f5-0396-735c-4e47-82ef3abc6b7e",
+    "gpu_uuid_nvml": "GPU-6b7254f5-0396-735c-4e47-82ef3abc6b7e",
+    "server": "rt_eval_e43.py (in process)",
+    "stored_bytes": 48308680
+   },
+   {
+    "ckpt_sha256": "5735f2a9581d937d58fd7e0339225f77e9d89eacc3aeb58f6a95c8c10a1bed3f+226b36b83c65fea6ca2274338a4a69065f47dd12f292523ad5c0e9a9b65eb50c",
+    "device": "cuda:3",
+    "dtype": "torch.float32",
+    "gpu_name": "NVIDIA GeForce RTX 3090",
+    "gpu_uuid": "9a9f2772-daa4-b7ca-c445-d4f06c74fee6",
+    "gpu_uuid_nvml": "GPU-9a9f2772-daa4-b7ca-c445-d4f06c74fee6",
+    "server": "rt_eval_e43.py (in process)",
+    "stored_bytes": 48308680
+   }
+  ],
+  "TV": [
+   {
+    "ckpt_sha256": "d031ad7be05a2f5d04afb3194ed26b0cb46083685edee7a5e145078a37d26bab",
+    "device": "cuda:1",
+    "dtype": "torch.float32",
+    "gpu_name": "NVIDIA GeForce RTX 3090",
+    "gpu_uuid": "39bbebd8-a574-78ed-6d49-d8ea8a4d25f8",
+    "gpu_uuid_nvml": "GPU-39bbebd8-a574-78ed-6d49-d8ea8a4d25f8",
+    "server": "serve_tv43.py",
+    "stored_bytes": 864292956
+   },
+   {
+    "ckpt_sha256": "d031ad7be05a2f5d04afb3194ed26b0cb46083685edee7a5e145078a37d26bab",
+    "device": "cuda:2",
+    "dtype": "torch.float32",
+    "gpu_name": "NVIDIA GeForce RTX 3090",
+    "gpu_uuid": "6b7254f5-0396-735c-4e47-82ef3abc6b7e",
+    "gpu_uuid_nvml": "GPU-6b7254f5-0396-735c-4e47-82ef3abc6b7e",
+    "server": "serve_tv43.py",
+    "stored_bytes": 864292956
+   },
+   {
+    "ckpt_sha256": "d031ad7be05a2f5d04afb3194ed26b0cb46083685edee7a5e145078a37d26bab",
+    "device": "cuda:3",
+    "dtype": "torch.float32",
+    "gpu_name": "NVIDIA GeForce RTX 3090",
+    "gpu_uuid": "9a9f2772-daa4-b7ca-c445-d4f06c74fee6",
+    "gpu_uuid_nvml": "GPU-9a9f2772-daa4-b7ca-c445-d4f06c74fee6",
+    "server": "serve_tv43.py",
+    "stored_bytes": 864292956
+   }
+  ],
+  "TV0": [
+   {
+    "ckpt_sha256": "d031ad7be05a2f5d04afb3194ed26b0cb46083685edee7a5e145078a37d26bab",
+    "device": "cuda:1",
+    "dtype": "torch.float32",
+    "gpu_name": "NVIDIA GeForce RTX 3090",
+    "gpu_uuid": "39bbebd8-a574-78ed-6d49-d8ea8a4d25f8",
+    "gpu_uuid_nvml": "GPU-39bbebd8-a574-78ed-6d49-d8ea8a4d25f8",
+    "server": "serve_tv43.py",
+    "stored_bytes": 864292956
+   },
+   {
+    "ckpt_sha256": "d031ad7be05a2f5d04afb3194ed26b0cb46083685edee7a5e145078a37d26bab",
+    "device": "cuda:2",
+    "dtype": "torch.float32",
+    "gpu_name": "NVIDIA GeForce RTX 3090",
+    "gpu_uuid": "6b7254f5-0396-735c-4e47-82ef3abc6b7e",
+    "gpu_uuid_nvml": "GPU-6b7254f5-0396-735c-4e47-82ef3abc6b7e",
+    "server": "serve_tv43.py",
+    "stored_bytes": 864292956
+   },
+   {
+    "ckpt_sha256": "d031ad7be05a2f5d04afb3194ed26b0cb46083685edee7a5e145078a37d26bab",
+    "device": "cuda:3",
+    "dtype": "torch.float32",
+    "gpu_name": "NVIDIA GeForce RTX 3090",
+    "gpu_uuid": "9a9f2772-daa4-b7ca-c445-d4f06c74fee6",
+    "gpu_uuid_nvml": "GPU-9a9f2772-daa4-b7ca-c445-d4f06c74fee6",
+    "server": "serve_tv43.py",
+    "stored_bytes": 864292956
+   }
+  ],
+  "TV7": [
+   {
+    "ckpt_sha256": "d031ad7be05a2f5d04afb3194ed26b0cb46083685edee7a5e145078a37d26bab",
+    "device": "cuda:1",
+    "dtype": "torch.float32",
+    "gpu_name": "NVIDIA GeForce RTX 3090",
+    "gpu_uuid": "39bbebd8-a574-78ed-6d49-d8ea8a4d25f8",
+    "gpu_uuid_nvml": "GPU-39bbebd8-a574-78ed-6d49-d8ea8a4d25f8",
+    "server": "serve_tv43.py",
+    "stored_bytes": 864292956
+   },
+   {
+    "ckpt_sha256": "d031ad7be05a2f5d04afb3194ed26b0cb46083685edee7a5e145078a37d26bab",
+    "device": "cuda:2",
+    "dtype": "torch.float32",
+    "gpu_name": "NVIDIA GeForce RTX 3090",
+    "gpu_uuid": "6b7254f5-0396-735c-4e47-82ef3abc6b7e",
+    "gpu_uuid_nvml": "GPU-6b7254f5-0396-735c-4e47-82ef3abc6b7e",
+    "server": "serve_tv43.py",
+    "stored_bytes": 864292956
+   },
+   {
+    "ckpt_sha256": "d031ad7be05a2f5d04afb3194ed26b0cb46083685edee7a5e145078a37d26bab",
+    "device": "cuda:3",
+    "dtype": "torch.float32",
+    "gpu_name": "NVIDIA GeForce RTX 3090",
+    "gpu_uuid": "9a9f2772-daa4-b7ca-c445-d4f06c74fee6",
+    "gpu_uuid_nvml": "GPU-9a9f2772-daa4-b7ca-c445-d4f06c74fee6",
+    "server": "serve_tv43.py",
+    "stored_bytes": 864292956
+   }
+  ],
+  "TVX": [
+   {
+    "ckpt_sha256": "d031ad7be05a2f5d04afb3194ed26b0cb46083685edee7a5e145078a37d26bab+d07be44430278109edd802db08641e94ebfe7cd5e2809bc93d13cc31631e452f",
+    "device": "cuda:1",
+    "dtype": "torch.float32",
+    "gpu_name": "NVIDIA GeForce RTX 3090",
+    "gpu_uuid": "39bbebd8-a574-78ed-6d49-d8ea8a4d25f8",
+    "gpu_uuid_nvml": "GPU-39bbebd8-a574-78ed-6d49-d8ea8a4d25f8",
+    "server": "serve_tv43.py",
+    "stored_bytes": 864292956
+   },
+   {
+    "ckpt_sha256": "d031ad7be05a2f5d04afb3194ed26b0cb46083685edee7a5e145078a37d26bab+d07be44430278109edd802db08641e94ebfe7cd5e2809bc93d13cc31631e452f",
+    "device": "cuda:2",
+    "dtype": "torch.float32",
+    "gpu_name": "NVIDIA GeForce RTX 3090",
+    "gpu_uuid": "6b7254f5-0396-735c-4e47-82ef3abc6b7e",
+    "gpu_uuid_nvml": "GPU-6b7254f5-0396-735c-4e47-82ef3abc6b7e",
+    "server": "serve_tv43.py",
+    "stored_bytes": 864292956
+   },
+   {
+    "ckpt_sha256": "d031ad7be05a2f5d04afb3194ed26b0cb46083685edee7a5e145078a37d26bab+d07be44430278109edd802db08641e94ebfe7cd5e2809bc93d13cc31631e452f",
+    "device": "cuda:3",
+    "dtype": "torch.float32",
+    "gpu_name": "NVIDIA GeForce RTX 3090",
+    "gpu_uuid": "9a9f2772-daa4-b7ca-c445-d4f06c74fee6",
+    "gpu_uuid_nvml": "GPU-9a9f2772-daa4-b7ca-c445-d4f06c74fee6",
+    "server": "serve_tv43.py",
+    "stored_bytes": 864292956
+   }
+  ],
+  "PI0": [
+   {
+    "ckpt_sha256": "877b3ec1130548b69af7f8aeef3ec9d3fc7738040f0b9beb490857ec970997ae+a002c0df7f79c5b169c5a899ad151d4ea1bed246c7d82bd93ed1556558d517a9+a002c0df7f79c5b169c5a899ad151d4ea1bed246c7d82bd93ed1556558d517a9",
+    "device": "cuda:1",
+    "dtype": "torch.float32",
+    "gpu_name": "NVIDIA GeForce RTX 3090",
+    "gpu_uuid": "39bbebd8-a574-78ed-6d49-d8ea8a4d25f8",
+    "gpu_uuid_nvml": "GPU-39bbebd8-a574-78ed-6d49-d8ea8a4d25f8",
+    "server": "serve_pi05_43.py",
+    "stored_bytes": 8526250848
+   },
+   {
+    "ckpt_sha256": "877b3ec1130548b69af7f8aeef3ec9d3fc7738040f0b9beb490857ec970997ae+a002c0df7f79c5b169c5a899ad151d4ea1bed246c7d82bd93ed1556558d517a9+a002c0df7f79c5b169c5a899ad151d4ea1bed246c7d82bd93ed1556558d517a9",
+    "device": "cuda:2",
+    "dtype": "torch.float32",
+    "gpu_name": "NVIDIA GeForce RTX 3090",
+    "gpu_uuid": "6b7254f5-0396-735c-4e47-82ef3abc6b7e",
+    "gpu_uuid_nvml": "GPU-6b7254f5-0396-735c-4e47-82ef3abc6b7e",
+    "server": "serve_pi05_43.py",
+    "stored_bytes": 8526250848
+   },
+   {
+    "ckpt_sha256": "877b3ec1130548b69af7f8aeef3ec9d3fc7738040f0b9beb490857ec970997ae+a002c0df7f79c5b169c5a899ad151d4ea1bed246c7d82bd93ed1556558d517a9+a002c0df7f79c5b169c5a899ad151d4ea1bed246c7d82bd93ed1556558d517a9",
+    "device": "cuda:3",
+    "dtype": "torch.float32",
+    "gpu_name": "NVIDIA GeForce RTX 3090",
+    "gpu_uuid": "9a9f2772-daa4-b7ca-c445-d4f06c74fee6",
+    "gpu_uuid_nvml": "GPU-9a9f2772-daa4-b7ca-c445-d4f06c74fee6",
+    "server": "serve_pi05_43.py",
+    "stored_bytes": 8526250848
+   }
+  ]
+ },
+ "cells": {
+  "OURS | mov": {
+   "n": 150,
+   "ok": 113,
+   "robot_s": 3528.1,
+   "per_min": 1.9217142371247982,
+   "time_when_solved": 11.576106194690267,
+   "ok_by_task": {
+    "0": 9,
+    "1": 11,
+    "2": 15,
+    "3": 9,
+    "4": 10,
+    "5": 13,
+    "6": 12,
+    "7": 8,
+    "8": 12,
+    "9": 14
+   },
+   "per_min_by_task": {
+    "0": 1.17,
+    "1": 1.71,
+    "2": 4.47,
+    "3": 1.19,
+    "4": 1.51,
+    "5": 3.85,
+    "6": 2.75,
+    "7": 0.93,
+    "8": 1.59,
+    "9": 4.25
+   },
+   "first_grasp": 150,
+   "offset_cm": [
+    2.14,
+    5.82
+   ],
+   "failures": {
+    "lifted, never released on the plate": 1,
+    "released on the plate, did not stay 3 s": 36
+   },
+   "decisions": 9668,
+   "steps": {
+    "2": 1.0
+   },
+   "on_plate_10s_later": [
+    112,
+    113
+   ]
+  },
+  "TV | mov": {
+   "n": 150,
+   "ok": 112,
+   "robot_s": 4791.75,
+   "per_min": 1.4024103928627327,
+   "time_when_solved": 22.426339285714285,
+   "ok_by_task": {
+    "0": 13,
+    "1": 14,
+    "2": 14,
+    "3": 14,
+    "4": 11,
+    "5": 5,
+    "6": 11,
+    "7": 10,
+    "8": 10,
+    "9": 10
+   },
+   "per_min_by_task": {
+    "0": 2.07,
+    "1": 2.13,
+    "2": 2.77,
+    "3": 2.39,
+    "4": 1.25,
+    "5": 0.41,
+    "6": 1.36,
+    "7": 1.13,
+    "8": 1.04,
+    "9": 1.16
+   },
+   "first_grasp": 130,
+   "offset_cm": [
+    2.46,
+    5.61
+   ],
+   "failures": {
+    "bowl never lifted": 6,
+    "lifted, never released on the plate": 11,
+    "released on the plate, did not stay 3 s": 21
+   },
+   "decisions": 2795,
+   "steps": {
+    "24": 0.9027,
+    "25": 0.0973
+   },
+   "on_plate_10s_later": [
+    112,
+    112
+   ]
+  },
+  "TV0 | mov": {
+   "n": 150,
+   "ok": 112,
+   "robot_s": 3824.4500000000003,
+   "per_min": 1.7571154022146973,
+   "time_when_solved": 13.789732142857144,
+   "ok_by_task": {
+    "0": 13,
+    "1": 8,
+    "2": 14,
+    "3": 12,
+    "4": 12,
+    "5": 8,
+    "6": 11,
+    "7": 10,
+    "8": 9,
+    "9": 15
+   },
+   "per_min_by_task": {
+    "0": 2.69,
+    "1": 0.89,
+    "2": 3.7,
+    "3": 1.88,
+    "4": 2.31,
+    "5": 0.93,
+    "6": 1.74,
+    "7": 1.25,
+    "8": 1.09,
+    "9": 4.42
+   },
+   "first_grasp": 126,
+   "offset_cm": [
+    2.22,
+    5.23
+   ],
+   "failures": {
+    "bowl never lifted": 8,
+    "released on the plate, did not stay 3 s": 30
+   },
+   "decisions": 6978,
+   "steps": {
+    "0": 1.0
+   },
+   "on_plate_10s_later": [
+    112,
+    112
+   ]
+  },
+  "TV7 | mov": {
+   "n": 150,
+   "ok": 100,
+   "robot_s": 4925.35,
+   "per_min": 1.2181875399717785,
+   "time_when_solved": 19.253499999999995,
+   "ok_by_task": {
+    "0": 10,
+    "1": 10,
+    "2": 13,
+    "3": 11,
+    "4": 12,
+    "5": 2,
+    "6": 11,
+    "7": 10,
+    "8": 8,
+    "9": 13
+   },
+   "per_min_by_task": {
+    "0": 1.29,
+    "1": 1.21,
+    "2": 2.05,
+    "3": 1.46,
+    "4": 1.93,
+    "5": 0.15,
+    "6": 1.54,
+    "7": 1.18,
+    "8": 0.81,
+    "9": 1.85
+   },
+   "first_grasp": 126,
+   "offset_cm": [
+    2.44,
+    5.37
+   ],
+   "failures": {
+    "bowl never lifted": 11,
+    "lifted, never released on the plate": 4,
+    "released on the plate, did not stay 3 s": 35
+   },
+   "decisions": 5501,
+   "steps": {
+    "7": 1.0
+   },
+   "on_plate_10s_later": [
+    99,
+    100
+   ]
+  },
+  "TVX | mov": {
+   "n": 150,
+   "ok": 110,
+   "robot_s": 4980.8,
+   "per_min": 1.3250883392226147,
+   "time_when_solved": 23.461818181818185,
+   "ok_by_task": {
+    "0": 10,
+    "1": 13,
+    "2": 14,
+    "3": 12,
+    "4": 10,
+    "5": 4,
+    "6": 12,
+    "7": 10,
+    "8": 15,
+    "9": 10
+   },
+   "per_min_by_task": {
+    "0": 1.19,
+    "1": 1.79,
+    "2": 2.15,
+    "3": 1.68,
+    "4": 1.07,
+    "5": 0.32,
+    "6": 1.45,
+    "7": 1.05,
+    "8": 2.89,
+    "9": 1.13
+   },
+   "first_grasp": 144,
+   "offset_cm": [
+    2.49,
+    5.57
+   ],
+   "failures": {
+    "bowl never lifted": 4,
+    "lifted, never released on the plate": 6,
+    "released on the plate, did not stay 3 s": 30
+   },
+   "decisions": 2886,
+   "steps": {
+    "24": 0.7266,
+    "25": 0.2658,
+    "26": 0.001,
+    "27": 0.0028,
+    "29": 0.001,
+    "30": 0.0003,
+    "31": 0.0024
+   },
+   "on_plate_10s_later": [
+    109,
+    110
+   ]
+  },
+  "PI0 | mov": {
+   "n": 150,
+   "ok": 132,
+   "robot_s": 2229.25,
+   "per_min": 3.5527643826399014,
+   "time_when_solved": 8.706439393939394,
+   "ok_by_task": {
+    "0": 10,
+    "1": 12,
+    "2": 15,
+    "3": 13,
+    "4": 12,
+    "5": 13,
+    "6": 15,
+    "7": 13,
+    "8": 14,
+    "9": 15
+   },
+   "per_min_by_task": {
+    "0": 1.46,
+    "1": 2.59,
+    "2": 8.49,
+    "3": 3.89,
+    "4": 2.59,
+    "5": 3.96,
+    "6": 6.88,
+    "7": 3.1,
+    "8": 3.25,
+    "9": 7.66
+   },
+   "first_grasp": 146,
+   "offset_cm": [
+    2.23,
+    4.86
+   ],
+   "failures": {
+    "bowl never lifted": 2,
+    "lifted, never released on the plate": 1,
+    "released on the plate, did not stay 3 s": 15
+   },
+   "decisions": 6554,
+   "steps": {
+    "3": 1.0
+   },
+   "on_plate_10s_later": [
+    132,
+    132
+   ]
+  },
+  "OURS | s0": {
+   "n": 50,
+   "ok": 50,
+   "robot_s": 385.25,
+   "per_min": 7.787151200519143,
+   "time_when_solved": 7.705,
+   "ok_by_task": {
+    "0": 5,
+    "1": 5,
+    "2": 5,
+    "3": 5,
+    "4": 5,
+    "5": 5,
+    "6": 5,
+    "7": 5,
+    "8": 5,
+    "9": 5
+   },
+   "per_min_by_task": {
+    "0": 6.32,
+    "1": 7.78,
+    "2": 8.71,
+    "3": 10.64,
+    "4": 8.73,
+    "5": 10.87,
+    "6": 10.89,
+    "7": 8.7,
+    "8": 3.89,
+    "9": 8.46
+   },
+   "first_grasp": 50,
+   "offset_cm": [
+    1.22,
+    2.2
+   ],
+   "failures": {},
+   "decisions": 1345,
+   "steps": {
+    "2": 1.0
+   },
+   "on_plate_10s_later": [
+    0,
+    0
+   ]
+  },
+  "TV | s0": {
+   "n": 50,
+   "ok": 50,
+   "robot_s": 934.7000000000002,
+   "per_min": 3.2095859634107193,
+   "time_when_solved": 18.694000000000003,
+   "ok_by_task": {
+    "0": 5,
+    "1": 5,
+    "2": 5,
+    "3": 5,
+    "4": 5,
+    "5": 5,
+    "6": 5,
+    "7": 5,
+    "8": 5,
+    "9": 5
+   },
+   "per_min_by_task": {
+    "0": 3.85,
+    "1": 3.38,
+    "2": 3.11,
+    "3": 3.89,
+    "4": 2.77,
+    "5": 2.94,
+    "6": 3.14,
+    "7": 3.18,
+    "8": 3.06,
+    "9": 3.12
+   },
+   "first_grasp": 44,
+   "offset_cm": [
+    1.58,
+    2.87
+   ],
+   "failures": {},
+   "decisions": 580,
+   "steps": {
+    "24": 0.9138,
+    "25": 0.0862
+   },
+   "on_plate_10s_later": [
+    0,
+    0
+   ]
+  },
+  "TV0 | s0": {
+   "n": 50,
+   "ok": 47,
+   "robot_s": 640.6000000000001,
+   "per_min": 4.402123009678426,
+   "time_when_solved": 9.8,
+   "ok_by_task": {
+    "0": 5,
+    "1": 5,
+    "2": 5,
+    "3": 5,
+    "4": 5,
+    "5": 2,
+    "6": 5,
+    "7": 5,
+    "8": 5,
+    "9": 5
+   },
+   "per_min_by_task": {
+    "0": 4.58,
+    "1": 9.69,
+    "2": 4.75,
+    "3": 7.49,
+    "4": 8.36,
+    "5": 0.59,
+    "6": 7.76,
+    "7": 4.61,
+    "8": 5.3,
+    "9": 7.43
+   },
+   "first_grasp": 41,
+   "offset_cm": [
+    1.18,
+    3.02
+   ],
+   "failures": {
+    "bowl never lifted": 2,
+    "released on the plate, did not stay 3 s": 1
+   },
+   "decisions": 1322,
+   "steps": {
+    "0": 1.0
+   },
+   "on_plate_10s_later": [
+    0,
+    0
+   ]
+  },
+  "TV7 | s0": {
+   "n": 50,
+   "ok": 46,
+   "robot_s": 902.9499999999999,
+   "per_min": 3.05664765490891,
+   "time_when_solved": 14.411956521739128,
+   "ok_by_task": {
+    "0": 5,
+    "1": 4,
+    "2": 5,
+    "3": 4,
+    "4": 5,
+    "5": 4,
+    "6": 5,
+    "7": 4,
+    "8": 5,
+    "9": 5
+   },
+   "per_min_by_task": {
+    "0": 5.08,
+    "1": 1.31,
+    "2": 5.68,
+    "3": 2.64,
+    "4": 5.18,
+    "5": 1.72,
+    "6": 4.14,
+    "7": 2.42,
+    "8": 5.3,
+    "9": 3.27
+   },
+   "first_grasp": 45,
+   "offset_cm": [
+    1.34,
+    2.18
+   ],
+   "failures": {
+    "lifted, never released on the plate": 1,
+    "released on the plate, did not stay 3 s": 3
+   },
+   "decisions": 1101,
+   "steps": {
+    "7": 1.0
+   },
+   "on_plate_10s_later": [
+    0,
+    0
+   ]
+  },
+  "TVX | s0": {
+   "n": 50,
+   "ok": 48,
+   "robot_s": 964.35,
+   "per_min": 2.9864675688287448,
+   "time_when_solved": 17.590625000000003,
+   "ok_by_task": {
+    "0": 5,
+    "1": 5,
+    "2": 5,
+    "3": 5,
+    "4": 5,
+    "5": 4,
+    "6": 5,
+    "7": 4,
+    "8": 5,
+    "9": 5
+   },
+   "per_min_by_task": {
+    "0": 4.17,
+    "1": 3.16,
+    "2": 3.02,
+    "3": 4.04,
+    "4": 2.95,
+    "5": 2.01,
+    "6": 3.25,
+    "7": 1.79,
+    "8": 3.73,
+    "9": 3.14
+   },
+   "first_grasp": 48,
+   "offset_cm": [
+    1.34,
+    2.33
+   ],
+   "failures": {
+    "bowl never lifted": 1,
+    "released on the plate, did not stay 3 s": 1
+   },
+   "decisions": 585,
+   "steps": {
+    "24": 0.6957,
+    "25": 0.2889,
+    "26": 0.0034,
+    "27": 0.0051,
+    "29": 0.0017,
+    "30": 0.0017,
+    "31": 0.0034
+   },
+   "on_plate_10s_later": [
+    0,
+    0
+   ]
+  },
+  "PI0 | s0": {
+   "n": 50,
+   "ok": 50,
+   "robot_s": 388.90000000000003,
+   "per_min": 7.7140653124196445,
+   "time_when_solved": 7.7780000000000005,
+   "ok_by_task": {
+    "0": 5,
+    "1": 5,
+    "2": 5,
+    "3": 5,
+    "4": 5,
+    "5": 5,
+    "6": 5,
+    "7": 5,
+    "8": 5,
+    "9": 5
+   },
+   "per_min_by_task": {
+    "0": 4.61,
+    "1": 5.3,
+    "2": 9.52,
+    "3": 6.8,
+    "4": 8.77,
+    "5": 12.24,
+    "6": 10.58,
+    "7": 7.64,
+    "8": 8.63,
+    "9": 9.8
+   },
+   "first_grasp": 49,
+   "offset_cm": [
+    1.12,
+    2.5
+   ],
+   "failures": {},
+   "decisions": 1342,
+   "steps": {
+    "3": 1.0
+   },
+   "on_plate_10s_later": [
+    0,
+    0
+   ]
+  }
+ },
+ "decision_ms": {
+  "OURS | mov": {
+   "dec_ms": [
+    42.2,
+    54.5,
+    536.7
+   ]
+  },
+  "OURS | s0": {
+   "dec_ms": [
+    42.1,
+    55.3,
+    487.6
+   ]
+  },
+  "TV | mov": {
+   "dec_ms": [
+    64.2,
+    119.6,
+    1010.9
+   ],
+   "rtt_ms": [
+    71.2,
+    144.3,
+    1015.5
+   ],
+   "gap_ms": [
+    1305.2,
+    2138.3,
+    3521.6
+   ]
+  },
+  "TV | s0": {
+   "dec_ms": [
+    81.4,
+    150.5,
+    195.6
+   ],
+   "rtt_ms": [
+    95.6,
+    182.5,
+    388.2
+   ],
+   "gap_ms": [
+    1832.5,
+    2503.5,
+    3410.4
+   ]
+  },
+  "PI0 | mov": {
+   "dec_ms": [
+    150.5,
+    189.0,
+    574.5
+   ],
+   "rtt_ms": [
+    398.0,
+    1057.1,
+    1541.7
+   ],
+   "gap_ms": [
+    801.2,
+    1410.6,
+    1968.2
+   ]
+  },
+  "PI0 | s0": {
+   "dec_ms": [
+    167.5,
+    208.1,
+    279.8
+   ],
+   "rtt_ms": [
+    202.7,
+    410.0,
+    675.7
+   ],
+   "gap_ms": [
+    483.9,
+    707.0,
+    982.8
+   ]
+  }
+ },
+ "pairing": {
+  "units": 200,
+  "start_differs": 3,
+  "path_differs": 0
+ },
+ "board_logs": null,
+ "bootstrap": {
+  "n": 20000,
+  "seed": 20261218
+ },
+ "panel": {
+  "mov": {
+   "0": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "1": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "2": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    7,
+    19,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "3": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "4": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "5": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "6": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "7": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "8": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    2,
+    3,
+    4,
+    5,
+    7
+   ],
+   "9": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  "s0": {
+   "0": [
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "1": [
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "2": [
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "3": [
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "4": [
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "5": [
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "6": [
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "7": [
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "8": [
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "9": [
+    10,
+    11,
+    12,
+    13,
+    14
+   ]
+  }
+ }
+}

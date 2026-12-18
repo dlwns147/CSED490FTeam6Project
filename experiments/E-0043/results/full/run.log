@@ -1,0 +1,9 @@
+START 1797612053 gpus 1,2,3 k 7
+servers ready 9
+done 1 of 2 OURS_mov_t9_i2.json 104 s gpu 2 at 104
+done 2 of 2 OURS_mov_t7_i10.json 153 s gpu 1 at 153
+wall 153 s 2 jobs
+stopped
+STAGE cont 20 of 20 wall 289 s
+stopped
+EXIT 0 1797612610

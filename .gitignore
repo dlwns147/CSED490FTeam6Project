@@ -67,3 +67,6 @@ process/calls_ended.txt
 process/last_wake.txt
 experiments/E-0039/results/raw/
 experiments/E-0040/results/raw/
+experiments/E-0043/results/raw/
+experiments/E-0043/calls/audit_*/experiment/results/raw/
+experiments/E-0043/calls/audit_*/**/raw/
