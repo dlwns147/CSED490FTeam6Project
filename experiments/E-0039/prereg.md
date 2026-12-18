@@ -23,6 +23,12 @@
 - Actions: WIN -> the on-board speed case is causal on this panel: take it to the board (own prereg). KILL -> drop the speed argument for moving targets; the next project-track question is perception or training of moving targets, for TV and our head alike. INCONCLUSIVE -> report per policy, no larger rerun.
 - Scope: the target moves until it is touched (E-0038 limit; G-10 not met).
 
+- Revision after review_1 (2026-12-18, before any data; overrides conflicting lines above). All four issues accepted:
+  (1) Decision arms differ by the hold only: `--mode sync --d 1` (fast) against `--mode sync --d 24` (pause), for OURS and for TV, each with its own executed horizon. OURS async (the deployed E-0038 mode) is a reported reference, moving and at speed 0: 10 cells in all.
+  (2) First-grasp attempt: starts when the gripper is commanded closed for 3 consecutive steps; succeeds if the target bowl then rises >= 3 cm with two-finger contact before 3 consecutive open steps. Everything else, including no attempt within 60 s, is a failure; there is no time window. Known answer: on the E-0038 traces this label gives an OURS - TV motion effect of about +12 pp (the +29 pp quoted above came from the audit's 4 s window and is withdrawn as a basis).
+  (3) Two-sided 95% intervals; the margin is 17 pp, half of TV's own 33 pp first-grasp loss to motion.
+  (4) Rule, per policy P, with M_P = moving G(fast) - G(pause). TIMING: A_P and M_P lower bounds > 0 and the A_P estimate stays >= +5 pp after dropping its most influential task. NOT-TIMING: not TIMING, and the upper bounds of A_P and M_P both < +17 pp. Else OPEN. Experiment, in this order: WIN if both are TIMING; KILL if TV is NOT-TIMING and OURS is not TIMING; else INCONCLUSIVE, reported per policy. The 10% artefact gate and its sensitivity rule stay. rule_win and rule_kill are written 0/1 for OURS and 0 for TV.
+
 ```predictions
 - {role: win, metric: rule_win, group: OURS, vs: TV, direction: above, threshold: 0.5}
 - {role: kill, metric: rule_kill, group: OURS, vs: TV, direction: above, threshold: 0.5}
