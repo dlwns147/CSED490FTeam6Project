@@ -1,4 +1,4 @@
-status: superseded     # 2026-12-18: base jsons and code lost (login2 unreachable, gs09 work dir gone); panel invalid by G-10; head N evaluated in E-0038
+status: superseded     # 2026-12-18: code and result jsons not in git, only on gsai-login-2 (unreachable); gs09 work dir missing; panel invalid by G-10; head N evaluated in E-0038
 
 # Report E-0035
 <!-- Created at the start of the executor call and updated at every milestone; the PI reads only this page. -->
@@ -81,4 +81,4 @@ Deleted: gs09 turbo_ft/dagger_dyn35_smoke and ckpt/t2_E35_smoke.pt (smoke leftov
 - Cleanup: removed the partial-copy scratch (results/rawbase_partial, breakdown_partial.md). Left on purpose: gs09 work/E-0035 (running lanes), basefull locks, turbo_ft sets and N checkpoint (audit / D-019 cleanup after the verdict).
 
 ## Close (PI, 2026-12-18)
-- No verdict. The registered base arm was never complete (14/30 jsons), the code and all result jsons lived only on gsai-login-2 (unreachable) and gs09 work/E-0035 (gone after the 12-18 container restart). The F3 v10 panel itself stops moving after release (G-10), so its estimand no longer answers D2. Trained head ckpt/t2_ours_E35_N.pt and turbo_ft/dagger_dyn35 survive on gs09 and N is an arm of E-0038 (secondary N - OURS).
+- No verdict. The registered base arm was never complete (14/30 jsons), the code and all result jsons lived only on gsai-login-2 (unreachable) and gs09 work/E-0035 (missing when first checked on 12-18, before any restart; cause unknown). When login2 is back: commit code/ and results/ from there. The F3 v10 panel itself stops moving after release (G-10), so its estimand no longer answers D2. Trained head ckpt/t2_ours_E35_N.pt and turbo_ft/dagger_dyn35 survive on gs09 and N is an arm of E-0038 (secondary N - OURS).
