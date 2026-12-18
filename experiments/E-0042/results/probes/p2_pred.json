@@ -1,0 +1,5649 @@
+{
+ "convention": "d = lift_nominal(project_moved(X), z=X_z) - X, horizontal; pixel coordinates as mjr_readPixels (row from bottom)",
+ "pred": [
+  {
+   "X": [
+    -0.09381554624133535,
+    -0.15042038680035066,
+    0.4751698094694409
+   ],
+   "cell": 685,
+   "clean_arm": "CC",
+   "d_norm": 0.21151318916763606,
+   "d_xy": [
+    0.20647188440076408,
+    0.04590414081389295
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "PP",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "full",
+   "pix_moved": [
+    80.19526108891093,
+    59.25942779325139
+   ],
+   "pix_nominal": [
+    73.36924083199307,
+    113.07185792625637
+   ],
+   "ray_gap_moved": -0.038437788116615024,
+   "ray_gap_nominal": -0.038437788116615024,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a0",
+   "task": "soup+tomato",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    -0.09381554624133535,
+    -0.15042038680035066,
+    0.4751698094694409
+   ],
+   "cell": 685,
+   "clean_arm": "CP",
+   "d_norm": 0.21151318916763606,
+   "d_xy": [
+    0.20647188440076408,
+    0.04590414081389295
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "PP",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "far1",
+   "pix_moved": [
+    80.19526108891093,
+    59.25942779325139
+   ],
+   "pix_nominal": [
+    73.36924083199307,
+    113.07185792625637
+   ],
+   "ray_gap_moved": -0.038437788116615024,
+   "ray_gap_nominal": -0.038437788116615024,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a0",
+   "task": "soup+tomato",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    -0.09381554624133535,
+    -0.15042038680035066,
+    0.4751698094694409
+   ],
+   "cell": 685,
+   "clean_arm": "CC",
+   "d_norm": 0.21151318916763606,
+   "d_xy": [
+    0.20647188440076408,
+    0.04590414081389295
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "PC",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "far2",
+   "pix_moved": [
+    80.19526108891093,
+    59.25942779325139
+   ],
+   "pix_nominal": [
+    73.36924083199307,
+    113.07185792625637
+   ],
+   "ray_gap_moved": -0.038437788116615024,
+   "ray_gap_nominal": -0.038437788116615024,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a0",
+   "task": "soup+tomato",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    -0.09381562970141931,
+    -0.1504205696475321,
+    0.4751702612163866
+   ],
+   "cell": 685,
+   "clean_arm": "CC",
+   "d_norm": 0.2115132551048798,
+   "d_xy": [
+    0.20647193820948334,
+    0.045904202608053904
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "CP",
+   "near_clean": 1,
+   "near_moved": 1,
+   "pair": "near2",
+   "pix_moved": [
+    80.19519059778776,
+    59.259588589875776
+   ],
+   "pix_nominal": [
+    73.36916363392908,
+    113.0720102582341
+   ],
+   "ray_gap_moved": -0.17765585460608158,
+   "ray_gap_nominal": -0.17765585460608158,
+   "state_check_m": null,
+   "t_d": 17,
+   "target": "a0",
+   "task": "soup+tomato",
+   "vis_checked": true,
+   "visible_moved": false,
+   "visible_nominal": false
+  },
+  {
+   "X": [
+    -0.09381562970142027,
+    -0.1504205696475321,
+    0.4751702612163866
+   ],
+   "cell": 685,
+   "clean_arm": "PC",
+   "d_norm": 0.21151325510488003,
+   "d_xy": [
+    0.20647193820948356,
+    0.04590420260805392
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "PP",
+   "near_clean": 1,
+   "near_moved": 1,
+   "pair": "near1",
+   "pix_moved": [
+    80.19519059778781,
+    59.25958858987599
+   ],
+   "pix_nominal": [
+    73.36916363392913,
+    113.0720102582343
+   ],
+   "ray_gap_moved": -0.17765585460608047,
+   "ray_gap_nominal": -0.17765585460608047,
+   "state_check_m": null,
+   "t_d": 30,
+   "target": "a0",
+   "task": "soup+tomato",
+   "vis_checked": true,
+   "visible_moved": false,
+   "visible_nominal": false
+  },
+  {
+   "X": [
+    -0.10207028620113695,
+    0.043142850362217156,
+    0.4751692784892429
+   ],
+   "cell": 685,
+   "clean_arm": "CC",
+   "d_norm": 0.21497100714665224,
+   "d_xy": [
+    0.2147832672017414,
+    0.008982318397350003
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "PP",
+   "near_clean": 1,
+   "near_moved": 1,
+   "pair": "full",
+   "pix_moved": [
+    151.8432441634717,
+    59.24065702487745
+   ],
+   "pix_nominal": [
+    143.5409585310923,
+    114.76606518978066
+   ],
+   "ray_gap_moved": -0.03987905641916023,
+   "ray_gap_nominal": -0.03987905641916023,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a1",
+   "task": "soup+tomato",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    -0.10207028620113695,
+    0.043142850362217156,
+    0.4751692784892429
+   ],
+   "cell": 685,
+   "clean_arm": "PC",
+   "d_norm": 0.21497100714665224,
+   "d_xy": [
+    0.2147832672017414,
+    0.008982318397350003
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "PP",
+   "near_clean": 1,
+   "near_moved": 1,
+   "pair": "near1",
+   "pix_moved": [
+    151.8432441634717,
+    59.24065702487745
+   ],
+   "pix_nominal": [
+    143.5409585310923,
+    114.76606518978066
+   ],
+   "ray_gap_moved": -0.03987905641916023,
+   "ray_gap_nominal": -0.03987905641916023,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a1",
+   "task": "soup+tomato",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    -0.10207028620113695,
+    0.043142850362217156,
+    0.4751692784892429
+   ],
+   "cell": 685,
+   "clean_arm": "CC",
+   "d_norm": 0.21497100714665224,
+   "d_xy": [
+    0.2147832672017414,
+    0.008982318397350003
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "CP",
+   "near_clean": 1,
+   "near_moved": 1,
+   "pair": "near2",
+   "pix_moved": [
+    151.8432441634717,
+    59.24065702487745
+   ],
+   "pix_nominal": [
+    143.5409585310923,
+    114.76606518978066
+   ],
+   "ray_gap_moved": -0.03987905641916023,
+   "ray_gap_nominal": -0.03987905641916023,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a1",
+   "task": "soup+tomato",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    -0.10207028620113592,
+    0.043142850362217156,
+    0.4751692784892429
+   ],
+   "cell": 685,
+   "clean_arm": "CC",
+   "d_norm": 0.2149710071466519,
+   "d_xy": [
+    0.21478326720174104,
+    0.008982318397350024
+   ],
+   "init": 1,
+   "moved_arm": "PC",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "far2",
+   "pix_moved": [
+    151.84324416347172,
+    59.24065702487724
+   ],
+   "pix_nominal": [
+    143.5409585310923,
+    114.76606518978046
+   ],
+   "state_check_m": null,
+   "t_d": 15,
+   "target": "a1",
+   "task": "soup+tomato",
+   "vis_checked": false
+  },
+  {
+   "X": [
+    -0.10207028620113413,
+    0.043142850362217156,
+    0.4751692784892429
+   ],
+   "cell": 685,
+   "clean_arm": "CP",
+   "d_norm": 0.21497100714665124,
+   "d_xy": [
+    0.2147832672017404,
+    0.008982318397350003
+   ],
+   "init": 1,
+   "moved_arm": "PP",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "far1",
+   "pix_moved": [
+    151.84324416347175,
+    59.24065702487685
+   ],
+   "pix_nominal": [
+    143.54095853109231,
+    114.76606518978011
+   ],
+   "state_check_m": null,
+   "t_d": 41,
+   "target": "a1",
+   "task": "soup+tomato",
+   "vis_checked": false
+  },
+  {
+   "X": [
+    -0.1906882818152697,
+    0.19961800117907696,
+    0.905
+   ],
+   "cell": 736,
+   "clean_arm": "CC",
+   "d_norm": 0.07118875950168062,
+   "d_xy": [
+    0.057680237419114266,
+    -0.04172325119957376
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "PP",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "full",
+   "pix_moved": [
+    174.07179581093942,
+    113.01740769257871
+   ],
+   "pix_nominal": [
+    183.87860746998174,
+    123.77190617493626
+   ],
+   "ray_gap_moved": -0.051017356957271165,
+   "ray_gap_nominal": -0.05080523040556151,
+   "state_check_m": null,
+   "t_d": 0,
+   "target": "f0",
+   "task": "stove+moka",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    -0.1906882818152697,
+    0.19961800117907696,
+    0.905
+   ],
+   "cell": 736,
+   "clean_arm": "CP",
+   "d_norm": 0.07118875950168062,
+   "d_xy": [
+    0.057680237419114266,
+    -0.04172325119957376
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "PP",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "far1",
+   "pix_moved": [
+    174.07179581093942,
+    113.01740769257871
+   ],
+   "pix_nominal": [
+    183.87860746998174,
+    123.77190617493626
+   ],
+   "ray_gap_moved": -0.051017356957271165,
+   "ray_gap_nominal": -0.05080523040556151,
+   "state_check_m": null,
+   "t_d": 0,
+   "target": "f0",
+   "task": "stove+moka",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    -0.1906882818152697,
+    0.19961800117907696,
+    0.905
+   ],
+   "cell": 736,
+   "clean_arm": "CC",
+   "d_norm": 0.07118875950168062,
+   "d_xy": [
+    0.057680237419114266,
+    -0.04172325119957376
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "PC",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "far2",
+   "pix_moved": [
+    174.07179581093942,
+    113.01740769257871
+   ],
+   "pix_nominal": [
+    183.87860746998174,
+    123.77190617493626
+   ],
+   "ray_gap_moved": -0.051017356957271165,
+   "ray_gap_nominal": -0.05080523040556151,
+   "state_check_m": null,
+   "t_d": 0,
+   "target": "f0",
+   "task": "stove+moka",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    -0.1906882818152697,
+    0.19961800117907696,
+    0.905
+   ],
+   "cell": 736,
+   "clean_arm": "CC",
+   "d_norm": 0.07118875950168062,
+   "d_xy": [
+    0.057680237419114266,
+    -0.04172325119957376
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "CP",
+   "near_clean": 1,
+   "near_moved": 1,
+   "pair": "near2",
+   "pix_moved": [
+    174.07179581093942,
+    113.01740769257871
+   ],
+   "pix_nominal": [
+    183.87860746998174,
+    123.77190617493626
+   ],
+   "ray_gap_moved": -0.051017356957271165,
+   "ray_gap_nominal": -0.05080523040556151,
+   "state_check_m": null,
+   "t_d": 14,
+   "target": "f0",
+   "task": "stove+moka",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    -0.1906882818152697,
+    0.19961800117907696,
+    0.905
+   ],
+   "cell": 736,
+   "clean_arm": "PC",
+   "d_norm": 0.07118875950168062,
+   "d_xy": [
+    0.057680237419114266,
+    -0.04172325119957376
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "PP",
+   "near_clean": 1,
+   "near_moved": 1,
+   "pair": "near1",
+   "pix_moved": [
+    174.07179581093942,
+    113.01740769257871
+   ],
+   "pix_nominal": [
+    183.87860746998174,
+    123.77190617493626
+   ],
+   "ray_gap_moved": -0.051017356957271165,
+   "ray_gap_nominal": -0.05080523040556151,
+   "state_check_m": null,
+   "t_d": 16,
+   "target": "f0",
+   "task": "stove+moka",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    -0.20253652033431263,
+    0.19818256411058158,
+    0.905
+   ],
+   "cell": 736,
+   "clean_arm": "CC",
+   "d_norm": 0.07303911447399036,
+   "d_xy": [
+    0.06015670261304745,
+    -0.04142322263984344
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "PP",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "full",
+   "pix_moved": [
+    173.427769321788,
+    114.82635954784762
+   ],
+   "pix_nominal": [
+    183.01742598463287,
+    125.87367180459047
+   ],
+   "ray_gap_moved": -0.05097234972242082,
+   "ray_gap_nominal": -0.05076105523034169,
+   "state_check_m": null,
+   "t_d": 0,
+   "target": "f0",
+   "task": "stove+moka",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    -0.20253652033431263,
+    0.19818256411058158,
+    0.905
+   ],
+   "cell": 736,
+   "clean_arm": "CP",
+   "d_norm": 0.07303911447399036,
+   "d_xy": [
+    0.06015670261304745,
+    -0.04142322263984344
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "PP",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "far1",
+   "pix_moved": [
+    173.427769321788,
+    114.82635954784762
+   ],
+   "pix_nominal": [
+    183.01742598463287,
+    125.87367180459047
+   ],
+   "ray_gap_moved": -0.05097234972242082,
+   "ray_gap_nominal": -0.05076105523034169,
+   "state_check_m": null,
+   "t_d": 0,
+   "target": "f0",
+   "task": "stove+moka",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    -0.20253652033431263,
+    0.19818256411058158,
+    0.905
+   ],
+   "cell": 736,
+   "clean_arm": "CC",
+   "d_norm": 0.07303911447399036,
+   "d_xy": [
+    0.06015670261304745,
+    -0.04142322263984344
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "PC",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "far2",
+   "pix_moved": [
+    173.427769321788,
+    114.82635954784762
+   ],
+   "pix_nominal": [
+    183.01742598463287,
+    125.87367180459047
+   ],
+   "ray_gap_moved": -0.05097234972242082,
+   "ray_gap_nominal": -0.05076105523034169,
+   "state_check_m": null,
+   "t_d": 0,
+   "target": "f0",
+   "task": "stove+moka",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    -0.20253652033431263,
+    0.19818256411058158,
+    0.905
+   ],
+   "cell": 736,
+   "clean_arm": "PC",
+   "d_norm": 0.07303911447399036,
+   "d_xy": [
+    0.06015670261304745,
+    -0.04142322263984344
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "PP",
+   "near_clean": 1,
+   "near_moved": 1,
+   "pair": "near1",
+   "pix_moved": [
+    173.427769321788,
+    114.82635954784762
+   ],
+   "pix_nominal": [
+    183.01742598463287,
+    125.87367180459047
+   ],
+   "ray_gap_moved": -0.05097234972242082,
+   "ray_gap_nominal": -0.05076105523034169,
+   "state_check_m": null,
+   "t_d": 19,
+   "target": "f0",
+   "task": "stove+moka",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    -0.20253652033431263,
+    0.19818256411058158,
+    0.905
+   ],
+   "cell": 736,
+   "clean_arm": "CC",
+   "d_norm": 0.07303911447399036,
+   "d_xy": [
+    0.06015670261304745,
+    -0.04142322263984344
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "CP",
+   "near_clean": 1,
+   "near_moved": 1,
+   "pair": "near2",
+   "pix_moved": [
+    173.427769321788,
+    114.82635954784762
+   ],
+   "pix_nominal": [
+    183.01742598463287,
+    125.87367180459047
+   ],
+   "ray_gap_moved": -0.05097234972242082,
+   "ray_gap_nominal": -0.05076105523034169,
+   "state_check_m": null,
+   "t_d": 19,
+   "target": "f0",
+   "task": "stove+moka",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    -0.1906882818152697,
+    0.19961800117907696,
+    0.905
+   ],
+   "cell": 744,
+   "clean_arm": "CC",
+   "d_norm": 0.10958708518066951,
+   "d_xy": [
+    -0.03643482284096328,
+    0.10335295314088966
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "PP",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "full",
+   "pix_moved": [
+    210.68693520815782,
+    130.12592116160155
+   ],
+   "pix_nominal": [
+    183.87860746998174,
+    123.77190617493626
+   ],
+   "ray_gap_moved": -0.05080523040556151,
+   "ray_gap_nominal": -0.05080523040556151,
+   "state_check_m": null,
+   "t_d": 0,
+   "target": "f0",
+   "task": "stove+moka",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    -0.1906882818152697,
+    0.19961800117907696,
+    0.905
+   ],
+   "cell": 744,
+   "clean_arm": "CP",
+   "d_norm": 0.10958708518066951,
+   "d_xy": [
+    -0.03643482284096328,
+    0.10335295314088966
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "PP",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "far1",
+   "pix_moved": [
+    210.68693520815782,
+    130.12592116160155
+   ],
+   "pix_nominal": [
+    183.87860746998174,
+    123.77190617493626
+   ],
+   "ray_gap_moved": -0.05080523040556151,
+   "ray_gap_nominal": -0.05080523040556151,
+   "state_check_m": null,
+   "t_d": 0,
+   "target": "f0",
+   "task": "stove+moka",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    -0.1906882818152697,
+    0.19961800117907696,
+    0.905
+   ],
+   "cell": 744,
+   "clean_arm": "CC",
+   "d_norm": 0.10958708518066951,
+   "d_xy": [
+    -0.03643482284096328,
+    0.10335295314088966
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "PC",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "far2",
+   "pix_moved": [
+    210.68693520815782,
+    130.12592116160155
+   ],
+   "pix_nominal": [
+    183.87860746998174,
+    123.77190617493626
+   ],
+   "ray_gap_moved": -0.05080523040556151,
+   "ray_gap_nominal": -0.05080523040556151,
+   "state_check_m": null,
+   "t_d": 0,
+   "target": "f0",
+   "task": "stove+moka",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    -0.1906882818152697,
+    0.19961800117907696,
+    0.905
+   ],
+   "cell": 744,
+   "clean_arm": "CC",
+   "d_norm": 0.10958708518066951,
+   "d_xy": [
+    -0.03643482284096328,
+    0.10335295314088966
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "CP",
+   "near_clean": 1,
+   "near_moved": 1,
+   "pair": "near2",
+   "pix_moved": [
+    210.68693520815782,
+    130.12592116160155
+   ],
+   "pix_nominal": [
+    183.87860746998174,
+    123.77190617493626
+   ],
+   "ray_gap_moved": -0.05080523040556151,
+   "ray_gap_nominal": -0.05080523040556151,
+   "state_check_m": null,
+   "t_d": 14,
+   "target": "f0",
+   "task": "stove+moka",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    -0.1906882818152697,
+    0.19961800117907696,
+    0.905
+   ],
+   "cell": 744,
+   "clean_arm": "PC",
+   "d_norm": 0.10958708518066951,
+   "d_xy": [
+    -0.03643482284096328,
+    0.10335295314088966
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "PP",
+   "near_clean": 1,
+   "near_moved": 1,
+   "pair": "near1",
+   "pix_moved": [
+    210.68693520815782,
+    130.12592116160155
+   ],
+   "pix_nominal": [
+    183.87860746998174,
+    123.77190617493626
+   ],
+   "ray_gap_moved": -0.05080523040556151,
+   "ray_gap_nominal": -0.05080523040556151,
+   "state_check_m": null,
+   "t_d": 15,
+   "target": "f0",
+   "task": "stove+moka",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    -0.20253652033431263,
+    0.19818256411058158,
+    0.905
+   ],
+   "cell": 744,
+   "clean_arm": "CC",
+   "d_norm": 0.11131852090688515,
+   "d_xy": [
+    -0.03759834805447698,
+    0.10477679762462219
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "PP",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "full",
+   "pix_moved": [
+    209.95114410182458,
+    132.31868829553002
+   ],
+   "pix_nominal": [
+    183.01742598463287,
+    125.87367180459047
+   ],
+   "ray_gap_moved": -0.05076105523034169,
+   "ray_gap_nominal": -0.05076105523034169,
+   "state_check_m": null,
+   "t_d": 0,
+   "target": "f0",
+   "task": "stove+moka",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    -0.20253652033431263,
+    0.19818256411058158,
+    0.905
+   ],
+   "cell": 744,
+   "clean_arm": "CP",
+   "d_norm": 0.11131852090688515,
+   "d_xy": [
+    -0.03759834805447698,
+    0.10477679762462219
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "PP",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "far1",
+   "pix_moved": [
+    209.95114410182458,
+    132.31868829553002
+   ],
+   "pix_nominal": [
+    183.01742598463287,
+    125.87367180459047
+   ],
+   "ray_gap_moved": -0.05076105523034169,
+   "ray_gap_nominal": -0.05076105523034169,
+   "state_check_m": null,
+   "t_d": 0,
+   "target": "f0",
+   "task": "stove+moka",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    -0.20253652033431263,
+    0.19818256411058158,
+    0.905
+   ],
+   "cell": 744,
+   "clean_arm": "CC",
+   "d_norm": 0.11131852090688515,
+   "d_xy": [
+    -0.03759834805447698,
+    0.10477679762462219
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "PC",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "far2",
+   "pix_moved": [
+    209.95114410182458,
+    132.31868829553002
+   ],
+   "pix_nominal": [
+    183.01742598463287,
+    125.87367180459047
+   ],
+   "ray_gap_moved": -0.05076105523034169,
+   "ray_gap_nominal": -0.05076105523034169,
+   "state_check_m": null,
+   "t_d": 0,
+   "target": "f0",
+   "task": "stove+moka",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    -0.20253652033431263,
+    0.19818256411058158,
+    0.905
+   ],
+   "cell": 744,
+   "clean_arm": "CC",
+   "d_norm": 0.11131852090688515,
+   "d_xy": [
+    -0.03759834805447698,
+    0.10477679762462219
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "CP",
+   "near_clean": 1,
+   "near_moved": 1,
+   "pair": "near2",
+   "pix_moved": [
+    209.95114410182458,
+    132.31868829553002
+   ],
+   "pix_nominal": [
+    183.01742598463287,
+    125.87367180459047
+   ],
+   "ray_gap_moved": -0.05076105523034169,
+   "ray_gap_nominal": -0.05076105523034169,
+   "state_check_m": null,
+   "t_d": 19,
+   "target": "f0",
+   "task": "stove+moka",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    -0.20253652033431263,
+    0.19818256411058158,
+    0.905
+   ],
+   "cell": 744,
+   "clean_arm": "PC",
+   "d_norm": 0.11131852090688515,
+   "d_xy": [
+    -0.03759834805447698,
+    0.10477679762462219
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "PP",
+   "near_clean": 1,
+   "near_moved": 1,
+   "pair": "near1",
+   "pix_moved": [
+    209.95114410182458,
+    132.31868829553002
+   ],
+   "pix_nominal": [
+    183.01742598463287,
+    125.87367180459047
+   ],
+   "ray_gap_moved": -0.05076105523034169,
+   "ray_gap_nominal": -0.05076105523034169,
+   "state_check_m": null,
+   "t_d": 20,
+   "target": "f0",
+   "task": "stove+moka",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.04654113174610623,
+    -0.059866158630287145,
+    0.8984070750975921
+   ],
+   "cell": 800,
+   "clean_arm": "CC",
+   "d_norm": 0.0592347324698766,
+   "d_xy": [
+    -0.057240403543678584,
+    -0.015241054193679687
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "PP",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "full",
+   "pix_moved": [
+    104.02437344532323,
+    85.4389215762842
+   ],
+   "pix_nominal": [
+    107.96816132447414,
+    71.35185875621904
+   ],
+   "ray_gap_moved": -0.01104779130770317,
+   "ray_gap_nominal": -0.010581676832272957,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a0",
+   "task": "bowl-drawer",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.04654113174610623,
+    -0.059866158630287145,
+    0.8984070750975921
+   ],
+   "cell": 800,
+   "clean_arm": "CP",
+   "d_norm": 0.0592347324698766,
+   "d_xy": [
+    -0.057240403543678584,
+    -0.015241054193679687
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "PP",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "far1",
+   "pix_moved": [
+    104.02437344532323,
+    85.4389215762842
+   ],
+   "pix_nominal": [
+    107.96816132447414,
+    71.35185875621904
+   ],
+   "ray_gap_moved": -0.01104779130770317,
+   "ray_gap_nominal": -0.010581676832272957,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a0",
+   "task": "bowl-drawer",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.04654113174610623,
+    -0.059866158630287145,
+    0.8984070750975921
+   ],
+   "cell": 800,
+   "clean_arm": "CC",
+   "d_norm": 0.0592347324698766,
+   "d_xy": [
+    -0.057240403543678584,
+    -0.015241054193679687
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "PC",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "far2",
+   "pix_moved": [
+    104.02437344532323,
+    85.4389215762842
+   ],
+   "pix_nominal": [
+    107.96816132447414,
+    71.35185875621904
+   ],
+   "ray_gap_moved": -0.01104779130770317,
+   "ray_gap_nominal": -0.010581676832272957,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a0",
+   "task": "bowl-drawer",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.04654113174610635,
+    -0.059866158630287304,
+    0.8984070750980836
+   ],
+   "cell": 800,
+   "clean_arm": "PC",
+   "d_norm": 0.059234732469876934,
+   "d_xy": [
+    -0.057240403543678924,
+    -0.015241054193679708
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "PP",
+   "near_clean": 1,
+   "near_moved": 1,
+   "pair": "near1",
+   "pix_moved": [
+    104.02437344531553,
+    85.43892157639272
+   ],
+   "pix_nominal": [
+    107.96816132446739,
+    71.35185875632803
+   ],
+   "ray_gap_moved": -0.01104779130770761,
+   "ray_gap_nominal": -0.010581676832273956,
+   "state_check_m": null,
+   "t_d": 43,
+   "target": "a0",
+   "task": "bowl-drawer",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.04654113174610635,
+    -0.059866158630287304,
+    0.8984070750980836
+   ],
+   "cell": 800,
+   "clean_arm": "CC",
+   "d_norm": 0.059234732469876934,
+   "d_xy": [
+    -0.057240403543678924,
+    -0.015241054193679708
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "CP",
+   "near_clean": 1,
+   "near_moved": 1,
+   "pair": "near2",
+   "pix_moved": [
+    104.02437344531553,
+    85.43892157639272
+   ],
+   "pix_nominal": [
+    107.96816132446739,
+    71.35185875632803
+   ],
+   "ray_gap_moved": -0.01104779130770761,
+   "ray_gap_nominal": -0.010581676832273956,
+   "state_check_m": null,
+   "t_d": 57,
+   "target": "a0",
+   "task": "bowl-drawer",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.014102998267715983,
+    -0.06578055785147491,
+    0.8984070750975921
+   ],
+   "cell": 800,
+   "clean_arm": "CC",
+   "d_norm": 0.052528166859240735,
+   "d_xy": [
+    -0.051587121902752484,
+    0.009898341648114144
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "PP",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "full",
+   "pix_moved": [
+    110.53722961513735,
+    91.59504209253441
+   ],
+   "pix_nominal": [
+    106.57457949772608,
+    79.4973466693331
+   ],
+   "ray_gap_moved": -0.011286603587490007,
+   "ray_gap_nominal": -0.010695572918762886,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a0",
+   "task": "bowl-drawer",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.014102998267715983,
+    -0.06578055785147491,
+    0.8984070750975921
+   ],
+   "cell": 800,
+   "clean_arm": "CP",
+   "d_norm": 0.052528166859240735,
+   "d_xy": [
+    -0.051587121902752484,
+    0.009898341648114144
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "PP",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "far1",
+   "pix_moved": [
+    110.53722961513735,
+    91.59504209253441
+   ],
+   "pix_nominal": [
+    106.57457949772608,
+    79.4973466693331
+   ],
+   "ray_gap_moved": -0.011286603587490007,
+   "ray_gap_nominal": -0.010695572918762886,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a0",
+   "task": "bowl-drawer",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.014102998267715983,
+    -0.06578055785147491,
+    0.8984070750975921
+   ],
+   "cell": 800,
+   "clean_arm": "CC",
+   "d_norm": 0.052528166859240735,
+   "d_xy": [
+    -0.051587121902752484,
+    0.009898341648114144
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "PC",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "far2",
+   "pix_moved": [
+    110.53722961513735,
+    91.59504209253441
+   ],
+   "pix_nominal": [
+    106.57457949772608,
+    79.4973466693331
+   ],
+   "ray_gap_moved": -0.011286603587490007,
+   "ray_gap_nominal": -0.010695572918762886,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a0",
+   "task": "bowl-drawer",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.014102998267716124,
+    -0.06578055785147506,
+    0.8984070750980836
+   ],
+   "cell": 800,
+   "clean_arm": "PC",
+   "d_norm": 0.05252816685924076,
+   "d_xy": [
+    -0.05158712190275252,
+    0.009898341648114158
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "PP",
+   "near_clean": 1,
+   "near_moved": 1,
+   "pair": "near1",
+   "pix_moved": [
+    110.53722961513185,
+    91.59504209264252
+   ],
+   "pix_nominal": [
+    106.57457949771904,
+    79.49734666944181
+   ],
+   "ray_gap_moved": -0.011286603587493782,
+   "ray_gap_nominal": -0.010695572918763552,
+   "state_check_m": null,
+   "t_d": 33,
+   "target": "a0",
+   "task": "bowl-drawer",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.014102998267716124,
+    -0.06578055785147506,
+    0.8984070750980836
+   ],
+   "cell": 800,
+   "clean_arm": "CC",
+   "d_norm": 0.05252816685924076,
+   "d_xy": [
+    -0.05158712190275252,
+    0.009898341648114158
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "CP",
+   "near_clean": 1,
+   "near_moved": 1,
+   "pair": "near2",
+   "pix_moved": [
+    110.53722961513185,
+    91.59504209264252
+   ],
+   "pix_nominal": [
+    106.57457949771904,
+    79.49734666944181
+   ],
+   "ray_gap_moved": -0.011286603587493782,
+   "ray_gap_nominal": -0.010695572918763774,
+   "state_check_m": null,
+   "t_d": 35,
+   "target": "a0",
+   "task": "bowl-drawer",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.04654113174610623,
+    -0.059866158630287145,
+    0.8984070750975921
+   ],
+   "cell": 817,
+   "clean_arm": "CC",
+   "d_norm": 0.0698037272572245,
+   "d_xy": [
+    -0.0686839172134736,
+    -0.012453106247587067
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "PP",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "full",
+   "pix_moved": [
+    105.12470208467676,
+    88.10118172443666
+   ],
+   "pix_nominal": [
+    107.96816132447414,
+    71.35185875621904
+   ],
+   "ray_gap_moved": -0.011120776411087996,
+   "ray_gap_nominal": -0.010581676832272957,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a0",
+   "task": "bowl-drawer",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.04654113174610623,
+    -0.059866158630287145,
+    0.8984070750975921
+   ],
+   "cell": 817,
+   "clean_arm": "CP",
+   "d_norm": 0.0698037272572245,
+   "d_xy": [
+    -0.0686839172134736,
+    -0.012453106247587067
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "PP",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "far1",
+   "pix_moved": [
+    105.12470208467676,
+    88.10118172443666
+   ],
+   "pix_nominal": [
+    107.96816132447414,
+    71.35185875621904
+   ],
+   "ray_gap_moved": -0.011120776411087996,
+   "ray_gap_nominal": -0.010581676832272957,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a0",
+   "task": "bowl-drawer",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.04654113174610623,
+    -0.059866158630287145,
+    0.8984070750975921
+   ],
+   "cell": 817,
+   "clean_arm": "CC",
+   "d_norm": 0.0698037272572245,
+   "d_xy": [
+    -0.0686839172134736,
+    -0.012453106247587067
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "PC",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "far2",
+   "pix_moved": [
+    105.12470208467676,
+    88.10118172443666
+   ],
+   "pix_nominal": [
+    107.96816132447414,
+    71.35185875621904
+   ],
+   "ray_gap_moved": -0.011120776411087996,
+   "ray_gap_nominal": -0.010581676832272957,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a0",
+   "task": "bowl-drawer",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.04654113174610635,
+    -0.059866158630287304,
+    0.8984070750980836
+   ],
+   "cell": 817,
+   "clean_arm": "PC",
+   "d_norm": 0.06980372725722454,
+   "d_xy": [
+    -0.06868391721347361,
+    -0.012453106247587227
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "PP",
+   "near_clean": 1,
+   "near_moved": 1,
+   "pair": "near1",
+   "pix_moved": [
+    105.12470208466942,
+    88.10118172454497
+   ],
+   "pix_nominal": [
+    107.96816132446739,
+    71.35185875632803
+   ],
+   "ray_gap_moved": -0.011120776411093214,
+   "ray_gap_nominal": -0.010581676832273956,
+   "state_check_m": null,
+   "t_d": 41,
+   "target": "a0",
+   "task": "bowl-drawer",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.04654113174610635,
+    -0.059866158630287304,
+    0.8984070750980836
+   ],
+   "cell": 817,
+   "clean_arm": "CC",
+   "d_norm": 0.06980372725722454,
+   "d_xy": [
+    -0.06868391721347361,
+    -0.012453106247587227
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "CP",
+   "near_clean": 1,
+   "near_moved": 1,
+   "pair": "near2",
+   "pix_moved": [
+    105.12470208466942,
+    88.10118172454497
+   ],
+   "pix_nominal": [
+    107.96816132446739,
+    71.35185875632803
+   ],
+   "ray_gap_moved": -0.011120776411093214,
+   "ray_gap_nominal": -0.010581676832273956,
+   "state_check_m": null,
+   "t_d": 54,
+   "target": "a0",
+   "task": "bowl-drawer",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.014102998267715983,
+    -0.06578055785147491,
+    0.8984070750975921
+   ],
+   "cell": 817,
+   "clean_arm": "CC",
+   "d_norm": 0.0619642389673059,
+   "d_xy": [
+    -0.059688589916527465,
+    0.016638483842406043
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "PP",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "full",
+   "pix_moved": [
+    112.74072392431047,
+    93.40627256371073
+   ],
+   "pix_nominal": [
+    106.57457949772608,
+    79.4973466693331
+   ],
+   "ray_gap_moved": -0.011397050839199618,
+   "ray_gap_nominal": -0.010695572918762886,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a0",
+   "task": "bowl-drawer",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.014102998267715983,
+    -0.06578055785147491,
+    0.8984070750975921
+   ],
+   "cell": 817,
+   "clean_arm": "CP",
+   "d_norm": 0.0619642389673059,
+   "d_xy": [
+    -0.059688589916527465,
+    0.016638483842406043
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "PP",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "far1",
+   "pix_moved": [
+    112.74072392431047,
+    93.40627256371073
+   ],
+   "pix_nominal": [
+    106.57457949772608,
+    79.4973466693331
+   ],
+   "ray_gap_moved": -0.011397050839199618,
+   "ray_gap_nominal": -0.010695572918762886,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a0",
+   "task": "bowl-drawer",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.014102998267715983,
+    -0.06578055785147491,
+    0.8984070750975921
+   ],
+   "cell": 817,
+   "clean_arm": "CC",
+   "d_norm": 0.0619642389673059,
+   "d_xy": [
+    -0.059688589916527465,
+    0.016638483842406043
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "PC",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "far2",
+   "pix_moved": [
+    112.74072392431047,
+    93.40627256371073
+   ],
+   "pix_nominal": [
+    106.57457949772608,
+    79.4973466693331
+   ],
+   "ray_gap_moved": -0.011397050839199618,
+   "ray_gap_nominal": -0.010695572918762886,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a0",
+   "task": "bowl-drawer",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.014102998267716124,
+    -0.06578055785147506,
+    0.8984070750980836
+   ],
+   "cell": 817,
+   "clean_arm": "PC",
+   "d_norm": 0.06196423896730614,
+   "d_xy": [
+    -0.05968858991652772,
+    0.016638483842406016
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "PP",
+   "near_clean": 1,
+   "near_moved": 1,
+   "pair": "near1",
+   "pix_moved": [
+    112.74072392430568,
+    93.40627256381873
+   ],
+   "pix_nominal": [
+    106.57457949771904,
+    79.49734666944181
+   ],
+   "ray_gap_moved": -0.01139705083920528,
+   "ray_gap_nominal": -0.010695572918763774,
+   "state_check_m": null,
+   "t_d": 30,
+   "target": "a0",
+   "task": "bowl-drawer",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.014102998267716124,
+    -0.06578055785147506,
+    0.8984070750980836
+   ],
+   "cell": 817,
+   "clean_arm": "CC",
+   "d_norm": 0.06196423896730614,
+   "d_xy": [
+    -0.05968858991652772,
+    0.016638483842406016
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "CP",
+   "near_clean": 1,
+   "near_moved": 1,
+   "pair": "near2",
+   "pix_moved": [
+    112.74072392430568,
+    93.40627256381873
+   ],
+   "pix_nominal": [
+    106.57457949771904,
+    79.49734666944181
+   ],
+   "ray_gap_moved": -0.01139705083920528,
+   "ray_gap_nominal": -0.010695572918763552,
+   "state_check_m": null,
+   "t_d": 32,
+   "target": "a0",
+   "task": "bowl-drawer",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.04654113174610623,
+    -0.059866158630287145,
+    0.8984070750975921
+   ],
+   "cell": 827,
+   "clean_arm": "CC",
+   "d_norm": 0.07572920321444168,
+   "d_xy": [
+    -0.07500886658258792,
+    -0.010420276075504442
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "PP",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "full",
+   "pix_moved": [
+    105.87911739344975,
+    89.55192567779467
+   ],
+   "pix_nominal": [
+    107.96816132447414,
+    71.35185875621904
+   ],
+   "ray_gap_moved": -0.011340225358824396,
+   "ray_gap_nominal": -0.010581676832272957,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a0",
+   "task": "bowl-drawer",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.04654113174610623,
+    -0.059866158630287145,
+    0.8984070750975921
+   ],
+   "cell": 827,
+   "clean_arm": "CP",
+   "d_norm": 0.07572920321444168,
+   "d_xy": [
+    -0.07500886658258792,
+    -0.010420276075504442
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "PP",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "far1",
+   "pix_moved": [
+    105.87911739344975,
+    89.55192567779467
+   ],
+   "pix_nominal": [
+    107.96816132447414,
+    71.35185875621904
+   ],
+   "ray_gap_moved": -0.011340225358824396,
+   "ray_gap_nominal": -0.010581676832272957,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a0",
+   "task": "bowl-drawer",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.04654113174610623,
+    -0.059866158630287145,
+    0.8984070750975921
+   ],
+   "cell": 827,
+   "clean_arm": "CC",
+   "d_norm": 0.07572920321444168,
+   "d_xy": [
+    -0.07500886658258792,
+    -0.010420276075504442
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "PC",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "far2",
+   "pix_moved": [
+    105.87911739344975,
+    89.55192567779467
+   ],
+   "pix_nominal": [
+    107.96816132447414,
+    71.35185875621904
+   ],
+   "ray_gap_moved": -0.011340225358824396,
+   "ray_gap_nominal": -0.010581676832272957,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a0",
+   "task": "bowl-drawer",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.04654113174610635,
+    -0.059866158630287304,
+    0.8984070750980836
+   ],
+   "cell": 827,
+   "clean_arm": "PC",
+   "d_norm": 0.07572920321444225,
+   "d_xy": [
+    -0.07500886658258848,
+    -0.010420276075504505
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "PP",
+   "near_clean": 1,
+   "near_moved": 1,
+   "pair": "near1",
+   "pix_moved": [
+    105.87911739344273,
+    89.55192567790297
+   ],
+   "pix_nominal": [
+    107.96816132446739,
+    71.35185875632803
+   ],
+   "ray_gap_moved": -0.011340225358830391,
+   "ray_gap_nominal": -0.010581676832273956,
+   "state_check_m": null,
+   "t_d": 43,
+   "target": "a0",
+   "task": "bowl-drawer",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.04654113174610635,
+    -0.059866158630287304,
+    0.8984070750980836
+   ],
+   "cell": 827,
+   "clean_arm": "CC",
+   "d_norm": 0.07572920321444225,
+   "d_xy": [
+    -0.07500886658258848,
+    -0.010420276075504505
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "CP",
+   "near_clean": 1,
+   "near_moved": 1,
+   "pair": "near2",
+   "pix_moved": [
+    105.87911739344273,
+    89.55192567790297
+   ],
+   "pix_nominal": [
+    107.96816132446739,
+    71.35185875632803
+   ],
+   "ray_gap_moved": -0.011340225358830391,
+   "ray_gap_nominal": -0.010581676832273956,
+   "state_check_m": null,
+   "t_d": 57,
+   "target": "a0",
+   "task": "bowl-drawer",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.014102998267715983,
+    -0.06578055785147491,
+    0.8984070750975921
+   ],
+   "cell": 827,
+   "clean_arm": "CC",
+   "d_norm": 0.06715238150548448,
+   "d_xy": [
+    -0.06390586513180262,
+    0.020627233057634975
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "PP",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "full",
+   "pix_moved": [
+    114.02535334136789,
+    94.34007180530068
+   ],
+   "pix_nominal": [
+    106.57457949772608,
+    79.4973466693331
+   ],
+   "ray_gap_moved": -0.011494535810118944,
+   "ray_gap_nominal": -0.010695572918762886,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a0",
+   "task": "bowl-drawer",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.014102998267715983,
+    -0.06578055785147491,
+    0.8984070750975921
+   ],
+   "cell": 827,
+   "clean_arm": "CP",
+   "d_norm": 0.06715238150548448,
+   "d_xy": [
+    -0.06390586513180262,
+    0.020627233057634975
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "PP",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "far1",
+   "pix_moved": [
+    114.02535334136789,
+    94.34007180530068
+   ],
+   "pix_nominal": [
+    106.57457949772608,
+    79.4973466693331
+   ],
+   "ray_gap_moved": -0.011494535810118944,
+   "ray_gap_nominal": -0.010695572918762886,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a0",
+   "task": "bowl-drawer",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.014102998267715983,
+    -0.06578055785147491,
+    0.8984070750975921
+   ],
+   "cell": 827,
+   "clean_arm": "CC",
+   "d_norm": 0.06715238150548448,
+   "d_xy": [
+    -0.06390586513180262,
+    0.020627233057634975
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "PC",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "far2",
+   "pix_moved": [
+    114.02535334136789,
+    94.34007180530068
+   ],
+   "pix_nominal": [
+    106.57457949772608,
+    79.4973466693331
+   ],
+   "ray_gap_moved": -0.011494535810118944,
+   "ray_gap_nominal": -0.010695572918762886,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a0",
+   "task": "bowl-drawer",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.014102998267716124,
+    -0.06578055785147506,
+    0.8984070750980836
+   ],
+   "cell": 827,
+   "clean_arm": "PC",
+   "d_norm": 0.06715238150548462,
+   "d_xy": [
+    -0.06390586513180276,
+    0.02062723305763499
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "PP",
+   "near_clean": 1,
+   "near_moved": 1,
+   "pair": "near1",
+   "pix_moved": [
+    114.02535334136353,
+    94.34007180540863
+   ],
+   "pix_nominal": [
+    106.57457949771904,
+    79.49734666944181
+   ],
+   "ray_gap_moved": -0.011494535810124717,
+   "ray_gap_nominal": -0.010695572918763774,
+   "state_check_m": null,
+   "t_d": 30,
+   "target": "a0",
+   "task": "bowl-drawer",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.014102998267716124,
+    -0.06578055785147506,
+    0.8984070750980836
+   ],
+   "cell": 827,
+   "clean_arm": "CC",
+   "d_norm": 0.06715238150548462,
+   "d_xy": [
+    -0.06390586513180276,
+    0.02062723305763499
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "CP",
+   "near_clean": 1,
+   "near_moved": 1,
+   "pair": "near2",
+   "pix_moved": [
+    114.02535334136353,
+    94.34007180540863
+   ],
+   "pix_nominal": [
+    106.57457949771904,
+    79.49734666944181
+   ],
+   "ray_gap_moved": -0.011494535810124717,
+   "ray_gap_nominal": -0.010695572918763774,
+   "state_check_m": null,
+   "t_d": 35,
+   "target": "a0",
+   "task": "bowl-drawer",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    -0.21012919775749186,
+    0.16370790177844372,
+    0.8829599215199998
+   ],
+   "cell": 877,
+   "clean_arm": "CC",
+   "d_norm": 0.1117757724329049,
+   "d_xy": [
+    0.09427598083175018,
+    -0.0600488363016638
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "PP",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "full",
+   "pix_moved": [
+    163.43547448671455,
+    57.94128464873063
+   ],
+   "pix_nominal": [
+    179.76332877462522,
+    81.9294010367361
+   ],
+   "ray_gap_moved": -0.04933510683764797,
+   "ray_gap_nominal": -0.05032829598024602,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a0",
+   "task": "book-caddy",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    -0.21012919775749186,
+    0.16370790177844372,
+    0.8829599215199998
+   ],
+   "cell": 877,
+   "clean_arm": "CP",
+   "d_norm": 0.1117757724329049,
+   "d_xy": [
+    0.09427598083175018,
+    -0.0600488363016638
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "PP",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "far1",
+   "pix_moved": [
+    163.43547448671455,
+    57.94128464873063
+   ],
+   "pix_nominal": [
+    179.76332877462522,
+    81.9294010367361
+   ],
+   "ray_gap_moved": -0.04933510683764797,
+   "ray_gap_nominal": -0.05032829598024602,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a0",
+   "task": "book-caddy",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    -0.21012919775749186,
+    0.16370790177844372,
+    0.8829599215199998
+   ],
+   "cell": 877,
+   "clean_arm": "CC",
+   "d_norm": 0.1117757724329049,
+   "d_xy": [
+    0.09427598083175018,
+    -0.0600488363016638
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "PC",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "far2",
+   "pix_moved": [
+    163.43547448671455,
+    57.94128464873063
+   ],
+   "pix_nominal": [
+    179.76332877462522,
+    81.9294010367361
+   ],
+   "ray_gap_moved": -0.04933510683764797,
+   "ray_gap_nominal": -0.05032829598024602,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a0",
+   "task": "book-caddy",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    -0.21012919775749186,
+    0.16370790177844372,
+    0.8829599215199998
+   ],
+   "cell": 877,
+   "clean_arm": "CC",
+   "d_norm": 0.1117757724329049,
+   "d_xy": [
+    0.09427598083175018,
+    -0.0600488363016638
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "CP",
+   "near_clean": 1,
+   "near_moved": 1,
+   "pair": "near2",
+   "pix_moved": [
+    163.43547448671455,
+    57.94128464873063
+   ],
+   "pix_nominal": [
+    179.76332877462522,
+    81.9294010367361
+   ],
+   "ray_gap_moved": -0.04933510683764797,
+   "ray_gap_nominal": -0.05032829598024602,
+   "state_check_m": null,
+   "t_d": 18,
+   "target": "a0",
+   "task": "book-caddy",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    -0.21012919775749186,
+    0.16370790177844372,
+    0.8829599215199998
+   ],
+   "cell": 877,
+   "clean_arm": "PC",
+   "d_norm": 0.1117757724329049,
+   "d_xy": [
+    0.09427598083175018,
+    -0.0600488363016638
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "PP",
+   "near_clean": 1,
+   "near_moved": 1,
+   "pair": "near1",
+   "pix_moved": [
+    163.43547448671455,
+    57.94128464873063
+   ],
+   "pix_nominal": [
+    179.76332877462522,
+    81.9294010367361
+   ],
+   "ray_gap_moved": -0.04933510683764797,
+   "ray_gap_nominal": -0.05032829598024602,
+   "state_check_m": null,
+   "t_d": 21,
+   "target": "a0",
+   "task": "book-caddy",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    -0.18580294012240844,
+    0.1432104952877994,
+    0.8829599215199998
+   ],
+   "cell": 877,
+   "clean_arm": "CC",
+   "d_norm": 0.1002225771067083,
+   "d_xy": [
+    0.08535299393440327,
+    -0.052530290198549365
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "PP",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "full",
+   "pix_moved": [
+    159.4151250859911,
+    53.64708945337088
+   ],
+   "pix_nominal": [
+    174.17632297679683,
+    76.09113438088123
+   ],
+   "ray_gap_moved": -0.05332438427980257,
+   "ray_gap_nominal": -0.05470986036281633,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a0",
+   "task": "book-caddy",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    -0.18580294012240844,
+    0.1432104952877994,
+    0.8829599215199998
+   ],
+   "cell": 877,
+   "clean_arm": "CP",
+   "d_norm": 0.1002225771067083,
+   "d_xy": [
+    0.08535299393440327,
+    -0.052530290198549365
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "PP",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "far1",
+   "pix_moved": [
+    159.4151250859911,
+    53.64708945337088
+   ],
+   "pix_nominal": [
+    174.17632297679683,
+    76.09113438088123
+   ],
+   "ray_gap_moved": -0.05332438427980257,
+   "ray_gap_nominal": -0.05470986036281633,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a0",
+   "task": "book-caddy",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    -0.18580294012240844,
+    0.1432104952877994,
+    0.8829599215199998
+   ],
+   "cell": 877,
+   "clean_arm": "CC",
+   "d_norm": 0.1002225771067083,
+   "d_xy": [
+    0.08535299393440327,
+    -0.052530290198549365
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "PC",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "far2",
+   "pix_moved": [
+    159.4151250859911,
+    53.64708945337088
+   ],
+   "pix_nominal": [
+    174.17632297679683,
+    76.09113438088123
+   ],
+   "ray_gap_moved": -0.05332438427980257,
+   "ray_gap_nominal": -0.05470986036281633,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a0",
+   "task": "book-caddy",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    -0.18580294012240844,
+    0.1432104952877994,
+    0.8829599215199998
+   ],
+   "cell": 877,
+   "clean_arm": "CC",
+   "d_norm": 0.1002225771067083,
+   "d_xy": [
+    0.08535299393440327,
+    -0.052530290198549365
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "CP",
+   "near_clean": 1,
+   "near_moved": 1,
+   "pair": "near2",
+   "pix_moved": [
+    159.4151250859911,
+    53.64708945337088
+   ],
+   "pix_nominal": [
+    174.17632297679683,
+    76.09113438088123
+   ],
+   "ray_gap_moved": -0.05332438427980257,
+   "ray_gap_nominal": -0.05470986036281633,
+   "state_check_m": null,
+   "t_d": 19,
+   "target": "a0",
+   "task": "book-caddy",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    -0.18580294012240844,
+    0.1432104952877994,
+    0.8829599215199998
+   ],
+   "cell": 877,
+   "clean_arm": "PC",
+   "d_norm": 0.1002225771067083,
+   "d_xy": [
+    0.08535299393440327,
+    -0.052530290198549365
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "PP",
+   "near_clean": 1,
+   "near_moved": 1,
+   "pair": "near1",
+   "pix_moved": [
+    159.4151250859911,
+    53.64708945337088
+   ],
+   "pix_nominal": [
+    174.17632297679683,
+    76.09113438088123
+   ],
+   "ray_gap_moved": -0.05332438427980257,
+   "ray_gap_nominal": -0.05470986036281633,
+   "state_check_m": null,
+   "t_d": 21,
+   "target": "a0",
+   "task": "book-caddy",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    -0.21012919775749186,
+    0.16370790177844372,
+    0.8829599215199998
+   ],
+   "cell": 920,
+   "clean_arm": "CC",
+   "d_norm": 0.2893074691434795,
+   "d_xy": [
+    -0.0637407569452337,
+    -0.2821983834224675
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "PP",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "full",
+   "pix_moved": [
+    92.34323429686336,
+    96.206495197078
+   ],
+   "pix_nominal": [
+    179.76332877462522,
+    81.9294010367361
+   ],
+   "ray_gap_moved": -0.08736698777665575,
+   "ray_gap_nominal": -0.05032829598024602,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a0",
+   "task": "book-caddy",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    -0.21012919775749186,
+    0.16370790177844372,
+    0.8829599215199998
+   ],
+   "cell": 920,
+   "clean_arm": "CP",
+   "d_norm": 0.2893074691434795,
+   "d_xy": [
+    -0.0637407569452337,
+    -0.2821983834224675
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "PP",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "far1",
+   "pix_moved": [
+    92.34323429686336,
+    96.206495197078
+   ],
+   "pix_nominal": [
+    179.76332877462522,
+    81.9294010367361
+   ],
+   "ray_gap_moved": -0.08736698777665575,
+   "ray_gap_nominal": -0.05032829598024602,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a0",
+   "task": "book-caddy",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    -0.21012919775749186,
+    0.16370790177844372,
+    0.8829599215199998
+   ],
+   "cell": 920,
+   "clean_arm": "CC",
+   "d_norm": 0.2893074691434795,
+   "d_xy": [
+    -0.0637407569452337,
+    -0.2821983834224675
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "PC",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "far2",
+   "pix_moved": [
+    92.34323429686336,
+    96.206495197078
+   ],
+   "pix_nominal": [
+    179.76332877462522,
+    81.9294010367361
+   ],
+   "ray_gap_moved": -0.08736698777665575,
+   "ray_gap_nominal": -0.05032829598024602,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a0",
+   "task": "book-caddy",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    -0.21012919775749186,
+    0.16370790177844372,
+    0.8829599215199998
+   ],
+   "cell": 920,
+   "clean_arm": "CC",
+   "d_norm": 0.2893074691434795,
+   "d_xy": [
+    -0.0637407569452337,
+    -0.2821983834224675
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "CP",
+   "near_clean": 1,
+   "near_moved": 1,
+   "pair": "near2",
+   "pix_moved": [
+    92.34323429686336,
+    96.206495197078
+   ],
+   "pix_nominal": [
+    179.76332877462522,
+    81.9294010367361
+   ],
+   "ray_gap_moved": -0.08736698777665575,
+   "ray_gap_nominal": -0.05032829598024602,
+   "state_check_m": null,
+   "t_d": 19,
+   "target": "a0",
+   "task": "book-caddy",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    -0.21012919775749186,
+    0.16370790177844372,
+    0.8829599215199998
+   ],
+   "cell": 920,
+   "clean_arm": "PC",
+   "d_norm": 0.2893074691434795,
+   "d_xy": [
+    -0.0637407569452337,
+    -0.2821983834224675
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "PP",
+   "near_clean": 1,
+   "near_moved": 1,
+   "pair": "near1",
+   "pix_moved": [
+    92.34323429686336,
+    96.206495197078
+   ],
+   "pix_nominal": [
+    179.76332877462522,
+    81.9294010367361
+   ],
+   "ray_gap_moved": -0.08736698777665575,
+   "ray_gap_nominal": -0.05032829598024602,
+   "state_check_m": null,
+   "t_d": 21,
+   "target": "a0",
+   "task": "book-caddy",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    -0.18580294012240844,
+    0.1432104952877994,
+    0.8829599215199998
+   ],
+   "cell": 920,
+   "clean_arm": "CC",
+   "d_norm": 0.2523935966674847,
+   "d_xy": [
+    -0.04905219156568347,
+    -0.24758111830539992
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "PP",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "full",
+   "pix_moved": [
+    95.63569898209046,
+    87.63636046506757
+   ],
+   "pix_nominal": [
+    174.17632297679683,
+    76.09113438088123
+   ],
+   "ray_gap_moved": -0.09288035773781489,
+   "ray_gap_nominal": -0.05470986036281633,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a0",
+   "task": "book-caddy",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    -0.18580294012240844,
+    0.1432104952877994,
+    0.8829599215199998
+   ],
+   "cell": 920,
+   "clean_arm": "CP",
+   "d_norm": 0.2523935966674847,
+   "d_xy": [
+    -0.04905219156568347,
+    -0.24758111830539992
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "PP",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "far1",
+   "pix_moved": [
+    95.63569898209046,
+    87.63636046506757
+   ],
+   "pix_nominal": [
+    174.17632297679683,
+    76.09113438088123
+   ],
+   "ray_gap_moved": -0.09288035773781489,
+   "ray_gap_nominal": -0.05470986036281633,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a0",
+   "task": "book-caddy",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    -0.18580294012240844,
+    0.1432104952877994,
+    0.8829599215199998
+   ],
+   "cell": 920,
+   "clean_arm": "CC",
+   "d_norm": 0.2523935966674847,
+   "d_xy": [
+    -0.04905219156568347,
+    -0.24758111830539992
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "PC",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "far2",
+   "pix_moved": [
+    95.63569898209046,
+    87.63636046506757
+   ],
+   "pix_nominal": [
+    174.17632297679683,
+    76.09113438088123
+   ],
+   "ray_gap_moved": -0.09288035773781489,
+   "ray_gap_nominal": -0.05470986036281633,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a0",
+   "task": "book-caddy",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    -0.18580294012240844,
+    0.1432104952877994,
+    0.8829599215199998
+   ],
+   "cell": 920,
+   "clean_arm": "CC",
+   "d_norm": 0.2523935966674847,
+   "d_xy": [
+    -0.04905219156568347,
+    -0.24758111830539992
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "CP",
+   "near_clean": 1,
+   "near_moved": 1,
+   "pair": "near2",
+   "pix_moved": [
+    95.63569898209046,
+    87.63636046506757
+   ],
+   "pix_nominal": [
+    174.17632297679683,
+    76.09113438088123
+   ],
+   "ray_gap_moved": -0.09288035773781489,
+   "ray_gap_nominal": -0.05470986036281633,
+   "state_check_m": null,
+   "t_d": 20,
+   "target": "a0",
+   "task": "book-caddy",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    -0.18580294012240844,
+    0.1432104952877994,
+    0.8829599215199998
+   ],
+   "cell": 920,
+   "clean_arm": "PC",
+   "d_norm": 0.2523935966674847,
+   "d_xy": [
+    -0.04905219156568347,
+    -0.24758111830539992
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "PP",
+   "near_clean": 1,
+   "near_moved": 1,
+   "pair": "near1",
+   "pix_moved": [
+    95.63569898209046,
+    87.63636046506757
+   ],
+   "pix_nominal": [
+    174.17632297679683,
+    76.09113438088123
+   ],
+   "ray_gap_moved": -0.09288035773781489,
+   "ray_gap_nominal": -0.05470986036281633,
+   "state_check_m": null,
+   "t_d": 21,
+   "target": "a0",
+   "task": "book-caddy",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    -0.0941148047718782,
+    -0.1362077306160531,
+    0.43436998042952446
+   ],
+   "cell": 934,
+   "clean_arm": "CC",
+   "d_norm": 0.23274991275486107,
+   "d_xy": [
+    0.2286980837871678,
+    -0.043240124415558995
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "PP",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "full",
+   "pix_moved": [
+    46.28092929080272,
+    38.50996329573043
+   ],
+   "pix_nominal": [
+    79.76852454150855,
+    101.2393396185592
+   ],
+   "ray_gap_moved": -0.03961039278245482,
+   "ray_gap_nominal": -0.03961039278245482,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a0",
+   "task": "mug+pudding",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    -0.0941148047718782,
+    -0.1362077306160531,
+    0.43436998042952446
+   ],
+   "cell": 934,
+   "clean_arm": "CP",
+   "d_norm": 0.23274991275486107,
+   "d_xy": [
+    0.2286980837871678,
+    -0.043240124415558995
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "PP",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "far1",
+   "pix_moved": [
+    46.28092929080272,
+    38.50996329573043
+   ],
+   "pix_nominal": [
+    79.76852454150855,
+    101.2393396185592
+   ],
+   "ray_gap_moved": -0.03961039278245482,
+   "ray_gap_nominal": -0.03961039278245482,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a0",
+   "task": "mug+pudding",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    -0.0941148047718782,
+    -0.1362077306160531,
+    0.43436998042952446
+   ],
+   "cell": 934,
+   "clean_arm": "CC",
+   "d_norm": 0.23274991275486107,
+   "d_xy": [
+    0.2286980837871678,
+    -0.043240124415558995
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "PC",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "far2",
+   "pix_moved": [
+    46.28092929080272,
+    38.50996329573043
+   ],
+   "pix_nominal": [
+    79.76852454150855,
+    101.2393396185592
+   ],
+   "ray_gap_moved": -0.03961039278245482,
+   "ray_gap_nominal": -0.03961039278245482,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a0",
+   "task": "mug+pudding",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    -0.0941148047718782,
+    -0.1362077306160531,
+    0.43436998042952446
+   ],
+   "cell": 934,
+   "clean_arm": "CC",
+   "d_norm": 0.23274991275486107,
+   "d_xy": [
+    0.2286980837871678,
+    -0.043240124415558995
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "CP",
+   "near_clean": 1,
+   "near_moved": 1,
+   "pair": "near2",
+   "pix_moved": [
+    46.28092929080272,
+    38.50996329573043
+   ],
+   "pix_nominal": [
+    79.76852454150855,
+    101.2393396185592
+   ],
+   "ray_gap_moved": -0.03961039278245482,
+   "ray_gap_nominal": -0.03961039278245482,
+   "state_check_m": null,
+   "t_d": 14,
+   "target": "a0",
+   "task": "mug+pudding",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "cell": 934,
+   "init": 0,
+   "pair": "near1",
+   "skipped": "no decision with different views"
+  },
+  {
+   "X": [
+    -0.09006664651733995,
+    -0.14717075390223794,
+    0.43436998042952446
+   ],
+   "cell": 934,
+   "clean_arm": "CC",
+   "d_norm": 0.23227518752111834,
+   "d_xy": [
+    0.22863622580703993,
+    -0.04095410830042498
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "PP",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "full",
+   "pix_moved": [
+    41.900207800928015,
+    37.09675697471249
+   ],
+   "pix_nominal": [
+    75.68050656347211,
+    100.3725318519106
+   ],
+   "ray_gap_moved": -0.03888321774344916,
+   "ray_gap_nominal": -0.03888321774344916,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a0",
+   "task": "mug+pudding",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    -0.09006664651733995,
+    -0.14717075390223794,
+    0.43436998042952446
+   ],
+   "cell": 934,
+   "clean_arm": "CP",
+   "d_norm": 0.23227518752111834,
+   "d_xy": [
+    0.22863622580703993,
+    -0.04095410830042498
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "PP",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "far1",
+   "pix_moved": [
+    41.900207800928015,
+    37.09675697471249
+   ],
+   "pix_nominal": [
+    75.68050656347211,
+    100.3725318519106
+   ],
+   "ray_gap_moved": -0.03888321774344916,
+   "ray_gap_nominal": -0.03888321774344916,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a0",
+   "task": "mug+pudding",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    -0.09006664651733995,
+    -0.14717075390223794,
+    0.43436998042952446
+   ],
+   "cell": 934,
+   "clean_arm": "CC",
+   "d_norm": 0.23227518752111834,
+   "d_xy": [
+    0.22863622580703993,
+    -0.04095410830042498
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "PC",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "far2",
+   "pix_moved": [
+    41.900207800928015,
+    37.09675697471249
+   ],
+   "pix_nominal": [
+    75.68050656347211,
+    100.3725318519106
+   ],
+   "ray_gap_moved": -0.03888321774344916,
+   "ray_gap_nominal": -0.03888321774344916,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a0",
+   "task": "mug+pudding",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    -0.09006664651733995,
+    -0.14717075390223794,
+    0.43436998042952446
+   ],
+   "cell": 934,
+   "clean_arm": "CC",
+   "d_norm": 0.23227518752111834,
+   "d_xy": [
+    0.22863622580703993,
+    -0.04095410830042498
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "CP",
+   "near_clean": 1,
+   "near_moved": 1,
+   "pair": "near2",
+   "pix_moved": [
+    41.900207800928015,
+    37.09675697471249
+   ],
+   "pix_nominal": [
+    75.68050656347211,
+    100.3725318519106
+   ],
+   "ray_gap_moved": -0.03888321774344916,
+   "ray_gap_nominal": -0.03888321774344916,
+   "state_check_m": null,
+   "t_d": 19,
+   "target": "a0",
+   "task": "mug+pudding",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    -0.09006664651733966,
+    -0.1471707539022382,
+    0.43436998042952457
+   ],
+   "cell": 934,
+   "clean_arm": "PC",
+   "d_norm": 0.2322751875211182,
+   "d_xy": [
+    0.2286362258070398,
+    -0.04095410830042498
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "PP",
+   "near_clean": 1,
+   "near_moved": 1,
+   "pair": "near1",
+   "pix_moved": [
+    41.90020780092787,
+    37.09675697471245
+   ],
+   "pix_nominal": [
+    75.680506563472,
+    100.37253185191055
+   ],
+   "ray_gap_moved": -0.03888321774344872,
+   "ray_gap_nominal": -0.03888321774344872,
+   "state_check_m": null,
+   "t_d": 314,
+   "target": "a0",
+   "task": "mug+pudding",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    -0.0941148047718782,
+    -0.1362077306160531,
+    0.43436998042952446
+   ],
+   "cell": 950,
+   "clean_arm": "CC",
+   "d_norm": 0.15034816260160733,
+   "d_xy": [
+    0.14901864214021524,
+    -0.01995029554582639
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "PP",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "full",
+   "pix_moved": [
+    63.33173591645358,
+    64.06949118553865
+   ],
+   "pix_nominal": [
+    79.76852454150855,
+    101.2393396185592
+   ],
+   "ray_gap_moved": -0.07083130047019703,
+   "ray_gap_nominal": -0.03961039278245482,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a0",
+   "task": "mug+pudding",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    -0.0941148047718782,
+    -0.1362077306160531,
+    0.43436998042952446
+   ],
+   "cell": 950,
+   "clean_arm": "CP",
+   "d_norm": 0.15034816260160733,
+   "d_xy": [
+    0.14901864214021524,
+    -0.01995029554582639
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "PP",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "far1",
+   "pix_moved": [
+    63.33173591645358,
+    64.06949118553865
+   ],
+   "pix_nominal": [
+    79.76852454150855,
+    101.2393396185592
+   ],
+   "ray_gap_moved": -0.07083130047019703,
+   "ray_gap_nominal": -0.03961039278245482,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a0",
+   "task": "mug+pudding",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    -0.0941148047718782,
+    -0.1362077306160531,
+    0.43436998042952446
+   ],
+   "cell": 950,
+   "clean_arm": "CC",
+   "d_norm": 0.15034816260160733,
+   "d_xy": [
+    0.14901864214021524,
+    -0.01995029554582639
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "PC",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "far2",
+   "pix_moved": [
+    63.33173591645358,
+    64.06949118553865
+   ],
+   "pix_nominal": [
+    79.76852454150855,
+    101.2393396185592
+   ],
+   "ray_gap_moved": -0.07083130047019703,
+   "ray_gap_nominal": -0.03961039278245482,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a0",
+   "task": "mug+pudding",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    -0.0941148047718782,
+    -0.1362077306160531,
+    0.43436998042952446
+   ],
+   "cell": 950,
+   "clean_arm": "CC",
+   "d_norm": 0.15034816260160733,
+   "d_xy": [
+    0.14901864214021524,
+    -0.01995029554582639
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "CP",
+   "near_clean": 1,
+   "near_moved": 1,
+   "pair": "near2",
+   "pix_moved": [
+    63.33173591645358,
+    64.06949118553865
+   ],
+   "pix_nominal": [
+    79.76852454150855,
+    101.2393396185592
+   ],
+   "ray_gap_moved": -0.07083130047019703,
+   "ray_gap_nominal": -0.03961039278245482,
+   "state_check_m": null,
+   "t_d": 13,
+   "target": "a0",
+   "task": "mug+pudding",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    -0.0941148047718782,
+    -0.1362077306160531,
+    0.43436998042952446
+   ],
+   "cell": 950,
+   "clean_arm": "PC",
+   "d_norm": 0.15034816260160733,
+   "d_xy": [
+    0.14901864214021524,
+    -0.01995029554582639
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "PP",
+   "near_clean": 1,
+   "near_moved": 1,
+   "pair": "near1",
+   "pix_moved": [
+    63.33173591645358,
+    64.06949118553865
+   ],
+   "pix_nominal": [
+    79.76852454150855,
+    101.2393396185592
+   ],
+   "ray_gap_moved": -0.07083130047019703,
+   "ray_gap_nominal": -0.03961039278245482,
+   "state_check_m": null,
+   "t_d": 14,
+   "target": "a0",
+   "task": "mug+pudding",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    -0.09006664651733995,
+    -0.14717075390223794,
+    0.43436998042952446
+   ],
+   "cell": 950,
+   "clean_arm": "CC",
+   "d_norm": 0.15669196595451734,
+   "d_xy": [
+    0.15621966196722678,
+    -0.012156866764796714
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "PP",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "full",
+   "pix_moved": [
+    61.163984500612145,
+    60.74548617124533
+   ],
+   "pix_nominal": [
+    75.68050656347211,
+    100.3725318519106
+   ],
+   "ray_gap_moved": -0.07106086578477133,
+   "ray_gap_nominal": -0.03888321774344916,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a0",
+   "task": "mug+pudding",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    -0.09006664651733995,
+    -0.14717075390223794,
+    0.43436998042952446
+   ],
+   "cell": 950,
+   "clean_arm": "CP",
+   "d_norm": 0.15669196595451734,
+   "d_xy": [
+    0.15621966196722678,
+    -0.012156866764796714
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "PP",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "far1",
+   "pix_moved": [
+    61.163984500612145,
+    60.74548617124533
+   ],
+   "pix_nominal": [
+    75.68050656347211,
+    100.3725318519106
+   ],
+   "ray_gap_moved": -0.07106086578477133,
+   "ray_gap_nominal": -0.03888321774344916,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a0",
+   "task": "mug+pudding",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    -0.09006664651733995,
+    -0.14717075390223794,
+    0.43436998042952446
+   ],
+   "cell": 950,
+   "clean_arm": "CC",
+   "d_norm": 0.15669196595451734,
+   "d_xy": [
+    0.15621966196722678,
+    -0.012156866764796714
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "PC",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "far2",
+   "pix_moved": [
+    61.163984500612145,
+    60.74548617124533
+   ],
+   "pix_nominal": [
+    75.68050656347211,
+    100.3725318519106
+   ],
+   "ray_gap_moved": -0.07106086578477133,
+   "ray_gap_nominal": -0.03888321774344916,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a0",
+   "task": "mug+pudding",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    -0.09006664651733995,
+    -0.14717075390223794,
+    0.43436998042952446
+   ],
+   "cell": 950,
+   "clean_arm": "PC",
+   "d_norm": 0.15669196595451734,
+   "d_xy": [
+    0.15621966196722678,
+    -0.012156866764796714
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "PP",
+   "near_clean": 1,
+   "near_moved": 1,
+   "pair": "near1",
+   "pix_moved": [
+    61.163984500612145,
+    60.74548617124533
+   ],
+   "pix_nominal": [
+    75.68050656347211,
+    100.3725318519106
+   ],
+   "ray_gap_moved": -0.07106086578477133,
+   "ray_gap_nominal": -0.03888321774344916,
+   "state_check_m": null,
+   "t_d": 16,
+   "target": "a0",
+   "task": "mug+pudding",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    -0.09006664651733995,
+    -0.14717075390223794,
+    0.43436998042952446
+   ],
+   "cell": 950,
+   "clean_arm": "CC",
+   "d_norm": 0.15669196595451734,
+   "d_xy": [
+    0.15621966196722678,
+    -0.012156866764796714
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "CP",
+   "near_clean": 1,
+   "near_moved": 1,
+   "pair": "near2",
+   "pix_moved": [
+    61.163984500612145,
+    60.74548617124533
+   ],
+   "pix_nominal": [
+    75.68050656347211,
+    100.3725318519106
+   ],
+   "ray_gap_moved": -0.07106086578477133,
+   "ray_gap_nominal": -0.03888321774344916,
+   "state_check_m": null,
+   "t_d": 18,
+   "target": "a0",
+   "task": "mug+pudding",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.04791391415799296,
+    -0.098526237681198,
+    0.4751698094694408
+   ],
+   "cell": 971,
+   "clean_arm": "CC",
+   "d_norm": 0.2518778485278514,
+   "d_xy": [
+    -0.2511343801148822,
+    0.019338399709725604
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "PP",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "full",
+   "pix_moved": [
+    102.06982145411104,
+    133.48540188640573
+   ],
+   "pix_nominal": [
+    86.32459524137079,
+    78.91148555228656
+   ],
+   "ray_gap_moved": -0.03734505291748369,
+   "ray_gap_nominal": -0.04200468670755264,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a0",
+   "task": "soup+cheese",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.04791391415799296,
+    -0.098526237681198,
+    0.4751698094694408
+   ],
+   "cell": 971,
+   "clean_arm": "CP",
+   "d_norm": 0.2518778485278514,
+   "d_xy": [
+    -0.2511343801148822,
+    0.019338399709725604
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "PP",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "far1",
+   "pix_moved": [
+    102.06982145411104,
+    133.48540188640573
+   ],
+   "pix_nominal": [
+    86.32459524137079,
+    78.91148555228656
+   ],
+   "ray_gap_moved": -0.03734505291748369,
+   "ray_gap_nominal": -0.04200468670755264,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a0",
+   "task": "soup+cheese",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.04791391415799296,
+    -0.098526237681198,
+    0.4751698094694408
+   ],
+   "cell": 971,
+   "clean_arm": "CC",
+   "d_norm": 0.2518778485278514,
+   "d_xy": [
+    -0.2511343801148822,
+    0.019338399709725604
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "PC",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "far2",
+   "pix_moved": [
+    102.06982145411104,
+    133.48540188640573
+   ],
+   "pix_nominal": [
+    86.32459524137079,
+    78.91148555228656
+   ],
+   "ray_gap_moved": -0.03734505291748369,
+   "ray_gap_nominal": -0.04200468670755264,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a0",
+   "task": "soup+cheese",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.04791383069791035,
+    -0.09852642052837923,
+    0.4751702612163866
+   ],
+   "cell": 971,
+   "clean_arm": "CC",
+   "d_norm": 0.2518776883966019,
+   "d_xy": [
+    -0.2511342156308025,
+    0.019338450080533462
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "CP",
+   "near_clean": 1,
+   "near_moved": 1,
+   "pair": "near2",
+   "pix_moved": [
+    102.06976962101476,
+    133.48551519415255
+   ],
+   "pix_nominal": [
+    86.32450831241852,
+    78.91165510845775
+   ],
+   "ray_gap_moved": -0.037344980738324596,
+   "ray_gap_nominal": -0.042004542578294224,
+   "state_check_m": null,
+   "t_d": 17,
+   "target": "a0",
+   "task": "soup+cheese",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.047913830697910456,
+    -0.09852642052837923,
+    0.4751702612163866
+   ],
+   "cell": 971,
+   "clean_arm": "PC",
+   "d_norm": 0.2518776883966018,
+   "d_xy": [
+    -0.2511342156308024,
+    0.019338450080533476
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "PP",
+   "near_clean": 1,
+   "near_moved": 1,
+   "pair": "near1",
+   "pix_moved": [
+    102.06976962101476,
+    133.48551519415253
+   ],
+   "pix_nominal": [
+    86.32450831241852,
+    78.91165510845771
+   ],
+   "ray_gap_moved": -0.03734498073832415,
+   "ray_gap_nominal": -0.042004542578294224,
+   "state_check_m": null,
+   "t_d": 20,
+   "target": "a0",
+   "task": "soup+cheese",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.07767862948067361,
+    -0.08819445927469916,
+    0.4751698094694409
+   ],
+   "cell": 971,
+   "clean_arm": "CC",
+   "d_norm": 0.257558876237917,
+   "d_xy": [
+    -0.25697649867845396,
+    0.017310512872275433
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "PP",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "full",
+   "pix_moved": [
+    104.27857517091314,
+    129.37246329980405
+   ],
+   "pix_nominal": [
+    89.35861723923061,
+    70.25692505064313
+   ],
+   "ray_gap_moved": -0.037667987050914675,
+   "ray_gap_nominal": -0.043085549008054946,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a0",
+   "task": "soup+cheese",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.07767862948067361,
+    -0.08819445927469916,
+    0.4751698094694409
+   ],
+   "cell": 971,
+   "clean_arm": "CP",
+   "d_norm": 0.257558876237917,
+   "d_xy": [
+    -0.25697649867845396,
+    0.017310512872275433
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "PP",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "far1",
+   "pix_moved": [
+    104.27857517091314,
+    129.37246329980405
+   ],
+   "pix_nominal": [
+    89.35861723923061,
+    70.25692505064313
+   ],
+   "ray_gap_moved": -0.037667987050914675,
+   "ray_gap_nominal": -0.043085549008054946,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a0",
+   "task": "soup+cheese",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.07767862948067361,
+    -0.08819445927469916,
+    0.4751698094694409
+   ],
+   "cell": 971,
+   "clean_arm": "CC",
+   "d_norm": 0.257558876237917,
+   "d_xy": [
+    -0.25697649867845396,
+    0.017310512872275433
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "PC",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "far2",
+   "pix_moved": [
+    104.27857517091314,
+    129.37246329980405
+   ],
+   "pix_nominal": [
+    89.35861723923061,
+    70.25692505064313
+   ],
+   "ray_gap_moved": -0.037667987050914675,
+   "ray_gap_nominal": -0.043085549008054946,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a0",
+   "task": "soup+cheese",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.07767854602059027,
+    -0.08819464212188051,
+    0.4751702612163866
+   ],
+   "cell": 971,
+   "clean_arm": "PC",
+   "d_norm": 0.25755871977427164,
+   "d_xy": [
+    -0.256976338569422,
+    0.01731056172443858
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "PP",
+   "near_clean": 1,
+   "near_moved": 1,
+   "pair": "near1",
+   "pix_moved": [
+    104.27852252118427,
+    129.37257849736636
+   ],
+   "pix_nominal": [
+    89.35852791959033,
+    70.25709861781124
+   ],
+   "ray_gap_moved": -0.03766791178885942,
+   "ray_gap_nominal": -0.043085399866375385,
+   "state_check_m": null,
+   "t_d": 19,
+   "target": "a0",
+   "task": "soup+cheese",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.07767854602059027,
+    -0.08819464212188051,
+    0.4751702612163866
+   ],
+   "cell": 971,
+   "clean_arm": "CC",
+   "d_norm": 0.25755871977427164,
+   "d_xy": [
+    -0.256976338569422,
+    0.01731056172443858
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "CP",
+   "near_clean": 1,
+   "near_moved": 1,
+   "pair": "near2",
+   "pix_moved": [
+    104.27852252118427,
+    129.37257849736636
+   ],
+   "pix_nominal": [
+    89.35852791959033,
+    70.25709861781124
+   ],
+   "ray_gap_moved": -0.03766791178885942,
+   "ray_gap_nominal": -0.043085399866375385,
+   "state_check_m": null,
+   "t_d": 19,
+   "target": "a0",
+   "task": "soup+cheese",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.04791391415799296,
+    -0.098526237681198,
+    0.4751698094694408
+   ],
+   "cell": 982,
+   "clean_arm": "CC",
+   "d_norm": 0.257250303719141,
+   "d_xy": [
+    -0.23209251283295274,
+    -0.1109539735677634
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "PP",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "full",
+   "pix_moved": [
+    58.21019713709542,
+    130.22621304826177
+   ],
+   "pix_nominal": [
+    86.32459524137079,
+    78.91148555228656
+   ],
+   "ray_gap_moved": -0.04200468670755264,
+   "ray_gap_nominal": -0.04200468670755264,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a0",
+   "task": "soup+cheese",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.04791391415799296,
+    -0.098526237681198,
+    0.4751698094694408
+   ],
+   "cell": 982,
+   "clean_arm": "CP",
+   "d_norm": 0.257250303719141,
+   "d_xy": [
+    -0.23209251283295274,
+    -0.1109539735677634
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "PP",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "far1",
+   "pix_moved": [
+    58.21019713709542,
+    130.22621304826177
+   ],
+   "pix_nominal": [
+    86.32459524137079,
+    78.91148555228656
+   ],
+   "ray_gap_moved": -0.04200468670755264,
+   "ray_gap_nominal": -0.04200468670755264,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a0",
+   "task": "soup+cheese",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.04791391415799296,
+    -0.098526237681198,
+    0.4751698094694408
+   ],
+   "cell": 982,
+   "clean_arm": "CC",
+   "d_norm": 0.257250303719141,
+   "d_xy": [
+    -0.23209251283295274,
+    -0.1109539735677634
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "PC",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "far2",
+   "pix_moved": [
+    58.21019713709542,
+    130.22621304826177
+   ],
+   "pix_nominal": [
+    86.32459524137079,
+    78.91148555228656
+   ],
+   "ray_gap_moved": -0.04200468670755264,
+   "ray_gap_nominal": -0.04200468670755264,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a0",
+   "task": "soup+cheese",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.04791383069791035,
+    -0.09852642052837923,
+    0.4751702612163866
+   ],
+   "cell": 982,
+   "clean_arm": "CC",
+   "d_norm": 0.25725045356353393,
+   "d_xy": [
+    -0.2320926277239487,
+    -0.11095408065878642
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "CP",
+   "near_clean": 1,
+   "near_moved": 1,
+   "pair": "near2",
+   "pix_moved": [
+    58.21009523443341,
+    130.22637589996518
+   ],
+   "pix_nominal": [
+    86.32450831241852,
+    78.91165510845775
+   ],
+   "ray_gap_moved": -0.042004542578294224,
+   "ray_gap_nominal": -0.042004542578294224,
+   "state_check_m": null,
+   "t_d": 17,
+   "target": "a0",
+   "task": "soup+cheese",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.04791383069791042,
+    -0.09852642052837923,
+    0.4751702612163866
+   ],
+   "cell": 982,
+   "clean_arm": "PC",
+   "d_norm": 0.257250453563534,
+   "d_xy": [
+    -0.23209262772394876,
+    -0.11095408065878642
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "PP",
+   "near_clean": 1,
+   "near_moved": 1,
+   "pair": "near1",
+   "pix_moved": [
+    58.21009523443341,
+    130.22637589996515
+   ],
+   "pix_nominal": [
+    86.32450831241852,
+    78.91165510845771
+   ],
+   "ray_gap_moved": -0.042004542578294224,
+   "ray_gap_nominal": -0.042004542578294224,
+   "state_check_m": null,
+   "t_d": 19,
+   "target": "a0",
+   "task": "soup+cheese",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.07767862948067361,
+    -0.08819445927469916,
+    0.4751698094694409
+   ],
+   "cell": 982,
+   "clean_arm": "CC",
+   "d_norm": 0.2387198526826722,
+   "d_xy": [
+    -0.2159708554972133,
+    -0.10170426559706597
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "PP",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "full",
+   "pix_moved": [
+    61.961096868459705,
+    121.8852826037526
+   ],
+   "pix_nominal": [
+    89.35861723923061,
+    70.25692505064313
+   ],
+   "ray_gap_moved": -0.043085549008054946,
+   "ray_gap_nominal": -0.043085549008054946,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a0",
+   "task": "soup+cheese",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.07767862948067361,
+    -0.08819445927469916,
+    0.4751698094694409
+   ],
+   "cell": 982,
+   "clean_arm": "CP",
+   "d_norm": 0.2387198526826722,
+   "d_xy": [
+    -0.2159708554972133,
+    -0.10170426559706597
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "PP",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "far1",
+   "pix_moved": [
+    61.961096868459705,
+    121.8852826037526
+   ],
+   "pix_nominal": [
+    89.35861723923061,
+    70.25692505064313
+   ],
+   "ray_gap_moved": -0.043085549008054946,
+   "ray_gap_nominal": -0.043085549008054946,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a0",
+   "task": "soup+cheese",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.07767862948067361,
+    -0.08819445927469916,
+    0.4751698094694409
+   ],
+   "cell": 982,
+   "clean_arm": "CC",
+   "d_norm": 0.2387198526826722,
+   "d_xy": [
+    -0.2159708554972133,
+    -0.10170426559706597
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "PC",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "far2",
+   "pix_moved": [
+    61.961096868459705,
+    121.8852826037526
+   ],
+   "pix_nominal": [
+    89.35861723923061,
+    70.25692505064313
+   ],
+   "ray_gap_moved": -0.043085549008054946,
+   "ray_gap_nominal": -0.043085549008054946,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a0",
+   "task": "soup+cheese",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.07767854602059027,
+    -0.08819464212188051,
+    0.4751702612163866
+   ],
+   "cell": 982,
+   "clean_arm": "PC",
+   "d_norm": 0.23871997520867846,
+   "d_xy": [
+    -0.21597094595203498,
+    -0.10170436110715826
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "PP",
+   "near_clean": 1,
+   "near_moved": 1,
+   "pair": "near1",
+   "pix_moved": [
+    61.96099328342821,
+    121.88544729420221
+   ],
+   "pix_nominal": [
+    89.35852791959033,
+    70.25709861781124
+   ],
+   "ray_gap_moved": -0.043085399866375385,
+   "ray_gap_nominal": -0.043085399866375385,
+   "state_check_m": null,
+   "t_d": 19,
+   "target": "a0",
+   "task": "soup+cheese",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.07767854602059027,
+    -0.08819464212188051,
+    0.4751702612163866
+   ],
+   "cell": 982,
+   "clean_arm": "CC",
+   "d_norm": 0.23871997520867846,
+   "d_xy": [
+    -0.21597094595203498,
+    -0.10170436110715826
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "CP",
+   "near_clean": 1,
+   "near_moved": 1,
+   "pair": "near2",
+   "pix_moved": [
+    61.96099328342821,
+    121.88544729420221
+   ],
+   "pix_nominal": [
+    89.35852791959033,
+    70.25709861781124
+   ],
+   "ray_gap_moved": -0.043085399866375385,
+   "ray_gap_nominal": -0.043085399866375385,
+   "state_check_m": null,
+   "t_d": 19,
+   "target": "a0",
+   "task": "soup+cheese",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.04791391415799296,
+    -0.098526237681198,
+    0.4751698094694408
+   ],
+   "cell": 1012,
+   "clean_arm": "CC",
+   "d_norm": 0.062337520804308086,
+   "d_xy": [
+    0.04604349978134858,
+    0.04202335812274522
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "PP",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "full",
+   "pix_moved": [
+    102.74927016429363,
+    65.25611124773798
+   ],
+   "pix_nominal": [
+    86.32459524137079,
+    78.91148555228656
+   ],
+   "ray_gap_moved": -0.04613023100040614,
+   "ray_gap_nominal": -0.04200468670755264,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a0",
+   "task": "soup+cheese",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.04791391415799296,
+    -0.098526237681198,
+    0.4751698094694408
+   ],
+   "cell": 1012,
+   "clean_arm": "CP",
+   "d_norm": 0.062337520804308086,
+   "d_xy": [
+    0.04604349978134858,
+    0.04202335812274522
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "PP",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "far1",
+   "pix_moved": [
+    102.74927016429363,
+    65.25611124773798
+   ],
+   "pix_nominal": [
+    86.32459524137079,
+    78.91148555228656
+   ],
+   "ray_gap_moved": -0.04613023100040614,
+   "ray_gap_nominal": -0.04200468670755264,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a0",
+   "task": "soup+cheese",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.04791391415799296,
+    -0.098526237681198,
+    0.4751698094694408
+   ],
+   "cell": 1012,
+   "clean_arm": "CC",
+   "d_norm": 0.062337520804308086,
+   "d_xy": [
+    0.04604349978134858,
+    0.04202335812274522
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "PC",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "far2",
+   "pix_moved": [
+    102.74927016429363,
+    65.25611124773798
+   ],
+   "pix_nominal": [
+    86.32459524137079,
+    78.91148555228656
+   ],
+   "ray_gap_moved": -0.04613023100040614,
+   "ray_gap_nominal": -0.04200468670755264,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a0",
+   "task": "soup+cheese",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.04791383069791021,
+    -0.09852642052837923,
+    0.4751702612163866
+   ],
+   "cell": 1012,
+   "clean_arm": "PC",
+   "d_norm": 0.06233759356209143,
+   "d_xy": [
+    0.04604361279996628,
+    0.04202334222119041
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "PP",
+   "near_clean": 1,
+   "near_moved": 1,
+   "pair": "near1",
+   "pix_moved": [
+    102.74917170527073,
+    65.25625165472013
+   ],
+   "pix_nominal": [
+    86.32450831241852,
+    78.91165510845777
+   ],
+   "ray_gap_moved": -0.0461301957941056,
+   "ray_gap_nominal": -0.04200454257829411,
+   "state_check_m": null,
+   "t_d": 13,
+   "target": "a0",
+   "task": "soup+cheese",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.04791383069791035,
+    -0.09852642052837923,
+    0.4751702612163866
+   ],
+   "cell": 1012,
+   "clean_arm": "CC",
+   "d_norm": 0.06233759356209137,
+   "d_xy": [
+    0.04604361279996614,
+    0.042023342221190474
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "CP",
+   "near_clean": 1,
+   "near_moved": 1,
+   "pair": "near2",
+   "pix_moved": [
+    102.74917170527075,
+    65.25625165472012
+   ],
+   "pix_nominal": [
+    86.32450831241852,
+    78.91165510845775
+   ],
+   "ray_gap_moved": -0.04613019579410549,
+   "ray_gap_nominal": -0.042004542578294224,
+   "state_check_m": null,
+   "t_d": 17,
+   "target": "a0",
+   "task": "soup+cheese",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.07767862948067361,
+    -0.08819445927469916,
+    0.4751698094694409
+   ],
+   "cell": 1012,
+   "clean_arm": "CC",
+   "d_norm": 0.06684213172641071,
+   "d_xy": [
+    0.035614006379554086,
+    0.05656423890876568
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "PP",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "full",
+   "pix_moved": [
+    113.52106373261974,
+    59.05040870850594
+   ],
+   "pix_nominal": [
+    89.35861723923061,
+    70.25692505064313
+   ],
+   "ray_gap_moved": -0.047256154383818694,
+   "ray_gap_nominal": -0.043085549008054946,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a0",
+   "task": "soup+cheese",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.07767862948067361,
+    -0.08819445927469916,
+    0.4751698094694409
+   ],
+   "cell": 1012,
+   "clean_arm": "CP",
+   "d_norm": 0.06684213172641071,
+   "d_xy": [
+    0.035614006379554086,
+    0.05656423890876568
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "PP",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "far1",
+   "pix_moved": [
+    113.52106373261974,
+    59.05040870850594
+   ],
+   "pix_nominal": [
+    89.35861723923061,
+    70.25692505064313
+   ],
+   "ray_gap_moved": -0.047256154383818694,
+   "ray_gap_nominal": -0.043085549008054946,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a0",
+   "task": "soup+cheese",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.07767862948067361,
+    -0.08819445927469916,
+    0.4751698094694409
+   ],
+   "cell": 1012,
+   "clean_arm": "CC",
+   "d_norm": 0.06684213172641071,
+   "d_xy": [
+    0.035614006379554086,
+    0.05656423890876568
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "PC",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "far2",
+   "pix_moved": [
+    113.52106373261974,
+    59.05040870850594
+   ],
+   "pix_nominal": [
+    89.35861723923061,
+    70.25692505064313
+   ],
+   "ray_gap_moved": -0.047256154383818694,
+   "ray_gap_nominal": -0.043085549008054946,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a0",
+   "task": "soup+cheese",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.07767854602059035,
+    -0.08819464212188051,
+    0.4751702612163866
+   ],
+   "cell": 1012,
+   "clean_arm": "PC",
+   "d_norm": 0.06684217848571956,
+   "d_xy": [
+    0.03561411939727241,
+    0.05656422300600986
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "PP",
+   "near_clean": 1,
+   "near_moved": 1,
+   "pair": "near1",
+   "pix_moved": [
+    113.52096709175784,
+    59.050550102317885
+   ],
+   "pix_nominal": [
+    89.35852791959032,
+    70.25709861781121
+   ],
+   "ray_gap_moved": -0.047256129894590604,
+   "ray_gap_nominal": -0.043085399866375385,
+   "state_check_m": null,
+   "t_d": 15,
+   "target": "a0",
+   "task": "soup+cheese",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.07767854602059027,
+    -0.08819464212188051,
+    0.4751702612163866
+   ],
+   "cell": 1012,
+   "clean_arm": "CC",
+   "d_norm": 0.06684217848571956,
+   "d_xy": [
+    0.03561411939727249,
+    0.05656422300600983
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "CP",
+   "near_clean": 1,
+   "near_moved": 1,
+   "pair": "near2",
+   "pix_moved": [
+    113.52096709175783,
+    59.050550102317914
+   ],
+   "pix_nominal": [
+    89.35852791959033,
+    70.25709861781124
+   ],
+   "ray_gap_moved": -0.047256129894590715,
+   "ray_gap_nominal": -0.043085399866375385,
+   "state_check_m": null,
+   "t_d": 19,
+   "target": "a0",
+   "task": "soup+cheese",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.04144780671286205,
+    0.04257869744347468,
+    0.9661079269401629
+   ],
+   "cell": 1047,
+   "clean_arm": "CC",
+   "d_norm": 0.023568520422573572,
+   "d_xy": [
+    -0.019776268092986132,
+    0.012820857039356072
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "PP",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "full",
+   "pix_moved": [
+    147.01479581059164,
+    93.33293643444259
+   ],
+   "pix_nominal": [
+    142.86835877810572,
+    88.39099574804018
+   ],
+   "ray_gap_moved": -0.048851094844324705,
+   "ray_gap_nominal": -0.05252248610989363,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a1",
+   "task": "two-moka",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.04144780671286205,
+    0.04257869744347468,
+    0.9661079269401629
+   ],
+   "cell": 1047,
+   "clean_arm": "CP",
+   "d_norm": 0.023568520422573572,
+   "d_xy": [
+    -0.019776268092986132,
+    0.012820857039356072
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "PP",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "far1",
+   "pix_moved": [
+    147.01479581059164,
+    93.33293643444259
+   ],
+   "pix_nominal": [
+    142.86835877810572,
+    88.39099574804018
+   ],
+   "ray_gap_moved": -0.048851094844324705,
+   "ray_gap_nominal": -0.05252248610989363,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a1",
+   "task": "two-moka",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.04144780671286205,
+    0.04257869744347468,
+    0.9661079269401629
+   ],
+   "cell": 1047,
+   "clean_arm": "CC",
+   "d_norm": 0.023568520422573572,
+   "d_xy": [
+    -0.019776268092986132,
+    0.012820857039356072
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "PC",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "far2",
+   "pix_moved": [
+    147.01479581059164,
+    93.33293643444259
+   ],
+   "pix_nominal": [
+    142.86835877810572,
+    88.39099574804018
+   ],
+   "ray_gap_moved": -0.048851094844324705,
+   "ray_gap_nominal": -0.05252248610989363,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a1",
+   "task": "two-moka",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.04144780671286205,
+    0.04257869744347468,
+    0.9661079269401629
+   ],
+   "cell": 1047,
+   "clean_arm": "CC",
+   "d_norm": 0.023568520422573572,
+   "d_xy": [
+    -0.019776268092986132,
+    0.012820857039356072
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "CP",
+   "near_clean": 1,
+   "near_moved": 1,
+   "pair": "near2",
+   "pix_moved": [
+    147.01479581059164,
+    93.33293643444259
+   ],
+   "pix_nominal": [
+    142.86835877810572,
+    88.39099574804018
+   ],
+   "ray_gap_moved": -0.04885109484432493,
+   "ray_gap_nominal": -0.05252248610989407,
+   "state_check_m": null,
+   "t_d": 34,
+   "target": "a1",
+   "task": "two-moka",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.04144780671286205,
+    0.04257869744347468,
+    0.9661079269401629
+   ],
+   "cell": 1047,
+   "clean_arm": "PC",
+   "d_norm": 0.023568520422573572,
+   "d_xy": [
+    -0.019776268092986132,
+    0.012820857039356072
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "PP",
+   "near_clean": 1,
+   "near_moved": 1,
+   "pair": "near1",
+   "pix_moved": [
+    147.01479581059164,
+    93.33293643444259
+   ],
+   "pix_nominal": [
+    142.86835877810572,
+    88.39099574804018
+   ],
+   "ray_gap_moved": -0.04885109484432493,
+   "ray_gap_nominal": -0.05252248610989407,
+   "state_check_m": null,
+   "t_d": 43,
+   "target": "a1",
+   "task": "two-moka",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.034012403663428066,
+    0.03438951475938438,
+    0.9661079269401629
+   ],
+   "cell": 1047,
+   "clean_arm": "CC",
+   "d_norm": 0.019161662710748418,
+   "d_xy": [
+    -0.015983853278268796,
+    0.010568148003281479
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "PP",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "full",
+   "pix_moved": [
+    143.3824042064589,
+    94.22492808595507
+   ],
+   "pix_nominal": [
+    139.93073699126828,
+    90.26907334913506
+   ],
+   "ray_gap_moved": -0.04864780536028657,
+   "ray_gap_nominal": -0.05243135425512857,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a1",
+   "task": "two-moka",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.034012403663428066,
+    0.03438951475938438,
+    0.9661079269401629
+   ],
+   "cell": 1047,
+   "clean_arm": "CP",
+   "d_norm": 0.019161662710748418,
+   "d_xy": [
+    -0.015983853278268796,
+    0.010568148003281479
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "PP",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "far1",
+   "pix_moved": [
+    143.3824042064589,
+    94.22492808595507
+   ],
+   "pix_nominal": [
+    139.93073699126828,
+    90.26907334913506
+   ],
+   "ray_gap_moved": -0.04864780536028657,
+   "ray_gap_nominal": -0.05243135425512857,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a1",
+   "task": "two-moka",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.034012403663428066,
+    0.03438951475938438,
+    0.9661079269401629
+   ],
+   "cell": 1047,
+   "clean_arm": "CC",
+   "d_norm": 0.019161662710748418,
+   "d_xy": [
+    -0.015983853278268796,
+    0.010568148003281479
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "PC",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "far2",
+   "pix_moved": [
+    143.3824042064589,
+    94.22492808595507
+   ],
+   "pix_nominal": [
+    139.93073699126828,
+    90.26907334913506
+   ],
+   "ray_gap_moved": -0.04864780536028657,
+   "ray_gap_nominal": -0.05243135425512857,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a1",
+   "task": "two-moka",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.03401240366342793,
+    0.03438951475938412,
+    0.9661079269401629
+   ],
+   "cell": 1047,
+   "clean_arm": "CC",
+   "d_norm": 0.019161662710748307,
+   "d_xy": [
+    -0.015983853278268657,
+    0.010568148003281486
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "CP",
+   "near_clean": 1,
+   "near_moved": 1,
+   "pair": "near2",
+   "pix_moved": [
+    143.3824042064588,
+    94.22492808595507
+   ],
+   "pix_nominal": [
+    139.9307369912682,
+    90.26907334913508
+   ],
+   "ray_gap_moved": -0.04864780536028679,
+   "ray_gap_nominal": -0.05243135425512857,
+   "state_check_m": null,
+   "t_d": 32,
+   "target": "a1",
+   "task": "two-moka",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.03401240366342793,
+    0.03438951475938412,
+    0.9661079269401629
+   ],
+   "cell": 1047,
+   "clean_arm": "PC",
+   "d_norm": 0.019161662710748307,
+   "d_xy": [
+    -0.015983853278268657,
+    0.010568148003281486
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "PP",
+   "near_clean": 1,
+   "near_moved": 1,
+   "pair": "near1",
+   "pix_moved": [
+    143.3824042064588,
+    94.22492808595507
+   ],
+   "pix_nominal": [
+    139.9307369912682,
+    90.26907334913508
+   ],
+   "ray_gap_moved": -0.04864780536028679,
+   "ray_gap_nominal": -0.05243135425512857,
+   "state_check_m": null,
+   "t_d": 37,
+   "target": "a1",
+   "task": "two-moka",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    -0.23029183144518153,
+    0.02902920646037241,
+    1.016
+   ],
+   "cell": 1090,
+   "clean_arm": "CC",
+   "d_norm": 0.036386286936867546,
+   "d_xy": [
+    -0.0015590503477894424,
+    -0.03635287112547117
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "PP",
+   "near_clean": 1,
+   "near_moved": 1,
+   "pair": "full",
+   "pix_moved": [
+    125.87736560934091,
+    156.1458073911517
+   ],
+   "pix_nominal": [
+    136.42318257065938,
+    155.8936097142585
+   ],
+   "ray_gap_moved": -0.0626530126635565,
+   "ray_gap_nominal": -0.06208172267858347,
+   "state_check_m": null,
+   "t_d": 0,
+   "target": "f0",
+   "task": "mug-microwave",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    -0.23029183144518153,
+    0.02902920646037241,
+    1.016
+   ],
+   "cell": 1090,
+   "clean_arm": "PC",
+   "d_norm": 0.036386286936867546,
+   "d_xy": [
+    -0.0015590503477894424,
+    -0.03635287112547117
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "PP",
+   "near_clean": 1,
+   "near_moved": 1,
+   "pair": "near1",
+   "pix_moved": [
+    125.87736560934091,
+    156.1458073911517
+   ],
+   "pix_nominal": [
+    136.42318257065938,
+    155.8936097142585
+   ],
+   "ray_gap_moved": -0.0626530126635565,
+   "ray_gap_nominal": -0.06208172267858347,
+   "state_check_m": null,
+   "t_d": 0,
+   "target": "f0",
+   "task": "mug-microwave",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    -0.23029183144518153,
+    0.02902920646037241,
+    1.016
+   ],
+   "cell": 1090,
+   "clean_arm": "CC",
+   "d_norm": 0.036386286936867546,
+   "d_xy": [
+    -0.0015590503477894424,
+    -0.03635287112547117
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 0,
+   "moved_arm": "CP",
+   "near_clean": 1,
+   "near_moved": 1,
+   "pair": "near2",
+   "pix_moved": [
+    125.87736560934091,
+    156.1458073911517
+   ],
+   "pix_nominal": [
+    136.42318257065938,
+    155.8936097142585
+   ],
+   "ray_gap_moved": -0.0626530126635565,
+   "ray_gap_nominal": -0.06208172267858347,
+   "state_check_m": null,
+   "t_d": 0,
+   "target": "f0",
+   "task": "mug-microwave",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    -0.23029183144518153,
+    0.02902920646037241,
+    1.016
+   ],
+   "cell": 1090,
+   "clean_arm": "CP",
+   "d_norm": 0.036386286936867546,
+   "d_xy": [
+    -0.0015590503477894424,
+    -0.03635287112547117
+   ],
+   "init": 0,
+   "moved_arm": "PP",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "far1",
+   "pix_moved": [
+    125.87736560934091,
+    156.1458073911517
+   ],
+   "pix_nominal": [
+    136.42318257065938,
+    155.8936097142585
+   ],
+   "state_check_m": null,
+   "t_d": 12,
+   "target": "f0",
+   "task": "mug-microwave",
+   "vis_checked": false
+  },
+  {
+   "X": [
+    -0.23029183144518153,
+    0.02902920646037241,
+    1.016
+   ],
+   "cell": 1090,
+   "clean_arm": "CC",
+   "d_norm": 0.036386286936867546,
+   "d_xy": [
+    -0.0015590503477894424,
+    -0.03635287112547117
+   ],
+   "init": 0,
+   "moved_arm": "PC",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "far2",
+   "pix_moved": [
+    125.87736560934091,
+    156.1458073911517
+   ],
+   "pix_nominal": [
+    136.42318257065938,
+    155.8936097142585
+   ],
+   "state_check_m": null,
+   "t_d": 12,
+   "target": "f0",
+   "task": "mug-microwave",
+   "vis_checked": false
+  },
+  {
+   "X": [
+    0.01877011528774092,
+    0.022013388825221667,
+    0.90009407482947
+   ],
+   "cell": 1090,
+   "clean_arm": "CC",
+   "d_norm": 0.004473727367079298,
+   "d_xy": [
+    -0.0035773772000167736,
+    0.002686374680448432
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "PP",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "full",
+   "pix_moved": [
+    136.06118263992926,
+    79.60445956241568
+   ],
+   "pix_nominal": [
+    135.20561777860655,
+    78.72601410823778
+   ],
+   "ray_gap_moved": -0.05090070590720508,
+   "ray_gap_nominal": -0.05577219586864812,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a0",
+   "task": "mug-microwave",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.01877011528774092,
+    0.022013388825221667,
+    0.90009407482947
+   ],
+   "cell": 1090,
+   "clean_arm": "CP",
+   "d_norm": 0.004473727367079298,
+   "d_xy": [
+    -0.0035773772000167736,
+    0.002686374680448432
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "PP",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "far1",
+   "pix_moved": [
+    136.06118263992926,
+    79.60445956241568
+   ],
+   "pix_nominal": [
+    135.20561777860655,
+    78.72601410823778
+   ],
+   "ray_gap_moved": -0.05090070590720508,
+   "ray_gap_nominal": -0.05577219586864812,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a0",
+   "task": "mug-microwave",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.01877011528774092,
+    0.022013388825221667,
+    0.90009407482947
+   ],
+   "cell": 1090,
+   "clean_arm": "CC",
+   "d_norm": 0.004473727367079298,
+   "d_xy": [
+    -0.0035773772000167736,
+    0.002686374680448432
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "PC",
+   "near_clean": 0,
+   "near_moved": 0,
+   "pair": "far2",
+   "pix_moved": [
+    136.06118263992926,
+    79.60445956241568
+   ],
+   "pix_nominal": [
+    135.20561777860655,
+    78.72601410823778
+   ],
+   "ray_gap_moved": -0.05090070590720508,
+   "ray_gap_nominal": -0.05577219586864812,
+   "state_check_m": 0.0,
+   "t_d": 0,
+   "target": "a0",
+   "task": "mug-microwave",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.01877011528774092,
+    0.0220133888252217,
+    0.9000940748299845
+   ],
+   "cell": 1090,
+   "clean_arm": "PC",
+   "d_norm": 0.00447372736707938,
+   "d_xy": [
+    -0.0035773772000168846,
+    0.0026863746804484216
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "PP",
+   "near_clean": 1,
+   "near_moved": 1,
+   "pair": "near1",
+   "pix_moved": [
+    136.061182639932,
+    79.6044595625298
+   ],
+   "pix_nominal": [
+    135.20561777860902,
+    78.72601410835192
+   ],
+   "ray_gap_moved": -0.050900705907187094,
+   "ray_gap_nominal": -0.05577219586862636,
+   "state_check_m": null,
+   "t_d": 50,
+   "target": "a0",
+   "task": "mug-microwave",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  },
+  {
+   "X": [
+    0.01877011528774092,
+    0.0220133888252217,
+    0.9000940748299845
+   ],
+   "cell": 1090,
+   "clean_arm": "CC",
+   "d_norm": 0.00447372736707938,
+   "d_xy": [
+    -0.0035773772000168846,
+    0.0026863746804484216
+   ],
+   "in_frame_moved": true,
+   "in_frame_nominal": true,
+   "init": 1,
+   "moved_arm": "CP",
+   "near_clean": 1,
+   "near_moved": 1,
+   "pair": "near2",
+   "pix_moved": [
+    136.061182639932,
+    79.6044595625298
+   ],
+   "pix_nominal": [
+    135.20561777860902,
+    78.72601410835192
+   ],
+   "ray_gap_moved": -0.050900705907187094,
+   "ray_gap_nominal": -0.05577219586862636,
+   "state_check_m": null,
+   "t_d": 50,
+   "target": "a0",
+   "task": "mug-microwave",
+   "vis_checked": true,
+   "visible_moved": true,
+   "visible_nominal": true
+  }
+ ]
+}
