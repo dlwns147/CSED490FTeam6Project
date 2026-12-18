@@ -16,7 +16,7 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 - Just finished: E-0039 KILL, E-0040 HOLDS, E-0042 hold (audits pass); E-0041 gates pass.
 - Armed wait: subagent notifications; watch.py; hourly job. Idle GPUs are assigned to the builds.
 - Open decisions: Q-002, Q-003, Q-004, Q-008.
-- Push blocker (D-006, Q-008): unpushed login2 commits hold files matching Pi access values (135 matches, some may be chance; experiments/E-0048/code/board_chain38.sh among the matches). Check and clean before any push to the public repository.
+- Push (D-006, Q-008): checked 2026-12-18, no unpushed file or commit holds the Pi address or key path; the user name (12 files) and the port digits (129 files, may be chance) match, and both already match files on the public main. User decides before login2's commits are pushed. Keep experiments/E-0031/code/board_chain31b.sh untracked until it is checked.
 - Site: login2 and Slurm reachable again (checked 2026-12-18 21:56); Codex CLI is here. Login2's own 12-13 experiments are now E-0048..E-0056 (experiments/RENUMBERED.md).
 
 ## Standing
