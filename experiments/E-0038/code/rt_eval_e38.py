@@ -1,3 +1,8 @@
+# E-0038 rt_eval_e38.py = E-0034 rt_eval_e34.py + continuous-motion families (new flags, defaults unchanged):
+#  --m1 1 (with --recbelt 1 --belt rand --v V --amp A): the receptacle never stops (no release stop); success = target contained in the receptacle
+#         (LIBERO goal predicate and not grasped) for --m_hold steps in a row (code/mfam.py M1Success).
+#  --m2 1 (with --belt rand --v V --amp A): the target rides the belt until lifted >= --m_lift m above rest, rides again when back below --m_drop and not grasped.
+#  --mtrace 1: per-step extra trace rows['mtr'] (target / receptacle pose, ee quat, belt velocities, contacts, grasp, M1 run counter).
 # rt_eval_exp.py = rt_eval.py + experimental flags (--resid, --rlrec/--explore, --gspeed, --policy remote/replay, --from_start, --paraphrase).
 # REBUILT 2026-11-20 by scratchpad rebuild_exp.py after a NAS write error emptied the file; the scripted expert (--policy expert, Q11 probe B, parked) was not restored.
 # Real-time LIBERO test. Time runs at the simulator's 20 Hz while a policy thinks, and the target object can ride a moving belt.
@@ -80,7 +85,9 @@ a.add_argument('--belt',default='tri'); a.add_argument('--tau',type=float,defaul
 a.add_argument('--armnom',type=int,default=0)
 # --rtraj 1 (E-0024, 2026-12-02): append a richer per-step opening-motion record to each row under key 'tr2' (arm joint qpos, per-joint
 # limit margins, MuJoCo contact count, and the executed 7-dim command) so the opening-command / posture mechanism metrics can be scored.
-a.add_argument('--rtraj',type=int,default=0); A=a.parse_args()
+a.add_argument('--rtraj',type=int,default=0)
+a.add_argument('--m1',type=int,default=0); a.add_argument('--m2',type=int,default=0); a.add_argument('--m_hold',type=int,default=20); a.add_argument('--m_lift',type=float,default=0.03); a.add_argument('--m_drop',type=float,default=0.01); a.add_argument('--mtrace',type=int,default=0)
+A=a.parse_args()
 _dev_req=A.dev
 E31=os.environ.get('E31_PROF')=='1'; PROF=dict(t_proc=float(os.environ.get('E31_T0',time.time())),t_args=time.time(),pre=0.0,plan=0.0,step=0.0,reset=0.0,nstep=0)
 if os.environ.get('E31_DET')=='1':
@@ -470,6 +477,8 @@ _c=[n_ for n_ in R.obj_of_interest if _free(n_)] or ([n_ for n_ in R.objects_dic
 # of the bowl, for the whole episode; the bowl starts still. The release / lift logic below is skipped for it.
 if A.move_obj: _c=[n_ for n_ in R.objects_dict if A.move_obj in n_ and _free(n_)] or _c
 name=_c[0]; jn=R.get_object(name).joints[-1]; qa=R.sim.model.get_joint_qpos_addr(jn)[0]; va=R.sim.model.get_joint_qvel_addr(jn)[0]; bid=R.obj_body_id[name]
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import mfam as MF  # E-0038
+M1D=MF.M1Success(R,w,name,R.obj_of_interest[1],A.m_hold) if A.m1 else None
 if A.probe: exec(open(os.environ.get('PROBE','/NAS/SJ/POSTECH/dl_imp/project/rt_gate/track_gain.py')).read())
 noop_safe=np.zeros((1,7)); noop_safe[0,6]=-1.0; clear=[]; DD=[]
 FF_GAIN=0.0127  # measured: OSC moves the hand 0.0127 m per step per unit of action (steady state, linear 0.05-0.2)
@@ -618,6 +627,8 @@ for ep in range(A.eps):
     ER=np.random.RandomState(A.seed*1000+ep+3303); E33['ev_off']=int(ER.randint(5,41)); E33['f2_cm']=0.0; E33['f2_u']=None
     if A.f2: _lo,_hi=[float(x) for x in A.f2.split(',')]; E33['f2_cm']=float(ER.uniform(_lo,_hi))/100; _th=float(ER.uniform(0,2*np.pi)); E33['f2_u']=np.array([np.cos(_th),np.sin(_th)])
     E33['rsign']=int(ER.choice([-1,1])); E33['roff']=0.0; E33['rheld']=False; E33['t_arr0']=None
+    if M1D is not None: M1D.reset()
+    M2S=MF.M2State(A.m_lift,A.m_drop) if A.m2 else None; MTR=[]; MEV=dict(rel=[],cl=[],c_gt=None,c_tr=None,c_gr=None,rel_off=[]); _pg=-1.0; vrcur=0.0
     if A.recbelt: vr=v; v=0.0
     else: vr=0.0
     if A.f4:
@@ -787,13 +798,13 @@ for ep in range(A.eps):
             try: _rj=R.get_object(_rn).joints[-1]; E33['rqa']=R.sim.model.get_joint_qpos_addr(_rj)[0]; E33['rva']=R.sim.model.get_joint_qvel_addr(_rj)[0]; E33['rbid']=R.obj_body_id[_rn]
             except Exception as _e: E33['rqa']=None
         if vr>0 and E33.get('rqa') is not None and not E33['rheld']:
-            if t_lift is not None and act[6]<0: E33['rheld']=True  # released the target after lifting: the receptacle stops (release belt)
+            if t_lift is not None and act[6]<0 and not A.m1: E33['rheld']=True  # (E-0038 --m1: never stops) released the target after lifting: the receptacle stops (release belt)
             else:
                 if A.belt=='rand' and ER.rand()<dt/A.tau: E33['rsign']=-E33['rsign']
                 _s=vr/100*dt*E33['rsign']
                 if not (lo<=E33['roff']+_s<=hi): E33['rsign']=-E33['rsign']; _s=-_s
                 if not (lo<=E33['roff']+_s<=hi): _s=0.0
-                E33['roff']+=_s; R.sim.data.qpos[E33['rqa']+A.axis]+=_s; R.sim.data.qvel[E33['rva']+A.axis]=_s/dt; R.sim.forward()
+                E33['roff']+=_s; R.sim.data.qpos[E33['rqa']+A.axis]+=_s; R.sim.data.qvel[E33['rva']+A.axis]=_s/dt; R.sim.forward(); vrcur=_s/dt
         if A.f2 and E33['fired'] is None and ((A.tstar>=0 and t>=A.tstar) or (A.tstar<0 and E33['t_arr0'] is not None and t>=E33['t_arr0']+E33['ev_off'])):
             if t_lift is not None or act[6]>0: E33['fired']=False
             else:
@@ -820,9 +831,10 @@ for ep in range(A.eps):
                 _o=R.sim.data.body_xpos[bid]; _b=R.sim.data.body_xpos[R.obj_body_id[_bk[0]]]
                 if np.linalg.norm(_o[:2]-_b[:2])<0.07 and _o[2]<_b[2]+0.20: E33['geom_orig']=True
         vcur=0.0
+        if M2S is not None and v>0: held=not M2S.update(R,name,float(R.sim.data.qpos[qa+2]-z0),t); t_lift=M2S.lifts[0] if (M2S.lifts and t_lift is None) else t_lift  # E-0038 --m2: ride / lifted state machine
         if v>0 and not held:
             gd=float(np.linalg.norm((R.sim.data.site_xpos[R.robots[0].eef_site_id]-R.sim.data.body_xpos[bid])[:2]))
-            if not A.move_obj and R.sim.data.qpos[qa+2]-z0>A.rel: held=True; t_lift=t
+            if not A.move_obj and not A.m2 and R.sim.data.qpos[qa+2]-z0>A.rel: held=True; t_lift=t
             elif not A.move_obj and A.grel and grip>0 and gd<A.grel: held=True; t_grel=t  # --grel r: belt also lets go once the gripper is closing within r m of the object (it holds it)
             else:
                 if A.belt=='rand' and br.rand()<dt/A.tau: sign=-sign
@@ -872,6 +884,19 @@ for ep in range(A.eps):
         if getattr(P,'C',None) is not None and isinstance(P.C,dict) and P.C.get('role_state') in (2,3):  # P-ROLE: causal carry-marker run length
             _fq=R.sim.data.qpos[R.robots[0]._ref_gripper_joint_pos_indexes]; _c=CF.carry_cond(float(act[6]),float(_fq[0]-_fq[1]),R.sim.data.site_xpos[R.robots[0].eef_site_id],R.sim.data.body_xpos[bid],ROLEZ0[0])
             ROLERUN[0]=ROLERUN[0]+1 if _c else 0
+        if A.m1 or A.m2:  # E-0038 events and per-step trace (pre-step state, as TR)
+            _rb=E33.get('rbid'); _gr=MF.gripper(R)
+            _cgt=MF.touch(R,_gr,R.get_object(name)); _ctr=MF.touch(R,R.get_object(name),R.get_object(R.obj_of_interest[1])) if _rb is not None else False; _cgr=MF.touch(R,_gr,R.get_object(R.obj_of_interest[1])) if _rb is not None else False
+            if _cgt and MEV['c_gt'] is None: MEV['c_gt']=t
+            if _ctr and MEV['c_tr'] is None: MEV['c_tr']=t
+            if _cgr and MEV['c_gr'] is None: MEV['c_gr']=t
+            if act[6]>0 and _pg<=0: MEV['cl'].append(t)
+            if act[6]<0 and _pg>0 and t_lift is not None:
+                MEV['rel'].append(t)
+                if _rb is not None: MEV['rel_off'].append(round(float(np.linalg.norm(R.sim.data.body_xpos[bid][:2]-R.sim.data.body_xpos[_rb][:2])),4))
+            _pg=float(act[6])
+            if A.mtrace: MTR.append([t]+[round(float(x),4) for x in R.sim.data.body_xpos[bid]]+MF.quat(R,bid)+([round(float(x),4) for x in R.sim.data.body_xpos[_rb]]+MF.quat(R,_rb) if _rb is not None else [None]*7)+[round(float(x),4) for x in R.sim.data.site_xpos[R.robots[0].eef_site_id]]+MF.site_quat(R,R.robots[0].eef_site_id)+[round(float(act[6]),2),round(vcur,4),round(vrcur,4),int(_cgt),int(_ctr),int(_cgr),int(MF.grasped(R,name)),(M2S.riding if M2S is not None else None),(M1D.run if M1D is not None else None)])
+        vrcur=0.0
         if A.trace: TR.append([t]+[round(float(x),4) for x in R.sim.data.body_xpos[bid]]+[round(float(x),4) for x in R.sim.data.site_xpos[R.robots[0].eef_site_id]]+[round(float(act[6]),2),round(vcur,3),int(held)]+[round(float(x),5) for x in R.sim.data.qpos[R.robots[0]._ref_gripper_joint_pos_indexes]]+[round(float(x),4) for x in act[:3]])  # t, object xyz, hand xyz, gripper command, belt velocity, held, finger joint positions (2), executed xyz action (3; 2026-12-01)
         if A.rtraj:
             # E-0024 opening-motion record: arm qpos (7), per-joint limit margin (rad), MuJoCo contact count, executed command (7).
@@ -1118,6 +1143,10 @@ for ep in range(A.eps):
         _bk=[k for k in R.obj_body_id if k.startswith('basket')]
         rows[-1]['xinst']=dict(A=name,B=XB,swap=XSW,instr=XIN,first_lift=XL['first'],fin=XL.get('pos'))
     if A.instr_alt>=0: rows[-1]['instr_obj']=a_alt
+    if A.m1 or A.m2:
+        rows[-1]['m']=dict(fam='M1' if A.m1 else 'M2',ev=MEV,arr=[[int(a_),int(b_)] for a_,b_ in E33['arr']],m1=(dict(n_on=M1D.n_on,n_on_held=M1D.n_on_held,t_first_on=M1D.t_first_on,run_end=M1D.run) if M1D is not None else None),m2=(dict(lifts=M2S.lifts,drops=M2S.drops) if M2S is not None else None),
+            mtr_cols='t,tx,ty,tz,tqw,tqx,tqy,tqz,rx,ry,rz,rqw,rqx,rqy,rqz,ex,ey,ez,eqw,eqx,eqy,eqz,grip,v_tgt_cmd,v_rec_cmd,c_grip_tgt,c_tgt_rec,c_grip_rec,grasped,m2_riding,m1_run')
+        if A.mtrace: rows[-1]['mtr']=MTR
     if A.trace: rows[-1]['fin_all']={k_:[round(float(x),4) for x in R.sim.data.body_xpos[R.obj_body_id[k_]]] for k_ in R.obj_body_id}  # E-0015: final position of every object (placement of a non-target bowl)
     if A.trace: rows[-1].update(rise={k_:round(OZ[k_]-OZ0[k_],4) for k_ in OZ0},first_close=FCL,target=name,tr=TR,poi={k:[round(float(x),4) for x in R.sim.data.body_xpos[R.obj_body_id[k]]] for k in R.obj_of_interest if k in R.obj_body_id},z0=round(float(z0),4))
     if A.rtraj: rows[-1]['tr2']=TR2; rows[-1]['armnom']=int(A.armnom)
