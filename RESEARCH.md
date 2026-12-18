@@ -9,8 +9,8 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 - Method in use: t2_ours_para_t on BCall's 9.5M int8 Hailo-8L encoder.
 - Math target: none.
 - Reply owed: the user decides the machine-level install, Q-003, Q-008.
-- Running (2 calls): (a) E-0043 exec_p2 (gs09 GPUs 1-3 + the Pi): released TurboVLA timed on the Pi, analyzer fixed for review_2, new smoke -> results/probes/p2.md -> prereg revision 4 (only what review_2 asked), fix check, lock, launch check, stage S on gs09. Round cap reached: a new design change needs a new E. (b) Codex reading of E-0042 p2: process/readings/E-0042-p2/reading.md -> D1's next step.
-- Next: as above; the board comparison once at the end (D-022). reading E-0042-p2 (PI): shows no shift along the geometric prediction (mean cosine -0.23 [-0.52, +0.06], 30 states, unaudited), which does not prove the rival / next: drop the calibration correction, gate a D1 design whose control is paired-view flow agreement.
+- Running (2 calls): (a) E-0043 exec_p2 (gs09 GPUs 1-3 + the Pi): released TurboVLA timed on the Pi, analyzer fixed for review_2, new smoke -> results/probes/p2.md -> prereg revision 4 (only what review_2 asked), fix check, lock, launch check, stage S on gs09. Round cap reached: a new design change needs a new E. (b) E-0042 exec_p3 (gs09 GPU 4, offline): do the frozen features keep what the head needs when the camera moves -> p3.md -> Codex reading: separable -> gate paired-view flow agreement vs ordinary flow matching on the same pairs; only full replacement helps -> picture or representation side, no head-side loss.
+- Next: as above; the board comparison once at the end (D-022). Calibration correction dropped (D-PI-261218-D1cam).
 - Ruled out: the pause as the cause (E-0039); more of E-0032's labels; belts that drive a grasped bowl (E-0038).
 - Armed wait: watch.py on gsai-login-2; hourly job.
 - Open decisions: Q-002, Q-003, Q-004, Q-008.
