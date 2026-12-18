@@ -5,12 +5,13 @@
 # Hold tests (g4; --m_test settle24): M2, the next 8 usable inits per task: 40 moving per arm, the first 4 of them also at speed 0 (20). Seed 17000+...
 # Plain static LIBERO, OURS, on the M2 main units (sanity b). All outside the panel (inits 0-19, seeds 13000+).
 import argparse, json
-p = argparse.ArgumentParser(); p.add_argument('out'); p.add_argument('--out-dir', required=True); p.add_argument('--gpus', default='0,1,2,3,4,5,6,7'); p.add_argument('--k', type=int, default=2); a = p.parse_args()
+p = argparse.ArgumentParser(); p.add_argument('out'); p.add_argument('--out-dir', required=True); p.add_argument('--gpus', default='0,1,2,3,4,5,6,7'); p.add_argument('--k', type=int, default=2); p.add_argument('--fams', default='M1,M2'); p.add_argument('--belt', default='step'); a = p.parse_args()
 E = '/NAS/SJ/POSTECH/dl_imp/project/experiments/E-0038/results'; R2 = json.load(open(E + '/m2_ranges.json'))['tasks']
 SP = '--policy sp --ckpt t2_ours_para_t.pt --suite libero_spatial'; ARM = {'OURS': (SP, '--d 2 --dauto 1 --dd_mix 0.07 --mode async'), 'TV': ('--policy remote --suite libero_spatial', '--d 24 --mode sync --E 12')}
-FAM = {'M1': f'--m1 1 --m1_ranges {E}/m1_ranges.json --tau 1', 'M2': f'--m2 1 --m2_ranges {E}/m2_ranges.json --tau 1 --m2_on table'}; V = {'mov': '--v 10', 's0': '--v 0'}
+FAM = {'M1': f'--m1 1 --m1_ranges {E}/m1_ranges.json --tau 1', 'M2': f'--m2 1 --m2_ranges {E}/m2_ranges.json --tau 1 --m2_on table --m2_belt {a.belt}'}; V = {'mov': '--v 10', 's0': '--v 0'}
 J = []
 def add(kind, fam, cond, arm, t, inits, base, extra=''):
+    if fam not in a.fams.split(','): return
     i0 = inits[0]; J.append((len(inits) * (2 if cond == 'mov' else 1), f"{kind}_{fam}_{cond}_{arm}_t{t}", arm, f"--task {t} --eps {inits[-1]-i0+1} --seed {base+100*t+i0} --init0 {i0} --m_inits {','.join(map(str, inits))} --E 8 --nfe 4", FAM.get(fam, '') + ' ' + V.get(cond, '') + extra))
 for arm in ('OURS', 'TV'):
     for cond in ('mov', 's0'):

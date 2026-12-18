@@ -101,12 +101,42 @@ class Belt:
         reverses (no drive in that step); a write that would put the bowl into the gripper is undone and only the velocity is set (mode 2);
       range = absolute y interval. After a gripper touch it is cut to the collision-free part at the present place; a bowl that was touched and left
         the table gets a new interval, the collision-free part of +-10 cm around where it lies (forward-kinematics scan, 2.5 mm steps, 5 mm margin);
+      sub=True (exec_4, prereg revision after exec_3): mode 2 drives the bowl at every physics substep (25 per env step) as a real conveyor would: a
+        force along the belt, F = mu N + m (v - v_bowl) / dt_sub, limited to [0, 2 mu N] (mu, N = live bowl-table friction and normal force). mu N
+        cancels the sliding friction of the still table, so the net push is at most mu N, what a moving belt surface can transmit; a finger that
+        blocks or presses harder than that holds the bowl. No position and no velocity write in mode 2. The force ends for the rest of the env step
+        when both fingers touch the bowl or a new bowl-scene contact appears (the belt then reverses), and is 0 while the table carries nothing.
+        With a gripper touch the caller counts the bowl as on the table up to 3 mm above its start height (a push lifts it by ~0.2 mm for a step).
+        sub=False (the exec_3 belt): one velocity write per env step; table friction (mu g = ~1 g) stops the bowl after ~0.5 mm, i.e. ~1 cm/s.
       not driven (two-finger latch, off the table, >= 3 cm up): mode 0; at the latch, what is left of the belt velocity is removed."""
 
-    def __init__(s, R, qa, va, axis, v_cms, lo, hi, tau, dt, rng, carriage=False, bid=None, C=None):
+    def __init__(s, R, qa, va, axis, v_cms, lo, hi, tau, dt, rng, carriage=False, bid=None, C=None, sub=False):
         s.R, s.qa, s.va, s.axis, s.v, s.lo, s.hi, s.tau, s.dt, s.rng, s.car, s.C = R, qa, va, axis, v_cms / 100.0, lo, hi, tau, dt, rng, carriage, C
         s.sign = int(rng.choice([-1, 1])); s.off = 0.0; s.nrev = 0; s.q0 = R.sim.data.qpos[qa:qa + 7].copy(); s.bid = bid; s.vlast = 0.0; s.vrm = []
-        y = float(s.q0[axis]); s.ylo, s.yhi = y + lo, y + hi; s.stale = None; s.mode = 0; s.n_undo = 0; s.rescans = []
+        y = float(s.q0[axis]); s.ylo, s.yhi = y + lo, y + hi; s.stale = None; s.mode = 0; s.n_undo = 0; s.rescans = []; s.use_sub = bool(sub) and not carriage and s.v > 0; s.vsub = None; s.mass = float(R.sim.model.body_mass[bid]) if bid is not None else 0.0; s.dts = float(R.sim.model.opt.timestep); s.n_sub = 0; s.n_sub_stop = 0
+        R._e38_belt = s
+        if s.use_sub and not hasattr(R, '_e38_pre'):  # hook: _pre_action runs right before every sim.step
+            R._e38_pre = R._pre_action
+            def pre(action, policy_step=False): R._e38_pre(action, policy_step); R._e38_belt.substep()
+            R._pre_action = pre
+
+    def substep(s):
+        if s.use_sub: s.R.sim.data.xfrc_applied[s.bid, s.axis] = 0.0
+        if s.vsub is None: return
+        R = s.R; d = R.sim.data; G = s.C.G; lf = rf = False; muN = 0.0; m_, d_ = R.sim.model._model, d._data; f6 = np.zeros(6)
+        for i in range(d.ncon):
+            c = d.contact[i]; a, b = int(c.geom1), int(c.geom2)
+            for x, y in ((a, b), (b, a)):
+                if x in G['bowl']:
+                    lf |= y in G['lf']; rf |= y in G['rf']
+                    if y in G['table']: mujoco.mj_contactForce(m_, d_, i, f6); muN += float(c.friction[0]) * max(float(f6[0]), 0.0)
+        hit = worse(bowl_contacts(R, s.C)[0], s.base)
+        if (lf and rf) or hit:
+            s.vsub = None; s.n_sub_stop += 1
+            if hit: s.sign = -s.sign; s.nrev += 1
+            return
+        sg = np.sign(s.vsub); F = min(max(muN + s.mass * (abs(s.vsub) - sg * float(d.qvel[s.va + s.axis])) / s.dts, 0.0), 2 * muN)  # 0 while the table carries nothing
+        d.xfrc_applied[s.bid, s.axis] = sg * F; s.n_sub += 1
 
     def scan(s, dropped):
         """Collision-free y interval at the present place (kinematic, state restored)."""
@@ -127,7 +157,7 @@ class Belt:
     def step(s, drive=True, grasped=False, touch=False, on_table=True):
         """Advance one env step; returns the commanded velocity (m/s), 0 when not driven. s.mode: 0 none, 1 position write + velocity, 2 velocity only."""
         if s.rng.rand() < s.dt / s.tau: s.sign = -s.sign; s.nrev += 1  # reversal draw every step (driven or not), so the stream stays aligned
-        d = s.R.sim.data; s.mode = 0
+        d = s.R.sim.data; s.mode = 0; s.vsub = None
         if s.car:
             ds = s.v * s.dt * s.sign if (drive and s.v > 0) else 0.0
             if ds and not (s.lo <= s.off + ds <= s.hi): s.sign = -s.sign; ds = -ds; s.nrev += 1
@@ -152,7 +182,10 @@ class Belt:
             base, _ = bowl_contacts(s.R, s.C); d.qpos[j] = y + ds; s.R.sim.forward(); new, g = bowl_contacts(s.R, s.C); s.mode = 1
             if worse(new, base): d.qpos[j] = y; d.qvel[jv] = v0; s.R.sim.forward(); s.sign = -s.sign; s.nrev += 1; s.n_undo += 1; s.mode = 0; s.vlast = 0.0; return 0.0
             if g: d.qpos[j] = y; s.mode = 2
-        d.qvel[jv] = ds / s.dt; s.R.sim.forward(); s.vlast = ds / s.dt; return ds / s.dt
+        s.vlast = ds / s.dt
+        if s.use_sub and s.mode == 2: s.R.sim.forward(); s.vsub = ds / s.dt; s.base = bowl_contacts(s.R, s.C)[0]
+        else: d.qvel[jv] = ds / s.dt; s.R.sim.forward()
+        return ds / s.dt
 
 
 class Success:

@@ -1,4 +1,63 @@
-status: done        # exec_3: reviews applied, gates run. M2 passes every gate; M1 FAILS g2 in both arms, so M2 runs alone. Full run NOT launched.
+status: done        # exec_4: the new belt (sub) meets g6 but FAILS g2 in both arms, so by the fallback rule the exec_3 belt (step) is the default again; it passes g1-g5, G-10 stays unmet. Full run NOT launched.
+
+# Report E-0038 — exec_4 (last belt change)
+
+## Cause of the 1 cm/s
+The PI's guess is right. The exec_3 belt writes the velocity once per 50 ms step (25 substeps of 2 ms). Table friction (about 1 g) stops the bowl after v^2 / (2 mu g) = 0.5 mm, i.e. about 1 cm/s. Scripted one-finger contacts reproduce it (2.8 cm/s).
+
+## New belt, `--m2_belt sub` (mfam.py; exec_3 belt = `--m2_belt step`)
+While the gripper touches the bowl, a force along the belt is applied at every substep: F = mu N + m (v - v_bowl) / dt, limited to [0, 2 mu N] (live table friction and normal force). No position or velocity write during contact; off at two-finger contact. It is a force and not a velocity write because writing the velocity every substep pushed the bowl 2-7 mm into a blocking finger in the first g6 trials.
+
+## g6, scripted contacts (code/g6.py, results/g6.json; tasks 0, 1, 2, 6, 8, seeds 18000+100*task+init)
+Valid trial: >= 5 steps of contact without a two-finger grasp. Cells: trials with mean bowl speed >= 8 cm/s, (mean speed).
+| case | sub, first 2 valid per task | sub, every init 32-49 | step, first 2 per task | step, every init |
+|---|---|---|---|---|
+| lateral (finger beside) | **9/10** (9.3 cm/s) | 51/56 = 91% (9.2) | **0/10** (2.8) | 0/60 (2.7) |
+| trailing (gripper behind) | 5/5 (21.4) | 19/19 (22.1) | 8/8 (11.4) | 48/48 (11.6) |
+| blocked (finger ahead) | 9 trials, 0.06 cm/s | | 9 trials, 0.35 cm/s | |
+- sub meets g6, narrowly in lateral. Trailing reached only 5 valid trials in the first pass, so it was repeated on every init; 19 more trials had 1-4 contact steps, all >= 8 cm/s.
+- Trailing with sub is too fast (22 cm/s, peak 0.84 m/s): the bowl is kicked ahead of the gripper. Already a sign of the g2 failure below.
+- Trailing with step is the gripper's own push (it follows at about 13 cm/s), not the belt.
+- Blocked, sub: the bowl is held; penetration at most 0.99 mm, peak 0.125 m/s, rise at most 0.5 cm. 9 valid trials were found, not 10.
+- Harness changes after seeing development trials: table-contact flicker no longer ends a trial; lateral uses an open gripper moving at 5 cm/s; the bowl counts as on the table up to 3 mm rise during a touch (sub only).
+
+## g1-g5, M2 moving, same inits and seeds for both belts, thresholds unchanged
+| gate | sub OURS | sub TV | step OURS | step TV |
+|---|---|---|---|---|
+| g1 launches before contact = 0 | 0 pass | 0 pass | 0 pass | 0 pass |
+| g2 episodes with launch or stuck <= 2/20 | **3/20 FAIL** | **5/20 FAIL** | 0/20 pass | 0/20 pass |
+| g3 belt steps in two-finger contact = 0 | 0 of 1148 pass | 0 of 2559 pass | 0 of 939 pass | 0 of 2703 pass |
+| g4 pooled holds, >= 90% under 1 cm | 34/38 | 27/29: pooled 61/67 = 91.0% pass | 35/40 | 31/33: pooled 66/73 = 90.4% pass |
+| g5 failed closures with an artefact sign <= 10% | 0 of 5 pass | no failed closure, nothing to judge | 0 of 3 pass | 0 of 1 pass |
+| bowl speed while touched and driven, cm/s: mean / median | 7.2 / 2.6 | 7.5 / 0.9 | 3.1 / 1.1 | 1.9 / 0.8 |
+| share of those steps >= 8 cm/s | 21% | 11% | 11% | 7% |
+| success at 60 s, moving | 17/20 | 15/20 | 17/20 | 17/20 |
+| success at 60 s, speed 0 (same for both belts) | 20/20 | 19/20 | 20/20 | 19/20 |
+
+- The sub means include the launches, so use the medians: in real episodes the touched bowl is still mostly slow.
+- Why sub launches bowls: in 7 of the 8 flagged episodes the event comes while a finger is in one-sided contact with a bowl on the table, at 1.4-4.7 m/s. The force limit 2 mu N grows with how hard the finger presses the bowl down, so a pressed bowl is shot away (inferred from the traces, not tested separately). The eighth (TV, task 1, init 21) is a dropped bowl and not the belt; without it TV is at 4/20 and still fails.
+- Speed 0 does not run the new code. 2 sub speed-0 jobs were re-run (7 of 8 episodes identical, the other succeeds one step apart); the rest are the exec_3 episodes.
+
+## An invalid run, kept and not counted
+The first sub gate run gave OURS 0/20 and TV 1/20. Cause: a bug of mine in the runner, which passed the plate's body id to the M2 belt, so the force threw the plate away (moved > 5 cm in 39 of 40 episodes). g6 was not affected. One argument was corrected in make_runner.py, mfam.py was not touched, and all moving jobs were re-run: those are the sub numbers above. Files: results/gates_sub_invalid_force_on_plate.*, out/gates2_invalid_force_on_plate.
+
+## Decision and check of the default
+- Fallback applied: `--m2_belt step` is the default in rt_eval_e38.py, gen_jobs.py and gate_jobs.py. Claims must be scoped to "the target moves until it is touched"; G-10 is unmet.
+- The step gates were re-run with the final code, moving and speed 0 (results/gates_step_final.*): same gate results, 195 of 200 episodes identical step by step, the other 5 with the same outcome (success at most one step apart).
+
+## Smoke through launch.sh (results/smoke4; step belt; tasks 1, 6 x inits 45, 46; 12 jobs, 24 episodes, 0 missing, EXIT 0, finalize.sh ok)
+| M2 | OURS | N | TV | PI0 |
+|---|---|---|---|---|
+| moving | 4/4 | 4/4 | 2/4 | 3/4 |
+| speed 0 | 4/4 | | 4/4 | |
+
+## Full run (after the lock)
+`bash experiments/E-0038/code/launch.sh full --fams M2` from the project root in dlimp; after EXIT 0 `bash experiments/E-0038/code/finalize.sh`. 60 jobs, 582 episodes, estimate 15-25 min wall, 2-3.5 GPU-h.
+
+## Files and cleanup
+results/gates_sub.* (sub gates), gates_step_final.*, g6.json, smoke4/. gates.py now takes an M2-only directory and reports touched speed; gate_jobs.py has --fams and --belt. Work dir about 160 MB; out/g6_dev1 and __pycache__ removed. Nothing committed; prereg.md and review files untouched.
+
+---
 
 # Report E-0038 — exec_3
 

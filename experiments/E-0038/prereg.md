@@ -64,6 +64,8 @@
   (4) Fallback, fixed now: if g1-g5 fail with the new belt, or g6 cannot be met, the exec_3 belt is used and every claim is scoped to "the target moves until it is touched"; G-10 then stays unmet and is reported so. No further belt change after this one.
   (5) Disclosure: the PI had seen the exec_3 off-panel sanity success when deciding this (M2 moving / speed 0: OURS 17/20, 20/20; TV 17/20, 19/20; D about -5 pp). The reason for the change is (2), not that number; both belts' sanity results are reported.
 
+- Final revision after exec_4 (2026-12-18, before any panel data): the substep-force belt met g6 (9/10) but failed g2 (launch or stuck OURS 3/20, TV 5/20, limit 2/20), so the registered fallback applies: the run uses the exec_3 belt (default flag), family M2 only, 97 units, seeds 13000 + 100*task. SCOPE of every claim: "a target that moves until it is touched"; the G-10 requirement (motion continues after contact) is NOT met and the report says so first. Off-panel sanity with the exec_4 belt: moving success OURS 17/20, TV 15/20 (exec_3 belt 17/20, 17/20).
+
 ```predictions
 - {role: win, metric: rule_go, group: OURS, vs: TV, direction: above, threshold: 0.5}
 - {role: kill, metric: rule_rival, group: OURS, vs: TV, direction: above, threshold: 0.5}

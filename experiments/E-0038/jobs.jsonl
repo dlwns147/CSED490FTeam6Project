@@ -56,3 +56,17 @@
 {"run_id": "E-0038-gates", "event": "end", "end": 1797579107, "status": "EXIT 0, 91 of 91 jsons"}
 {"run_id": "E-0038-dry", "event": "end", "end": 1797579268, "status": "EXIT 0, 12 of 12"}
 {"run_id": "E-0038-dry-r2", "event": "end", "end": 1797579308, "status": "EXIT 0, resume test: one json removed, only that job re-run"}
+{"run_id": "E-0038-g6a", "where": "gs09 dlimp", "gpu_ids": "0-5", "log": "/SSD/dl_imp_vla/work/E-0038/out/g6/*.log", "cmd": "code/g6.py for belts sub, step x lateral, trailing, blocked", "status": "running", "start": 1797579475}
+{"run_id": "E-0038-g6a", "event": "killed", "end": 1797579610, "note": "harness broke off at table-contact flicker; uncapped velocity writes pushed the bowl 2-7 mm into a blocking finger"}
+{"run_id": "E-0038-g6b", "where": "gs09 dlimp", "gpu_ids": "0-5", "log": "/SSD/dl_imp_vla/work/E-0038/out/g6/*.log", "cmd": "code/g6.py, belts sub (conveyor force) and step x lateral, trailing, blocked", "status": "running", "start": 1797579713}
+{"run_id": "E-0038-gates2", "where": "gs09 dlimp", "gpu_ids": "0-7", "log": "/SSD/dl_imp_vla/work/E-0038/out/gates2.log", "cmd": "E38_GEN=gate_jobs.py code/run_stage.sh gates2 '0 1 2 3 4 5 6 7' 2 --fams M2 --belt sub (same inits and seeds as gates)", "status": "running", "start": 1797579839}
+{"run_id": "E-0038-g6b", "event": "end", "end": 1797580241, "status": "done: sub lateral 9/10, trailing 5/5 valid (10 needed); step lateral 0/10, trailing 8/8; blocked 9 valid each"}
+{"run_id": "E-0038-gates2", "event": "end", "end": 1797580241, "status": "EXIT 0 but INVALID: runner passed the plate body id to the M2 belt, force threw the plate (39/40 episodes); kept as out/gates2_invalid_force_on_plate"}
+{"run_id": "E-0038-gates3", "where": "gs09 dlimp", "gpu_ids": "0-7", "log": "/SSD/dl_imp_vla/work/E-0038/out/gates3.log", "cmd": "E38_GEN=gate_jobs.py code/run_stage.sh gates3 '0 1 2 3 4 5 6 7' 2 --fams M2 --belt sub (runner fixed; same inits, seeds as gates)", "status": "running", "start": 1797580241}
+{"run_id": "E-0038-g6c", "where": "gs09 dlimp", "gpu_ids": "0-3", "log": "/SSD/dl_imp_vla/work/E-0038/out/g6_all/*.log", "cmd": "code/g6.py, sub and step x lateral, trailing, every init 32-49", "status": "running", "start": 1797580241}
+{"run_id": "E-0038-gates3", "event": "end", "end": 1797580539, "status": "EXIT 0, 55/55; g2 FAILS (OURS 3/20, TV 5/20) -> fallback to the exec_3 belt"}
+{"run_id": "E-0038-gates4", "where": "gs09 dlimp", "gpu_ids": "0-7", "log": "/SSD/dl_imp_vla/work/E-0038/out/gates4.log", "cmd": "E38_GEN=gate_jobs.py code/run_stage.sh gates4 '0 1 2 3 4 5 6 7' 2 --fams M2 --belt step (reproduce exec_3 M2 gates, moving and speed 0, with the final runner)", "status": "running", "start": 1797580539}
+{"run_id": "E-0038-g6c", "event": "end", "end": 1797580783, "status": "done, 4 runs, results/g6.json"}
+{"run_id": "E-0038-gates4", "event": "end", "end": 1797580783, "status": "EXIT 0, 55/55, results/gates_step_final.json"}
+{"run_id": "E-0038-smoke4", "where": "gs09 dlimp", "gpus": 8, "gpu_ids": "0,1,2,3,4,5,6,7", "gpu_type": "RTX 3090", "log": "/SSD/dl_imp_vla/work/E-0038/out/smoke4.log", "cmd": "code/launch.sh smoke4 --fams M2 --tasks 1,6 --eps 2 --init0 45 --seed-base 15000", "code_rev": "910a6296d6306441", "status": "running", "start": 1797580786}
+{"run_id": "E-0038-smoke4", "event": "end", "end": 1797581008, "status": "EXIT 0, 12/12"}

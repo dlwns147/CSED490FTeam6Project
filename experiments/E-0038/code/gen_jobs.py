@@ -8,12 +8,12 @@
 import argparse,json,os
 p=argparse.ArgumentParser(); p.add_argument('out'); p.add_argument('--out-dir',required=True); p.add_argument('--gpus',default='0,1,2,3,4,5,6,7'); p.add_argument('--k',type=int,default=2)
 p.add_argument('--tasks',default=''); p.add_argument('--eps',type=int,default=0,help='episodes per task; 0 = panel'); p.add_argument('--init0',type=int,default=0); p.add_argument('--seed-base',type=int,default=13000); p.add_argument('--chunk',type=int,default=10); p.add_argument('--arms',default='OURS,N,TV,PI0'); p.add_argument('--conds',default='mov,s0'); p.add_argument('--fams',default='M1,M2')
-p.add_argument('--ranges',default='/NAS/SJ/POSTECH/dl_imp/project/experiments/E-0038/results/m1_ranges.json'); p.add_argument('--ranges2',default='/NAS/SJ/POSTECH/dl_imp/project/experiments/E-0038/results/m2_ranges.json'); a=p.parse_args()
+p.add_argument('--ranges',default='/NAS/SJ/POSTECH/dl_imp/project/experiments/E-0038/results/m1_ranges.json'); p.add_argument('--m2_belt',default='step',choices=['sub','step'],help='sub = conveyor force at every physics substep while touched (exec_4); step = exec_3 belt'); p.add_argument('--ranges2',default='/NAS/SJ/POSTECH/dl_imp/project/experiments/E-0038/results/m2_ranges.json'); a=p.parse_args()
 RG=json.load(open(a.ranges)); DROP=set(RG['dropped'])
 OURS='--policy sp --ckpt t2_ours_para_t.pt --suite libero_spatial'; NN='--policy sp --ckpt t2_ours_E35_N.pt --suite libero_spatial'; REM='--policy remote --suite libero_spatial'
 D_OURS='--d 2 --dauto 1 --dd_mix 0.07 --mode async'
 ARM={'OURS':(OURS,D_OURS,1.0),'N':(NN,D_OURS,1.0),'TV':(REM,'--d 24 --mode sync --E 12',1.0),'PI0':(REM,'--d 2 --dauto 1 --dd_lo 2 --dd_mix 0.414 --mode async',5.0)}  # last field: relative wall time per env step (smoke: OURS ~30 s, TV ~25-35 s, PI0 ~170-190 s per 1000 env steps)
-FAM={'M1':f'--m1 1 --m1_ranges {a.ranges} --tau 1','M2':f'--m2 1 --m2_ranges {a.ranges2} --tau 1 --m2_on table'}
+FAM={'M1':f'--m1 1 --m1_ranges {a.ranges} --tau 1','M2':f'--m2 1 --m2_ranges {a.ranges2} --tau 1 --m2_on table --m2_belt {a.m2_belt}'}
 COND={'mov':('--v 10',('OURS','N','TV','PI0')),'s0':('--v 0',('OURS','TV'))}
 OKU={(int(t),q['init']) for t,v in json.load(open(a.ranges2))['tasks'].items() for q in v['per_init'] if q['hi']-q['lo']>=0.05}  # usable M2 units
 G=[int(x) for x in a.gpus.split(',')]; W=[(g,k) for g in G for k in range(1,a.k+1)]; load={w:0.0 for w in W}; J=[]

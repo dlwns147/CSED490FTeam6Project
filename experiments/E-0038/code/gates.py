@@ -51,6 +51,7 @@ for fam in ('M1', 'M2'):
                 mv = lambda mode: [float(np.hypot(*(x[i+1, 1:3] - x[i, 1:3])) / 0.05) for x in T for i in range(len(x) - 1) if x[i, 40] == mode]
                 m1, m2 = mv(1), mv(2); o['driven_steps'] = dict(position=len(m1), velocity_only=len(m2)); o['driven_share_of_steps'] = (len(m1) + len(m2)) / sum(len(x) for x in T)
                 if m1: o['speed_cms'] = dict(position_median=100 * float(np.median(m1)), position_moving=float(np.mean(np.array(m1) > .005)), velocity_only_median=100 * float(np.median(m2)) if m2 else None, velocity_only_moving=float(np.mean(np.array(m2) > .005)) if m2 else None)
+                z = np.array(m2); o['touched_driven_speed_cms'] = dict(steps=len(z), mean=100 * float(z.mean()), median=100 * float(np.median(z)), share_over_8=float((z >= .08).mean())) if len(z) else None  # belt on, gripper touching, no two-finger grasp
                 pc = [(x, next((i for i in range(len(x)) if x[i, 30]), len(x) - 1)) for x in T]; o['moving_share_before_contact'] = {t: round(float(np.mean([np.hypot(*(x[i+1, 1:3] - x[i, 1:3])) / 0.05 > .005 for (x, e), r in zip(pc, R) if r['task'] == t for i in range(e)] or [0])), 3) for t in o['per_task']}
                 # (a): driven steps after the first contact / release that move
                 aa = lambda key: [np.hypot(*(x[i+1, 1:3] - x[i, 1:3])) / 0.05 > .005 for x, e in zip(T, E) if key(e) is not None for i in range(len(x) - 1) if i >= key(e) and x[i, 40] != 0]
@@ -71,8 +72,8 @@ for c in ('mov', 's0'):
 H['g4'] = H['pooled_mov']['holds'] >= 15 and H['pooled_mov']['share'] >= 0.9
 S = {(r['task'], r['init']): bool(r['ok']) for r in X.get(('plain', 'M2', 'static', 'OURS'), [])}; B = {(r['task'], r['init']): bool(r['ok']) for r in X.get(('main', 'M2', 's0', 'OURS'), [])}; ks = sorted(set(S) & set(B))
 res = dict(main=G, hold=H, b_M2=dict(n=len(ks), static=sum(S[k] for k in ks), v0=sum(B[k] for k in ks), differ=[k for k in ks if S[k] != B[k]]))
-m = lambda f, a: G[f'{f}_{a}_mov']; P = {f'g1_{f}_{a}': m(f, a)['g1'] for f in ('M1', 'M2') for a in ('OURS', 'TV')}; P.update({f'g2_{f}_{a}': m(f, a)['g2'] for f in ('M1', 'M2') for a in ('OURS', 'TV')}); P.update({f'g3_M2_{a}': m('M2', a)['g3'] for a in ('OURS', 'TV')}); P['g4_M2'] = H['g4']; P.update({f'g5_M2_{a}': m('M2', a)['g5'] for a in ('OURS', 'TV')})
-res['gates'] = P; res['n_ok'] = all(G[k]['n'] == 20 for k in G) and len(G) == 8; res['family_pass'] = {f: all(v is not False for k, v in P.items() if f'_{f}' in k) for f in ('M1', 'M2')}
+FM = [f for f in ('M1', 'M2') if f + '_OURS_mov' in G]; m = lambda f, a: G[f'{f}_{a}_mov']; P = {f'g1_{f}_{a}': m(f, a)['g1'] for f in FM for a in ('OURS', 'TV')}; P.update({f'g2_{f}_{a}': m(f, a)['g2'] for f in FM for a in ('OURS', 'TV')}); P.update({f'g3_M2_{a}': m('M2', a)['g3'] for a in ('OURS', 'TV')}); P['g4_M2'] = H['g4']; P.update({f'g5_M2_{a}': m('M2', a)['g5'] for a in ('OURS', 'TV')})
+res['gates'] = P; res['n_ok'] = all(G[k]['n'] == 20 for k in G) and len(G) == 4 * len(FM); res['family_pass'] = {f: all(v is not False for k, v in P.items() if f'_{f}' in k) for f in FM}
 json.dump(res, open(sys.argv[2], 'w'), indent=1)
 for k, o in G.items(): print(k, {x: y for x, y in o.items() if x != 'flagged'}); [print('    flagged', z) for z in o['flagged']]
 for k, o in H.items(): print('hold', k, o)
