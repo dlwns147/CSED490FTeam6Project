@@ -1,7 +1,7 @@
-The user was asked: "D1: if success from changed robot start poses clearly rises while overall success may fall by up to 5 points, does that count as an improvement? The referee's default is that overall must rise too." The answer, verbatim (2026-12-19):
+The user, 2026-12-19, verbatim, after being told the goals D1 (a harder benchmark) and D2 (moving targets):
 
-"시작자세 성공률이 머지? 전체 성공률이 중요한거 아닌가"
+"그니까 d1 d2 의 목표 자체도 결국 우리가 다른 베이스라인들보다 잘할수 있는 환경에서 측정하자는 거임"
 
-(In English: "What is the start-pose success rate? Isn't overall success what matters?")
+(In English: "What I mean is that the aim of D1 and D2 themselves is, in the end, to measure in settings where we can do better than the other baselines.")
 
-G-11 still holds: centre on the tasks our policy can do well.
+In the same exchange: "3은 빼도됨" / "다시, d3는 빼도됨" (D3, the novel idea, is dropped).

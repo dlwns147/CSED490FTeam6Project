@@ -1,0 +1,132 @@
+# Records (newest first; paths under the root folder in goal.md)
+
+- process/frontier.md (202 lines): grep it
+- process/findings.md (32 lines): grep it
+- process/observations.md (48 lines): grep it
+- process/theses.md (21 lines): grep it
+- knowledge/claims.jsonl (59 lines): grep it
+- knowledge/graveyard.jsonl (17 lines): grep it
+- knowledge/outcomes.jsonl (31 lines): grep it
+- knowledge/derivations.jsonl (1 lines): grep it
+- process/readings/E-0059-p1/reading.md | 12-19 | "observation: The job-list inventory contains zero previously unused Language variants among 390. With 30 cells per fami
+- process/readings/E-0058-p1/reading.md | 12-19 | "observation: Released TurboVLA scored 176/200 (88.0%, episode-level Wilson 95% CI 82.8–91.8%) on clean Spatial with MuJ
+- experiments/E-0059/report.md | 12-19 | status: probing
+- experiments/E-0059/results/probes/p1_precision_table.md | 12-19 | source experiments/E-0059/results/probes/p1_precision.json; hard base tasks used for 'base2': ['on_the_ramekin', 'in_the
+- experiments/E-0059/results/probes/p1.md | 12-19 | E-0059 probe p1 — panel, outcomes, precision, cost (stored records only; no policy, simulator, GPU or board)
+- experiments/E-0058/report.md | 12-19 | status: probed        # probe call p1 only (no prereg, no lock, no full run); full text: results/probes/p1.md
+- experiments/E-0058/results/probes/p1.md | 12-19 | E-0058 probe p1: are the two references faithful, do they repeat, can pi0.5 teach after success?
+- experiments/E-0059/results/probes/p1_precision_inner20000_table.md | 12-19 | source experiments/E-0059/results/probes/p1_precision_inner20000.json; hard base tasks used for 'base2': ['on_the_rameki
+- experiments/E-0059/results/probes/p1_base_inits.md | 12-19 | base-level init usage (an init index picks the same stored layout for every variant of a base task)
+- experiments/E-0059/results/probes/p1_handchecks.md | 12-19 | 1 identity mark, task 984
+- experiments/E-0059/results/probes/p1_pairs.md | 12-19 | paired outcomes (step 3), 210 cells = E-0029 panel (task variant, init 0, seed 5000)
+- experiments/E-0059/results/probes/p1_panel.md | 12-19 | panel (step 2): largest disjoint layouts (not frozen, not run)
+- experiments/E-0059/results/probes/p1_unseen_by_cell.md | 12-19 | unseen variants (no mark of any kind, any init) per family x base task
+- experiments/E-0059/results/probes/p1_identities.md | 12-19 | identities (step 1): Spatial variants by family and the marks of any init
+- process/derivations/1219-L10-precision/review_1.md | 12-19 | The proof is **valid**: I re-derived every number by hand and none failed. Its forecast is **not ready**, and its `desig
+- process/derivations/1219-L10-precision/derivation.md | 12-19 | status: "derive"
+- process/readings/E-0057-p2/reading.md | 12-19 | "observation: E-0057 p2 filled and sealed 208 perturbed and 100 nominal verdict pairs, with zero verdict episodes run. T
+- experiments/E-0057/report.md | 12-19 | status: failed         # running | smoke_pending | ready | done | failed | infeasible | blocked
+- experiments/E-0057/results/probes/p2.md | 12-19 | E-0057 p2 (prereg "p1_panel_precision", revised counts): manifest, native runner, 360 development episodes, precision pr
+- experiments/E-0043/report.md | 12-19 | status: done (2026-12-19). Stage S run, scored and audited (audit_1.md, pass): **hold, OPEN on both panels**. No board r
+- process/readings/E-0043-p7/reading.md | 12-19 | "observation: p7 reconciles all moving-panel stays and registered scores for three arms, 150 episodes each. OURS had 1,6
+- experiments/E-0043/results/probes/p6.md | 12-19 | E-0043 probe p6: why does the bowl our head releases on the moving plate not stay?
+- experiments/E-0043/results/probes/p7.md | 12-19 | E-0043 probe p7: after-release ceiling on the moving plate, and is the bowl steady before the hand touches it again?
+- process/readings/E-0043-p6/reading.md | 12-19 | "observation: p6 reconstructs an action source for all 438 moving OURS placements. The scorer reconstruction matches rec
+- experiments/E-0057/results/probes/p1.md | 12-19 | E-0057 p1_panel_precision — status: failed (Stop condition: manifest quota cannot be filled)
+- experiments/E-0042/results/probes/p5.md | 12-19 | E-0042 probe p5 — does the gain of the plain paired-view head survive the real int8 Hailo-8L features and the board's ti
+- process/readings/E-0043/reading.md | 12-19 | "observation: Both registered moving panels are OPEN. Across 150 paired units, OURS solved 113/150 at 1.92 completions/m
+- experiments/E-0043/audit_1.md | 12-19 | Recomputed verdict
+- process/readings/E-0042-p4/reading.md | 12-19 | "observation: Both existing training methods improved moved-view episode success in the float simulator. On 60 paired un
+- experiments/E-0042/results/probes/p4.md | 12-19 | E-0042 probe p4 — can a head trained on matched camera views use the frozen features, and does matched-view agreement ad
+- experiments/E-0043/results/probes/p5.md | 12-19 | E-0043 p5 (2026-12-19): close the two open points of launch_3
+- experiments/E-0043/results/probes/p4.md | 12-19 | E-0043 probe p4: the four open points of launch_2 (no registered unit, no simulation, no GPU, no model call)
+- experiments/E-0043/results/probes/p3.md | 12-19 | E-0043 probe p3: close the open points of launch_1 (evidence and logging; no registered unit run)
+- process/readings/E-0042-p3/reading.md | 12-18 | "observation: The paired low-rank correction showed no held-out translation advantage over the same-rank shuffled contro
+- experiments/E-0043/results/probes/p2.md | 12-18 | E-0043 probe p2: released TurboVLA on the Pi; arm TV's delay file; analyzer rule; fresh smoke
+- experiments/E-0042/results/probes/p3.md | 12-18 | E-0042 probe p3 — is the camera change in the frozen encoder's external feature separable from what the head needs to ac
+- process/readings/E-0042-p2/reading.md | 12-18 | "observation: The first moved-minus-clean command did not show the predicted positive alignment. Across 15 Camera cells,
+- experiments/E-0042/results/probes/p2.md | 12-18 | E-0042 probe p2 — does the moved camera shift the first approach command along the geometric prediction?
+- experiments/E-0043/results/probes/p1.md | 12-18 | E-0043 probe p1: checks left before the lock
+- process/grounding/D1-camera-shift/grounding.md | 12-18 | Keep the planned trace analysis.** E-0042 shows that moving the third-person camera disrupts grasping in this policy. Th
+- process/readings/E-0042-p1/reading.md | 12-18 | "observation: Removing the tag produced no overall success gain on the 45 perturbed cells. PP went from 47/90 tagged to 
+- experiments/E-0042/results/probes/p1.md | 12-18 | Status: complete (2026-12-18, 13:00 UTC). All planned episodes finished; nothing was stopped early. Not audited.
+- experiments/E-0042/results/probes/p1_texts.md | 12-18 | | cell | family | tagged (E-0042) | plain (base task definition) |
+- experiments/E-0035/report.md | 12-18 | Report E-0035
+- experiments/E-0042/results/probes/p1.brief.md | 12-18 | E-0042 probe p1 — what does the benchmark's instruction tag cost?
+- experiments/E-0042/report.md | 12-18 | No registered unit was run in any arm. All checks use initial states 10-13 and seed 7000. No success figure by arm was c
+- experiments/E-0041/report.md | 12-18 | status: done; g1, g2, g4 pass; g3 failed twice with pose checks, then **g3c (revision 1) passes with a 3 s window**. The
+- experiments/E-0040/report.md | 12-18 | Report E-0040 — exec_1 (prereg "Revision after review_1" and the decisions after the interim report)
+- experiments/E-0039/report.md | 12-18 | Report E-0039 — exec_1
+- experiments/E-0038/report.md | 12-18 | status: closed         # HOLD (INCONCLUSIVE), audit pass, 2026-12-18; M2 only, "moves until touched"; G-10 not met; no b
+- experiments/E-0056/report.md | 12-14 | status: infeasible         # running | smoke_pending | ready | done | failed | infeasible | blocked
+- experiments/E-0056/results/probes/p4.md | 12-14 | E-0046 probe p4 — CPU sensitivity and decision-resolution probe
+- experiments/E-0056/results/probes/p3.md | 12-14 | E-0046 probe p3 — task-by-family matched precision probe
+- experiments/E-0056/results/probes/p2.md | 12-13 | E-0046 probe p2 — paired closed-loop precision and parity on 30 development cells
+- experiments/E-0055/report.md | 12-13 | status: done        # running | smoke_pending | ready | done | failed | infeasible | blocked
+- experiments/E-0055/results/probes/p1.md | 12-13 | E-0045 probe p1 — exposure of native successes to an independent gripper redraw
+- scouts/261213-1255-D1b18/dispositions.md | 12-13 | Dispositions — batch 261213-1255-D1b18 (D1: failures at or before the first sub-goal)
+- scouts/261213-0930-G9b14/dispositions.md | 12-13 | Dispositions — batch 261213-0930-G9b14 (G-9 research track: Goal P G-P3/G-P4/G-P5)
+- scouts/261213-1255-D1b18/gate_claude.md | 12-13 | Value gate for batch 261213-1255-D1b18 (K1, K2)
+- scouts/261213-1255-D1b18/gate_codex.md | 12-13 | verdict: PARK
+- experiments/E-0054/report.md | 12-13 | status: probed (probe p1; see results/probes/p1.md)
+- experiments/E-0054/results/probes/p1.md | 12-13 | Probe p1: census of the E-0032 C head's failures on its 105 Plus L10 cells (E-0044)
+- scouts/261213-1150-D1b17/dispositions.md | 12-13 | Dispositions — batch 261213-1150-D1b17 (D1: memory / stage / long-horizon, action representation)
+- scouts/261213-1150-D1b17/gate_claude.md | 12-13 | K1: can a corrected view of a finished subgoal beat a perfect collision fix?
+- scouts/261213-1150-D1b17/gate_codex.md | 12-13 | K1 — PARK, strong.** The collision-only upper bound makes this a genuinely discriminating question. The unresolved issue
+- experiments/E-0053/report.md | 12-13 | Report — E-0043
+- experiments/E-0052/report.md | 12-13 | status: done        # probe calls p0, p1, p2 (feasibility); no full run, no verdict
+- experiments/E-0052/results/probes/p3.md | 12-13 | p3 — native / truthful / continued-motion / state-frame replay at the request that produced the first lifted open comman
+- scouts/261213-1100-G7b16/dispositions.md | 12-13 | Dispositions — batch 261213-1100-G7b16 (D2 after E-0041: what happens before the first release)
+- experiments/E-0052/results/probes/p2.md | 12-13 | p2 — replay / render fidelity and cost of the paired imagery contrast (development cells, gs09 GPUs 0-3)
+- experiments/E-0052/results/probes/p0.md | 12-13 | p0 — which inputs can carry arm velocity; observation timestamp of each request (code reading, no GPU)
+- experiments/E-0052/results/probes/p1.md | 12-13 | p1 — stored-trace census (E-0035 N, F3 v10, 200 cells, tasks 0-9 x 20 inits); no re-run needed
+- scouts/261213-1100-G7b16/gate_claude.md | 12-13 | I couldn't adopt either candidate this round. Both get **PARK**, class **moderate**. Each needs one cheap logs or code c
+- scouts/261213-1100-G7b16/gate_codex.md | 12-13 | K1 — REJECT, strong question.** The proposed WIN can arise from a geometric release rule without any learned slowdown tr
+- experiments/E-0051/report.md | 12-13 | status: done        # verdict KILL (results/verdict_record.json)
+- experiments/E-0049/report.md | 12-13 | Report E-0039 — does the int8 Hailo encoder redistribute which scenes succeed? (C-0055)
+- experiments/E-0051/audit_1.md | 12-13 | Recomputed verdict
+- experiments/E-0049/audit_1.md | 12-13 | Recomputed verdict
+- scouts/261213-0952-D1b15/dispositions.md | 12-13 | Dispositions — batch 261213-0952-D1b15 (D1 harder benchmark)
+- scouts/261213-0952-D1b15/gate_claude.md | 12-13 | Gate: batch 261213-0952-D1b15 (K1, K2)
+- scouts/261213-0952-D1b15/gate_codex.md | 12-13 | verdict: REJECT
+- scouts/261213-0930-G9b14/gate_claude.md | 12-13 | Both candidates fail the gate, and neither is settled, so both go back to their authors for repair.
+- scouts/261213-0930-G9b14/gate_codex.md | 12-13 | K1 — REJECT, moderate value. K2 — PARK, strong value.** Neither candidate duplicates G-0001. K2 has a genuinely discrimi
+- experiments/E-0050/report.md | 12-13 | status: probed         # running | smoke_pending | ready | done | failed | infeasible | blocked
+- experiments/E-0050/results/probes/p1.md | 12-13 | E-0040 probe p1: feasibility of the post-miss takeover contrast (development cells only)
+- scouts/261213-0830-G7b13/dispositions.md | 12-13 | Dispositions — batch 261213-0830-G7b13 (D2, resumed by D-PI-261213-4)
+- scouts/261213-0830-G7b13/gate_claude.md | 12-13 | Neither candidate is adopted. **K1 is REJECTED** as incremental: it splits an existing question, and the experiment only
+- scouts/261213-0830-G7b13/gate_codex.md | 12-13 | K1 — PARK, moderate.** The intervention estimates a useful quantity that the existing recovery literature leaves open. I
+- experiments/E-0035/audit_2.md | 12-13 | Audit E-0035 · Re-audit
+- experiments/E-0035/audit_1.md | 12-13 | Recomputed verdict
+- experiments/E-0049/results/probes/p2.md | 12-13 | E-0039 probe p2 — timing replay (dev cells Objec_t1947, Robot_t432, Senso_t1463 at init 40; both arms, both E-0038 p2 se
+- experiments/E-0049/results/probes/p2_tables.md | 12-13 | per execution
+- experiments/E-0049/results/probes/p1.md | 12-13 | E-0039 probe p1 — panel, analyzer, fixtures, timing check (pre-lock tooling; no question units run)
+- experiments/E-0049/results/probes/p1_timing.md | 12-13 | | case | arm | pair | ok | t(steps) | cap(282) | decisions ninf | holds | acts | acts/decision | inferred request ticks 
+- experiments/E-0048/results/probes/p2.md | 12-13 | E-0038 probe p2 — 30 balanced development cells x 2 independent pairs (HEF vs float), t2_ours_para_t
+- experiments/E-0048/report.md | 12-13 | status: done        # running | smoke_pending | ready | done | failed | infeasible | blocked
+- experiments/E-0048/results/probes/p2_tables.md | 12-13 | p2: 30 cells complete of 30; chain order (randomized) [['hef', 1], ['float', 2], ['hef', 2], ['float', 1]]
+- experiments/E-0048/results/probes/p1.md | 12-13 | E-0038 probe p1 — feasibility of a float-vs-HEF encoder comparison on the board
+- scouts/261213-0640-G9b12/dispositions.md | 12-13 | Dispositions — batch 261213-0640-G9b12 (G-9, Goal P areas)
+- scouts/261213-0640-G9b12/gate_claude.md | 12-13 | I'm rejecting both candidates and sending both back for repair. Neither has an adoptable design yet. K1 has a real quest
+- scouts/261213-0640-G9b12/gate_codex.md | 12-13 | K1 — REJECT.** Recalibration could improve deployment, but the proposed comparison cannot establish that photometric cli
+- scouts/261213-0540-G8b11c/dispositions.md | 12-13 | Batch 11c dispositions (261213-0540-G8b11c, Codex co-proposal, kit 463b2d9 CODEX_ONLY)
+- scouts/261213-0525-G8b11/dispositions.md | 12-13 | Batch 11 dispositions (261213-0525-G8b11, R: G-8, input E-0037 anatomy)
+- scouts/261213-0540-G8b11c/gate_codex.md | 12-13 | verdict: REJECT
+- scouts/261213-0525-G8b11/gate_codex.md | 12-13 | K1 — REJECT, moderate value.** The static displaced-receptacle control is worthwhile, but the proposed WIN cannot establ
+- experiments/E-0037/report.md | 12-13 | Report E-0037 (measurement; no win/kill rows, so score.py/smoke/launch do not apply)
+- scouts/261213-0505-G8b10/dispositions.md | 12-13 | Batch 10 dispositions (261213-0505-G8b10, R: G-8, from the refreshed frontier)
+- experiments/E-0035/results/probes/p1.md | 12-13 | p1 — collection counts (E-0035 call 5)
+- experiments/E-0036/report.md | 12-13 | status: ready        # smoke passed on code hash 7d44d8757ad134dd806aceaf4f81eb9f04e5d5e5cd114592d0402b8065040d1f; full 
+- scouts/261213-0505-G8b10/gate_codex.md | 12-13 | K1 — REJECT, class strong.** The question could change whether D2 invests in motion prediction or faster execution. The 
+- experiments/E-0036/results/probes/p1.md | 12-13 | E-0036 probe p1 (development units; not the registered run, no result on the question)
+- experiments/E-0036/results/probes/p1_tables.md | 12-13 | 1. Success at 60 s (F3 v10, tasks 0-9 x inits 40-43; 40 cells/arm)
+- scouts/261213-0450-G7b9/dispositions.md | 12-13 | Batch 9 dispositions (261213-0450-G7b9)
+- scouts/261213-0450-G7b9/gate_codex.md | 12-13 | K1 — REJECT, moderate value.** The proposed intervention already appears explicitly in VREgo. The remaining research que
+- experiments/E-0032/report.md | 12-13 | Report E-0032
+- experiments/E-0032/audit_1.md | 12-13 | Recomputed verdict
+- experiments/E-0031/report.md | 12-13 | status: done        # round 2 finished (see "Round 2 results")
+- experiments/E-0034/report.md | 12-13 | status: done        # stage S only (call 1). Decision by the prereg rule: INCONCLUSIVE (no board).
+- experiments/E-0033/report.md | 12-13 | status: done          # call 2: F1 15/25 + TurboVLA + pi0.5 arms and F2 common-t* re-run finished, analysed (results/sel
+- scouts/261212-1930-G4b8/dispositions.md | 12-12 | Batch 8 dispositions (2026-12-12 19:20)
+
+39 older files not listed; same folders: process/readings/*/reading.md, process/derivations/*/derivation.md, process/derivations/*/review_*.md, process/notes/*/note.md, process/grounding/*/grounding.md, process/consults/*/answer.md, experiments/E-*/results/probes/p*.md, experiments/E-*/report.md, experiments/E-*/audit_*.md, scouts/*/gate_*.md, scouts/*/dispositions.md
