@@ -5,6 +5,7 @@
 > audit, scout, gate, all. Consolidated 2026-12-13 (kit 463b2d9); the previous file: git history.
 
 ## Active
+- D-031 · 2026-12-19 · all · "분석과 테스트에서 해도 됨" (read: the CPU partition cpu-max10 may be used for analyses and tests too, beside the file copies of D-027; no GPU there)
 - D-003 · 2026-12-01 · all · "analyse beyond accuracy (tokens, logits, trajectories, timing, every clue); consider mathematical / theoretical backgrounds in every PoC."
 - D-004 · 2026-12-01 · all · "Codex and Claude work independently, review each other and the overall process; only Claude writes code and runs experiments; every idea as Observation → Research Gap → Hypothesis → Falsification → Minimal PoC."
 - D-006 · 2026-12-02 · all · "Board steps must stay sequential (one Pi); never install anything on the Pi; never commit Pi access values." (no-install clause removed by D-019)

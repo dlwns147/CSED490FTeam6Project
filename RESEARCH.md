@@ -9,13 +9,13 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 - Method in use: t2_ours_para_t on BCall's 9.5M int8 Hailo-8L encoder.
 - Math target: none.
 - Reply owed: the user decides the machine-level install, Q-003, Q-008.
-- Running: (a) E-0043 stage S: 238 of 240 jobs done, 2 ran out of GPU memory at model load and run again since 01:40 (same code, done jobs kept), then the 10 s continuations -> EXIT 0: `bash experiments/E-0043/code/finalize.sh full` in dlimp, copy results here, score, Codex audit and reading; no pull on gs09 (local copies there). (b) Codex reads E-0042 p4 (process/readings/E-0042-p4/reading.md; the PI's own, written first: pi.md) -> compare branch by branch, then the D1 step.
+- Running: (a) E-0043 stage S: 238 of 240 jobs done, 2 ran out of GPU memory at model load and run again since 01:40 (same code, done jobs kept), then the 10 s continuations -> EXIT 0: `bash experiments/E-0043/code/finalize.sh full` in dlimp, copy results here, score, Codex audit and reading; no pull on gs09 (local copies there). (b) E-0042 exec_p5 (gs09 GPU 4 + the Pi, <= 1 GPU-h, 40 board-min): does the paired-view head's gain survive the real Hailo features and timing; also contact sheets of 8 episode pairs -> survives: registered simulation screen, plain head vs incumbent, all families on untouched LIBERO-10 cells; lost: fix feature compatibility first (D-PI-261219-D1p4).
 - Next: as above; the board comparison once at the end (D-022). D1's missing piece is still a contribution.
 - Ruled out: the pause as the cause (E-0039); more of E-0032's labels; belts that drive a grasped bowl (E-0038).
 - Armed wait: watch.py; hourly job.
 - Open decisions: Q-002, Q-003, Q-004, Q-008.
 - Push: approved by the user 2026-12-18 (D-026). Keep experiments/E-0031/code/board_chain31b.sh untracked until it is checked.
-- Site: Slurm works (2026-12-18 22:15): E-0042-sl1 matches gs09 in 6/6 episode lengths, E-0043-sl1 ran 3/3; RTX3090 nodes usable, A5000 untested. Login2's own 12-13 experiments are E-0048..E-0056 (experiments/RENUMBERED.md).
+- Site: Slurm works (RTX3090 checked 12-18, A5000 not); login2's own 12-13 experiments are E-0048..E-0056 (experiments/RENUMBERED.md).
 
 ## Standing
 - Goal: novel, principled improvements to a distilled robot policy on Pi 5 + Hailo-8L, board-measured, on harder benchmarks, vs π0.5 / TurboVLA at deployment timing -> CHARTER.md
@@ -29,7 +29,7 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 ## Queue
 - R (first reader done 2026-12-18: scouts/frontier-261218/pi_class.md; second blind reader and merge into process/frontier.md after E-0042's result): G-9 (user 12-13 06:20, refines G-8) frontier refresh with a dedicated Pi-class section (edge CPU/NPU small policies: best methods, numbers at matched device cost, limits, what none does) -> theses re-checked -> research batch from its rows. [01:15: both readers merged into process/frontier.md (Goal P refresh); next: theses re-checked against it and the batch areas, as a Direction with Codex, after the E-0043 and E-0042 p4 results. STAR (arXiv:2612.23995) is a new required baseline for D1.]
 (best first; preregs exist and are locked unless noted)
-0. E-0043 stage S (running), the D1 step after p4 (reading running).
+0. E-0043 stage S (running), E-0042 p5 (running).
 - Storage: /data-store1 user quota 1804 of 2000 GB. Measured 12-18 23:45: this project's largest folders sum to about 75 GB (ckpt 15, huggingface 14, dfc3 13, image 8, es 7.5, dfc4 7), so most of the use is outside it: the user decides. process/site_cleanup.sh stays off: renumbered login2 experiments keep their old names on disk (E-0038 there = E-0048 here).
 2. E-0025 HOLD: 3 Pi repeats, Language-minus-Robot-init 0/+1/+4 (mean +1.67 [-3.50, 6.84]); Robot-init flips more (10-17% vs 3-10%).
 
