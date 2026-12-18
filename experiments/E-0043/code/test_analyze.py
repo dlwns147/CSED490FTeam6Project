@@ -10,6 +10,7 @@ def row(ep, ok, sec, arm, P):
     m = []
     for t in range(40): w = [0.] * 43; w[0] = t; w[3] = .9 + (.05 if t >= 34 else 0); w[27] = 1. if t >= 27 else -1.; w[31] = w[32] = float(t >= 30); m.append(w)
     return dict(ep=ep, ok=ok, dd=[d, d] if arm in (('TV', 'TVX') if SIM else ('OURS', 'TV', 'PI0')) else None, z0=.9, mtr=m, st=st, st_cols=COLS, stay=dict(acc={'3': [k, k + 60]} if ok else {}, rel=[[k, .02, 1.]]), m=dict(arr=arr, rng=[-.05, .1], suc=dict(lifted=True)))
+RUNT = lambda a: dict(device='cuda:1', devices=['cuda:1'], gpu_name='NVIDIA GeForce RTX 3090', gpu_uuid='GPU-0000', ckpt_sha256='sha_' + dict(TV0='TV', TV7='TV').get(a, a), dtype='torch.float32', stored_bytes=4, server='fixture')
 def make(nm, ok, sec, edit=None, args=()):
     """ok(cond, arm, task, j) -> solved; sec(cond, arm, task) -> seconds when solved; j = position among the task's units"""
     D = f'{T}/{nm}'; shutil.rmtree(D, ignore_errors=True); shutil.rmtree(D + '_out', ignore_errors=True); os.makedirs(D)
@@ -21,7 +22,7 @@ def make(nm, ok, sec, edit=None, args=()):
                     I = [i for i in u if lo <= i <= hi]
                     if not I: continue
                     P = []; g = dict(arm=a, cond=c, task=t, init0=lo, stay=3, stage=1, m1=1, v=10. if c == 'mov' else 0., seed=SB + 100 * t + lo, policy=('sp' if SIM else 'pi') if a == 'OURS' else 'remote', ckpt='t2_ours_para_t.pt', dd_file='x/' + dict(TV='tv_pi_ms_rel.json', TVX='tv_pi_ms.json').get(a, ''), pace=int(a in ('OURS', 'TV') and not SIM), dd_mix=0., rck=dict(TV='rel@gpu' if SIM else 'rel@pi', TV0='rel@gpu', TV7='rel@gpu', TVX='bc@gpu').get(a, ''))
-                    d = dict(args=g, e40_noise='1', prof_dec=P, rows=[row(i - lo, bool(ok(c, a, t, u.index(i))), sec(c, a, t), a, P) for i in I])
+                    d = dict(args=g, runtime=RUNT(a), e40_noise='1', prof_dec=P, rows=[row(i - lo, bool(ok(c, a, t, u.index(i))), sec(c, a, t), a, P) for i in I])
                     if edit and edit(d, c, a, t, lo): continue
                     json.dump(d, open(f'{D}/{a}_{c}_t{t}_i{lo}.json', 'w'))
     r = subprocess.run([sys.executable, C + '/analyze.py', D, D + '_out', '--config', T + '/config.json', '--delays', T, *args], capture_output=True, text=True); return r, json.load(open(D + '_out/stage.json')) if r.returncode == 0 else None
@@ -85,4 +86,12 @@ if SIM:
     bad('tv_step_of_bc_file', own, 'delay rule')
     bad('tv_with_bc_file', lambda d, c, a, t, lo: d['args'].update(dd_file='x/tv_pi_ms.json') if (a, c, t, lo) == ('TV', 'mov', 4, 10) and SIM else None, 'delay file')
     bad('tvx_with_rel_file', lambda d, c, a, t, lo: d['args'].update(dd_file='x/tv_pi_ms_rel.json') if (a, c, t, lo) == ('TVX', 'mov', 4, 10) and SIM else None, 'delay file')
+# runtime identity (p3): a file without it, a CPU model, a mixed device, a GPU name that differs between arms, a checkpoint that differs within an arm: refused
+if SIM:
+    bad('rt_missing', lambda d, c, a, t, lo: d.pop('runtime') and None if (a, c, t, lo) == ('PI0', 'mov', 4, 10) else None, 'RUNTIME IDENTITY')
+    bad('rt_cpu', lambda d, c, a, t, lo: d['runtime'].update(devices=['cpu'], device='cpu') if (a, c, t, lo) == ('PI0', 'mov', 4, 10) else None, 'RUNTIME IDENTITY')
+    bad('rt_mixed', lambda d, c, a, t, lo: d['runtime'].update(devices=['cuda:1', 'cpu']) if a == 'OURS' else None, 'RUNTIME IDENTITY')
+    bad('rt_name_differs', lambda d, c, a, t, lo: d['runtime'].update(gpu_name='NVIDIA RTX A5000') if a == 'PI0' else None, 'GPU names differ')
+    bad('rt_sha_differs', lambda d, c, a, t, lo: d['runtime'].update(ckpt_sha256='other') if (a, c, t, lo) == ('TV', 'mov', 4, 10) else None, 'checkpoint sha256 differs')
+    bad('rt_no_uuid', lambda d, c, a, t, lo: d['runtime'].update(gpu_uuid=None) if a == 'TV0' else None, 'RUNTIME IDENTITY')
 print('ALL PASS')

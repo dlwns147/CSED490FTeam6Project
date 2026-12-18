@@ -2,6 +2,7 @@
 # Protocol of baselines/serve_turbovla2.py (pickle). Usage: serve_tv43.py rel|bc PORT cuda:G   (import Model for the parity test)
 import sys, os, socket, struct, pickle, time, numpy as np, torch
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, '/SSD/dl_imp_vla/baselines/turbovla'); from tv_io import IO
+from rtid import identity
 A = '/SSD/dl_imp_vla/work/E-0043/tv'; S = '/SSD/dl_imp_vla'
 class Model:
     def __init__(s, ck, dev):
@@ -10,6 +11,7 @@ class Model:
                                                                    device='cpu', precision='fp32', verbose=False, stats_path=S + '/baselines/turbovla/experiments/libero/configs/libero_all4_stats.json', stats_key='libero_all4_no_noops')
         if ck == 'bc': w = torch.load(A + '/bc_weights.pt', map_location='cpu'); r = p.model.load_state_dict(w, strict=False); assert not r.unexpected_keys and all(k.startswith('text_encoder') or k.split('backbone.')[-1] in ('embeddings.mask_token', 'norm.weight', 'norm.bias') for k in r.missing_keys), r
         s.m = p.model.float().to(dev).eval(); s.m.vision_encoder.set_compute_precision('fp32'); torch.backends.mha.set_fastpath_enabled(False)
+        s.rt = dict(identity([s.m], ['/SSD/huggingface/H-EmbodVis/TurboVLA/checkpoints/libero/turbovla_libero.pth'] + ([A + '/bc_weights.pt'] if ck == 'bc' else [])), arm_ck=ck, server='serve_tv43.py', dtype=str(next(s.m.parameters()).dtype), stored_bytes=sum(t.numel() * t.element_size() for t in s.m.state_dict().values()))  # read from the loaded model, once
     def raw(s, pix, st, tt, kpm, sam):
         with torch.inference_mode():
             f = lambda x: torch.as_tensor(np.ascontiguousarray(x)).to(s.dev); v = s.m.encode_vision(f(pix)); v, t = s.m.vision_language_interaction(visual_tokens=v, text_tokens=f(tt), text_key_padding_mask=f(kpm), text_self_attention_masks=f(sam))
@@ -32,7 +34,7 @@ if __name__ == '__main__':
             h = rd(c, 4)
             if h is None: c.close(); return
             m = pickle.loads(rd(c, struct.unpack('!I', h)[0]))
-            if m.get('reset'): out = dict(ok=True, ck=sys.argv[1], where='gpu')
+            if m.get('reset'): out = dict(ok=True, ck=sys.argv[1], where='gpu', rt=M.rt)
             else:
                 im = m['images']
                 with LOCK: t0 = time.perf_counter(); ch = M.act(im['observation.images.image'], im['observation.images.image2'], m['state'], m['task']); out = dict(chunk=ch, ms=1e3 * (time.perf_counter() - t0), ck=sys.argv[1], where='gpu')
