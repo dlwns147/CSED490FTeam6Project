@@ -1,0 +1,1652 @@
+{
+ "quota": {
+  "0|Background Textures": {
+   "total": 13,
+   "identity_cam": 0,
+   "short_init": 0,
+   "prior": 5,
+   "fresh": 8,
+   "fresh_any_init": 8,
+   "n_init_values": [
+    50
+   ],
+   "dev": [
+    [
+     "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket_table_12",
+     true
+    ],
+    [
+     "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket_table_10",
+     true
+    ]
+   ],
+   "dev_prior": 2,
+   "n_verdict": 3
+  },
+  "1|Background Textures": {
+   "total": 35,
+   "identity_cam": 0,
+   "short_init": 0,
+   "prior": 10,
+   "fresh": 25,
+   "fresh_any_init": 25,
+   "n_init_values": [
+    50
+   ],
+   "dev": [
+    [
+     "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket_tb_18",
+     true
+    ],
+    [
+     "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket_tb_3",
+     true
+    ]
+   ],
+   "dev_prior": 2,
+   "n_verdict": 3
+  },
+  "2|Background Textures": {
+   "total": 33,
+   "identity_cam": 0,
+   "short_init": 0,
+   "prior": 12,
+   "fresh": 21,
+   "fresh_any_init": 21,
+   "n_init_values": [
+    50
+   ],
+   "dev": [
+    [
+     "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it_table_16",
+     true
+    ],
+    [
+     "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it_table_24",
+     true
+    ]
+   ],
+   "dev_prior": 2,
+   "n_verdict": 3
+  },
+  "3|Background Textures": {
+   "total": 45,
+   "identity_cam": 0,
+   "short_init": 0,
+   "prior": 20,
+   "fresh": 25,
+   "fresh_any_init": 25,
+   "n_init_values": [
+    50
+   ],
+   "dev": [
+    [
+     "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_tb_10",
+     true
+    ],
+    [
+     "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_table_15",
+     true
+    ]
+   ],
+   "dev_prior": 2,
+   "n_verdict": 3
+  },
+  "4|Background Textures": {
+   "total": 44,
+   "identity_cam": 0,
+   "short_init": 0,
+   "prior": 10,
+   "fresh": 34,
+   "fresh_any_init": 34,
+   "n_init_values": [
+    50
+   ],
+   "dev": [
+    [
+     "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate_tb_20",
+     true
+    ],
+    [
+     "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate_table_28",
+     true
+    ]
+   ],
+   "dev_prior": 2,
+   "n_verdict": 3
+  },
+  "5|Background Textures": {
+   "total": 13,
+   "identity_cam": 0,
+   "short_init": 0,
+   "prior": 8,
+   "fresh": 5,
+   "fresh_any_init": 5,
+   "n_init_values": [
+    50
+   ],
+   "dev": [
+    [
+     "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy_table_17",
+     true
+    ],
+    [
+     "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy_table_14",
+     true
+    ]
+   ],
+   "dev_prior": 2,
+   "n_verdict": 3
+  },
+  "6|Background Textures": {
+   "total": 39,
+   "identity_cam": 0,
+   "short_init": 0,
+   "prior": 11,
+   "fresh": 28,
+   "fresh_any_init": 28,
+   "n_init_values": [
+    50
+   ],
+   "dev": [
+    [
+     "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate_tb_12",
+     true
+    ],
+    [
+     "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate_table_25",
+     true
+    ]
+   ],
+   "dev_prior": 2,
+   "n_verdict": 3
+  },
+  "7|Background Textures": {
+   "total": 8,
+   "identity_cam": 0,
+   "short_init": 0,
+   "prior": 6,
+   "fresh": 2,
+   "fresh_any_init": 2,
+   "n_init_values": [
+    50
+   ],
+   "dev": [
+    [
+     "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket_table_1",
+     true
+    ],
+    [
+     "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket_table_16",
+     true
+    ]
+   ],
+   "dev_prior": 2,
+   "n_verdict": 2
+  },
+  "8|Background Textures": {
+   "total": 31,
+   "identity_cam": 0,
+   "short_init": 0,
+   "prior": 17,
+   "fresh": 14,
+   "fresh_any_init": 14,
+   "n_init_values": [
+    50
+   ],
+   "dev": [
+    [
+     "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove_table_9",
+     true
+    ],
+    [
+     "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove_tb_9",
+     true
+    ]
+   ],
+   "dev_prior": 2,
+   "n_verdict": 3
+  },
+  "9|Background Textures": {
+   "total": 28,
+   "identity_cam": 0,
+   "short_init": 0,
+   "prior": 11,
+   "fresh": 17,
+   "fresh_any_init": 17,
+   "n_init_values": [
+    50
+   ],
+   "dev": [
+    [
+     "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it_table_7",
+     true
+    ],
+    [
+     "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it_table_12",
+     true
+    ]
+   ],
+   "dev_prior": 2,
+   "n_verdict": 3
+  },
+  "0|Camera Viewpoints": {
+   "total": 20,
+   "identity_cam": 0,
+   "short_init": 0,
+   "prior": 9,
+   "fresh": 11,
+   "fresh_any_init": 11,
+   "n_init_values": [
+    50
+   ],
+   "dev": [
+    [
+     "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket_view_0_0_100_2_8_initstate_0",
+     true
+    ],
+    [
+     "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket_view_4_15_100_0_0_initstate_0",
+     true
+    ]
+   ],
+   "dev_prior": 2,
+   "n_verdict": 3
+  },
+  "1|Camera Viewpoints": {
+   "total": 32,
+   "identity_cam": 0,
+   "short_init": 0,
+   "prior": 6,
+   "fresh": 26,
+   "fresh_any_init": 26,
+   "n_init_values": [
+    50
+   ],
+   "dev": [
+    [
+     "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket_view_19_15_100_0_0_initstate_0",
+     true
+    ],
+    [
+     "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket_view_23_15_100_0_0_initstate_0",
+     true
+    ]
+   ],
+   "dev_prior": 2,
+   "n_verdict": 3
+  },
+  "2|Camera Viewpoints": {
+   "total": 47,
+   "identity_cam": 0,
+   "short_init": 0,
+   "prior": 12,
+   "fresh": 35,
+   "fresh_any_init": 35,
+   "n_init_values": [
+    50
+   ],
+   "dev": [
+    [
+     "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it_view_39_15_100_0_0_initstate_0",
+     true
+    ],
+    [
+     "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it_view_38_15_100_0_0_initstate_0",
+     true
+    ]
+   ],
+   "dev_prior": 2,
+   "n_verdict": 3
+  },
+  "3|Camera Viewpoints": {
+   "total": 48,
+   "identity_cam": 0,
+   "short_init": 0,
+   "prior": 9,
+   "fresh": 39,
+   "fresh_any_init": 39,
+   "n_init_values": [
+    50
+   ],
+   "dev": [
+    [
+     "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_view_60_0_100_0_0_initstate_0",
+     true
+    ],
+    [
+     "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_view_52_15_100_0_0_initstate_0",
+     true
+    ]
+   ],
+   "dev_prior": 2,
+   "n_verdict": 3
+  },
+  "4|Camera Viewpoints": {
+   "total": 47,
+   "identity_cam": 0,
+   "short_init": 0,
+   "prior": 4,
+   "fresh": 43,
+   "fresh_any_init": 43,
+   "n_init_values": [
+    50
+   ],
+   "dev": [
+    [
+     "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate_view_74_0_100_0_0_initstate_0",
+     true
+    ],
+    [
+     "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate_view_66_0_100_0_0_initstate_0",
+     true
+    ]
+   ],
+   "dev_prior": 2,
+   "n_verdict": 3
+  },
+  "5|Camera Viewpoints": {
+   "total": 46,
+   "identity_cam": 0,
+   "short_init": 0,
+   "prior": 13,
+   "fresh": 33,
+   "fresh_any_init": 33,
+   "n_init_values": [
+    50
+   ],
+   "dev": [
+    [
+     "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy_view_0_0_159_0_0_initstate_0",
+     true
+    ],
+    [
+     "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy_view_0_0_152_0_0_initstate_0",
+     true
+    ]
+   ],
+   "dev_prior": 2,
+   "n_verdict": 3
+  },
+  "6|Camera Viewpoints": {
+   "total": 46,
+   "identity_cam": 0,
+   "short_init": 0,
+   "prior": 15,
+   "fresh": 31,
+   "fresh_any_init": 31,
+   "n_init_values": [
+    50
+   ],
+   "dev": [
+    [
+     "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate_view_0_0_100_352_354_initstate_0",
+     true
+    ],
+    [
+     "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate_view_311_0_100_0_0_initstate_0",
+     true
+    ]
+   ],
+   "dev_prior": 2,
+   "n_verdict": 3
+  },
+  "7|Camera Viewpoints": {
+   "total": 50,
+   "identity_cam": 0,
+   "short_init": 0,
+   "prior": 13,
+   "fresh": 37,
+   "fresh_any_init": 37,
+   "n_init_values": [
+    50
+   ],
+   "dev": [
+    [
+     "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket_view_0_0_180_0_0_initstate_0",
+     true
+    ],
+    [
+     "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket_view_326_0_100_0_0_initstate_0",
+     true
+    ]
+   ],
+   "dev_prior": 2,
+   "n_verdict": 3
+  },
+  "8|Camera Viewpoints": {
+   "total": 43,
+   "identity_cam": 0,
+   "short_init": 0,
+   "prior": 7,
+   "fresh": 36,
+   "fresh_any_init": 36,
+   "n_init_values": [
+    50
+   ],
+   "dev": [
+    [
+     "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove_view_0_0_100_356_4_initstate_0",
+     true
+    ],
+    [
+     "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove_view_331_15_100_0_0_initstate_0",
+     true
+    ]
+   ],
+   "dev_prior": 2,
+   "n_verdict": 3
+  },
+  "9|Camera Viewpoints": {
+   "total": 40,
+   "identity_cam": 0,
+   "short_init": 0,
+   "prior": 6,
+   "fresh": 34,
+   "fresh_any_init": 34,
+   "n_init_values": [
+    50
+   ],
+   "dev": [
+    [
+     "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it_view_0_0_194_0_0_initstate_0",
+     true
+    ],
+    [
+     "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it_view_352_15_100_0_0_initstate_0",
+     true
+    ]
+   ],
+   "dev_prior": 2,
+   "n_verdict": 3
+  },
+  "0|Light Conditions": {
+   "total": 13,
+   "identity_cam": 0,
+   "short_init": 0,
+   "prior": 6,
+   "fresh": 7,
+   "fresh_any_init": 7,
+   "n_init_values": [
+    50
+   ],
+   "dev": [
+    [
+     "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket_light_39",
+     true
+    ],
+    [
+     "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket_light_6",
+     true
+    ]
+   ],
+   "dev_prior": 2,
+   "n_verdict": 3
+  },
+  "1|Light Conditions": {
+   "total": 18,
+   "identity_cam": 0,
+   "short_init": 0,
+   "prior": 3,
+   "fresh": 15,
+   "fresh_any_init": 15,
+   "n_init_values": [
+    50
+   ],
+   "dev": [
+    [
+     "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket_light_21",
+     true
+    ],
+    [
+     "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket_light_22",
+     true
+    ]
+   ],
+   "dev_prior": 2,
+   "n_verdict": 3
+  },
+  "2|Light Conditions": {
+   "total": 42,
+   "identity_cam": 0,
+   "short_init": 0,
+   "prior": 13,
+   "fresh": 29,
+   "fresh_any_init": 29,
+   "n_init_values": [
+    50
+   ],
+   "dev": [
+    [
+     "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it_light_30",
+     true
+    ],
+    [
+     "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it_light_43",
+     true
+    ]
+   ],
+   "dev_prior": 2,
+   "n_verdict": 3
+  },
+  "3|Light Conditions": {
+   "total": 49,
+   "identity_cam": 0,
+   "short_init": 0,
+   "prior": 13,
+   "fresh": 36,
+   "fresh_any_init": 36,
+   "n_init_values": [
+    50
+   ],
+   "dev": [
+    [
+     "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_light_31",
+     true
+    ],
+    [
+     "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_light_35",
+     true
+    ]
+   ],
+   "dev_prior": 2,
+   "n_verdict": 3
+  },
+  "4|Light Conditions": {
+   "total": 33,
+   "identity_cam": 0,
+   "short_init": 0,
+   "prior": 7,
+   "fresh": 26,
+   "fresh_any_init": 26,
+   "n_init_values": [
+    50
+   ],
+   "dev": [
+    [
+     "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate_light_16",
+     true
+    ],
+    [
+     "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate_light_19",
+     true
+    ]
+   ],
+   "dev_prior": 2,
+   "n_verdict": 3
+  },
+  "5|Light Conditions": {
+   "total": 22,
+   "identity_cam": 0,
+   "short_init": 0,
+   "prior": 4,
+   "fresh": 18,
+   "fresh_any_init": 18,
+   "n_init_values": [
+    50
+   ],
+   "dev": [
+    [
+     "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy_light_11",
+     true
+    ],
+    [
+     "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy_light_20",
+     true
+    ]
+   ],
+   "dev_prior": 2,
+   "n_verdict": 3
+  },
+  "6|Light Conditions": {
+   "total": 31,
+   "identity_cam": 0,
+   "short_init": 0,
+   "prior": 8,
+   "fresh": 23,
+   "fresh_any_init": 23,
+   "n_init_values": [
+    50
+   ],
+   "dev": [
+    [
+     "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate_light_43",
+     true
+    ],
+    [
+     "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate_light_2",
+     true
+    ]
+   ],
+   "dev_prior": 2,
+   "n_verdict": 3
+  },
+  "7|Light Conditions": {
+   "total": 4,
+   "identity_cam": 0,
+   "short_init": 0,
+   "prior": 1,
+   "fresh": 3,
+   "fresh_any_init": 3,
+   "n_init_values": [
+    50
+   ],
+   "dev": [
+    [
+     "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket_light_11",
+     true
+    ],
+    [
+     "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket_light_24",
+     false
+    ]
+   ],
+   "dev_prior": 1,
+   "n_verdict": 2
+  },
+  "8|Light Conditions": {
+   "total": 24,
+   "identity_cam": 0,
+   "short_init": 0,
+   "prior": 9,
+   "fresh": 15,
+   "fresh_any_init": 15,
+   "n_init_values": [
+    50
+   ],
+   "dev": [
+    [
+     "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove_light_29",
+     true
+    ],
+    [
+     "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove_light_20",
+     true
+    ]
+   ],
+   "dev_prior": 2,
+   "n_verdict": 3
+  },
+  "9|Light Conditions": {
+   "total": 38,
+   "identity_cam": 0,
+   "short_init": 0,
+   "prior": 14,
+   "fresh": 24,
+   "fresh_any_init": 24,
+   "n_init_values": [
+    50
+   ],
+   "dev": [
+    [
+     "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it_light_35",
+     true
+    ],
+    [
+     "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it_light_36",
+     true
+    ]
+   ],
+   "dev_prior": 2,
+   "n_verdict": 3
+  },
+  "0|Sensor Noise": {
+   "total": 46,
+   "identity_cam": 0,
+   "short_init": 0,
+   "prior": 11,
+   "fresh": 35,
+   "fresh_any_init": 35,
+   "n_init_values": [
+    50
+   ],
+   "dev": [
+    [
+     "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket_view_0_0_100_0_0_initstate_0_noise_10",
+     true
+    ],
+    [
+     "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket_view_0_0_100_0_0_initstate_0_noise_26",
+     true
+    ]
+   ],
+   "dev_prior": 2,
+   "n_verdict": 3
+  },
+  "1|Sensor Noise": {
+   "total": 35,
+   "identity_cam": 0,
+   "short_init": 0,
+   "prior": 12,
+   "fresh": 23,
+   "fresh_any_init": 23,
+   "n_init_values": [
+    50
+   ],
+   "dev": [
+    [
+     "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket_view_0_0_100_0_0_initstate_0_noise_26",
+     true
+    ],
+    [
+     "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket_view_0_0_100_0_0_initstate_0_noise_37",
+     true
+    ]
+   ],
+   "dev_prior": 2,
+   "n_verdict": 3
+  },
+  "2|Sensor Noise": {
+   "total": 48,
+   "identity_cam": 0,
+   "short_init": 0,
+   "prior": 6,
+   "fresh": 42,
+   "fresh_any_init": 42,
+   "n_init_values": [
+    50
+   ],
+   "dev": [
+    [
+     "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it_view_0_0_100_0_0_initstate_0_noise_23",
+     true
+    ],
+    [
+     "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it_view_0_0_100_0_0_initstate_0_noise_4",
+     true
+    ]
+   ],
+   "dev_prior": 2,
+   "n_verdict": 3
+  },
+  "3|Sensor Noise": {
+   "total": 48,
+   "identity_cam": 0,
+   "short_init": 0,
+   "prior": 10,
+   "fresh": 38,
+   "fresh_any_init": 38,
+   "n_init_values": [
+    50
+   ],
+   "dev": [
+    [
+     "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_view_0_0_100_0_0_initstate_0_noise_45",
+     true
+    ],
+    [
+     "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_view_0_0_100_0_0_initstate_0_noise_10",
+     true
+    ]
+   ],
+   "dev_prior": 2,
+   "n_verdict": 3
+  },
+  "4|Sensor Noise": {
+   "total": 48,
+   "identity_cam": 0,
+   "short_init": 0,
+   "prior": 8,
+   "fresh": 40,
+   "fresh_any_init": 40,
+   "n_init_values": [
+    50
+   ],
+   "dev": [
+    [
+     "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate_view_0_0_100_0_0_initstate_0_noise_49",
+     true
+    ],
+    [
+     "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate_view_0_0_100_0_0_initstate_0_noise_35",
+     true
+    ]
+   ],
+   "dev_prior": 2,
+   "n_verdict": 3
+  },
+  "5|Sensor Noise": {
+   "total": 46,
+   "identity_cam": 0,
+   "short_init": 0,
+   "prior": 14,
+   "fresh": 32,
+   "fresh_any_init": 32,
+   "n_init_values": [
+    50
+   ],
+   "dev": [
+    [
+     "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy_view_0_0_100_0_0_initstate_0_noise_41",
+     true
+    ],
+    [
+     "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy_view_0_0_100_0_0_initstate_0_noise_21",
+     true
+    ]
+   ],
+   "dev_prior": 2,
+   "n_verdict": 3
+  },
+  "6|Sensor Noise": {
+   "total": 44,
+   "identity_cam": 0,
+   "short_init": 0,
+   "prior": 7,
+   "fresh": 37,
+   "fresh_any_init": 37,
+   "n_init_values": [
+    50
+   ],
+   "dev": [
+    [
+     "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate_view_0_0_100_0_0_initstate_0_noise_11",
+     true
+    ],
+    [
+     "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate_view_0_0_100_0_0_initstate_0_noise_40",
+     true
+    ]
+   ],
+   "dev_prior": 2,
+   "n_verdict": 3
+  },
+  "7|Sensor Noise": {
+   "total": 39,
+   "identity_cam": 0,
+   "short_init": 0,
+   "prior": 5,
+   "fresh": 34,
+   "fresh_any_init": 34,
+   "n_init_values": [
+    50
+   ],
+   "dev": [
+    [
+     "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket_view_0_0_100_0_0_initstate_0_noise_28",
+     true
+    ],
+    [
+     "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket_view_0_0_100_0_0_initstate_0_noise_4",
+     true
+    ]
+   ],
+   "dev_prior": 2,
+   "n_verdict": 3
+  },
+  "8|Sensor Noise": {
+   "total": 46,
+   "identity_cam": 0,
+   "short_init": 0,
+   "prior": 11,
+   "fresh": 35,
+   "fresh_any_init": 35,
+   "n_init_values": [
+    50
+   ],
+   "dev": [
+    [
+     "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove_view_0_0_100_0_0_initstate_0_noise_41",
+     true
+    ],
+    [
+     "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove_view_0_0_100_0_0_initstate_0_noise_25",
+     true
+    ]
+   ],
+   "dev_prior": 2,
+   "n_verdict": 3
+  },
+  "9|Sensor Noise": {
+   "total": 49,
+   "identity_cam": 0,
+   "short_init": 0,
+   "prior": 11,
+   "fresh": 38,
+   "fresh_any_init": 38,
+   "n_init_values": [
+    50
+   ],
+   "dev": [
+    [
+     "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it_view_0_0_100_0_0_initstate_0_noise_24",
+     true
+    ],
+    [
+     "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it_view_0_0_100_0_0_initstate_0_noise_17",
+     true
+    ]
+   ],
+   "dev_prior": 2,
+   "n_verdict": 3
+  },
+  "0|Language Instructions": {
+   "total": 45,
+   "identity_cam": 0,
+   "short_init": 0,
+   "prior": 10,
+   "fresh": 35,
+   "fresh_any_init": 35,
+   "n_init_values": [
+    50
+   ],
+   "dev": [
+    [
+     "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket_language_26_view_0_0_100_0_0_initstate_0",
+     true
+    ],
+    [
+     "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket_language_46_view_0_0_100_0_0_initstate_0",
+     true
+    ]
+   ],
+   "dev_prior": 2,
+   "n_verdict": 3
+  },
+  "1|Language Instructions": {
+   "total": 21,
+   "identity_cam": 0,
+   "short_init": 0,
+   "prior": 7,
+   "fresh": 14,
+   "fresh_any_init": 14,
+   "n_init_values": [
+    50
+   ],
+   "dev": [
+    [
+     "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket_language_43_view_0_0_100_0_0_initstate_0",
+     true
+    ],
+    [
+     "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket_language_27_view_0_0_100_0_0_initstate_0",
+     true
+    ]
+   ],
+   "dev_prior": 2,
+   "n_verdict": 3
+  },
+  "2|Language Instructions": {
+   "total": 41,
+   "identity_cam": 0,
+   "short_init": 0,
+   "prior": 9,
+   "fresh": 32,
+   "fresh_any_init": 32,
+   "n_init_values": [
+    50
+   ],
+   "dev": [
+    [
+     "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it_language_34_view_0_0_100_0_0_initstate_0",
+     true
+    ],
+    [
+     "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it_language_37_view_0_0_100_0_0_initstate_0",
+     true
+    ]
+   ],
+   "dev_prior": 2,
+   "n_verdict": 3
+  },
+  "3|Language Instructions": {
+   "total": 47,
+   "identity_cam": 0,
+   "short_init": 0,
+   "prior": 7,
+   "fresh": 40,
+   "fresh_any_init": 40,
+   "n_init_values": [
+    50
+   ],
+   "dev": [
+    [
+     "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_language_46_view_0_0_100_0_0_initstate_0",
+     true
+    ],
+    [
+     "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_language_42_view_0_0_100_0_0_initstate_0",
+     true
+    ]
+   ],
+   "dev_prior": 2,
+   "n_verdict": 3
+  },
+  "4|Language Instructions": {
+   "total": 42,
+   "identity_cam": 0,
+   "short_init": 0,
+   "prior": 10,
+   "fresh": 32,
+   "fresh_any_init": 32,
+   "n_init_values": [
+    50
+   ],
+   "dev": [
+    [
+     "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate_language_37_view_0_0_100_0_0_initstate_0",
+     true
+    ],
+    [
+     "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate_language_17_view_0_0_100_0_0_initstate_0",
+     true
+    ]
+   ],
+   "dev_prior": 2,
+   "n_verdict": 3
+  },
+  "5|Language Instructions": {
+   "total": 28,
+   "identity_cam": 0,
+   "short_init": 0,
+   "prior": 14,
+   "fresh": 14,
+   "fresh_any_init": 14,
+   "n_init_values": [
+    50
+   ],
+   "dev": [
+    [
+     "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy_language_19_view_0_0_100_0_0_initstate_0",
+     true
+    ],
+    [
+     "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy_language_18_view_0_0_100_0_0_initstate_0",
+     true
+    ]
+   ],
+   "dev_prior": 2,
+   "n_verdict": 3
+  },
+  "6|Language Instructions": {
+   "total": 46,
+   "identity_cam": 0,
+   "short_init": 0,
+   "prior": 12,
+   "fresh": 34,
+   "fresh_any_init": 34,
+   "n_init_values": [
+    50
+   ],
+   "dev": [
+    [
+     "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate_language_24_view_0_0_100_0_0_initstate_0",
+     true
+    ],
+    [
+     "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate_language_41_view_0_0_100_0_0_initstate_0",
+     true
+    ]
+   ],
+   "dev_prior": 2,
+   "n_verdict": 3
+  },
+  "7|Language Instructions": {
+   "total": 41,
+   "identity_cam": 0,
+   "short_init": 0,
+   "prior": 5,
+   "fresh": 36,
+   "fresh_any_init": 36,
+   "n_init_values": [
+    50
+   ],
+   "dev": [
+    [
+     "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket_language_4_view_0_0_100_0_0_initstate_0",
+     true
+    ],
+    [
+     "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket_language_27_view_0_0_100_0_0_initstate_0",
+     true
+    ]
+   ],
+   "dev_prior": 2,
+   "n_verdict": 3
+  },
+  "8|Language Instructions": {
+   "total": 30,
+   "identity_cam": 0,
+   "short_init": 0,
+   "prior": 4,
+   "fresh": 26,
+   "fresh_any_init": 26,
+   "n_init_values": [
+    50
+   ],
+   "dev": [
+    [
+     "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove_language_49_view_0_0_100_0_0_initstate_0",
+     true
+    ],
+    [
+     "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove_language_7_view_0_0_100_0_0_initstate_0",
+     true
+    ]
+   ],
+   "dev_prior": 2,
+   "n_verdict": 3
+  },
+  "9|Language Instructions": {
+   "total": 42,
+   "identity_cam": 0,
+   "short_init": 0,
+   "prior": 5,
+   "fresh": 37,
+   "fresh_any_init": 37,
+   "n_init_values": [
+    50
+   ],
+   "dev": [
+    [
+     "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it_language_5_view_0_0_100_0_0_initstate_0",
+     true
+    ],
+    [
+     "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it_language_46_view_0_0_100_0_0_initstate_0",
+     true
+    ]
+   ],
+   "dev_prior": 2,
+   "n_verdict": 3
+  },
+  "0|Robot Initial States": {
+   "total": 41,
+   "identity_cam": 0,
+   "short_init": 0,
+   "prior": 10,
+   "fresh": 31,
+   "fresh_any_init": 31,
+   "n_init_values": [
+    50
+   ],
+   "dev": [
+    [
+     "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket_view_0_0_100_0_0_initstate_71",
+     true
+    ],
+    [
+     "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket_view_0_0_100_0_0_initstate_151",
+     true
+    ]
+   ],
+   "dev_prior": 2,
+   "n_verdict": 3
+  },
+  "1|Robot Initial States": {
+   "total": 35,
+   "identity_cam": 0,
+   "short_init": 0,
+   "prior": 8,
+   "fresh": 27,
+   "fresh_any_init": 27,
+   "n_init_values": [
+    50
+   ],
+   "dev": [
+    [
+     "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket_view_0_0_100_0_0_initstate_132",
+     true
+    ],
+    [
+     "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket_view_0_0_100_0_0_initstate_452",
+     true
+    ]
+   ],
+   "dev_prior": 2,
+   "n_verdict": 3
+  },
+  "2|Robot Initial States": {
+   "total": 44,
+   "identity_cam": 0,
+   "short_init": 0,
+   "prior": 6,
+   "fresh": 38,
+   "fresh_any_init": 38,
+   "n_init_values": [
+    50
+   ],
+   "dev": [
+    [
+     "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it_view_0_0_100_0_0_initstate_63",
+     true
+    ],
+    [
+     "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it_view_0_0_100_0_0_initstate_43",
+     true
+    ]
+   ],
+   "dev_prior": 2,
+   "n_verdict": 3
+  },
+  "3|Robot Initial States": {
+   "total": 44,
+   "identity_cam": 0,
+   "short_init": 0,
+   "prior": 10,
+   "fresh": 34,
+   "fresh_any_init": 34,
+   "n_init_values": [
+    50
+   ],
+   "dev": [
+    [
+     "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_view_0_0_100_0_0_initstate_384",
+     true
+    ],
+    [
+     "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it_view_0_0_100_0_0_initstate_494",
+     true
+    ]
+   ],
+   "dev_prior": 2,
+   "n_verdict": 3
+  },
+  "4|Robot Initial States": {
+   "total": 38,
+   "identity_cam": 0,
+   "short_init": 0,
+   "prior": 6,
+   "fresh": 32,
+   "fresh_any_init": 32,
+   "n_init_values": [
+    50
+   ],
+   "dev": [
+    [
+     "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate_view_0_0_100_0_0_initstate_455",
+     true
+    ],
+    [
+     "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate_view_0_0_100_0_0_initstate_415",
+     true
+    ]
+   ],
+   "dev_prior": 2,
+   "n_verdict": 3
+  },
+  "5|Robot Initial States": {
+   "total": 34,
+   "identity_cam": 0,
+   "short_init": 0,
+   "prior": 12,
+   "fresh": 22,
+   "fresh_any_init": 22,
+   "n_init_values": [
+    50
+   ],
+   "dev": [
+    [
+     "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy_view_0_0_100_0_0_initstate_496",
+     true
+    ],
+    [
+     "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy_view_0_0_100_0_0_initstate_186",
+     true
+    ]
+   ],
+   "dev_prior": 2,
+   "n_verdict": 3
+  },
+  "6|Robot Initial States": {
+   "total": 42,
+   "identity_cam": 0,
+   "short_init": 0,
+   "prior": 7,
+   "fresh": 35,
+   "fresh_any_init": 35,
+   "n_init_values": [
+    50
+   ],
+   "dev": [
+    [
+     "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate_view_0_0_100_0_0_initstate_447",
+     true
+    ],
+    [
+     "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate_view_0_0_100_0_0_initstate_357",
+     true
+    ]
+   ],
+   "dev_prior": 2,
+   "n_verdict": 3
+  },
+  "7|Robot Initial States": {
+   "total": 39,
+   "identity_cam": 0,
+   "short_init": 0,
+   "prior": 10,
+   "fresh": 29,
+   "fresh_any_init": 29,
+   "n_init_values": [
+    50
+   ],
+   "dev": [
+    [
+     "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket_view_0_0_100_0_0_initstate_228",
+     true
+    ],
+    [
+     "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket_view_0_0_100_0_0_initstate_448",
+     true
+    ]
+   ],
+   "dev_prior": 2,
+   "n_verdict": 3
+  },
+  "8|Robot Initial States": {
+   "total": 34,
+   "identity_cam": 0,
+   "short_init": 0,
+   "prior": 4,
+   "fresh": 30,
+   "fresh_any_init": 30,
+   "n_init_values": [
+    50
+   ],
+   "dev": [
+    [
+     "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove_view_0_0_100_0_0_initstate_429",
+     true
+    ],
+    [
+     "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove_view_0_0_100_0_0_initstate_219",
+     true
+    ]
+   ],
+   "dev_prior": 2,
+   "n_verdict": 3
+  },
+  "9|Robot Initial States": {
+   "total": 42,
+   "identity_cam": 0,
+   "short_init": 0,
+   "prior": 13,
+   "fresh": 29,
+   "fresh_any_init": 29,
+   "n_init_values": [
+    50
+   ],
+   "dev": [
+    [
+     "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it_view_0_0_100_0_0_initstate_310",
+     true
+    ],
+    [
+     "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it_view_0_0_100_0_0_initstate_470",
+     true
+    ]
+   ],
+   "dev_prior": 2,
+   "n_verdict": 3
+  },
+  "0|Objects Layout": {
+   "total": 34,
+   "identity_cam": 0,
+   "short_init": 34,
+   "prior": 0,
+   "fresh": 0,
+   "fresh_any_init": 25,
+   "n_init_values": [
+    1
+   ],
+   "dev": [],
+   "dev_prior": 0,
+   "n_verdict": 0
+  },
+  "1|Objects Layout": {
+   "total": 34,
+   "identity_cam": 0,
+   "short_init": 34,
+   "prior": 0,
+   "fresh": 0,
+   "fresh_any_init": 26,
+   "n_init_values": [
+    1
+   ],
+   "dev": [],
+   "dev_prior": 0,
+   "n_verdict": 0
+  },
+  "2|Objects Layout": {
+   "total": 26,
+   "identity_cam": 0,
+   "short_init": 26,
+   "prior": 0,
+   "fresh": 0,
+   "fresh_any_init": 17,
+   "n_init_values": [
+    1
+   ],
+   "dev": [],
+   "dev_prior": 0,
+   "n_verdict": 0
+  },
+  "3|Objects Layout": {
+   "total": 23,
+   "identity_cam": 0,
+   "short_init": 23,
+   "prior": 0,
+   "fresh": 0,
+   "fresh_any_init": 15,
+   "n_init_values": [
+    1
+   ],
+   "dev": [],
+   "dev_prior": 0,
+   "n_verdict": 0
+  },
+  "4|Objects Layout": {
+   "total": 35,
+   "identity_cam": 0,
+   "short_init": 35,
+   "prior": 0,
+   "fresh": 0,
+   "fresh_any_init": 28,
+   "n_init_values": [
+    1
+   ],
+   "dev": [],
+   "dev_prior": 0,
+   "n_verdict": 0
+  },
+  "5|Objects Layout": {
+   "total": 48,
+   "identity_cam": 0,
+   "short_init": 48,
+   "prior": 0,
+   "fresh": 0,
+   "fresh_any_init": 37,
+   "n_init_values": [
+    1
+   ],
+   "dev": [],
+   "dev_prior": 0,
+   "n_verdict": 0
+  },
+  "6|Objects Layout": {
+   "total": 35,
+   "identity_cam": 0,
+   "short_init": 35,
+   "prior": 0,
+   "fresh": 0,
+   "fresh_any_init": 24,
+   "n_init_values": [
+    1
+   ],
+   "dev": [],
+   "dev_prior": 0,
+   "n_verdict": 0
+  },
+  "7|Objects Layout": {
+   "total": 13,
+   "identity_cam": 0,
+   "short_init": 13,
+   "prior": 0,
+   "fresh": 0,
+   "fresh_any_init": 6,
+   "n_init_values": [
+    1
+   ],
+   "dev": [],
+   "dev_prior": 0,
+   "n_verdict": 0
+  },
+  "8|Objects Layout": {
+   "total": 25,
+   "identity_cam": 0,
+   "short_init": 25,
+   "prior": 0,
+   "fresh": 0,
+   "fresh_any_init": 21,
+   "n_init_values": [
+    1
+   ],
+   "dev": [],
+   "dev_prior": 0,
+   "n_verdict": 0
+  },
+  "9|Objects Layout": {
+   "total": 39,
+   "identity_cam": 0,
+   "short_init": 39,
+   "prior": 0,
+   "fresh": 0,
+   "fresh_any_init": 25,
+   "n_init_values": [
+    1
+   ],
+   "dev": [],
+   "dev_prior": 0,
+   "n_verdict": 0
+  }
+ },
+ "identity_camera_excluded": 0,
+ "std_vs_plus": {
+  "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket": {
+   "bddl_equal": true,
+   "init_equal": true,
+   "n_init": 50,
+   "unique_init_content": 50
+  },
+  "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket": {
+   "bddl_equal": true,
+   "init_equal": true,
+   "n_init": 50,
+   "unique_init_content": 50
+  },
+  "KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it": {
+   "bddl_equal": true,
+   "init_equal": true,
+   "n_init": 50,
+   "unique_init_content": 50
+  },
+  "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it": {
+   "bddl_equal": true,
+   "init_equal": true,
+   "n_init": 50,
+   "unique_init_content": 50
+  },
+  "LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate": {
+   "bddl_equal": true,
+   "init_equal": true,
+   "n_init": 50,
+   "unique_init_content": 50
+  },
+  "STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy": {
+   "bddl_equal": true,
+   "init_equal": true,
+   "n_init": 50,
+   "unique_init_content": 50
+  },
+  "LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate": {
+   "bddl_equal": true,
+   "init_equal": true,
+   "n_init": 50,
+   "unique_init_content": 50
+  },
+  "LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket": {
+   "bddl_equal": true,
+   "init_equal": true,
+   "n_init": 50,
+   "unique_init_content": 50
+  },
+  "KITCHEN_SCENE8_put_both_moka_pots_on_the_stove": {
+   "bddl_equal": true,
+   "init_equal": true,
+   "n_init": 50,
+   "unique_init_content": 50
+  },
+  "KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it": {
+   "bddl_equal": true,
+   "init_equal": true,
+   "n_init": 50,
+   "unique_init_content": 50
+  }
+ },
+ "catalog_n": 2519,
+ "excluded_prior_n": 634,
+ "verdict_in_dev": 0,
+ "verdict_dup": 0,
+ "dev_dup": 0,
+ "verdict_prior_exposed": 0,
+ "verdict_name_in_exclusions": 0,
+ "verdict_in_dev_names": 0,
+ "counts": {
+  "dev_perturbed": 120,
+  "dev_nominal": 40,
+  "verdict_perturbed": 178,
+  "verdict_nominal": 100
+ },
+ "dev_prior_variants": 119,
+ "fail": [
+  [
+   7,
+   "Background Textures"
+  ],
+  [
+   7,
+   "Light Conditions"
+  ],
+  [
+   0,
+   "Objects Layout"
+  ],
+  [
+   1,
+   "Objects Layout"
+  ],
+  [
+   2,
+   "Objects Layout"
+  ],
+  [
+   3,
+   "Objects Layout"
+  ],
+  [
+   4,
+   "Objects Layout"
+  ],
+  [
+   5,
+   "Objects Layout"
+  ],
+  [
+   6,
+   "Objects Layout"
+  ],
+  [
+   7,
+   "Objects Layout"
+  ],
+  [
+   8,
+   "Objects Layout"
+  ],
+  [
+   9,
+   "Objects Layout"
+  ]
+ ]
+}

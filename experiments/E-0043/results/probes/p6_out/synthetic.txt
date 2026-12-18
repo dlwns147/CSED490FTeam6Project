@@ -1,0 +1,10 @@
+stale breaks [[64, 201, 'table']] acc None | attempts [(60, 63, -0.045, 0.045, 'table')] | src_f 55 expected s 55
+   -> {'stale': True, 'recontact': False, 'state': False, 'last_end': 'table'}
+recontact breaks [[64, 72, 'hand']] acc None | attempts [(60, 63, 0.0, 0.045, 'hand')] | src_f 55 expected s 55
+   -> {'stale': False, 'recontact': True, 'state': False, 'last_end': 'hand'}
+state breaks [[64, 201, 'table']] acc None | attempts [(60, 63, 0.0, 0.045, 'table')] | src_f 55 expected s 55
+   -> {'stale': False, 'recontact': False, 'state': True, 'last_end': 'table'}
+SYNTHETIC attribution names the right account only: True
+known k=1.0: fitted slope 0.995, held-out R2 0.929, placebo (shuffled D) slope -0.089 R2 -0.008
+known k=0.5: fitted slope 0.540, held-out R2 0.788, placebo (shuffled D) slope 0.032 R2 -0.002
+known k=0.0: fitted slope 0.008, held-out R2 -0.009, placebo (shuffled D) slope -0.035 R2 0.008

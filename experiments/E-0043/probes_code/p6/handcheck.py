@@ -1,5 +1,5 @@
 """Step 1: hand-check one success, one failure and one reversal step by step (OURS), and recompute every episode's stay intervals from the columns."""
-import sys, json
+import sys, json, collections
 sys.path.insert(0, 'probes_code/p6')
 import numpy as np, p6_lib as L
 CI = L.CI
@@ -12,12 +12,12 @@ for arm in ['OURS', 'PI0', 'TV', 'TV0', 'TV7']:
     for kind in ('mov', 's0'):
         for u in L.load_arm(arm, kind):
             row = u['row']; st = np.array(row['st'], float); tr = np.array(row['tr'], float); tot += 1
-            rl = L.release_steps(tr, row['z0'], row['t_lift']); br, acc = L.stay_recompute(st, tr, row['z0'])
+            rl = L.release_steps(tr, row['z0'], row['t_lift']); br, acc = L.stay_recompute(st, tr, row['z0'], v0=row['m']['v'] > 0)
             rec_acc = row['stay']['acc'].get('3')
-            okrel = rl == row['m']['ev']['rel']; okbr = br == [list(b) for b in row['stay']['breaks']][:len(br)] and (len(br) == len(row['stay']['breaks']) or acc is not None and False or True)
+            okrel = rl == row['m']['ev']['rel']; okbr = br == [list(b) for b in row['stay']['breaks']][:len(br)]; nb_rec = len(row['stay']['breaks'])
             okacc = (acc == rec_acc) or (acc is None and rec_acc is None)
-            if not (okrel and okbr and okacc): bad.append((arm, kind, u['task'], u['init'], u['ep'], okrel, okbr, okacc))
-P('recompute vs recorded over', tot, 'episodes: mismatches', len(bad)); [P('  ', b) for b in bad[:15]]
+            if not (okrel and okbr and okacc): bad.append((arm, kind, u['task'], u['init'], u['ep'], 'rel_ok=%s' % okrel, 'breaks_ok=%s' % okbr, 'acc_ok=%s' % okacc, len(rl) - len(row['m']['ev']['rel'])))
+P('recompute vs recorded over', tot, 'episodes: mismatches', len(bad), '; of which releases only', sum(1 for b in bad if b[5]=='rel_ok=False' and b[6]=='breaks_ok=True' and b[7]=='acc_ok=True'), '; breaks or acc', sum(1 for b in bad if b[6]!='breaks_ok=True' or b[7]!='acc_ok=True'), '; release-count diff values', dict(collections.Counter(b[8] for b in bad))); [P('  ', b) for b in bad[:12]]
 
 def table(u, j0, j1):
     st = np.array(u['row']['st'], float); tr = np.array(u['row']['tr'], float)

@@ -25,7 +25,7 @@ def load_arm(arm, kind='mov'):
         d = json.load(gzip.open(f))
         A = d['args']; pd = d['prof_dec'] or []
         for ei, row in enumerate(d['rows']):
-            steps = sorted(p['step'] for p in pd if p['ep'] == ei)
+            steps = sorted(p['step'] for p in pd if p['ep'] == row['ep'])  # prof_dec 'ep' = the row's own episode id (ids skip excluded units)
             out.append(dict(arm=arm, kind=kind, task=task, init=init, ep=ei, row=row, steps=steps,
                             cfg=dict(d=A['d'], E=A['E'], mode=A['mode'], dauto=A['dauto'], file=os.path.basename(f))))
     return out
@@ -39,7 +39,7 @@ def reversals(u, v=V):
     return out
 
 
-def stay_recompute(st, tr, z0, lift=0.03):
+def stay_recompute(st, tr, z0, lift=0.03, v0=True):
     """Re-implementation of recv.Stay's interval logic from logged columns (hand-check and synthetic traces). Returns breaks, acc3 (k units)."""
     n = len(st); on_ = ((st[:, CI['n_bp']] > 0) | (st[:, CI['c_bp']] > 0)) & (st[:, CI['c_bt']] == 0)
     hand = st[:, CI['c_bg']] > 0; table = st[:, CI['c_bt']] > 0
@@ -52,7 +52,7 @@ def stay_recompute(st, tr, z0, lift=0.03):
         if ws is None and on_[j] and not hand[j] and opened[j] and lifted: ws = k; ws_j = j
         if ws is not None:
             run = k - ws + 1
-            hasrev = any(a >= ws_j - 0 and b <= j for a, b in rev) if True else False
+            hasrev = (not v0) or any(a >= ws_j and b <= j for a, b in rev)
             if run >= 60 and hasrev and acc is None: acc = [ws, k]; break
     return breaks, acc
 
@@ -77,15 +77,17 @@ def source(cfg, steps, r):
         A = arr[-1]; s = A - d
         i = r - s if mode == 'async' else r - A
         return dict(s=s, s_lo=s, s_hi=s, arrival=A, i=i, age_obs=r - s, exact=True, dd=d)
-    # dauto: dispatch steps
+    # dauto: prof step = dispatch s_k; arrival_k = s_{k+1} - E. The plan that last issued actions before step r is the last k with arrival_k <= r
+    # (when r lies in the pause after its 12 actions, i = r - arrival_k >= E and `hold` is True: the arm holds, the plan is still the latest one)
+    best = None
     for k, s in enumerate(steps):
         nxt = steps[k + 1] if k + 1 < len(steps) else None
         if nxt is not None:
             A = nxt - E
-            if A <= r < nxt: return dict(s=s, s_lo=s, s_hi=s, arrival=A, i=r - A, age_obs=r - s, exact=True, dd=A - s)
-        else:
-            if r > s: return dict(s=s, s_lo=s, s_hi=s, arrival=None, i=None, age_obs=r - s, exact=True, dd=None)
-    return None
+            if A <= r: best = dict(s=s, s_lo=s, s_hi=s, arrival=A, i=r - A, age_obs=r - s, exact=True, dd=A - s, hold=(r - A >= E))
+        elif r > s and best is None or (nxt is None and r > s and (best is None or best['s'] < s)):
+            best = dict(s=s, s_lo=s, s_hi=s, arrival=None, i=None, age_obs=r - s, exact=True, dd=None, hold=False)
+    return best
 
 
 def first_index(mask, start):
@@ -136,7 +138,7 @@ def episode_attempts(u, intervals_fn=intervals, breaks_override=None):
     """All releases of one episode with the table-2 columns. u = dict from load_arm()."""
     row = u['row']; st = np.array(row['st'], float); tr = np.array(row['tr'], float); cfg = u['cfg']
     z0 = row['z0']; v = row['m']['v'] / 100.0; N = len(st)
-    rels = release_steps(tr, z0, row['t_lift'])
+    rels = list(row['m']['ev']['rel']) if 'ev' in row['m'] else release_steps(tr, z0, row['t_lift'])   # recorded release commands (runner's own lifted test); synthetic rows use the re-derived list
     if breaks_override is not None:
         br, acc = breaks_override
         iv = [dict(j0=a - 1, j1=b - 2, cause=c, ws=a, k_end=b) for a, b, c in br] + ([dict(j0=acc[0] - 1, j1=acc[1] - 1, cause='ok', ws=acc[0], k_end=acc[1])] if acc else [])
