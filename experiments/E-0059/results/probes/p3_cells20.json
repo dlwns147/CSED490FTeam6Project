@@ -1,0 +1,142 @@
+[
+ {
+  "task": 15,
+  "family": "Backg",
+  "base": "between_the_plate_and_the_ramekin",
+  "tv_board_ok": true,
+  "ours_board_ok": true
+ },
+ {
+  "task": 25,
+  "family": "Backg",
+  "base": "between_the_plate_and_the_ramekin",
+  "tv_board_ok": true,
+  "ours_board_ok": true
+ },
+ {
+  "task": 1072,
+  "family": "Langu",
+  "base": "from_table_center",
+  "tv_board_ok": true,
+  "ours_board_ok": true
+ },
+ {
+  "task": 2169,
+  "family": "Light",
+  "base": "from_table_center",
+  "tv_board_ok": false,
+  "ours_board_ok": true
+ },
+ {
+  "task": 397,
+  "family": "Robot",
+  "base": "in_the_top_drawer_of_the_wooden_cabinet",
+  "tv_board_ok": true,
+  "ours_board_ok": true
+ },
+ {
+  "task": 407,
+  "family": "Robot",
+  "base": "in_the_top_drawer_of_the_wooden_cabinet",
+  "tv_board_ok": false,
+  "ours_board_ok": false
+ },
+ {
+  "task": 1587,
+  "family": "Senso",
+  "base": "next_to_the_cookie_box",
+  "tv_board_ok": true,
+  "ours_board_ok": true
+ },
+ {
+  "task": 113,
+  "family": "Backg",
+  "base": "next_to_the_cookie_box",
+  "tv_board_ok": false,
+  "ours_board_ok": true
+ },
+ {
+  "task": 919,
+  "family": "Camer",
+  "base": "next_to_the_plate",
+  "tv_board_ok": true,
+  "ours_board_ok": false
+ },
+ {
+  "task": 551,
+  "family": "Robot",
+  "base": "next_to_the_plate",
+  "tv_board_ok": false,
+  "ours_board_ok": false
+ },
+ {
+  "task": 2282,
+  "family": "Light",
+  "base": "next_to_the_ramekin",
+  "tv_board_ok": true,
+  "ours_board_ok": true
+ },
+ {
+  "task": 297,
+  "family": "Robot",
+  "base": "next_to_the_ramekin",
+  "tv_board_ok": false,
+  "ours_board_ok": false
+ },
+ {
+  "task": 367,
+  "family": "Robot",
+  "base": "on_the_cookie_box",
+  "tv_board_ok": true,
+  "ours_board_ok": true
+ },
+ {
+  "task": 722,
+  "family": "Camer",
+  "base": "on_the_cookie_box",
+  "tv_board_ok": false,
+  "ours_board_ok": true
+ },
+ {
+  "task": 797,
+  "family": "Camer",
+  "base": "on_the_ramekin",
+  "tv_board_ok": true,
+  "ours_board_ok": true
+ },
+ {
+  "task": 431,
+  "family": "Robot",
+  "base": "on_the_ramekin",
+  "tv_board_ok": false,
+  "ours_board_ok": false
+ },
+ {
+  "task": 1248,
+  "family": "Langu",
+  "base": "on_the_stove",
+  "tv_board_ok": true,
+  "ours_board_ok": true
+ },
+ {
+  "task": 495,
+  "family": "Robot",
+  "base": "on_the_stove",
+  "tv_board_ok": false,
+  "ours_board_ok": true
+ },
+ {
+  "task": 2103,
+  "family": "Objec",
+  "base": "on_the_wooden_cabinet",
+  "tv_board_ok": true,
+  "ours_board_ok": true
+ },
+ {
+  "task": 1707,
+  "family": "Senso",
+  "base": "on_the_wooden_cabinet",
+  "tv_board_ok": false,
+  "ours_board_ok": true
+ }
+]

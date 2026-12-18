@@ -1,0 +1,6 @@
+START 1797630927 gsai-login-2 GPUS=4
+START 1797630927 46b9340cfd1f GPUS=4
+known-answer: cuda graph vs ref.npz max abs 3.2186508178710938e-06
+ready 9971
+DONE 1797631158
+EXIT 0 1797631158

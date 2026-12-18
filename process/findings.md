@@ -1,5 +1,18 @@
 # Findings digest (newest first)
 
+## 2026-12-19 07:42 KST
+Goal status: no deliverable is met. The user restated the goals today: both comparisons are to be made where our policy can do better than the other baselines; the search for a novel idea was dropped. (1) On a benchmark harder than clean LIBERO, our policy above the strongest other policy that runs on the same Raspberry Pi: not confirmed. (2) The same on a target that keeps moving, with pi0.5 beside it: not run. Derived designs tested against a baseline: 0. Missing: a confirming board run on units not used before, for both goals; a rival that is run faithfully.
+
+**On old records our policy is ahead of the strongest rival on the same board.** Two separate board runs used the same 210 perturbed LIBERO-Spatial episodes (changed camera, light, background, noise, objects, wording, starting arm pose). Ours solved 187, a TurboVLA further trained on pi0.5's demonstrations 166: +10.0 points, uncertainty +3.8 to +15.3 when tasks are resampled and +0.9 to +20.2 when kinds of perturbation are. The lead sits in changed cameras and sensor noise; with changed backgrounds the rival is slightly ahead (26 to 24 of 30). Our policy was developed on these episodes, so this picks the setting and proves nothing yet. If the true lead is as large, 210 new episodes would show it 76 times in 100, 140 episodes 63 times. (Unaudited reading of two earlier runs, E-0059 p2.)
+
+**A better version of our own policy cannot be shown on that benchmark.** With 210 episodes a gain must reach about 8 points to be visible, and only 11 are left to gain. This closed the plan to retrain our policy there. (Simulated sensitivity, depends on its model, E-0059 p1.)
+
+**Our simulator treated the released TurboVLA unfairly on one task.** In our simulator the released model solved 176 of 200 clean episodes and only 2 of 20 on the task where the bowl stands on a small dish; the bowl starts about 4 cm off there. In the software versions it was released with, the run still going has solved 122 of the first 124 and all 14 of that task. Earlier comparisons that include this task count against TurboVLA for a reason outside the policy; the moving-target comparison now leaves it out. That the bowl's position is the cause is likely, not proven. (Run unfinished, E-0058 p1, p2.)
+
+**The moving-target lead over the strongest rival is thin.** On the four tasks kept, earlier simulation gave ours 53 of 60, the released TurboVLA 45, the further-trained one 51, pi0.5 59. The tasks were chosen because ours did well there, so the lead may shrink. (Selection from audited older data, E-0043.)
+
+**Correction.** Two checks said the rival's checkpoint and our training data were lost. Both are on an older server, and the checkpoint matches its recorded fingerprint.
+
 ## 2026-12-19 02:45 KST
 Goal status: no deliverable is met. Wanted: a board-measured gain on a harder benchmark over the policy in use (best 66 of 105; pi0.5 85 of 105 in simulation); a board-measured win on moving targets against TurboVLA or pi0.5; one adopted new idea. Derived designs tested against a baseline: 0. Missing most: whether the new camera-trained policy head helps over the whole benchmark, and why our policy loses the object after releasing it on a moving target.
 

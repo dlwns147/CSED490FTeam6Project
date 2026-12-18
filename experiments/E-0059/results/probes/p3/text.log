@@ -1,0 +1,39 @@
+START 1797631411 gsai-login-2 GPUS=
+strings 280 {'panel210': 210, 'half140': 140, 'dev70': 70}
+rival feature shapes {(21, 256)}
+{
+ "n_strings": 280,
+ "per_list_distinct": {
+  "panel210": 210,
+  "half140": 140,
+  "dev70": 70
+ },
+ "rival_recovered_vs_released_max_abs": {
+  "min": 0.13985422253608704,
+  "median": 0.25055861473083496,
+  "max": 0.25055861473083496
+ },
+ "rival_cos_min": 0.9997155666351318,
+ "rival_tokens": 21,
+ "rival_mask_all_21": true,
+ "rival_kpm_valid_len": {
+  "min": 13
+ },
+ "ours_dim": 1024,
+ "ours_norm_min": 0.9999997615814209,
+ "ours_in_g339_names": 1,
+ "ours_in_g339_names_panel": 0,
+ "ours_in_g339_names_dev": 1,
+ "sha256": {
+  "text_rival_recovered.npz": "c4576746474f8ed23c7bf857d6bdb021a9a4147c72cde9334e735a0f9aacfbdf",
+  "text_rival_released.npz": "3e55882fb9f0298ade7d5ce24824569177ed962eee8b892a43b6e0ebafa47153",
+  "text_ours_clip_rn50.npz": "3a544ce28029aee72f4bdd722003c1e1929f777cc5882a9c4073763ac7cb1afc"
+ },
+ "ours_nearest_other_cos": 0.999574601650238,
+ "ours_cos_percentiles": [
+  0.5887918472290039,
+  0.8902430236339569,
+  0.999574601650238
+ ]
+}
+EXIT 0 1797631460

@@ -1,0 +1,16 @@
+# p3 part 3 (rebuild after the plain-training fix): panel proposal (results/cells_d1.json, sha256 of lists 40c9622c3ec0fbc224529474d818664453def17cc0c92e2e3c7a8929f84e4057 )
+
+Free inits (of 50) per base task (no stored use of any kind by any variant of the base task): {'he_plate_and_the_ramekin': 23, 'from_table_center': 20, 'er_of_the_wooden_cabinet': 26, 'next_to_the_cookie_box': 22, 'next_to_the_plate': 21, 'next_to_the_ramekin': 21, 'on_the_cookie_box': 22, 'on_the_ramekin': 20, 'on_the_stove': 22, 'on_the_wooden_cabinet': 20}
+Panel init pool per base (first 14 free) / dev pool (the rest): {'he_plate_and_the_ramekin': (14, 9), 'from_table_center': (14, 6), 'er_of_the_wooden_cabinet': (14, 12), 'next_to_the_cookie_box': (14, 8), 'next_to_the_plate': (14, 7), 'next_to_the_ramekin': (14, 7), 'on_the_cookie_box': (14, 8), 'on_the_ramekin': (14, 6), 'on_the_stove': (14, 8), 'on_the_wooden_cabinet': (14, 6)}
+
+Objects family: every Objects variant has exactly 1 start state (init file shape (1,...)); only init 0 exists. Panel Objects cells are unseen variants at init 0.
+
+## panel 210 cells 210 ; per family {'Backg': 30, 'Camer': 30, 'Langu': 30, 'Light': 30, 'Objec': 30, 'Robot': 30, 'Senso': 30} ; per base {'_plate_and_the_ramekin': 21, 'from_table_center': 21, '_of_the_wooden_cabinet': 21, 'next_to_the_cookie_box': 21, 'next_to_the_plate': 21, 'next_to_the_ramekin': 21, 'on_the_cookie_box': 21, 'on_the_ramekin': 21, 'on_the_stove': 21, 'on_the_wooden_cabinet': 21}
+  variants exposed in training: ours 0 adapted TV 0 ; with a stored evaluation at another init: 33 ; distinct variants 210 ; distinct (base,init) 70
+  by family (cells, ours-trained variants, TV-trained variants): {'Backg': [30, 0, 0], 'Camer': [30, 0, 0], 'Langu': [30, 0, 0], 'Light': [30, 0, 0], 'Objec': [30, 0, 0], 'Robot': [30, 0, 0], 'Senso': [30, 0, 0]}
+## half 140 cells 140 ; per family {'Backg': 20, 'Camer': 20, 'Langu': 20, 'Light': 20, 'Objec': 20, 'Robot': 20, 'Senso': 20} ; per base {'_plate_and_the_ramekin': 14, 'from_table_center': 14, '_of_the_wooden_cabinet': 14, 'next_to_the_cookie_box': 14, 'next_to_the_plate': 14, 'next_to_the_ramekin': 14, 'on_the_cookie_box': 14, 'on_the_ramekin': 14, 'on_the_stove': 14, 'on_the_wooden_cabinet': 14}
+  variants exposed in training: ours 0 adapted TV 0 ; with a stored evaluation at another init: 21 ; distinct variants 140 ; distinct (base,init) 50
+  by family (cells, ours-trained variants, TV-trained variants): {'Backg': [20, 0, 0], 'Camer': [20, 0, 0], 'Langu': [20, 0, 0], 'Light': [20, 0, 0], 'Objec': [20, 0, 0], 'Robot': [20, 0, 0], 'Senso': [20, 0, 0]}
+## dev 70 cells 70 ; per family {'Backg': 10, 'Camer': 10, 'Langu': 10, 'Light': 10, 'Objec': 10, 'Robot': 10, 'Senso': 10} ; per base {'_plate_and_the_ramekin': 7, 'from_table_center': 7, '_of_the_wooden_cabinet': 7, 'next_to_the_cookie_box': 7, 'next_to_the_plate': 7, 'next_to_the_ramekin': 7, 'on_the_cookie_box': 7, 'on_the_ramekin': 7, 'on_the_stove': 7, 'on_the_wooden_cabinet': 7}
+  variants exposed in training: ours 2 adapted TV 2 ; with a stored evaluation at another init: 14 ; distinct variants 70 ; distinct (base,init) 67
+  by family (cells, ours-trained variants, TV-trained variants): {'Backg': [10, 1, 1], 'Camer': [10, 0, 0], 'Langu': [10, 0, 0], 'Light': [10, 1, 1], 'Objec': [10, 0, 0], 'Robot': [10, 0, 0], 'Senso': [10, 0, 0]}

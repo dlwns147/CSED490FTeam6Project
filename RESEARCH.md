@@ -9,7 +9,7 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 - Method in use: t2_ours_para_t on BCall's 9.5M int8 Hailo-8L encoder.
 - Math target: none.
 - Reply owed (user): asked 12-19 06:42: (1) D1 scoring (same fresh starts, success within 280 actions, speed apart), (2) up to 19 board-hours for the D1 run instead of 12 (210 cells, both policies); the machine-level install, Q-008. Storage: do not ask until needed (D-037).
-- Running: (a) E-0058 p2-frozen (released TurboVLA in its own environment, 179 of 200 needed, gs09 GPUs 0-3, eta 07:50), p2-settle (CPU, eta 07:00) -> p3 (tables, shared simulator, clock). (b) E-0059 p3, gs09 GPUs 4-7, eta 08:00 -> readings -> D1 S2.
+- Running: (a) E-0058 p2-frozen (released TurboVLA in its own environment, 179 of 200 needed; 66 of the first 67 at 07:11, task 5 8 of 8; gs09 GPUs 0-3, eta 08:45), p2-settle (CPU, eta 09:30) -> p3 (tables, shared simulator, clock). (b) E-0059 p3, gs09 GPUs 4-7, eta 08:00 -> readings -> D1 S2.
 - Next: as above; the board comparison once at the end (D-022). Novelty is not required (G-14).
 - Ruled out: the pause as the cause (E-0039); more of E-0032's labels; belts that drive a grasped bowl (E-0038).
 - Armed wait: watch.py; hourly job.

@@ -1,0 +1,338 @@
+[
+ {
+  "kind": "tv",
+  "task": 15,
+  "family": "Backg",
+  "base": "between_the_plate_and_the_ramekin",
+  "done": true,
+  "board_ok": true,
+  "ok": true,
+  "board_lift": 433,
+  "lift": 294,
+  "board_t": 516,
+  "t": 550,
+  "board_acts": 166,
+  "acts": 175,
+  "board_ninf": 14,
+  "ninf": 15,
+  "dd_equal_prefix": false,
+  "replay_over": null,
+  "first_part": 221,
+  "dmin": 0.03625280890045429,
+  "board_dmin": null
+ },
+ {
+  "kind": "tv",
+  "task": 25,
+  "family": "Backg",
+  "base": "between_the_plate_and_the_ramekin",
+  "done": true,
+  "board_ok": true,
+  "ok": true,
+  "board_lift": 288,
+  "lift": 258,
+  "board_t": 366,
+  "t": 363,
+  "board_acts": 116,
+  "acts": 113,
+  "board_ninf": 10,
+  "ninf": 10,
+  "dd_equal_prefix": true,
+  "replay_over": null,
+  "first_part": 210,
+  "dmin": 0.02433163773706428,
+  "board_dmin": null
+ },
+ {
+  "kind": "tv",
+  "task": 1072,
+  "done": false
+ },
+ {
+  "kind": "tv",
+  "task": 2169,
+  "done": false
+ },
+ {
+  "kind": "tv",
+  "task": 397,
+  "done": false
+ },
+ {
+  "kind": "tv",
+  "task": 407,
+  "done": false
+ },
+ {
+  "kind": "tv",
+  "task": 1587,
+  "done": false
+ },
+ {
+  "kind": "tv",
+  "task": 113,
+  "done": false
+ },
+ {
+  "kind": "tv",
+  "task": 919,
+  "family": "Camer",
+  "base": "next_to_the_plate",
+  "done": true,
+  "board_ok": true,
+  "ok": true,
+  "board_lift": 251,
+  "lift": 251,
+  "board_t": 347,
+  "t": 361,
+  "board_acts": 108,
+  "acts": 111,
+  "board_ninf": 9,
+  "ninf": 10,
+  "dd_equal_prefix": true,
+  "replay_over": null,
+  "first_part": 154,
+  "dmin": 0.03673101264238268,
+  "board_dmin": null
+ },
+ {
+  "kind": "tv",
+  "task": 551,
+  "done": false
+ },
+ {
+  "kind": "tv",
+  "task": 2282,
+  "done": false
+ },
+ {
+  "kind": "tv",
+  "task": 297,
+  "done": false
+ },
+ {
+  "kind": "tv",
+  "task": 367,
+  "done": false
+ },
+ {
+  "kind": "tv",
+  "task": 722,
+  "done": false
+ },
+ {
+  "kind": "tv",
+  "task": 797,
+  "done": false
+ },
+ {
+  "kind": "tv",
+  "task": 431,
+  "done": false
+ },
+ {
+  "kind": "tv",
+  "task": 1248,
+  "done": false
+ },
+ {
+  "kind": "tv",
+  "task": 495,
+  "done": false
+ },
+ {
+  "kind": "tv",
+  "task": 2103,
+  "done": false
+ },
+ {
+  "kind": "tv",
+  "task": 1707,
+  "done": false
+ },
+ {
+  "kind": "ours",
+  "task": 15,
+  "family": "Backg",
+  "base": "between_the_plate_and_the_ramekin",
+  "done": true,
+  "board_ok": true,
+  "ok": true,
+  "board_lift": 50,
+  "lift": 51,
+  "board_t": 76,
+  "t": 76,
+  "board_acts": 74,
+  "acts": 74,
+  "board_ninf": 10,
+  "ninf": 10,
+  "dd_equal_prefix": true,
+  "replay_over": null,
+  "first_part": 5,
+  "dmin": 0.03423169245418182,
+  "board_dmin": null
+ },
+ {
+  "kind": "ours",
+  "task": 25,
+  "family": "Backg",
+  "base": "between_the_plate_and_the_ramekin",
+  "done": true,
+  "board_ok": true,
+  "ok": true,
+  "board_lift": 54,
+  "lift": 53,
+  "board_t": 82,
+  "t": 82,
+  "board_acts": 80,
+  "acts": 80,
+  "board_ninf": 11,
+  "ninf": 11,
+  "dd_equal_prefix": true,
+  "replay_over": null,
+  "first_part": 6,
+  "dmin": 0.037109583496065,
+  "board_dmin": null
+ },
+ {
+  "kind": "ours",
+  "task": 1072,
+  "family": "Langu",
+  "base": "from_table_center",
+  "done": true,
+  "board_ok": true,
+  "ok": true,
+  "board_lift": 52,
+  "lift": 51,
+  "board_t": 96,
+  "t": 94,
+  "board_acts": 94,
+  "acts": 92,
+  "board_ninf": 12,
+  "ninf": 12,
+  "dd_equal_prefix": true,
+  "replay_over": null,
+  "first_part": 7,
+  "dmin": 0.03589278591552191,
+  "board_dmin": null
+ },
+ {
+  "kind": "ours",
+  "task": 2169,
+  "family": "Light",
+  "base": "from_table_center",
+  "done": true,
+  "board_ok": true,
+  "ok": true,
+  "board_lift": 49,
+  "lift": 49,
+  "board_t": 97,
+  "t": 95,
+  "board_acts": 95,
+  "acts": 93,
+  "board_ninf": 12,
+  "ninf": 12,
+  "dd_equal_prefix": true,
+  "replay_over": null,
+  "first_part": 19,
+  "dmin": 0.03432170106043753,
+  "board_dmin": null
+ },
+ {
+  "kind": "ours",
+  "task": 397,
+  "family": "Robot",
+  "base": "in_the_top_drawer_of_the_wooden_cabinet",
+  "done": true,
+  "board_ok": true,
+  "ok": true,
+  "board_lift": 51,
+  "lift": 61,
+  "board_t": 126,
+  "t": 124,
+  "board_acts": 124,
+  "acts": 122,
+  "board_ninf": 16,
+  "ninf": 16,
+  "dd_equal_prefix": true,
+  "replay_over": null,
+  "first_part": 9,
+  "dmin": 0.03447369044167658,
+  "board_dmin": null
+ },
+ {
+  "kind": "ours",
+  "task": 407,
+  "done": false
+ },
+ {
+  "kind": "ours",
+  "task": 1587,
+  "done": false
+ },
+ {
+  "kind": "ours",
+  "task": 113,
+  "done": false
+ },
+ {
+  "kind": "ours",
+  "task": 919,
+  "done": false
+ },
+ {
+  "kind": "ours",
+  "task": 551,
+  "done": false
+ },
+ {
+  "kind": "ours",
+  "task": 2282,
+  "done": false
+ },
+ {
+  "kind": "ours",
+  "task": 297,
+  "done": false
+ },
+ {
+  "kind": "ours",
+  "task": 367,
+  "done": false
+ },
+ {
+  "kind": "ours",
+  "task": 722,
+  "done": false
+ },
+ {
+  "kind": "ours",
+  "task": 797,
+  "done": false
+ },
+ {
+  "kind": "ours",
+  "task": 431,
+  "done": false
+ },
+ {
+  "kind": "ours",
+  "task": 1248,
+  "done": false
+ },
+ {
+  "kind": "ours",
+  "task": 495,
+  "done": false
+ },
+ {
+  "kind": "ours",
+  "task": 2103,
+  "done": false
+ },
+ {
+  "kind": "ours",
+  "task": 1707,
+  "done": false
+ }
+]

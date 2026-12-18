@@ -37,3 +37,5 @@
 {"run_id": "E-0058-p2-frozen", "where": "gs09 dlimp", "gpus": 4, "gpu_ids": "0,1,2,3", "gpu_type": "RTX3090", "log": "/SSD/dl_imp_vla/work/E-0058/p2_frozen.log", "cmd": "code/p2_frozen.sh", "code_rev": "p2", "status": "running", "host": "gs09", "eta": "2026-12-19T07:50"}
 {"run_id": "E-0058-p2-settle", "event": "submitted", "job_id": "pid (waiter) - the settle script itself was launched earlier by docker exec -d"}
 {"run_id": "E-0058-p2-frozen", "event": "submitted", "job_id": "pid (docker exec -d p2_job.sh)"}
+{"run_id": "E-0058-p2-frozen", "event": "eta", "eta": "2026-12-19T08:45", "reason": "67 of 200 episodes after 45 min", "by": "PI"}
+{"run_id": "E-0058-p2-settle", "event": "eta", "eta": "2026-12-19T09:30", "reason": "2 of 10 tasks done under a full CPU", "by": "PI"}

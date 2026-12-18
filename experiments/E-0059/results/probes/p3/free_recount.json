@@ -1,0 +1,152 @@
+{
+ "between_the_plate_and_the_ramekin": {
+  "marks": 22,
+  "plain": 5,
+  "zero4": 0,
+  "free_p2": 23,
+  "free_marks_only": 28,
+  "p1": 23,
+  "by_kind": {
+   "eval": 19,
+   "train(control head only)": 1,
+   "train": 5,
+   "collect(other head)": 5,
+   "dev": 1
+  }
+ },
+ "from_table_center": {
+  "marks": 26,
+  "plain": 0,
+  "zero4": 0,
+  "free_p2": 24,
+  "free_marks_only": 24,
+  "p1": 20,
+  "by_kind": {
+   "collect(other head)": 5,
+   "eval": 23,
+   "train(control head only)": 1,
+   "train": 5,
+   "dev": 1
+  }
+ },
+ "in_the_top_drawer_of_the_wooden_cabinet": {
+  "marks": 20,
+  "plain": 0,
+  "zero4": 0,
+  "free_p2": 30,
+  "free_marks_only": 30,
+  "p1": 26,
+  "by_kind": {
+   "eval": 18,
+   "train(control head only)": 1,
+   "train": 5,
+   "collect(other head)": 5,
+   "dev": 1
+  }
+ },
+ "next_to_the_cookie_box": {
+  "marks": 22,
+  "plain": 0,
+  "zero4": 0,
+  "free_p2": 28,
+  "free_marks_only": 28,
+  "p1": 22,
+  "by_kind": {
+   "eval": 19,
+   "train(control head only)": 1,
+   "train": 5,
+   "collect(other head)": 5,
+   "dev": 1
+  }
+ },
+ "next_to_the_plate": {
+  "marks": 24,
+  "plain": 0,
+  "zero4": 0,
+  "free_p2": 26,
+  "free_marks_only": 26,
+  "p1": 21,
+  "by_kind": {
+   "eval": 21,
+   "train(control head only)": 1,
+   "train": 5,
+   "collect(other head)": 5,
+   "dev": 1
+  }
+ },
+ "next_to_the_ramekin": {
+  "marks": 22,
+  "plain": 0,
+  "zero4": 0,
+  "free_p2": 28,
+  "free_marks_only": 28,
+  "p1": 21,
+  "by_kind": {
+   "eval": 19,
+   "train(control head only)": 1,
+   "train": 5,
+   "collect(other head)": 5,
+   "dev": 1
+  }
+ },
+ "on_the_cookie_box": {
+  "marks": 21,
+  "plain": 0,
+  "zero4": 0,
+  "free_p2": 29,
+  "free_marks_only": 29,
+  "p1": 22,
+  "by_kind": {
+   "eval": 19,
+   "train(control head only)": 1,
+   "train": 5,
+   "collect(other head)": 5,
+   "dev": 1
+  }
+ },
+ "on_the_ramekin": {
+  "marks": 22,
+  "plain": 0,
+  "zero4": 0,
+  "free_p2": 28,
+  "free_marks_only": 28,
+  "p1": 20,
+  "by_kind": {
+   "eval": 19,
+   "collect(other head)": 5,
+   "train(control head only)": 1,
+   "train": 5,
+   "dev": 1
+  }
+ },
+ "on_the_stove": {
+  "marks": 20,
+  "plain": 0,
+  "zero4": 0,
+  "free_p2": 30,
+  "free_marks_only": 30,
+  "p1": 22,
+  "by_kind": {
+   "eval": 18,
+   "collect(other head)": 5,
+   "train": 5,
+   "train(control head only)": 1,
+   "dev": 1
+  }
+ },
+ "on_the_wooden_cabinet": {
+  "marks": 25,
+  "plain": 0,
+  "zero4": 0,
+  "free_p2": 25,
+  "free_marks_only": 25,
+  "p1": 20,
+  "by_kind": {
+   "eval": 22,
+   "collect(other head)": 5,
+   "train": 5,
+   "train(control head only)": 1,
+   "dev": 1
+  }
+ }
+}
