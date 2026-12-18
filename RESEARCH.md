@@ -4,11 +4,11 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 
 ## Now
 - Goal status: no deliverable met. D1 (harder benchmark, board): not met; LIBERO-Plus LIBERO-10 board 66/105 vs pi0.5 85/105 sim; 210-cell panel 187/210 vs 172/210 for the predecessor (E-0029). D2 (dynamic vs TurboVLA / pi0.5, board): not met. D3 (novel idea): none adopted. Cycles completed: 0. Closed without meeting the goal: D1 1, D2 0.
-- Plan D1: 1219-0452-D1 waits for the user: the referee chose LIBERO-Plus Spatial, robot starts (incumbent 21/30; overall 187/210), failure-targeted vs uniform teacher data from one pool, and left open whether a robot-start gain counts if overall Spatial success falls by up to 5 pp (`plan.py agree 1219-0452-D1 user "<words>"`). Then S1 = prereg E-0059. E-0057 (LIBERO-10) closed unrun: precision cannot be established. Paired camera views there: Camera 7 -> 12 of 20, seven-family average -2.1 pp [-12.9, +8.6], development. Contribution: none.
+- Plan D1: being planned again (G-12: overall success decides, a single family does not). 1219-0452-D1 (Spatial, robot starts as primary) is not agreed. My draft: Object, more room overall (81.0% board vs pi0.5 88.6% sim; Spatial 89.0% vs 91.9%). E-0057 (LIBERO-10) closed unrun: precision cannot be established. Paired camera views there: Camera 7 -> 12 of 20, seven-family average -2.1 pp [-12.9, +8.6], development. Contribution: none.
 - Plan D2: 1219-0452-D2 (referee, in force): moving plate, tasks 2, 5, 6, 8, 9 (chosen on our own E-0043 result: ours 66/75, TurboVLA 50, pi0.5 72). S1 = finish E-0058 p1 (TurboVLA 44/50 clean vs 99.2% published, all on task 5; pi0.5's official path) -> S2 prereg -> S3 sim screen -> S4 one live board comparison. The measure waits for the user's answer before the lock. Training on moving plates deferred. Known (E-0043 p7, post hoc): our loss is 37 timeouts after the release. E-0043 (sim, audited, OPEN): vs TurboVLA 1.37x rate [0.81, 2.47], +0.7 pp [-16.7, +18.7]; vs pi0.5 -12.7 pp [-22.7, -3.3]. Contribution: none.
 - Method in use: t2_ours_para_t on BCall's 9.5M int8 Hailo-8L encoder.
 - Math target: none.
-- Reply owed (user): asked 12-19 05:05: the D1 rule, the D2 task choice, which storage folders may go, whether kit files are cut from public history (Q-003); the machine-level install, Q-008.
+- Reply owed (user): asked again 12-19 05:10: D2 with only the plate moving, or the bowl too; the machine-level install, Q-008. Storage: do not ask until needed (D-037).
 - Running: E-0058 p1, gs09 GPUs 0-3 -> my reading, Codex reading -> D2 S2.
 - Next: as above; the board comparison once at the end (D-022). D1's missing piece is still a contribution.
 - Ruled out: the pause as the cause (E-0039); more of E-0032's labels; belts that drive a grasped bowl (E-0038).
@@ -29,7 +29,7 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 ## Queue
 - R (first reader done 2026-12-18: scouts/frontier-261218/pi_class.md; second blind reader and merge into process/frontier.md after E-0042's result): G-9 (user 12-13 06:20, refines G-8) frontier refresh with a dedicated Pi-class section (edge CPU/NPU small policies: best methods, numbers at matched device cost, limits, what none does) -> theses re-checked -> research batch from its rows. [01:15: both readers merged into process/frontier.md (Goal P refresh); next: theses re-checked against it and the batch areas, as a Direction with Codex, after the E-0043 and E-0042 p4 results. STAR (arXiv:2612.23995) is a new required baseline for D1.]
 (best first; preregs exist and are locked unless noted)
-0. E-0058 p1 (running) -> D2 S2 prereg; D1 S1 prereg E-0059 after the user's answer.
+0. E-0058 p1 (running) -> D2 S2 prereg; new joint plan D1 (Codex writing) -> its S1.
 - Storage: /data-store1 user quota 1804 of 2000 GB. Measured 12-18 23:45: this project's largest folders sum to about 75 GB (ckpt 15, huggingface 14, dfc3 13, image 8, es 7.5, dfc4 7), so most of the use is outside it: the user decides. process/site_cleanup.sh stays off: renumbered login2 experiments keep their old names on disk (E-0038 there = E-0048 here).
 2. E-0025 HOLD: 3 Pi repeats, Language-minus-Robot-init 0/+1/+4 (mean +1.67 [-3.50, 6.84]); Robot-init flips more (10-17% vs 3-10%).
 

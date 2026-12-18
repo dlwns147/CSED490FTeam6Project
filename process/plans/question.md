@@ -1,5 +1,7 @@
-The user was asked (1) whether a head should be judged by its average over the seven LIBERO-Plus families on LIBERO-10, even if single families fall, and (2) whether "the bowl rests until it is grasped, only the plate moves, and it must stay 3 s" is the moving task they mean. Their answer, verbatim (2026-12-19):
+The user was asked: "D1: if success from changed robot start poses clearly rises while overall success may fall by up to 5 points, does that count as an improvement? The referee's default is that overall must rise too." The answer, verbatim (2026-12-19):
 
-"우리가 잘할수 잇는 태스크를 중심으로 하면 되지 않나? 2도 마찬가지고"
+"시작자세 성공률이 머지? 전체 성공률이 중요한거 아닌가"
 
-(In English: "Can't we just centre it on the tasks we can do well? The same for 2.")
+(In English: "What is the start-pose success rate? Isn't overall success what matters?")
+
+G-11 still holds: centre on the tasks our policy can do well.
