@@ -5,15 +5,14 @@
 > audit, scout, gate, all. Consolidated 2026-12-13 (kit 463b2d9); the previous file: git history.
 
 ## Active
+- D-003 · 2026-12-01 · all · "analyse beyond accuracy (tokens, logits, trajectories, timing, every clue); consider mathematical / theoretical backgrounds in every PoC."
+- D-004 · 2026-12-01 · all · "Codex and Claude work independently, review each other and the overall process; only Claude writes code and runs experiments; every idea as Observation → Research Gap → Hypothesis → Falsification → Minimal PoC."
+- D-006 · 2026-12-02 · all · "Board steps must stay sequential (one Pi); never install anything on the Pi; never commit Pi access values." (no-install clause removed by D-019)
 - D-029 · 2026-12-18 · all · merged D-020, D-021 — At most 2 concurrent model calls of this project on the login node (kit.sh RLOOP_MAX_CALLS_PROJECT=2). Leave the slides alone in this session and keep the experiments going (replaces the PI's wrap-up-only plan of 2026-12-18).
 - D-028 · 2026-12-18 · all · merged D-016, D-017, D-018, D-022 — Fix seeds as much as possible and repeat experiments, but keep experiments fast (the user asked what repeats cost). Keep trying to speed up board execution; touching the Pi is allowed; simulation first. Develop and compare in simulation with board-measured delays. Use the board once at the end to confirm the final comparison, plus short timing measurements a simulation needs. Running on the Pi mid-way is allowed if it makes execution faster.
 - D-027 · 2026-12-18 · all · merged D-011, D-013, D-014, D-015, D-023, D-025, D-026 — Project runs on gsai-login-2 / Slurm with docker actquant (a tar may be in /NAS/SJ). Reflect /login2-data/leesangjun/SJ/ai-research-loop-template/. Report progress and update the template every hour. GPUs: prefer GS09 while available, use Slurm as much as possible, limited to 4 Slurm GPUs (RTX3090, A5000 also allowed). The gs09 line (gs09 @/NAS/SJ/POSTECH/dl_imp/project) is merged into the gsai-login-2 checkout; the gs09 session is closed. The CPU partition cpu-max10 may be used for file copies, no GPU. gsai-login-2 commits may be pushed to the public GitHub repository (Pi user name / port already public); the Pi address and key are never committed. The D-013/D-014/D-015/D-020 limits apply on Slurm.
-- D-026a · see Retired.
 
 ## Retired
-- D-003 · 2026-12-01 · all · "analyse beyond accuracy (tokens, logits, trajectories, timing, every clue); consider mathematical / theoretical backgrounds in every PoC." — merged into D-030
-- D-004 · 2026-12-01 · all · "Codex and Claude work independently, review each other and the overall process; only Claude writes code and runs experiments; every idea as Observation → Research Gap → Hypothesis → Falsification → Minimal PoC." — merged into D-030
-- D-006 · 2026-12-02 · all · "Board steps must stay sequential (one Pi); never install anything on the Pi; never commit Pi access values." (no-install clause removed by D-019) — merged into D-030
 - D-011 · 2026-12-12 · all · "gs11 actquant docker 에서 진행하던 pi project 를 여기서 진행할거임, GPU는 gs09 와 slurm RTX3090 (최대8개) 를 사용하고, docker 는 actquant를 사용 (/NAS/SJ 에 tar 가 있을 수 있음) , @/login2-data/leesangjun/SJ/ai-research-loop-template/ 도 반영할거고 1시간마다 진행상황 및 템플릿 업데이트 하도록, 진행할 준비를 해봐" (Slurm count narrowed by D-013/D-014) — merged into D-027
 - D-013 · 2026-12-12 · all · "진행해도 됨 slurm GPU는 4개로 제한하고 진행" — merged into D-027
 - D-014 · 2026-12-12 · all · "slurm gpu 에 3090 및 A5000 도 사용해도 됨" — merged into D-027
