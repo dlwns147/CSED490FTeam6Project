@@ -1,0 +1,10 @@
+{"run_id": "E-0040-sanity", "where": "gs09 dlimp + pi5-hailo8l", "gpus": 1, "log": "/SSD/dl_imp_vla/work/E-0040/out/sanity.log", "cmd": "pool.py sanity.jobs (5 static + 4 M2, board then sim)", "status": "running", "start": 1797583601}
+{"run_id": "E-0040-sanity", "event": "end", "end": 1797583818, "status": "stopped by me after 1 episode: prereg revised after review_1; superseded by E-0040-sanity2"}
+{"run_id": "E-0040-sanity2", "where": "gs09 dlimp + pi5-hailo8l", "gpus": 1, "log": "/SSD/dl_imp_vla/work/E-0040/out/sanity.log", "cmd": "pool.py sanity.jobs then old.jobs (5 static, M2 task 1 inits 45-46; board, mix, sim, old noise)", "status": "running", "start": 1797584004}
+{"run_id": "E-0040-sanity2", "event": "end", "end": 1797584451, "status": "EXIT 0"}
+{"run_id": "E-0040-latency", "where": "gs09 dlimp + pi5-hailo8l", "gpus": 1, "log": "/SSD/dl_imp_vla/work/E-0040/out/latency.log", "cmd": "code/latency.py", "status": "running", "start": 1797585703}
+{"run_id": "E-0040-latency", "event": "end", "end": 1797586214, "status": "EXIT 0"}
+{"run_id": "E-0040-dry-1797586381", "where": "gs09 dlimp + pi5-hailo8l", "gpus": 1, "log": "/SSD/dl_imp_vla/work/E-0040/out/dry.log", "cmd": "code/launch.sh dry --gpu 0 --tasks 1,6 --init0 45 --eps 2 --seed-base 15000 (code_rev 65a6926a1ded0e72)", "status": "running", "start": 1797586382}
+{"run_id": "E-0040-dry-1797586381", "event": "end", "end": 1797586722, "status": "EXIT 0"}
+{"run_id": "E-0040-dry-1797586752", "where": "gs09 dlimp + pi5-hailo8l", "gpus": 1, "log": "/SSD/dl_imp_vla/work/E-0040/out/dry.log", "cmd": "code/launch.sh dry --gpu 0 --tasks 1,6 --init0 45 --eps 2 --seed-base 15000 (code_rev 65a6926a1ded0e72)", "status": "running", "start": 1797586752}
+{"run_id": "E-0040-dry-1797586752", "event": "end", "end": 1797586791, "status": "EXIT 0"}

@@ -1,0 +1,9 @@
+{
+ "frames": 144,
+ "pixel_max": 9,
+ "pixel_mean": 0.10361887267928005,
+ "share_pixels_differ": 0.10361430542268991,
+ "int8_feature_cos_median": 0.9989649057388306,
+ "int8_feature_cos_min": 0.9981328248977661,
+ "err_sd_over_feature_sd": 0.046806760132312775
+}

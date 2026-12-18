@@ -3,12 +3,12 @@
 Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archive/engine/RESEARCH_engine.md)
 
 ## Now
-- Goal status: no deliverable met. D1 (board gain on a harder benchmark over the method in use): not met; the method in use itself scored 187/210 on the board vs 172/210 for its predecessor (E-0029). D2 (dynamic tasks vs TurboVLA / pi0.5 on the board): not met, E-0038 inconclusive in sim. D3 (one adopted novel idea): not met, scout batches 1-11 adopted none. Cycles completed (theory -> design -> test): 0. Closed without meeting the goal: D1 1 (E-0032), D2 4 (E-0033, E-0034, E-0036, E-0038) -> a D2 strategy decision review is due, right after the E-0039 result.
+- Goal status: no deliverable met. D1 (board gain on a harder benchmark over the method in use): not met; the method in use itself scored 187/210 on the board vs 172/210 for its predecessor (E-0029). D2 (dynamic tasks vs TurboVLA / pi0.5 on the board): not met, E-0038 inconclusive in sim. D3 (one adopted novel idea): not met, scout batches 1-11 adopted none. Cycles completed (theory -> design -> test): 0. Closed without meeting the goal: D1 1 (E-0032), D2 5 (E-0033, E-0034, E-0036, E-0038, E-0039) -> strategy review done (D-PI-261218-D2: board head-to-head first; count restarts at 0).
 - Method in use: paraphrase-trained head t2_ours_para_t on BCall's 9.5M int8 Hailo-8L encoder.
 - Math target: none (no `deliverable: math` component).
 - Reply owed: the user decides on the kit's machine-level install (kit.json `"machine": false` until then) and on Q-003.
-- Running: E-0039 audit (Opus subagent -> experiments/E-0039/audit.md). E-0040 exec_1 (board latency, dry run; Opus subagent); GPUs otherwise free.
-- Next: E-0039 audit -> close -> D2 strategy decision review (Opus seat). E-0039 scored KILL, not final before the audit: removing the pause does not restore moving first grasps (A: OURS -13.3 [-24.0, -2.7], TV -6.0 [-16.0, +3.3] pp), so the speed argument for moving targets falls and the question becomes perception / training of moving targets. E-0040 report -> lock -> board run. Candidate after it: faster on-Pi resize (about 7 ms, features nearly equal).
+- Running: E-0040 exec_1 (board latency, dry run; Opus subagent). GPUs otherwise free.
+- Next: E-0040 report -> lock -> board run. Then (1) prereg of the three-arm board head-to-head, scoped to targets that move until touched (D2 stays not met until G-10 holds); (2) D1: compare the incumbent's 23 board failures with pi0.5 cell by cell -> choose the target; (3) G-10: cause analysis of the belt gates, then a receptacle that keeps moving through release. Later: faster on-Pi resize.
 - Ruled out: E-0038 M1 family (launch gate) and the substep belt (launches); belt motion after contact is unsolved, so G-10 is not met.
 - Just finished: kit 463b2d9 -> 14b8358 (12-18); E-0038 closed hold, audit pass.
 - Armed wait: subagent notifications of this session; hourly check job.
@@ -27,11 +27,12 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 ## Queue
 - R: G-9 (user 12-13 06:20, refines G-8) frontier refresh with a dedicated Pi-class section (edge CPU/NPU small policies: best methods, numbers at matched device cost, limits, what none does) -> theses re-checked -> research batch from its rows.
 (best first; preregs exist and are locked unless noted)
-0. E-0039 and E-0040 (running).
+0. E-0040 (running).
 - Kit follow-ups: memory tidy (`mtidy`), first findings digest, process/site_cleanup.sh through scripts/unused.py: next hourly check.
 2. E-0025 HOLD: 3 Pi repeats, Language-minus-Robot-init 0/+1/+4 (mean +1.67 [-3.50, 6.84]); Robot-init flips more (10-17% vs 3-10%).
 
 ## Recent
+- 2026-12-18 E-0039 KILL (audit pass, sim, target moves until touched, 5 tasks): removing the 1.2 s pause does not restore moving first grasps (OURS -13.3 pp [-24.0,-2.7], TurboVLA -6.0 [-16.0,+3.3]). Post hoc: both hands follow the bowl late and only in part.
 - 2026-12-18 E-0038 HOLD (audit pass, sim, target moves until touched): moving success OURS 89/97, TurboVLA 80/97, pi0.5 91/97; D +6.7 pp [-28.0,+41.5], carried by task 8; speed ratio 3.17 at rest, 2.71 moving. E-0035 abandoned (superseded).
 - 2026-12-12 E-0029 PROMOTE (audit pass): board paraphrase head 187/210 vs g339 BCall 172/210, +7.14 [+2.86,+11.90]; Language +7 only resolved family; post-lift failures 33->15; now the method in use. C-0053.
 - 2026-12-12 E-0027 HOLD (audit pass): pi0.5 fails 3/8 of BCall's board Robot-init failures, solves 5 (student-side gap); teacher nominal failure 39% [14,58]; no inheritance/difficulty rule met.

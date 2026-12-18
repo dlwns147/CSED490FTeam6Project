@@ -1,0 +1,61 @@
+{
+ "decisions": 72,
+ "frames": 144,
+ "determinism": {
+  "repeat_max_diff": 0.0,
+  "new_connection_max_diff": 0.0,
+  "replay_vs_episode_max_diff": 0.0,
+  "other_key": {
+   "max": 2.1127681732177734,
+   "mean_first8_xyz": 0.04125925898551941,
+   "mean_first8_rot": 0.009940476156771183,
+   "p95_first8_xyz": 0.12007724493741989,
+   "gripper_sign_differs_first8": 0.012152777777777778
+  }
+ },
+ "features": {
+  "cos_frame": {
+   "median": 0.9985955953598022,
+   "min": 0.994724452495575,
+   "by_camera": [
+    0.9987595081329346,
+    0.9977015256881714
+   ]
+  },
+  "cos_cell": {
+   "median": 0.9984540939331055,
+   "p5": 0.9934546947479248
+  },
+  "corr": 0.9982742894388205,
+  "err_sd_over_feature_sd": 0.05872707813978195,
+  "bias": -0.0021248096600174904
+ },
+ "chunk_board_vs_sim": {
+  "max": 0.8279252052307129,
+  "mean_first8_xyz": 0.007096611894667149,
+  "mean_first8_rot": 0.001413275022059679,
+  "p95_first8_xyz": 0.02136826515197754,
+  "gripper_sign_differs_first8": 0.003472222222222222
+ },
+ "chunk_board_vs_simhead_on_int8": {
+  "max": 1.1086463928222656e-05,
+  "mean_first8_xyz": 1.8352228892126732e-07,
+  "mean_first8_rot": 5.102440425730492e-08,
+  "p95_first8_xyz": 4.76837158203125e-07,
+  "gripper_sign_differs_first8": 0.0
+ },
+ "chunk_int8_vs_float_simhead": {
+  "max": 0.827925443649292,
+  "mean_first8_xyz": 0.00709661515429616,
+  "mean_first8_rot": 0.0014132732758298516,
+  "p95_first8_xyz": 0.021368741989135742,
+  "gripper_sign_differs_first8": 0.003472222222222222
+ },
+ "chunk_sim_two_noise_keys": {
+  "max": 2.10270619392395,
+  "mean_first8_xyz": 0.040128082036972046,
+  "mean_first8_rot": 0.009718872606754303,
+  "p95_first8_xyz": 0.11828332394361496,
+  "gripper_sign_differs_first8": 0.012152777777777778
+ }
+}

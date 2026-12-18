@@ -1,4 +1,4 @@
-status: done        # exec_1: built, sanity and smoke done, rebuilt after review_1. Full run NOT launched. One blocker before the lock: scripts/score.py (below).
+status: done
 
 # Report E-0039 — exec_1
 
@@ -55,3 +55,16 @@ Resume tested both ways: simulated GPU loss (EXIT 4, finished jobs kept) and SIG
 ## Notes
 - The first build (async TV-fast with a special replan flag, label with a contact rule) was replaced after "Revision after review_1"; nothing of it is left in code/.
 - Work dir /SSD/dl_imp_vla/work/E-0039 (out/repro2, out/smoke, out/rng, gl_nv). First reproduction run and resume-test outputs deleted. No servers or jobs left running. Nothing committed; prereg.md, review_1.md and E-0038 untouched.
+
+## Full run (PI, 2026-12-18)
+EXIT 0, 150/150 jobs, 1,500 episodes, nothing missing. Verdict KILL (results/full/stage.md), recomputed by the audit (pass). No verdict.json: scripts/score.py cannot score single-row rules (kit issue 261218-0857-project-7da2), so the registered analyzer and the audit are the record.
+
+## Breakdown and outputs
+- By policy, task and condition: audit.md section 1. By closing time, contact and hand speed: section 3. Hand position against bowl position, per cell and task, and retries: section 4 (post hoc).
+- 60 s success, moving (of 150): OURS fast 134, pause 132, async 140; TV fast 115, pause 114.
+
+## Against published work
+Not compared by the audit. Published delay studies (process/frontier.md, VLALagBench) use fixed delays and controlled target paths, so their numbers are not comparable with a randomly reversing belt that stops on contact.
+
+## Cleanup
+Kept: /SSD/dl_imp_vla/work/E-0039/out/full (198 MB; cited by the audit) and its git-ignored copy.

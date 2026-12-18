@@ -1,0 +1,485 @@
+{
+ "outcome": "OPEN",
+ "rule_holds": 0,
+ "rule_gap": 0,
+ "first_grasp_agrees": false,
+ "throughput_agrees": false,
+ "units": 4,
+ "contrasts": {
+  "B: BOARD - SIM, moving": {
+   "success": {
+    "est": 0.25,
+    "ci95": [
+     0.0,
+     0.5
+    ],
+    "per_task": {
+     "1": 0.0,
+     "6": 0.5
+    },
+    "equal_task": 0.25,
+    "only_first": [
+     [
+      6,
+      46
+     ]
+    ],
+    "only_second": []
+   },
+   "first_grasp": {
+    "est": 0.25,
+    "ci95": [
+     0.0,
+     0.5
+    ],
+    "per_task": {
+     "1": 0.0,
+     "6": 0.5
+    },
+    "equal_task": 0.25,
+    "only_first": [
+     [
+      6,
+      46
+     ]
+    ],
+    "only_second": []
+   },
+   "throughput_ratio": {
+    "est": 3.4543135435992576,
+    "ci95": [
+     1.0131578947368423,
+     7.771153846153845
+    ]
+   }
+  },
+  "features: MIX - SIM, moving": {
+   "success": {
+    "est": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "per_task": {
+     "1": 0.0,
+     "6": 0.0
+    },
+    "equal_task": 0.0,
+    "only_first": [],
+    "only_second": []
+   },
+   "first_grasp": {
+    "est": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "per_task": {
+     "1": 0.0,
+     "6": 0.0
+    },
+    "equal_task": 0.0,
+    "only_first": [],
+    "only_second": []
+   },
+   "throughput_ratio": {
+    "est": 0.9993961352657003,
+    "ci95": [
+     0.9992531740104557,
+     1.0
+    ]
+   }
+  },
+  "delay: BOARD - MIX, moving": {
+   "success": {
+    "est": 0.25,
+    "ci95": [
+     0.0,
+     0.5
+    ],
+    "per_task": {
+     "1": 0.0,
+     "6": 0.5
+    },
+    "equal_task": 0.25,
+    "only_first": [
+     [
+      6,
+      46
+     ]
+    ],
+    "only_second": []
+   },
+   "first_grasp": {
+    "est": 0.25,
+    "ci95": [
+     0.0,
+     0.5
+    ],
+    "per_task": {
+     "1": 0.0,
+     "6": 0.5
+    },
+    "equal_task": 0.25,
+    "only_first": [
+     [
+      6,
+      46
+     ]
+    ],
+    "only_second": []
+   },
+   "throughput_ratio": {
+    "est": 3.456400742115028,
+    "ci95": [
+     1.0131578947368423,
+     7.776923076923077
+    ]
+   }
+  },
+  "BOARD - SIM, speed 0": {
+   "success": {
+    "est": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "per_task": {
+     "1": 0.0,
+     "6": 0.0
+    },
+    "equal_task": 0.0,
+    "only_first": [],
+    "only_second": []
+   },
+   "first_grasp": {
+    "est": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "per_task": {
+     "1": 0.0,
+     "6": 0.0
+    },
+    "equal_task": 0.0,
+    "only_first": [],
+    "only_second": []
+   },
+   "throughput_ratio": {
+    "est": 0.996309963099631,
+    "ci95": [
+     0.9924812030075186,
+     1.0
+    ]
+   }
+  }
+ },
+ "cells": {
+  "mov|BOARD": {
+   "n": 4,
+   "success": 4,
+   "first_grasp": 3,
+   "robot_s": 30.8,
+   "launch": 1,
+   "stuck": 0,
+   "success_by_task": {
+    "1": 2,
+    "6": 2
+   },
+   "first_grasp_by_task": {
+    "1": 2,
+    "6": 1
+   }
+  },
+  "mov|MIX": {
+   "n": 4,
+   "success": 3,
+   "first_grasp": 2,
+   "robot_s": 82.80000000000001,
+   "launch": 0,
+   "stuck": 0,
+   "success_by_task": {
+    "1": 2,
+    "6": 1
+   },
+   "first_grasp_by_task": {
+    "1": 2,
+    "6": 0
+   }
+  },
+  "mov|SIM": {
+   "n": 4,
+   "success": 3,
+   "first_grasp": 2,
+   "robot_s": 82.75,
+   "launch": 0,
+   "stuck": 0,
+   "success_by_task": {
+    "1": 2,
+    "6": 1
+   },
+   "first_grasp_by_task": {
+    "1": 2,
+    "6": 0
+   }
+  },
+  "s0|BOARD": {
+   "n": 4,
+   "success": 4,
+   "first_grasp": 4,
+   "robot_s": 27.1,
+   "launch": 0,
+   "stuck": 0,
+   "success_by_task": {
+    "1": 2,
+    "6": 2
+   },
+   "first_grasp_by_task": {
+    "1": 2,
+    "6": 2
+   }
+  },
+  "s0|SIM": {
+   "n": 4,
+   "success": 4,
+   "first_grasp": 4,
+   "robot_s": 27.0,
+   "launch": 0,
+   "stuck": 0,
+   "success_by_task": {
+    "1": 2,
+    "6": 2
+   },
+   "first_grasp_by_task": {
+    "1": 2,
+    "6": 2
+   }
+  }
+ },
+ "latency": {
+  "mov|BOARD": {
+   "decisions": 78,
+   "steps_used": {
+    "2": 1.0
+   },
+   "ms": {
+    "dec_ms": [
+     54.05,
+     61.97,
+     71.01
+    ],
+    "e31_ms": [
+     41.95,
+     49.77,
+     58.87
+    ],
+    "npu_now": [
+     15.73,
+     15.88,
+     16.2
+    ],
+    "head": [
+     26.21,
+     33.91,
+     42.67
+    ],
+    "npu_prev": [
+     19.23,
+     19.25,
+     19.81
+    ],
+    "pre": [
+     0.29,
+     0.34,
+     0.37
+    ],
+    "post": [
+     0.02,
+     0.02,
+     0.05
+    ],
+    "wait": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rtt_ms": [
+     68.31,
+     77.75,
+     89.36
+    ],
+    "gap_ms": [
+     400.07,
+     400.08,
+     400.09
+    ]
+   },
+   "steps_decision": {
+    "2": 1.0
+   },
+   "steps_npu_head_only": {
+    "1": 0.9615,
+    "2": 0.0385
+   },
+   "steps_full_round_trip": {
+    "2": 1.0
+   }
+  },
+  "mov|MIX": {
+   "decisions": 209,
+   "steps_used": {
+    "1": 0.8947,
+    "2": 0.1053
+   },
+   "ms": {
+    "dec_ms": [
+     53.75,
+     60.17,
+     70.49
+    ],
+    "e31_ms": [
+     41.65,
+     48.06,
+     58.34
+    ],
+    "npu_now": [
+     15.72,
+     15.77,
+     15.87
+    ],
+    "head": [
+     25.92,
+     32.33,
+     42.47
+    ],
+    "npu_prev": [
+     19.24,
+     19.26,
+     19.56
+    ],
+    "pre": [
+     0.28,
+     0.31,
+     0.35
+    ],
+    "post": [
+     0.02,
+     0.02,
+     0.05
+    ],
+    "wait": [
+     0.0,
+     20.76,
+     56.37
+    ],
+    "rtt_ms": [
+     67.88,
+     95.72,
+     280.66
+    ],
+    "gap_ms": [
+     267.79,
+     303.72,
+     467.05
+    ]
+   },
+   "steps_decision": {
+    "2": 1.0
+   },
+   "steps_npu_head_only": {
+    "1": 0.9761,
+    "2": 0.0239
+   },
+   "steps_full_round_trip": {
+    "2": 0.9665,
+    "3": 0.0287,
+    "6": 0.0048
+   }
+  },
+  "mov|SIM": {
+   "decisions": 209,
+   "steps_used": {
+    "1": 0.8947,
+    "2": 0.1053
+   }
+  },
+  "s0|BOARD": {
+   "decisions": 70,
+   "steps_used": {
+    "2": 1.0
+   },
+   "ms": {
+    "dec_ms": [
+     53.96,
+     63.37,
+     68.26
+    ],
+    "e31_ms": [
+     41.84,
+     51.27,
+     56.11
+    ],
+    "npu_now": [
+     15.73,
+     15.85,
+     15.9
+    ],
+    "head": [
+     26.12,
+     35.46,
+     40.23
+    ],
+    "npu_prev": [
+     19.23,
+     19.24,
+     19.26
+    ],
+    "pre": [
+     0.29,
+     0.33,
+     0.38
+    ],
+    "post": [
+     0.02,
+     0.02,
+     0.02
+    ],
+    "wait": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "rtt_ms": [
+     68.14,
+     77.51,
+     82.35
+    ],
+    "gap_ms": [
+     400.07,
+     400.08,
+     400.1
+    ]
+   },
+   "steps_decision": {
+    "2": 1.0
+   },
+   "steps_npu_head_only": {
+    "1": 0.9286,
+    "2": 0.0714
+   },
+   "steps_full_round_trip": {
+    "2": 1.0
+   }
+  },
+  "s0|SIM": {
+   "decisions": 70,
+   "steps_used": {
+    "1": 0.8429,
+    "2": 0.1571
+   }
+  }
+ },
+ "drift_vs_E0038": null,
+ "board_only_failures": []
+}

@@ -1,13 +1,14 @@
 # project — history
 
-Updated 2026-12-18 08:36 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-18 09:35 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 40 · closed 15 (abandoned 3, done 2, hold 8, promote 2) · running jobs 20 · measured GPU-h 67.6 · claims 54 · graveyard 14 · open decisions 5
+Experiments 40 · closed 16 (abandoned 3, done 2, hold 8, kill 1, promote 2) · running jobs 21 · measured GPU-h 72.8 · claims 54 · graveyard 15 · open decisions 5
 
 ## Decisions (newest first)
 
 | Date | Experiment | Outcome | Computed / auditor | Note |
 |---|---|---|---|---|
+| 2026-12-18T09:40 | [E-0039](experiments/E-0039/) | **kill** | kill (ana… / KILL | Sim, M2 (bowl moves 10 cm/s until touched), tasks 0,1,2,6,8, 150 units: a 24-step hold against a 1-step hold. Motion-specific cost of the pause on first grasps… |
 | 2026-12-18T08:40 | [E-0038](experiments/E-0038/) | **hold** | hold (ana… / INCONCLUS… | M2 only (target moves until touched), 97 units, 5 tasks: D +6.7 pp [-28.0,+41.5]; R_move 2.71 [0.98,7.68] vs R_static 3.17 [2.69,3.74]; moving success OURS 89,… |
 | 2026-12-18T06:00 | [E-0035](experiments/E-0035/) | **abandoned** |  /  | superseded by E-0038: base arm incomplete (14/30), code and results not in git (login2 only), F3 panel stops after release (G-10) |
 | 2026-12-13T05:25 | [E-0037](experiments/E-0037/) | **done** |  /  | F3 failure anatomy: first lifted release within 0.5 s after reversal in 38/49 of our failures; lands 10-16 cm off; receptacle then static ~1000 steps; 48/49 re… |
@@ -34,8 +35,7 @@ Experiments 40 · closed 15 (abandoned 3, done 2, hold 8, promote 2) · running 
 
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
-| [E-0040](experiments/E-0040/) | E-0040 — Moving targets with the real Pi 5 + Hailo-8L in the loop: do… | B = success@60 s (board) - success@60 s (sim) for the metho… | small: E-0038's environment and success check joined to the E-0031 board client and seeded threaded server. | – | – | – | – | – | 0 |
-| [E-0039](experiments/E-0039/) | E-0039 — Does the decision pause itself cost grasps on a moving targe… | for each policy P in {OURS, TV}, on the five M2 tasks as a … | small, on a copy of experiments/E-0038/code (M2 family, exec_3 belt, unchanged success check and belt ranges method). | ✓ | – | – | – | – | 2 (1 running) |
+| [E-0040](experiments/E-0040/) | E-0040 — Moving targets with the real Pi 5 + Hailo-8L in the loop: do… | B = success@60 s (board) - success@60 s (sim) for the metho… | small: E-0038's environment and success check joined to the E-0031 board client and seeded threaded server. | ✓ | – | running | – | – | 4 (1 running) |
 | [E-0030](experiments/E-0030/) | Preregistration — Blinded human text-only command recovery | (question) On held-out paraphrases, can blinded human reade… |  | – | ✓ | – | – | – | 0 |
 | [E-0026](experiments/E-0026/) | Preregistration — Image-assisted reader panel on ambiguous subset (E-… | (metrics) delta_U_image_minus_U_fresh_text, fraction_resolv… |  | – | ✓ | – | – | – | 0 |
 | [E-0023](experiments/E-0023/) | Preregistration — Reconstruct historical selector scores | (question) Did a traceable mismatch in the source command, … |  | – | ✓ | – | – | ? | 9 |
@@ -97,7 +97,7 @@ Experiments 40 · closed 15 (abandoned 3, done 2, hold 8, promote 2) · running 
 | C-0019 | solution | hypothesized | not gated | Factorize each pre-close reach: supervise its planar heading (target choice) from the decorrelated (rho=0) ex… |
 | C-0002 | problem | observed | not gated | The deployed Object heads do not follow the object name when names and slots are crossed: correctly directed … |
 
-Graveyard entries with a revive condition (check whether it is now met): G-0001 (a timing-matched decomposition shows the delivery benefit exceeds the solver co…); G-0002 (a pre-dispatch signal predicts deadline crossings (AUC > 0.6) on held-out tasks); G-0003 (an undiluted dose on a task where target displacement during the delay dominate…); G-0004 (a decoder with >= 95% per-layout identity accuracy on deployed features); G-0005 (a motor-retaining recipe makes the same contrast interpretable); G-0006 (—); G-0007 (—); G-0008 (—); G-0009 (—); G-0010 (—); G-0011 (—); G-0012 (—); G-0013 (PI reopens it); G-0014 (a target-conditioned architecture whose action path demonstrably reads the supe…)
+Graveyard entries with a revive condition (check whether it is now met): G-0001 (a timing-matched decomposition shows the delivery benefit exceeds the solver co…); G-0002 (a pre-dispatch signal predicts deadline crossings (AUC > 0.6) on held-out tasks); G-0003 (an undiluted dose on a task where target displacement during the delay dominate…); G-0004 (a decoder with >= 95% per-layout identity accuracy on deployed features); G-0005 (a motor-retaining recipe makes the same contrast interpretable); G-0006 (—); G-0007 (—); G-0008 (—); G-0009 (—); G-0010 (—); G-0011 (—); G-0012 (—); G-0013 (PI reopens it); G-0014 (a target-conditioned architecture whose action path demonstrably reads the supe…); G-0015 (a policy that tracks the newest observation, or a target that keeps moving thro…)
 
 ## Claims
 
@@ -236,8 +236,8 @@ Last 30 batches: 2 gate verdicts, 0 PASS, 0 candidates the two gates split on, 0
 
 | ID | Title | Outcome | Verdict | Audit | GPU-h |
 |---|---|---|---|---|---|
-| [E-0040](experiments/E-0040/) | E-0040 — Moving targets with the real Pi 5 + Hailo-8L in the loop: does the sim… | – | – | – | 0.00 |
-| [E-0039](experiments/E-0039/) | E-0039 — Does the decision pause itself cost grasps on a moving target? Timing … | – | – | – | 0.00 |
+| [E-0040](experiments/E-0040/) | E-0040 — Moving targets with the real Pi 5 + Hailo-8L in the loop: does the sim… | – | – | – | 0.33 |
+| [E-0039](experiments/E-0039/) | E-0039 — Does the decision pause itself cost grasps on a moving target? Timing … | kill | – | ? | 4.89 |
 | [E-0038](experiments/E-0038/) | E-0038 — Continuous-motion dynamic benchmark: on-board head vs TurboVLA and pi0… | hold | hold | ? | 2.88 |
 | [E-0037](experiments/E-0037/) | E-0037 — Anatomy of F3 place failures (measurement, no verdict) | done | – | – | 0.00 |
 | [E-0036](experiments/E-0036/) | E-0036 — Execute through a predicted release on moving-receptacle placing (VREg… | abandoned | – | – | 0.06 |
@@ -279,6 +279,7 @@ Last 30 batches: 2 gate verdicts, 0 PASS, 0 candidates the two gates split on, 0
 
 ## Graveyard (newest first)
 
+- G-0015 E-0039: the 1.2 s stop-and-think pause is what makes policies miss the first grasp of a moving targ… — removing the pause did not restore first grasps in either policy (OURS -13.3 pp [-24.0,-2.7], TV -6.0 [-16.0,+3.3]; nee…
 - G-0014 E-0014 auxiliary privileged named-target position loss on the shared hidden state (LUPI-style) — D_0 = +0.02 [-0.03, +0.08] closed-loop switch increment; readout name-dependent but behaviour unchanged; same motor los…
 - G-0013 Pi <-> server hybrid execution — closed by the PI
 - G-0012 P-SEL / P-ID: identity selection / identity given location at 7x7 — sim gate failed / nothing usable at 7x7
