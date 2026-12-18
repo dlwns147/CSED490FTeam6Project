@@ -30,7 +30,7 @@ We distil π0.5 (3.6B) into a small policy that runs **entirely on a Raspberry P
 | `vla_gate/` | Policy model (`train_sp.py`, `common.py`), NPU client |
 | `enc_sweep/` | Encoder distillation / sweep (x4dn3 encoder) |
 | `scripts/` | Environment and run wrappers (`renv.sh`, `rt_run_exp.sh`, `rt_run_plus.sh`, `rt_run_pro.sh`), lost-job rerun helper, an example board chain |
-| `demo/` | Side-by-side demo videos (`demo/videos/*.mp4`) and the script that makes them |
+| `demo/` | Side-by-side demo videos: the current ones in `demo/videos/2026-12-18/`, superseded ones in `demo/videos/old/`; and the script that made the old ones |
 | `cost_study/` | Separate study: cost of running LLMs / VLMs on the Pi 5 CPU and Hailo-8L |
 | `figures/` | Figures used in the reports |
 | `docs/` | All write-ups (see below) |
