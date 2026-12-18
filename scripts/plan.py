@@ -8,6 +8,7 @@ the user said so. Run from the project root (kit.sh: plan / plan_referee call it
   plan.py agree <id> codex | referee | user "<words>" [--take pi|codex|referee]     writes <id>/plan.md
   plan.py check <kind> <file>                          exit 1 and the reason when <file>'s `Plan step:` does not hold
   plan.py show                                         the plan in force per goal
+  plan.py valid <file>                                 exit 1 and the reason when its plan block has a wrong form
 
 Tier (the model is not the PI's choice): astra for the first plan of a goal, after a change of the user's words
 (process/goal_sources.md) and when three candidates closed since the last strategy review; sol-medium when it answers a
@@ -114,7 +115,7 @@ def validate(p, who: str) -> dict:
         die(f"{who}: every step needs its own id S1, S2, ...")
     for s in steps:
         if s.get("kind") not in KINDS:
-            die(f"{who} {s['id']}: kind is one of {', '.join(KINDS)}")
+            die(f"{who} {s['id']}: kind '{s.get('kind')}' is not one of {', '.join(KINDS)}")
         br = s.get("branches") or []
         if len(br) < 2:
             die(f"{who} {s['id']}: at least two outcomes, each '<outcome> -> <step> | replan | stop'")
@@ -332,6 +333,7 @@ def main(argv=None) -> int:
     x.add_argument("words", nargs="?"); x.add_argument("--take", choices=("pi", "codex", "referee")); x.set_defaults(f=agree)
     x = sp.add_parser("check"); x.add_argument("kind", choices=tuple(FITS)); x.add_argument("file"); x.set_defaults(f=check)
     x = sp.add_parser("show"); x.set_defaults(f=show)
+    x = sp.add_parser("valid"); x.add_argument("file"); x.set_defaults(f=lambda a: plan_of(Path(a.file), "the plan") and 0)
     a = ap.parse_args(argv)
     if not Path("CHARTER.md").is_file():
         die("run it from the project root (no CHARTER.md here)")

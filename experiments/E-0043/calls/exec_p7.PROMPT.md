@@ -233,8 +233,10 @@ Executor: sonnet — read-only analysis of logged episodes, extends p6's code
 Probe p7 of E-0043: on the moving plate, how much could any change after the release gain at most, and is the bowl steady before the hand touches it again? Write results/probes/p7.md. Logged episodes only: no policy, no simulator, no GPU, no board. Everything is post hoc on one panel: say so.
 - Plan step: 1219-0312-D2 S1
 - Plan: process/plans/1219-0312-D2/plan.md
+- Advances: D2 — theory
 - Contribution: none — an analysis of logged episodes
 - Basis: reading process/readings/E-0043-p6
+- Follows: next
 - Grounding: none — an identity on our own logged episodes; what published work leaves open is in process/plans/1219-0312-D2/plan.md (theory)
 - Already measured: p6 (results/probes/p6.md): stale aim at release does not explain our failures (slope -0.02 [-0.25, 0.19]); the hand ends the longest stay in 27 of 35 failures outside task 5, but hand contact also ends most stays in solved episodes. p6's counts do not reconcile: 0.64 hand-ended stays per episode against 325 / 150 = 2.17; 96 hand-ended stays in one table against 325 in another; 71 passing placements against 113 solved episodes.
 - Analysis: completions per minute = 60 x successes / (sum of success times + 60 s per failure); our head 60 x 113 / 3528.1 s = 1.92, pi0.5 3.55. A change that acts only after the release leaves the time before the first release and the episodes with no release untouched; the best it can do is success at the first possible start after that release, in eventual successes too. If even that stays below pi0.5, no such change can win. Unknown: the split of our time into before and after the first release, and the bowl's motion before the touch.

@@ -1,2 +1,1 @@
-ex: probe p7 of E-0043 refused: Grounding process/grounding/D2-moving-place has no grounding.md yet (run the grounding call first) (PROCESS.md 'Step 3: Probe')
-ex: probe p7 of E-0043 refused: add 'Advances: <goal> — theory | design | prediction | test | revision' (the link of the goal's cycle this probe advances) or 'Advances: none — <the outside question and why now>' (PROCESS.md 'Portfolio') (PROCESS.md 'Step 3: Probe')
+exec_p7 of E-0043 started: pid 2539575
