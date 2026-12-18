@@ -173,3 +173,7 @@ Rank by closed-loop task success at comparable observation-to-action latency and
 
 - **VLALagBench fastest-target crossover.** Codex reader: at 20 cm/s and 250 ms sync leads lazy and continuous on set-down (19.0 vs 7.0 / 6.5) and the predictor misses this crossover (Table 7, Fig. 13). Claude reader did not find a sign reversal in the passages it read (first 100k of 111k characters) and reports that async modes do not recover zero-latency success at 200 ms. Both kept; the Codex reader cites the table.
 - **LIBERO-Dynamic execution ordering.** VLASH 55.4 uses a separately trained checkpoint; the same-checkpoint ordering is Async Queue 48.4 > Sync Hold 43.1 > RTC 37.8 (both readers agree on the numbers; the old frontier's A2C2 lead at d>=4 is a different setting).
+
+### Goal P3 addition, 2026-12-18 (process/grounding/D1-camera-shift; abstracts and tables as read by Codex)
+- Camera viewpoint, frozen policy with the view restored: Homeward (arXiv:2611.24455) pi0.5 76.5 -> 95.1% on 1,599 LIBERO-Plus Camera variants; WACO (arXiv:2611.24360) 63.8 -> 87.7%, needs RGB-D and calibration. Calibrated two-view attention: Cam-GRIP (arXiv:2612.26913). Matched training comparator: Cross-View Action Consistency (arXiv:2608.06965) 79.8 -> 87.2%.
+- Consequence: restoring the view by geometry is an existing method, a baseline for us and not a contribution by itself.

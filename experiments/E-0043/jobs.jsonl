@@ -18,3 +18,6 @@
 {"run_id": "E-0043-dry2-1797598531", "event": "end", "end": 1797598705, "status": "EXIT 0"}
 {"run_id": "E-0043-sl1", "where": "slurm RTX3090", "job_id": "1834612", "host": "gsai-login-2", "node": "n49", "restart": 0, "gpus": 1, "gpu_ids": "0", "gpu_type": "RTX 3090", "clients_per_gpu": 6, "cpus": 8, "log": "logs/pi_E-0043-sl1-1834612.out", "cmd": "cluster/exp.sbatch E-0043 sl1 --dry 1 --tasks 1 --arms PI0,OURS,TV --conds mov", "code_rev": "0e23f1826a80af29", "status": "running", "start": 1797599166}
 {"run_id": "E-0043-sl1", "event": "end", "rc": 0, "end": 1797599742, "status": "EXIT 0, 3 of 3 jobs", "job_id": "1834612", "host": "gsai-login-2", "node": "n49"}
+{"run_id": "E-0043-p1-sanity", "where": "gs09 dlimp", "gpus": 1, "gpu_ids": "1", "gpu_type": "RTX3090", "log": "/SSD/dl_imp_vla/work/E-0043/out/p1_sanity.log", "cmd": "probes_code/sanity_plain.sh 1 /SSD/dl_imp_vla/work/E-0043/out/p1_sanity", "code_rev": "56ba2ad694d39403", "status": "running", "host": "gs09", "eta": "2026-12-18T22:55"}
+{"run_id": "E-0043-p1-sanity", "event": "submitted", "pid": 745415}
+{"run_id": "E-0043-p1-sanity", "event": "submitted", "pid": 745847, "note": "relaunch; earlier pids 745415/745740/745782 killed (script bug)"}

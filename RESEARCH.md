@@ -4,16 +4,14 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 
 ## Now
 - Goal status: no deliverable met. D1 (harder benchmark, board): not met; LIBERO-Plus LIBERO-10 board 66/105 vs pi0.5 85/105 sim; 210-cell panel 187/210 vs 172/210 for the predecessor (E-0029). D2 (dynamic vs TurboVLA / pi0.5, board): not met. D3 (novel idea): none adopted. Cycles completed: 0. Closed without meeting the goal: D1 1, D2 0 since the strategy review (D-PI-261218-D2).
-- Cycle D1: theory: the LIBERO-10 head loses to pi0.5 mainly when the camera viewpoint changes (E-0042, descriptive: 30 -> 87% with the clean view); probe p1 (unaudited): the benchmark's instruction tag is not shown to lower success (plain minus tag -5.6 [-18.9, +6.7]), Camera gap stays +50.0 [+23.3, +73.3] with plain text -> method: none (contribution: none yet; closest existing: paired-view velocity agreement, arXiv:2608.06965, a baseline) -> baseline t2_l10_dagger3bcall -> prediction: none -> missing link: a design for viewpoint change through the gate. Budget 8 GPU-h, about 2.6 spent.
+- Cycle D1: theory: the LIBERO-10 head loses success when the camera moves (E-0042: 30 -> 87% with the clean view, descriptive; p1, unaudited: +50.0 [+23.3, +73.3] without the instruction tag); why is open -> method: none (contribution: none; nearest existing: arXiv:2608.06965, 2611.24455, baselines) -> baseline t2_l10_dagger3bcall -> prediction: p2 brief -> missing link: the cause, then a design. Budget 8 GPU-h, about 2.6 spent.
 - Cycle D2: theory "the pause costs moving grasps" refuted (E-0039); the board matches sim for our head (E-0040) -> method: head in use (contribution: none, a system comparison) -> baseline TurboVLA at Pi timing -> prediction: E-0043 prereg -> missing link: test. Budget 20 GPU-h, then 8 board-h.
 - Method in use: t2_ours_para_t on BCall's 9.5M int8 Hailo-8L encoder.
 - Math target: none.
 - Reply owed: the user decides the machine-level install, Q-003, Q-008.
 - Running (2 calls): (a) E-0043 exec_p1 (Sonnet, gs09 GPUs 1-3): second dry run, pi0.5 repeatability, 5 plain episodes per arm, score.py -> results/probes/p1.md -> Codex reading, prereg revision 3 (D-PI-261218-E43), fix check, lock, stage S. (b) grounding/D1-camera-shift (Codex) -> if its `open` line keeps the question, `ex E-0042 p2 sonnet 8` (brief written: calls/exec_p2.PROMPT.md, stored traces, no GPU), adding its Grounding line first.
-- Next: as above; the board once at the end (D-022). D1: the Codex reading of p1 and the PI agree: the tag is not shown to lower success, the Camera gap stays (+50.0 [+23.3, +73.3]), the cause is open; next = its signed-shift test.
-- Moved (D-023, D-025): the PI is this session on gsai-login-2; the gs09 session ended 2026-12-18 22:03 KST after its last push; nothing of ours runs on gs09 and the Pi is free.
+- Next: as above; the board once at the end (D-022).
 - Ruled out: the pause as the cause (E-0039); more of E-0032's labels; belts that drive a grasped bowl (E-0038).
-- Just finished: E-0039 KILL, E-0040 HOLDS, E-0042 hold (audits pass); E-0041 gates pass.
 - Armed wait: watch.py on gsai-login-2; hourly job.
 - Open decisions: Q-002, Q-003, Q-004, Q-008.
 - Push: approved by the user 2026-12-18 (D-026). Keep experiments/E-0031/code/board_chain31b.sh untracked until it is checked.
