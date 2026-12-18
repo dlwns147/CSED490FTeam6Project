@@ -7,8 +7,8 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 - Method in use: paraphrase-trained head t2_ours_para_t on BCall's 9.5M int8 Hailo-8L encoder.
 - Math target: none (no `deliverable: math` component).
 - Reply owed: the user decides on the kit's machine-level install (kit.json `"machine": false` until then) and on Q-003.
-- Running: E-0039 full run (locked 12-18; 150 jobs, 1500 episodes, gs09 GPUs 0-7, about 25 min; launch.sh resumes after a loss; EXIT 0 -> finalize.sh -> audit). E-0040 exec_1 (board sanity, Opus subagent).
-- Next: E-0039 result -> audit -> D2 strategy review. E-0040 (board in the loop on E-0038's M2): review_1 done (5 issues accepted, prereg revised: one client, sim rerun, BOARD-MIX arm, exclusive outcomes); exec_1 builds it (board sanity only). Possible flaw in E-0038 to settle here: its simulated delay mix (93% one-step) is faster than the one-client board (55-74%); its board run does not overlap the E-0039 full run.
+- Running: E-0039 audit (Opus subagent -> experiments/E-0039/audit.md). E-0040 exec_1 (board latency, dry run; Opus subagent); GPUs otherwise free.
+- Next: E-0039 audit -> close -> D2 strategy decision review (Opus seat). E-0039 scored KILL, not final before the audit: removing the pause does not restore moving first grasps (A: OURS -13.3 [-24.0, -2.7], TV -6.0 [-16.0, +3.3] pp), so the speed argument for moving targets falls and the question becomes perception / training of moving targets. E-0040 report -> lock -> board run. Candidate after it: faster on-Pi resize (about 7 ms, features nearly equal).
 - Ruled out: E-0038 M1 family (launch gate) and the substep belt (launches); belt motion after contact is unsolved, so G-10 is not met.
 - Just finished: kit 463b2d9 -> 14b8358 (12-18); E-0038 closed hold, audit pass.
 - Armed wait: subagent notifications of this session; hourly check job.

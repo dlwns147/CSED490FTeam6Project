@@ -65,3 +65,5 @@ scripts/unused.py
 process/watch_reported.txt
 process/calls_ended.txt
 process/last_wake.txt
+experiments/E-0039/results/raw/
+experiments/E-0040/results/raw/
