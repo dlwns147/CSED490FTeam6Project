@@ -7,11 +7,11 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 - Method in use: paraphrase-trained head t2_ours_para_t on BCall's 9.5M int8 Hailo-8L encoder.
 - Math target: none (no `deliverable: math` component).
 - Reply owed: the user decides on the kit's machine-level install (kit.json `"machine": false` until then) and on Q-003.
-- Running: E-0040 exec_1 (board latency, dry run; Opus subagent). GPUs otherwise free.
-- Next: E-0040 report -> lock -> board run. Then (1) prereg of the three-arm board head-to-head, scoped to targets that move until touched (D2 stays not met until G-10 holds); (2) D1: compare the incumbent's 23 board failures with pi0.5 cell by cell -> choose the target; (3) G-10: cause analysis of the belt gates, then a receptacle that keeps moving through release. Later: faster on-Pi resize.
+- Running: E-0040 full run (E-0040-full-1797587387, launched 2026-12-18 09:49 UTC; eta about 11:10 UTC; log /SSD/dl_imp_vla/work/E-0040/out/full.log): does the sim stand in for the real board on moving targets. EXIT 0 -> `bash experiments/E-0040/code/finalize.sh full` -> audit -> close; any other exit -> the same launch command resumes. E-0042 exec_1 (Opus subagent, GPUs 4-7): builds the view swap on LIBERO-Plus LIBERO-10 (perturbed picture now vs spoiled arrival state) after review_1; then fix check -> lock -> run. E-0041 feasibility build (Opus subagent, GPUs 1-3): a receptacle that keeps moving until the success check (G-10).
+- Next: (1) prereg of the three-arm board head-to-head, scoped to targets that move until touched (D2 stays not met until G-10 holds); (2) D1 target LIBERO-Plus LIBERO-10 (board 66/105 vs pi0.5 85/105 sim): 18 of the 24 lost cells are off-centre placements or missed grasps under a perturbed picture (process/analysis/261218-D1-L10-cause.md, post hoc): E-0042 review -> build -> lock -> run -> design for the cause found; (3) G-10: cause analysis of the belt gates, then a receptacle that keeps moving through release. Later: faster on-Pi resize.
 - Ruled out: E-0038 M1 family (launch gate) and the substep belt (launches); belt motion after contact is unsolved, so G-10 is not met.
-- Just finished: kit 463b2d9 -> 14b8358 (12-18); E-0038 closed hold, audit pass.
-- Armed wait: subagent notifications of this session; hourly check job.
+- Just finished: E-0039 closed KILL, audit pass; E-0040 locked (fixcheck_1) and launched.
+- Armed wait: subagent notifications (E-0041, E-0042 builds); E-0040 end waiter and 12-min stall monitor; hourly check job. GPUs 1-3 belong to E-0041, 4-7 to E-0042 while they build, so "idle" wakes need no filler.
 - Open decisions: Q-002, Q-003, Q-004.
 - Site: PI in gs09 dlimp; login2 / Slurm unreachable, no Codex here (Opus subagents take its seats). E-0035 code / results and the G-9 frontier refresh exist only on login2: commit when back. D2 scouting stopped (D-PI-261213-3).
 
@@ -28,7 +28,7 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 - R: G-9 (user 12-13 06:20, refines G-8) frontier refresh with a dedicated Pi-class section (edge CPU/NPU small policies: best methods, numbers at matched device cost, limits, what none does) -> theses re-checked -> research batch from its rows.
 (best first; preregs exist and are locked unless noted)
 0. E-0040 (running).
-- Kit follow-ups: memory tidy (`mtidy`), first findings digest, process/site_cleanup.sh through scripts/unused.py: next hourly check.
+- Kit follow-ups: none open.
 2. E-0025 HOLD: 3 Pi repeats, Language-minus-Robot-init 0/+1/+4 (mean +1.67 [-3.50, 6.84]); Robot-init flips more (10-17% vs 3-10%).
 
 ## Recent

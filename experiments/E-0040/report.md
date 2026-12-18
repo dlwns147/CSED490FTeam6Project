@@ -1,4 +1,4 @@
-status: ready (built, sanity and dry run done; full run NOT launched; no registered unit has run)
+status: running (full run launched 2026-12-18)
 
 # Report E-0040 — exec_1 (prereg "Revision after review_1" and the decisions after the interim report)
 

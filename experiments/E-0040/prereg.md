@@ -29,9 +29,11 @@
 
 - The registered verdict is the one code/analyze.py writes, recomputed by the audit; scripts/score.py (14b8358) marks single-row rule metrics "invalid" and is not used (as E-0039).
 
-- Decisions after the interim exec_1 report (2026-12-18, before any registered unit): (1) the resize constant is the client's own resize, timed on the Pi at robot pace (11.8 ms), because that is the preprocessing the policy was validated with; a faster resize changes the features and would be a separate test. With it nearly every decision takes 2 steps, against 93% one-step in the simulated mix: that difference is what BOARD - BOARD-MIX measures. (2) BOARD requests are paced at no more than 20 Hz (--pace 1), since the Pi runs slower at robot spacing than back to back. (3) The throughput bounds (0.8, 1.25) stay: failing them only withholds the throughput statement. (4) The feature and chunk checks have no threshold and are reported as measured: median cosine 0.9986, minimum 0.9947 over 144 moving frames.
+- Decisions after the interim exec_1 report (2026-12-18, before any registered unit): (1) the resize constant is the client's own resize, timed on the Pi at robot pace (11.8 ms), because that is the preprocessing the policy was validated with; a faster resize changes the features and would be a separate test. With it nearly every decision takes 2 steps, against 93% one-step in the simulated mix: that difference is what BOARD - BOARD-MIX measures. (2) BOARD requests are paced at no more than 20 Hz (--pace 1), since that is the spacing a robot would give (the resize is slower at that spacing, 11.8 against 7.5 ms; the policy server is faster, 54.0 against 62.6 ms; the delay is 2 steps either way). (3) The throughput bounds (0.8, 1.25) stay: failing them only withholds the throughput statement. (4) The feature and chunk checks have no threshold and are reported as measured: median cosine 0.9986, minimum 0.9947 over 144 moving frames.
 
 ```predictions
 - {role: win, metric: rule_holds, group: BOARD, vs: SIM, direction: above, threshold: 0.5}
 - {role: kill, metric: rule_gap, group: BOARD, vs: SIM, direction: above, threshold: 0.5}
 ```
+
+- Fix-checked: fixcheck_1, sha256 30138249f8565ca32201ff2e6370610260756e45dd4951b09770c9ccea472392 (this line added after it)

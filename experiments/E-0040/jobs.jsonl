@@ -8,3 +8,4 @@
 {"run_id": "E-0040-dry-1797586381", "event": "end", "end": 1797586722, "status": "EXIT 0"}
 {"run_id": "E-0040-dry-1797586752", "where": "gs09 dlimp + pi5-hailo8l", "gpus": 1, "log": "/SSD/dl_imp_vla/work/E-0040/out/dry.log", "cmd": "code/launch.sh dry --gpu 0 --tasks 1,6 --init0 45 --eps 2 --seed-base 15000 (code_rev 65a6926a1ded0e72)", "status": "running", "start": 1797586752}
 {"run_id": "E-0040-dry-1797586752", "event": "end", "end": 1797586791, "status": "EXIT 0"}
+{"run_id": "E-0040-full-1797587387", "where": "gs09 dlimp + pi5-hailo8l", "gpus": 1, "log": "/SSD/dl_imp_vla/work/E-0040/out/full.log", "cmd": "code/launch.sh full  (code_rev d6942b05e7daec3e)", "status": "running", "start": 1797587387}
