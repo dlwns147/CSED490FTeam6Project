@@ -1,0 +1,146 @@
+{
+ "0841c2371f8e/plain": {
+  "unit": "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket_level1_sample3|init0",
+  "family": "Objects Layout",
+  "task": 0,
+  "ok": true,
+  "steps": 252,
+  "ticks": [
+   0,
+   32,
+   72,
+   104,
+   144,
+   176,
+   216,
+   248
+  ],
+  "instruction": "put both the alphabet soup and the tomato sauce in the basket level1 sample3"
+ },
+ "1af74b58a5c1/incumbent": {
+  "unit": "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket_light_39|init9",
+  "family": "Light Conditions",
+  "task": 0,
+  "ok": true,
+  "steps": 297,
+  "ticks": [
+   0,
+   40,
+   88,
+   128,
+   168,
+   208,
+   256,
+   296
+  ],
+  "instruction": "put both the alphabet soup and the tomato sauce in the basket light 39"
+ },
+ "1af74b58a5c1/plain": {
+  "unit": "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket_light_39|init9",
+  "family": "Light Conditions",
+  "task": 0,
+  "ok": false,
+  "steps": 522,
+  "ticks": [
+   0,
+   72,
+   152,
+   224,
+   296,
+   368,
+   448,
+   520
+  ],
+  "instruction": "put both the alphabet soup and the tomato sauce in the basket light 39"
+ },
+ "3e8950af0e71/plain": {
+  "unit": "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket_view_0_0_100_0_0_initstate_0_noise_10|init11",
+  "family": "Sensor Noise",
+  "task": 0,
+  "ok": true,
+  "steps": 498,
+  "ticks": [
+   0,
+   72,
+   144,
+   216,
+   280,
+   352,
+   424,
+   496
+  ],
+  "instruction": "put both the alphabet soup and the tomato sauce in the basket view 0 0 100 0 0 initstate 0 noise 10"
+ },
+ "c51b4afc5b2c/plain": {
+  "unit": "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket_language_26_view_0_0_100_0_0_initstate_0|init9",
+  "family": "Language Instructions",
+  "task": 0,
+  "ok": false,
+  "steps": 522,
+  "ticks": [
+   0,
+   72,
+   152,
+   224,
+   296,
+   368,
+   448,
+   520
+  ],
+  "instruction": "insert both the letterthemed broth mixture and the red cooked condiment into the woven container"
+ },
+ "d080a85720ce/incumbent": {
+  "unit": "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket_tb_3|init15",
+  "family": "Background Textures",
+  "task": 1,
+  "ok": true,
+  "steps": 281,
+  "ticks": [
+   0,
+   40,
+   80,
+   120,
+   160,
+   200,
+   240,
+   280
+  ],
+  "instruction": "put both the cream cheese box and the butter in the basket tb 3"
+ },
+ "d080a85720ce/plain": {
+  "unit": "LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket_tb_3|init15",
+  "family": "Background Textures",
+  "task": 1,
+  "ok": false,
+  "steps": 522,
+  "ticks": [
+   0,
+   72,
+   152,
+   224,
+   296,
+   368,
+   448,
+   520
+  ],
+  "instruction": "put both the cream cheese box and the butter in the basket tb 3"
+ },
+ "e2f3be2d2aba/plain": {
+  "unit": "LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket_view_0_0_100_0_0_initstate_151|init8",
+  "family": "Robot Initial States",
+  "task": 0,
+  "ok": true,
+  "steps": 242,
+  "ticks": [
+   0,
+   32,
+   72,
+   104,
+   136,
+   168,
+   208,
+   240
+  ],
+  "instruction": "put both the alphabet soup and the tomato sauce in the basket view 0 0 100 0 0 initstate 151"
+ }
+}

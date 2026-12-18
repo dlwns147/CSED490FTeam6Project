@@ -1,0 +1,21 @@
+{
+ "episodes": 360,
+ "counts": {
+  "dispatched_decisions: dispatch_minus_obs=[2]": 360,
+  "undispatched_last_decision(episode ended first)=1": 197,
+  "first_obs_tick=0": 360,
+  "first_dispatch_tick=2": 360,
+  "flow_updates_per_decision=[4]": 360,
+  "hold_ticks=2": 360,
+  "plan_len=16": 360,
+  "cap_episode: acts=520 steps-acts=2": 131,
+  "committed_actions_per_plan=8": 360,
+  "undispatched_last_decision(episode ended first)=0": 163,
+  "non_cap acts<=520:True": 229
+ },
+ "decision_tick_spacing": {
+  "8": 15626
+ },
+ "forced_decisions": 0,
+ "forced_note": "run_native.py has no phase rule and no forced-replan path (force=0 by construction; cfg.force=0 recorded in every json)"
+}
