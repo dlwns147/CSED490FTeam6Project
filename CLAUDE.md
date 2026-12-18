@@ -3,7 +3,7 @@
 
 ## Project
 <!-- project:scope -->
-- Goal: novel, principled improvements to a distilled 12M robot policy on Pi 5 + Hailo-8L, judged by board-measured
+- Goal: measured improvements (novelty not required, G-14) to a distilled 12M robot policy on Pi 5 + Hailo-8L, judged by board-measured
   success on harder benchmarks vs π0.5 / TurboVLA at deployment timing -> CHARTER.md
 - Every-turn directives: D-003 beyond accuracy · D-004 only Claude runs code · D-006 one board job, no Pi values in
   git · D-011/13-15 gs09 first, Slurm <= 4 · D-016/17 fix seeds, speed up the board, Pi editable, sim-first ·

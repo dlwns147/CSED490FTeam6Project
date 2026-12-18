@@ -6,7 +6,7 @@
 
 ## 1. Goal
 ### 1.1 Main goal
-Suggest and test novel, principled research ideas for deploying a distilled robot policy (9.5M int8 NPU encoder +
+Improve, with principled methods (novelty not required, G-14), and fairly measure a distilled robot policy (9.5M int8 NPU encoder +
 12M flow head, distilled from π0.5) on a Raspberry Pi 5 + Hailo-8L, **with board-measured results as the primary
 evidence** (G-5: a course project; the aim is a policy that runs well on the board), on progressively harder benchmarks, against proper baselines (G-0, G-1). Success: a board-confirmed
 improvement on a harder benchmark whose mechanism is supported by an audited experiment, or a board-measured
@@ -14,7 +14,7 @@ head-to-head result against a proper baseline (π0.5, TurboVLA) at deployment ti
 **Deliverable components** (kit 616e7e0; status and evidence in RESEARCH.md Now):
 - D1 (G-5, G-1): a head that runs well on the Pi + Hailo on a harder benchmark than clean LIBERO-Spatial — acceptance: board-measured success above the incumbent (t2_ours_para_t, or t2_l10_dagger3bcall on LIBERO-10) with an audited sim screen — missing: any improvement on a harder benchmark (E-0032 LIBERO-10 recovery, E-0035 dynamic) — in progress.
 - D2 (G-7, G-0): a board-measured head-to-head on dynamic tasks against TurboVLA and pi0.5 at their deployment timing — acceptance: board throughput and success at 60 s with task-cluster intervals, all arms on one chain — missing: a head that leads in sim (E-0034 INCONCLUSIVE) and the board run — in progress.
-- D3 (G-1, G-2, G-6): research track: one novel, principled idea whose mechanism an audited experiment supports and the board confirms — missing: an adopted candidate (scout batches 1-8 adopted nothing) — open.
+- D3 (one novel idea): dropped by the user 2026-12-19 (G-14). Novelty is no longer a deliverable; existing methods are used under their own names, and no method is called ours without a check.
 ### 1.2 Areas
 - Tasks our policy can do well (G-11, 2026-12-19): D1 and D2 centre on suites and motions where the records show our policy strong. The choice is fixed before new results, its reason is written down, results are reported as holding for that scope, and the recorded weaker settings (LIBERO-10, swapped positions, moving plate against pi0.5) stay in the report.
 - Overall success decides D1 (G-12, 2026-12-19): the criterion is the overall success of the chosen suite, equal weight per family; a gain in one family alone is a breakdown line, not an improvement.
@@ -36,7 +36,7 @@ simulation) run in parallel on the GPU lanes.
   - Project track: transfer known strong methods (e.g. on-policy distillation with teacher recovery, chunk
     inpainting) to the 12M Pi policy; judged by board success on harder suites vs the method in use; no novelty
     gate (a design review and a proper comparator still apply); it may change the method in use.
-  - Research track: novel ideas through the scout / value-gate loop, checked against recent work with proper
+  - Research track (not required since G-14; no new scout batch unless the user asks): novel ideas through the scout / value-gate loop, checked against recent work with proper
     baselines, constructively critical, no heuristic / easy / incremental proposals (G-2).
   - GPUs go to the project track first while the research track has no adopted candidate; the board takes one job
     at a time from either track.

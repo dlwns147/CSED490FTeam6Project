@@ -3,14 +3,14 @@
 Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archive/engine/RESEARCH_engine.md)
 
 ## Now
-- Goal status: no deliverable met. D1 (harder benchmark, board): not met; LIBERO-Plus LIBERO-10 board 66/105 vs pi0.5 85/105 sim; 210-cell panel 187/210 vs 172/210 for the predecessor (E-0029). D2 (dynamic vs TurboVLA / pi0.5, board): not met. D3 (novel idea): none adopted. Cycles completed: 0. Closed without meeting the goal: D1 1, D2 0.
+- Goal status: no deliverable met. D1 (harder benchmark, board): not met; LIBERO-Plus LIBERO-10 board 66/105 vs pi0.5 85/105 sim; 210-cell panel 187/210 vs 172/210 for the predecessor (E-0029). D2 (dynamic vs TurboVLA / pi0.5, board): not met. D3 (novel idea): dropped by the user (G-14). Cycles completed: 0. Closed without meeting the goal: D1 1, D2 0.
 - Plan D1: 1219-0509-D1 reached replan (E-0059 p1): on Spatial the board sees only gains from 7.8 points (one run per cell); recoverable 8.1, all failures 10.95; collection 19-29 GPU-h against 12; no unseen Language variant. New blind plan running; both readings point to a records check of Object (81.0% board). G-12: overall success decides. Contribution: none.
 - Plan D2: 1219-0452-D2 reached replan (E-0058 p1): released TurboVLA 176/200 clean, line 89.2%; task 5 2/20, the rest 174/180; likely our simulator version (bowl settles 3.7 cm off), not proven. pi0.5 = LeRobot checkpoint (50/50 clean; official 49/50). New blind plan running. Measure: plate-only motion (G-13). Tasks 2, 6, 8, 9 in E-0043: ours 53, TurboVLA 45, pi0.5 59 of 60. E-0043 without task 5 (sim, audited, OPEN): vs TurboVLA 1.14x [0.72, 1.82], -5.2 pp [-20.7, +9.6]; all tasks vs pi0.5 -12.7 pp [-22.7, -3.3]. Contribution: none.
 - Method in use: t2_ours_para_t on BCall's 9.5M int8 Hailo-8L encoder.
 - Math target: none.
 - Reply owed (user): the machine-level install, Q-008. D1 board-confirmation question goes with the new plan. Storage: do not ask until needed (D-037).
-- Running: Codex writes plans D1 and D2 blind (eta 06:00) -> agree or referee -> each plan's S1. GPU lanes idle: no gated run until a plan names one.
-- Next: as above; the board comparison once at the end (D-022). D1's missing piece is still a contribution.
+- Running: (a) referee on 1219-0541-D1: both start with a records check of Object; they differ on the board bar (PI: same sign inside the simulation interval; Codex: both board lower bounds above 0). (b) Codex writes plan D2 blind (1219-0541-D2). Then each S1. GPU lanes idle: no gated run until a plan names one.
+- Next: as above; the board comparison once at the end (D-022). Novelty is not required (G-14).
 - Ruled out: the pause as the cause (E-0039); more of E-0032's labels; belts that drive a grasped bowl (E-0038).
 - Armed wait: watch.py; hourly job.
 - Open decisions: Q-002, Q-003, Q-004, Q-008.
@@ -18,7 +18,7 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 - Site: Slurm works (RTX3090 checked 12-18, A5000 not); login2's own 12-13 experiments are E-0048..E-0056 (experiments/RENUMBERED.md).
 
 ## Standing
-- Goal: novel, principled improvements to a distilled robot policy on Pi 5 + Hailo-8L, board-measured, on harder benchmarks, vs π0.5 / TurboVLA at deployment timing -> CHARTER.md
+- Goal: measured improvements to a distilled robot policy on Pi 5 + Hailo-8L, board-measured, on harder benchmarks, vs π0.5 / TurboVLA at deployment timing -> CHARTER.md
 - Theses (proposed, await Q-004): T-1 name grounding, T-2 paraphrase robustness, T-3 board-vs-sim deployment gap -> process/theses.md
 - Claims (full ledger knowledge/claims.jsonl, ~43; graveyard knowledge/graveyard.jsonl):
   - C-0001 board Spatial 81.9 [76.7, 86.7], board−sim −1.0 [−5.7, +3.8] (E-0001); BCall vs TurboVLA +2.9 [−2.9, +8.6] (Q-Pi40); π0.5 ref 91.9.
@@ -27,7 +27,7 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
   - E-0019 paraphrase-trained head qualified on board 29/30 vs BCall 23/30 (6-0), control 21/30; sim +28 net vs BCall.
 
 ## Queue
-- R (first reader done 2026-12-18: scouts/frontier-261218/pi_class.md; second blind reader and merge into process/frontier.md after E-0042's result): G-9 (user 12-13 06:20, refines G-8) frontier refresh with a dedicated Pi-class section (edge CPU/NPU small policies: best methods, numbers at matched device cost, limits, what none does) -> theses re-checked -> research batch from its rows. [01:15: both readers merged into process/frontier.md (Goal P refresh); next: theses re-checked against it and the batch areas, as a Direction with Codex, after the E-0043 and E-0042 p4 results. STAR (arXiv:2612.23995) is a new required baseline for D1.]
+- R: G-9 frontier refresh: merged into process/frontier.md (done); its theses check and research batch served D3, dropped with it (G-14). STAR (arXiv:2612.23995) stays a required comparison to name for D1.
 (best first; preregs exist and are locked unless noted)
 0. Joint plans D1, D2 (running) -> their S1.
 - Storage: /data-store1 user quota 1804 of 2000 GB. Measured 12-18 23:45: this project's largest folders sum to about 75 GB (ckpt 15, huggingface 14, dfc3 13, image 8, es 7.5, dfc4 7), so most of the use is outside it: the user decides. process/site_cleanup.sh stays off: renumbered login2 experiments keep their old names on disk (E-0038 there = E-0048 here).
