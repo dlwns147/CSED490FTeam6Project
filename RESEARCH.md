@@ -14,7 +14,7 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 - Ruled out: E-0038 M1 family (launch gate) and the substep belt (launches); belt motion after contact is unsolved, so G-10 is not met.
 - Just finished: E-0039 closed KILL, E-0040 closed HOLDS, both audits pass.
 - Armed wait: subagent notifications (E-0041, E-0042 builds); E-0040 end waiter and 12-min stall monitor; hourly check job. GPUs 1-3 belong to E-0041, 4-7 to E-0042 while they build, so "idle" wakes need no filler.
-- Open decisions: Q-002, Q-003, Q-004.
+- Open decisions: Q-002, Q-003, Q-004, Q-008 (access values in old files).
 - Site: PI in gs09 dlimp; login2 / Slurm unreachable, no Codex here (Opus subagents take its seats). E-0035 code / results and the G-9 frontier refresh exist only on login2: commit when back. D2 scouting stopped (D-PI-261213-3).
 
 ## Standing
