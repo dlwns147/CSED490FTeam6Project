@@ -1,0 +1,341 @@
+{
+ "text": {
+  "0": {
+   "text": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+   "tok_shape": [
+    1,
+    21,
+    256
+   ],
+   "cached_shape": [
+    1,
+    21,
+    256
+   ],
+   "max_abs_tt": 9.5367431640625e-05,
+   "scale_tt": 18.38182258605957,
+   "kpm_equal": true,
+   "sam_equal": true
+  },
+  "1": {
+   "text": "pick up the black bowl next to the ramekin and place it on the plate",
+   "tok_shape": [
+    1,
+    21,
+    256
+   ],
+   "cached_shape": [
+    1,
+    21,
+    256
+   ],
+   "max_abs_tt": 0.00014448165893554688,
+   "scale_tt": 13.261653900146484,
+   "kpm_equal": true,
+   "sam_equal": true
+  },
+  "2": {
+   "text": "pick up the black bowl from table center and place it on the plate",
+   "tok_shape": [
+    1,
+    21,
+    256
+   ],
+   "cached_shape": [
+    1,
+    21,
+    256
+   ],
+   "max_abs_tt": 0.00014448165893554688,
+   "scale_tt": 15.791894912719727,
+   "kpm_equal": true,
+   "sam_equal": true
+  },
+  "3": {
+   "text": "pick up the black bowl on the cookie box and place it on the plate",
+   "tok_shape": [
+    1,
+    21,
+    256
+   ],
+   "cached_shape": [
+    1,
+    21,
+    256
+   ],
+   "max_abs_tt": 0.00014448165893554688,
+   "scale_tt": 13.029596328735352,
+   "kpm_equal": true,
+   "sam_equal": true
+  },
+  "4": {
+   "text": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+   "tok_shape": [
+    1,
+    21,
+    256
+   ],
+   "cached_shape": [
+    1,
+    21,
+    256
+   ],
+   "max_abs_tt": 9.5367431640625e-05,
+   "scale_tt": 18.38182258605957,
+   "kpm_equal": true,
+   "sam_equal": true
+  },
+  "5": {
+   "text": "pick up the black bowl on the ramekin and place it on the plate",
+   "tok_shape": [
+    1,
+    21,
+    256
+   ],
+   "cached_shape": [
+    1,
+    21,
+    256
+   ],
+   "max_abs_tt": 0.00014448165893554688,
+   "scale_tt": 12.747583389282227,
+   "kpm_equal": true,
+   "sam_equal": true
+  },
+  "6": {
+   "text": "pick up the black bowl next to the cookie box and place it on the plate",
+   "tok_shape": [
+    1,
+    21,
+    256
+   ],
+   "cached_shape": [
+    1,
+    21,
+    256
+   ],
+   "max_abs_tt": 0.00014448165893554688,
+   "scale_tt": 13.807668685913086,
+   "kpm_equal": true,
+   "sam_equal": true
+  },
+  "7": {
+   "text": "pick up the black bowl on the stove and place it on the plate",
+   "tok_shape": [
+    1,
+    21,
+    256
+   ],
+   "cached_shape": [
+    1,
+    21,
+    256
+   ],
+   "max_abs_tt": 0.00014448165893554688,
+   "scale_tt": 12.95449447631836,
+   "kpm_equal": true,
+   "sam_equal": true
+  },
+  "8": {
+   "text": "pick up the black bowl next to the plate and place it on the plate",
+   "tok_shape": [
+    1,
+    21,
+    256
+   ],
+   "cached_shape": [
+    1,
+    21,
+    256
+   ],
+   "max_abs_tt": 0.00014448165893554688,
+   "scale_tt": 13.346508026123047,
+   "kpm_equal": true,
+   "sam_equal": true
+  },
+  "9": {
+   "text": "pick up the black bowl on the wooden cabinet and place it on the plate",
+   "tok_shape": [
+    1,
+    21,
+    256
+   ],
+   "cached_shape": [
+    1,
+    21,
+    256
+   ],
+   "max_abs_tt": 0.00014448165893554688,
+   "scale_tt": 12.747583389282227,
+   "kpm_equal": true,
+   "sam_equal": true
+  }
+ },
+ "units": {
+  "5:0": {
+   "lang_released": "pick up the black bowl on the ramekin and place it on the plate",
+   "lang_ours": "pick up the black bowl on the ramekin and place it on the plate",
+   "same_lang": true,
+   "img_primary_maxabs": 192,
+   "img_primary_mean": 2.8177286783854165,
+   "img_wrist_maxabs": 195,
+   "img_wrist_mean": 4.752858479817708,
+   "state_released": [
+    -0.2120252400636673,
+    0.005121372640132904,
+    1.1672168970108032,
+    3.1412856578826904,
+    0.00056070601567626,
+    -0.09149307757616043,
+    0.03872550651431084,
+    -0.038720063865184784
+   ],
+   "state_ours": [
+    -0.2120252400636673,
+    0.005121372640132904,
+    1.1672168970108032,
+    3.1412854194641113,
+    0.00056070601567626,
+    -0.09149308502674103,
+    0.03872550651431084,
+    -0.038720063865184784
+   ],
+   "state_maxabs": 2.384185791015625e-07,
+   "img_primary_vs_ud": 54.532196044921875,
+   "img_primary_vs_lr": 42.975199381510414,
+   "img_primary_vs_both": 71.40175374348958,
+   "chunk_range": 1.7635533809661865,
+   "chunk_released_vs_ours": 0.09612706303596497,
+   "chunk_released_vs_ours_on_released_inputs": 0.0038957595825195312,
+   "chunk_mean_abs_released_vs_ours": 0.022027727216482162,
+   "rc0": [
+    0.06412575393915176,
+    0.08763539791107178,
+    0.051584236323833466,
+    -0.1626107543706894,
+    0.03335563838481903,
+    -0.008385666646063328,
+    -0.9999780058860779
+   ],
+   "oc0": [
+    0.09075529873371124,
+    0.07163389772176743,
+    0.036219701170921326,
+    -0.16190336644649506,
+    0.005756973754614592,
+    -0.007732743863016367,
+    -0.9999691247940063
+   ]
+  },
+  "5:1": {
+   "lang_released": "pick up the black bowl on the ramekin and place it on the plate",
+   "lang_ours": "pick up the black bowl on the ramekin and place it on the plate",
+   "same_lang": true,
+   "img_primary_maxabs": 140,
+   "img_primary_mean": 0.5582071940104166,
+   "img_wrist_maxabs": 188,
+   "img_wrist_mean": 1.283782958984375,
+   "state_released": [
+    -0.2105342000722885,
+    0.0058375815860927105,
+    1.175527811050415,
+    3.139857053756714,
+    8.795050234766677e-05,
+    -0.08816832304000854,
+    0.03872255980968475,
+    -0.03872302174568176
+   ],
+   "state_ours": [
+    -0.2105342000722885,
+    0.0058375815860927105,
+    1.175527811050415,
+    3.1398568153381348,
+    8.795049507170916e-05,
+    -0.08816831558942795,
+    0.03872255980968475,
+    -0.03872302174568176
+   ],
+   "state_maxabs": 2.384185791015625e-07,
+   "img_primary_vs_ud": 53.841898600260414,
+   "img_primary_vs_lr": 42.654866536458336,
+   "img_primary_vs_both": 71.6227315266927,
+   "chunk_range": 1.692543864250183,
+   "chunk_released_vs_ours": 0.05145680904388428,
+   "chunk_released_vs_ours_on_released_inputs": 0.0026745349168777466,
+   "chunk_mean_abs_released_vs_ours": 0.012588460929691792,
+   "rc0": [
+    0.06860543042421341,
+    0.18772970139980316,
+    0.0554790124297142,
+    -0.16052943468093872,
+    0.032838765531778336,
+    -0.012108334340155125,
+    -0.9999886751174927
+   ],
+   "oc0": [
+    0.0824260413646698,
+    0.22460392117500305,
+    0.06216665357351303,
+    -0.1609155386686325,
+    0.023074178025126457,
+    -0.011653815396130085,
+    -0.9999905228614807
+   ]
+  },
+  "0:0": {
+   "lang_released": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+   "lang_ours": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+   "same_lang": true,
+   "img_primary_maxabs": 187,
+   "img_primary_mean": 1.6416066487630208,
+   "img_wrist_maxabs": 193,
+   "img_wrist_mean": 3.451288859049479,
+   "state_released": [
+    -0.21124163269996643,
+    -0.011090601794421673,
+    1.174249529838562,
+    3.1408956050872803,
+    -0.0028478200547397137,
+    -0.08773931860923767,
+    0.03872336447238922,
+    -0.0387222021818161
+   ],
+   "state_ours": [
+    -0.21124163269996643,
+    -0.011090601794421673,
+    1.174249529838562,
+    3.140895366668701,
+    -0.00284781982190907,
+    -0.08773931115865707,
+    0.03872336447238922,
+    -0.0387222021818161
+   ],
+   "state_maxabs": 2.384185791015625e-07,
+   "img_primary_vs_ud": 55.39117940266927,
+   "img_primary_vs_lr": 40.2521006266276,
+   "img_primary_vs_both": 70.79442850748698,
+   "chunk_range": 1.9934029579162598,
+   "chunk_released_vs_ours": 0.033114612102508545,
+   "chunk_released_vs_ours_on_released_inputs": 0.0029369592666625977,
+   "chunk_mean_abs_released_vs_ours": 0.004435931798070669,
+   "rc0": [
+    0.018469050526618958,
+    0.023725615814328194,
+    0.0724499300122261,
+    -0.1602395474910736,
+    -0.00027316994965076447,
+    -0.008785911835730076,
+    -0.9999276399612427
+   ],
+   "oc0": [
+    0.009375394321978092,
+    0.02008766494691372,
+    0.06708327680826187,
+    -0.16126199066638947,
+    -0.0005832425667904317,
+    -0.010911012999713421,
+    -0.9999427795410156
+   ]
+  }
+ }
+}

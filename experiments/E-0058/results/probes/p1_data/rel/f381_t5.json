@@ -1,0 +1,25 @@
+{
+  "script": "turbovla_libero_evaluation",
+  "ckpt_path": "/SSD/huggingface/H-EmbodVis/TurboVLA/checkpoints/libero/turbovla_libero.pth",
+  "task_suite_name": "libero_spatial",
+  "requested_task_ids": [
+    5
+  ],
+  "num_trials_per_task": 20,
+  "num_open_loop_steps": 12,
+  "seed": 7,
+  "precision": "bf16",
+  "dinov3_output_hidden_states": true,
+  "tasks": [
+    {
+      "task_id": 5,
+      "task_description": "pick up the black bowl on the ramekin and place it on the plate",
+      "episodes": 20,
+      "successes": 2,
+      "success_rate": 0.1
+    }
+  ],
+  "total_episodes": 20,
+  "total_successes": 2,
+  "overall_success_rate": 0.1
+}

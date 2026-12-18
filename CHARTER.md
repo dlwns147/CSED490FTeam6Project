@@ -18,6 +18,7 @@ head-to-head result against a proper baseline (π0.5, TurboVLA) at deployment ti
 ### 1.2 Areas
 - Tasks our policy can do well (G-11, 2026-12-19): D1 and D2 centre on suites and motions where the records show our policy strong. The choice is fixed before new results, its reason is written down, results are reported as holding for that scope, and the recorded weaker settings (LIBERO-10, swapped positions, moving plate against pi0.5) stay in the report.
 - Overall success decides D1 (G-12, 2026-12-19): the criterion is the overall success of the chosen suite, equal weight per family; a gain in one family alone is a breakdown line, not an improvement.
+- D2 task (G-13, 2026-12-19, for now): the bowl rests until grasped, the plate moves at 10 cm/s through contact and release, success = the bowl stays on it 3 s including a reversal. It does not measure catching a moving object; reports say so.
 - Dynamic benchmark validity (G-10, 2026-12-18): motion must continue until the success check; the E-0033 families (release belt, receptacle that stops on release, 2 s resting endpoint, one-shot contact-gated teleport) become static after first contact and are superseded for D2 claims by the continuous-motion families of E-0038.
 - Priority (G-7): hard tasks where the on-board policy's advantage matters — fast on-device decisions under real,
   variable timing (moving / perturbed / changing targets) — compared with π0.5 and TurboVLA at their deployment timing.

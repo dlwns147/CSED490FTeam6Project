@@ -1,0 +1,25 @@
+{
+  "script": "turbovla_libero_evaluation",
+  "ckpt_path": "/SSD/huggingface/H-EmbodVis/TurboVLA/checkpoints/libero/turbovla_libero.pth",
+  "task_suite_name": "libero_spatial",
+  "requested_task_ids": [
+    4
+  ],
+  "num_trials_per_task": 20,
+  "num_open_loop_steps": 12,
+  "seed": 7,
+  "precision": "bf16",
+  "dinov3_output_hidden_states": true,
+  "tasks": [
+    {
+      "task_id": 4,
+      "task_description": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+      "episodes": 20,
+      "successes": 20,
+      "success_rate": 1.0
+    }
+  ],
+  "total_episodes": 20,
+  "total_successes": 20,
+  "overall_success_rate": 1.0
+}

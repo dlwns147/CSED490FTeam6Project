@@ -5,11 +5,11 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 ## Now
 - Goal status: no deliverable met. D1 (harder benchmark, board): not met; LIBERO-Plus LIBERO-10 board 66/105 vs pi0.5 85/105 sim; 210-cell panel 187/210 vs 172/210 for the predecessor (E-0029). D2 (dynamic vs TurboVLA / pi0.5, board): not met. D3 (novel idea): none adopted. Cycles completed: 0. Closed without meeting the goal: D1 1, D2 0.
 - Plan D1: being planned again (G-12: overall success decides, a single family does not). 1219-0452-D1 (Spatial, robot starts as primary) is not agreed. My draft: Object, more room overall (81.0% board vs pi0.5 88.6% sim; Spatial 89.0% vs 91.9%). E-0057 (LIBERO-10) closed unrun: precision cannot be established. Paired camera views there: Camera 7 -> 12 of 20, seven-family average -2.1 pp [-12.9, +8.6], development. Contribution: none.
-- Plan D2: 1219-0452-D2 (referee, in force): moving plate, tasks 2, 5, 6, 8, 9 (chosen on our own E-0043 result: ours 66/75, TurboVLA 50, pi0.5 72). S1 = finish E-0058 p1 (TurboVLA 44/50 clean vs 99.2% published, all on task 5; pi0.5's official path) -> S2 prereg -> S3 sim screen -> S4 one live board comparison. The measure waits for the user's answer before the lock. Training on moving plates deferred. Known (E-0043 p7, post hoc): our loss is 37 timeouts after the release. E-0043 (sim, audited, OPEN): vs TurboVLA 1.37x rate [0.81, 2.47], +0.7 pp [-16.7, +18.7]; vs pi0.5 -12.7 pp [-22.7, -3.3]. Contribution: none.
+- Plan D2: 1219-0452-D2 (referee, in force): moving plate, tasks 2, 5, 6, 8, 9 (chosen on our own E-0043 result: ours 66/75, TurboVLA 50, pi0.5 72). S1 = finish E-0058 p1 (TurboVLA 44/50 clean vs 99.2% published, all on task 5; pi0.5's official path) -> S2 prereg -> S3 sim screen -> S4 one live board comparison. Measure confirmed by the user (G-13). Training on moving plates deferred. Known (E-0043 p7, post hoc): our loss is 37 timeouts after the release. E-0043 (sim, audited, OPEN): vs TurboVLA 1.37x rate [0.81, 2.47], +0.7 pp [-16.7, +18.7]; vs pi0.5 -12.7 pp [-22.7, -3.3]. Contribution: none.
 - Method in use: t2_ours_para_t on BCall's 9.5M int8 Hailo-8L encoder.
 - Math target: none.
-- Reply owed (user): asked again 12-19 05:10: D2 with only the plate moving, or the bowl too; the machine-level install, Q-008. Storage: do not ask until needed (D-037).
-- Running: E-0058 p1, gs09 GPUs 0-3 -> my reading, Codex reading -> D2 S2.
+- Reply owed (user): the machine-level install, Q-008. Storage: do not ask until needed (D-037).
+- Running: (a) E-0058 p1, gs09 GPUs 0-3 -> my reading, Codex reading -> D2 S2. (b) referee on 1219-0509-D1: mine Object (more room overall), Codex Spatial -> agree -> its S1.
 - Next: as above; the board comparison once at the end (D-022). D1's missing piece is still a contribution.
 - Ruled out: the pause as the cause (E-0039); more of E-0032's labels; belts that drive a grasped bowl (E-0038).
 - Armed wait: watch.py; hourly job.
