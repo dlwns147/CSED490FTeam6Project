@@ -8,7 +8,7 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 - Math target: none (no `deliverable: math` component).
 - Reply owed: the user decides on the kit's machine-level install (kit.json `"machine": false` until then) and on Q-003.
 - Running: E-0039 exec_1 (Opus subagent of this session; build, sanity, smoke; gs09 GPUs 0-7, released at the end of the full run). Prereg revised after review_1 (4 issues accepted), not locked.
-- Next: exec_1 report -> lock E-0039 -> full run (10 cells x ~150) -> audit -> D2 strategy review. E-0040 (board in the loop on E-0038's M2): review_1 and exec_1 (build, board sanity only) started 12-18; its board run does not overlap the E-0039 full run.
+- Next: exec_1 report -> lock E-0039 -> full run (10 cells x ~150) -> audit -> D2 strategy review. E-0040 (board in the loop on E-0038's M2): review_1 done (5 issues accepted, prereg revised: one client, sim rerun, BOARD-MIX arm, exclusive outcomes); exec_1 builds it (board sanity only). Possible flaw in E-0038 to settle here: its simulated delay mix (93% one-step) is faster than the one-client board (55-74%); its board run does not overlap the E-0039 full run.
 - Ruled out: E-0038 M1 family (launch gate) and the substep belt (launches); belt motion after contact is unsolved, so G-10 is not met.
 - Just finished: kit 463b2d9 -> 14b8358 (12-18); E-0038 closed hold, audit pass.
 - Armed wait: subagent notifications of this session; hourly check job.

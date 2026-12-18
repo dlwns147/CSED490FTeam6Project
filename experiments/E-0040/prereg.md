@@ -19,6 +19,14 @@
 - Actions: HOLDS -> the simulated board may stand in for the board in dynamic screens. GAP -> find whether features or delay cause it before any further dynamic claim. OPEN -> report it; dynamic claims stay "simulation".
 - Scope: the target moves until it is touched (E-0038).
 
+- Revision after review_1 (2026-12-18, before any registered data; overrides conflicting lines above). All five issues accepted:
+  (1) DELAY: the primary BOARD arm runs one client. Steps = max(1, ceil((NPU-now + head + on-board pre/post-processing) / 50 ms)), with the two-camera resize on the Pi measured once and added as a constant. Network, queue wait and previous-frame encoding are left out, and every component is logged; the step shares under the full round trip are reported beside it.
+  (2) SIM is rerun on all 97 units, moving and speed 0, with the merged runner: same renderer, flags and job grouping as BOARD, flow noise from the board server's key (seed*1000003 + episode, decision). This is the comparator; the stored E-0038 rows are a drift report only.
+  (3) Added arm BOARD-MIX (97 moving units, parallel clients allowed): board encoder and head with the simulated delay draws (--dauto 1 --dd_mix 0.07). BOARD-MIX - SIM = features and on-board arithmetic; BOARD - BOARD-MIX = delay; both secondary, with intervals. The feature check is >= 50 stored frames of moving episodes through the board and the float encoder: cosine similarity and action-chunk difference at equal noise (the "E-0029 parity record" named above does not exist).
+  (4) OUTCOMES, exclusive, in this order: GAP if the upper bound of B < 0 and the lower bound <= -10 pp; SMALL LOSS if the upper bound < 0 and the lower bound > -10 pp; HOLDS if the interval lies inside (-10, +10) pp and contains 0; else OPEN. rule_holds = 1 only for HOLDS, rule_gap = 1 only for GAP, both 0 for SIM. Action for SMALL LOSS: sim may screen, and every dynamic number carries the measured offset.
+  (5) CLAIM: "for this policy on M2 (target moves until touched, 10 cm/s), success@60 s with the policy running on the Pi 5 + Hailo-8L is within 10 pp of simulation; the environment is simulated and waits for the board". Sim may stand in for first-grasp or throughput statements only if those agree too: first-grasp difference inside (-10, +10) pp and BOARD / SIM throughput ratio inside (0.8, 1.25). First grasp uses E-0039's label (3-step closed command, no time window), because E-0039's review showed that the 4 s window counts second attempts. Nothing is said about TurboVLA or pi0.5.
+  Known before the run (review_1, from E-0029 decisions): with one client the board gives a one-step delay in 55-74% of decisions, against 93% in E-0038's simulated mix, so E-0038 may have flattered OURS.
+
 ```predictions
 - {role: win, metric: rule_holds, group: BOARD, vs: SIM, direction: above, threshold: 0.5}
 - {role: kill, metric: rule_gap, group: BOARD, vs: SIM, direction: above, threshold: 0.5}
