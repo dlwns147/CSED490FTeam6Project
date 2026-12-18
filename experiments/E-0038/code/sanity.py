@@ -1,4 +1,4 @@
-# E-0038 sanity read-out (a), (b), (c-held), (d) from the sanity job outputs (code/sanity_jobs.py). Usage: sanity.py SANITY_DIR OUT.json
+# E-0038 exec_3 sanity read-out for M2: (a), (b), (d1), (d2), launches, from the sanity job outputs (code/sanity_jobs.py). Usage: sanity.py SANITY_DIR OUT.json
 import sys, os, json, glob, re, numpy as np
 D = sys.argv[1]; DT = 0.05; V0 = 0.005  # "moving" = measured speed > 0.5 cm/s
 def load(prefix):
@@ -9,7 +9,7 @@ def load(prefix):
     return out
 res = {}
 # (a) motion check
-for fam, pre in (('M1', 'a_M1'), ('M2', 'a_M2')):
+for fam, pre in (('M2', 'a_M2'),):
     R = load(pre); agg = dict(after_contact=[0, 0], after_release=[0, 0]); expo = [0, 0]; speeds = []; per_ep = []
     for r in R:
         m = r['m']; ev = m['ev']; tr = r['mtr']
@@ -51,31 +51,39 @@ for r in load('a_M2'):
     p['driven'] += dr; p['eps_driven'] += int(dr > 0)
 res['m2_pregrasp'] = {t: dict(p, share_moved=p['moved'] / max(p['steps'], 1), share_driven=p['driven'] / max(p['steps'], 1)) for t, p in sorted(pg.items())}
 # (b) v = 0 known answer vs plain static LIBERO (same seeds)
-for fam, pre, sp_ in (('M1', 'b_M1s0', 'b_static'), ('M2', 'b_M2s0', 'b_staticM2')):
+for fam, pre, sp_ in (('M2', 'b_M2s0', 'b_staticM2'),):
     R = load(pre); st = {(r['task'], r['ep']): r['ok'] for r in load(sp_)}; keys = [(r['task'], r['ep']) for r in R if (r['task'], r['ep']) in st]
     s0 = float(np.mean([r['ok'] for r in R if (r['task'], r['ep']) in st])) if keys else None; s = float(np.mean([st[k] for k in keys])) if keys else None
     both = sum(1 for r in R if (r['task'], r['ep']) in st and r['ok'] and st[(r['task'], r['ep'])]); only_s = sum(1 for r in R if (r['task'], r['ep']) in st and not r['ok'] and st[(r['task'], r['ep'])]); only_m = sum(1 for r in R if (r['task'], r['ep']) in st and r['ok'] and not st[(r['task'], r['ep'])])
     res['b_' + fam] = dict(n=len(keys), success_v0=s0, success_static=s, diff_pp=None if s is None else 100 * (s0 - s), pass_=None if s is None else abs(s0 - s) <= 0.10, both=both, static_only=only_s, v0_only=only_m,
         static_only_eps=[[r['task'], r['ep'], (r['m']['suc'] or {}).get('t_goal'), (r['m']['suc'] or {}).get('n_goal_held'), (r['m']['suc'] or {}).get('lifted')] for r in R if (r['task'], r['ep']) in st and not r['ok'] and st[(r['task'], r['ep'])]])
-# (c-held) M1 moving, gripper forced closed after the lift
-R = load('c_M1held')
-res['c_held'] = dict(n=len(R), successes=sum(r['ok'] for r in R), eps_goal_while_held=sum(1 for r in R if r['m']['suc']['n_goal_held'] > 0),
-    steps_goal_while_held=sum(r['m']['suc']['n_goal_held'] for r in R), eps_bowl_plate_contact=sum(1 for r in R if r['m']['ev']['c_bp'] is not None))
-res['c_held']['pass'] = res['c_held']['successes'] == 0
-# (d) M2: two-finger grasp hold 24 steps (1.2 s) with the belt running
-def hold(prefix):
-    R = load(prefix); ch = []; ch5 = []; info = []
+# (d1) belt-driven steps during two-finger contact; (d2) settled grasp = two-finger contact in 5 consecutive env steps with the finger opening changing
+# < 1 mm and the gripper commanded closed; hold = the next 24 steps (1.2 s) without a release command (policy keeps moving the arm); measured: largest
+# change of the bowl origin in the hand frame from the settled step. Holds in one episode do not overlap. Pass: < 1 cm in >= 90% of holds.
+def settled(prefix):
+    R = load(prefix); H = []; d1 = 0; n2 = 0; cut = 0
     for r in R:
-        h = r['m'].get('hold') or {}
-        if not h or h.get('t0') is None or not h.get('off'): info.append([r['task'], r['ep'], None]); continue
-        o = np.array([x[:3] for x in h['off']]); g = [x[3] for x in h['off']]; vc = [x[4] for x in h['off']]
-        c = float(np.max(np.linalg.norm(o - o[0], axis=1))); c5 = float(np.max(np.linalg.norm(o[5:] - o[5], axis=1))) if len(o) > 6 else None
-        ch.append(c); ch5.append(c5); info.append([r['task'], r['ep'], round(100 * c, 2), None if c5 is None else round(100 * c5, 2), int(sum(g)), len(g), int(sum(1 for v in vc if v != 0))])
-    return dict(n=len(R), n_holds=len(ch), max_offset_change_cm=float(100 * max(ch)) if ch else None, median_cm=float(100 * np.median(ch)) if ch else None,
-        n_over_1cm=sum(1 for c in ch if c >= 0.01), max_after5_cm=float(100 * max(x for x in ch5 if x is not None)) if any(x is not None for x in ch5) else None,
-        n_steps_belt_drove=sum(x[-1] for x in info if x[2] is not None), per_ep=info,
-        cols='task, ep, max offset change cm (from hold start), same from hold step 5 (after the fingers settle), steps with two-finger contact, hold steps, steps the belt drove')
-res['d'] = hold('d_M2hold'); res['d0_static'] = hold('d_M2hold0')
-res['d']['pass'] = bool(res['d']['n_holds']) and res['d']['n_over_1cm'] == 0  # prereg criterion: offset change < 1 cm in every hold
-res['d0_static']['under_1cm_too'] = res['d0_static']['n_over_1cm'] == 0
-json.dump(res, open(sys.argv[2], 'w'), indent=1); print(json.dumps({k: {kk: vv for kk, vv in v.items() if kk not in ('per_ep', 'static_only_eps')} for k, v in res.items()}, indent=1))
+        tr = np.array(r['mtr'], float); g2 = (tr[:, 31] > 0) & (tr[:, 32] > 0); d1 += int((g2 & (tr[:, 28] != 0)).sum()); n2 += int(g2.sum())
+        o = np.einsum('nji,nj->ni', tr[:, 18:27].reshape(-1, 3, 3), tr[:, 1:4] - tr[:, 15:18])  # R^T (bowl - hand)
+        i = 4
+        while i < len(tr):
+            w = slice(i - 4, i + 1)
+            if g2[w].all() and np.ptp(tr[w, 39]) < 0.001 and (tr[w, 27] > 0).all():
+                if i + 24 < len(tr) and (tr[i + 1:i + 25, 27] > 0).all():
+                    c = np.linalg.norm(o[i:i + 25] - o[i], axis=1); H.append(dict(task=r['task'], ep=r['ep'], t=int(tr[i, 0]), change_cm=round(100 * float(c.max()), 2), two_finger_steps=int(g2[i + 1:i + 25].sum()), plate_contact_steps=int(tr[i + 1:i + 25, 33].sum()), lifted_end=int(tr[i + 24, 38]))); i += 24 + 5; continue
+                cut += 1; j = i
+                while j < len(tr) and g2[j] and tr[j, 27] > 0: j += 1
+                i = j + 5; continue  # released (or ended) within 1.2 s: not a hold
+            i += 1
+    c = np.array([h['change_cm'] for h in H])
+    return dict(n_eps=len(R), two_finger_steps=n2, d1_belt_steps_in_two_finger_contact=d1, n_holds=len(H), eps_with_hold=len({(h['task'], h['ep']) for h in H}), settled_but_released_within_1p2s=cut, under_1cm=int((c < 1).sum()), frac_under_1cm=float((c < 1).mean()) if len(c) else None,
+                median_cm=float(np.median(c)) if len(c) else None, max_cm=float(c.max()) if len(c) else None, per_ep=H)
+res['d_moving'] = settled('a_M2'); res['d_speed0'] = settled('b_M2s0')
+res['d1_pass'] = res['d_moving']['d1_belt_steps_in_two_finger_contact'] == 0; res['d2_pass'] = None if not res['d_moving']['n_holds'] else res['d_moving']['frac_under_1cm'] >= 0.9
+# launches (runner log): bowl > 1 m/s while not grasped, before / after the first gripper-bowl contact. Gate: 0 before contact, moving
+for nm, pre in (('moving', 'a_M2'), ('speed0', 'b_M2s0')):
+    R = load(pre); E = [r['m']['ev'] for r in R]
+    res['launch_' + nm] = dict(n_eps=len(R), eps_pre_contact=sum(bool(e['launch_pre']) for e in E), eps_post_contact=sum(e['n_launch'] > 0 and not e['launch_pre'] for e in E), max_speed_before_contact=max(e['vmax_pre'] for e in E), eps_pre_contact_over_0p5=sum(e['vmax_pre'] > 0.5 for e in E),
+        success=[sum(bool(r['ok']) for r in R), len(R)], fails=[[r['task'], r['ep'], e['n_launch'], e['launch_pre'], e['t_launch'], e['n_drive'], e['n_g2']] for r, e in zip(R, E) if not r['ok']], per_task={t: [sum(bool(r['ok']) for r in R if r['task'] == t), sum(r['task'] == t for r in R)] for t in (0, 1, 2, 6, 8)})
+res['launch_gate_pass'] = res['launch_moving']['n_eps'] >= 20 and res['launch_moving']['eps_pre_contact'] == 0
+json.dump(res, open(sys.argv[2], 'w'), indent=1); print(json.dumps({k: {kk: vv for kk, vv in v.items() if kk not in ('per_ep', 'static_only_eps')} if isinstance(v, dict) else v for k, v in res.items()}, indent=1))

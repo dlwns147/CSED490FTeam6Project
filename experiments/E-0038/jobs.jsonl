@@ -36,3 +36,23 @@
 {"run_id": "E-0038-resume_test", "event": "end", "end": 1797577002, "status": "EXIT 0 (first pass EXIT 4 as intended: simulated loss)"}
 {"run_id": "E-0038-clear_m2b", "where": "gs09 dlimp", "gpu_ids": "0", "log": "/SSD/dl_imp_vla/work/E-0038/out/clear_m2.log", "cmd": "code/clearance_m2.py results/m2_clearance.json (first version missed contacts the solver had already resolved)", "status": "running", "start": 1797577508}
 {"run_id": "E-0038-clear_m2b", "event": "end", "end": 1797577772, "status": "EXIT 0"}
+{"run_id": "E-0038-m2_ranges", "where": "gs09 dlimp", "gpu_ids": "0,1,2,6", "log": "/SSD/dl_imp_vla/work/E-0038/out/rng/c*.log", "cmd": "code/clearance_m2.py per task -> results/m2_ranges.json", "status": "running", "start": 1797577930}
+{"run_id": "E-0038-m2_ranges", "event": "end", "end": 1797578099, "status": "EXIT 0"}
+{"run_id": "E-0038-belt_replay", "where": "gs09 dlimp", "gpu_ids": "3,4,5,6,7", "log": "/SSD/dl_imp_vla/work/E-0038/out/rng/t*.log", "cmd": "code/table_check.py with results/m2_ranges.json, per task (env only)", "status": "running", "start": 1797578099}
+{"run_id": "E-0038-sanity6", "where": "gs09 dlimp", "gpu_ids": "0-7", "log": "/SSD/dl_imp_vla/work/E-0038/out/sanity6.log", "cmd": "code/pool.py /SSD/dl_imp_vla/work/E-0038/out/sanity3.jobs (exec_3 M2 a, b, d1, d2)", "status": "running", "start": 1797578099}
+{"run_id": "E-0038-belt_replay", "event": "end", "end": 1797578173, "status": "failed at start: results/m2_ranges.json not yet written; relaunched"}
+{"run_id": "E-0038-sanity6", "event": "end", "end": 1797578173, "status": "failed at start: results/m2_ranges.json not yet written; relaunched"}
+{"run_id": "E-0038-belt_replay2", "where": "gs09 dlimp", "gpu_ids": "3,4,5,6,7", "log": "/SSD/dl_imp_vla/work/E-0038/out/rng/t*.log", "cmd": "code/table_check.py with results/m2_ranges.json, per task (env only)", "status": "running", "start": 1797578173}
+{"run_id": "E-0038-sanity7", "where": "gs09 dlimp", "gpu_ids": "0-7", "log": "/SSD/dl_imp_vla/work/E-0038/out/sanity7.log", "cmd": "code/pool.py /SSD/dl_imp_vla/work/E-0038/out/sanity3.jobs (exec_3 M2 a, b, d1, d2)", "status": "running", "start": 1797578173}
+{"run_id": "E-0038-belt_replay2", "event": "killed", "end": 1797578435, "note": "superseded by the belt physics of the review_2 revision"}
+{"run_id": "E-0038-sanity7", "event": "end", "end": 1797578435, "status": "finished on the superseded belt; outputs kept unopened in out/sanity7_superseded_belt_unopened"}
+{"run_id": "E-0038-belt_replay3", "where": "gs09 dlimp", "gpu_ids": "0-4", "log": "/SSD/dl_imp_vla/work/E-0038/out/rng/t*.log", "cmd": "code/table_check.py, new belt, incl. drops at new places (env only)", "status": "running", "start": 1797578435}
+{"run_id": "E-0038-clear_m1", "where": "gs09 dlimp", "gpu_ids": "5-7", "log": "/SSD/dl_imp_vla/work/E-0038/out/rng/m*.log", "cmd": "code/clearance_m1.py per task (registered M1 ranges re-checked, gate inits chosen)", "status": "running", "start": 1797578435}
+{"run_id": "E-0038-gates", "where": "gs09 dlimp", "gpu_ids": "0-7", "log": "/SSD/dl_imp_vla/work/E-0038/out/gates.log", "cmd": "E38_GEN=gate_jobs.py code/run_stage.sh gates '0 1 2 3 4 5 6 7' 2 (g1-g5: 160 main, 120 hold, 20 plain episodes)", "status": "running", "start": 1797578737}
+{"run_id": "E-0038-dry", "where": "gs09 dlimp", "gpus": 8, "gpu_ids": "0,1,2,3,4,5,6,7", "gpu_type": "RTX 3090", "log": "/SSD/dl_imp_vla/work/E-0038/out/dry.log", "cmd": "code/launch.sh dry --fams M2 --tasks 1,6 --eps 2 --init0 45 --seed-base 15000", "code_rev": "18dcf3778cbdb77a", "status": "running", "start": 1797579114}
+{"run_id": "E-0038-dry-r2", "where": "gs09 dlimp", "gpus": 8, "gpu_ids": "0,1,2,3,4,5,6,7", "gpu_type": "RTX 3090", "log": "/SSD/dl_imp_vla/work/E-0038/out/dry.log", "cmd": "code/launch.sh dry --fams M2 --tasks 1,6 --eps 2 --init0 45 --seed-base 15000", "code_rev": "18dcf3778cbdb77a", "status": "running", "start": 1797579281}
+{"run_id": "E-0038-belt_replay3", "event": "end", "end": 1797578862, "status": "EXIT 0"}
+{"run_id": "E-0038-clear_m1", "event": "end", "end": 1797578508, "status": "EXIT 0"}
+{"run_id": "E-0038-gates", "event": "end", "end": 1797579107, "status": "EXIT 0, 91 of 91 jsons"}
+{"run_id": "E-0038-dry", "event": "end", "end": 1797579268, "status": "EXIT 0, 12 of 12"}
+{"run_id": "E-0038-dry-r2", "event": "end", "end": 1797579308, "status": "EXIT 0, resume test: one json removed, only that job re-run"}

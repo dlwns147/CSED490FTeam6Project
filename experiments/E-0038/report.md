@@ -1,6 +1,75 @@
-status: done        # exec_2: build, sanity and smoke finished; full run NOT launched. Sanity (d) FAILS its < 1 cm criterion, and the M2 belt runs the bowl into neighbouring objects (see "Must decide before the lock").
+status: done        # exec_3: reviews applied, gates run. M2 passes every gate; M1 FAILS g2 in both arms, so M2 runs alone. Full run NOT launched.
 
-# Report E-0038 — exec_1 + exec_2 (build, sanity, smoke)
+# Report E-0038 — exec_3
+
+## Gates (results/gates.json, results/gates.out; 20 moving episodes per family and arm, tasks' first inits from 20, seeds 16000+100*task+init)
+| gate | family | OURS moving (speed 0) | TV moving (speed 0) | result |
+|---|---|---|---|---|
+| g1 launches before contact = 0 | M1 | 0 (0) | 0 (0) | pass, pass |
+| g1 | M2 | 0 (0) | 0 (0) | pass, pass |
+| g2 episodes with a launch or stuck event <= 2/20 | M1 | **6/20** (2/20): 5 launch, 1 stuck | **6/20** (1/20): 5 launch, 1 stuck | **FAIL, FAIL** |
+| g2 | M2 | 0/20 (1/20) | 0/20 (0/20) | pass, pass |
+| g3 belt steps during two-finger contact = 0 | M2 | 0 of 939 (0 of 964) | 0 of 2703 (0 of 3104) | pass, pass |
+| g4 settled holds, pooled: >= 15 and >= 90% under 1 cm | M2 | 35/40 (17/20) | 31/33 (20/20) | pass: 66/73 = 90.4% (speed 0: 37/40 = 92.5%) |
+| g5 failed closures with an artefact sign <= 10% | M2 | 0 of 3 (0 of 1) | 0 of 1 (0 of 1) | pass, pass |
+
+- g4 is close: one more hold over 1 cm (65/73 = 89.0%) would fail it. Hold tests per arm, moving, 40 episodes: OURS 40 settled; TV 33 settled, 0 failed, 7 never closed. Speed 0: 20/20 settled in both.
+- g5 rests on 4 failed closures in all. Closures in the main episodes: OURS 22, TV 22.
+- 60 s success on the gate episodes (off-panel, not a result):
+
+  | | OURS moving | OURS speed 0 | TV moving | TV speed 0 |
+  |---|---|---|---|---|
+  | M1 | 15/20 | 19/20 | 15/20 | 19/20 |
+  | M2 | 17/20 | 20/20 | 17/20 | 19/20 |
+
+  M2 counts give a pooled D of (17-17)-(20-19) = -1/20 = -5 pp: no sign here that motion costs TV more. n = 20, 4 per task.
+- What fails M1: OURS launches are bowls thrown upward at 1.1-3.4 m/s (tasks 4, 5, 7, 7; all failed episodes) and one sideways (task 1). For TV, 2 of the 5 launches are upward throws (tasks 2, 6); in the other 3 the logged bowl velocity at detection points down or is near zero (consistent with a fall, not traced further). The definition was not changed. Without those 3, TV would be at 3/20 and still fail. All launches came after gripper contact. Likely cause, not proven: the gripper presses the bowl against the pinned heavy plate.
+- No threshold or definition was changed after reading gate output. Details the prereg left open (closure, failed closure, 24-step window) were written in gates.py before any output was read.
+- When the g1-g5 messages arrived: no g1-g5 number had been seen. exec_2's numbers on the old belt (7 of 20 failures, 4 launches before contact, first (d)) were known, as reported. An exec_3 sanity run on the intermediate belt had finished; it was never opened and is kept in out/sanity7_superseded_belt_unopened.
+
+## Sanity re-run (M2, new belt)
+- (a) pass: driven steps that move, after first contact: OURS 2505/2543 (98.5%), TV 4336/4474 (96.9%); after first release: OURS 2035/2045 (99.5%), TV none to judge (the belt never drove after a TV release). Before contact the bowl moves in 99-100% of steps in every task.
+- (b) pass: OURS speed 0 20/20, plain LIBERO 20/20, same units.
+- Belt alone (no arm, 247 units, 15 s each; results/belt_replay.json): from the start pose 0 launches, no other object moved, bowl never outside its range. Put down at a random contact-free place: 4 of 247 exceed 1 m/s; all 4 are the bowl driven over the table edge near |y| = 0.61 m. The collision-free scan does not know the edge. Not changed; no gate episode showed it.
+
+## Facts the PI should know before locking
+1. **While the gripper touches the bowl, the M2 belt nearly stops.** Setting only the velocity gives about 1 cm/s (median OURS 1.1, TV 0.8) instead of 11 cm/s, because table friction stops the bowl within the step. It is what revision (4) asks for, but the claim must say the bowl moves at 10 cm/s until touched, not "keeps moving during contact".
+2. M2 alone has 5 task clusters (t multiplier 2.78 at df 4), and at least 4 must be eligible.
+3. g4 margin, above.
+
+## Units and belt ranges
+- M2: results/m2_ranges.json, per (task, init), 5 mm margin to the obstacle. Dropped (span < 5 cm): (0, 2), (0, 3), (2, 18) -> **97 units**, for every arm and S0.
+- M1: 90 units (not run as a decision family). A stricter check of its registered ranges (results/m1_range_check.json) found 3 panel units where the plate touches or moves a bowl inside the range: (0, 3), (0, 6), (4, 5).
+
+## Code changes
+- mfam.py: M2 belt of revision (4) (velocity only at gripper contact; a write that makes a new bowl-scene contact is undone and the belt reverses; new collision-free interval after a drop); lift provenance in M2 success. rt_eval_e38.py: per-unit ranges, launch and stuck logs, hold test `--m_test settle24`, trace columns finger opening, belt mode, bowl speed, support contact.
+- analyze.py: decision on D, eligibility, t intervals, jackknife R_move, ordered rule, gated families, sensitivity rule, rule_go / rule_rival rows. test_analyze.py: 14 synthetic cases with independently computed values (GO, GO on one family, RIVAL, INCONCLUSIVE, UNDECIDED twice, one family, not gated, none gated, equal fall 100% -> 50%: D = 0, I = 0.40, RIVAL; sensitivity flip and no flip; TV zero; missing unit), plus scripts/score.py reading three of them: ALL PASS.
+- gen_jobs.py (base seed 13000, reads both range files), gate_jobs.py, gates.py, clearance_m1.py, clearance_m2.py, launch.sh / finalize.sh (named runs, one-family full run, resume). run_smoke.sh removed.
+
+## Smoke and launch path (results/dry/; tasks 1, 6 x inits 45, 46; seeds 15000+; 12 jobs, 24 episodes, 0 missing)
+| M2 | OURS | N | TV | PI0 |
+|---|---|---|---|---|
+| moving | 4/4 | 4/4 | 2/4 | 4/4 |
+| speed 0 | 4/4 | | 4/4 | |
+
+Run with launch.sh on all 8 GPUs and 24 servers, EXIT 0. A second launch during the run was refused; with one json removed finalize.sh refused, launch.sh re-ran only that job (same success steps), and finalize.sh then completed. Verdict line as expected for 2 tasks: UNDECIDED / INCONCLUSIVE.
+
+## Full run (after the lock), M2 alone
+- `bash experiments/E-0038/code/launch.sh full --fams M2` from the project root in dlimp; after EXIT 0: `bash experiments/E-0038/code/finalize.sh` (writes results/per_unit.jsonl for scripts/score.py).
+- 60 jobs, 582 episodes (97 x 6). Estimate 15-25 min wall, 2-3.5 GPU-h (about 2 min for servers; 10-episode jobs 1.5-4 min, PI0 5-10 min, 10 PI0 jobs on 8 workers).
+
+## Deviations
+- 5 mm margin on M2 ranges; a position write that would push the bowl into the gripper is replaced by the velocity-only step.
+- Gate M1 inits are the first from 20 without a clearance check; 1 of the 20 (task 2 init 20) has the plate touching the cookie box at the range end.
+- The reset seed changes the settled scene slightly (28 of 200 clearance limits differ between seed bases 12000 and 13000); panel ranges were computed with the panel seeds, the gate ranges with seeds other than the gate runs'.
+
+## Calls
+- 2026-12-18 · exec_3: the above · files changed: experiments/E-0038/{code/*, results/*, jobs.jsonl, report.md}; nothing else in the repo, nothing committed.
+
+## Cleanup
+- No process of mine is left. Work dir out/: gates, dry, rng, sanity, smoke, parity and the unopened superseded run are kept; gl_nv is needed by every run.
+
+# Earlier calls: exec_1 + exec_2 (kept for the record; every M2 number, the decision list, the full-run section and the analyzer below are superseded by exec_3)
 
 ## Milestones
 - [x] prereg revision applied (panels, velocity removal, analyzer units)

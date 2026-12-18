@@ -1,12 +1,12 @@
 # E-0038 continuous-motion families (prereg rev after review_1), shared by rt_eval_e38.py and the sanity scripts (same code path).
-#  Belt: random-reversal 1-D drive along the y axis by a qpos write + matching qvel each env step (as E-0033), within [lo, hi] of the start.
+#  Belt: random-reversal 1-D drive along the y axis; see class Belt.
 #  M1: the plate rides the belt for the whole episode (never stops). Success = REST for m_hold steps in a row:
 #      bowl-plate contact, bowl origin not below the plate origin by > 1 cm (the bowl origin sits ~at the plate origin height when resting on it), no bowl-gripper contact (any gripper geom), no bowl-table contact,
 #      AND provenance: before the window the bowl was lifted >= m_lift above its start height, or carried for 5 steps in a two-finger grasp
 #      touching nothing else (needed for bowls that start above the plate: cabinet top, drawer, stove, ramekin, cookie box).
 #  M2: the bowl is driven by the belt only while (on the table [m2_on=table] or anywhere [m2_on=rest]) and not two-finger grasped
 #      (both finger bodies touch it) and its rise above its start height is < m_lift. Success = LIBERO goal predicate (On(bowl, plate))
-#      AND no bowl-gripper contact AND no bowl-table contact, m_hold steps in a row.
+#      AND no bowl-gripper contact AND no bowl-table contact AND the M1 lift provenance, m_hold steps in a row.
 #  The env's own success latch / termination is replaced by this check (R._check_success and the wrapper's check_success are patched),
 #  so an episode ends only when the custom check passes (t_ok = last step of the window) or at the cap.
 import numpy as np, mujoco
@@ -73,35 +73,86 @@ def make_carriage(R, bid, gids_body, gids_table, mass_k=20.0):
     return True
 
 
+def bowl_contacts(R, C):
+    """Live contacts of the target bowl (not memoised; call after sim.forward): ({scene body: smallest contact distance}, touches gripper).
+    Scene = everything except the bowl, the table and the gripper."""
+    d = R.sim.data; gb = R.sim.model.geom_bodyid; S = {}; g = False
+    for i in range(d.ncon):
+        c = d.contact[i]; x, y = int(c.geom1), int(c.geom2)
+        for p, q in ((x, y), (y, x)):
+            if p in C.G['bowl'] and q not in C.G['bowl']:
+                if q in C.G['grip']: g = True
+                elif q not in C.G['table']: k = int(gb[q]); S[k] = min(S.get(k, 1.0), float(c.dist))
+    return S, g
+
+
+def worse(new, old):
+    """True if a bowl pose makes a scene contact that was not there, or pushes an existing one deeper (> 0.1 mm)."""
+    return any(k not in old or v < old[k] - 1e-4 for k, v in new.items())
+
+
 class Belt:
     """Random-reversal belt for one free body (qpos address qa, qvel address va).
-    carriage=False (M2 bowl, as E-0033): each env step writes qpos += v dt along the axis and sets that velocity.
-    carriage=True (M1 plate, with make_carriage): each env step re-pins the pose (start x, z, orientation; y = start + offset) and sets the
-    body velocity to (0, v, 0, 0, 0, 0); the physics step then carries the plate (and, by friction, what rests on it) by v dt."""
+    M1 (carriage=True, with make_carriage): each env step re-pins the plate pose (start x, z, orientation; y = start + offset) and sets its velocity
+    to (0, v, 0, 0, 0, 0); the physics step then carries the plate (and, by friction, what rests on it) by v dt.
+    M2 (the bowl; prereg revision after review_2, item 4), per env step:
+      gripper touches the bowl: only the bowl's velocity along the belt is set, its position is never written (mode 2);
+      else: qpos += v dt and that velocity (mode 1). A write that would create a new bowl-scene contact (or deepen one) is undone and the belt
+        reverses (no drive in that step); a write that would put the bowl into the gripper is undone and only the velocity is set (mode 2);
+      range = absolute y interval. After a gripper touch it is cut to the collision-free part at the present place; a bowl that was touched and left
+        the table gets a new interval, the collision-free part of +-10 cm around where it lies (forward-kinematics scan, 2.5 mm steps, 5 mm margin);
+      not driven (two-finger latch, off the table, >= 3 cm up): mode 0; at the latch, what is left of the belt velocity is removed."""
 
-    def __init__(s, R, qa, va, axis, v_cms, lo, hi, tau, dt, rng, carriage=False, bid=None):
-        s.R, s.qa, s.va, s.axis, s.v, s.lo, s.hi, s.tau, s.dt, s.rng, s.car = R, qa, va, axis, v_cms / 100.0, lo, hi, tau, dt, rng, carriage
+    def __init__(s, R, qa, va, axis, v_cms, lo, hi, tau, dt, rng, carriage=False, bid=None, C=None):
+        s.R, s.qa, s.va, s.axis, s.v, s.lo, s.hi, s.tau, s.dt, s.rng, s.car, s.C = R, qa, va, axis, v_cms / 100.0, lo, hi, tau, dt, rng, carriage, C
         s.sign = int(rng.choice([-1, 1])); s.off = 0.0; s.nrev = 0; s.q0 = R.sim.data.qpos[qa:qa + 7].copy(); s.bid = bid; s.vlast = 0.0; s.vrm = []
+        y = float(s.q0[axis]); s.ylo, s.yhi = y + lo, y + hi; s.stale = None; s.mode = 0; s.n_undo = 0; s.rescans = []
 
-    def step(s, drive=True, grasped=False):
-        """Advance one env step; returns the commanded velocity (m/s), 0 when not driven.
-        M2: at the step where the grasp latch stops a belt that drove in the previous step, what is left of the belt-imposed velocity is
-        removed from the bowl (only the part along the last belt direction, at most the belt speed; once per stop; logged in s.vrm)."""
+    def scan(s, dropped):
+        """Collision-free y interval at the present place (kinematic, state restored)."""
+        R = s.R; d = R.sim.data; st = R.sim.get_state().flatten().copy(); j = s.qa + s.axis; y = float(d.qpos[j]); base, _ = bowl_contacts(R, s.C); L = []
+        for sg in (-1, 1):
+            k = 1
+            while k <= 40:
+                d.qpos[j] = y + sg * k * 0.0025; R.sim.forward()
+                if worse(bowl_contacts(R, s.C)[0], base): break
+                k += 1
+            L.append(0.10 if k > 40 else max((k - 1) * 0.0025 - 0.005, 0.0))
+        R.sim.set_state_from_flattened(st); R.sim.forward()
+        lo, hi = y - L[0], y + L[1]
+        s.ylo, s.yhi = (lo, hi) if dropped else (max(lo, s.ylo), min(hi, s.yhi)); s.rescans.append([int(dropped), round(s.ylo - y, 4), round(s.yhi - y, 4)])
+
+    def ok(s, y, ds): return y + 1.15 * ds <= s.yhi if ds > 0 else y + 1.15 * ds >= s.ylo  # the bowl moves ~10% more than commanded
+
+    def step(s, drive=True, grasped=False, touch=False, on_table=True):
+        """Advance one env step; returns the commanded velocity (m/s), 0 when not driven. s.mode: 0 none, 1 position write + velocity, 2 velocity only."""
         if s.rng.rand() < s.dt / s.tau: s.sign = -s.sign; s.nrev += 1  # reversal draw every step (driven or not), so the stream stays aligned
-        d = s.R.sim.data
-        ds = s.v * s.dt * s.sign if (drive and s.v > 0) else 0.0
-        if ds and not (s.lo <= s.off + ds <= s.hi): s.sign = -s.sign; ds = -ds; s.nrev += 1
-        if ds and not (s.lo <= s.off + ds <= s.hi): ds = 0.0
+        d = s.R.sim.data; s.mode = 0
         if s.car:
+            ds = s.v * s.dt * s.sign if (drive and s.v > 0) else 0.0
+            if ds and not (s.lo <= s.off + ds <= s.hi): s.sign = -s.sign; ds = -ds; s.nrev += 1
+            if ds and not (s.lo <= s.off + ds <= s.hi): ds = 0.0
             q = s.q0.copy(); q[s.axis] += s.off; d.qpos[s.qa:s.qa + 7] = q; d.qvel[s.va:s.va + 6] = 0; d.qvel[s.va + s.axis] = ds / s.dt
             d.xfrc_applied[s.bid, :] = 0; d.xfrc_applied[s.bid, 2] = float(s.R.sim.model.body_mass[s.bid]) * 9.81  # gravity compensation
-            s.off += ds; s.R.sim.forward(); return ds / s.dt
-        if not ds:
+            s.off += ds; s.R.sim.forward(); s.mode = int(ds != 0); return ds / s.dt
+        if s.v == 0: return 0.0
+        j, jv = s.qa + s.axis, s.va + s.axis
+        if touch: s.stale = s.stale or 'touch'
+        if s.stale and not on_table: s.stale = 'drop'
+        if not drive:
             if grasped and s.vlast:
-                vy = float(d.qvel[s.va + s.axis]); sg = np.sign(s.vlast); cut = min(max(vy * sg, 0.0), abs(s.vlast)); d.qvel[s.va + s.axis] = vy - sg * cut; s.R.sim.forward(); s.vrm.append(round(cut, 4))
+                vy = float(d.qvel[jv]); sg = np.sign(s.vlast); cut = min(max(vy * sg, 0.0), abs(s.vlast)); d.qvel[jv] = vy - sg * cut; s.R.sim.forward(); s.vrm.append(round(cut, 4))
             s.vlast = 0.0; return 0.0
-        s.vlast = ds / s.dt; s.off += ds; d.qpos[s.qa + s.axis] += ds; d.qvel[s.va + s.axis] = ds / s.dt; s.R.sim.forward()
-        return ds / s.dt
+        if s.stale and not touch: s.scan(s.stale == 'drop'); s.stale = None
+        y = float(d.qpos[j]); ds = s.v * s.dt * s.sign
+        if not s.ok(y, ds): s.sign = -s.sign; ds = -ds; s.nrev += 1
+        if not s.ok(y, ds): s.vlast = 0.0; return 0.0
+        v0 = float(d.qvel[jv]); s.mode = 2
+        if not touch:
+            base, _ = bowl_contacts(s.R, s.C); d.qpos[j] = y + ds; s.R.sim.forward(); new, g = bowl_contacts(s.R, s.C); s.mode = 1
+            if worse(new, base): d.qpos[j] = y; d.qvel[jv] = v0; s.R.sim.forward(); s.sign = -s.sign; s.nrev += 1; s.n_undo += 1; s.mode = 0; s.vlast = 0.0; return 0.0
+            if g: d.qpos[j] = y; s.mode = 2
+        d.qvel[jv] = ds / s.dt; s.R.sim.forward(); s.vlast = ds / s.dt; return ds / s.dt
 
 
 class Success:
@@ -129,7 +180,7 @@ class Success:
             s.n_goal += int(s.goal); s.n_goal_held += int(s.goal and f['bg'])
             if s.goal and s.t_goal is None: s.t_goal = int(R.timestep)
             if s.fam == 'M1': s.rest = f['bp'] and bz >= pz - 0.01 and not f['bg'] and not f['bt'] and s.lifted
-            else: s.rest = s.goal and not f['bg'] and not f['bt']
+            else: s.rest = s.goal and not f['bg'] and not f['bt'] and s.lifted  # lift-and-release condition of M1 (prereg revision after review_2, item 7)
             s.n_rest += int(s.rest)
             s.run = s.run + 1 if s.rest else 0
             if not s.ok and s.run >= s.hold: s.ok = True; s.t_ok = int(R.timestep)

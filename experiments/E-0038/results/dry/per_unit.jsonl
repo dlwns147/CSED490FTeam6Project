@@ -1,0 +1,52 @@
+{"ran_on": "sim", "metric": "success_60s", "group": "M2_mov|N", "unit": "M2_t1_e45", "value": 1.0, "by": {"family": "M2", "cond": "mov", "arm": "N", "task": "1"}}
+{"ran_on": "sim", "metric": "episode_s", "group": "M2_mov|N", "unit": "M2_t1_e45", "value": 7.1000000000000005, "by": {"family": "M2", "cond": "mov", "arm": "N", "task": "1"}}
+{"ran_on": "sim", "metric": "success_60s", "group": "M2_mov|N", "unit": "M2_t1_e46", "value": 1.0, "by": {"family": "M2", "cond": "mov", "arm": "N", "task": "1"}}
+{"ran_on": "sim", "metric": "episode_s", "group": "M2_mov|N", "unit": "M2_t1_e46", "value": 7.15, "by": {"family": "M2", "cond": "mov", "arm": "N", "task": "1"}}
+{"ran_on": "sim", "metric": "success_60s", "group": "M2_mov|N", "unit": "M2_t6_e45", "value": 1.0, "by": {"family": "M2", "cond": "mov", "arm": "N", "task": "6"}}
+{"ran_on": "sim", "metric": "episode_s", "group": "M2_mov|N", "unit": "M2_t6_e45", "value": 40.300000000000004, "by": {"family": "M2", "cond": "mov", "arm": "N", "task": "6"}}
+{"ran_on": "sim", "metric": "success_60s", "group": "M2_mov|N", "unit": "M2_t6_e46", "value": 1.0, "by": {"family": "M2", "cond": "mov", "arm": "N", "task": "6"}}
+{"ran_on": "sim", "metric": "episode_s", "group": "M2_mov|N", "unit": "M2_t6_e46", "value": 13.25, "by": {"family": "M2", "cond": "mov", "arm": "N", "task": "6"}}
+{"ran_on": "sim", "metric": "success_60s", "group": "M2_mov|OURS", "unit": "M2_t1_e45", "value": 1.0, "by": {"family": "M2", "cond": "mov", "arm": "OURS", "task": "1"}}
+{"ran_on": "sim", "metric": "episode_s", "group": "M2_mov|OURS", "unit": "M2_t1_e45", "value": 7.050000000000001, "by": {"family": "M2", "cond": "mov", "arm": "OURS", "task": "1"}}
+{"ran_on": "sim", "metric": "success_60s", "group": "M2_mov|OURS", "unit": "M2_t1_e46", "value": 1.0, "by": {"family": "M2", "cond": "mov", "arm": "OURS", "task": "1"}}
+{"ran_on": "sim", "metric": "episode_s", "group": "M2_mov|OURS", "unit": "M2_t1_e46", "value": 6.8500000000000005, "by": {"family": "M2", "cond": "mov", "arm": "OURS", "task": "1"}}
+{"ran_on": "sim", "metric": "success_60s", "group": "M2_mov|OURS", "unit": "M2_t6_e45", "value": 1.0, "by": {"family": "M2", "cond": "mov", "arm": "OURS", "task": "6"}}
+{"ran_on": "sim", "metric": "episode_s", "group": "M2_mov|OURS", "unit": "M2_t6_e45", "value": 10.100000000000001, "by": {"family": "M2", "cond": "mov", "arm": "OURS", "task": "6"}}
+{"ran_on": "sim", "metric": "success_60s", "group": "M2_mov|OURS", "unit": "M2_t6_e46", "value": 1.0, "by": {"family": "M2", "cond": "mov", "arm": "OURS", "task": "6"}}
+{"ran_on": "sim", "metric": "episode_s", "group": "M2_mov|OURS", "unit": "M2_t6_e46", "value": 6.5, "by": {"family": "M2", "cond": "mov", "arm": "OURS", "task": "6"}}
+{"ran_on": "sim", "metric": "success_60s", "group": "M2_mov|PI0", "unit": "M2_t1_e45", "value": 1.0, "by": {"family": "M2", "cond": "mov", "arm": "PI0", "task": "1"}}
+{"ran_on": "sim", "metric": "episode_s", "group": "M2_mov|PI0", "unit": "M2_t1_e45", "value": 7.25, "by": {"family": "M2", "cond": "mov", "arm": "PI0", "task": "1"}}
+{"ran_on": "sim", "metric": "success_60s", "group": "M2_mov|PI0", "unit": "M2_t1_e46", "value": 1.0, "by": {"family": "M2", "cond": "mov", "arm": "PI0", "task": "1"}}
+{"ran_on": "sim", "metric": "episode_s", "group": "M2_mov|PI0", "unit": "M2_t1_e46", "value": 7.300000000000001, "by": {"family": "M2", "cond": "mov", "arm": "PI0", "task": "1"}}
+{"ran_on": "sim", "metric": "success_60s", "group": "M2_mov|PI0", "unit": "M2_t6_e45", "value": 1.0, "by": {"family": "M2", "cond": "mov", "arm": "PI0", "task": "6"}}
+{"ran_on": "sim", "metric": "episode_s", "group": "M2_mov|PI0", "unit": "M2_t6_e45", "value": 12.850000000000001, "by": {"family": "M2", "cond": "mov", "arm": "PI0", "task": "6"}}
+{"ran_on": "sim", "metric": "success_60s", "group": "M2_mov|PI0", "unit": "M2_t6_e46", "value": 1.0, "by": {"family": "M2", "cond": "mov", "arm": "PI0", "task": "6"}}
+{"ran_on": "sim", "metric": "episode_s", "group": "M2_mov|PI0", "unit": "M2_t6_e46", "value": 6.75, "by": {"family": "M2", "cond": "mov", "arm": "PI0", "task": "6"}}
+{"ran_on": "sim", "metric": "success_60s", "group": "M2_mov|TV", "unit": "M2_t1_e45", "value": 0.0, "by": {"family": "M2", "cond": "mov", "arm": "TV", "task": "1"}}
+{"ran_on": "sim", "metric": "episode_s", "group": "M2_mov|TV", "unit": "M2_t1_e45", "value": 60.0, "by": {"family": "M2", "cond": "mov", "arm": "TV", "task": "1"}}
+{"ran_on": "sim", "metric": "success_60s", "group": "M2_mov|TV", "unit": "M2_t1_e46", "value": 0.0, "by": {"family": "M2", "cond": "mov", "arm": "TV", "task": "1"}}
+{"ran_on": "sim", "metric": "episode_s", "group": "M2_mov|TV", "unit": "M2_t1_e46", "value": 60.0, "by": {"family": "M2", "cond": "mov", "arm": "TV", "task": "1"}}
+{"ran_on": "sim", "metric": "success_60s", "group": "M2_mov|TV", "unit": "M2_t6_e45", "value": 1.0, "by": {"family": "M2", "cond": "mov", "arm": "TV", "task": "6"}}
+{"ran_on": "sim", "metric": "episode_s", "group": "M2_mov|TV", "unit": "M2_t6_e45", "value": 20.450000000000003, "by": {"family": "M2", "cond": "mov", "arm": "TV", "task": "6"}}
+{"ran_on": "sim", "metric": "success_60s", "group": "M2_mov|TV", "unit": "M2_t6_e46", "value": 1.0, "by": {"family": "M2", "cond": "mov", "arm": "TV", "task": "6"}}
+{"ran_on": "sim", "metric": "episode_s", "group": "M2_mov|TV", "unit": "M2_t6_e46", "value": 18.6, "by": {"family": "M2", "cond": "mov", "arm": "TV", "task": "6"}}
+{"ran_on": "sim", "metric": "success_60s", "group": "M2_s0|OURS", "unit": "M2_t1_e45", "value": 1.0, "by": {"family": "M2", "cond": "s0", "arm": "OURS", "task": "1"}}
+{"ran_on": "sim", "metric": "episode_s", "group": "M2_s0|OURS", "unit": "M2_t1_e45", "value": 6.8500000000000005, "by": {"family": "M2", "cond": "s0", "arm": "OURS", "task": "1"}}
+{"ran_on": "sim", "metric": "success_60s", "group": "M2_s0|OURS", "unit": "M2_t1_e46", "value": 1.0, "by": {"family": "M2", "cond": "s0", "arm": "OURS", "task": "1"}}
+{"ran_on": "sim", "metric": "episode_s", "group": "M2_s0|OURS", "unit": "M2_t1_e46", "value": 6.75, "by": {"family": "M2", "cond": "s0", "arm": "OURS", "task": "1"}}
+{"ran_on": "sim", "metric": "success_60s", "group": "M2_s0|OURS", "unit": "M2_t6_e45", "value": 1.0, "by": {"family": "M2", "cond": "s0", "arm": "OURS", "task": "6"}}
+{"ran_on": "sim", "metric": "episode_s", "group": "M2_s0|OURS", "unit": "M2_t6_e45", "value": 6.5, "by": {"family": "M2", "cond": "s0", "arm": "OURS", "task": "6"}}
+{"ran_on": "sim", "metric": "success_60s", "group": "M2_s0|OURS", "unit": "M2_t6_e46", "value": 1.0, "by": {"family": "M2", "cond": "s0", "arm": "OURS", "task": "6"}}
+{"ran_on": "sim", "metric": "episode_s", "group": "M2_s0|OURS", "unit": "M2_t6_e46", "value": 6.45, "by": {"family": "M2", "cond": "s0", "arm": "OURS", "task": "6"}}
+{"ran_on": "sim", "metric": "success_60s", "group": "M2_s0|TV", "unit": "M2_t1_e45", "value": 1.0, "by": {"family": "M2", "cond": "s0", "arm": "TV", "task": "1"}}
+{"ran_on": "sim", "metric": "episode_s", "group": "M2_s0|TV", "unit": "M2_t1_e45", "value": 20.200000000000003, "by": {"family": "M2", "cond": "s0", "arm": "TV", "task": "1"}}
+{"ran_on": "sim", "metric": "success_60s", "group": "M2_s0|TV", "unit": "M2_t1_e46", "value": 1.0, "by": {"family": "M2", "cond": "s0", "arm": "TV", "task": "1"}}
+{"ran_on": "sim", "metric": "episode_s", "group": "M2_s0|TV", "unit": "M2_t1_e46", "value": 20.200000000000003, "by": {"family": "M2", "cond": "s0", "arm": "TV", "task": "1"}}
+{"ran_on": "sim", "metric": "success_60s", "group": "M2_s0|TV", "unit": "M2_t6_e45", "value": 1.0, "by": {"family": "M2", "cond": "s0", "arm": "TV", "task": "6"}}
+{"ran_on": "sim", "metric": "episode_s", "group": "M2_s0|TV", "unit": "M2_t6_e45", "value": 18.8, "by": {"family": "M2", "cond": "s0", "arm": "TV", "task": "6"}}
+{"ran_on": "sim", "metric": "success_60s", "group": "M2_s0|TV", "unit": "M2_t6_e46", "value": 1.0, "by": {"family": "M2", "cond": "s0", "arm": "TV", "task": "6"}}
+{"ran_on": "sim", "metric": "episode_s", "group": "M2_s0|TV", "unit": "M2_t6_e46", "value": 18.7, "by": {"family": "M2", "cond": "s0", "arm": "TV", "task": "6"}}
+{"ran_on": "sim", "metric": "rule_go", "group": "OURS", "unit": "rule", "value": 0}
+{"ran_on": "sim", "metric": "rule_go", "group": "TV", "unit": "rule", "value": 0}
+{"ran_on": "sim", "metric": "rule_rival", "group": "OURS", "unit": "rule", "value": 0}
+{"ran_on": "sim", "metric": "rule_rival", "group": "TV", "unit": "rule", "value": 0}

@@ -57,6 +57,13 @@
   (6) The verdict text names the families that passed their gates.
 - Review 2 re-check: issues 1-4 resolved; issue 5 resolved by (1).
 
+- Revision after exec_3 (2026-12-18, before any panel data; overrides the lines above):
+  (1) M1 failed (g2) in both arms (6/20 each, limit 2/20) and is not run. M2 (97 units) is the only decision family, so 95% intervals apply.
+  (2) M2 passed g1-g5, but its velocity-only belt moves a touched bowl at about 1 cm/s instead of about 11. That is the freeze-after-contact fault of G-10, and sanity (a) missed it because it only asked for speed > 0. One last belt change, although the revision after review_2 allowed none: the belt must keep its commanded velocity during one-finger contact and pushes (for example written at every physics substep), still with no position write during contact and still latched off by a two-finger grasp.
+  (3) New gate (g6): in scripted contacts with the finger not on the leading side, the bowl's mean speed is >= 8 cm/s in >= 9 of 10 trials. Its speed during contact in the policy episodes is reported per arm, not gated (a blocking gripper may legitimately hold it). All M2 gates g1-g6 are rerun with unchanged thresholds.
+  (4) Fallback, fixed now: if g1-g5 fail with the new belt, or g6 cannot be met, the exec_3 belt is used and every claim is scoped to "the target moves until it is touched"; G-10 then stays unmet and is reported so. No further belt change after this one.
+  (5) Disclosure: the PI had seen the exec_3 off-panel sanity success when deciding this (M2 moving / speed 0: OURS 17/20, 20/20; TV 17/20, 19/20; D about -5 pp). The reason for the change is (2), not that number; both belts' sanity results are reported.
+
 ```predictions
 - {role: win, metric: rule_go, group: OURS, vs: TV, direction: above, threshold: 0.5}
 - {role: kill, metric: rule_rival, group: OURS, vs: TV, direction: above, threshold: 0.5}
