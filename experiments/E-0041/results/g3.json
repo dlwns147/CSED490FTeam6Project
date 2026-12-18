@@ -1,0 +1,165 @@
+{
+ "reader": "fresh subagent, saw only the four image sheets, not the key or any project file",
+ "cases": [
+  {
+   "case": "00",
+   "reader": false,
+   "conf": "low",
+   "check": true,
+   "last_frame": true,
+   "file": "g3b/fr/hand_t7_i38_k0_5_stay.npz"
+  },
+  {
+   "case": "01",
+   "reader": false,
+   "conf": "high",
+   "check": false,
+   "last_frame": false,
+   "file": "g3b/fr/drop_t4_i37_k0_5_free.npz"
+  },
+  {
+   "case": "02",
+   "reader": true,
+   "conf": "high",
+   "check": true,
+   "last_frame": true,
+   "file": "g4b/fr/OURS_mov_t9_e3.npz"
+  },
+  {
+   "case": "03",
+   "reader": false,
+   "conf": "low",
+   "check": false,
+   "last_frame": false,
+   "file": "g3b/fr/drop_t9_i38_k1_5_free.npz"
+  },
+  {
+   "case": "04",
+   "reader": true,
+   "conf": "low",
+   "check": true,
+   "last_frame": true,
+   "file": "g3b/fr/drop_t9_i38_k0_5_free.npz"
+  },
+  {
+   "case": "05",
+   "reader": false,
+   "conf": "high",
+   "check": false,
+   "last_frame": false,
+   "file": "g3b/fr/hand_t5_i37_k0_5_held.npz"
+  },
+  {
+   "case": "06",
+   "reader": true,
+   "conf": "low",
+   "check": true,
+   "last_frame": false,
+   "file": "g3b/fr/hand_t7_i38_k0_5_free.npz"
+  },
+  {
+   "case": "07",
+   "reader": false,
+   "conf": "high",
+   "check": false,
+   "last_frame": false,
+   "file": "g3b/fr/drop_t4_i37_k1_5_free.npz"
+  },
+  {
+   "case": "08",
+   "reader": false,
+   "conf": "high",
+   "check": false,
+   "last_frame": false,
+   "file": "g3b/fr/hand_t3_i38_k0_5_stay.npz"
+  },
+  {
+   "case": "09",
+   "reader": true,
+   "conf": "high",
+   "check": true,
+   "last_frame": true,
+   "file": "g3b/fr/drop_t9_i37_k0_5_free.npz"
+  },
+  {
+   "case": "10",
+   "reader": false,
+   "conf": "low",
+   "check": false,
+   "last_frame": false,
+   "file": "g3b/fr/drop_t4_i38_k0_5_free.npz"
+  },
+  {
+   "case": "11",
+   "reader": true,
+   "conf": "high",
+   "check": true,
+   "last_frame": true,
+   "file": "g3b/fr/hand_t3_i37_k0_5_free.npz"
+  },
+  {
+   "case": "12",
+   "reader": false,
+   "conf": "high",
+   "check": false,
+   "last_frame": false,
+   "file": "g3b/fr/drop_t4_i38_k1_5_free.npz"
+  },
+  {
+   "case": "13",
+   "reader": false,
+   "conf": "high",
+   "check": true,
+   "last_frame": true,
+   "file": "g4b/fr/OURS_mov_t7_e2.npz"
+  },
+  {
+   "case": "14",
+   "reader": false,
+   "conf": "high",
+   "check": true,
+   "last_frame": false,
+   "file": "g3b/fr/drop_t9_i37_k1_5_free.npz"
+  },
+  {
+   "case": "15",
+   "reader": true,
+   "conf": "low",
+   "check": true,
+   "last_frame": true,
+   "file": "g4b/fr/OURS_mov_t3_e1.npz"
+  },
+  {
+   "case": "16",
+   "reader": false,
+   "conf": "high",
+   "check": false,
+   "last_frame": false,
+   "file": "g3b/fr/hand_t3_i38_k0_5_free.npz"
+  },
+  {
+   "case": "17",
+   "reader": true,
+   "conf": "high",
+   "check": true,
+   "last_frame": true,
+   "file": "g3b/fr/hand_t7_i37_k0_5_free.npz"
+  },
+  {
+   "case": "18",
+   "reader": false,
+   "conf": "high",
+   "check": false,
+   "last_frame": false,
+   "file": "g4b/fr/TV_mov_t5_e3.npz"
+  },
+  {
+   "case": "19",
+   "reader": false,
+   "conf": "high",
+   "check": false,
+   "last_frame": false,
+   "file": "g4b/fr/TV_mov_t7_e2.npz"
+  }
+ ]
+}

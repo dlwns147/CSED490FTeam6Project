@@ -17,9 +17,13 @@
 - D-018 · 2026-12-12 · all · "중간중간 필요하면 PI 에서 돌려봐도 됨 실행을 빠르게 할 수 있다면"
 - D-019 · 2026-12-12 · all · "그런 규칙이 왜있지, 실험마다 Pi 와 서버에서 불필요한 파일들을 지워야 하는데, 그런 규칙 지워도 됨" (removes D-006's no-install clause; each experiment deletes its unneeded files on the Pi and servers)
 - D-020 · 2026-12-13 · all · "여기 프로세스 제한 한 2개로 걸게" (read: at most 2 concurrent model calls of this project on the login node; kit.sh RLOOP_MAX_CALLS_PROJECT=2)
-- D-021 · 2026-12-14 · all · "잠깐 프로세스 정지" + 16:42 "그니까 프로세스를 정지하라고" (read: pause the loop now: no watch, no hourly job, no new calls / runs / scouts until the user resumes; nothing was running at 04:35; 16:42 cron wake off for this project: kit.json {"wake": false}; remove it to resume)
+- D-021 · 2026-12-18 · all · "아니 여기서 슬라이드 신경쓰지말고 진행이나 해" (read: leave the slides alone in this session and keep the experiments going; replaces the PI's wrap-up-only plan of the same day)
+- D-022 · 2026-12-18 · all · "보드는 최종적으로 측정하면되잖아" (read: develop and compare in simulation with board-measured delays; use the board once at the end to confirm the final comparison, plus short timing measurements a simulation needs; refines D-017)
+- D-023 · 2026-12-18 · all · "slurm 에서 진행하게 정리ㅓ해봐" (read: prepare the move of the PI session and the runs back to gsai-login-2 / Slurm; limits of D-013, D-014, D-015, D-020 apply there)
+- D-025 · 2026-12-18 · all · "slurm 연결이 끊겨서 ssh server 에서 진행했었고 최신 업데이트 받아서 다시 진행해 GS09 @/NAS/SJ/POSTECH/dl_imp/project 에서 진행했었음" (read: merge the gs09 line into the gsai-login-2 checkout and continue the project from here)
 
 ## Retired
+- D-024 · 2026-12-14 · all · "잠깐 프로세스 정지" + 16:42 "그니까 프로세스를 정지하라고" (read: pause the loop now: no watch, no hourly job, no new calls / runs / scouts until the user resumes; nothing was running at 04:35; 16:42 cron wake off for this project: kit.json {"wake": false}; remove it to resume) — retired 2026-12-18: the user resumed here (D-025). Was D-021 on the login2 line.
 - D-012 · 2026-12-12 · all · "cron 으로 해도되고 claude 로 직접해도 1시간 점검해도 됨, 굳이 docker 에 다 포함해야 하나? 큰 데이터는 여기서 물려서 하면 되지 않나?" — retired 2026-12-13: kit (wake.py cron) + done (images env-only, data mounted; process/sites.md)
 - D-008 · 2026-12-06 · PI · "stop the progress for now" — retired 2026-12-12: superseded by D-013 (resume)
 - D-001 · 2026-12-01 · all · "suggest and test novel ideas for the Pi deployment; keep testing harder benchmarks on the board; primarily focus on board results." — retired 2026-12-12: moved to CHARTER 1 (G-1, process/goal_sources.md)

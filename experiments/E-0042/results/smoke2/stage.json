@@ -1,0 +1,15 @@
+{
+ "checks": {
+  "episodes": 56,
+  "complete_units": 14,
+  "phases_recomputed_equal": true,
+  "pairs_identical_until_views_differ": "56 of 56"
+ },
+ "forced": {
+  "forced_median": 7.0,
+  "forced_max": 35,
+  "dropped_median": 1.0,
+  "decisions_median": 36.0,
+  "near_share": 0.53
+ }
+}

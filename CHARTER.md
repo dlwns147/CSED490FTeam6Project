@@ -16,6 +16,7 @@ head-to-head result against a proper baseline (π0.5, TurboVLA) at deployment ti
 - D2 (G-7, G-0): a board-measured head-to-head on dynamic tasks against TurboVLA and pi0.5 at their deployment timing — acceptance: board throughput and success at 60 s with task-cluster intervals, all arms on one chain — missing: a head that leads in sim (E-0034 INCONCLUSIVE) and the board run — in progress.
 - D3 (G-1, G-2, G-6): research track: one novel, principled idea whose mechanism an audited experiment supports and the board confirms — missing: an adopted candidate (scout batches 1-8 adopted nothing) — open.
 ### 1.2 Areas
+- Dynamic benchmark validity (G-10, 2026-12-18): motion must continue until the success check; the E-0033 families (release belt, receptacle that stops on release, 2 s resting endpoint, one-shot contact-gated teleport) become static after first contact and are superseded for D2 claims by the continuous-motion families of E-0038.
 - Priority (G-7): hard tasks where the on-board policy's advantage matters — fast on-device decisions under real,
   variable timing (moving / perturbed / changing targets) — compared with π0.5 and TurboVLA at their deployment timing.
 - Instruction grounding on the board: object names, crossed / swapped positions (G-1; thesis T-1).

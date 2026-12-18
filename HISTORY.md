@@ -1,24 +1,30 @@
 # project — history
 
-Updated 2026-12-14 00:59 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-18 21:56 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 46 · closed 23 (abandoned 3, done 7, hold 8, infeasible 1, kill 2, promote 2) · running jobs 0 · measured GPU-h 86.0 · claims 59 · graveyard 16 · open decisions 6
+Experiments 52 · closed 28 (abandoned 4, done 8, hold 9, infeasible 1, kill 3, promote 3) · running jobs 10 · measured GPU-h 102.1 · claims 59 · graveyard 17 · open decisions 7
 
 ## Decisions (newest first)
 
 | Date | Experiment | Outcome | Computed / auditor | Note |
 |---|---|---|---|---|
-| 2026-12-14T01:00 | [E-0045](experiments/E-0045/) | **done** |  /  | Exposure: 61/61 native successes on 105 Plus L10 cells have an executed gripper sign change under an independent redraw; 10/10 tasks; identity bit-exact -> all… |
-| 2026-12-14T01:00 | [E-0046](experiments/E-0046/) | **infeasible** |  /  | Joint vs product arm-gripper law (frozen t2_l10_dagger3bcall, E8, NFE4, Plus L10). Parity exact (pre-divergence state bit-equal 116/116). Dev P3 116 pairs over… |
-| 2026-12-13T12:55 | [E-0044](experiments/E-0044/) | **done** |  /  | C on 105 Plus L10 cells reproduced 63/105 exactly. Strict rule f=8 in 3 tasks, optimistic LB +0.00 -> row 1 (stop, parked). Direct-contact-only rule (not regis… |
-| 2026-12-13T11:50 | [E-0043](experiments/E-0043/) | **abandoned** |  /  | review_1 blocking (0 pp gap; off-support units; precision) -> p3 showed off-support eligible units 3.5% of episodes from 4 of 10 tasks and necessity ~1/7: no r… |
-| 2026-12-13T11:50 | [E-0042](experiments/E-0042/) | **done** |  /  | p3 (200 dev episodes): 117 first lifted releases, 23 eligible (11.5%), off-support 7 (3.5%, tasks 1,5,8,9 only); Nat and S reproduce 23/23; S-C discordance off… |
-| 2026-12-13T11:30 | [E-0042](experiments/E-0042/) | **done** |  /  | p0: N sees 2 frames of state and images (velocity available), no prefix input. p1: 65/119 first lifted releases within 10 ticks after a reversal, 35 from post-… |
-| 2026-12-13T10:55 | [E-0041](experiments/E-0041/) | **kill** | kill / kill | +3.0 pp [-2.0,+8.5]; eligible 121/200; teacher 37/121 vs restored N 31/121; per task net -10..+20 pp, task 6 +20 carries 4 of 6 (without it +1.1 pp); 3 tasks l… |
-| 2026-12-13T10:55 | [E-0039](experiments/E-0039/) | **kill** | kill / kill | V_hat -0.0139 [-0.0326,+0.00002]; no family or task has V_hat > 0.04 (Robot +0.007 the only positive); repeated disagreements 3/210 all reversed (Camera, Langu… |
-| 2026-12-13T09:30 | [E-0040](experiments/E-0040/) | **done** |  /  | Feasibility for C-0056 (40 dev F3 cells): eligible N failures 12/40 (CP upper 46.5%); restored replay agrees 16/17 in success, diverges at the independent-reru… |
+| 2026-12-18T12:45 | [E-0042](experiments/E-0042/) | **hold** | hold (ana… / OPEN / BO… | View swap, LIBERO-10 head, sim, 45 cells x 2. Background + Sensor: clean minus perturbed +11.7 pp [-3.3,+26.7], near +7.5 [-1.7,+16.7], far +4.2 [-5.0,+13.3]. … |
+| 2026-12-18T11:11 | [E-0041](experiments/E-0041/) | **done** |  /  | Feasibility build, gates g1, g2, g3c, g4 pass; g3 failed twice before Revision 1. Moving receptacle only; the bowl is still until grasped. |
+| 2026-12-18T11:08 | [E-0040](experiments/E-0040/) | **promote** | promote (… / HOLDS | Moving targets until touched, 5 tasks, 97 units: success on the Pi 5 + Hailo-8L 88/97 vs sim 89/97, -1.0 pp [-5.2,+3.1] (margin 10); first grasp +2.1 [-3.1,+7.… |
+| 2026-12-18T09:40 | [E-0039](experiments/E-0039/) | **kill** | kill (ana… / KILL | Sim, M2 (bowl moves 10 cm/s until touched), tasks 0,1,2,6,8, 150 units: a 24-step hold against a 1-step hold. Motion-specific cost of the pause on first grasps… |
+| 2026-12-18T08:40 | [E-0038](experiments/E-0038/) | **hold** | hold (ana… / INCONCLUS… | M2 only (target moves until touched), 97 units, 5 tasks: D +6.7 pp [-28.0,+41.5]; R_move 2.71 [0.98,7.68] vs R_static 3.17 [2.69,3.74]; moving success OURS 89,… |
+| 2026-12-18T06:00 | [E-0035](experiments/E-0035/) | **abandoned** |  /  | superseded by E-0038: base arm incomplete (14/30), code and results not in git (login2 only), F3 panel stops after release (G-10) |
+| 2026-12-14T01:00 | [E-0055](experiments/E-0055/) | **done** |  /  | Exposure: 61/61 native successes on 105 Plus L10 cells have an executed gripper sign change under an independent redraw; 10/10 tasks; identity bit-exact -> all… |
+| 2026-12-14T01:00 | [E-0056](experiments/E-0056/) | **infeasible** |  /  | Joint vs product arm-gripper law (frozen t2_l10_dagger3bcall, E8, NFE4, Plus L10). Parity exact (pre-divergence state bit-equal 116/116). Dev P3 116 pairs over… |
+| 2026-12-13T12:55 | [E-0054](experiments/E-0054/) | **done** |  /  | C on 105 Plus L10 cells reproduced 63/105 exactly. Strict rule f=8 in 3 tasks, optimistic LB +0.00 -> row 1 (stop, parked). Direct-contact-only rule (not regis… |
+| 2026-12-13T11:50 | [E-0053](experiments/E-0053/) | **abandoned** |  /  | review_1 blocking (0 pp gap; off-support units; precision) -> p3 showed off-support eligible units 3.5% of episodes from 4 of 10 tasks and necessity ~1/7: no r… |
+| 2026-12-13T11:50 | [E-0052](experiments/E-0052/) | **done** |  /  | p3 (200 dev episodes): 117 first lifted releases, 23 eligible (11.5%), off-support 7 (3.5%, tasks 1,5,8,9 only); Nat and S reproduce 23/23; S-C discordance off… |
+| 2026-12-13T11:30 | [E-0052](experiments/E-0052/) | **done** |  /  | p0: N sees 2 frames of state and images (velocity available), no prefix input. p1: 65/119 first lifted releases within 10 ticks after a reversal, 35 from post-… |
+| 2026-12-13T10:55 | [E-0051](experiments/E-0051/) | **kill** | kill / kill | +3.0 pp [-2.0,+8.5]; eligible 121/200; teacher 37/121 vs restored N 31/121; per task net -10..+20 pp, task 6 +20 carries 4 of 6 (without it +1.1 pp); 3 tasks l… |
+| 2026-12-13T10:55 | [E-0049](experiments/E-0049/) | **kill** | kill / kill | V_hat -0.0139 [-0.0326,+0.00002]; no family or task has V_hat > 0.04 (Robot +0.007 the only positive); repeated disagreements 3/210 all reversed (Camera, Langu… |
+| 2026-12-13T09:30 | [E-0050](experiments/E-0050/) | **done** |  /  | Feasibility for C-0056 (40 dev F3 cells): eligible N failures 12/40 (CP upper 46.5%); restored replay agrees 16/17 in success, diverges at the independent-reru… |
 | 2026-12-13T08:30 | [E-0035](experiments/E-0035/) | **hold** | inconclus… / hold | Student-state pi0.5 DAgger fine-tune N vs base on F3 v10 (200 cells): +7.0 pp [-2,+16] (N 61.5, base 54.5; pi0.5 68, TurboVLA 62 from E-0034); static +1 [0,+3]… |
-| 2026-12-13T07:50 | [E-0038](experiments/E-0038/) | **done** |  /  | Feasibility (PARK check) for C-0055: float encoder x4dn3_raw.onnx runs on the Pi in the deployed loop; HEF-vs-float replay median 0.018 action std; dev 30 cell… |
+| 2026-12-13T07:50 | [E-0048](experiments/E-0048/) | **done** |  /  | Feasibility (PARK check) for C-0055: float encoder x4dn3_raw.onnx runs on the Pi in the deployed loop; HEF-vs-float replay median 0.018 action std; dev 30 cell… |
 | 2026-12-13T05:25 | [E-0037](experiments/E-0037/) | **done** |  /  | F3 failure anatomy: first lifted release within 0.5 s after reversal in 38/49 of our failures; lands 10-16 cm off; receptacle then static ~1000 steps; 48/49 re… |
 | 2026-12-13T05:15 | [E-0036](experiments/E-0036/) | **abandoned** |  /  | prereg dropped before lock: probe p1 (40 dev cells) shows releases are not postponed (16-18 releases/episode in both arms, ~1/3 within 8 cm); RC 0.475 vs E8 0.… |
 | 2026-12-13T04:55 | [E-0032](experiments/E-0032/) | **hold** | inconclus… / hold | sim 105 Plus L10 cells: base 58.1, C 60.0, R 58.1; R-C -1.9 [-10.7,+7.1]; recovery yield 48/119 accepted, 10375 frames, 14.5% of R draws; post-hoc R-C +12.5 on… |
@@ -43,6 +49,7 @@ Experiments 46 · closed 23 (abandoned 3, done 7, hold 8, infeasible 1, kill 2, 
 
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
+| [E-0043](experiments/E-0043/) | E-0043 — Our on-board head against TurboVLA on the same Pi, placing o… | (question) on the same board, does our head complete more p… |  | ✓ | – | – | – | – | 0 |
 | [E-0030](experiments/E-0030/) | Preregistration — Blinded human text-only command recovery | (question) On held-out paraphrases, can blinded human reade… |  | – | ✓ | – | – | – | 0 |
 | [E-0026](experiments/E-0026/) | Preregistration — Image-assisted reader panel on ambiguous subset (E-… | (metrics) delta_U_image_minus_U_fresh_text, fraction_resolv… |  | – | ✓ | – | – | – | 0 |
 | [E-0023](experiments/E-0023/) | Preregistration — Reconstruct historical selector scores | (question) Did a traceable mismatch in the source command, … |  | – | ✓ | – | – | ? | 9 |
@@ -107,7 +114,7 @@ Experiments 46 · closed 23 (abandoned 3, done 7, hold 8, infeasible 1, kill 2, 
 | C-0019 | solution | hypothesized | not gated | Factorize each pre-close reach: supervise its planar heading (target choice) from the decorrelated (rho=0) ex… |
 | C-0002 | problem | observed | not gated | The deployed Object heads do not follow the object name when names and slots are crossed: correctly directed … |
 
-Graveyard entries with a revive condition (check whether it is now met): G-0001 (a timing-matched decomposition shows the delivery benefit exceeds the solver co…); G-0002 (a pre-dispatch signal predicts deadline crossings (AUC > 0.6) on held-out tasks); G-0003 (an undiluted dose on a task where target displacement during the delay dominate…); G-0004 (a decoder with >= 95% per-layout identity accuracy on deployed features); G-0005 (a motor-retaining recipe makes the same contrast interpretable); G-0006 (—); G-0007 (—); G-0008 (—); G-0009 (—); G-0010 (—); G-0011 (—); G-0012 (—); G-0013 (PI reopens it); G-0014 (a target-conditioned architecture whose action path demonstrably reads the supe…); G-0015 (a family-level or recalibrated HEF shows repeated same-sign disagreements on a …); G-0016 (a selective trigger that identifies teacher-only cells prospectively, or a sett…)
+Graveyard entries with a revive condition (check whether it is now met): G-0001 (a timing-matched decomposition shows the delivery benefit exceeds the solver co…); G-0002 (a pre-dispatch signal predicts deadline crossings (AUC > 0.6) on held-out tasks); G-0003 (an undiluted dose on a task where target displacement during the delay dominate…); G-0004 (a decoder with >= 95% per-layout identity accuracy on deployed features); G-0005 (a motor-retaining recipe makes the same contrast interpretable); G-0006 (—); G-0007 (—); G-0008 (—); G-0009 (—); G-0010 (—); G-0011 (—); G-0012 (—); G-0013 (PI reopens it); G-0014 (a target-conditioned architecture whose action path demonstrably reads the supe…); G-0017 (a family-level or recalibrated HEF shows repeated same-sign disagreements on a …); G-0018 (a selective trigger that identifies teacher-only cells prospectively, or a sett…); G-0015 (a policy that tracks the newest observation, or a target that keeps moving thro…)
 
 ## Claims
 
@@ -125,6 +132,7 @@ Graveyard entries with a revive condition (check whether it is now met): G-0001 
 
 | Batch (seats) | Codex | Claude | Gate (PASS / MERGE / PARK / REJECT) | Classes | Adopted |
 |---|---|---|---|---|---|
+| frontier-261218 | – | – | – | – | 0 |
 | frontier-261213b | [0 gaps](scouts/frontier-261213b/codex.md) | [0 gaps](scouts/frontier-261213b/claude.md) | – | – | 0 |
 | frontier-261213 | [0 gaps](scouts/frontier-261213/codex.md) | [0 gaps](scouts/frontier-261213/claude.md) | – | – | 0 |
 | frontier-261212 | [0 gaps](scouts/frontier-261212/codex.md) | [0 gaps](scouts/frontier-261212/claude.md) | – | – | 0 |
@@ -330,18 +338,24 @@ Last 30 batches: 18 gate verdicts, 0 PASS, 1 candidates the two gates split on, 
 
 | ID | Title | Outcome | Verdict | Audit | GPU-h |
 |---|---|---|---|---|---|
-| [E-0046](experiments/E-0046/) | E-0046 — Does preserving the arm–gripper joint distribution matter for closed-l… | infeasible | – | – | 6.25 |
-| [E-0045](experiments/E-0045/) | Preregistration — E-0045: feasibility of the arm-gripper dependence contrast (C… | done | – | – | 1.69 |
-| [E-0044](experiments/E-0044/) | Preregistration — E-0044: feasibility of the completed-placement appearance con… | done | – | – | 2.24 |
-| [E-0043](experiments/E-0043/) | Preregistration — E-0043: is the image of the turned receptacle necessary for N… | abandoned | – | – | 0.00 |
-| [E-0042](experiments/E-0042/) | Preregistration — E-0042: feasibility of the controlled post-reversal imagery c… | done | – | – | 0.08 |
-| [E-0041](experiments/E-0041/) | Preregistration — E-0041: does pi0.5 taking over after N's first missed release… | kill | hold | pass (kill) | 3.51 |
-| [E-0040](experiments/E-0040/) | Preregistration — E-0040: feasibility of the post-miss teacher-takeover contras… | done | – | – | 2.40 |
-| [E-0039](experiments/E-0039/) | Preregistration — E-0039: does the int8 Hailo encoder redistribute which scenes… | kill | none | pass (kill) | 4.21 |
-| [E-0038](experiments/E-0038/) | Preregistration — E-0038: feasibility of the scene-level HEF-vs-float effect te… | done | – | – | 0.91 |
+| [E-0056](experiments/E-0056/) | E-0046 — Does preserving the arm–gripper joint distribution matter for closed-l… | infeasible | – | – | 6.25 |
+| [E-0055](experiments/E-0055/) | Preregistration — E-0045: feasibility of the arm-gripper dependence contrast (C… | done | – | – | 1.69 |
+| [E-0054](experiments/E-0054/) | Preregistration — E-0044: feasibility of the completed-placement appearance con… | done | – | – | 2.24 |
+| [E-0053](experiments/E-0053/) | Preregistration — E-0043: is the image of the turned receptacle necessary for N… | abandoned | – | – | 0.00 |
+| [E-0052](experiments/E-0052/) | Preregistration — E-0042: feasibility of the controlled post-reversal imagery c… | done | – | – | 0.08 |
+| [E-0051](experiments/E-0051/) | Preregistration — E-0041: does pi0.5 taking over after N's first missed release… | kill | hold | pass (kill) | 3.51 |
+| [E-0050](experiments/E-0050/) | Preregistration — E-0040: feasibility of the post-miss teacher-takeover contras… | done | – | – | 2.40 |
+| [E-0049](experiments/E-0049/) | Preregistration — E-0039: does the int8 Hailo encoder redistribute which scenes… | kill | none | pass (kill) | 4.21 |
+| [E-0048](experiments/E-0048/) | Preregistration — E-0038: feasibility of the scene-level HEF-vs-float effect te… | done | – | – | 0.91 |
+| [E-0043](experiments/E-0043/) | E-0043 — Our on-board head against TurboVLA on the same Pi, placing on a plate … | – | – | – | 0.00 |
+| [E-0042](experiments/E-0042/) | E-0042 — Why does the LIBERO-10 head place and grasp off target when the scene … | hold | – | ? | 5.77 |
+| [E-0041](experiments/E-0041/) | E-0041 — A moving-target task whose motion continues until the success check (f… | done | – | – | 1.07 |
+| [E-0040](experiments/E-0040/) | E-0040 — Moving targets with the real Pi 5 + Hailo-8L in the loop: does the sim… | promote | – | ? | 1.51 |
+| [E-0039](experiments/E-0039/) | E-0039 — Does the decision pause itself cost grasps on a moving target? Timing … | kill | – | ? | 4.89 |
+| [E-0038](experiments/E-0038/) | E-0038 — Continuous-motion dynamic benchmark: on-board head vs TurboVLA and pi0… | hold | hold | ? | 2.88 |
 | [E-0037](experiments/E-0037/) | E-0037 — Anatomy of F3 place failures (measurement, no verdict) | done | – | – | 0.00 |
 | [E-0036](experiments/E-0036/) | E-0036 — Execute through a predicted release on moving-receptacle placing (VREg… | abandoned | – | – | 0.06 |
-| [E-0035](experiments/E-0035/) | E-0035 — Teach the on-board head dynamic placement: pi0.5 labels on moving-rece… | hold | none | pass (hold) | 7.90 |
+| [E-0035](experiments/E-0035/) | E-0035 — Teach the on-board head dynamic placement: pi0.5 labels on moving-rece… | abandoned | none | pass (hold) | 7.90 |
 | [E-0034](experiments/E-0034/) | E-0034 — Deadline matchup on dynamic tasks: our on-board head vs TurboVLA and p… | hold | – | – | 2.95 |
 | [E-0033](experiments/E-0033/) | E-0033 — Which hard tasks make on-board speed count? (dynamic-task screen; proj… | hold | – | – | 3.28 |
 | [E-0032](experiments/E-0032/) | E-0032 — LIBERO-10: on-policy distillation with teacher recovery for the 12M Pi… | hold | none | pass (hold) | 16.92 |
@@ -379,8 +393,9 @@ Last 30 batches: 18 gate verdicts, 0 PASS, 1 candidates the two gates split on, 
 
 ## Graveyard (newest first)
 
-- G-0016 E-0041 unconditional pi0.5 takeover after N's first missed lifted release on F3 v10 — +3.0 pp [-2.0, +8.5] < +10 on 200 cells (121 eligible); teacher-only 18 vs N-only 12; task 6 carries 4 of 6 net; both a…
-- G-0015 E-0039 int8 Hailo HEF vs float encoder scene-level redistribution (centered cross-pair variance V) — V_hat -0.014, stratified 95% [-0.033, +0.00002] < 0.04; 3/210 scenes with both pairs nonzero, all opposite sign; zero s…
+- G-0015 E-0039: the 1.2 s stop-and-think pause is what makes policies miss the first grasp of a moving targ… — removing the pause did not restore first grasps in either policy (OURS -13.3 pp [-24.0,-2.7], TV -6.0 [-16.0,+3.3]; nee…
+- G-0018 E-0051 unconditional pi0.5 takeover after N's first missed lifted release on F3 v10 — +3.0 pp [-2.0, +8.5] < +10 on 200 cells (121 eligible); teacher-only 18 vs N-only 12; task 6 carries 4 of 6 net; both a…
+- G-0017 E-0049 int8 Hailo HEF vs float encoder scene-level redistribution (centered cross-pair variance V) — V_hat -0.014, stratified 95% [-0.033, +0.00002] < 0.04; 3/210 scenes with both pairs nonzero, all opposite sign; zero s…
 - G-0014 E-0014 auxiliary privileged named-target position loss on the shared hidden state (LUPI-style) — D_0 = +0.02 [-0.03, +0.08] closed-loop switch increment; readout name-dependent but behaviour unchanged; same motor los…
 - G-0013 Pi <-> server hybrid execution — closed by the PI
 - G-0012 P-SEL / P-ID: identity selection / identity given location at 7x7 — sim gate failed / nothing usable at 7x7

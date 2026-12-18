@@ -1,0 +1,1 @@
+{"resize_ms": 11.8, "basis": "median of two runs of resize_bench.py on the Pi, both cameras, 1 thread, 0.4 s spacing (11.93 and 11.69 ms); the transform the client uses (torch float bicubic antialias). Back to back: 7.5 ms; PIL bicubic at 0.4 s: 4.7 ms"}

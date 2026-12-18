@@ -1,0 +1,125 @@
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+WARNING:robosuite_logs:No private macro file found!
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+WARNING:robosuite_logs:It is recommended to use a private macro file
+[robosuite WARNING] To setup, run: python /SSD/dl_imp_vla/env_plus/lib/python3.11/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)
+WARNING:robosuite_logs:To setup, run: python /SSD/dl_imp_vla/env_plus/lib/python3.11/site-packages/robosuite/scripts/setup_macros.py
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+{
+ "kind": "image",
+ "gain_m_per_unit": 0.0127,
+ "gain_fit": 0.010696777338562872,
+ "gain_fit_r2": 0.8422785666139073,
+ "entries": 1267,
+ "arms": [
+  "PP",
+  "PC",
+  "CP",
+  "CC"
+ ],
+ "result": {
+  "30 cells": {
+   "est": 0.23046992744080735,
+   "lo": 0.19403945620486537,
+   "hi": 0.26920499362850847,
+   "cells": 30,
+   "between_cm": 0.695379328250885,
+   "noise_cm": 0.45935933054344996,
+   "grasp entries": {
+    "est": 0.20324276250140466,
+    "lo": 0.16459239561925387,
+    "hi": 0.2420384780555284,
+    "cells": 30
+   },
+   "release entries": {
+    "est": 0.2658257956066278,
+    "lo": 0.20751029859753514,
+    "hi": 0.3299128656587643,
+    "cells": 30
+   }
+  },
+  "45 cells": {
+   "est": 0.2972894643763243,
+   "lo": 0.24522138728420614,
+   "hi": 0.3569118514802262,
+   "cells": 45,
+   "between_cm": 0.7690543417113921,
+   "noise_cm": 0.4788366269376114,
+   "grasp entries": {
+    "est": 0.2717133509990847,
+    "lo": 0.21698038720763216,
+    "hi": 0.33483592096889536,
+    "cells": 45
+   },
+   "release entries": {
+    "est": 0.3566493764468729,
+    "lo": 0.26971806578946367,
+    "hi": 0.4560289143726096,
+    "cells": 45
+   }
+  },
+  "Background": {
+   "est": 0.20007366566367885,
+   "lo": 0.16372264396050565,
+   "hi": 0.24001907438896083,
+   "cells": 15,
+   "between_cm": 0.6578383680667963,
+   "noise_cm": 0.45361180497786485,
+   "grasp entries": {
+    "est": 0.19652590359300012,
+    "lo": 0.16164605517272754,
+    "hi": 0.22971511857682544,
+    "cells": 15
+   },
+   "release entries": {
+    "est": 0.18791672856404038,
+    "lo": 0.12245134057058021,
+    "hi": 0.2705903257324763,
+    "cells": 15
+   }
+  },
+  "Sensor": {
+   "est": 0.2608661892179358,
+   "lo": 0.19728619151117036,
+   "hi": 0.3258580901647966,
+   "cells": 15,
+   "between_cm": 0.7340526143802014,
+   "noise_cm": 0.4652802153488323,
+   "grasp entries": {
+    "est": 0.20995962140980923,
+    "lo": 0.14077869160415268,
+    "hi": 0.2796452003391523,
+    "cells": 15
+   },
+   "release entries": {
+    "est": 0.3437348626492152,
+    "lo": 0.2508538256187722,
+    "hi": 0.4464631248184711,
+    "cells": 15
+   }
+  },
+  "Camera": {
+   "est": 0.43092853824735833,
+   "lo": 0.2952450896584322,
+   "hi": 0.5940858471925543,
+   "cells": 15,
+   "between_cm": 0.9335074967571667,
+   "noise_cm": 0.5223127349602933,
+   "grasp entries": {
+    "est": 0.4086545279944446,
+    "lo": 0.26533606935168547,
+    "hi": 0.5854482861712356,
+    "cells": 15
+   },
+   "release entries": {
+    "est": 0.5382965381273632,
+    "lo": 0.3054790832781613,
+    "hi": 0.8112127799135584,
+    "cells": 15
+   }
+  }
+ },
+ "supported_30": true
+}

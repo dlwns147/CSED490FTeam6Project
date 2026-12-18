@@ -13,3 +13,16 @@
 - 2026-12-02: merged template update b94fb78 (fewer, lighter calls: re-tiered jobs, each model cross-reviews only the other's answer, round-1 votes written inside synthesis / faithfulness check, block reminders, engine pre-checks a run before the Codex audit); keep_logs patch kept; pytest 56/56 + smoke PASS; engine restarted on it at the next decision boundary.
 - 2026-12-02: merged template updates 65950ef..a11e7ee (unified cycle S0 → S2 → P/D/A with migration of S1–S8 threads, solo stages with review gates and counter-proposals, blind analysis gate, main as scout, escalate-on-failure model tiers, idle rules); upstream loop.py taken whole and the keep_logs patch re-applied; template pytest 61/61 + smoke PASS; rloop validate OK. PI resumed the process: E-0022 cancelled, cap 200 USD, engine restarted; hourly cron and E-0029 restarted.
 - 2026-12-12 · kit 563c2e4 -> 11ecda5; site moved GS11 -> gsai-login-2 / gs09 / Slurm RTX3090 (D-011); CHARTER restructured (1.1-1.4, goal_sources G-0..G-3); D-001/D-002 -> goal sources, D-005/D-007/D-009/D-010 retired.
+- 2026-12-18 · kit 463b2d9 -> 14b8358: PROCESS.md, prompts/, templates/, hooks/, scripts/ copied whole (old copies: reference/engine/kit_before_cfdb038_261218.tgz); CLAUDE.md rebuilt; Now in the new format; kit.json "machine": false because the installer changes ~/.claude, ~/.ssh and crontab and the user has not been asked; scripts/directives.py left uncommitted (Q-003).
+
+## 2026-12-18 kit 14b8358 -> 0e782c0
+PROCESS.md, score.py (composite rule rows), watch.py (UNASSESSED), templates; CLAUDE.md one sentence. No derivations here to assess.
+
+## 2026-12-18 kit 0e782c0 -> 60bae6b
+Cycle lines in Now; Advances: in probe briefs; strategy review reminder.
+
+## 2026-12-18 kit 60bae6b -> 150d34c
+Model tiers for derivations, framing check; nothing to migrate here.
+
+## 2026-12-18 kit 150d34c -> a7c87c6
+Contribution on Cycle lines and contest briefs; framing source for derivations; session_check.py for the move.

@@ -1,0 +1,13 @@
+# E-0038 M1 belt (pose rewritten every 50 ms) vs the E-0041 stage, same scripted scenes, task 9 init 31, 2 trials each
+== old_press
+press 9 31 0 off 0.02 ok False run 0 {'sup': 0, 'only': 0, 'clear': 1, 'open': 0, 'up': 1, 'slow': 0, 'lifted': 1, 'moving': 1} n 516 err max 61.56 pen 11.6 vb 0.852 vrel end 0.2386 fhand 1862.4 {'rel': 6, 'press': 77, 'off': 150, 'push01': 182, 'push11': 342, 'push1-1': 474}
+press 9 31 1 off 0.029 ok False run 0 {'sup': 0, 'only': 0, 'clear': 1, 'open': 0, 'up': 1, 'slow': 0, 'lifted': 1, 'moving': 1} n 591 err max 44.83 pen 15.01 vb 6.669 vrel end 0.1391 fhand 1059.9 {'rel': 17, 'press': 117, 'off': 217, 'push01': 317, 'push11': 423, 'push1-1': 532}
+== press
+press 9 31 0 off 0.02 ok False run 0 {'sup': 0, 'only': 0, 'clear': 1, 'open': 0, 'up': 1, 'slow': 0, 'lifted': 1, 'moving': 1} n 551 err max 2.26 pen 0.65 vb 0.628 vrel end 0.1 fhand 465.1 {'rel': 6, 'press': 83, 'off': 174, 'push01': 209, 'push11': 369, 'push1-1': 511}
+press 9 31 1 off 0.029 ok False run 0 {'sup': 0, 'only': 0, 'clear': 1, 'open': 0, 'up': 1, 'slow': 0, 'lifted': 1, 'moving': 1} n 580 err max 1.14 pen 0.29 vb 0.411 vrel end 0.1097 fhand 181.6 {'rel': 17, 'press': 117, 'off': 217, 'push01': 317, 'push11': 432, 'push1-1': 541}
+== old_hand
+hand 9 31 0 off 0.02 ok False run 0 {'sup': 1, 'only': 1, 'clear': 1, 'open': 1, 'up': 1, 'slow': 0, 'lifted': 1, 'moving': 1} n 359 err max 0.37 pen 0.84 vb 0.333 vrel end 0.2008 fhand 0.0 {'grasp': 45, 'rel': 138, 'clear': 159}
+hand 9 31 1 off 0.029 ok False run 0 {'sup': 1, 'only': 1, 'clear': 1, 'open': 1, 'up': 1, 'slow': 0, 'lifted': 1, 'moving': 1} n 354 err max 0.41 pen 1.11 vb 0.169 vrel end 0.2005 fhand 0.0 {'grasp': 99, 'rel': 127, 'clear': 154}
+== hand
+hand 9 31 0 off 0.02 ok True run 217 {'sup': 1, 'only': 1, 'clear': 1, 'open': 1, 'up': 1, 'slow': 1, 'lifted': 1, 'moving': 1} n 361 err max 0.23 pen 0.05 vb 0.259 vrel end 0.0008 fhand 0.0 {'grasp': 45, 'rel': 139, 'clear': 161}
+hand 9 31 1 off 0.029 ok True run 37 {'sup': 1, 'only': 1, 'clear': 1, 'open': 1, 'up': 1, 'slow': 1, 'lifted': 1, 'moving': 1} n 325 err max 0.23 pen 0.16 vb 0.18 vrel end 0.0018 fhand 0.0 {'grasp': 56, 'rel': 104, 'clear': 125}

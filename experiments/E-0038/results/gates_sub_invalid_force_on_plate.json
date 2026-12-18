@@ -1,0 +1,660 @@
+{
+ "main": {
+  "M2_OURS_mov": {
+   "n": 20,
+   "success": 0,
+   "launch_before_contact": 0,
+   "launch_any": 9,
+   "stuck": 1,
+   "launch_or_stuck": 9,
+   "max_speed_before_contact": 0.119,
+   "flagged": [
+    {
+     "task": 0,
+     "init": 22,
+     "ok": false,
+     "t_ok": null,
+     "n_launch": 1,
+     "pre": false,
+     "t_launch": 440,
+     "v": [
+      0.16,
+      0.01,
+      -1.04
+     ],
+     "z_above_start": 0.014,
+     "stuck": {
+      "n": 0,
+      "steps": 0,
+      "t": null
+     }
+    },
+    {
+     "task": 0,
+     "init": 23,
+     "ok": false,
+     "t_ok": null,
+     "n_launch": 1,
+     "pre": false,
+     "t_launch": 248,
+     "v": [
+      -0.27,
+      -0.67,
+      0.5
+     ],
+     "z_above_start": -0.866,
+     "stuck": {
+      "n": 0,
+      "steps": 0,
+      "t": null
+     }
+    },
+    {
+     "task": 1,
+     "init": 20,
+     "ok": false,
+     "t_ok": null,
+     "n_launch": 2,
+     "pre": false,
+     "t_launch": 759,
+     "v": [
+      -0.05,
+      0.05,
+      -1.33
+     ],
+     "z_above_start": 0.061,
+     "stuck": {
+      "n": 0,
+      "steps": 0,
+      "t": null
+     }
+    },
+    {
+     "task": 2,
+     "init": 20,
+     "ok": false,
+     "t_ok": null,
+     "n_launch": 1,
+     "pre": false,
+     "t_launch": 264,
+     "v": [
+      -0.29,
+      -0.62,
+      0.78
+     ],
+     "z_above_start": -0.882,
+     "stuck": {
+      "n": 0,
+      "steps": 0,
+      "t": null
+     }
+    },
+    {
+     "task": 2,
+     "init": 21,
+     "ok": false,
+     "t_ok": null,
+     "n_launch": 2,
+     "pre": false,
+     "t_launch": 90,
+     "v": [
+      0.08,
+      0.1,
+      -1.33
+     ],
+     "z_above_start": 0.064,
+     "stuck": {
+      "n": 0,
+      "steps": 0,
+      "t": null
+     }
+    },
+    {
+     "task": 6,
+     "init": 22,
+     "ok": false,
+     "t_ok": null,
+     "n_launch": 1,
+     "pre": false,
+     "t_launch": 639,
+     "v": [
+      -0.0,
+      -0.05,
+      -1.01
+     ],
+     "z_above_start": 0.03,
+     "stuck": {
+      "n": 1,
+      "steps": 21,
+      "t": 476
+     }
+    },
+    {
+     "task": 6,
+     "init": 23,
+     "ok": false,
+     "t_ok": null,
+     "n_launch": 1,
+     "pre": false,
+     "t_launch": 907,
+     "v": [
+      0.3,
+      -0.1,
+      -0.75
+     ],
+     "z_above_start": 0.0,
+     "stuck": {
+      "n": 0,
+      "steps": 0,
+      "t": null
+     }
+    },
+    {
+     "task": 8,
+     "init": 20,
+     "ok": false,
+     "t_ok": null,
+     "n_launch": 1,
+     "pre": false,
+     "t_launch": 150,
+     "v": [
+      -0.27,
+      -0.67,
+      0.52
+     ],
+     "z_above_start": -0.867,
+     "stuck": {
+      "n": 0,
+      "steps": 0,
+      "t": null
+     }
+    },
+    {
+     "task": 8,
+     "init": 22,
+     "ok": false,
+     "t_ok": null,
+     "n_launch": 1,
+     "pre": false,
+     "t_launch": 991,
+     "v": [
+      0.02,
+      0.0,
+      -1.06
+     ],
+     "z_above_start": 0.011,
+     "stuck": {
+      "n": 0,
+      "steps": 0,
+      "t": null
+     }
+    }
+   ],
+   "per_task": {
+    "0": [
+     0,
+     4
+    ],
+    "1": [
+     0,
+     4
+    ],
+    "2": [
+     0,
+     4
+    ],
+    "6": [
+     0,
+     4
+    ],
+    "8": [
+     0,
+     4
+    ]
+   },
+   "g1": true,
+   "g2": false,
+   "belt_steps_two_finger": 0,
+   "two_finger_steps": 3147,
+   "g3": true,
+   "closures": 64,
+   "failed_closures": 25,
+   "failed_with_sign": 1,
+   "signs": {
+    "launch": 1,
+    "stuck": 0,
+    "write": 0
+   },
+   "g5": true,
+   "undone_writes": 11,
+   "range_rescans_after_drop": 91,
+   "driven_steps": {
+    "position": 14035,
+    "velocity_only": 3356
+   },
+   "driven_share_of_steps": 0.724625,
+   "speed_cms": {
+    "position_median": 11.00000000000001,
+    "position_moving": 0.9993587459921625,
+    "velocity_only_median": 0.28284271247468595,
+    "velocity_only_moving": 0.4246126340882002
+   },
+   "touched_driven_speed_cms": {
+    "steps": 3356,
+    "mean": 2.41207827282408,
+    "median": 0.28284271247468595,
+    "share_over_8": 0.13706793802145412
+   },
+   "moving_share_before_contact": {
+    "0": 1.0,
+    "1": 0.991,
+    "2": 0.986,
+    "6": 1.0,
+    "8": 0.976
+   },
+   "a_after_contact": [
+    14535,
+    16466
+   ],
+   "a_after_release": [
+    14239,
+    16098
+   ]
+  },
+  "M2_OURS_s0": {
+   "n": 20,
+   "success": 20,
+   "launch_before_contact": 0,
+   "launch_any": 1,
+   "stuck": 0,
+   "launch_or_stuck": 1,
+   "max_speed_before_contact": 0.138,
+   "flagged": [
+    {
+     "task": 2,
+     "init": 21,
+     "ok": true,
+     "t_ok": 163,
+     "n_launch": 1,
+     "pre": false,
+     "t_launch": 62,
+     "v": [
+      0.07,
+      0.06,
+      -1.17
+     ],
+     "z_above_start": 0.014,
+     "stuck": {
+      "n": 0,
+      "steps": 0,
+      "t": null
+     }
+    }
+   ],
+   "per_task": {
+    "0": [
+     4,
+     4
+    ],
+    "1": [
+     4,
+     4
+    ],
+    "2": [
+     4,
+     4
+    ],
+    "6": [
+     4,
+     4
+    ],
+    "8": [
+     4,
+     4
+    ]
+   },
+   "g1": true,
+   "g2": true,
+   "belt_steps_two_finger": 0,
+   "two_finger_steps": 963,
+   "g3": true,
+   "closures": 23,
+   "failed_closures": 1,
+   "failed_with_sign": 0,
+   "signs": {
+    "launch": 0,
+    "stuck": 0,
+    "write": 0
+   },
+   "g5": true,
+   "undone_writes": 0,
+   "range_rescans_after_drop": 0,
+   "driven_steps": {
+    "position": 0,
+    "velocity_only": 0
+   },
+   "driven_share_of_steps": 0.0,
+   "touched_driven_speed_cms": null,
+   "moving_share_before_contact": {
+    "0": 0.006,
+    "1": 0.022,
+    "2": 0.006,
+    "6": 0.0,
+    "8": 0.0
+   },
+   "a_after_contact": [
+    0,
+    0
+   ],
+   "a_after_release": [
+    0,
+    0
+   ]
+  },
+  "M2_TV_mov": {
+   "n": 20,
+   "success": 1,
+   "launch_before_contact": 0,
+   "launch_any": 1,
+   "stuck": 0,
+   "launch_or_stuck": 1,
+   "max_speed_before_contact": 0.112,
+   "flagged": [
+    {
+     "task": 1,
+     "init": 20,
+     "ok": false,
+     "t_ok": null,
+     "n_launch": 1,
+     "pre": false,
+     "t_launch": 580,
+     "v": [
+      0.06,
+      -0.09,
+      -1.39
+     ],
+     "z_above_start": 0.016,
+     "stuck": {
+      "n": 0,
+      "steps": 0,
+      "t": null
+     }
+    }
+   ],
+   "per_task": {
+    "0": [
+     0,
+     4
+    ],
+    "1": [
+     0,
+     4
+    ],
+    "2": [
+     1,
+     4
+    ],
+    "6": [
+     0,
+     4
+    ],
+    "8": [
+     0,
+     4
+    ]
+   },
+   "g1": true,
+   "g2": true,
+   "belt_steps_two_finger": 0,
+   "two_finger_steps": 13899,
+   "g3": true,
+   "closures": 31,
+   "failed_closures": 7,
+   "failed_with_sign": 0,
+   "signs": {
+    "launch": 0,
+    "stuck": 0,
+    "write": 0
+   },
+   "g5": true,
+   "undone_writes": 5,
+   "range_rescans_after_drop": 16,
+   "driven_steps": {
+    "position": 8011,
+    "velocity_only": 1081
+   },
+   "driven_share_of_steps": 0.39298063623789764,
+   "speed_cms": {
+    "position_median": 11.00000000000001,
+    "position_moving": 0.9997503432779927,
+    "velocity_only_median": 0.19999999999997797,
+    "velocity_only_moving": 0.34875115633672527
+   },
+   "touched_driven_speed_cms": {
+    "steps": 1081,
+    "mean": 1.706981527849463,
+    "median": 0.19999999999997797,
+    "share_over_8": 0.09250693802035152
+   },
+   "moving_share_before_contact": {
+    "0": 0.973,
+    "1": 0.993,
+    "2": 0.988,
+    "6": 0.998,
+    "8": 0.992
+   },
+   "a_after_contact": [
+    5030,
+    5697
+   ],
+   "a_after_release": [
+    1156,
+    1428
+   ]
+  },
+  "M2_TV_s0": {
+   "n": 20,
+   "success": 19,
+   "launch_before_contact": 0,
+   "launch_any": 0,
+   "stuck": 0,
+   "launch_or_stuck": 0,
+   "max_speed_before_contact": 0.066,
+   "flagged": [],
+   "per_task": {
+    "0": [
+     4,
+     4
+    ],
+    "1": [
+     4,
+     4
+    ],
+    "2": [
+     4,
+     4
+    ],
+    "6": [
+     4,
+     4
+    ],
+    "8": [
+     3,
+     4
+    ]
+   },
+   "g1": true,
+   "g2": true,
+   "belt_steps_two_finger": 0,
+   "two_finger_steps": 3104,
+   "g3": true,
+   "closures": 24,
+   "failed_closures": 1,
+   "failed_with_sign": 0,
+   "signs": {
+    "launch": 0,
+    "stuck": 0,
+    "write": 0
+   },
+   "g5": true,
+   "undone_writes": 0,
+   "range_rescans_after_drop": 0,
+   "driven_steps": {
+    "position": 0,
+    "velocity_only": 0
+   },
+   "driven_share_of_steps": 0.0,
+   "touched_driven_speed_cms": null,
+   "moving_share_before_contact": {
+    "0": 0.007,
+    "1": 0.001,
+    "2": 0.005,
+    "6": 0.0,
+    "8": 0.004
+   },
+   "a_after_contact": [
+    0,
+    0
+   ],
+   "a_after_release": [
+    0,
+    0
+   ]
+  }
+ },
+ "hold": {
+  "OURS_mov": {
+   "n": 40,
+   "settled": 40,
+   "failed": 0,
+   "never_closed": 0,
+   "complete_holds": 40,
+   "under_1cm": 35,
+   "median_cm": 0.065,
+   "max_cm": 3.06,
+   "launch_or_stuck_eps": 0,
+   "over": [
+    [
+     0,
+     30,
+     1.32
+    ],
+    [
+     1,
+     24,
+     2.05
+    ],
+    [
+     1,
+     28,
+     3.06
+    ],
+    [
+     1,
+     31,
+     1.17
+    ],
+    [
+     8,
+     30,
+     1.75
+    ]
+   ]
+  },
+  "OURS_s0": {
+   "n": 20,
+   "settled": 20,
+   "failed": 0,
+   "never_closed": 0,
+   "complete_holds": 20,
+   "under_1cm": 17,
+   "median_cm": 0.025,
+   "max_cm": 1.43,
+   "launch_or_stuck_eps": 0,
+   "over": [
+    [
+     0,
+     26,
+     1.22
+    ],
+    [
+     2,
+     27,
+     1.29
+    ],
+    [
+     8,
+     24,
+     1.43
+    ]
+   ]
+  },
+  "TV_mov": {
+   "n": 40,
+   "settled": 30,
+   "failed": 0,
+   "never_closed": 10,
+   "complete_holds": 30,
+   "under_1cm": 28,
+   "median_cm": 0.265,
+   "max_cm": 1.23,
+   "launch_or_stuck_eps": 1,
+   "over": [
+    [
+     2,
+     27,
+     1.23
+    ],
+    [
+     6,
+     25,
+     1.06
+    ]
+   ]
+  },
+  "TV_s0": {
+   "n": 20,
+   "settled": 20,
+   "failed": 0,
+   "never_closed": 0,
+   "complete_holds": 20,
+   "under_1cm": 20,
+   "median_cm": 0.215,
+   "max_cm": 0.67,
+   "launch_or_stuck_eps": 0,
+   "over": []
+  },
+  "pooled_mov": {
+   "holds": 70,
+   "under_1cm": 63,
+   "share": 0.9
+  },
+  "pooled_s0": {
+   "holds": 40,
+   "under_1cm": 37,
+   "share": 0.925
+  },
+  "g4": true
+ },
+ "b_M2": {
+  "n": 20,
+  "static": 20,
+  "v0": 20,
+  "differ": []
+ },
+ "gates": {
+  "g1_M2_OURS": true,
+  "g1_M2_TV": true,
+  "g2_M2_OURS": false,
+  "g2_M2_TV": true,
+  "g3_M2_OURS": true,
+  "g3_M2_TV": true,
+  "g4_M2": true,
+  "g5_M2_OURS": true,
+  "g5_M2_TV": true
+ },
+ "n_ok": true,
+ "family_pass": {
+  "M2": false
+ }
+}

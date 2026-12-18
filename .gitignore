@@ -58,3 +58,12 @@ wandb/
 .venv/
 venv/
 .pytest_cache/
+experiments/E-0038/results/raw/
+# --- kit files and machine state added with kit cfdb038 (Q-003 still open) ---
+scripts/hourly.py
+scripts/unused.py
+process/watch_reported.txt
+process/calls_ended.txt
+process/last_wake.txt
+experiments/E-0039/results/raw/
+experiments/E-0040/results/raw/

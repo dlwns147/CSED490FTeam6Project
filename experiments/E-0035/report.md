@@ -116,3 +116,6 @@ Deleted: gs09 turbo_ft/dagger_dyn35_smoke and ckpt/t2_E35_smoke.pt (smoke leftov
 
 ## Against published work
 - TurboVLA v3 (97.6% LIBERO avg, 97.0% clean Spatial; 31.2 ms RTX 4090): not comparable (perturbed dynamic tasks, deadline; no matched hardware).
+
+## Merge note (PI, 2026-12-18)
+- The gs09 line had closed this as superseded because code and results were only on gsai-login-2. They are here and complete; the verdict above (INCONCLUSIVE, hold) stands. The F3 v10 panel stops moving after release (G-10), so its estimand does not answer D2. Head N was also an arm of the gs09 E-0038.

@@ -1,0 +1,6 @@
+{"written": 1797590382, "note": "written before any g3c simulation", "scene": "(task, init), tasks 3 4 5 7 9, inits 31-38", "rule": "half A (choose W) if (task + init) is even, half B (confirm) if odd; every release of a scene goes to one half, whatever produced it",
+ "window": "starts at the first step with: gripper commanded open and opened > 2 cm, no hand-bowl contact, bowl on the plate, bowl lifted before; goes on while the bowl touches the plate in every 50 ms step and never touches the hand or the table in any 2 ms substep; passes at the first step with length >= W and one full reversal (+v to -v or back) inside; breaks restart it",
+ "truth": "from the recorded state the arm is put at its home pose and the same physics runs on; stable = the bowl touches the plate and not the table 10 s after the check passed; if the check does not pass within 10 s: the same test 20 s after the release",
+ "releases": "a release = first step, after the hand held the bowl, with the gripper open, no hand contact and the bowl on the plate; releases whose bowl never touches the plate are not counted",
+ "near_miss": "bowl centre >= 3 cm from the plate centre, or tilt >= 5 deg, 0 s after the release",
+ "hard": "also reported: agreement on releases whose bowl is still on the plate 1 s after the release"}

@@ -1,0 +1,220 @@
+{
+ "decision": "INCONCLUSIVE",
+ "go_families": [],
+ "families": {
+  "M1": {
+   "tasks": [
+    1
+   ],
+   "n_units": 2,
+   "thr": {
+    "mov|OURS": 0.8935219657483245,
+    "mov|N": 8.16326530612245,
+    "mov|TV": 2.6200873362445414,
+    "mov|PI0": 7.453416149068322,
+    "s0|OURS": 8.571428571428571,
+    "s0|TV": 2.569593147751606
+   },
+   "succ": {
+    "mov|OURS": 0.5,
+    "mov|N": 1.0,
+    "mov|TV": 1.0,
+    "mov|PI0": 1.0,
+    "s0|OURS": 1.0,
+    "s0|TV": 1.0
+   },
+   "mean_s": {
+    "mov|OURS": 33.575,
+    "mov|N": 7.3500000000000005,
+    "mov|TV": 22.900000000000002,
+    "mov|PI0": 8.05,
+    "s0|OURS": 7.0,
+    "s0|TV": 23.35
+   },
+   "R_mov": {
+    "est": 0.34102755026061055,
+    "lo": 0.34102755026061055,
+    "hi": 0.34102755026061055,
+    "nboot_finite": 20000
+   },
+   "R_s0": {
+    "est": 3.335714285714286,
+    "lo": 3.335714285714286,
+    "hi": 3.335714285714286,
+    "nboot_finite": 20000
+   },
+   "I": {
+    "est": 0.10223523990682114,
+    "lo": 0.10223523990682114,
+    "hi": 0.10223523990682114,
+    "nboot_finite": 20000
+   },
+   "dsucc_mov": {
+    "est": -0.5,
+    "lo": -0.5,
+    "hi": -0.5,
+    "nboot_finite": 20000
+   },
+   "sec": {
+    "N_minus_OURS_succ": {
+     "est": 0.5,
+     "lo": 0.5,
+     "hi": 0.5,
+     "nboot_finite": 20000
+    },
+    "N_over_OURS_thr": {
+     "est": 9.136054421768709,
+     "lo": 9.136054421768709,
+     "hi": 9.136054421768709,
+     "nboot_finite": 20000
+    },
+    "N_over_TV_thr": {
+     "est": 3.1156462585034017,
+     "lo": 3.1156462585034017,
+     "hi": 3.1156462585034017,
+     "nboot_finite": 20000
+    },
+    "N_minus_TV_succ": {
+     "est": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "nboot_finite": 20000
+    },
+    "PI0_over_OURS_thr": {
+     "est": 8.341614906832298,
+     "lo": 8.341614906832298,
+     "hi": 8.341614906832298,
+     "nboot_finite": 20000
+    },
+    "PI0_minus_OURS_succ": {
+     "est": 0.5,
+     "lo": 0.5,
+     "hi": 0.5,
+     "nboot_finite": 20000
+    },
+    "OURS_mov_over_s0_thr": {
+     "est": 0.10424422933730454,
+     "lo": 0.10424422933730454,
+     "hi": 0.10424422933730454,
+     "nboot_finite": 20000
+    },
+    "TV_mov_over_s0_thr": {
+     "est": 1.019650655021834,
+     "lo": 1.019650655021834,
+     "hi": 1.019650655021834,
+     "nboot_finite": 20000
+    }
+   },
+   "go": false,
+   "rival": true
+  },
+  "M2": {
+   "tasks": [
+    1
+   ],
+   "n_units": 2,
+   "thr": {
+    "mov|OURS": 6.486486486486487,
+    "mov|N": 8.333333333333334,
+    "mov|TV": 0.0,
+    "mov|PI0": 4.733727810650887,
+    "s0|OURS": 8.823529411764705,
+    "s0|TV": 2.97029702970297
+   },
+   "succ": {
+    "mov|OURS": 1.0,
+    "mov|N": 1.0,
+    "mov|TV": 0.0,
+    "mov|PI0": 1.0,
+    "s0|OURS": 1.0,
+    "s0|TV": 1.0
+   },
+   "mean_s": {
+    "mov|OURS": 9.25,
+    "mov|N": 7.2,
+    "mov|TV": 60.0,
+    "mov|PI0": 12.675,
+    "s0|OURS": 6.800000000000001,
+    "s0|TV": 20.200000000000003
+   },
+   "R_mov": {
+    "est": Infinity,
+    "lo": null,
+    "hi": null,
+    "nboot_finite": 0
+   },
+   "R_s0": {
+    "est": 2.9705882352941178,
+    "lo": 2.9705882352941178,
+    "hi": 2.9705882352941178,
+    "nboot_finite": 20000
+   },
+   "I": {
+    "est": Infinity,
+    "lo": null,
+    "hi": null,
+    "nboot_finite": 0
+   },
+   "dsucc_mov": {
+    "est": 1.0,
+    "lo": 1.0,
+    "hi": 1.0,
+    "nboot_finite": 20000
+   },
+   "sec": {
+    "N_minus_OURS_succ": {
+     "est": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "nboot_finite": 20000
+    },
+    "N_over_OURS_thr": {
+     "est": 1.2847222222222223,
+     "lo": 1.2847222222222223,
+     "hi": 1.2847222222222223,
+     "nboot_finite": 20000
+    },
+    "N_over_TV_thr": {
+     "est": Infinity,
+     "lo": null,
+     "hi": null,
+     "nboot_finite": 0
+    },
+    "N_minus_TV_succ": {
+     "est": 1.0,
+     "lo": 1.0,
+     "hi": 1.0,
+     "nboot_finite": 20000
+    },
+    "PI0_over_OURS_thr": {
+     "est": 0.729783037475345,
+     "lo": 0.729783037475345,
+     "hi": 0.729783037475345,
+     "nboot_finite": 20000
+    },
+    "PI0_minus_OURS_succ": {
+     "est": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "nboot_finite": 20000
+    },
+    "OURS_mov_over_s0_thr": {
+     "est": 0.7351351351351353,
+     "lo": 0.7351351351351353,
+     "hi": 0.7351351351351353,
+     "nboot_finite": 20000
+    },
+    "TV_mov_over_s0_thr": {
+     "est": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "nboot_finite": 20000
+    }
+   },
+   "go": false,
+   "rival": false
+  }
+ },
+ "missing": [],
+ "unexpected": []
+}
