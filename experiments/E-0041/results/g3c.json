@@ -1,0 +1,518 @@
+{
+ "n": 349,
+ "scenes": 40,
+ "near": 230,
+ "by_source": {
+  "scripted:gate_drop": 60,
+  "scripted:gate_hand": 40,
+  "scripted:near_drop": 40,
+  "scripted:near_hand": 42,
+  "snaps:OURS": 84,
+  "snaps:TV": 63,
+  "scripted:g3b_hand": 8,
+  "scripted:g3a_hand": 4,
+  "scripted:g3b_drop": 8
+ },
+ "half": {
+  "A": {
+   "W2": {
+    "all": {
+     "n": 177,
+     "agree": 174,
+     "pct": 98.3,
+     "accepted": 174,
+     "stable": 171,
+     "falls_among_accepted": 3,
+     "rejected_but_stable": 0,
+     "false_accept": [
+      "near_drop_free_t4_i36_k0#0",
+      "OURS_mov_t9_e2#2",
+      "near_drop_free_t9_i37_k0#0"
+     ],
+     "false_reject": []
+    },
+    "near": {
+     "n": 116,
+     "agree": 113,
+     "pct": 97.4,
+     "accepted": 113,
+     "stable": 110,
+     "falls_among_accepted": 3,
+     "rejected_but_stable": 0,
+     "false_accept": [
+      "near_drop_free_t4_i36_k0#0",
+      "OURS_mov_t9_e2#2",
+      "near_drop_free_t9_i37_k0#0"
+     ],
+     "false_reject": []
+    },
+    "hard": {
+     "n": 176,
+     "agree": 173,
+     "pct": 98.3,
+     "accepted": 174,
+     "stable": 171,
+     "falls_among_accepted": 3,
+     "rejected_but_stable": 0,
+     "false_accept": [
+      "near_drop_free_t4_i36_k0#0",
+      "OURS_mov_t9_e2#2",
+      "near_drop_free_t9_i37_k0#0"
+     ],
+     "false_reject": []
+    },
+    "policy": {
+     "n": 80,
+     "agree": 79,
+     "pct": 98.8,
+     "accepted": 78,
+     "stable": 77,
+     "falls_among_accepted": 1,
+     "rejected_but_stable": 0,
+     "false_accept": [
+      "OURS_mov_t9_e2#2"
+     ],
+     "false_reject": []
+    }
+   },
+   "W3": {
+    "all": {
+     "n": 177,
+     "agree": 176,
+     "pct": 99.4,
+     "accepted": 172,
+     "stable": 171,
+     "falls_among_accepted": 1,
+     "rejected_but_stable": 0,
+     "false_accept": [
+      "OURS_mov_t9_e2#2"
+     ],
+     "false_reject": []
+    },
+    "near": {
+     "n": 116,
+     "agree": 115,
+     "pct": 99.1,
+     "accepted": 111,
+     "stable": 110,
+     "falls_among_accepted": 1,
+     "rejected_but_stable": 0,
+     "false_accept": [
+      "OURS_mov_t9_e2#2"
+     ],
+     "false_reject": []
+    },
+    "hard": {
+     "n": 176,
+     "agree": 175,
+     "pct": 99.4,
+     "accepted": 172,
+     "stable": 171,
+     "falls_among_accepted": 1,
+     "rejected_but_stable": 0,
+     "false_accept": [
+      "OURS_mov_t9_e2#2"
+     ],
+     "false_reject": []
+    },
+    "policy": {
+     "n": 80,
+     "agree": 79,
+     "pct": 98.8,
+     "accepted": 78,
+     "stable": 77,
+     "falls_among_accepted": 1,
+     "rejected_but_stable": 0,
+     "false_accept": [
+      "OURS_mov_t9_e2#2"
+     ],
+     "false_reject": []
+    }
+   },
+   "W4": {
+    "all": {
+     "n": 177,
+     "agree": 177,
+     "pct": 100.0,
+     "accepted": 171,
+     "stable": 171,
+     "falls_among_accepted": 0,
+     "rejected_but_stable": 0,
+     "false_accept": [],
+     "false_reject": []
+    },
+    "near": {
+     "n": 116,
+     "agree": 116,
+     "pct": 100.0,
+     "accepted": 110,
+     "stable": 110,
+     "falls_among_accepted": 0,
+     "rejected_but_stable": 0,
+     "false_accept": [],
+     "false_reject": []
+    },
+    "hard": {
+     "n": 176,
+     "agree": 176,
+     "pct": 100.0,
+     "accepted": 171,
+     "stable": 171,
+     "falls_among_accepted": 0,
+     "rejected_but_stable": 0,
+     "false_accept": [],
+     "false_reject": []
+    },
+    "policy": {
+     "n": 80,
+     "agree": 80,
+     "pct": 100.0,
+     "accepted": 77,
+     "stable": 77,
+     "falls_among_accepted": 0,
+     "rejected_but_stable": 0,
+     "false_accept": [],
+     "false_reject": []
+    }
+   }
+  },
+  "B": {
+   "W2": {
+    "all": {
+     "n": 172,
+     "agree": 170,
+     "pct": 98.8,
+     "accepted": 156,
+     "stable": 154,
+     "falls_among_accepted": 2,
+     "rejected_but_stable": 0,
+     "false_accept": [
+      "OURS_mov_t3_e3#4",
+      "near_drop_free_t5_i34_k0#0"
+     ],
+     "false_reject": []
+    },
+    "near": {
+     "n": 114,
+     "agree": 112,
+     "pct": 98.2,
+     "accepted": 98,
+     "stable": 96,
+     "falls_among_accepted": 2,
+     "rejected_but_stable": 0,
+     "false_accept": [
+      "OURS_mov_t3_e3#4",
+      "near_drop_free_t5_i34_k0#0"
+     ],
+     "false_reject": []
+    },
+    "hard": {
+     "n": 161,
+     "agree": 159,
+     "pct": 98.8,
+     "accepted": 156,
+     "stable": 154,
+     "falls_among_accepted": 2,
+     "rejected_but_stable": 0,
+     "false_accept": [
+      "OURS_mov_t3_e3#4",
+      "near_drop_free_t5_i34_k0#0"
+     ],
+     "false_reject": []
+    },
+    "policy": {
+     "n": 67,
+     "agree": 66,
+     "pct": 98.5,
+     "accepted": 59,
+     "stable": 58,
+     "falls_among_accepted": 1,
+     "rejected_but_stable": 0,
+     "false_accept": [
+      "OURS_mov_t3_e3#4"
+     ],
+     "false_reject": []
+    }
+   },
+   "W3": {
+    "all": {
+     "n": 172,
+     "agree": 171,
+     "pct": 99.4,
+     "accepted": 155,
+     "stable": 154,
+     "falls_among_accepted": 1,
+     "rejected_but_stable": 0,
+     "false_accept": [
+      "near_drop_free_t5_i34_k0#0"
+     ],
+     "false_reject": []
+    },
+    "near": {
+     "n": 114,
+     "agree": 113,
+     "pct": 99.1,
+     "accepted": 97,
+     "stable": 96,
+     "falls_among_accepted": 1,
+     "rejected_but_stable": 0,
+     "false_accept": [
+      "near_drop_free_t5_i34_k0#0"
+     ],
+     "false_reject": []
+    },
+    "hard": {
+     "n": 161,
+     "agree": 160,
+     "pct": 99.4,
+     "accepted": 155,
+     "stable": 154,
+     "falls_among_accepted": 1,
+     "rejected_but_stable": 0,
+     "false_accept": [
+      "near_drop_free_t5_i34_k0#0"
+     ],
+     "false_reject": []
+    },
+    "policy": {
+     "n": 67,
+     "agree": 67,
+     "pct": 100.0,
+     "accepted": 58,
+     "stable": 58,
+     "falls_among_accepted": 0,
+     "rejected_but_stable": 0,
+     "false_accept": [],
+     "false_reject": []
+    }
+   },
+   "W4": {
+    "all": {
+     "n": 172,
+     "agree": 172,
+     "pct": 100.0,
+     "accepted": 154,
+     "stable": 154,
+     "falls_among_accepted": 0,
+     "rejected_but_stable": 0,
+     "false_accept": [],
+     "false_reject": []
+    },
+    "near": {
+     "n": 114,
+     "agree": 114,
+     "pct": 100.0,
+     "accepted": 96,
+     "stable": 96,
+     "falls_among_accepted": 0,
+     "rejected_but_stable": 0,
+     "false_accept": [],
+     "false_reject": []
+    },
+    "hard": {
+     "n": 161,
+     "agree": 161,
+     "pct": 100.0,
+     "accepted": 154,
+     "stable": 154,
+     "falls_among_accepted": 0,
+     "rejected_but_stable": 0,
+     "false_accept": [],
+     "false_reject": []
+    },
+    "policy": {
+     "n": 67,
+     "agree": 67,
+     "pct": 100.0,
+     "accepted": 58,
+     "stable": 58,
+     "falls_among_accepted": 0,
+     "rejected_but_stable": 0,
+     "false_accept": [],
+     "false_reject": []
+    }
+   }
+  }
+ },
+ "artefacts_left_out": 8,
+ "W_chosen_on_A": 3,
+ "confirmed_on_B": true,
+ "gate": true,
+ "pooled_W2": {
+  "all": {
+   "n": 349,
+   "agree": 344,
+   "pct": 98.6,
+   "accepted": 330,
+   "stable": 325,
+   "falls_among_accepted": 5,
+   "rejected_but_stable": 0,
+   "false_accept": [
+    "OURS_mov_t3_e3#4",
+    "near_drop_free_t4_i36_k0#0",
+    "near_drop_free_t5_i34_k0#0",
+    "OURS_mov_t9_e2#2",
+    "near_drop_free_t9_i37_k0#0"
+   ],
+   "false_reject": []
+  },
+  "near": {
+   "n": 230,
+   "agree": 225,
+   "pct": 97.8,
+   "accepted": 211,
+   "stable": 206,
+   "falls_among_accepted": 5,
+   "rejected_but_stable": 0,
+   "false_accept": [
+    "OURS_mov_t3_e3#4",
+    "near_drop_free_t4_i36_k0#0",
+    "near_drop_free_t5_i34_k0#0",
+    "OURS_mov_t9_e2#2",
+    "near_drop_free_t9_i37_k0#0"
+   ],
+   "false_reject": []
+  },
+  "hard": {
+   "n": 337,
+   "agree": 332,
+   "pct": 98.5,
+   "accepted": 330,
+   "stable": 325,
+   "falls_among_accepted": 5,
+   "rejected_but_stable": 0,
+   "false_accept": [
+    "OURS_mov_t3_e3#4",
+    "near_drop_free_t4_i36_k0#0",
+    "near_drop_free_t5_i34_k0#0",
+    "OURS_mov_t9_e2#2",
+    "near_drop_free_t9_i37_k0#0"
+   ],
+   "false_reject": []
+  }
+ },
+ "pooled_W3": {
+  "all": {
+   "n": 349,
+   "agree": 347,
+   "pct": 99.4,
+   "accepted": 327,
+   "stable": 325,
+   "falls_among_accepted": 2,
+   "rejected_but_stable": 0,
+   "false_accept": [
+    "near_drop_free_t5_i34_k0#0",
+    "OURS_mov_t9_e2#2"
+   ],
+   "false_reject": []
+  },
+  "near": {
+   "n": 230,
+   "agree": 228,
+   "pct": 99.1,
+   "accepted": 208,
+   "stable": 206,
+   "falls_among_accepted": 2,
+   "rejected_but_stable": 0,
+   "false_accept": [
+    "near_drop_free_t5_i34_k0#0",
+    "OURS_mov_t9_e2#2"
+   ],
+   "false_reject": []
+  },
+  "hard": {
+   "n": 337,
+   "agree": 335,
+   "pct": 99.4,
+   "accepted": 327,
+   "stable": 325,
+   "falls_among_accepted": 2,
+   "rejected_but_stable": 0,
+   "false_accept": [
+    "near_drop_free_t5_i34_k0#0",
+    "OURS_mov_t9_e2#2"
+   ],
+   "false_reject": []
+  }
+ },
+ "pooled_W4": {
+  "all": {
+   "n": 349,
+   "agree": 349,
+   "pct": 100.0,
+   "accepted": 325,
+   "stable": 325,
+   "falls_among_accepted": 0,
+   "rejected_but_stable": 0,
+   "false_accept": [],
+   "false_reject": []
+  },
+  "near": {
+   "n": 230,
+   "agree": 230,
+   "pct": 100.0,
+   "accepted": 206,
+   "stable": 206,
+   "falls_among_accepted": 0,
+   "rejected_but_stable": 0,
+   "false_accept": [],
+   "false_reject": []
+  },
+  "hard": {
+   "n": 337,
+   "agree": 337,
+   "pct": 100.0,
+   "accepted": 325,
+   "stable": 325,
+   "falls_among_accepted": 0,
+   "rejected_but_stable": 0,
+   "false_accept": [],
+   "false_reject": []
+  }
+ },
+ "episode_passes": {
+  "W2": {
+   "n": 32,
+   "fell_within_10s": [
+    "OURS_mov_t9_e2"
+   ]
+  },
+  "W3": {
+   "n": 30,
+   "fell_within_10s": [
+    "OURS_mov_t9_e2"
+   ]
+  },
+  "W4": {
+   "n": 27,
+   "fell_within_10s": []
+  }
+ },
+ "fall_time_s": [
+  0.05,
+  0.1,
+  0.15,
+  0.3,
+  0.35,
+  0.5,
+  0.55,
+  0.55,
+  0.7,
+  0.75,
+  0.9,
+  1.0,
+  1.05,
+  1.05,
+  1.3,
+  1.45,
+  1.5,
+  1.85,
+  2.0,
+  2.05,
+  2.05,
+  2.45,
+  3.1,
+  4.35,
+  18.05
+ ]
+}

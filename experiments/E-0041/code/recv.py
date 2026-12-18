@@ -148,7 +148,7 @@ class Stay(Rest):
     the episode start). Every W in WS is tracked (acc[W] = [window start, pass step]); the episode ends at W = s.W. States are saved at each release and at each pass."""
     WS = (2, 3, 4)
 
-    def __init__(s, R, w, name, rname, hold, lift, C, W=4): s.W = W; s.start_cap = 10 ** 9; Rest.__init__(s, R, w, name, rname, hold, lift, C)
+    def __init__(s, R, w, name, rname, hold, lift, C, W=3): s.W = W; s.start_cap = 10 ** 9; Rest.__init__(s, R, w, name, rname, hold, lift, C)
 
     def reset(s, z0, stage=None): Rest.reset(s, z0, stage); s.ws = None; s.acc = {}; s.held = False; s.snaps = []; s.k = 0; s.breaks = []
 

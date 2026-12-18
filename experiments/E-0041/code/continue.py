@@ -3,7 +3,8 @@
 import sys, os, json, glob, pickle, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import mfam as MF, recv as RV
 from lerobot.envs.configs import LiberoEnv; from lerobot.envs.factory import make_env
-T, OUT = int(sys.argv[1]), sys.argv[2]; P = [(os.path.basename(D.rstrip('/')), p, pickle.load(open(p, 'rb'))) for D in sys.argv[3:] for p in sorted(glob.glob(D + '/*.pkl'))]; P = sorted((x for x in P if x[2]['task'] == T), key=lambda x: x[2]['init'])
+T, OUT = int(sys.argv[1]), sys.argv[2]; SH = int(os.environ.get('E41_SHARD', 0));  # shard = init parity
+P = [(os.path.basename(D.rstrip('/')), p, pickle.load(open(p, 'rb'))) for D in sys.argv[3:] for p in sorted(glob.glob(D + '/*.pkl'))]; P = sorted((x for x in P if x[2]['task'] == T and (x[2]['init'] % 2 == SH)), key=lambda x: x[2]['init'])
 cfg = LiberoEnv(task='libero_spatial', task_ids=[T], observation_height=64, observation_width=64); env = make_env(cfg, n_envs=1)['libero_spatial'][T]; w = env.envs[0]; R = w._env.env; R.horizon = 10 ** 8
 name, rn = R.obj_of_interest[:2]; C = MF.Contacts(R, name, rn); S = RV.Stay(R, w, name, rn, 20, 0.03, C); S.latch = False; noop = np.zeros(7); noop[6] = -1.0; N = 420; out = []; cur = None
 def step():
@@ -12,6 +13,7 @@ def step():
     R.sim.forward(); S.check()
 for d, p, f in P:
     for j, z in enumerate(f['snaps']):
+        if z['mot'][4] == 0 or (f['src'][:2] not in ('OU', 'TV') and z['kind'] != 'rel'): continue  # moving plate only; scripted: releases only
         R._e41 = None
         if cur != f['init']: S.reset(None); w.init_state_id = f['init']; env.reset(seed=[f['seed']]); cur = f['init']; C.build()
         m = z['mot']; g = RV.Stage(R, C, name, rn, m[4], m[5], m[6], np.random.RandomState(0)); q = z['qpos'].copy(); v = z['qvel'].copy(); rb = R.robots[0]

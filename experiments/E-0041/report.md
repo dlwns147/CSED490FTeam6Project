@@ -1,5 +1,70 @@
-status: done; g1, g2, g4 pass, g3 FAILED twice (16/20, then 17/20), so stopped as the brief says. The plate keeps moving with sound physics; the success check still accepts some unstable placements.
+status: done; g1, g2, g4 pass; g3 failed twice with pose checks, then **g3c (revision 1) passes with a 3 s window**. The family is usable for the next dynamic comparison, within the limits below.
 
+# Revision 1: stability is observed, not inferred (2026-12-18, exec_2)
+
+## Check in use (recv.Stay, runner flag `--stay 3`)
+After a release, the bowl must stay on the moving plate, touching neither hand nor table, for 3 s that contain one full reversal (+10 to -10 cm/s or back). The window runs on if the reversal comes later. A break restarts it. There is no tilt limit and no centre limit. Success time = start of the window. A window must start within the 60 s.
+
+## Gate g3c: pass
+Split (results/g3c_split.json) was written before any simulation: a scene is (task, init), half A if task + init is even. Truth: the arm is put at its home pose and the same physics runs on; stable = still on the plate and off the table 10 s after the check passed (20 s after the release if it never passed).
+
+349 releases from 40 scenes: 202 scripted, 147 by the policies in the g4 rerun. 155 were released >= 3 cm off centre; another 75 count as near misses only because they were tilted >= 5 degrees at that moment.
+
+| | half A, 177 releases, 6 unstable | half B, 172 releases, 18 unstable |
+|---|---|---|
+| W = 2 s | 98.3% agree, 3 falls accepted: fails | 98.8%, 2 falls |
+| **W = 3 s (chosen on A)** | **99.4%, 1 fall** | **99.4%, 1 fall: confirmed** |
+| W = 4 s | 100%, 0 falls | 100%, 0 falls |
+
+- **The 95% bar is weak here.** Most releases are stable, so accepting everything would already agree in 96.6% (A) and 89.5% (B). The useful numbers are the unstable releases: W = 3 rejects 22 of 24. No stable release was rejected at any W.
+- Releases within one episode are related. With only the first release of each episode: A 114/114, B 116/117.
+- The two accepted falls: a scripted drop 6.2 cm off centre that was in contact with another object all the time and left the plate 3.1 s after release, and a bowl of our head (task 9 init 33) 6.8 cm off centre that rocked for 4.4 s before falling.
+- W = 4 made no error on either half. The rule asks for the shortest W that passes, so 3 s is the registered choice; 4 s is the safer one.
+- "Stable" means 10 s. One bowl stood for 18 s and fell after another object touched it.
+- Left out, decided before the results: 8 releases of the first g3 drop set, thrown by the script's overlap with the rim. One of them is a disagreement below.
+- The continuation reproduces an uninterrupted run: bowl paths agree within 0.21 mm over up to 199 steps (2 trials; the constant gap is one 2 ms sampling step).
+
+## The 7 earlier disagreements: true outcome
+| case | reader said no because | true outcome | 3 s check |
+|---|---|---|---|
+| set 1 / 11, 19; set 2 / 00 (scripted, fingers left around the rim) | hand not clear | stable, 0.5-2.3 cm off centre | accepts |
+| set 2 / 13 (our head, task 7 init 33) | fingers in the bowl | stable, about 1 cm off | accepts |
+| set 1 / 13 | leans over the edge | stable at 19 degrees, 5.6 cm off | accepts |
+| set 1 / 14 | hangs over the edge | stable at about 20 degrees, 5.9 cm off | accepts |
+| set 2 / 14 | fell off | falls 1.85 s after release | rejects |
+
+So 6 of 7 were stable bowls that the reader rejected, and 1 was a real error of the old check. For the three scenes with fingers left around the rim, the truth run removes the arm, so it says nothing about a hand that stays there.
+
+## g4 again with this check
+The old traces stop at the old success, so the 80 episodes were rerun (run E-0041-g4c). They ran to W = 4; the shorter windows are read from the same runs. Range only, not a comparison.
+
+| solved of 20 | W = 2 | **W = 3** | W = 4 |
+|---|---|---|---|
+| our head, moving | 18 | **18** | 16 |
+| our head, speed 0 | 20 | **20** | 20 |
+| TurboVLA, moving | 14 | **12** | 11 |
+| TurboVLA, speed 0 | 18 | **18** | 16 |
+
+- g4 still passes. Of the 30 moving successes at W = 3, continued from the moment of success with the arm withdrawn, 1 fell within 10 s (the task 9 bowl above).
+- A longer window also measures whether the policy leaves the placed bowl alone. The policies do not know they are done and often reach for it again: the hand broke 155 windows over the 80 episodes, the table 16.
+- Our head's 18/20 at speed 10 cm/s is close to its ceiling, which leaves little room to show an improvement in success rate.
+
+## Task 5 (bowl on the ramekin), 0/4 moving before
+Not the plate's reach and not a collision. All 8 scripted hand placements in run 2 of g1 stayed on this task's plate, and our head brought the bowl to the plate in all 4 episodes.
+- **Our head: mostly the old check.** With the 3 s check it solves 3/4. It released 4.8, 2.7 and 6.1 cm from the centre along the motion, and check 2 rejected these bowls for their tilt although they stayed. The fourth (init 32) is a real miss: released 11 cm behind the plate, it ended on the table.
+- **TurboVLA: the policy, at the pick.** Still 0/4. It never lifts the bowl: in 3 episodes it lifts the ramekin under it, in 1 it closes next to the cookie box. Bowl and ramekin stand still at that time. The same errors occur at speed 0 (2 of 4). Why inits 31 and 32 work at speed 0 and not with a moving plate is not known. The plate does push objects in these episodes, but only ones TurboVLA had already moved (inferred from the order of events, not tested).
+
+## Limits that remain
+- Only the plate moves; the bowl is still until grasped. One axis, one speed, tasks 3 4 5 7 9 only, and few unused initial states.
+- 3 s accepts about 1 fall per half; both were more than 6 cm off centre.
+- The plate does not yield to the hand, and pushed objects can touch the bowl (in 29 of 349 continuations).
+
+## Files, runs, cleanup (exec_2)
+- code/: recv.py (Stay), scripted.py (--snaps), continue.py, g3c_scripted.sh, g3c_cont.sh, g3c.py, g4_jobs.py (4th argument), make_runner.py (--stay, --snaps). results/: g3c_split.json, g3c.json, g4_stay.json. Raw data: work dir out/g3c, out/g4c.
+- GPUs 1-3, about 1.5 GPU-hours (from wall time). Nothing committed, prereg.md untouched, E-0040 and E-0042 not touched. No process of mine is left.
+- The sections below are the report of exec_1. Where they call g3 open, or use check 1 or 2 for g4, this section replaces them.
+
+---
 # Report E-0041: a plate that keeps moving until success is judged
 
 ## Gates

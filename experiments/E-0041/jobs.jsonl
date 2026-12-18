@@ -15,3 +15,9 @@
 {"run_id": "E-0041-g4b", "event": "end", "end": 1797590065, "status": "EXIT 0, 20 of 20 jobs, 80 episodes, results/g4.json"}
 {"run_id": "E-0041-g3", "where": "gs09 dlimp", "gpu_ids": "2,3", "log": "/SSD/dl_imp_vla/work/E-0041/out/g3/*.log", "cmd": "code/g3_scenes.sh, first version (14 near misses, check 1)", "status": "running", "start": 1797589277, "note": "logged afterwards, start = first output file"}
 {"run_id": "E-0041-g3", "event": "end", "end": 1797589327, "status": "done, 14 scenes; results/g3_run1"}
+{"run_id": "E-0041-g3c-rel", "where": "gs09 dlimp", "gpu_ids": "1,2,3", "log": "/SSD/dl_imp_vla/work/E-0041/out/g3c_rel.log", "cmd": "code/g3c_scripted.sh (scripted releases with saved states)", "status": "running", "start": 1797590555}
+{"run_id": "E-0041-g3c-rel", "event": "end", "end": 1797590878, "status": "EXIT 30 of 30"}
+{"run_id": "E-0041-g4c", "where": "gs09 dlimp", "gpus": 3, "gpu_ids": "1,2,3", "log": "/SSD/dl_imp_vla/work/E-0041/out/g4c.log", "cmd": "code/g4.sh g4c: the same 80 episodes with the stay check (W = 4; W = 2, 3 read from the same run), states saved at releases", "status": "running", "start": 1797590886}
+{"run_id": "E-0041-g4c", "event": "end", "end": 1797591298, "status": "EXIT 0, 20 of 20 jobs, 80 episodes"}
+{"run_id": "E-0041-g3c-cont", "where": "gs09 dlimp", "gpu_ids": "1,2,3", "log": "/SSD/dl_imp_vla/work/E-0041/out/g3c/cont/*.log", "cmd": "code/g3c_cont.sh (all saved states, 21 s of simulation each, arm withdrawn)", "status": "running", "start": 1797591307}
+{"run_id": "E-0041-g3c-cont", "event": "end", "end": 1797592179, "status": "EXIT 10 of 10; restarted once (skips speed-0 states, 10 processes); results/g3c.json"}
