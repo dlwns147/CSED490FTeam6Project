@@ -71,3 +71,7 @@ experiments/E-0043/results/raw/
 # audit packets: copies of results/ and code/ (the answer audit_N.md is kept)
 experiments/*/calls/audit_*/
 process/site_tmp/
+scripts/plan.py
+scripts/directives.py
+scripts/session_check.py
+experiments/*/results/probes/**/frames/
