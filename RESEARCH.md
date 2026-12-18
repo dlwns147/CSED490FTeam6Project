@@ -4,13 +4,13 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 
 ## Now
 - Goal status: no deliverable met. D1 (harder benchmark, board): not met; LIBERO-Plus LIBERO-10 board 66/105 vs pi0.5 85/105 sim; 210-cell panel 187/210 vs 172/210 for the predecessor (E-0029). D2 (dynamic vs TurboVLA / pi0.5, board): not met. D3 (novel idea): none adopted. Cycles completed: 0. Closed without meeting the goal: D1 1, D2 0 since the strategy review (D-PI-261218-D2).
-- Cycle D1: theory: the LIBERO-10 head loses success when the camera moves (E-0042: 30 -> 87% with the clean view, descriptive; p1, unaudited: +50.0 [+23.3, +73.3] without the instruction tag); why is open -> method: none (contribution: none; nearest existing: arXiv:2608.06965, 2611.24455, baselines) -> baseline t2_l10_dagger3bcall -> prediction: p2 brief -> missing link: the cause, then a design. Budget 8 GPU-h, about 2.6 spent.
+- Cycle D1: theory: the LIBERO-10 head loses success when the camera moves; the frozen features hold enough (E-0042 p4, unaudited, one seed, 60 development units: plain training on paired camera views 33 -> 65%, +26.9 pp [+8.0, +46.5]; agreement term +3.6 [-4.3, +15.0]; no gain on 3 tasks without training states) -> method: none (both arms existing: arXiv:2608.06965, 2611.24455; STAR 2612.23995 to compare) -> baseline now: the plain paired-view head -> missing link: what is left to explain, all families on untouched cells. Budget 8 GPU-h, about 6.4 spent.
 - Cycle D2: theory "the pause costs moving grasps" refuted (E-0039); the board matches sim for our head (E-0040) -> method: head in use (contribution: none, a system comparison) -> baseline TurboVLA at Pi timing -> prediction: E-0043 prereg -> missing link: test. Budget 20 GPU-h, then 8 board-h.
 - Method in use: t2_ours_para_t on BCall's 9.5M int8 Hailo-8L encoder.
 - Math target: none.
 - Reply owed: the user decides the machine-level install, Q-003, Q-008.
-- Running: (a) E-0043 stage S, launched 00:57 (launch_4 passed; gs09 GPUs 1-3; 1200 episodes, eta 01:30-01:45) -> EXIT 0: `bash experiments/E-0043/code/finalize.sh full` in dlimp, copy results here, score, Codex audit and reading; no pull on gs09 (local copies there). (b) E-0042 exec_p4 (gs09 GPUs 4-7, <= 8 GPU-h; rendering, then training): paired camera views, agreement vs plain -> p4.md -> Codex reading: agreement better -> untouched simulation comparison; both equal -> plain is the baseline; neither -> stop head-only work, restore the picture.
-- Next: as above; the board comparison once at the end (D-022). D1's missing piece is still a contribution: both p4 arms are published methods (D-PI-261218-D1cam2).
+- Running: (a) E-0043 stage S: 238 of 240 jobs done, 2 ran out of GPU memory at model load and run again since 01:40 (same code, done jobs kept), then the 10 s continuations -> EXIT 0: `bash experiments/E-0043/code/finalize.sh full` in dlimp, copy results here, score, Codex audit and reading; no pull on gs09 (local copies there). (b) Codex reads E-0042 p4 (process/readings/E-0042-p4/reading.md; the PI's own, written first: pi.md) -> compare branch by branch, then the D1 step.
+- Next: as above; the board comparison once at the end (D-022). D1's missing piece is still a contribution.
 - Ruled out: the pause as the cause (E-0039); more of E-0032's labels; belts that drive a grasped bowl (E-0038).
 - Armed wait: watch.py; hourly job.
 - Open decisions: Q-002, Q-003, Q-004, Q-008.
@@ -29,7 +29,7 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 ## Queue
 - R (first reader done 2026-12-18: scouts/frontier-261218/pi_class.md; second blind reader and merge into process/frontier.md after E-0042's result): G-9 (user 12-13 06:20, refines G-8) frontier refresh with a dedicated Pi-class section (edge CPU/NPU small policies: best methods, numbers at matched device cost, limits, what none does) -> theses re-checked -> research batch from its rows. [01:15: both readers merged into process/frontier.md (Goal P refresh); next: theses re-checked against it and the batch areas, as a Direction with Codex, after the E-0043 and E-0042 p4 results. STAR (arXiv:2612.23995) is a new required baseline for D1.]
 (best first; preregs exist and are locked unless noted)
-0. E-0043 stage S, E-0042 p4 (both running).
+0. E-0043 stage S (running), the D1 step after p4 (reading running).
 - Storage: /data-store1 user quota 1804 of 2000 GB. Measured 12-18 23:45: this project's largest folders sum to about 75 GB (ckpt 15, huggingface 14, dfc3 13, image 8, es 7.5, dfc4 7), so most of the use is outside it: the user decides. process/site_cleanup.sh stays off: renumbered login2 experiments keep their old names on disk (E-0038 there = E-0048 here).
 2. E-0025 HOLD: 3 Pi repeats, Language-minus-Robot-init 0/+1/+4 (mean +1.67 [-3.50, 6.84]); Robot-init flips more (10-17% vs 3-10%).
 

@@ -1,0 +1,86 @@
+units per head {'incumbent': 120, 'plain': 120, 'agree': 120}
+LEVELS (first-close-holds / success / no-close / mean closes / capped)
+LVL incumbent|PP|all 60 0.367 0.333 0.283 1.933 0.667
+LVL incumbent|PP|seen 30 0.433 0.300 0.233 1.967 0.700
+LVL incumbent|PP|new 30 0.300 0.367 0.333 1.900 0.633
+LVL incumbent|PP|trained_tasks 44 0.227 0.295 0.386 2.000 0.705
+LVL incumbent|PP|untrained_tasks 16 0.750 0.438 0.000 1.750 0.562
+LVL incumbent|PP|hold_visible_tasks 40 0.475 0.250 0.175 1.875 0.750
+LVL incumbent|CC|all 60 0.667 0.850 0.317 1.100 0.150
+LVL incumbent|CC|seen 30 0.733 0.867 0.267 1.167 0.133
+LVL incumbent|CC|new 30 0.600 0.833 0.367 1.033 0.167
+LVL incumbent|CC|trained_tasks 44 0.545 0.886 0.432 1.136 0.114
+LVL incumbent|CC|untrained_tasks 16 1.000 0.750 0.000 1.000 0.250
+LVL incumbent|CC|hold_visible_tasks 40 0.975 0.775 0.000 1.625 0.225
+LVL plain|PP|all 60 0.500 0.650 0.250 1.500 0.350
+LVL plain|PP|seen 30 0.633 0.633 0.233 1.500 0.367
+LVL plain|PP|new 30 0.367 0.667 0.267 1.500 0.333
+LVL plain|PP|trained_tasks 44 0.432 0.727 0.295 1.636 0.273
+LVL plain|PP|untrained_tasks 16 0.688 0.438 0.125 1.125 0.562
+LVL plain|PP|hold_visible_tasks 40 0.725 0.575 0.100 1.800 0.425
+LVL plain|CC|all 60 0.617 0.800 0.317 0.867 0.200
+LVL plain|CC|seen 30 0.700 0.800 0.267 0.800 0.200
+LVL plain|CC|new 30 0.533 0.800 0.367 0.933 0.200
+LVL plain|CC|trained_tasks 44 0.500 0.909 0.409 0.818 0.091
+LVL plain|CC|untrained_tasks 16 0.938 0.500 0.062 1.000 0.500
+LVL plain|CC|hold_visible_tasks 40 0.925 0.725 0.050 1.175 0.275
+LVL agree|PP|all 60 0.533 0.667 0.233 1.267 0.350
+LVL agree|PP|seen 30 0.633 0.600 0.167 1.367 0.433
+LVL agree|PP|new 30 0.433 0.733 0.300 1.167 0.267
+LVL agree|PP|trained_tasks 44 0.455 0.750 0.273 1.318 0.273
+LVL agree|PP|untrained_tasks 16 0.750 0.438 0.125 1.125 0.562
+LVL agree|PP|hold_visible_tasks 40 0.775 0.650 0.050 1.575 0.350
+LVL agree|CC|all 60 0.633 0.867 0.267 1.033 0.150
+LVL agree|CC|seen 30 0.733 0.867 0.267 1.033 0.133
+LVL agree|CC|new 30 0.533 0.867 0.267 1.033 0.167
+LVL agree|CC|trained_tasks 44 0.545 0.955 0.364 0.977 0.068
+LVL agree|CC|untrained_tasks 16 0.875 0.625 0.000 1.188 0.375
+LVL agree|CC|hold_visible_tasks 40 0.925 0.800 0.000 1.425 0.200
+CON moved|first_close_holds|agree - plain|all n 60 tasks 10 +0.037 [+0.000, +0.100] pooled +0.033
+CON moved|first_close_holds|agree - plain|seen n 30 tasks 8 +0.010 [-0.062, +0.094] pooled +0.000
+CON moved|first_close_holds|agree - plain|new n 30 tasks 10 +0.062 [+0.000, +0.163] pooled +0.067
+CON moved|first_close_holds|agree - plain|trained_tasks n 44 tasks 7 +0.018 [+0.000, +0.054] pooled +0.023
+CON moved|first_close_holds|agree - plain|untrained_tasks n 16 tasks 3 +0.083 [+0.000, +0.250] pooled +0.062
+CON moved|first_close_holds|agree - plain|hold_visible_tasks n 40 tasks 8 +0.047 [+0.000, +0.109] pooled +0.050
+CON moved|first_close_holds|plain - incumbent|all n 60 tasks 10 +0.123 [-0.048, +0.321] pooled +0.133
+CON moved|first_close_holds|plain - incumbent|seen n 30 tasks 8 +0.156 [-0.125, +0.406] pooled +0.200
+CON moved|first_close_holds|plain - incumbent|new n 30 tasks 10 +0.100 [-0.050, +0.300] pooled +0.067
+CON moved|first_close_holds|plain - incumbent|trained_tasks n 44 tasks 7 +0.212 [+0.000, +0.452] pooled +0.205
+CON moved|first_close_holds|plain - incumbent|untrained_tasks n 16 tasks 3 -0.083 [-0.250, +0.000] pooled -0.062
+CON moved|first_close_holds|plain - incumbent|hold_visible_tasks n 40 tasks 8 +0.172 [-0.031, +0.401] pooled +0.250
+CON moved|first_close_holds|agree - incumbent|all n 60 tasks 10 +0.161 [-0.023, +0.369] pooled +0.167
+CON moved|first_close_holds|agree - incumbent|seen n 30 tasks 8 +0.167 [-0.115, +0.469] pooled +0.200
+CON moved|first_close_holds|agree - incumbent|new n 30 tasks 10 +0.163 [+0.000, +0.350] pooled +0.133
+CON moved|first_close_holds|agree - incumbent|trained_tasks n 44 tasks 7 +0.230 [+0.000, +0.488] pooled +0.227
+CON moved|first_close_holds|agree - incumbent|untrained_tasks n 16 tasks 3 +0.000 [-0.250, +0.250] pooled +0.000
+CON moved|first_close_holds|agree - incumbent|hold_visible_tasks n 40 tasks 8 +0.219 [+0.000, +0.458] pooled +0.300
+CON nominal|first_close_holds|agree - plain|all n 60 tasks 10 -0.005 [-0.068, +0.045] pooled +0.017
+CON nominal|first_close_holds|agree - plain|seen n 30 tasks 8 +0.062 [+0.000, +0.188] pooled +0.033
+CON nominal|first_close_holds|agree - plain|new n 30 tasks 10 -0.062 [-0.287, +0.087] pooled +0.000
+CON nominal|first_close_holds|agree - plain|trained_tasks n 44 tasks 7 +0.028 [+0.000, +0.064] pooled +0.045
+CON nominal|first_close_holds|agree - plain|untrained_tasks n 16 tasks 3 -0.083 [-0.250, +0.000] pooled -0.062
+CON nominal|first_close_holds|agree - plain|hold_visible_tasks n 40 tasks 8 -0.016 [-0.094, +0.047] pooled +0.000
+CON nominal|first_close_holds|plain - incumbent|all n 60 tasks 10 -0.054 [-0.113, +0.000] pooled -0.050
+CON nominal|first_close_holds|plain - incumbent|seen n 30 tasks 8 -0.062 [-0.188, +0.000] pooled -0.033
+CON nominal|first_close_holds|plain - incumbent|new n 30 tasks 10 -0.050 [-0.125, +0.000] pooled -0.067
+CON nominal|first_close_holds|plain - incumbent|trained_tasks n 44 tasks 7 -0.042 [-0.095, +0.000] pooled -0.045
+CON nominal|first_close_holds|plain - incumbent|untrained_tasks n 16 tasks 3 -0.083 [-0.250, +0.000] pooled -0.062
+CON nominal|first_close_holds|plain - incumbent|hold_visible_tasks n 40 tasks 8 -0.047 [-0.109, +0.000] pooled -0.050
+CON nominal|first_close_holds|agree - incumbent|all n 60 tasks 10 -0.060 [-0.167, +0.014] pooled -0.033
+CON nominal|first_close_holds|agree - incumbent|seen n 30 tasks 8 +0.000 [+0.000, +0.000] pooled +0.000
+CON nominal|first_close_holds|agree - incumbent|new n 30 tasks 10 -0.113 [-0.325, +0.025] pooled -0.067
+CON nominal|first_close_holds|agree - incumbent|trained_tasks n 44 tasks 7 -0.014 [-0.071, +0.031] pooled +0.000
+CON nominal|first_close_holds|agree - incumbent|untrained_tasks n 16 tasks 3 -0.167 [-0.500, +0.000] pooled -0.125
+CON nominal|first_close_holds|agree - incumbent|hold_visible_tasks n 40 tasks 8 -0.062 [-0.188, +0.000] pooled -0.050
+CON moved|ok|agree - plain|all n 60 +0.036 [-0.043, +0.150]
+CON moved|ok|agree - plain|hold_visible_tasks n 40 +0.062 [+0.000, +0.188]
+CON moved|ok|plain - incumbent|all n 60 +0.269 [+0.080, +0.461]
+CON moved|ok|plain - incumbent|hold_visible_tasks n 40 +0.271 [+0.042, +0.510]
+CON moved|ok|agree - incumbent|all n 60 +0.305 [+0.089, +0.526]
+CON moved|ok|agree - incumbent|hold_visible_tasks n 40 +0.333 [+0.062, +0.604]
+CON nominal|ok|agree - plain|all n 60 +0.071 [+0.017, +0.129]
+CON nominal|ok|agree - plain|hold_visible_tasks n 40 +0.068 [+0.016, +0.135]
+CON nominal|ok|plain - incumbent|all n 60 -0.013 [-0.146, +0.133]
+CON nominal|ok|plain - incumbent|hold_visible_tasks n 40 +0.005 [-0.156, +0.182]
+CON nominal|ok|agree - incumbent|all n 60 +0.058 [-0.050, +0.183]
+CON nominal|ok|agree - incumbent|hold_visible_tasks n 40 +0.073 [-0.062, +0.229]

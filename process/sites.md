@@ -12,6 +12,7 @@ other files. Public repository: no addresses, user names, ports or keys here (ss
   RTX3090 and RTXA5000 (24 GB; D-014), image /data-store1/leesangjun/dl_imp_vla/img/actquant_261212.sif (Singularity). Never another
   GPU or partition.
 - CPU partition cpu-max10 (qos nogpu) is allowed for file copies only (D-026).
+- CPU jobs: gs09 container `dlimp` (64 cores) for analyses, tests and builds; `sbatch -p cpu-max10 -q nogpu -c 8 --mem 16G -t 30 <script>` only for file copies until the user widens D-026.
 - Shared queue: RTX3090 + RTXA5000 together at most 4 GPUs of this project queued or running at once (D-013, D-014; jobs named `pi_*`; submit with `-p RTX3090,RTXA5000`)
 - Board: Pi 5 + Hailo-8L, reachable from this node, gs09 and Slurm RTX3090 nodes (checked 2026-12-12); access
   values in the untracked pi.env of each checkout; one board job at a time (D-006).
