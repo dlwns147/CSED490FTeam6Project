@@ -37,7 +37,7 @@ rep(o,"""        vcur=0.0
             else:
                 MGL[0]=True if _f['grasp2'] else (MGL[0] and (_f['lf'] or _f['rf']))  # grasp latch: set by a two-finger contact, held while either finger still touches the bowl
                 _ok_on=_f['bt'] if A.m2_on=='table' else True; _up=_bz-MSUC.z0>=A.m_lift; _drv=_ok_on and not MGL[0] and not _up
-                MEV['n_susp_g2']+=int(MGL[0]); MEV['n_susp_up']+=int(_up); MEV['n_susp_tab']+=int(not _ok_on); vcur=MB.step(_drv); MEV['n_drive']+=int(_drv)
+                MEV['n_susp_g2']+=int(MGL[0]); MEV['n_susp_up']+=int(_up); MEV['n_susp_tab']+=int(not _ok_on); vcur=MB.step(_drv,grasped=MGL[0]); MEV['n_drive']+=int(_drv)
             if _f['bg'] and MEV['c_gt'] is None: MEV['c_gt']=t
             if _f['bp'] and MEV['c_bp'] is None: MEV['c_bp']=t
             if _f['pg'] and MEV['c_gp'] is None: MEV['c_gp']=t
@@ -58,10 +58,13 @@ rep(o,"""        vcur=0.0
         if v>0 and not held:""")
 o="    if A.trace: rows[-1]['fin_all']="
 rep(o,"""    if MFAM:
-        MEV.pop('_bp',None); rows[-1]['m']=dict(fam=MFAM,v=MV,rng=list(MRNG),ev=MEV,nrev=MB.nrev,arr=[[int(a_),int(b_)] for a_,b_ in E33['arr']],
+        MEV.pop('_bp',None); MEV['v_removed']=MB.vrm; rows[-1]['m']=dict(fam=MFAM,v=MV,rng=list(MRNG),ev=MEV,nrev=MB.nrev,arr=[[int(a_),int(b_)] for a_,b_ in E33['arr']],
             suc=dict(t_ok=MSUC.t_ok,lifted=MSUC.lifted,t_lifted=MSUC.t_lifted,t_goal=MSUC.t_goal,n_goal=MSUC.n_goal,n_goal_held=MSUC.n_goal_held,n_rest=MSUC.n_rest,run_end=MSUC.run),
             hold=(MHT if A.m_test=='hold24' else None),
             mtr_cols='t,tx,ty,tz,tqw,tqx,tqy,tqz,rx,ry,rz,rqw,rqx,rqy,rqz,ex,ey,ez,exmat(9),grip,v_tgt_cmd,v_rec_cmd,c_bowl_grip,c_bowl_lfinger,c_bowl_rfinger,c_bowl_plate,c_bowl_table,c_plate_grip,c_plate_other,rest_run,lifted')
         if A.mtrace: rows[-1]['mtr']=MTR
 """+o)
+o="rate=float(np.mean([r['ok'] for r in rows]))),open(A.out,'w')); print("
+rep(o,o.replace("open(A.out,'w')","_fo").replace("print(","_fo.close(); os.replace(A.out+'.tmp',A.out); print("))  # atomic output
+rep("json.dump(dict(prof=PROF,","import subprocess as _sp; _gc=_sp.run(['bash',os.path.join(os.path.dirname(os.path.abspath(__file__)),'gpu_ok.sh'),os.environ.get('E38_GL','0')]).returncode  # E-0038: no output if the GPU is gone (episodes after the loss are not failures)\nif _gc: print('GPU_LOST: output not written',flush=True); os._exit(75)\n_fo=open(A.out+'.tmp','w'); json.dump(dict(prof=PROF,")
 open('experiments/E-0038/code/rt_eval_e38.py','w').write(src); print('ok')

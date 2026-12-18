@@ -81,10 +81,12 @@ class Belt:
 
     def __init__(s, R, qa, va, axis, v_cms, lo, hi, tau, dt, rng, carriage=False, bid=None):
         s.R, s.qa, s.va, s.axis, s.v, s.lo, s.hi, s.tau, s.dt, s.rng, s.car = R, qa, va, axis, v_cms / 100.0, lo, hi, tau, dt, rng, carriage
-        s.sign = int(rng.choice([-1, 1])); s.off = 0.0; s.nrev = 0; s.q0 = R.sim.data.qpos[qa:qa + 7].copy(); s.bid = bid
+        s.sign = int(rng.choice([-1, 1])); s.off = 0.0; s.nrev = 0; s.q0 = R.sim.data.qpos[qa:qa + 7].copy(); s.bid = bid; s.vlast = 0.0; s.vrm = []
 
-    def step(s, drive=True):
-        """Advance one env step; returns the commanded velocity (m/s), 0 when not driven."""
+    def step(s, drive=True, grasped=False):
+        """Advance one env step; returns the commanded velocity (m/s), 0 when not driven.
+        M2: at the step where the grasp latch stops a belt that drove in the previous step, what is left of the belt-imposed velocity is
+        removed from the bowl (only the part along the last belt direction, at most the belt speed; once per stop; logged in s.vrm)."""
         if s.rng.rand() < s.dt / s.tau: s.sign = -s.sign; s.nrev += 1  # reversal draw every step (driven or not), so the stream stays aligned
         d = s.R.sim.data
         ds = s.v * s.dt * s.sign if (drive and s.v > 0) else 0.0
@@ -94,8 +96,11 @@ class Belt:
             q = s.q0.copy(); q[s.axis] += s.off; d.qpos[s.qa:s.qa + 7] = q; d.qvel[s.va:s.va + 6] = 0; d.qvel[s.va + s.axis] = ds / s.dt
             d.xfrc_applied[s.bid, :] = 0; d.xfrc_applied[s.bid, 2] = float(s.R.sim.model.body_mass[s.bid]) * 9.81  # gravity compensation
             s.off += ds; s.R.sim.forward(); return ds / s.dt
-        if not ds: return 0.0
-        s.off += ds; d.qpos[s.qa + s.axis] += ds; d.qvel[s.va + s.axis] = ds / s.dt; s.R.sim.forward()
+        if not ds:
+            if grasped and s.vlast:
+                vy = float(d.qvel[s.va + s.axis]); sg = np.sign(s.vlast); cut = min(max(vy * sg, 0.0), abs(s.vlast)); d.qvel[s.va + s.axis] = vy - sg * cut; s.R.sim.forward(); s.vrm.append(round(cut, 4))
+            s.vlast = 0.0; return 0.0
+        s.vlast = ds / s.dt; s.off += ds; d.qpos[s.qa + s.axis] += ds; d.qvel[s.va + s.axis] = ds / s.dt; s.R.sim.forward()
         return ds / s.dt
 
 

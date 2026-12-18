@@ -40,10 +40,19 @@ for fam, pre in (('M1', 'a_M1'), ('M2', 'a_M2')):
         median_speed_cms=float(100 * np.median(speeds)) if speeds else None, p10_speed_cms=float(100 * np.percentile(speeds, 10)) if speeds else None,
         m2_driven_frac_after_contact=(expo[0] / expo[1]) if expo[1] else None, success=float(np.mean([r['ok'] for r in R])) if R else None)
     res['a_' + fam]['pass'] = all(x is None or x >= 0.95 for x in (res['a_' + fam]['frac_moving_after_contact'], res['a_' + fam]['frac_moving_after_release']))
+# M2 exposure before the grasp, per task: steps before the first two-finger contact (or the episode end) in which the bowl moved > 0.5 cm/s
+pg = {}
+for r in load('a_M2'):
+    tr = r['mtr']; n = next((i for i, x in enumerate(tr) if x[31] and x[32]), len(tr) - 1); p = pg.setdefault(r['task'], dict(eps=0, steps=0, moved=0, driven=0, on_table=0, eps_driven=0, eps_grasp=0, oth_moved_1cm=0)); p['eps'] += 1; p['eps_grasp'] += int(n < len(tr) - 1)
+    p['oth_moved_1cm'] += int(max(list((r['m']['ev'].get('oth_disp') or {}).values()) or [0]) > 0.01)
+    dr = 0
+    for i in range(min(n, len(tr) - 1)):
+        a, b = tr[i], tr[i + 1]; p['steps'] += 1; p['moved'] += int(np.hypot(b[1] - a[1], b[2] - a[2]) / DT > V0); p['on_table'] += a[34]; dr += int(a[28] != 0)
+    p['driven'] += dr; p['eps_driven'] += int(dr > 0)
+res['m2_pregrasp'] = {t: dict(p, share_moved=p['moved'] / max(p['steps'], 1), share_driven=p['driven'] / max(p['steps'], 1)) for t, p in sorted(pg.items())}
 # (b) v = 0 known answer vs plain static LIBERO (same seeds)
-st = {(r['task'], r['ep']): r['ok'] for r in load('b_static')}
-for fam, pre in (('M1', 'b_M1s0'), ('M2', 'b_M2s0')):
-    R = load(pre); keys = [(r['task'], r['ep']) for r in R if (r['task'], r['ep']) in st]
+for fam, pre, sp_ in (('M1', 'b_M1s0', 'b_static'), ('M2', 'b_M2s0', 'b_staticM2')):
+    R = load(pre); st = {(r['task'], r['ep']): r['ok'] for r in load(sp_)}; keys = [(r['task'], r['ep']) for r in R if (r['task'], r['ep']) in st]
     s0 = float(np.mean([r['ok'] for r in R if (r['task'], r['ep']) in st])) if keys else None; s = float(np.mean([st[k] for k in keys])) if keys else None
     both = sum(1 for r in R if (r['task'], r['ep']) in st and r['ok'] and st[(r['task'], r['ep'])]); only_s = sum(1 for r in R if (r['task'], r['ep']) in st and not r['ok'] and st[(r['task'], r['ep'])]); only_m = sum(1 for r in R if (r['task'], r['ep']) in st and r['ok'] and not st[(r['task'], r['ep'])])
     res['b_' + fam] = dict(n=len(keys), success_v0=s0, success_static=s, diff_pp=None if s is None else 100 * (s0 - s), pass_=None if s is None else abs(s0 - s) <= 0.10, both=both, static_only=only_s, v0_only=only_m,
@@ -67,5 +76,6 @@ def hold(prefix):
         n_steps_belt_drove=sum(x[-1] for x in info if x[2] is not None), per_ep=info,
         cols='task, ep, max offset change cm (from hold start), same from hold step 5 (after the fingers settle), steps with two-finger contact, hold steps, steps the belt drove')
 res['d'] = hold('d_M2hold'); res['d0_static'] = hold('d_M2hold0')
-res['d']['pass'] = bool(res['d']['n_holds']) and res['d']['n_steps_belt_drove'] == 0 and res['d']['n_over_1cm'] <= res['d0_static']['n_over_1cm']
+res['d']['pass'] = bool(res['d']['n_holds']) and res['d']['n_over_1cm'] == 0  # prereg criterion: offset change < 1 cm in every hold
+res['d0_static']['under_1cm_too'] = res['d0_static']['n_over_1cm'] == 0
 json.dump(res, open(sys.argv[2], 'w'), indent=1); print(json.dumps({k: {kk: vv for kk, vv in v.items() if kk not in ('per_ep', 'static_only_eps')} for k, v in res.items()}, indent=1))
