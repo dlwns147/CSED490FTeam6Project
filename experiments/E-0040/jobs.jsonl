@@ -10,3 +10,4 @@
 {"run_id": "E-0040-dry-1797586752", "event": "end", "end": 1797586791, "status": "EXIT 0"}
 {"run_id": "E-0040-full-1797587387", "where": "gs09 dlimp + pi5-hailo8l", "gpus": 1, "log": "/SSD/dl_imp_vla/work/E-0040/out/full.log", "cmd": "code/launch.sh full  (code_rev d6942b05e7daec3e)", "status": "running", "start": 1797587387}
 {"run_id": "E-0040-full-1797587387", "event": "eta", "eta": "2026-12-18T11:00"}
+{"run_id": "E-0040-full-1797587387", "event": "end", "end": 1797591263, "status": "EXIT 0"}
