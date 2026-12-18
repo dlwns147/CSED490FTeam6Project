@@ -45,7 +45,7 @@ This follows the rule, but 22 against 20 does not show that the released checkpo
 gs09, 3 GPUs, 21 clients: **about 30-50 min, 1.5-2.5 GPU-h** (budget 20). Slurm, 4 GPUs with 8 CPUs each: about the same; 1 GPU: about 2-3 h. Extrapolated from the pilot and dry2 (30-90 s start per job, 6-20 s per episode); nothing has been timed on Slurm.
 
 # Must decide before the lock
-1. TV's delay is the BC checkpoint's Pi time, but the arm runs the released checkpoint. Accept for stage S (same architecture), or time the released one on the Pi first. Stage B needs its timing and parity in any case.
+1. (settled by p2) TV now draws from the released checkpoint's own Pi times (results/tv_pi_ms_rel.json: median 1191.9 ms, 90.6 % at 24 steps, 9.4 % at 25; parity 61 decisions, 1.5e-06, 0 of 732 gripper signs). The text above this line about BC's time describes BC; TVX keeps BC's file.
 2. PI0 delay: constant 3 steps (120.7 ms, sd 0.5, E-0033, rounded up like the other arms). E-0038 mixed 2 and 3 steps.
 3. Sanity "5 plain Spatial episodes per board arm succeed" was not run. The nearest evidence is dry2 at speed 0, 4/4 for OURS and TV, with the 3 s check and not the plain one. Run it or drop it for stage S.
 4. Readings used: speed-0 units are inits 10-14; an episode ends at 1200 steps unless a 3 s window is running; pilot inits avoid 31-34, whose results are known.
@@ -76,3 +76,9 @@ To state in any result: our head was trained on moving bowls; BC on pi0.5 rollou
 - Pi: my servers are stopped and the folder ~/llm_cost/e43 is gone (checked again at the end): idle, 3199 MB free as before. Nothing was installed. The Hailo library's own logs in the home folder were written to and left, because I did not create them. The flag 0x80000 (soft temperature limit occurred) stays until a reboot.
 - gs09: none of my processes is left, GPUs 1-3 are free, test folders are deleted. Kept in `$W`: clear, gate, g3c, pilot, dry, dry2, boardlogs, srv.
 - jobs.jsonl: every run has an end line. No access value was found in my files (address, user, port, key name searched).
+
+# p2 (2026-12-18): released checkpoint on the Pi, delay files, verdict rule, smoke
+See results/probes/p2.md. Code hash bba7de7fed095e8b37d6827c9955edb4a0f05d5d01579ab22406de8e79bf4f55 (login node and gs09 checkout). Smoke: results/smoke/smoke.md, manifest.md. Tests: results/test_analyze_S.txt, _B.txt (ALL PASS, incl. review_2's counterexample -> OPEN). prereg.md still says "BC timing", "same draws" and the old cause wording: not edited here.
+
+# Calls
+- 2026-12-18 p2: timed the released checkpoint on the Pi (20 min, parity 61 decisions), built results/tv_pi_ms_rel.json; TV / TVX use their own delay files (make_runner.py, rt_eval_e43.py, gen_jobs.py, launch.sh); analyze.py ordered verdict on both panels, cause sentence removed; test_analyze.py extended; smoke dry4 + smoke.md / manifest.md. Changed: code/{analyze,gen_jobs,launch,make_runner,rt_eval_e43,test_analyze}.py|sh, new code/{smoke.sh,smoke_report.py,build_tv_ms_rel.py,gx.sh}; results/{tv_pi_ms_rel,tv_board_rel,tv_rel_vs_bc}.json, boardlogs_tv_rel/, smoke/, dry4/, test_analyze_*.txt, probes/p2.md; jobs.jsonl.

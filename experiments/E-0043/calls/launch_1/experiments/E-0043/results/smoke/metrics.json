@@ -1,0 +1,13 @@
+{
+ "stage": "S",
+ "verdict": "SIM-WIN",
+ "rule_win": 1,
+ "rule_loss": 0,
+ "panel_verdicts": {
+  "full": "WIN",
+  "without_task5": null
+ },
+ "episodes": 48,
+ "wall_s": 244,
+ "code_sha256": "bba7de7fed095e8b37d6827c9955edb4a0f05d5d01579ab22406de8e79bf4f55"
+}

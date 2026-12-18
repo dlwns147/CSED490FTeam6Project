@@ -9,8 +9,8 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 - Method in use: t2_ours_para_t on BCall's 9.5M int8 Hailo-8L encoder.
 - Math target: none.
 - Reply owed: the user decides the machine-level install, Q-003, Q-008.
-- Running (2 calls): (a) E-0043 exec_p2: Pi timing done, smoke done, report pending -> results/probes/p2.md -> prereg revision 4 (only what review_2 asked), fix check, lock, launch check, stage S on gs09. Round cap reached: a new design change needs a new E. (b) Codex reading of E-0042 p3: process/readings/E-0042-p3/reading.md -> D1's next step.
-- Next: as above; the board comparison once at the end (D-022). reading E-0042-p3 (PI, before Codex's): shows that a camera component shared across tasks cannot be subtracted (low-rank minus shuffled +0.016 [-0.076, +0.094] of the gap, 8 tasks, unaudited); it does NOT show that the information is lost, nor that training on paired views fails. Only 9 of 30 first decisions differ beyond noise while success falls 87 -> 30%, so the loss may build up over the episode / next: test whether target position is still readable from moved-view features before choosing head-side or encoder-side.
+- Running: (a) E-0043 prereg revision 4: fixcheck_1 + launch_1 (Codex) -> both ok: add Fix-checked line, lock, `bash experiments/E-0043/code/launch.sh` for stage S on gs09 GPUs 1-3 (30-50 min); not ok: fix once, recheck. (b) E-0042 exec_p4 (gs09 GPUs 4-7, <= 8 GPU-h; waits for a call slot): head trained on paired camera views, agreement term vs plain -> p4.md -> Codex reading: agreement better -> untouched simulation comparison; both equal -> plain augmentation is the baseline; neither -> head-only work stops, restore the picture.
+- Next: as above; the board comparison once at the end (D-022). D1's missing piece is still a contribution: both p4 arms are published methods (D-PI-261218-D1cam2).
 - Ruled out: the pause as the cause (E-0039); more of E-0032's labels; belts that drive a grasped bowl (E-0038).
 - Armed wait: watch.py on gsai-login-2; hourly job.
 - Open decisions: Q-002, Q-003, Q-004, Q-008.
