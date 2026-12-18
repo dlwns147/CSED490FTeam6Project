@@ -4,3 +4,9 @@ host n49 job 1834612 restart 0 gpus 0 start 2026-12-18T22:05:25+09:00
 plan: E-0043 sl1 job 1834612 node n49 gpus 0 (RTX 3090, 1 visible) cpus 8 mem 65536 MB clients/gpu 6
 3 jobs 6 episodes -> /SSD/dl_imp_vla/work/E-0043/out/sl1.jobs
 start E-0043-sl1: 0 of 3 jobs present, log /SSD/dl_imp_vla/work/E-0043/out/sl1.log
+STAGE cont 2 of 2 wall 26 s
+stopped
+EXIT 0 1797599740
+EXIT 0: 3 of 3 jobs
+end 2026-12-18T22:15:42+09:00
+EXIT 0 1797599742

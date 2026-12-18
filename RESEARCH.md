@@ -9,15 +9,15 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 - Method in use: t2_ours_para_t on BCall's 9.5M int8 Hailo-8L encoder.
 - Math target: none.
 - Reply owed: the user decides the machine-level install, Q-003, Q-008.
-- Running: Slurm smokes, 1 GPU each: 1834611 pi_E-0042-sl1, 1834612 pi_E-0043-sl1 (cluster/README.md steps 5-6; assets copied, 16 files). Each ends -> compare with the gs09 episode lengths / outcomes; same -> Slurm runs may be used, different -> no pooling with gs09. Codex reading of probe p1: process/readings/E-0042-p1/reading.md -> its `next` or a decision review.
-- Next: smokes -> E-0043: settle the 4 decisions in its report.md, fix check, lock, stage S in sim; the board once at the end (D-022). reading E-0042-p1 (PI): shows no support for the tag lowering success, not that it is harmless (T_P interval reaches -18.9); Camera gap stays large (+50.0, lower bound 23.3, just under the 25 bar) / next: D1 design for viewpoint change through the gate.
+- Running (2 calls): (a) E-0043 exec_p1 (Sonnet, gs09 GPUs 1-3): second dry run, pi0.5 repeatability, 5 plain episodes per arm, score.py -> results/probes/p1.md -> Codex reading, prereg revision 3 (D-PI-261218-E43), fix check, lock, stage S. (b) grounding/D1-camera-shift (Codex) -> if its `open` line keeps the question, `ex E-0042 p2 sonnet 8` (brief written: calls/exec_p2.PROMPT.md, stored traces, no GPU), adding its Grounding line first.
+- Next: as above; the board once at the end (D-022). D1: the Codex reading of p1 and the PI agree: the tag is not shown to lower success, the Camera gap stays (+50.0 [+23.3, +73.3]), the cause is open; next = its signed-shift test.
 - Moved (D-023, D-025): the PI is this session on gsai-login-2; the gs09 session ended 2026-12-18 22:03 KST after its last push; nothing of ours runs on gs09 and the Pi is free.
 - Ruled out: the pause as the cause (E-0039); more of E-0032's labels; belts that drive a grasped bowl (E-0038).
 - Just finished: E-0039 KILL, E-0040 HOLDS, E-0042 hold (audits pass); E-0041 gates pass.
 - Armed wait: watch.py on gsai-login-2; hourly job.
 - Open decisions: Q-002, Q-003, Q-004, Q-008.
 - Push: approved by the user 2026-12-18 (D-026). Keep experiments/E-0031/code/board_chain31b.sh untracked until it is checked.
-- Site: login2 and Slurm reachable again (checked 2026-12-18 21:56); Codex CLI is here. Login2's own 12-13 experiments are now E-0048..E-0056 (experiments/RENUMBERED.md).
+- Site: Slurm works (2026-12-18 22:15): E-0042-sl1 matches gs09 in 6/6 episode lengths, E-0043-sl1 ran 3/3; RTX3090 nodes usable, A5000 untested. Login2's own 12-13 experiments are E-0048..E-0056 (experiments/RENUMBERED.md).
 
 ## Standing
 - Goal: novel, principled improvements to a distilled robot policy on Pi 5 + Hailo-8L, board-measured, on harder benchmarks, vs π0.5 / TurboVLA at deployment timing -> CHARTER.md

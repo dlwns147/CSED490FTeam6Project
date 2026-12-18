@@ -30,3 +30,4 @@
 {"run_id": "E-0042-p1", "where": "gs09 dlimp", "gpus": 4, "gpu_ids": "4,5,6,7", "gpu_type": "RTX 3090", "log": "/SSD/dl_imp_vla/work/E-0042/p1/run.log", "cmd": "probes_code/p1/launch_p1.sh", "status": "running", "start": 1797598183}
 {"run_id": "E-0042-p1", "event": "end", "rc": 0, "end": 1797598840, "status": "EXIT 0"}
 {"run_id": "E-0042-sl1", "where": "slurm RTX3090", "job_id": "1834611", "host": "gsai-login-2", "node": "n47", "restart": 0, "gpus": 1, "gpu_ids": "0", "gpu_type": "RTX 3090", "clients_per_gpu": 5, "cpus": 8, "log": "logs/pi_E-0042-sl1-1834611.out", "cmd": "cluster/exp.sbatch E-0042 sl1 --cells 72,817 --inits 10 --seed 7000", "code_rev": "342799b911555396", "status": "running", "start": 1797599166}
+{"run_id": "E-0042-sl1", "event": "end", "rc": 0, "end": 1797599511, "status": "EXIT 0, 8 of 8 episodes", "job_id": "1834611", "host": "gsai-login-2", "node": "n47"}
