@@ -21,6 +21,13 @@
 - Actions: IMAGE with its probe -> the next design trains picture invariance at grasp and release. STATE -> by the coverage probe: states added to the data, or picture invariance during the approach. BOTH -> the larger one first, quoting I - S with its interval. OPEN -> no training on this account. Every design goes through the gate first, and names the families it rests on.
 - Scope: this head, simulation, three families. Forced decisions at phase changes make all four arms differ from the deployed timing. The result says what drives the failures, not that a training change fixes them.
 
+- Decisions after exec_1 (2026-12-18, before any registered unit; they fix how the phase rule is read):
+  (1) Destination distance is measured to the edge of the goal region (exec_1: 47 of 48 smoke releases are NEAR; to the centre 35 of 48).
+  (2) Gripper open = finger opening >= 4 cm to ENTER phase (a). Once entered, phase (a) lasts until the object is held (raised 3 cm, or held for 10 steps) or the hand is more than 8 cm away, also while the fingers close, miss, or turn a knob or handle. Otherwise the closing itself, where 8 of the target failures happen, would be seen in the FAR view.
+  (3) Units: initial states 0 and 1 of each cell, seeds 5000 and 5001.
+  (4) Units are grouped by their first failure in arm PP. That selects on an outcome, so the groups are read for sign only, as registered, never for size.
+  (5) "Clean" is the LIBERO-Plus unperturbed scene.
+
 ```predictions
 - {role: win, metric: rule_resolved, group: V30, vs: OPEN, direction: above, threshold: 0.5, rule: true, analyzer: code/analyze.py}
 - {role: kill, metric: rule_nogap, group: V30, vs: OPEN, direction: above, threshold: 0.5, rule: true, analyzer: code/analyze.py}

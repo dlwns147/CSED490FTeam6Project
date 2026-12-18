@@ -20,3 +20,6 @@ PROCESS.md, score.py (composite rule rows), watch.py (UNASSESSED), templates; CL
 
 ## 2026-12-18 kit 0e782c0 -> 60bae6b
 Cycle lines in Now; Advances: in probe briefs; strategy review reminder.
+
+## 2026-12-18 kit 60bae6b -> 150d34c
+Model tiers for derivations, framing check; nothing to migrate here.

@@ -18,6 +18,7 @@
 - D-019 · 2026-12-12 · all · "그런 규칙이 왜있지, 실험마다 Pi 와 서버에서 불필요한 파일들을 지워야 하는데, 그런 규칙 지워도 됨" (removes D-006's no-install clause; each experiment deletes its unneeded files on the Pi and servers)
 - D-020 · 2026-12-13 · all · "여기 프로세스 제한 한 2개로 걸게" (read: at most 2 concurrent model calls of this project on the login node; kit.sh RLOOP_MAX_CALLS_PROJECT=2)
 - D-021 · 2026-12-18 · all · "아니 여기서 슬라이드 신경쓰지말고 진행이나 해" (read: leave the slides alone in this session and keep the experiments going; replaces the PI's wrap-up-only plan of the same day)
+- D-022 · 2026-12-18 · all · "보드는 최종적으로 측정하면되잖아" (read: develop and compare in simulation with board-measured delays; use the board once at the end to confirm the final comparison, plus short timing measurements a simulation needs; refines D-017)
 
 ## Retired
 - D-012 · 2026-12-12 · all · "cron 으로 해도되고 claude 로 직접해도 1시간 점검해도 됨, 굳이 docker 에 다 포함해야 하나? 큰 데이터는 여기서 물려서 하면 되지 않나?" — retired 2026-12-13: kit (wake.py cron) + done (images env-only, data mounted; process/sites.md)
