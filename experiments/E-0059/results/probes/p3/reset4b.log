@@ -1,0 +1,19 @@
+START 1797634262 gsai-login-2 GPUS=
+START 1797634262 46b9340cfd1f
+4 39 11 True None 0.0
+10 103 19 True None 0.0
+16 133 18 True None 0.0
+22 175 35 True None 0.0
+28 249 30 True None 0.0
+34 293 7 True None 0.0
+40 365 10 True None 0.0
+46 428 9 True None 0.0
+52 489 10 True None 0.0
+58 567 13 True None 0.0
+64 616 7 True None 0.0
+70 688 10 True None 0.0
+76 787 9 True None 0.0
+82 875 10 True None 0.0
+88 950 13 True None 0.0
+94 1036 18 True 0.029706547357741107 0.0
+EXIT 143 1797634680

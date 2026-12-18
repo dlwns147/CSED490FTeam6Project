@@ -18,8 +18,11 @@ for f_ in ('g134.jobs','g139.jobs'):   # plain base tasks 0-9, training episodes
         t_=int(re.search(r'--task (\d+)',l).group(1)); i0=int(re.search(r'--init0 (\d+)',l).group(1)); n_=int(re.search(r'--eps (\d+)',l).group(1)); used[info[t_]['base']].update(range(i0,i0+n_)) if t_ in info else None
 for t_ in TV_TRAIN|OURS_TRAIN:   # collection jobs: 2 episodes from init 0, before the reset-drift fix the used inits may be 0-4 (inferred): all of 0-4
     used[info[t_]['base']].update(range(0,5))
-# p3 fix: the plain base tasks 0-9 of g134/g139 (dagger_r1/dagger_r2: our head's plain training, inits 20-29 of EVERY base task, units file p3_units_gs11.json) were credited by LIBERO-Plus id (ids 0-9 = Background variants of one base task) in p2
-for b_ in bases: used[b_].update(range(20,30))
+# p3 fix: (1) the plain base tasks 0-9 of g134/g139 (dagger_r1/dagger_r2: our head's plain training) were credited by LIBERO-Plus id in p2 (ids 0-9 = Background variants of one base task);
+# (2) the harness before 2026-12-02 advanced the init index after every successful episode (rt_eval_exp.py:463-466): the inits really used by every collection are those of code/p3_drift.py (results/probes/p3/inits_drift.json)
+DR=json.load(open(P+'p3/inits_drift.json'))
+for b_ in bases:
+    for d_ in ('dagger_r1','dagger_r2','dagger_bcall_Sp','raw_bcall_Sp','dagger_sp_para','dagger_sp_canon'): used[b_].update(DR[b_][d_])
 free={b:sorted(set(range(50))-used[b]) for b in bases}
 def exposure(t):
     e_ours=(t in OURS_TRAIN)*4+('train' in kind[t])*4; e_tv=(t in TV_TRAIN)*4; e_other=('collect(other head)' in kind[t])*2
@@ -28,7 +31,7 @@ cells={}; rng=np.random.RandomState(20261201)
 panel=[];dev=[];half=[]
 dev_pool={}; pan_pool={}
 for b in bases:
-    f=free[b]; k=14 if len(f)>=20 else len(f)*2//3
+    f=free[b]; k=min(14,len(f)-1)
     pan_pool[b]=f[:k]; dev_pool[b]=f[k:]
 spill=[]
 for f in fam:

@@ -1,0 +1,6 @@
+- panel cells reset in the simulator without a policy: 210 of 210; reset ok 210; errors []
+- second reset of the same cell in the same env identical (max abs diff of arm joints, gripper, object positions): max 1.9e-02; scene vector length [24, 27, 30, 33, 36]
+- cells whose variant has a stored use at another init: 33; smallest max-abs scene difference to any of those scenes: 0.0171 m / rad (median 0.0329); cells with an identical scene (<1e-6): 0
+- distinct scene hashes among the 210 cells: 120 (cells sharing a scene share (base task, init): distinct (base, init) in the list 70)
+- by family (cells reset / ok / with earlier-use comparison): Backg 30/30/3, Camer 30/30/0, Langu 30/30/30, Light 30/30/0, Objec 30/30/0, Robot 30/30/0, Senso 30/30/0
+- cells not yet reset: 0

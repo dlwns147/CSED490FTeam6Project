@@ -7,7 +7,7 @@ def tk(d): return {u['task'] for u in U[d]['units']}
 out=[]; pr=lambda *a: out.append(' '.join(str(x) for x in a))
 for d,jl in (('dagger_bcall_Sp','g297c'),('dagger_sp_para','g375'),('dagger_sp_canon','g376'),('raw_bcall_Sp','g302c'),('dagger_r1','g134'),('dagger_r2','g139')):
     us=U[d]['units']; t=tk(d); ok=sum(u['ok'] for u in us)
-    pr(f'- {d}: {len(us)} episodes in {U[d]["n_json"]} job files, {len(t)} tasks, episodes ok {ok}, inits {sorted({u["init"] for u in us})[:12]}{"..." if len({u["init"] for u in us})>12 else ""}, init0 {sorted({u["file"] and 0 for u in us})} seeds {sorted({u["seed"] for u in us})[:3]}, ckpt {sorted({u["ckpt"] for u in us})}, job list {jl}: {len(J[jl])} tasks, same task set: {t==J[jl]}; npz files {U[d]["ext"].get(".npz",0)}')
+    pr(f'- {d}: {len(us)} episodes in {U[d]["n_json"]} job files, {len(t)} tasks, episodes ok {ok}, inits {sorted({u["init"] for u in us})[:12]}{"..." if len({u["init"] for u in us})>12 else ""}, init0 {sorted({u["init"]-u["ep"] for u in us})} seeds {sorted({u["seed"] for u in us})[:3]}, ckpt {sorted({u["ckpt"] for u in us})}, job list {jl}: {len(J[jl])} tasks, same task set: {t==J[jl]}; npz files {U[d]["ext"].get(".npz",0)}')
 pr('- dagger_bcall_Sp tasks == raw_bcall_Sp tasks:',tk('dagger_bcall_Sp')==tk('raw_bcall_Sp'),'; g297c == g302c task sets:',J['g297c']==J['g302c'])
 # per (task, ep) outcome agreement between our dagger run and the rival's raw run (same variants, same seeds?)
 a={(u['task'],u['ep']):u for u in U['dagger_bcall_Sp']['units']}; b={(u['task'],u['ep']):u for u in U['raw_bcall_Sp']['units']}

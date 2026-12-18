@@ -1,0 +1,1 @@
+first trace row (tick 0: target bowl xyz, end-effector xyz) of the 20 cells: board rival vs board ours max abs diff 0.0e+00; replay rival vs replay ours 0.0e+00; replay vs its own board record 0.0e+00

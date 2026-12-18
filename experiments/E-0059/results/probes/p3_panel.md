@@ -1,7 +1,7 @@
-# p3 part 3 (rebuild after the plain-training fix): panel proposal (results/cells_d1.json, sha256 of lists 40c9622c3ec0fbc224529474d818664453def17cc0c92e2e3c7a8929f84e4057 )
+# p3 part 3 (rebuild after the plain-training fix): panel proposal (results/cells_d1.json, sha256 of lists 1f3fabafc35ea48445e69ab37847aeacfd6160c0bed5906f9c21bf91aed48765 )
 
-Free inits (of 50) per base task (no stored use of any kind by any variant of the base task): {'he_plate_and_the_ramekin': 23, 'from_table_center': 20, 'er_of_the_wooden_cabinet': 26, 'next_to_the_cookie_box': 22, 'next_to_the_plate': 21, 'next_to_the_ramekin': 21, 'on_the_cookie_box': 22, 'on_the_ramekin': 20, 'on_the_stove': 22, 'on_the_wooden_cabinet': 20}
-Panel init pool per base (first 14 free) / dev pool (the rest): {'he_plate_and_the_ramekin': (14, 9), 'from_table_center': (14, 6), 'er_of_the_wooden_cabinet': (14, 12), 'next_to_the_cookie_box': (14, 8), 'next_to_the_plate': (14, 7), 'next_to_the_ramekin': (14, 7), 'on_the_cookie_box': (14, 8), 'on_the_ramekin': (14, 6), 'on_the_stove': (14, 8), 'on_the_wooden_cabinet': (14, 6)}
+Free inits (of 50) per base task (no stored use of any kind by any variant of the base task): {'he_plate_and_the_ramekin': 17, 'from_table_center': 18, 'er_of_the_wooden_cabinet': 20, 'next_to_the_cookie_box': 16, 'next_to_the_plate': 17, 'next_to_the_ramekin': 16, 'on_the_cookie_box': 16, 'on_the_ramekin': 17, 'on_the_stove': 18, 'on_the_wooden_cabinet': 15}
+Panel init pool per base (first 14 free) / dev pool (the rest): {'he_plate_and_the_ramekin': (14, 3), 'from_table_center': (14, 4), 'er_of_the_wooden_cabinet': (14, 6), 'next_to_the_cookie_box': (14, 2), 'next_to_the_plate': (14, 3), 'next_to_the_ramekin': (14, 2), 'on_the_cookie_box': (14, 2), 'on_the_ramekin': (14, 3), 'on_the_stove': (14, 4), 'on_the_wooden_cabinet': (14, 1)}
 
 Objects family: every Objects variant has exactly 1 start state (init file shape (1,...)); only init 0 exists. Panel Objects cells are unseen variants at init 0.
 
@@ -12,5 +12,5 @@ Objects family: every Objects variant has exactly 1 start state (init file shape
   variants exposed in training: ours 0 adapted TV 0 ; with a stored evaluation at another init: 21 ; distinct variants 140 ; distinct (base,init) 50
   by family (cells, ours-trained variants, TV-trained variants): {'Backg': [20, 0, 0], 'Camer': [20, 0, 0], 'Langu': [20, 0, 0], 'Light': [20, 0, 0], 'Objec': [20, 0, 0], 'Robot': [20, 0, 0], 'Senso': [20, 0, 0]}
 ## dev 70 cells 70 ; per family {'Backg': 10, 'Camer': 10, 'Langu': 10, 'Light': 10, 'Objec': 10, 'Robot': 10, 'Senso': 10} ; per base {'_plate_and_the_ramekin': 7, 'from_table_center': 7, '_of_the_wooden_cabinet': 7, 'next_to_the_cookie_box': 7, 'next_to_the_plate': 7, 'next_to_the_ramekin': 7, 'on_the_cookie_box': 7, 'on_the_ramekin': 7, 'on_the_stove': 7, 'on_the_wooden_cabinet': 7}
-  variants exposed in training: ours 2 adapted TV 2 ; with a stored evaluation at another init: 14 ; distinct variants 70 ; distinct (base,init) 67
+  variants exposed in training: ours 2 adapted TV 2 ; with a stored evaluation at another init: 14 ; distinct variants 70 ; distinct (base,init) 39
   by family (cells, ours-trained variants, TV-trained variants): {'Backg': [10, 1, 1], 'Camer': [10, 0, 0], 'Langu': [10, 0, 0], 'Light': [10, 1, 1], 'Objec': [10, 0, 0], 'Robot': [10, 0, 0], 'Senso': [10, 0, 0]}

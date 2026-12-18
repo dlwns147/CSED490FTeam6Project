@@ -75,3 +75,82 @@
 {"run_id": "E-0059-p3-precision", "status": "done", "rc": 0, "end": 1797631821, "note": "output json checked present; end line written by the executor"}
 {"run_id": "E-0059-p3-part2-tv3", "status": "done", "rc": 0, "start": 1797631185, "end": 1797633369}
 {"run_id": "E-0059-p3-part2-tv2", "status": "done", "rc": 0, "start": 1797631185, "end": 1797633523}
+{"run_id": "E-0059-p3-part2-ours2", "status": "done", "rc": 0, "start": 1797631185, "end": 1797633682}
+{"run_id": "E-0059-p3-part2-tv1", "status": "done", "rc": 0, "start": 1797631185, "end": 1797633935}
+{"exp": "E-0059", "event": "release", "lanes": "gs09:4, gs09:5, gs09:6, gs09:7", "call": "exec_p3", "at": "2026-12-19T07:45"}
+{"run_id": "E-0059-p3-reset0", "where": "gs09 container", "gpus": 0, "gpu_ids": "", "gpu_type": "RTX3090", "log": "/login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0059/results/probes/p3/reset0.log", "cmd": "p3_sh.py p3_resetsh.sh 0 6 /SSD/dl_imp_vla/e59p3/reset_0.jsonl", "code_rev": "p3", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T08:30"}
+{"run_id": "E-0059-p3-reset0", "event": "submitted", "pid": 3312712}
+{"run_id": "E-0059-p3-reset1", "where": "gs09 container", "gpus": 0, "gpu_ids": "", "gpu_type": "RTX3090", "log": "/login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0059/results/probes/p3/reset1.log", "cmd": "p3_sh.py p3_resetsh.sh 1 6 /SSD/dl_imp_vla/e59p3/reset_1.jsonl", "code_rev": "p3", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T08:30"}
+{"run_id": "E-0059-p3-reset1", "event": "submitted", "pid": 3312747}
+{"run_id": "E-0059-p3-reset0", "status": "failed", "rc": 127, "start": 1797634253, "end": 1797634253}
+{"run_id": "E-0059-p3-reset2", "where": "gs09 container", "gpus": 0, "gpu_ids": "", "gpu_type": "RTX3090", "log": "/login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0059/results/probes/p3/reset2.log", "cmd": "p3_sh.py p3_resetsh.sh 2 6 /SSD/dl_imp_vla/e59p3/reset_2.jsonl", "code_rev": "p3", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T08:30"}
+{"run_id": "E-0059-p3-reset1", "status": "failed", "rc": 127, "start": 1797634253, "end": 1797634254}
+{"run_id": "E-0059-p3-reset2", "event": "submitted", "pid": 3312782}
+{"run_id": "E-0059-p3-reset3", "where": "gs09 container", "gpus": 0, "gpu_ids": "", "gpu_type": "RTX3090", "log": "/login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0059/results/probes/p3/reset3.log", "cmd": "p3_sh.py p3_resetsh.sh 3 6 /SSD/dl_imp_vla/e59p3/reset_3.jsonl", "code_rev": "p3", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T08:30"}
+{"run_id": "E-0059-p3-reset2", "status": "failed", "rc": 127, "start": 1797634254, "end": 1797634254}
+{"run_id": "E-0059-p3-reset3", "event": "submitted", "pid": 3312819}
+{"run_id": "E-0059-p3-reset4", "where": "gs09 container", "gpus": 0, "gpu_ids": "", "gpu_type": "RTX3090", "log": "/login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0059/results/probes/p3/reset4.log", "cmd": "p3_sh.py p3_resetsh.sh 4 6 /SSD/dl_imp_vla/e59p3/reset_4.jsonl", "code_rev": "p3", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T08:30"}
+{"run_id": "E-0059-p3-reset4", "event": "submitted", "pid": 3312891}
+{"run_id": "E-0059-p3-reset3", "status": "failed", "rc": 127, "start": 1797634254, "end": 1797634254}
+{"run_id": "E-0059-p3-reset5", "where": "gs09 container", "gpus": 0, "gpu_ids": "", "gpu_type": "RTX3090", "log": "/login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0059/results/probes/p3/reset5.log", "cmd": "p3_sh.py p3_resetsh.sh 5 6 /SSD/dl_imp_vla/e59p3/reset_5.jsonl", "code_rev": "p3", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T08:30"}
+{"run_id": "E-0059-p3-reset4", "status": "failed", "rc": 127, "start": 1797634254, "end": 1797634254}
+{"run_id": "E-0059-p3-reset5", "event": "submitted", "pid": 3312943}
+{"run_id": "E-0059-p3-reset5", "status": "failed", "rc": 127, "start": 1797634254, "end": 1797634254}
+{"run_id": "E-0059-p3-reset0b", "where": "gs09 container", "gpus": 0, "gpu_ids": "", "gpu_type": "RTX3090", "log": "/login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0059/results/probes/p3/reset0b.log", "cmd": "p3_sh.py p3_resetsh.sh 0 6 /SSD/dl_imp_vla/e59p3/reset_0.jsonl", "code_rev": "p3", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T08:30"}
+{"run_id": "E-0059-p3-reset0b", "event": "submitted", "pid": 3313868}
+{"run_id": "E-0059-p3-reset1b", "where": "gs09 container", "gpus": 0, "gpu_ids": "", "gpu_type": "RTX3090", "log": "/login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0059/results/probes/p3/reset1b.log", "cmd": "p3_sh.py p3_resetsh.sh 1 6 /SSD/dl_imp_vla/e59p3/reset_1.jsonl", "code_rev": "p3", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T08:30"}
+{"run_id": "E-0059-p3-reset1b", "event": "submitted", "pid": 3313907}
+{"run_id": "E-0059-p3-reset2b", "where": "gs09 container", "gpus": 0, "gpu_ids": "", "gpu_type": "RTX3090", "log": "/login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0059/results/probes/p3/reset2b.log", "cmd": "p3_sh.py p3_resetsh.sh 2 6 /SSD/dl_imp_vla/e59p3/reset_2.jsonl", "code_rev": "p3", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T08:30"}
+{"run_id": "E-0059-p3-reset2b", "event": "submitted", "pid": 3313941}
+{"run_id": "E-0059-p3-reset3b", "where": "gs09 container", "gpus": 0, "gpu_ids": "", "gpu_type": "RTX3090", "log": "/login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0059/results/probes/p3/reset3b.log", "cmd": "p3_sh.py p3_resetsh.sh 3 6 /SSD/dl_imp_vla/e59p3/reset_3.jsonl", "code_rev": "p3", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T08:30"}
+{"run_id": "E-0059-p3-reset3b", "event": "submitted", "pid": 3313986}
+{"run_id": "E-0059-p3-reset4b", "where": "gs09 container", "gpus": 0, "gpu_ids": "", "gpu_type": "RTX3090", "log": "/login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0059/results/probes/p3/reset4b.log", "cmd": "p3_sh.py p3_resetsh.sh 4 6 /SSD/dl_imp_vla/e59p3/reset_4.jsonl", "code_rev": "p3", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T08:30"}
+{"run_id": "E-0059-p3-reset4b", "event": "submitted", "pid": 3314017}
+{"run_id": "E-0059-p3-reset5b", "where": "gs09 container", "gpus": 0, "gpu_ids": "", "gpu_type": "RTX3090", "log": "/login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0059/results/probes/p3/reset5b.log", "cmd": "p3_sh.py p3_resetsh.sh 5 6 /SSD/dl_imp_vla/e59p3/reset_5.jsonl", "code_rev": "p3", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T08:30"}
+{"run_id": "E-0059-p3-reset5b", "event": "submitted", "pid": 3314054}
+{"run_id": "E-0059-p3-reset4b", "status": "failed", "rc": 143, "start": 1797634262, "end": 1797634680}
+{"run_id": "E-0059-p3-reset1b", "status": "failed", "rc": 143, "start": 1797634261, "end": 1797634680}
+{"run_id": "E-0059-p3-reset2b", "status": "failed", "rc": 143, "start": 1797634262, "end": 1797634680}
+{"run_id": "E-0059-p3-reset0b", "status": "failed", "rc": 143, "start": 1797634261, "end": 1797634680}
+{"run_id": "E-0059-p3-reset3b", "status": "failed", "rc": 143, "start": 1797634262, "end": 1797634680}
+{"run_id": "E-0059-p3-reset5b", "status": "failed", "rc": 143, "start": 1797634262, "end": 1797634680}
+{"run_id": "E-0059-p3-reset0c", "where": "gs09 container", "gpus": 0, "gpu_ids": "", "gpu_type": "RTX3090", "log": "/login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0059/results/probes/p3/reset0c.log", "cmd": "p3_sh.py p3_resetsh.sh 0 8 /SSD/dl_imp_vla/e59p3/reset_c0.jsonl", "code_rev": "p3", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T08:30"}
+{"run_id": "E-0059-p3-reset0c", "event": "submitted", "pid": 3349458}
+{"run_id": "E-0059-p3-reset1c", "where": "gs09 container", "gpus": 0, "gpu_ids": "", "gpu_type": "RTX3090", "log": "/login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0059/results/probes/p3/reset1c.log", "cmd": "p3_sh.py p3_resetsh.sh 1 8 /SSD/dl_imp_vla/e59p3/reset_c1.jsonl", "code_rev": "p3", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T08:30"}
+{"run_id": "E-0059-p3-reset1c", "event": "submitted", "pid": 3349500}
+{"run_id": "E-0059-p3-reset2c", "where": "gs09 container", "gpus": 0, "gpu_ids": "", "gpu_type": "RTX3090", "log": "/login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0059/results/probes/p3/reset2c.log", "cmd": "p3_sh.py p3_resetsh.sh 2 8 /SSD/dl_imp_vla/e59p3/reset_c2.jsonl", "code_rev": "p3", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T08:30"}
+{"run_id": "E-0059-p3-reset2c", "event": "submitted", "pid": 3349581}
+{"run_id": "E-0059-p3-reset3c", "where": "gs09 container", "gpus": 0, "gpu_ids": "", "gpu_type": "RTX3090", "log": "/login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0059/results/probes/p3/reset3c.log", "cmd": "p3_sh.py p3_resetsh.sh 3 8 /SSD/dl_imp_vla/e59p3/reset_c3.jsonl", "code_rev": "p3", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T08:30"}
+{"run_id": "E-0059-p3-reset3c", "event": "submitted", "pid": 3349628}
+{"run_id": "E-0059-p3-reset4c", "where": "gs09 container", "gpus": 0, "gpu_ids": "", "gpu_type": "RTX3090", "log": "/login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0059/results/probes/p3/reset4c.log", "cmd": "p3_sh.py p3_resetsh.sh 4 8 /SSD/dl_imp_vla/e59p3/reset_c4.jsonl", "code_rev": "p3", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T08:30"}
+{"run_id": "E-0059-p3-reset4c", "event": "submitted", "pid": 3349673}
+{"run_id": "E-0059-p3-reset5c", "where": "gs09 container", "gpus": 0, "gpu_ids": "", "gpu_type": "RTX3090", "log": "/login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0059/results/probes/p3/reset5c.log", "cmd": "p3_sh.py p3_resetsh.sh 5 8 /SSD/dl_imp_vla/e59p3/reset_c5.jsonl", "code_rev": "p3", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T08:30"}
+{"run_id": "E-0059-p3-reset5c", "event": "submitted", "pid": 3349730}
+{"run_id": "E-0059-p3-reset6c", "where": "gs09 container", "gpus": 0, "gpu_ids": "", "gpu_type": "RTX3090", "log": "/login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0059/results/probes/p3/reset6c.log", "cmd": "p3_sh.py p3_resetsh.sh 6 8 /SSD/dl_imp_vla/e59p3/reset_c6.jsonl", "code_rev": "p3", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T08:30"}
+{"run_id": "E-0059-p3-reset6c", "event": "submitted", "pid": 3349772}
+{"run_id": "E-0059-p3-reset7c", "where": "gs09 container", "gpus": 0, "gpu_ids": "", "gpu_type": "RTX3090", "log": "/login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0059/results/probes/p3/reset7c.log", "cmd": "p3_sh.py p3_resetsh.sh 7 8 /SSD/dl_imp_vla/e59p3/reset_c7.jsonl", "code_rev": "p3", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T08:30"}
+{"run_id": "E-0059-p3-reset7c", "event": "submitted", "pid": 3349843}
+{"run_id": "E-0059-p3-reset3c", "status": "done", "rc": 0, "start": 1797634683, "end": 1797635155}
+{"run_id": "E-0059-p3-reset1c", "status": "done", "rc": 0, "start": 1797634683, "end": 1797635213}
+{"run_id": "E-0059-p3-reset2c", "status": "done", "rc": 0, "start": 1797634683, "end": 1797635221}
+{"run_id": "E-0059-p3-reset5c", "status": "done", "rc": 0, "start": 1797634684, "end": 1797635230}
+{"run_id": "E-0059-p3-reset6c", "status": "done", "rc": 0, "start": 1797634684, "end": 1797635239}
+{"run_id": "E-0059-p3-reset7c", "status": "done", "rc": 0, "start": 1797634684, "end": 1797635239}
+{"run_id": "E-0059-p3-reset4c", "status": "done", "rc": 0, "start": 1797634683, "end": 1797635247}
+{"run_id": "E-0059-p3-reset0c", "status": "done", "rc": 0, "start": 1797634683, "end": 1797635252}
+{"run_id": "E-0059-p3-copy", "event": "note", "note": "failed: gs09 host dir is root-owned; repeated as copy2 through the container (done, md5 verified)", "call": "exec_p3"}
+{"run_id": "E-0059-p3-part2-tvA", "event": "note", "note": "end line says done rc 0 but NO output: EGL device id error (CUDA_VISIBLE_DEVICES=4 inside harness); discarded, rerun as tv1-3", "call": "exec_p3"}
+{"run_id": "E-0059-p3-part2-tvB", "event": "note", "note": "end line says done rc 0 but NO output: same EGL error; discarded", "call": "exec_p3"}
+{"run_id": "E-0059-p3-part2-ours", "event": "note", "note": "stopped by exact pid (1151514, 1151522, 1153906) after its shard script was replaced on disk; its outputs deleted; rerun as ours2", "call": "exec_p3"}
+{"run_id": "E-0059-p3-reset0", "event": "note", "note": "failed rc 127: wrapper script missing; relaunched as reset0b..5b", "call": "exec_p3"}
+{"run_id": "E-0059-p3-reset1", "event": "note", "note": "as reset0", "call": "exec_p3"}
+{"run_id": "E-0059-p3-reset2", "event": "note", "note": "as reset0", "call": "exec_p3"}
+{"run_id": "E-0059-p3-reset3", "event": "note", "note": "as reset0", "call": "exec_p3"}
+{"run_id": "E-0059-p3-reset4", "event": "note", "note": "as reset0", "call": "exec_p3"}
+{"run_id": "E-0059-p3-reset5", "event": "note", "note": "as reset0", "call": "exec_p3"}
+{"run_id": "E-0059-p3-reset0b", "event": "note", "note": "stopped by exact pids: the panel list changed (init drift of the plain training found); rows of cells still in the final list were kept", "call": "exec_p3"}
+{"run_id": "E-0059-p3-reset1b", "event": "note", "note": "as reset0b", "call": "exec_p3"}
+{"run_id": "E-0059-p3-reset2b", "event": "note", "note": "as reset0b", "call": "exec_p3"}
+{"run_id": "E-0059-p3-reset3b", "event": "note", "note": "as reset0b", "call": "exec_p3"}
+{"run_id": "E-0059-p3-reset4b", "event": "note", "note": "as reset0b", "call": "exec_p3"}
+{"run_id": "E-0059-p3-reset5b", "event": "note", "note": "as reset0b", "call": "exec_p3"}
