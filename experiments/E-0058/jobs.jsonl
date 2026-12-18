@@ -39,3 +39,6 @@
 {"run_id": "E-0058-p2-frozen", "event": "submitted", "job_id": "pid (docker exec -d p2_job.sh)"}
 {"run_id": "E-0058-p2-frozen", "event": "eta", "eta": "2026-12-19T08:45", "reason": "67 of 200 episodes after 45 min", "by": "PI"}
 {"run_id": "E-0058-p2-settle", "event": "eta", "eta": "2026-12-19T09:30", "reason": "2 of 10 tasks done under a full CPU", "by": "PI"}
+{"run_id": "E-0058-p3-settle", "where": "gs09 dlimp", "gpus": 0, "gpu_ids": "", "gpu_type": "CPU", "log": "/SSD/dl_imp_vla/work/E-0058/p3_settle.log", "cmd": "code/p3_settle_rest.sh", "code_rev": "p3", "status": "running", "host": "gs09", "eta": "2026-12-19T10:00", "why": "replaces E-0058-p2-settle (ended by exact pid, 2 of 10 tasks done)"}
+{"run_id": "E-0058-p2-settle", "status": "killed", "rc": 143, "note": "ended by exact pids by p3 after 2 of 10 tasks (rel) / 4 (ours); replaced by E-0058-p3-settle"}
+{"run_id": "E-0058-p3-settle", "event": "submitted", "job_id": "pid (docker exec -d); end line in gs09 work/E-0058/p3_settle_end.json"}
