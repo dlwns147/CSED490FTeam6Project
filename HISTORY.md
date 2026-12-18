@@ -1,8 +1,8 @@
 # project — history
 
-Updated 2026-12-18 08:25 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-18 08:36 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 38 · closed 15 (abandoned 3, done 2, hold 8, promote 2) · running jobs 19 · measured GPU-h 67.6 · claims 54 · graveyard 14 · open decisions 5
+Experiments 40 · closed 15 (abandoned 3, done 2, hold 8, promote 2) · running jobs 20 · measured GPU-h 67.6 · claims 54 · graveyard 14 · open decisions 5
 
 ## Decisions (newest first)
 
@@ -34,21 +34,23 @@ Experiments 38 · closed 15 (abandoned 3, done 2, hold 8, promote 2) · running 
 
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
-| [E-0030](experiments/E-0030/) | Preregistration — Blinded human text-only command recovery |  |  | – | ✓ | – | – | – | 0 |
-| [E-0026](experiments/E-0026/) | Preregistration — Image-assisted reader panel on ambiguous subset (E-… |  |  | – | ✓ | – | – | – | 0 |
-| [E-0023](experiments/E-0023/) | Preregistration — Reconstruct historical selector scores |  |  | – | ✓ | – | – | ? | 9 |
-| [E-0022](experiments/E-0022/) | Preregistration — Does student steering weaken away from expert examp… |  |  | – | ✓ | – | – | ? | 0 |
+| [E-0040](experiments/E-0040/) | E-0040 — Moving targets with the real Pi 5 + Hailo-8L in the loop: do… | B = success@60 s (board) - success@60 s (sim) for the metho… | small: E-0038's environment and success check joined to the E-0031 board client and seeded threaded server. | – | – | – | – | – | 0 |
+| [E-0039](experiments/E-0039/) | E-0039 — Does the decision pause itself cost grasps on a moving targe… | for each policy P in {OURS, TV}, on the five M2 tasks as a … | small, on a copy of experiments/E-0038/code (M2 family, exec_3 belt, unchanged success check and belt ranges method). | ✓ | – | – | – | – | 2 (1 running) |
+| [E-0030](experiments/E-0030/) | Preregistration — Blinded human text-only command recovery | (question) On held-out paraphrases, can blinded human reade… |  | – | ✓ | – | – | – | 0 |
+| [E-0026](experiments/E-0026/) | Preregistration — Image-assisted reader panel on ambiguous subset (E-… | (metrics) delta_U_image_minus_U_fresh_text, fraction_resolv… |  | – | ✓ | – | – | – | 0 |
+| [E-0023](experiments/E-0023/) | Preregistration — Reconstruct historical selector scores | (question) Did a traceable mismatch in the source command, … |  | – | ✓ | – | – | ? | 9 |
+| [E-0022](experiments/E-0022/) | Preregistration — Does student steering weaken away from expert examp… | (question) At matched approach geometry and history, does s… |  | – | ✓ | – | – | ? | 0 |
 | [E-0019](experiments/E-0019/) | Preregistration — E-0019: policy-side paraphrase training on Spatial … |  |  | – | ✓ | – | – | – | 4 |
 | [E-0018](experiments/E-0018/) | Preregistration — E-0018: which off-board instruction canonicalizer i… |  |  | – | ✓ | – | – | – | 3 |
-| [E-0017](experiments/E-0017/) | Preregistration — E-0017: does a canonical / retrieved instruction re… |  |  | – | ✓ | – | – | – | 1 |
+| [E-0017](experiments/E-0017/) | Preregistration — E-0017: does a canonical / retrieved instruction re… | (question) BCall's Language family on the fresh panel is 22… |  | – | ✓ | – | – | – | 1 |
 | [E-0016](experiments/E-0016/) | Preregistration — E-0016: crossed-bowl Spatial training (relational t… |  |  | – | ✓ | – | – | – | 1 |
 | [E-0015](experiments/E-0015/) | Preregistration — E-0015: does π0.5 follow counterfactual relational … |  |  | – | ✓ | – | – | – | 2 |
-| [E-0014](experiments/E-0014/) | Preregistration — E-0014: auxiliary privileged named-target predictio… |  |  | – | ✓ | – | – | – | 1 |
-| [E-0013](experiments/E-0013/) | Preregistration — E-0013: matched-frame Hailo-8L replay of E-0010's r… |  |  | – | ✓ | – | – | – | 2 |
-| [E-0012](experiments/E-0012/) | Preregistration — E-0012: zero-fit invalidator of C-0019 (privileged … |  |  | – | ✓ | – | – | – | 1 |
-| [E-0011](experiments/E-0011/) | Preregistration — E-0011 (P-REDIRECT): do later replans read the inst… |  |  | – | ✓ | – | – | – | 1 |
-| [E-0010](experiments/E-0010/) | Preregistration — E-0010: P-MIX with episode-correct history (--hist_… |  |  | – | ✓ | – | – | – | 0 |
-| [E-0009](experiments/E-0009/) | Preregistration — E-0009: does the DAgger history-boundary bug change… |  |  | – | ✓ | – | – | ? | 3 |
+| [E-0014](experiments/E-0014/) | Preregistration — E-0014: auxiliary privileged named-target predictio… | (question) does supervising the FiLM-conditioned shared hid… |  | – | ✓ | – | – | – | 1 |
+| [E-0013](experiments/E-0013/) | Preregistration — E-0013: matched-frame Hailo-8L replay of E-0010's r… | (question) does the reset-level name response of the E-0010… |  | – | ✓ | – | – | – | 2 |
+| [E-0012](experiments/E-0012/) | Preregistration — E-0012: zero-fit invalidator of C-0019 (privileged … | (question) if a controller had a perfect name-directed plan… |  | – | ✓ | – | – | – | 1 |
+| [E-0011](experiments/E-0011/) | Preregistration — E-0011 (P-REDIRECT): do later replans read the inst… | (question) when the student's instruction is switched to th… |  | – | ✓ | – | – | – | 1 |
+| [E-0010](experiments/E-0010/) | Preregistration — E-0010: P-MIX with episode-correct history (--hist_… | (question) once the decision frame's history is correct, do… |  | – | ✓ | – | – | – | 0 |
+| [E-0009](experiments/E-0009/) | Preregistration — E-0009: does the DAgger history-boundary bug change… | (question) with each DAgger row's history taken from its ow… |  | – | ✓ | – | – | ? | 3 |
 | [E-0008](experiments/E-0008/) | Preregistration — E-0008: P-REACH: zero-rollout early-plan identity p… |  |  | – | ✓ | – | – | pass | 0 |
 | [E-0007](experiments/E-0007/) | Preregistration — E-0007: P-CONF-2: expert-only fine-tuning at exact … |  |  | – | ✓ | – | – | pass | 0 |
 | [E-0006](experiments/E-0006/) | Preregistration — E-0006: Q-Pi40: BC-adapted TurboVLA on the Pi CPU v… |  |  | – | ✓ | – | – | – | 0 |
@@ -234,6 +236,8 @@ Last 30 batches: 2 gate verdicts, 0 PASS, 0 candidates the two gates split on, 0
 
 | ID | Title | Outcome | Verdict | Audit | GPU-h |
 |---|---|---|---|---|---|
+| [E-0040](experiments/E-0040/) | E-0040 — Moving targets with the real Pi 5 + Hailo-8L in the loop: does the sim… | – | – | – | 0.00 |
+| [E-0039](experiments/E-0039/) | E-0039 — Does the decision pause itself cost grasps on a moving target? Timing … | – | – | – | 0.00 |
 | [E-0038](experiments/E-0038/) | E-0038 — Continuous-motion dynamic benchmark: on-board head vs TurboVLA and pi0… | hold | hold | ? | 2.88 |
 | [E-0037](experiments/E-0037/) | E-0037 — Anatomy of F3 place failures (measurement, no verdict) | done | – | – | 0.00 |
 | [E-0036](experiments/E-0036/) | E-0036 — Execute through a predicted release on moving-receptacle placing (VREg… | abandoned | – | – | 0.06 |

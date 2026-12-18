@@ -3,15 +3,17 @@
 Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archive/engine/RESEARCH_engine.md)
 
 ## Now
-- Method in use: paraphrase-trained head t2_ours_para_t on BCall's 9.5M int8 Hailo-8L encoder (E-0029 PROMOTE; board 187/210 vs 172/210).
-- Focus G-7 (D2): dynamic tasks vs pi0.5 / TurboVLA at deployment timing. E-0033/E-0034 HOLD: speed alone does not win; our head loses on F3 placing (34/54 failures in place phase). Tracks G-5/G-6: project track gets GPUs first.
-- 12-18 PI runs in gs09 dlimp (login2/Slurm unreachable; no Codex). D-021: ignore the slides, keep experimenting. E-0038 CLOSED hold. E-0039 (is the pause itself the cause? timing swapped within OURS and TV, M2, 8 cells x ~150) prereg written; running: review_1 + exec_1 (build, sanity only), gs09 0-7 assigned. Next: fix review issues, lock, full run (~40 min), audit. E-0040 (board in the loop on M2: does the simulated board hold?) prereg written; board reachable and idle; next: its exec_1 (board client + sanity) as soon as the E-0039 review is back, with its own review. E-0035 code/results only on login2: commit when back.
-- G-9 frontier refresh (scouts/frontier-261213b) was a login2 call: paused while login2 is unreachable.
-- 05:45 G-8 / D2 research: batches 9, 10, 11, 11c adopted nothing (identification fails; repairs add rules). D-PI-261213-3: stop D2 scouting until new input (E-0035 result); project track carries D2. Inputs gained: E-0036 p1, E-0037 anatomy (failures = first release right after reversal lands 10-16 cm off, then failed static re-place).
-- 04:55 E-0032 CLOSED hold (audit pass): base 58.1, C 60.0, R 58.1; R-C -1.9 [-10.7,+7.1].
-- E-0031 round 2 done: screening chain GPU render + persistent workers 2.2 s/ep (chunks differ from CPU render); reference CPU 8-client 10.9 s/ep; timing claims on the single-client chain.
-- Kit 463b2d9 (both models must propose: Codex stage 2 develops a lead; directives consolidated 2.3 KB; D-020 line reapplied in kit.sh). Codex window 33% of 7 d, full in ~41 h at this rate, resets 12-19 (told user 05:00).
-- Storage: /data-store1 quota 90% (ours 133 GB) -> user decides. Open decisions: Q-007 (moot: E-0032 closed), Q-002, Q-003, Q-004.
+- Goal status: no deliverable met. D1 (board gain on a harder benchmark over the method in use): not met; the method in use itself scored 187/210 on the board vs 172/210 for its predecessor (E-0029). D2 (dynamic tasks vs TurboVLA / pi0.5 on the board): not met, E-0038 inconclusive in sim. D3 (one adopted novel idea): not met, scout batches 1-11 adopted none. Cycles completed (theory -> design -> test): 0. Closed without meeting the goal: D1 1 (E-0032), D2 4 (E-0033, E-0034, E-0036, E-0038) -> a D2 strategy decision review is due, right after the E-0039 result.
+- Method in use: paraphrase-trained head t2_ours_para_t on BCall's 9.5M int8 Hailo-8L encoder.
+- Math target: none (no `deliverable: math` component).
+- Reply owed: the user decides on the kit's machine-level install (kit.json `"machine": false` until then) and on Q-003.
+- Running: E-0039 exec_1 (Opus subagent of this session; build, sanity, smoke; gs09 GPUs 0-7, released at the end of the full run). Prereg revised after review_1 (4 issues accepted), not locked.
+- Next: exec_1 report -> lock E-0039 -> full run (10 cells x ~150) -> audit -> D2 strategy review. E-0040 (board in the loop on E-0038's M2): review_1 and exec_1 (build, board sanity only) started 12-18; its board run does not overlap the E-0039 full run.
+- Ruled out: E-0038 M1 family (launch gate) and the substep belt (launches); belt motion after contact is unsolved, so G-10 is not met.
+- Just finished: kit 463b2d9 -> 14b8358 (12-18); E-0038 closed hold, audit pass.
+- Armed wait: subagent notifications of this session; hourly check job.
+- Open decisions: Q-002, Q-003, Q-004.
+- Site: PI in gs09 dlimp; login2 / Slurm unreachable, no Codex here (Opus subagents take its seats). E-0035 code / results and the G-9 frontier refresh exist only on login2: commit when back. D2 scouting stopped (D-PI-261213-3).
 
 ## Standing
 - Goal: novel, principled improvements to a distilled robot policy on Pi 5 + Hailo-8L, board-measured, on harder benchmarks, vs π0.5 / TurboVLA at deployment timing -> CHARTER.md
@@ -25,7 +27,8 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 ## Queue
 - R: G-9 (user 12-13 06:20, refines G-8) frontier refresh with a dedicated Pi-class section (edge CPU/NPU small policies: best methods, numbers at matched device cost, limits, what none does) -> theses re-checked -> research batch from its rows.
 (best first; preregs exist and are locked unless noted)
-0. E-0039 (running).
+0. E-0039 and E-0040 (running).
+- Kit follow-ups: memory tidy (`mtidy`), first findings digest, process/site_cleanup.sh through scripts/unused.py: next hourly check.
 2. E-0025 HOLD: 3 Pi repeats, Language-minus-Robot-init 0/+1/+4 (mean +1.67 [-3.50, 6.84]); Robot-init flips more (10-17% vs 3-10%).
 
 ## Recent

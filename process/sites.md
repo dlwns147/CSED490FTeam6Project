@@ -18,12 +18,16 @@ other files. Public repository: no addresses, user names, ports or keys here (ss
   gs09:/SSD/sj_dl_imp; full set (305 GB) stays on gs11:/SSD/dl_imp_vla until no longer needed. Never > 1 GB under
   the project root (/login2-data quota 500 GB, file-count quota already over its soft limit).
 - Template clone: /login2-data/leesangjun/SJ/ai-research-loop-template
+- Call limit (D-020): start the session with `export RLOOP_MAX_CALLS_PROJECT=2` (read by scripts/slots.py since kit 14b8358)
 - Site notes: process/site_notes.md "## gsai-login-2"
 - Probe: process/site_status.gsai-login-2.sh
 
-## gs09-dlimp  dlimp
+## gs09-dlimp  dlimp 46b9340cfd1f
+- Template clone: /NAS/SJ/ai-research-loop-template
+- Claude binary: auto
+- Download: on this container directly (gs09 has network and GPUs; SSD 93% full, check space first)
 - Runs only (no PI session here); started from the login node by ssh.
-- 2026-12-18: PI session runs here while gsai-login-2 / Slurm are unreachable (user). GitHub key present (push/pull work; github.com added to known_hosts). No codex CLI here: reviews go to a Claude Opus subagent (deviation noted in each prereg). NVML failed twice on 12-18 (docker restart dlimp restored it); at about 06:49 the user applied a fix and restarted. Fix as given by the user: on the gs09 host add `"exec-opts": ["native.cgroupdriver=cgroupfs"]` to /etc/docker/daemon.json, then `sudo systemctl restart docker` (can stop other containers on that server: agree a time with its users), so systemd no longer resets the container's device permissions. If NVML fails again, check the driver with `docker info | grep -i cgroup` on the host. work/E-0035 was already missing here before the first restart (cause unknown).
+- 2026-12-18: PI session runs here while gsai-login-2 / Slurm are unreachable (user). GitHub key present (push/pull work; github.com added to known_hosts). No codex CLI here: every Codex seat (readings, consults, decision reviews, reviews, audits) goes to a fresh Claude Opus subagent (deviation noted in each prereg). NVML failed twice on 12-18 (docker restart dlimp restored it); at about 06:49 the user applied a fix and restarted. Fix as given by the user: on the gs09 host add `"exec-opts": ["native.cgroupdriver=cgroupfs"]` to /etc/docker/daemon.json, then `sudo systemctl restart docker` (can stop other containers on that server: agree a time with its users), so systemd no longer resets the container's device permissions. If NVML fails again, check the driver with `docker info | grep -i cgroup` on the host. work/E-0035 was already missing here before the first restart (cause unknown).
 - Board access works from this container (checked 2026-12-18 17:30 board time): pi.env + the key it names in ~/.ssh; board idle, 50 C, not throttled, Hailo device present, SD card 89% full (3.2 GB free).
 - Project root (run checkout): /NAS/SJ/POSTECH/dl_imp/project (pi.env there, untracked). Update before a run: `ssh gs02-gs11 docker exec actquant git -C /NAS/SJ/POSTECH/dl_imp/project pull --ff-only` (dlimp has no GitHub key).
 - Slurm smoke 2026-12-12 (jobs 1756614, 1756726): torch sees the RTX3090 in the SIF; LIBERO spatial env resets and steps with EGL via cluster/smoke_sim.py.
