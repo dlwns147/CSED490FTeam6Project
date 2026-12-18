@@ -1,0 +1,32 @@
+START 1797602297 46b9340cfd1f GPUS=1
+free 3199 MB, load 0.00, temp=47.2'C, throttled=0x80000
+idle
+6ff9e84f2926090eedf26a939f3a56e528e6cd9d1ff642206127f549fa8f18ac  ~/llm_cost/vla_rt/t2_ours_para_t_pi_full.pt
+e68560fc574f8286655c1ac2d9661bd1564d289148b5be5fb5b4d86c3070ec79  ~/llm_cost/hefs/x4dn3.hef
+4ee55768e81aa1f14caa75a0f24ac82e1cc7ae78a2d126fe2eb5936281aa3aaa  ~/llm_cost/npu_server.py
+b33d738d0568e81d5d8617551c9fd528f4154c49c0674860fae716acadb092bd  pi_policy_server43.py
+bb32effe74269ec8a32b235f0bb9baa1ef2e4ca144bf31d60d6190f9111171aa  pi_tv_server43.py
+06b6cc8cf2729c62ae08948613f5fbca6fb8a7707dd6dd5eb11e2db29b04fd4b  tv_io.py
+06f3db7751eece14d4885535ba856255ee8a6eb7a85473ed054661db42c4ba72  aux_rel.npz
+a1cd714d5327f001ea36eb7300f4584ff29e139683e93c91cddbef64a0b16ea0  tv_rel.onnx
+servers ready
+tunnel up
+tunnel up
+npu up
+ours up
+tv up
+0 ours.jsonl
+0 tv.jsonl
+0 total
+temp=50.5'C
+throttled=0x80000
+Mem:            8063        2034         342         100        6066        6028
+/dev/mmcblk0p2   29G   25G  2.8G  90% /
+logs -> /SSD/dl_imp_vla/work/E-0043/out/boardlogs/1797603642 (748 decisions)
+servers stopped
+2792M
+servers stopped
+2792M
+removed ~/llm_cost/e43
+3199M
+EXIT 0 1797603651

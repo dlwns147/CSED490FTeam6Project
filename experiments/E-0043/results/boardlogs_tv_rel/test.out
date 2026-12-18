@@ -1,0 +1,88 @@
+/SSD/dl_imp_vla/env/lib/python3.11/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/SSD/dl_imp_vla/baselines/turbovla/turbovla/evaluation/policy.py:395: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  self._checkpoint = torch.load(self.ckpt_path, map_location="cpu")
+{
+ "ck": "rel",
+ "server": {
+  "ok": true,
+  "ck": "rel",
+  "where": "pi",
+  "rtt": 1.2695789337158203
+ },
+ "parity": {
+  "decisions": 61,
+  "tasks": [
+   "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+   "pick up the black bowl next to the ramekin and place it on the plate",
+   "pick up the black bowl on the cookie box and place it on the plate",
+   "pick up the black bowl on the ramekin and place it on the plate",
+   "pick up the black bowl on the stove and place it on the plate",
+   "pick up the black bowl on the wooden cabinet and place it on the plate"
+  ],
+  "max_abs_diff": 1.5497207641601562e-06,
+  "mean_abs_diff": 1.2629006107545138e-07,
+  "gripper_sign_differs": 0,
+  "gripper_values": 732,
+  "repeat_max_diff": 0.0,
+  "scale_mean_abs_action": 0.18307700753211975,
+  "between_successive_decisions_mean": 0.29359734058380127
+ },
+ "steady": {
+  "minutes": 20.0,
+  "request_every_s": 1.8,
+  "decisions": 667,
+  "order": "median p5 p95 min max",
+  "ms": [
+   1191.9,
+   1187.2,
+   1210.1,
+   1184.4,
+   1223.5
+  ],
+  "prep": [
+   3.6,
+   3.6,
+   3.8,
+   3.5,
+   3.9
+  ],
+  "net": [
+   1188.0,
+   1183.5,
+   1206.2,
+   1180.6,
+   1219.7
+  ],
+  "post": [
+   0.2,
+   0.2,
+   0.2,
+   0.2,
+   0.4
+  ],
+  "round_trip": [
+   1197.8,
+   1193.0,
+   1216.3,
+   1190.2,
+   1413.1
+  ],
+  "steps": {
+   "24": 604,
+   "25": 63
+  },
+  "median_ms_per_2min": [
+   1193.8,
+   1191.3,
+   1189.3,
+   1191.2,
+   1191.6,
+   1191.1,
+   1191.7,
+   1191.9,
+   1192.5,
+   1193.2
+  ]
+ }
+}

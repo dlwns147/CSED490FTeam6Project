@@ -755,7 +755,7 @@ for ep in range(A.eps):
                     if A.cf_near<=0 or _r_cf<=1e-3: pend=(t,{**obs,**_ob_cf})+pend[2:]
                     else: CFN.append(-1.0)
                 if A.dauto:  # --dauto: compute now and let the plan arrive after the time it really took (Pi compute, 50 ms per step)
-                    _tp=time.time(); _a1=pre(preprocess_observation(obs)); _a2=pre(preprocess_observation(pend[2])); _tq=time.time(); pl_=P.plan(_a1,_a2); PROF['pre']+=_tq-_tp; PROF['plan']+=time.time()-_tq; dd=max(1,int(np.ceil(DDF[int(DMR.integers(len(DDF)))]/50.0))) if DDF is not None else (A.dd_lo+int(DMR.random()<A.dd_mix)) if A.dd_mix>0 else max(1,int(np.ceil(P.last_ms/50.0))); pend=pend+(pl_,dd); DD.append(dd)
+                    _tp=time.time(); _a1=pre(preprocess_observation(obs)); _a2=pre(preprocess_observation(pend[2])); _tq=time.time(); pl_=P.plan(_a1,_a2); PROF['pre']+=_tq-_tp; PROF['plan']+=time.time()-_tq; dd=max(1,int(np.ceil(DDF[min(len(DDF)-1,int(DMR.random()*len(DDF)))]/50.0))) if DDF is not None else (A.dd_lo+int(DMR.random()<A.dd_mix)) if A.dd_mix>0 else max(1,int(np.ceil(P.last_ms/50.0))); pend=pend+(pl_,dd); DD.append(dd)
             if pend is not None and t==pend[0]+(pend[6] if A.dauto else A.d):
                 E33['arr'].append((pend[0],t)); E33['t_arr0']=t if E33['t_arr0'] is None else E33['t_arr0']
                 # --fresh 1 (mechanism probe): same pause, but the plan sees the observation at its arrival, i.e. zero staleness (impossible on hardware)

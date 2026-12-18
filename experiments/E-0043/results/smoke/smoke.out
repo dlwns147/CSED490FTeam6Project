@@ -1,0 +1,42 @@
+== preflight
+delay files: rel 667 decisions, bc 667
+0, 1 MiB
+1, 1 MiB
+2, 1 MiB
+3, 1 MiB
+== dry4
+24 jobs 48 episodes -> /SSD/dl_imp_vla/work/E-0043/out/dry4.jobs
+launched E-0043-dry4-1797603680, log /SSD/dl_imp_vla/work/E-0043/out/dry4.log, end file /SSD/dl_imp_vla/work/E-0043/out/dry4.end
+EXIT 0 1797603924
+== finalize
+Pairing: {'units': 8, 'start_differs': 0, 'path_differs': 0}
+Board logs: None
+finalized -> experiments/E-0043/results/dry4
+== report
+wrote smoke.md, manifest.md, metrics.json; code hash bba7de7fed095e8b37d6827c9955edb4a0f05d5d01579ab22406de8e79bf4f55
+score.py rc 0
+    "cond": {
+     "mov": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "OURS": 0,
+       "TV": 0
+      }
+     },
+     "s0": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "OURS": 0,
+       "TV": 0
+      }
+     }
+    }
+   }
+  }
+ ],
+ "prereg_sha256": "642b76fc6a27715a76157c3d2e0eeaa23f08d7a2256114ee8681bcbc49cb0d39",
+ "lock_ok": false,
+ "source": "results/smoke/per_unit.jsonl"
+}

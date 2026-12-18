@@ -27,3 +27,6 @@
 {"run_id": "E-0043-dry3-1797599948", "event": "end", "end": 1797600183, "status": "EXIT 0"}
 {"run_id": "E-0043-p2-boardrel", "where": "gs09 dlimp (Pi board)", "gpus": 1, "gpu_ids": "gs09:1", "gpu_type": "RTX3090", "log": "/NAS/SJ/POSTECH/dl_imp/project/experiments/E-0043/results/boardlogs_tv_rel/job.log", "cmd": "code/board_rel_timing.sh (released ckpt on the Pi, 20 min steady + parity)", "code_rev": "ec83c86d185c", "status": "running", "host": "46b9340cfd1f", "eta": "2026-12-18T23:45"}
 {"run_id": "E-0043-p2-boardrel", "event": "note", "note": "first start rc 127 (script not yet synced to gs09); relaunched"}
+{"run_id": "E-0043-p2-boardrel", "event": "submitted", "pid": 752903, "host": "46b9340cfd1f (gs09 dlimp container)"}
+{"run_id": "E-0043-p2-boardrel", "status": "done", "rc": 0, "start": 1797602297, "end": 1797603651}
+{"exp": "E-0043", "event": "release", "lanes": "gs09:1,gs09:2,gs09:3", "call": "p2", "at": "2026-12-18T23:25"}

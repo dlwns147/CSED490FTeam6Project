@@ -1,0 +1,76 @@
+{
+ "rel": {
+  "n": 667,
+  "ms_median_p5_p95_min_max": [
+   1191.9,
+   1187.2,
+   1210.1,
+   1184.4,
+   1223.5
+  ],
+  "steps": {
+   "24": 604,
+   "25": 63
+  },
+  "share_steps": 0.906,
+  "mean_steps": 24.09445277361319,
+  "temp_max": 75.45,
+  "mhz_min": 2400,
+  "prep_median": 3.64,
+  "net_median": 1187.99,
+  "post_median": 0.197,
+  "peak_mb": 858
+ },
+ "bc": {
+  "n": 667,
+  "ms_median_p5_p95_min_max": [
+   1198.2,
+   1194.2,
+   1218.8,
+   1189.9,
+   1504.4
+  ],
+  "steps": {
+   "24": 478,
+   "25": 183,
+   "26": 1,
+   "27": 2,
+   "29": 1,
+   "30": 1,
+   "31": 1
+  },
+  "mean_steps": 24.313343328335833
+ },
+ "median_ms_per_2min_rel": [
+  1193.8,
+  1191.3,
+  1189.3,
+  1191.2,
+  1191.6,
+  1191.1,
+  1191.7,
+  1191.9,
+  1192.5,
+  1193.2
+ ],
+ "median_gap_ms": -6.37,
+ "ks_like_max_cdf_gap": 0.18890554722638686,
+ "parity": {
+  "decisions": 61,
+  "tasks": [
+   "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+   "pick up the black bowl next to the ramekin and place it on the plate",
+   "pick up the black bowl on the cookie box and place it on the plate",
+   "pick up the black bowl on the ramekin and place it on the plate",
+   "pick up the black bowl on the stove and place it on the plate",
+   "pick up the black bowl on the wooden cabinet and place it on the plate"
+  ],
+  "max_abs_diff": 1.5497207641601562e-06,
+  "mean_abs_diff": 1.2629006107545138e-07,
+  "gripper_sign_differs": 0,
+  "gripper_values": 732,
+  "repeat_max_diff": 0.0,
+  "scale_mean_abs_action": 0.18307700753211975,
+  "between_successive_decisions_mean": 0.29359734058380127
+ }
+}

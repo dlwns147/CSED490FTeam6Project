@@ -2,20 +2,24 @@
 # Stage (config.json): S = every arm simulated on gs09 with board-measured delays, verdict SIM-WIN / SIM-LOSS / OPEN, says nothing about the board; B = OURS and TV on the Pi (checks kept from before Revision 2, tested on synthetic files only).
 # RESULT_DIR: <ARM>_<mov|s0>_t<task>_i<init0>.json from rt_eval_e43.py, ARM = OURS TV TV0 TV7 TVX PI0. A missing, double or extra unit in ANY arm stops the analysis: no verdict from an incomplete panel.
 # Episode time = start of the 3 s window if solved, else 60 s. T = solved / total time, per minute. Y = solved. Intervals: 95% percentile bootstrap, tasks resampled, then units within each drawn task, the same draws for both arms, 20k, seed 20261218.
-# Rule on the moving units, in this order: LOSS if upper(T ratio) < 1 or upper(Y difference) < 0; WIN if lower(T ratio) > 1 and lower(Y difference) > -10 pp, AND the same WIN condition holds with task 5 left out (else OPEN); else OPEN.
-# "The lead is decision time" only if, moving, the interval of T(OURS)/T(TV0) contains 1 and that of T(TV0)/T(TV) lies above 1. Everything else is reported without a verdict.
+# Rule on the moving units (ordered verdict per panel): LOSS if upper(T ratio) < 1 or upper(Y difference) < 0; else WIN if lower(T ratio) > 1 and lower(Y difference) > -10 pp; else OPEN. Applied to the full moving panel and again with task 5 left out. SIM-LOSS if the full panel gives LOSS; SIM-WIN only if BOTH panels give WIN; everything else OPEN (a LOSS only without task 5 is OPEN).
+# No sentence attributes the lead to decision time: the report prints T(TV0)/T(TV) and T(OURS)/T(TV0) with their intervals (moving) and nothing more.
 # The verdict of record: results/<name>/stage.json + the rule rows (rule_win, rule_loss; unit "rule") in per_unit.jsonl, read by scripts/score.py.
 import sys, os, re, json, glob, argparse, zlib, numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); from first_grasp import first_grasp
-CAP, DT, M, LOO = 1200, 0.05, 0.10, 5; ARMS = ('OURS', 'TV', 'TV0', 'TV7', 'TVX', 'PI0'); BOARD = ('OURS', 'TV'); SEED, BOOT = 20261218, 20000
+CAP, DT, M, LOO = 1200, 0.05, 0.10, 5; DFN = dict(rel='tv_pi_ms_rel.json', bc='tv_pi_ms.json'); ARMS = ('OURS', 'TV', 'TV0', 'TV7', 'TVX', 'PI0'); BOARD = ('OURS', 'TV'); SEED, BOOT = 20261218, 20000
+
+def panel(ratio_ci, diff_ci):
+    """The complete ordered verdict on ONE panel: LOSS first, then WIN, else OPEN. ratio_ci, diff_ci: (lower, upper)."""
+    if ratio_ci[1] < 1 or diff_ci[1] < 0: return 'LOSS'
+    return 'WIN' if ratio_ci[0] > 1 and diff_ci[0] > -M else 'OPEN'
 
 def verdict(ratio_ci, diff_ci, ratio5=None, diff5=None):
-    """ratio_ci, diff_ci: (lower, upper); ratio5, diff5: the same with task 5 left out (None if task 5 is not in the panel)."""
-    if ratio_ci[1] < 1 or diff_ci[1] < 0: return 'LOSS'
-    win = lambda r, d: r[0] > 1 and d[0] > -M
-    return 'WIN' if win(ratio_ci, diff_ci) and (ratio5 is None or win(ratio5, diff5)) else 'OPEN'
-
-def cause(ours_tv0, tv0_tv): return bool(ours_tv0[0] <= 1 <= ours_tv0[1] and tv0_tv[0] > 1)
+    """Full moving panel and the same panel with task 5 left out (ratio5, diff5; None if task 5 is not in the panel), each by panel().
+    LOSS if the full panel gives LOSS; WIN only if BOTH panels give WIN; everything else OPEN (also a LOSS on the panel without task 5)."""
+    f = panel(ratio_ci, diff_ci)
+    if f == 'LOSS': return 'LOSS'
+    return 'WIN' if f == 'WIN' and (ratio5 is None or panel(ratio5, diff5) == 'WIN') else 'OPEN'
 
 class Boot:
     """Paired two-level bootstrap on arrays [task][unit]; every contrast of one cell uses the same draws."""
@@ -49,13 +53,13 @@ def load(res, want_units, K, dry):
             k = (c, a, t, lo + r['ep']); assert k not in q, ('double unit', k); acc = r['stay']['acc'].get('3'); ok = bool(r['ok']) and acc is not None and acc[0] <= CAP; p = [x for x in P if x['ep'] == r['ep']]; arr = r['m']['arr']; steps = [b_ - a_ for a_, b_ in arr]
             if sim:
                 assert len(p) == (len(r['dd']) if r['dd'] is not None else len(arr)) and all(x['where'] == 'gpu' for x in p if a != 'PI0'), (k, 'decision log')
-                allow = dict(OURS={2}, PI0={3}, TV0={0}, TV7={7}).get(a, K['pi_steps']); assert set(steps) <= allow, (k, 'delay rule', sorted(set(steps))); assert a not in ('TV', 'TVX') or os.path.basename(g['dd_file']) == 'tv_pi_ms.json', (k, 'delay file')
+                allow = dict(OURS={2}, PI0={3}, TV0={0}, TV7={7}, TV=K['pi_steps'][K['board_checkpoint']], TVX=K['pi_steps'][ot])[a]; assert set(steps) <= allow, (k, 'delay rule', sorted(set(steps))); assert a not in ('TV', 'TVX') or os.path.basename(g['dd_file']) == DFN[K['board_checkpoint'] if a == 'TV' else ot], (k, 'delay file')
             elif a in ('OURS', 'TV', 'PI0'):  # measured in every decision
                 assert g['dd_mix'] == 0 and len(p) == len(r['dd']), (k, 'decision log'); assert all(s == max(1, int(np.ceil(x['dec_ms'] / 50))) for x, s in zip(p, r['dd'])), (k, 'delay rule'); steps = r['dd']
                 assert a == 'PI0' or all(x['where'] == 'pi' for x in p), (k, 'not decided on the board')
             elif a == 'TV0': assert set(steps) <= {0}, (k, steps)
             elif a == 'TV7': assert set(steps) <= {7}, (k, steps)
-            else: assert set(steps) <= K['pi_steps'], (k, steps)
+            else: assert set(steps) <= K['pi_steps'][ot], (k, steps)
             for x, s in zip(p, steps): dec.append(dict(x, arm=a, cond=c, task=t, init=lo + r['ep'], steps=s, key=[g['seed'] * 1000003 + r['ep'], None]))
             L = np.array(r['st'], float); ix = {n: i for i, n in enumerate(r['st_cols'])}; off = None
             if ok: z = L[acc[0] - 1]; off = 100 * float(np.hypot(z[ix['bx']] - z[ix['px']], z[ix['by']] - z[ix['py']]))
@@ -82,9 +86,9 @@ def board_match(dec, D):
     out['temp_max'] = max(hot) if hot else None; st = [json.load(open(f)) for f in glob.glob(D + '/**/board_state.json', recursive=True)]; out['throttled'] = sorted({s['throttled'] for s in st}); return out
 
 def main():
-    p = argparse.ArgumentParser(); p.add_argument('res'); p.add_argument('out'); p.add_argument('--units', default=H + '/../results/units.json'); p.add_argument('--config', default=H + '/../results/config.json'); p.add_argument('--delays', default=H + '/../results/tv_pi_ms.json'); p.add_argument('--tasks', default=''); p.add_argument('--dry', type=int, default=0); p.add_argument('--boardlogs', default=''); p.add_argument('--cont', default=''); p.add_argument('--boot', type=int, default=BOOT); A = p.parse_args()
+    p = argparse.ArgumentParser(); p.add_argument('res'); p.add_argument('out'); p.add_argument('--units', default=H + '/../results/units.json'); p.add_argument('--config', default=H + '/../results/config.json'); p.add_argument('--delays', default=H + '/../results', help='folder with tv_pi_ms_rel.json (released) and tv_pi_ms.json (BC)'); p.add_argument('--tasks', default=''); p.add_argument('--dry', type=int, default=0); p.add_argument('--boardlogs', default=''); p.add_argument('--cont', default=''); p.add_argument('--boot', type=int, default=BOOT); A = p.parse_args()
     if os.path.exists(A.res + '/GPU_LOST'): sys.exit('GPU_LOST marker: resume the run first')
-    U = json.load(open(A.units)); K = dict(json.load(open(A.config)), seed_base=U['seed_base']); K['pi_steps'] = {max(1, int(np.ceil(x / 50))) for x in json.load(open(A.delays))['ms']}; T = [int(x) for x in A.tasks.split(',')] if A.tasks else U['tasks']; un = {t: U['units'][str(t)] for t in T}; Q, dec = load(A.res, un, K, A.dry); os.makedirs(A.out, exist_ok=True)
+    U = json.load(open(A.units)); K = dict(json.load(open(A.config)), seed_base=U['seed_base']); K['pi_steps'] = {k: {max(1, int(np.ceil(x / 50))) for x in json.load(open(f'{A.delays}/{f}'))['ms']} for k, f in DFN.items()}; T = [int(x) for x in A.tasks.split(',')] if A.tasks else U['tasks']; un = {t: U['units'][str(t)] for t in T}; Q, dec = load(A.res, un, K, A.dry); os.makedirs(A.out, exist_ok=True)
     I = {c: {t: (un[t]['dry'] if A.dry else un[t][c]) for t in T} for c in ('mov', 's0')}; arr = lambda c, a, f, TT=T: np.array([[float(Q[(c, a, t, i)][f]) for i in I[c][t]] for t in TT]); cell = lambda c, a, TT=T: dict(ok=arr(c, a, 'ok', TT), s=arr(c, a, 's', TT), sw=arr(c, a, 's', TT) + 3.0 * arr(c, a, 'ok', TT)); nu = lambda: {c: len(I[c][T[0]]) for c in I}
     B = Boot(len(T), nu(), A.boot); X = {(c, a): cell(c, a) for c in I for a in ARMS}; C = {}; keep = {}
     for nm, a, b in (('OURS / TV', 'OURS', 'TV'), ('OURS / PI0', 'OURS', 'PI0'), ('OURS / TV0', 'OURS', 'TV0'), ('TV0 / TV', 'TV0', 'TV'), ('OURS / TV7', 'OURS', 'TV7'), ('TV7 / TV', 'TV7', 'TV'), ('OURS / TVX', 'OURS', 'TVX'), ('TV / TVX', 'TV', 'TVX')):
@@ -92,7 +96,7 @@ def main():
     loo = {}
     for t in T if len(T) > 1 else []:
         TT = [x for x in T if x != t]; b = Boot(len(TT), nu(), A.boot); loo[str(t)] = contrast(b, 'mov', cell('mov', 'OURS', TT), cell('mov', 'TV', TT))[0]
-    m = C['OURS / TV | mov']; l5 = loo.get(str(LOO)); V = verdict(m['ratio_ci'], m['diff_ci'], l5 and l5['ratio_ci'], l5 and l5['diff_ci']); loo_v = {t: verdict(x['ratio_ci'], x['diff_ci']) for t, x in loo.items()}
+    m = C['OURS / TV | mov']; l5 = loo.get(str(LOO)); V = verdict(m['ratio_ci'], m['diff_ci'], l5 and l5['ratio_ci'], l5 and l5['diff_ci']); V_full = panel(m['ratio_ci'], m['diff_ci']); loo_v = {t: verdict(x['ratio_ci'], x['diff_ci']) for t, x in loo.items()}
     rr = div(keep[('OURS / TV', 'mov')], keep[('OURS / TV', 's0')]); sec = dict(ratio_of_ratios=dict(est=m['ratio'] / C['OURS / TV | s0']['ratio'] if C['OURS / TV | s0']['ratio'] else None, ci=Boot.ci(rr)))
     w = lambda c, a: dict(ok=X[(c, a)]['ok'], s=X[(c, a)]['sw']); sec['window_charged'] = {c: {k: contrast(B, c, w(c, 'OURS'), w(c, 'TV'))[0][k] for k in ('ratio', 'ratio_ci')} for c in ('mov', 's0')}
     ct = {}
@@ -115,7 +119,7 @@ def main():
             for i in I[c][t]:
                 z = [Q[(c, a, t, i)] for a in ARMS]; n = min(len(y['plate']) for y in z); pair['units'] += 1; pair['start_differs'] += any(np.abs(np.subtract(y['bowl0'], z[0]['bowl0'])).max() > 1e-3 or y['rng'] != z[0]['rng'] for y in z); pair['path_differs'] += any(np.abs(y['plate'][:n] - z[0]['plate'][:n]).max() > 1e-4 for y in z)
     sim = K['stage'] == 'S'; name = f'SIM-{V}' if sim and V != 'OPEN' else V; dev = (lambda a: 'sim') if sim else (lambda a: 'pi5-hailo8l' if a in BOARD else 'gs09-rtx3090')
-    S = dict(stage=K['stage'], verdict=name, rule_win=int(V == 'WIN'), rule_loss=int(V == 'LOSS'), without_task5=l5 and dict(l5, win_condition=loo_v[str(LOO)] == 'WIN'), all_tasks_win_condition=verdict(m['ratio_ci'], m['diff_ci']) == 'WIN', may_say_lead_is_decision_time=cause(C['OURS / TV0 | mov']['ratio_ci'], C['TV0 / TV | mov']['ratio_ci']), board_checkpoint=K['board_checkpoint'], contrasts=C, leave_one_task_out={t: dict(x, verdict=loo_v[t]) for t, x in loo.items()},
+    S = dict(stage=K['stage'], verdict=name, rule_win=int(V == 'WIN'), rule_loss=int(V == 'LOSS'), without_task5=l5 and dict(l5, win_condition=loo_v[str(LOO)] == 'WIN', verdict_alone=loo_v[str(LOO)]), all_tasks_win_condition=V_full == 'WIN', panel_verdicts=dict(full=V_full, without_task5=loo_v.get(str(LOO))), ratios_moving={k: dict(ratio=C[k + ' | mov']['ratio'], ci=C[k + ' | mov']['ratio_ci']) for k in ('TV0 / TV', 'OURS / TV0')}, board_checkpoint=K['board_checkpoint'], contrasts=C, leave_one_task_out={t: dict(x, verdict=loo_v[t]) for t, x in loo.items()},
              secondary=sec, cells=cells, decision_ms=ms, pairing=pair, board_logs=board_match(dec, A.boardlogs) if A.boardlogs and not sim else None, bootstrap=dict(n=A.boot, seed=SEED), panel={c: {str(t): I[c][t] for t in T} for c in I})
     json.dump(S, open(A.out + '/stage.json', 'w'), indent=1)
     with open(A.out + '/per_unit.jsonl', 'w') as fb:
@@ -125,7 +129,7 @@ def main():
         for (c, a, t, i), v in sorted(Q.items()):
             for mt, x in (('success_60s', v['ok']), ('episode_s', v['s']), ('first_grasp', v['fg'])): wr(ran_on=dev(a), metric=mt, group=f'{a}|{c}', unit=f't{t}_i{i}', value=x, by=dict(task=str(t), cond=c))
     p1 = lambda x: f"{x['ratio']:.2f} [{x['ratio_ci'][0]:.2f}, {x['ratio_ci'][1]:.2f}] | {100*x['diff']:+.1f} [{100*x['diff_ci'][0]:+.1f}, {100*x['diff_ci'][1]:+.1f}]"
-    L = [f"Verdict: **{name}** (moving, OURS against TV, {'in simulation with board-measured delays' if sim else 'both on the same Pi'}, TurboVLA checkpoint {K['board_checkpoint']}). With all tasks the WIN condition holds: {S['all_tasks_win_condition']}; without task 5: {S['without_task5'] and S['without_task5']['win_condition']}. May write \"the lead is decision time\": {S['may_say_lead_is_decision_time']}.", '', '| contrast | completions per minute, ratio | success difference, pp |', '|---|---|---|'] + [f"| {n.replace(' | ', ', ')} | {p1(x)} |" for n, x in C.items()]
+    L = [f"Verdict: **{name}** (moving, OURS against TV, {'in simulation with board-measured delays' if sim else 'both on the same Pi'}, TurboVLA checkpoint {K['board_checkpoint']}). Panel verdicts (LOSS, then WIN, else OPEN): all tasks {V_full}; without task 5 {S['panel_verdicts']['without_task5']}. SIM-WIN needs both WIN; SIM-LOSS needs LOSS on all tasks. Ratios of completions per minute, moving: T(TV0)/T(TV) = {S['ratios_moving']['TV0 / TV']['ratio']:.2f} [{S['ratios_moving']['TV0 / TV']['ci'][0]:.2f}, {S['ratios_moving']['TV0 / TV']['ci'][1]:.2f}], T(OURS)/T(TV0) = {S['ratios_moving']['OURS / TV0']['ratio']:.2f} [{S['ratios_moving']['OURS / TV0']['ci'][0]:.2f}, {S['ratios_moving']['OURS / TV0']['ci'][1]:.2f}].", '', '| contrast | completions per minute, ratio | success difference, pp |', '|---|---|---|'] + [f"| {n.replace(' | ', ', ')} | {p1(x)} |" for n, x in C.items()]
     L += ['', '| left out (moving) | ratio | success pp | verdict alone |', '|---|---|---|---|'] + [f"| task {t} | {p1(x)} | {loo_v[t]} |" for t, x in loo.items()] + ['', f"Window of 3 s charged to each success: {sec['window_charged']}", f"Ratio moving over ratio at speed 0 (no conclusion drawn): {sec['ratio_of_ratios']}"]
     L += ['', '| cell | solved | per min | s when solved | first grasp | offset cm, median / p90 | still on the plate 10 s later | solved by task | failures | delay steps |', '|' + '---|' * 10] + [f"| {n.replace(' | ', ', ')} | {x['ok']}/{x['n']} | {x['per_min']:.2f} | {x['time_when_solved'] or 0:.1f} | {x['first_grasp']} | {x['offset_cm']} | {x['on_plate_10s_later']} | {list(x['ok_by_task'].values())} | {x['failures']} | {x['steps']} |" for n, x in cells.items()]
     L += ['', 'Decision time reported by the policy server, ms (median, p95, max)' + (': GPU servers shared by several clients, NOT the delays used' if sim else ':')] + [f'- {k}: {v}' for k, v in ms.items()] + ['', f'Pairing: {pair}', f"Board logs: {S['board_logs']}"]

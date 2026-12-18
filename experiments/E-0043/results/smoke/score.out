@@ -1,0 +1,122 @@
+{
+ "verdict": "invalid",
+ "problems": [
+  "prereg.lock missing or not the sha256 of prereg.md"
+ ],
+ "notes": [],
+ "units_short": {},
+ "units_required": 0,
+ "checks": [
+  {
+   "role": "win",
+   "metric": "rule_win",
+   "group": "OURS",
+   "vs": "TV",
+   "direction": "above",
+   "threshold": 0.5,
+   "value": 1.0,
+   "status": "met",
+   "n": {
+    "OURS": 1,
+    "TV": 1
+   },
+   "paired": true,
+   "ci95": null,
+   "by": {
+    "task": {
+     "1": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "OURS": 0,
+       "TV": 0
+      }
+     },
+     "6": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "OURS": 0,
+       "TV": 0
+      }
+     }
+    },
+    "cond": {
+     "mov": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "OURS": 0,
+       "TV": 0
+      }
+     },
+     "s0": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "OURS": 0,
+       "TV": 0
+      }
+     }
+    }
+   }
+  },
+  {
+   "role": "kill",
+   "metric": "rule_loss",
+   "group": "OURS",
+   "vs": "TV",
+   "direction": "above",
+   "threshold": 0.5,
+   "value": 0.0,
+   "status": "not met",
+   "n": {
+    "OURS": 1,
+    "TV": 1
+   },
+   "paired": true,
+   "ci95": null,
+   "by": {
+    "task": {
+     "1": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "OURS": 0,
+       "TV": 0
+      }
+     },
+     "6": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "OURS": 0,
+       "TV": 0
+      }
+     }
+    },
+    "cond": {
+     "mov": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "OURS": 0,
+       "TV": 0
+      }
+     },
+     "s0": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "OURS": 0,
+       "TV": 0
+      }
+     }
+    }
+   }
+  }
+ ],
+ "prereg_sha256": "642b76fc6a27715a76157c3d2e0eeaa23f08d7a2256114ee8681bcbc49cb0d39",
+ "lock_ok": false,
+ "source": "results/smoke/per_unit.jsonl"
+}
