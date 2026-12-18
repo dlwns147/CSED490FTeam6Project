@@ -9,7 +9,7 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 - Method in use: t2_ours_para_t on BCall's 9.5M int8 Hailo-8L encoder.
 - Math target: none.
 - Reply owed: the user decides the machine-level install, Q-003, Q-008.
-- Running (2 calls): (a) E-0043 exec_p1 (Sonnet, gs09 GPUs 1-3): second dry run, pi0.5 repeatability, 5 plain episodes per arm, score.py -> results/probes/p1.md -> Codex reading, prereg revision 3 (D-PI-261218-E43), fix check, lock, stage S. (b) grounding/D1-camera-shift (Codex) -> if its `open` line keeps the question, `ex E-0042 p2 sonnet 8` (brief written: calls/exec_p2.PROMPT.md, stored traces, no GPU), adding its Grounding line first.
+- Running (2 calls, both alive 22:42): (a) E-0043 review_2 (Codex; prereg revision 3 = stage S only; p1 checks passed, code_rev 56ba2ad694d39403) -> ok: lock, launch check, stage S on gs09 (30-50 min); issues: fix + fix check (round cap reached: a new design change needs a new E). (b) E-0042 exec_p2 (Sonnet, stored traces, signed camera-shift test) -> p2.md -> Codex reading: aligned -> screen a geometric correction (view restoration is a baseline, not ours); not aligned -> paired-view flow agreement is the training control; mixed -> no method chosen.
 - Next: as above; the board once at the end (D-022).
 - Ruled out: the pause as the cause (E-0039); more of E-0032's labels; belts that drive a grasped bowl (E-0038).
 - Armed wait: watch.py on gsai-login-2; hourly job.
@@ -29,8 +29,8 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 ## Queue
 - R (first reader done 2026-12-18: scouts/frontier-261218/pi_class.md; second blind reader and merge into process/frontier.md after E-0042's result): G-9 (user 12-13 06:20, refines G-8) frontier refresh with a dedicated Pi-class section (edge CPU/NPU small policies: best methods, numbers at matched device cost, limits, what none does) -> theses re-checked -> research batch from its rows.
 (best first; preregs exist and are locked unless noted)
-0. E-0042, E-0043 (building).
-- Kit follow-ups: directives tidy (one Active entry does not fit the Resume), findings digest (due 12:50 UTC): next check.
+0. E-0043 stage S (in review), E-0042 p2 (running).
+- Storage: /data-store1 at 90% of its quota. process/site_cleanup.sh stays off: renumbered login2 experiments (E-0048..E-0056) keep their old names on disk (work/E-0038..E-0046), so its delete-by-number could remove the wrong folder. Next: list our large folders, show the user before deleting.
 2. E-0025 HOLD: 3 Pi repeats, Language-minus-Robot-init 0/+1/+4 (mean +1.67 [-3.50, 6.84]); Robot-init flips more (10-17% vs 3-10%).
 
 ## Recent
