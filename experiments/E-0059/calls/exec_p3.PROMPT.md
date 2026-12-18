@@ -234,9 +234,9 @@ Probe p3 of E-0059: the checkpoint p2 called missing is on gs11. Does it bring b
 - Basis: reading process/readings/E-0059-p2
 - Follows: next
 - Grounding: none — a check of our own stored baseline and records
-- Already measured: results/probes/p2.md and p2_addendum.md (read both first). gs11:/SSD/dl_imp_vla/turbo_ft/turbo_bcall.pth has the recorded md5 79c72e1f9f7fc25127ba716f69c2478c. The FP32 decision graph matches its 24 stored pairs to 5.6e-6. With the released text encoder 8 of 10 recorded outcomes agreed. Board records: ours 187, rival 166 of 210. Means per episode 113 s and 207 s: 18.7 board-hours for 210 cells, 12.4 for 140, before swaps.
+- Already measured: results/probes/p2.md and results/p2_addendum.md (read both first). gs11:/SSD/dl_imp_vla/turbo_ft/turbo_bcall.pth has the recorded md5 79c72e1f9f7fc25127ba716f69c2478c. The FP32 decision graph matches its 24 stored pairs to 5.6e-6. With the released text encoder 8 of 10 recorded outcomes agreed. Board records: ours 187, rival 166 of 210. Means per episode 113 s and 207 s: 18.7 board-hours for 210 cells, 12.4 for 140, before swaps.
 - Analysis: if the text encoder was the cause, the recovered one should give back the stored features to rounding, and a replay with the recorded delays of each episode should follow the board's action traces until the first timing or contact difference; outcomes on 20 cells should agree as often as our own head's do (9 of 10). Unknown: whether the board's per-decision delays were stored per episode.
-- Derivation: none — a check
+- Derivation: none — a setup check of stored files and records, nothing to derive
 - Feeds: not math — decides whether the comparison is registered (S2)
 - Stop if: the copy's md5 differs, or its features miss the 20 stored sets by more than 1e-4. Report and finish parts 3 to 5.
 Part 1, the file: copy turbo_bcall.pth from gs11 to gs09 /SSD/dl_imp_vla/turbo_ft (1.7 GB; alias gs02-gs11; never through the login node's disk), md5 and sha256 on arrival. Load it; text features and masks for the 20 stored strings against text.npz; decision outputs against ref.npz through the graph; the weights of the graph against the checkpoint.
