@@ -49,7 +49,7 @@
 - Where: gs09 GPUs, one GPU type, container dlimp. Budget: 4 GPU-h (expected 1.5-2.5), 30-50 min.
 - Verdict of record: code/analyze.py, scored by score.py through the rule rows.
 - Reviewed: review_2 (ok_to_lock: false; 3 blocking issues, all accepted below)
-- Fix-checked: pending fixcheck_1
+- Fix-checked: fixcheck_1, sha256 52617e31571eeba0b7520e6a39e257015c336f1bed12e4dc6bc4f12ce0c5f898
 
 ```predictions
 - {role: win, metric: rule_win, group: OURS, vs: TV, direction: above, threshold: 0.5, rule: true, analyzer: code/analyze.py}
