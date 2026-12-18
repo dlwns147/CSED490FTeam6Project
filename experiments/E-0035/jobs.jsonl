@@ -117,3 +117,22 @@
 {"run_id": "E-0035-basefull-e3a", "event": "submitted", "host": "gs09"}
 {"run_id": "E-0035-basefull-e3b", "where": "gs09 dlimp", "gpus": 1, "gpu_ids": "3", "gpu_type": "RTX 3090", "log": "/SSD/dl_imp_vla/work/E-0035/basefull/lane_E-0035-basefull-e3b.log (gs09)", "cmd": "code/gs09_base_lane5.sh E-0035-basefull-e3b 3 (unfinished base jobs, mkdir-locked)", "status": "running", "host": "gs09"}
 {"run_id": "E-0035-basefull-e3b", "event": "submitted", "host": "gs09"}
+{"run_id": "E-0035-smoke1", "event": "end", "status": "abandoned", "note": "2026-12-18: no process in gs09 dlimp, work dir missing; E-0035 superseded"}
+{"run_id": "E-0035-smoke3", "event": "end", "status": "abandoned", "note": "2026-12-18: no process in gs09 dlimp, work dir missing; E-0035 superseded"}
+{"run_id": "E-0035-smoke4", "event": "end", "status": "abandoned", "note": "2026-12-18: no process in gs09 dlimp, work dir missing; E-0035 superseded"}
+{"run_id": "E-0035-smoke5", "event": "end", "status": "abandoned", "note": "2026-12-18: no process in gs09 dlimp, work dir missing; E-0035 superseded"}
+{"run_id": "E-0035-smoke6", "event": "end", "status": "abandoned", "note": "2026-12-18: no process in gs09 dlimp, work dir missing; E-0035 superseded"}
+{"run_id": "E-0035-smoke7", "event": "end", "status": "abandoned", "note": "2026-12-18: no process in gs09 dlimp, work dir missing; E-0035 superseded"}
+{"run_id": "E-0035-smoke7b", "event": "end", "status": "abandoned", "note": "2026-12-18: no process in gs09 dlimp, work dir missing; E-0035 superseded"}
+{"run_id": "E-0035-chain2", "event": "end", "status": "abandoned", "note": "2026-12-18: no process in gs09 dlimp, work dir missing; E-0035 superseded"}
+{"run_id": "E-0035-basefull-g6b3", "event": "end", "status": "abandoned", "note": "2026-12-18: no process in gs09 dlimp, work dir missing; E-0035 superseded"}
+{"run_id": "E-0035-basefull-g7a3", "event": "end", "status": "abandoned", "note": "2026-12-18: no process in gs09 dlimp, work dir missing; E-0035 superseded"}
+{"run_id": "E-0035-basefull-g7b3", "event": "end", "status": "abandoned", "note": "2026-12-18: no process in gs09 dlimp, work dir missing; E-0035 superseded"}
+{"run_id": "E-0035-basefull-e0a", "event": "end", "status": "abandoned", "note": "2026-12-18: no process in gs09 dlimp, work dir missing; E-0035 superseded"}
+{"run_id": "E-0035-basefull-e0b", "event": "end", "status": "abandoned", "note": "2026-12-18: no process in gs09 dlimp, work dir missing; E-0035 superseded"}
+{"run_id": "E-0035-basefull-e1a", "event": "end", "status": "abandoned", "note": "2026-12-18: no process in gs09 dlimp, work dir missing; E-0035 superseded"}
+{"run_id": "E-0035-basefull-e1b", "event": "end", "status": "abandoned", "note": "2026-12-18: no process in gs09 dlimp, work dir missing; E-0035 superseded"}
+{"run_id": "E-0035-basefull-e2a", "event": "end", "status": "abandoned", "note": "2026-12-18: no process in gs09 dlimp, work dir missing; E-0035 superseded"}
+{"run_id": "E-0035-basefull-e2b", "event": "end", "status": "abandoned", "note": "2026-12-18: no process in gs09 dlimp, work dir missing; E-0035 superseded"}
+{"run_id": "E-0035-basefull-e3a", "event": "end", "status": "abandoned", "note": "2026-12-18: no process in gs09 dlimp, work dir missing; E-0035 superseded"}
+{"run_id": "E-0035-basefull-e3b", "event": "end", "status": "abandoned", "note": "2026-12-18: no process in gs09 dlimp, work dir missing; E-0035 superseded"}

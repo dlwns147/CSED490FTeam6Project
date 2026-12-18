@@ -1,4 +1,8 @@
-status: done        # exec_4: the new belt (sub) meets g6 but FAILS g2 in both arms, so by the fallback rule the exec_3 belt (step) is the default again; it passes g1-g5, G-10 stays unmet. Full run NOT launched.
+status: closed         # HOLD (INCONCLUSIVE), audit pass, 2026-12-18; M2 only, "moves until touched"; G-10 not met; no board stage
+
+# Result (PI, 2026-12-18)
+G-10 is not met: a touched bowl moves at about 1 cm/s instead of 11, so every statement covers a target that moves until it is touched. D = +6.7 pp [-28.0, +41.5], R_move 2.71 [0.98, 7.68], R_static 3.17 [2.69, 3.74]: INCONCLUSIVE. The gap comes from task 8 alone. Tables: results/full/stage.md; audit and allowed claims: audit.md. The "transport" failure label in stage.md also counts missed grasps (audit). The executor's reports follow, newest first.
+
 
 # Report E-0038 — exec_4 (last belt change)
 

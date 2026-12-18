@@ -5,10 +5,9 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 ## Now
 - Method in use: paraphrase-trained head t2_ours_para_t on BCall's 9.5M int8 Hailo-8L encoder (E-0029 PROMOTE; board 187/210 vs 172/210).
 - Focus G-7 (D2): dynamic tasks vs pi0.5 / TurboVLA at deployment timing. E-0033/E-0034 HOLD: speed alone does not win; our head loses on F3 placing (34/54 failures in place phase). Tracks G-5/G-6: project track gets GPUs first.
-- 12-18 PI runs in gs09 dlimp (login2/Slurm unreachable; no Codex). G-10 -> E-0038 continuous-motion benchmark (prereg revised after review_1 and exec_1; not locked). M1 dropped (gate g2). Two belts tried for M2: exec_4 keeps a touched bowl moving but launches it (g2 fail) -> fallback exec_3 belt, claims scoped to "moves until touched", G-10 unmet. Full run done 08:19: INCONCLUSIVE / score.py hold (results/full/stage.md): D +6.7 pp [-28.0,+41.5]; moving success OURS 89/97, N 90, TV 80, PI0 91; speed 0 OURS 97, TV 95; R_move 2.71 vs R_static 3.17; the gap is task 8 alone (TV 30% vs OURS 90%). Running: audit (Opus, audit.md, incl. task 8 cause). Next: audit -> close E-0038 -> final slides. Raw traces only on gs09 work/E-0038/out (65 MB, git-ignored). E-0035 code/results only on login2: commit when back.
+- 12-18 PI runs in gs09 dlimp (login2/Slurm unreachable; no Codex). User is wrapping up the project. E-0038 CLOSED hold (see Recent); nothing is running, gs09 GPUs 0-7 free by choice (wrap-up). Next: final slides (docs/final/slides_draft.md, untracked, the user's): check numbers against reports, F3 figure from E-0037, demo video, 12M architecture figure, board photo. Reply owed: presentation date. E-0035 code/results only on login2: commit when back.
 - G-9 frontier refresh (scouts/frontier-261213b) was a login2 call: paused while login2 is unreachable.
 - 05:45 G-8 / D2 research: batches 9, 10, 11, 11c adopted nothing (identification fails; repairs add rules). D-PI-261213-3: stop D2 scouting until new input (E-0035 result); project track carries D2. Inputs gained: E-0036 p1, E-0037 anatomy (failures = first release right after reversal lands 10-16 cm off, then failed static re-place).
-- 05:15 E-0036 dropped before lock (probe p1: no release postponement; 16-18 off-target releases per episode; RC = E8). Fact -> observations, batch 10 K1.
 - 04:55 E-0032 CLOSED hold (audit pass): base 58.1, C 60.0, R 58.1; R-C -1.9 [-10.7,+7.1].
 - E-0031 round 2 done: screening chain GPU render + persistent workers 2.2 s/ep (chunks differ from CPU render); reference CPU 8-client 10.9 s/ep; timing claims on the single-client chain.
 - Kit 463b2d9 (both models must propose: Codex stage 2 develops a lead; directives consolidated 2.3 KB; D-020 line reapplied in kit.sh). Codex window 33% of 7 d, full in ~41 h at this rate, resets 12-19 (told user 05:00).
@@ -26,10 +25,11 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 ## Queue
 - R: G-9 (user 12-13 06:20, refines G-8) frontier refresh with a dedicated Pi-class section (edge CPU/NPU small policies: best methods, numbers at matched device cost, limits, what none does) -> theses re-checked -> research batch from its rows.
 (best first; preregs exist and are locked unless noted)
-0. Next: E-0033 design (G-7 Pi-advantage dynamic tasks). Project track: E-0032 LIBERO-10 recovery distillation (running). Research track: G-4 batches 1-8 closed 0 adopted (scouts/261212-*/dispositions.md).
+0. Wrap-up: final slides; no new experiment unless the user asks.
 2. E-0025 HOLD: 3 Pi repeats, Language-minus-Robot-init 0/+1/+4 (mean +1.67 [-3.50, 6.84]); Robot-init flips more (10-17% vs 3-10%).
 
 ## Recent
+- 2026-12-18 E-0038 HOLD (audit pass, sim, target moves until touched): moving success OURS 89/97, TurboVLA 80/97, pi0.5 91/97; D +6.7 pp [-28.0,+41.5], carried by task 8; speed ratio 3.17 at rest, 2.71 moving. E-0035 abandoned (superseded).
 - 2026-12-12 E-0029 PROMOTE (audit pass): board paraphrase head 187/210 vs g339 BCall 172/210, +7.14 [+2.86,+11.90]; Language +7 only resolved family; post-lift failures 33->15; now the method in use. C-0053.
 - 2026-12-12 E-0027 HOLD (audit pass): pi0.5 fails 3/8 of BCall's board Robot-init failures, solves 5 (student-side gap); teacher nominal failure 39% [14,58]; no inheritance/difficulty rule met.
 - 2026-12-12 E-0020 HOLD (audit pass): sim name-switch score reset .75/.70 -> first moving replan .285/.155 -> last pre-close .105/.03; expert reference fails on moving states too, so decline vs state difficulty unresolved; all actions open.
