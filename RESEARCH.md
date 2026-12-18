@@ -9,7 +9,7 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 - Method in use: t2_ours_para_t on BCall's 9.5M int8 Hailo-8L encoder.
 - Math target: none.
 - Reply owed (user): do the two evaluations measure what they want (D1: average over seven perturbation families, 520 actions; D2: bowl at rest, plate reversing, 3 s on it); the machine-level install, Q-003, Q-008.
-- Running: (a) E-0058 p1, gs09 GPUs 0-3 -> reading -> S2. (b) derivation 1219-L10-precision (Codex writes; my estimate in process/derivations_notes) -> Claude proof review -> S2 or replan; E-0057's sealed units stay closed.
+- Running: (a) E-0058 p1, gs09 GPUs 0-3 -> reading -> S2. (b) derivation 1219-L10-precision written: the development pairs cannot settle it (limit 13.9 pp if the observed task spread is real, 7.8 if corrected for noise, limit needed 13) -> Claude proof review running -> replan expected; E-0057's sealed units stay closed.
 - Next: as above; the board comparison once at the end (D-022). D1's missing piece is still a contribution.
 - Ruled out: the pause as the cause (E-0039); more of E-0032's labels; belts that drive a grasped bowl (E-0038).
 - Armed wait: watch.py; hourly job.

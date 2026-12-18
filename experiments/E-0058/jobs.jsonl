@@ -8,3 +8,5 @@
 {"run_id": "E-0058-a3-f237", "status": "done", "rc": 0}
 {"run_id": "E-0058-a3-render", "status": "done", "rc": 0, "note": "f381 cells ran; software-render cells failed (no PY) and were relaunched as E-0058-a3-render-sw"}
 {"run_id": "E-0058-a2-ours", "where": "gs09 dlimp", "gpus": 1, "gpu_ids": "3", "gpu_type": "RTX3090", "log": "/SSD/dl_imp_vla/work/E-0058/a2_ours.log", "cmd": "code/a2_ours.sh 3", "code_rev": "p1", "status": "running", "host": "gs09", "eta": "2026-12-19T04:50"}
+{"run_id": "E-0058-b-clean", "where": "gs09 dlimp", "gpus": 1, "gpu_ids": "1", "gpu_type": "RTX3090", "log": "/SSD/dl_imp_vla/work/E-0058/b/clean.log", "cmd": "code/b_clean.sh (off, dep)", "code_rev": "p1", "status": "running", "host": "gs09", "eta": "2026-12-19T05:00"}
+{"run_id": "E-0058-c-repeat", "where": "gs09 dlimp", "gpus": 3, "gpu_ids": "0,2,3", "gpu_type": "RTX3090", "log": "/SSD/dl_imp_vla/work/E-0058/c/all.log", "cmd": "code/c_all.sh", "code_rev": "p1", "status": "running", "host": "gs09", "eta": "2026-12-19T05:15"}
