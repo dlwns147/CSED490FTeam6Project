@@ -1,0 +1,6 @@
+START 1797613018 46b9340cfd1f
+ready
+DONE c_s1135000_t8_ep6.npz 13 median ms 9.63
+DONE c_s1140000_t8_ep1.npz 13 median ms 9.63
+pi servers stopped
+EXIT 0 1797613039

@@ -1,0 +1,32 @@
+START 1797612865 46b9340cfd1f
+ready
+DONE c_s1110000_t5_ep2.npz 13 median ms 9.62
+DONE c_s1115000_t0_ep9.npz 13 median ms 9.63
+DONE c_s1115000_t1_ep9.npz 13 median ms 9.63
+DONE c_s1115000_t2_ep6.npz 13 median ms 9.63
+DONE c_s1115000_t4_ep6.npz 13 median ms 9.62
+DONE c_s1115000_t6_ep6.npz 13 median ms 9.63
+DONE c_s1115000_t7_ep7.npz 13 median ms 9.63
+DONE c_s1120000_t4_ep7.npz 13 median ms 9.63
+DONE c_s1120000_t4_ep9.npz 13 median ms 9.62
+DONE c_s1120000_t5_ep9.npz 13 median ms 9.63
+DONE c_s1125000_t1_ep2.npz 13 median ms 9.63
+DONE c_s1125000_t5_ep1.npz 13 median ms 9.62
+DONE c_s1130000_t0_ep4.npz 13 median ms 9.62
+DONE c_s1130000_t2_ep4.npz 13 median ms 9.63
+DONE c_s1130000_t4_ep9.npz 13 median ms 9.63
+DONE c_s1135000_t0_ep9.npz 13 median ms 9.62
+DONE c_s1135000_t1_ep7.npz 13 median ms 9.63
+DONE c_s1135000_t2_ep7.npz 13 median ms 9.63
+DONE c_s1135000_t6_ep7.npz 13 median ms 9.63
+DONE c_s1135000_t6_ep9.npz 13 median ms 9.63
+DONE c_s1140000_t0_ep2.npz 13 median ms 9.62
+DONE c_s1140000_t1_ep3.npz 13 median ms 9.62
+DONE c_s1140000_t2_ep9.npz 13 median ms 9.63
+DONE c_s1140000_t6_ep4.npz 13 median ms 9.60
+DONE c_s1145000_t5_ep6.npz 13 median ms 9.64
+DONE c_s1145000_t7_ep0.npz 13 median ms 9.63
+DONE c_s1145000_t7_ep3.npz 13 median ms 9.59
+DONE c_s1145000_t7_ep6.npz 13 median ms 9.63
+pi servers stopped
+EXIT 0 1797612923

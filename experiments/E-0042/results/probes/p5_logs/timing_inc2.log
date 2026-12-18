@@ -1,0 +1,49 @@
+START 1797613457 46b9340cfd1f head t2_l10_dagger3bcall
+local 60a9539756e3af020e466d4ca8725855104d0b430873612d0e9c2d98218ea053
+pi 60a9539756e3af020e466d4ca8725855104d0b430873612d0e9c2d98218ea053
+e68560fc574f8286655c1ac2d9661bd1564d289148b5be5fb5b4d86c3070ec79
+19ac2424e91881b305eac5bc363a9bccc4f793a8e67f70d75bf324fd38ebccac
+ready
+ 02:04:53 up 36 days,  5:50,  2 users,  load average: 0.88, 0.62, 0.26
+temp=47.7'C
+throttled=0x80000
+{
+ "head": "t2_l10_dagger3bcall",
+ "n": 220,
+ "encode_now_ms": {
+  "median": 15.745792388916016,
+  "p95": 15.799159049987793,
+  "mean": 15.749839782714844
+ },
+ "encode_prev_ms": {
+  "median": 19.234678268432617,
+  "p95": 19.25511932373047,
+  "mean": 19.234283447265625
+ },
+ "head_ms": {
+  "median": 34.60551834106445,
+  "p95": 37.89274597167969,
+  "mean": 33.81380844116211
+ },
+ "board_decision_ms_encode_now_plus_head": {
+  "median": 50.363189697265625,
+  "p95": 53.636131286621094,
+  "mean": 49.56364440917969
+ },
+ "server_total_ms": {
+  "median": 69.88957214355469,
+  "p95": 73.20150756835938,
+  "mean": 69.09603118896484
+ },
+ "client_round_trip_ms": {
+  "median": 76.3483764603734,
+  "p95": 79.71402034163475,
+  "mean": 75.63062513416463
+ },
+ "known_answer_max_abs_vs_torch": 1.1622905731201172e-05,
+ "known_answer_n": 16
+}
+temp=51.0'C
+throttled=0x80000
+pi servers stopped
+EXIT 0 1797613524
