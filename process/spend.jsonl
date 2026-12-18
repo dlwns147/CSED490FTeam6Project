@@ -37,3 +37,4 @@
 {"t": "2026-12-18T21:56", "hours": 24, "claude_usd": {}, "pi_usd": 1.17, "codex_fresh": {}, "codex_cached": 0, "codex_window_pct": 48.0}
 {"t": "2026-12-18T22:04", "hours": 24, "claude_usd": {}, "pi_usd": 1.84, "codex_fresh": {}, "codex_cached": 0, "codex_window_pct": 49.0}
 {"t": "2026-12-18T22:17", "hours": 24, "claude_usd": {}, "pi_usd": 2.94, "codex_fresh": {"other:process": 25232}, "codex_cached": 103312, "codex_window_pct": 49.0}
+{"t": "2026-12-19T03:40", "hours": 24, "claude_usd": {"executor": 21.77, "other:process": 0.1}, "pi_usd": 19.45, "codex_fresh": {"review": 519885, "audit": 64660, "other:experiments": 162812, "other:process": 695160, "scout": 96107}, "codex_cached": 12006048, "codex_window_pct": 54.0}

@@ -1,0 +1,32 @@
+=== solved: task 0 unit 12 ok True recorded t_ok 427 steps 368 (18.40 s); release cmds [82, 114, 122, 186, 301, 362, 402, 426]; breaks [[86, 87, 'hand'], [88, 106, 'hand'], [128, 176, 'hand'], [189, 190, 'hand'], [218, 263, 'hand'], [305, 312, 'hand']]; acc3 [368, 427]
+first release cmd r1=82; wsB=86 (k = j+1, j = first step >= r1 with grip<=0 and opening>0.02); so ceiling time = 4.30 s vs recorded 18.40 s
+rows j, grip_cmd, opening, c_bg(hand), c_bp, c_bt(table), plate_y, bowl_y, vrel_step, upz, offset_cm  around r1..r1+8:
+  j=81 grip=+0 open=0.010 hand=1 bp=0 tab=0 py=0.2604 by=0.1925 vrel=0.0647 upz=0.992 off=6.80
+  j=82 grip=-0 open=0.009 hand=1 bp=0 tab=0 py=0.2553 by=0.1924 vrel=0.1111 upz=0.990 off=6.30
+  j=83 grip=-1 open=0.011 hand=1 bp=0 tab=0 py=0.2503 by=0.1916 vrel=0.0978 upz=0.983 off=5.88
+  j=84 grip=-1 open=0.016 hand=0 bp=1 tab=0 py=0.2453 by=0.1877 vrel=0.0855 upz=0.965 off=5.77
+  j=85 grip=-1 open=0.022 hand=0 bp=1 tab=0 py=0.2403 by=0.1826 vrel=0.0017 upz=0.950 off=5.78
+  j=86 grip=-1 open=0.031 hand=1 bp=1 tab=0 py=0.2366 by=0.1789 vrel=0.0013 upz=0.932 off=5.79
+  j=87 grip=-1 open=0.040 hand=0 bp=1 tab=0 py=0.2354 by=0.1776 vrel=0.0008 upz=0.933 off=5.78
+  j=88 grip=-1 open=0.049 hand=0 bp=1 tab=0 py=0.2366 by=0.1789 vrel=0.0006 upz=0.933 off=5.78
+  j=89 grip=-1 open=0.059 hand=0 bp=1 tab=0 py=0.2404 by=0.1827 vrel=0.0003 upz=0.933 off=5.78
+first contacts: stay 0 start j0=85 contact jc=86 full=False window j=76..85: {'vmax': 0.0017, 'vmean': 0.0017, 'tilt': 18.20221064295229, 'off': 5.779537092189997, 'n': 1}
+  j=76 hand=1 vrel=0.0052 upz=0.996 off=7.69
+  j=85 hand=0 vrel=0.0017 upz=0.950 off=5.78
+  j=86 hand=1 vrel=0.0013 upz=0.932 off=5.79
+first contacts: stay 1 start j0=87 contact jc=105 full=True window j=95..104: {'vmax': 0.00215, 'vmean': 0.000544, 'tilt': 21.149844877233075, 'off': 5.771176743091483, 'n': 10}
+  j=95 hand=0 vrel=0.0008 upz=0.933 off=5.77
+  j=104 hand=0 vrel=0.0001 upz=0.933 off=5.75
+  j=105 hand=1 vrel=0.0329 upz=0.934 off=5.60
+=== failed: task 0 unit 10 ok False recorded t_ok None steps 1200 (60.00 s); release cmds [79, 101, 138, 162, 188, 204, 266, 274, 290, 330, 354, 362, 370, 378, 386, 394, 402, 407, 413, 456, 499, 595, 610, 632, 635, 674, 696, 707, 730, 748, 751, 762, 810, 855, 857, 866, 906, 909, 917, 919, 930, 938, 978, 995, 1011, 1037, 1060, 1078, 1080, 1082, 1114, 1147, 1171, 1187]; breaks [[107, 132, 'table'], [270, 271, 'table']]; acc3 None
+first release cmd r1=79; wsB=105 (k = j+1, j = first step >= r1 with grip<=0 and opening>0.02); so ceiling time = 5.25 s vs recorded 60.00 s
+rows j, grip_cmd, opening, c_bg(hand), c_bp, c_bt(table), plate_y, bowl_y, vrel_step, upz, offset_cm  around r1..r1+8:
+  j=78 grip=+1 open=0.017 hand=1 bp=1 tab=0 py=0.1548 by=0.2167 vrel=0.0141 upz=0.955 off=6.21
+  j=79 grip=-1 open=0.018 hand=1 bp=0 tab=0 py=0.1599 by=0.2194 vrel=0.0517 upz=0.958 off=5.96
+  j=80 grip=-1 open=0.016 hand=1 bp=0 tab=0 py=0.1637 by=0.2181 vrel=0.1140 upz=0.962 off=5.44
+  j=81 grip=-1 open=0.019 hand=0 bp=1 tab=0 py=0.1650 by=0.2186 vrel=0.0620 upz=0.964 off=5.37
+  j=82 grip=+1 open=0.022 hand=0 bp=1 tab=0 py=0.1637 by=0.2175 vrel=0.0039 upz=0.969 off=5.38
+  j=83 grip=+1 open=0.020 hand=1 bp=1 tab=0 py=0.1600 by=0.2139 vrel=0.0027 upz=0.969 off=5.39
+  j=84 grip=+1 open=0.016 hand=1 bp=0 tab=0 py=0.1550 by=0.2129 vrel=0.1041 upz=0.980 off=5.81
+  j=85 grip=+1 open=0.011 hand=1 bp=1 tab=0 py=0.1501 by=0.2112 vrel=0.0743 upz=0.989 off=6.15
+  j=86 grip=+1 open=0.011 hand=1 bp=0 tab=0 py=0.1451 by=0.2052 vrel=0.0272 upz=0.997 off=6.05

@@ -1,0 +1,19 @@
+PASS wsB steady episode (release 40, opening seen at j=44 -> k=45) got 45 want 45
+PASS wsB no release got True want True
+PASS contact step got 100 want 100
+PASS window length got 10 want 10
+PASS steady window: max rel speed got 0.0 want 0.0
+PASS steady window: offset cm got 1.0000000000000009 want 1.0
+PASS steady window: tilt got 0.0 want 0.0
+PASS slipping window: max rel speed got 0.05 want 0.05
+PASS slipping window: tilt got 10.000000000000012 want 10.0
+PASS steady classified steady got True want True
+PASS slipping classified not steady got False want False
+PASS credit steady / slipping / no release got True want True
+PASS credit time (s) of the steady one = wsB*0.05 = 2.25 got 2.25 want 2.25
+PASS tight credit time = stay start 45 -> 2.25 s got 2.25 want 2.25
+PASS restricted ceiling rate per minute got 0.49079754601226994 want 0.49079754601226994
+PASS unrestricted ceiling rate got 1.8604651162790697 want 1.8604651162790697
+PASS match keeps the same-phase same-age control only got 1 want 1
+PASS control windows end >= 0.5 s before a table end got 89 want 89
+ALL PASS
