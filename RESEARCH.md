@@ -4,7 +4,7 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 
 ## Now
 - Goal status: no deliverable met. D1 (harder benchmark, board): not met; LIBERO-Plus LIBERO-10 board 66/105 vs pi0.5 85/105 sim; 210-cell panel 187/210 vs 172/210 for the predecessor (E-0029). D2 (dynamic vs TurboVLA / pi0.5, board): not met. D3 (novel idea): dropped by the user (G-14). Cycles completed: 0. Closed without meeting the goal: D1 1, D2 0.
-- Plan D1: 1219-0545-D1 reached replan (E-0059 p2): ours vs TurboVLA further trained on pi0.5 rollouts, LIBERO-Plus Spatial, both on the Pi. Records on 210 used cells: 187 vs 166, +10.0 [+3.8, +15.3] by base task, [+0.9, +20.2] by family. Blocks: the rival's checkpoint and text encoder are missing (graph left); 210 cells need 18.7 board-h, 140 need 12.4. New blind plan 1219-0640-D1. Contribution: none.
+- Plan D1: 1219-0545-D1 reached replan (E-0059 p2): ours vs TurboVLA further trained on pi0.5 rollouts, LIBERO-Plus Spatial, both on the Pi. Records on 210 used cells: 187 vs 166, +10.0 [+3.8, +15.3] by base task, [+0.9, +20.2] by family. The rival's checkpoint was found on gs11, md5 as recorded (E-0059 p2_addendum.md). Left: 210 cells need 18.7 board-h, 140 need 12.4, cap 12. New blind plan 1219-0640-D1. Contribution: none.
 - Plan D2: 1219-0545-D2 (referee, in force): plate at 10 cm/s, tasks 2, 6, 8, 9; ours vs released TurboVLA vs TurboVLA-BC at Pi timing, official pi0.5 beside them. S1 = E-0058 p2, p3 -> S2 prereg (40 + 40 cells) -> S3 sim: ahead of both TurboVLAs on both scores -> S4 live, reported whatever the ranking. Used for the choice (E-0043, sim): 53, 45, 51, pi0.5 59 of 60. Contribution: none.
 - Method in use: t2_ours_para_t on BCall's 9.5M int8 Hailo-8L encoder.
 - Math target: none.

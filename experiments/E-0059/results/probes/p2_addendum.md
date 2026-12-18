@@ -1,0 +1,4 @@
+# Addendum to p2 (PI, 2026-12-19 06:43): the checkpoint p2 called missing exists on gs11
+gs11:/SSD/dl_imp_vla/turbo_ft/turbo_bcall.pth, 1,729,149,231 bytes, 2026-11-30 11:58, md5 79c72e1f9f7fc25127ba716f69c2478c = the recorded md5 (E-0021/results/checkpoint_md5.txt, Q-Pi40). It is the full checkpoint (the size of the two other full fine-tunes beside it), so it should hold the fine-tuned text encoder; not yet loaded.
+The same folder still has the data p1 called gone: dagger_sp_para (720 files), dagger_bcall_Sp, dagger_r1, dagger_r2, dagger_sp_canon, raw_bcall_Sp, spatial_img.npy, and the training logs of every head (t2_ours_para_t.log, turbo_bcall.log). p1's and p2's "training files gone" is therefore wrong for gs11: identities can be read from files there.
+Nothing was changed on gs11. gs11 belongs to the older site block of process/sites.md; it is reached with the alias gs02-gs11.
