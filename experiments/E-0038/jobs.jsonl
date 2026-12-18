@@ -70,3 +70,5 @@
 {"run_id": "E-0038-gates4", "event": "end", "end": 1797580783, "status": "EXIT 0, 55/55, results/gates_step_final.json"}
 {"run_id": "E-0038-smoke4", "where": "gs09 dlimp", "gpus": 8, "gpu_ids": "0,1,2,3,4,5,6,7", "gpu_type": "RTX 3090", "log": "/SSD/dl_imp_vla/work/E-0038/out/smoke4.log", "cmd": "code/launch.sh smoke4 --fams M2 --tasks 1,6 --eps 2 --init0 45 --seed-base 15000", "code_rev": "910a6296d6306441", "status": "running", "start": 1797580786}
 {"run_id": "E-0038-smoke4", "event": "end", "end": 1797581008, "status": "EXIT 0, 12/12"}
+{"run_id": "E-0038-full", "where": "gs09 dlimp", "gpus": 8, "gpu_ids": "0,1,2,3,4,5,6,7", "gpu_type": "RTX 3090", "log": "/SSD/dl_imp_vla/work/E-0038/out/full.log", "cmd": "code/launch.sh full --fams M2", "code_rev": "24f87bc6541c3d25", "status": "running", "start": 1797581051}
+{"run_id": "E-0038-full", "event": "end", "end": 1797581945, "status": "EXIT 0, 60/60 jobs, 582 episodes"}

@@ -1,0 +1,261 @@
+{
+ "verdict": "hold",
+ "problems": [],
+ "units_short": {},
+ "units_required": 0,
+ "checks": [
+  {
+   "role": "win",
+   "metric": "rule_go",
+   "group": "OURS",
+   "vs": "TV",
+   "direction": "above",
+   "threshold": 0.5,
+   "value": 0.0,
+   "status": "not met",
+   "n": {
+    "OURS": 1,
+    "TV": 1
+   },
+   "paired": true,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "by": {
+    "family": {
+     "M2": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "OURS": 0,
+       "TV": 0
+      }
+     }
+    },
+    "cond": {
+     "mov": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "OURS": 0,
+       "TV": 0
+      }
+     },
+     "s0": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "OURS": 0,
+       "TV": 0
+      }
+     }
+    },
+    "arm": {
+     "N": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "OURS": 0,
+       "TV": 0
+      }
+     },
+     "OURS": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "OURS": 0,
+       "TV": 0
+      }
+     },
+     "PI0": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "OURS": 0,
+       "TV": 0
+      }
+     },
+     "TV": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "OURS": 0,
+       "TV": 0
+      }
+     }
+    },
+    "task": {
+     "0": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "OURS": 0,
+       "TV": 0
+      }
+     },
+     "1": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "OURS": 0,
+       "TV": 0
+      }
+     },
+     "2": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "OURS": 0,
+       "TV": 0
+      }
+     },
+     "6": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "OURS": 0,
+       "TV": 0
+      }
+     },
+     "8": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "OURS": 0,
+       "TV": 0
+      }
+     }
+    }
+   }
+  },
+  {
+   "role": "kill",
+   "metric": "rule_rival",
+   "group": "OURS",
+   "vs": "TV",
+   "direction": "above",
+   "threshold": 0.5,
+   "value": 0.0,
+   "status": "not met",
+   "n": {
+    "OURS": 1,
+    "TV": 1
+   },
+   "paired": true,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "by": {
+    "family": {
+     "M2": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "OURS": 0,
+       "TV": 0
+      }
+     }
+    },
+    "cond": {
+     "mov": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "OURS": 0,
+       "TV": 0
+      }
+     },
+     "s0": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "OURS": 0,
+       "TV": 0
+      }
+     }
+    },
+    "arm": {
+     "N": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "OURS": 0,
+       "TV": 0
+      }
+     },
+     "OURS": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "OURS": 0,
+       "TV": 0
+      }
+     },
+     "PI0": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "OURS": 0,
+       "TV": 0
+      }
+     },
+     "TV": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "OURS": 0,
+       "TV": 0
+      }
+     }
+    },
+    "task": {
+     "0": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "OURS": 0,
+       "TV": 0
+      }
+     },
+     "1": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "OURS": 0,
+       "TV": 0
+      }
+     },
+     "2": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "OURS": 0,
+       "TV": 0
+      }
+     },
+     "6": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "OURS": 0,
+       "TV": 0
+      }
+     },
+     "8": {
+      "value": null,
+      "ci95": null,
+      "n": {
+       "OURS": 0,
+       "TV": 0
+      }
+     }
+    }
+   }
+  }
+ ],
+ "prereg_sha256": "c5a82b88e29d576f789d1eeecbe5ab60c6f7bc56ba458a320df1b10c48cb039b",
+ "lock_ok": true,
+ "source": "results/per_unit.jsonl"
+}
