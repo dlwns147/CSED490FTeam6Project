@@ -1,4 +1,6 @@
 {
+ "prereg_sha256": "7716888cb900525c4c63629edbf73079634ae5cc956a0821d6fa8f369269fec9",
+ "code_sha256": "2c6b91306bf09a23ae37d0bb7c52df89a1d50a11e320ec0755bb759d1a8fe8f5",
  "cases": [
   {
    "case": "SIM-WIN",
@@ -31,7 +33,7 @@
     "without_task5": "WIN"
    },
    "claim_flag": false,
-   "claim_scope": "released checkpoint and TurboVLA-BC",
+   "claim_scope": "success-margin claim against released TurboVLA only",
    "ours_over_tvx_ci": [
     2.09,
     2.772
@@ -41,7 +43,19 @@
    "per_unit_rows": 3604,
    "results_per_unit_copied": true,
    "raw_gz": 241,
-   "ok_row": true
+   "claim_line_ok": true,
+   "prereg_sha256_scorer": "7716888cb900525c4c63629edbf73079634ae5cc956a0821d6fa8f369269fec9",
+   "prereg_sha256_file_in_copy": "7716888cb900525c4c63629edbf73079634ae5cc956a0821d6fa8f369269fec9",
+   "prereg_sha256_current": "7716888cb900525c4c63629edbf73079634ae5cc956a0821d6fa8f369269fec9",
+   "code_sha256_real": "2c6b91306bf09a23ae37d0bb7c52df89a1d50a11e320ec0755bb759d1a8fe8f5",
+   "code_sha256_copy": "97596b1ae2998f006d3fc4ab7d75f62b0abaac0c2279d9b96da9994fd5bd9d32",
+   "analyze_py_sha256_read": "71aaa5ff950badd1137fe0e20fe5ef8813d6a9d65f628785033591c36f0cdd0a",
+   "score_py_sha256_read": "33a8ddde02a7b69d0342a41ab4cb4035ea35f180acb192c5d91149c4c8615e69",
+   "ok_row": true,
+   "claim_line": [
+    "Claim: success-margin claim against released TurboVLA only.",
+    "Descriptive, not part of the claim: OURS / TVX moving ratio 2.40 [2.09, 2.77] (interval reaches 1: False); OURS - TVX success difference +6.7 pp [+2.7, +10.7]."
+   ]
   },
   {
    "case": "SIM-LOSS by success",
@@ -84,7 +98,19 @@
    "per_unit_rows": 3604,
    "results_per_unit_copied": true,
    "raw_gz": 241,
-   "ok_row": true
+   "claim_line_ok": true,
+   "prereg_sha256_scorer": "7716888cb900525c4c63629edbf73079634ae5cc956a0821d6fa8f369269fec9",
+   "prereg_sha256_file_in_copy": "7716888cb900525c4c63629edbf73079634ae5cc956a0821d6fa8f369269fec9",
+   "prereg_sha256_current": "7716888cb900525c4c63629edbf73079634ae5cc956a0821d6fa8f369269fec9",
+   "code_sha256_real": "2c6b91306bf09a23ae37d0bb7c52df89a1d50a11e320ec0755bb759d1a8fe8f5",
+   "code_sha256_copy": "97596b1ae2998f006d3fc4ab7d75f62b0abaac0c2279d9b96da9994fd5bd9d32",
+   "analyze_py_sha256_read": "71aaa5ff950badd1137fe0e20fe5ef8813d6a9d65f628785033591c36f0cdd0a",
+   "score_py_sha256_read": "33a8ddde02a7b69d0342a41ab4cb4035ea35f180acb192c5d91149c4c8615e69",
+   "ok_row": true,
+   "claim_line": [
+    "Claim: no claim (verdict is not a WIN).",
+    "Descriptive, not part of the claim: OURS / TVX moving ratio 0.79 [0.61, 1.00] (interval reaches 1: True); OURS - TVX success difference -26.7 pp [-34.0, -20.0]."
+   ]
   },
   {
    "case": "SIM-LOSS by rate",
@@ -127,7 +153,19 @@
    "per_unit_rows": 3604,
    "results_per_unit_copied": true,
    "raw_gz": 241,
-   "ok_row": true
+   "claim_line_ok": true,
+   "prereg_sha256_scorer": "7716888cb900525c4c63629edbf73079634ae5cc956a0821d6fa8f369269fec9",
+   "prereg_sha256_file_in_copy": "7716888cb900525c4c63629edbf73079634ae5cc956a0821d6fa8f369269fec9",
+   "prereg_sha256_current": "7716888cb900525c4c63629edbf73079634ae5cc956a0821d6fa8f369269fec9",
+   "code_sha256_real": "2c6b91306bf09a23ae37d0bb7c52df89a1d50a11e320ec0755bb759d1a8fe8f5",
+   "code_sha256_copy": "97596b1ae2998f006d3fc4ab7d75f62b0abaac0c2279d9b96da9994fd5bd9d32",
+   "analyze_py_sha256_read": "71aaa5ff950badd1137fe0e20fe5ef8813d6a9d65f628785033591c36f0cdd0a",
+   "score_py_sha256_read": "33a8ddde02a7b69d0342a41ab4cb4035ea35f180acb192c5d91149c4c8615e69",
+   "ok_row": true,
+   "claim_line": [
+    "Claim: no claim (verdict is not a WIN).",
+    "Descriptive, not part of the claim: OURS / TVX moving ratio 0.56 [0.53, 0.60] (interval reaches 1: True); OURS - TVX success difference +0.0 pp [+0.0, +0.0]."
+   ]
   },
   {
    "case": "OPEN",
@@ -170,7 +208,19 @@
    "per_unit_rows": 3604,
    "results_per_unit_copied": true,
    "raw_gz": 241,
-   "ok_row": true
+   "claim_line_ok": true,
+   "prereg_sha256_scorer": "7716888cb900525c4c63629edbf73079634ae5cc956a0821d6fa8f369269fec9",
+   "prereg_sha256_file_in_copy": "7716888cb900525c4c63629edbf73079634ae5cc956a0821d6fa8f369269fec9",
+   "prereg_sha256_current": "7716888cb900525c4c63629edbf73079634ae5cc956a0821d6fa8f369269fec9",
+   "code_sha256_real": "2c6b91306bf09a23ae37d0bb7c52df89a1d50a11e320ec0755bb759d1a8fe8f5",
+   "code_sha256_copy": "97596b1ae2998f006d3fc4ab7d75f62b0abaac0c2279d9b96da9994fd5bd9d32",
+   "analyze_py_sha256_read": "71aaa5ff950badd1137fe0e20fe5ef8813d6a9d65f628785033591c36f0cdd0a",
+   "score_py_sha256_read": "33a8ddde02a7b69d0342a41ab4cb4035ea35f180acb192c5d91149c4c8615e69",
+   "ok_row": true,
+   "claim_line": [
+    "Claim: no claim (verdict is not a WIN).",
+    "Descriptive, not part of the claim: OURS / TVX moving ratio 1.47 [1.09, 1.99] (interval reaches 1: False); OURS - TVX success difference +0.0 pp [-10.0, +10.0]."
+   ]
   },
   {
    "case": "full-panel-only WIN",
@@ -213,7 +263,19 @@
    "per_unit_rows": 3604,
    "results_per_unit_copied": true,
    "raw_gz": 241,
-   "ok_row": true
+   "claim_line_ok": true,
+   "prereg_sha256_scorer": "7716888cb900525c4c63629edbf73079634ae5cc956a0821d6fa8f369269fec9",
+   "prereg_sha256_file_in_copy": "7716888cb900525c4c63629edbf73079634ae5cc956a0821d6fa8f369269fec9",
+   "prereg_sha256_current": "7716888cb900525c4c63629edbf73079634ae5cc956a0821d6fa8f369269fec9",
+   "code_sha256_real": "2c6b91306bf09a23ae37d0bb7c52df89a1d50a11e320ec0755bb759d1a8fe8f5",
+   "code_sha256_copy": "97596b1ae2998f006d3fc4ab7d75f62b0abaac0c2279d9b96da9994fd5bd9d32",
+   "analyze_py_sha256_read": "71aaa5ff950badd1137fe0e20fe5ef8813d6a9d65f628785033591c36f0cdd0a",
+   "score_py_sha256_read": "33a8ddde02a7b69d0342a41ab4cb4035ea35f180acb192c5d91149c4c8615e69",
+   "ok_row": true,
+   "claim_line": [
+    "Claim: no claim (verdict is not a WIN).",
+    "Descriptive, not part of the claim: OURS / TVX moving ratio 1.93 [1.17, 3.94] (interval reaches 1: False); OURS - TVX success difference +10.0 pp [-7.3, +34.0]."
+   ]
   },
   {
    "case": "SIM-WIN, OURS/TVX interval includes 1",
@@ -246,7 +308,7 @@
     "without_task5": "WIN"
    },
    "claim_flag": true,
-   "claim_scope": "released checkpoint only",
+   "claim_scope": "success-margin claim against released TurboVLA only",
    "ours_over_tvx_ci": [
     1.0,
     1.0
@@ -256,7 +318,19 @@
    "per_unit_rows": 3604,
    "results_per_unit_copied": true,
    "raw_gz": 241,
-   "ok_row": true
+   "claim_line_ok": true,
+   "prereg_sha256_scorer": "7716888cb900525c4c63629edbf73079634ae5cc956a0821d6fa8f369269fec9",
+   "prereg_sha256_file_in_copy": "7716888cb900525c4c63629edbf73079634ae5cc956a0821d6fa8f369269fec9",
+   "prereg_sha256_current": "7716888cb900525c4c63629edbf73079634ae5cc956a0821d6fa8f369269fec9",
+   "code_sha256_real": "2c6b91306bf09a23ae37d0bb7c52df89a1d50a11e320ec0755bb759d1a8fe8f5",
+   "code_sha256_copy": "97596b1ae2998f006d3fc4ab7d75f62b0abaac0c2279d9b96da9994fd5bd9d32",
+   "analyze_py_sha256_read": "71aaa5ff950badd1137fe0e20fe5ef8813d6a9d65f628785033591c36f0cdd0a",
+   "score_py_sha256_read": "33a8ddde02a7b69d0342a41ab4cb4035ea35f180acb192c5d91149c4c8615e69",
+   "ok_row": true,
+   "claim_line": [
+    "Claim: success-margin claim against released TurboVLA only.",
+    "Descriptive, not part of the claim: OURS / TVX moving ratio 1.00 [1.00, 1.00] (interval reaches 1: True); OURS - TVX success difference +0.0 pp [+0.0, +0.0]."
+   ]
   },
   {
    "case": "review_2 counterexample",
@@ -299,7 +373,19 @@
    "per_unit_rows": 3604,
    "results_per_unit_copied": true,
    "raw_gz": 241,
-   "ok_row": true
+   "claim_line_ok": true,
+   "prereg_sha256_scorer": "7716888cb900525c4c63629edbf73079634ae5cc956a0821d6fa8f369269fec9",
+   "prereg_sha256_file_in_copy": "7716888cb900525c4c63629edbf73079634ae5cc956a0821d6fa8f369269fec9",
+   "prereg_sha256_current": "7716888cb900525c4c63629edbf73079634ae5cc956a0821d6fa8f369269fec9",
+   "code_sha256_real": "2c6b91306bf09a23ae37d0bb7c52df89a1d50a11e320ec0755bb759d1a8fe8f5",
+   "code_sha256_copy": "97596b1ae2998f006d3fc4ab7d75f62b0abaac0c2279d9b96da9994fd5bd9d32",
+   "analyze_py_sha256_read": "71aaa5ff950badd1137fe0e20fe5ef8813d6a9d65f628785033591c36f0cdd0a",
+   "score_py_sha256_read": "33a8ddde02a7b69d0342a41ab4cb4035ea35f180acb192c5d91149c4c8615e69",
+   "ok_row": true,
+   "claim_line": [
+    "Claim: no claim (verdict is not a WIN).",
+    "Descriptive, not part of the claim: OURS / TVX moving ratio 2.15 [1.69, 2.95] (interval reaches 1: False); OURS - TVX success difference +2.7 pp [-7.3, +18.7]."
+   ]
   },
   {
    "case": "partial panel (TV job missing)",
@@ -343,5 +429,5 @@
    ]
   }
  },
- "finalize_sh_diff": "B=/SSD/dl_imp_vla/work/E-0043/out/fx/out replaces B=/SSD/dl_imp_vla/work/E-0043/out; nothing else"
+ "finalize_sh_diff": "B=/tmp/e43_rescore_gkis845b/fx/out replaces B=/SSD/dl_imp_vla/work/E-0043/out; nothing else"
 }

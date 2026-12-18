@@ -1,7 +1,12 @@
 # E-0043 p3, issues 2 and 3: every decision-table case, with fixtures of FULL panel size, through finalize.sh and scripts/score.py in a temporary copy of the experiment folder
 # (valid prereg.lock = sha256 of prereg.md; the copy of finalize.sh differs from the real one in its work-dir line only). Never writes into the real experiment folder.
+# p4: the hashes the scorer and finalize.sh really read go into every row; the claim wording is asserted exactly.
 # Usage (in the dlimp container, project root = /NAS/SJ/POSTECH/dl_imp/project):  /SSD/dl_imp_vla/env/bin/python -B experiments/E-0043/code/fixtures.py OUTDIR
 import sys, os, json, shutil, subprocess, hashlib, time
+sha_f = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()
+def code_sha(d):  # the kit's code hash: cd <experiment folder> && find code -type f | sort | xargs sha256sum | sha256sum (no __pycache__)
+    return subprocess.run("find code -type f -not -path '*/__pycache__/*' | sort | xargs sha256sum | sha256sum", shell=True, cwd=d, capture_output=True, text=True).stdout.split()[0]
+CLAIM_LINE = 'Claim: success-margin claim against released TurboVLA only.'  # the registered wording, written out here and not imported from analyze.py
 H = os.path.dirname(os.path.abspath(__file__)); E0 = os.path.abspath(H + '/..'); O = os.path.abspath(sys.argv[1]); PROJ = os.path.abspath(E0 + '/../..')
 shutil.rmtree(O, ignore_errors=True); os.makedirs(O); B = O + '/out'; R = O + '/root'; E = R + '/experiments/E-0043'; os.makedirs(B)
 src = open(H + '/test_analyze.py').read().split('# the rule on hand-made intervals')[0]; sys.argv = ['t', B + '/gen', 'S']; g = dict(__file__=H + '/test_analyze.py', __name__='fx'); exec(compile(src, 'test_analyze_prelude', 'exec'), g)
@@ -35,7 +40,13 @@ for i, (nm, ok, sc, ev, es, ef) in enumerate(CASES):
         S = json.load(open(E + '/results/full/stage.json')); sc_ = subprocess.run([sys.executable, '-B', 'scripts/score.py', 'experiments/E-0043', '--out', cd + '/verdict.json', '--boot', '200'], cwd=R, capture_output=True, text=True); V = json.load(open(cd + '/verdict.json'))
         row.update(actual_verdict=S['verdict'], actual_score=V['verdict'], score_problems=V['problems'], lock_ok=V['lock_ok'], checks=[(c['role'], c['metric'], c['value'], c['status']) for c in V['checks']], panel_verdicts=S['panel_verdicts'], claim_flag=S['claim']['tvx_interval_reaches_1'], claim_scope=S['claim']['claim_scope'], ours_over_tvx_ci=[round(x, 3) for x in S['claim']['ours_over_tvx_ci']],
                    R=round(S['contrasts']['OURS / TV | mov']['ratio'], 4), Dy_pp=round(100 * S['contrasts']['OURS / TV | mov']['diff'], 2), per_unit_rows=sum(1 for _ in open(E + '/results/per_unit.jsonl')), results_per_unit_copied=os.path.exists(E + '/results/per_unit.jsonl'), raw_gz=len(os.listdir(E + '/results/raw')) if os.path.isdir(E + '/results/raw') else 0,
+                   claim_line_ok=None, prereg_sha256_scorer=V['prereg_sha256'], prereg_sha256_file_in_copy=sha_f(E + '/prereg.md'), prereg_sha256_current=sha_f(E0 + '/prereg.md'), code_sha256_real=code_sha(E0), code_sha256_copy=code_sha(E), analyze_py_sha256_read=sha_f(E + '/code/analyze.py'), score_py_sha256_read=sha_f(R + '/scripts/score.py'),
                    ok_row=(S['verdict'] == ev and V['verdict'] == es and not V['problems'] and (ef is None or S['claim']['tvx_interval_reaches_1'] == ef)))
+        cl = S['claim']; md = open(E + '/results/full/stage.md').read().split('\n'); xr_ = cl['ours_over_tvx_ci']; xd_ = cl['ours_minus_tvx_success_ci_pp']
+        want_desc = f"Descriptive, not part of the claim: OURS / TVX moving ratio {cl['ours_over_tvx_ratio']:.2f} [{xr_[0]:.2f}, {xr_[1]:.2f}] (interval reaches 1: {cl['tvx_interval_reaches_1']}); OURS - TVX success difference {cl['ours_minus_tvx_success_pp']:+.1f} pp [{xd_[0]:+.1f}, {xd_[1]:+.1f}]."
+        if ev.startswith('SIM-WIN'): row['claim_line_ok'] = cl['claim_scope'] == CLAIM_LINE[len('Claim: '):-1] and CLAIM_LINE in md and want_desc in md and 'TurboVLA-BC' not in ' '.join(l for l in md if l.startswith('Claim:'))
+        else: row['claim_line_ok'] = cl['claim_scope'] == 'no claim (verdict is not a WIN)' and 'Claim: no claim (verdict is not a WIN).' in md
+        row['claim_line'] = [l for l in md if l.startswith('Claim:') or l.startswith('Descriptive, not part')]; row['ok_row'] = row['ok_row'] and row['claim_line_ok'] and row['prereg_sha256_scorer'] == row['prereg_sha256_current'] == row['prereg_sha256_file_in_copy']
         shutil.copy(E + '/results/full/stage.json', cd + '/stage.json'); shutil.copy(E + '/results/full/stage.md', cd + '/stage.md')
         if i == 0:  # issue 3: the moving fixture, R and Dy by hand from the raw result files (not through analyze.py)
             cnt = {}
@@ -46,4 +57,4 @@ for i, (nm, ok, sc, ev, es, ef) in enumerate(CASES):
             (nO, kO, sO), (nT, kT, sT) = cnt['OURS'], cnt['TV']; hand = dict(OURS=dict(units=nO, successes=kO, seconds=sO), TV=dict(units=nT, successes=kT, seconds=sT), R_by_hand=(kO / sO) / (kT / sT), R_by_hand_text='(140 / 2000 s) / (130 / 4450 s) = 2.39615', Dy_by_hand_pp=100 * (kO - kT) / nO, analyzer_R=row['R'], analyzer_Dy_pp=row['Dy_pp'], analyzer_cells={k: [v['ok'], v['robot_s'], v['per_min']] for k, v in S['cells'].items() if k in ('OURS | mov', 'TV | mov')})
     else: row.update(actual_verdict='none (no stage.json)', actual_score='no per_unit.jsonl' if not os.path.exists(E + '/results/per_unit.jsonl') else 'present', ok_row=f.returncode == 3 and not os.path.exists(E + '/results/full/stage.json') and not os.path.exists(E + '/results/per_unit.jsonl'))
     out.append(row); print(json.dumps({k: v for k, v in row.items() if k != 'checks'}), flush=True)
-json.dump(dict(cases=out, moving_fixture=hand, finalize_sh_diff='B=' + B + ' replaces B=/SSD/dl_imp_vla/work/E-0043/out; nothing else'), open(O + '/fixtures.json', 'w'), indent=1); print('ALL ROWS OK' if all(r['ok_row'] for r in out) else 'SOME ROW NOT OK')
+json.dump(dict(prereg_sha256=sha_f(E0 + '/prereg.md'), code_sha256=code_sha(E0), cases=out, moving_fixture=hand, finalize_sh_diff='B=' + B + ' replaces B=/SSD/dl_imp_vla/work/E-0043/out; nothing else'), open(O + '/fixtures.json', 'w'), indent=1); print('ALL ROWS OK' if all(r['ok_row'] for r in out) else 'SOME ROW NOT OK')

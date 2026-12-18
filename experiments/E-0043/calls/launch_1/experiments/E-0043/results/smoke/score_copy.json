@@ -114,7 +114,18 @@
    }
   }
  ],
- "prereg_sha256": "642b76fc6a27715a76157c3d2e0eeaa23f08d7a2256114ee8681bcbc49cb0d39",
+ "prereg_sha256": "7716888cb900525c4c63629edbf73079634ae5cc956a0821d6fa8f369269fec9",
  "lock_ok": true,
- "source": "results/per_unit.jsonl"
+ "source": "results/per_unit.jsonl",
+ "rescore": {
+  "prereg_sha256_scorer": "7716888cb900525c4c63629edbf73079634ae5cc956a0821d6fa8f369269fec9",
+  "prereg_sha256_current": "7716888cb900525c4c63629edbf73079634ae5cc956a0821d6fa8f369269fec9",
+  "code_sha256": "2c6b91306bf09a23ae37d0bb7c52df89a1d50a11e320ec0755bb759d1a8fe8f5",
+  "analyze_py_sha256_copied": "71aaa5ff950badd1137fe0e20fe5ef8813d6a9d65f628785033591c36f0cdd0a",
+  "score_py_sha256_read": "33a8ddde02a7b69d0342a41ab4cb4035ea35f180acb192c5d91149c4c8615e69",
+  "per_unit_source": "experiments/E-0043/results/dry5/per_unit.jsonl",
+  "per_unit_sha256": "f0acb2028c8a7c2ceef49ee3d8bb74fab15f1789277afdb3b2225e8a8ff1ae4f",
+  "per_unit_rows": 148,
+  "note": "score.py reads prereg.md, prereg.lock and per_unit.jsonl of the copy; analyze.py is copied for the record and is not read by score.py"
+ }
 }

@@ -1,0 +1,36 @@
+--- experiments/E-0043/calls/launch_1/experiments/E-0043/prereg.md	2026-12-19 00:04:29.134064343 +0900
++++ experiments/E-0043/prereg.md	2026-12-19 00:18:07.689107427 +0900
+@@ -11,15 +11,16 @@
+ - Reference: TurboVLA, the released checkpoint, FP32, unmodified.
+ - Suite: v1, with these deviations and their reasons:
+   - task: a plate that moves until success is judged, instead of F2 d8t / F3 v10, whose target stops (G-10: the stop makes the last part static);
+-  - harness: code/rt_eval_e43.py, built on the E-0041 runner, because the suite's harness has no plate that keeps moving; bootstrap seed 20261218; scene and plate seeds in results/units.json;
++  - harness: code/rt_eval_e43.py, built on the E-0041 runner, because the suite's harness has no plate that keeps moving; scene and plate seeds in results/units.json, new because the suite's cells have no plate path, so there is no suite seed to reuse;
++  - bootstrap seed 20261218 instead of the suite's 20261201: it was written into this prereg and its analyzer before any registered unit and there is no substantive reason for the difference; it is kept so that the analyzer and its tests stay the checked ones, and it only changes the Monte Carlo error of 20,000 draws;
+   - TurboVLA in FP32 in simulation instead of bf16, because FP32 is what runs on the Pi; its delay is drawn from its own Pi times;
+   - TurboVLA's parity with its paper is not met on clean Spatial: 44/50 here (E-0038) against 99.2% in the paper (arXiv:2607.27205, Table 1). Task 5 fails 0/5, the other tasks give 44/45. This is why the verdict is also computed without task 5; the result is about this checkpoint in our setup and not a reproduction of the paper;
+-  - image: container dlimp (actquant:261212slim) on gs09.
++  - image: container dlimp (actquant:261212slim, the suite's actquant image without unused parts) on gs09, because the assets, the NVIDIA rendering and every dry run of this experiment are there; one image and one GPU type for all arms.
+ - Family: the bowl stands still until it is grasped; the plate moves on one axis at about 10 cm/s before, during and after release. Success = the bowl stays on the plate for 3 s, including a reversal (g3c). Success time = the start of that window.
+ - Arms, each moving and at speed 0:
+   - OURS: t2_ours_para_t, asynchronous, 2 steps per decision (E-0040: 4,576 of 4,576 board decisions).
+   - TV: TurboVLA released checkpoint (216M, FP32), stop-and-think, 12-action chunk. Delay drawn per decision from results/tv_pi_ms_rel.json: 667 decisions of this checkpoint timed on the Pi (median 1191.9 ms; 24 steps in 90.6%, 25 in 9.4%). This is the only deployment we could make work on this board.
+-  - References outside the verdict: TV0 (TV at zero delay), TV7 (TV at 7 steps, 0.34 s, an upper bound for a Hailo deployment), TVX (TurboVLA-BC, fine-tuned on the pi0.5 rollouts our head learned from, with its own 667 Pi times, results/tv_pi_ms.json: median 1198.2 ms, 24-31 steps; TV and TVX use the same random position per decision, each in its own file), PI0 (pi0.5 at a constant 3 steps: 120.7 ms on an RTX 3090).
++  - References outside the verdict: TV0 (TV at zero delay), TV7 (TV at 7 steps, 0.34 s, an upper bound for a Hailo deployment), TVX (TurboVLA-BC, a **local variant, not a reproduction** of a published model: fine-tuned on the pi0.5 rollouts our head learned from, with its own 667 Pi times, results/tv_pi_ms.json: median 1198.2 ms, 24-31 steps; TV and TVX use the same random position per decision, each in its own file), PI0 (pi0.5 served by our own runtime, a **local variant, not a reproduction** of its published evaluation, at a constant 3 steps: 120.7 ms on an RTX 3090).
+ - TV checkpoint choice: made before this lock by the rule of review_1 on off-panel inits 35-37 (30 units each): released 22/30 solved, 1.32 completions per minute; BC 20/30, 1.17. This does not show that the released one is better; TVX on the full panel is reported beside TV.
+ - Delay rule: ceil((image resize + model time + on-device pre and post processing) / 50 ms) for every decision. Network and queue time are left out for all arms.
+ - Units: results/units.json, fixed by a clearance check before any policy ran. All 10 LIBERO-Spatial tasks, 15 units per task moving (150 per arm), 5 per task at speed 0 (50 per arm), new plate seeds, same units in every arm. Inits are from 2-19; 0-1 and 20-29 are excluded (our head was trained on them), 31-34 too (results known). In tasks 0, 1, 2, 6 and 8 these states were used in E-0038 with a moving bowl and a still plate.
+@@ -55,7 +56,7 @@
+ - Where: gs09 GPUs, one GPU type, container dlimp. Budget: 4 GPU-h (expected 1.5-2.5), 30-50 min.
+ - Verdict of record: code/analyze.py, scored by score.py through the rule rows.
+ - Reviewed: review_2 (ok_to_lock: false; 3 blocking issues, all accepted below)
+-- Fix-checked: fixcheck_1, sha256 52617e31571eeba0b7520e6a39e257015c336f1bed12e4dc6bc4f12ce0c5f898 (revision 4); revision 5 pending fixcheck_2
++- Fix-checked: fixcheck_3, sha256 03e4768c71e2334da5bbe3a14c3992552d2cfaddcdd17162c614c8eaac05f06e (revision 6)
+ 
+ ```predictions
+ - {role: win, metric: rule_win, group: OURS, vs: TV, direction: above, threshold: 0.5, rule: true, analyzer: code/analyze.py}
+@@ -79,3 +80,4 @@
+ - Revision 3 (2026-12-18, before any registered unit): one clean body for stage S; the open points of report.md settled (D-PI-261218-E43); p1 results added.
+ - Revision 4 (2026-12-18, before any registered unit): the three fixes review_2 asked for, nothing else. Reviewed version: prereg.r3.md.
+ - Revision 5 (2026-12-18, before any registered unit): asked by launch_1: the Suite line with its deviations, the runtime identity in the records, the code hash by reference. The repeatability line is corrected from p3. No arm, unit, measure or rule changed. Previous version: prereg.r4.md.
++- Revision 6 (2026-12-19, before any registered unit): wording asked by fixcheck_2: TVX and PI0 named local variants, reasons for the seeds and the image. No arm, unit, measure or rule changed. Previous version: prereg.r5.md.

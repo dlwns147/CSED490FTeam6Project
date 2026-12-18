@@ -274,13 +274,19 @@
   }
  },
  "claim": {
-  "rule": "SIM-WIN and the OURS/TVX ratio interval (moving) reaches 1",
+  "rule": "SIM-WIN licenses the success-margin claim against released TurboVLA (TV) only; OURS against TVX is descriptive",
   "ours_over_tvx_ci": [
    4.391554702495202,
    Infinity
   ],
+  "ours_over_tvx_ratio": 12.365930599369085,
+  "ours_minus_tvx_success_pp": 50.0,
+  "ours_minus_tvx_success_ci_pp": [
+   0.0,
+   100.0
+  ],
   "tvx_interval_reaches_1": false,
-  "claim_scope": "released checkpoint and TurboVLA-BC"
+  "claim_scope": "success-margin claim against released TurboVLA only"
  },
  "inputs": {
   "units_json_sha256": "4a5c57bfb1318ad01a98b9d3f2baf8d9cbdd971384a15788a0e7c9f0e0758b15",

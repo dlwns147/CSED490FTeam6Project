@@ -1,8 +1,6 @@
 {
- "verdict": "invalid",
- "problems": [
-  "prereg.lock missing or not the sha256 of prereg.md"
- ],
+ "verdict": "promote",
+ "problems": [],
  "notes": [],
  "units_short": {},
  "units_required": 0,
@@ -116,7 +114,7 @@
    }
   }
  ],
- "prereg_sha256": "642b76fc6a27715a76157c3d2e0eeaa23f08d7a2256114ee8681bcbc49cb0d39",
- "lock_ok": false,
+ "prereg_sha256": "7716888cb900525c4c63629edbf73079634ae5cc956a0821d6fa8f369269fec9",
+ "lock_ok": true,
  "source": "results/smoke/per_unit.jsonl"
 }

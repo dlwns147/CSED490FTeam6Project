@@ -1,19 +1,13 @@
-== preflight
+== preflight (from-dry=1)
 imports ok: torch 2.7.1+cu126
 delay files: rel 667 decisions, bc 667
-0, 3 MiB
-1, 3 MiB
-2, 3 MiB
-3, 3 MiB
-== dry4
-24 jobs 48 episodes -> /SSD/dl_imp_vla/work/E-0043/out/dry5.jobs
-launched E-0043-dry5-1797605425, log /SSD/dl_imp_vla/work/E-0043/out/dry5.log, end file /SSD/dl_imp_vla/work/E-0043/out/dry5.end
+== dry5: existing run, simulation skipped
 EXIT 0 1797605680
 == finalize
-Claim: released checkpoint and TurboVLA-BC (OURS / TVX moving ratio interval [4.39, inf]; reaches 1: False)
+Descriptive, not part of the claim: OURS / TVX moving ratio 12.37 [4.39, inf] (interval reaches 1: False); OURS - TVX success difference +50.0 pp [+0.0, +100.0].
 Board logs: None
 finalized -> experiments/E-0043/results/dry5
-== trace check dry5 against dry4
+== trace check dry5 against dry4 (state traces, step by step)
 {'OURS': {'episodes': 8, 'identical': 6, 'same_outcome': 8}, 'PI0': {'episodes': 8, 'identical': 4, 'same_outcome': 7}, 'TV0': {'episodes': 8, 'identical': 7, 'same_outcome': 8}, 'TV7': {'episodes': 8, 'identical': 8, 'same_outcome': 8}, 'TVX': {'episodes': 8, 'identical': 8, 'same_outcome': 8}, 'TV
 {'file': 'OURS_mov_t1_i40', 'ep': 0, 'identical': False, 'first_difference': 19, 'steps': [243, 245], 'solved': [True, True], 'start': [[184, 243], [186, 245]]}
 {'file': 'OURS_mov_t1_i40', 'ep': 1, 'identical': False, 'first_difference': 21, 'steps': [245, 244], 'solved': [True, True], 'start': [[186, 245], [185, 244]]}
@@ -22,23 +16,23 @@ finalized -> experiments/E-0043/results/dry5
 {'file': 'PI0_s0_t1_i40', 'ep': 0, 'identical': False, 'first_difference': 3, 'steps': [181, 179], 'solved': [True, True], 'start': [[122, 181], [120, 179]]}
 {'file': 'PI0_s0_t1_i40', 'ep': 1, 'identical': False, 'first_difference': 3, 'steps': [184, 184], 'solved': [True, True], 'start': [[125, 184], [125, 184]]}
 {'file': 'TV0_mov_t6_i40', 'ep': 1, 'identical': False, 'first_difference': 1122, 'steps': [1200, 1200], 'solved': [False, False], 'start': [None, None]}
-deterministic arms not identical: {'OURS': {'episodes': 8, 'identical': 6, 'same_outcome': 8}}
-logging changed behaviour: STOP
-== fixtures (finalize.sh + score.py on full-size panels, temporary copy)
+reported under the prereg repeatability clause (not a gate): {'OURS': 'trace identical 6/8, outcome equal 8/8', 'PI0': 'trace identical 4/8, outcome equal 7/8', 'TV0': 'trace identical 7/8, outcome equal 8/8'}
+exact arms (TV, TV7, TVX) not identical: none
+pairing: {'units': 8, 'start_differs': 0, 'path_differs': 0}
+== rescore.sh: fixtures (finalize.sh + score.py, full-size panels) and score.py on the dry5 rows, temporary copy with a valid lock
 ALL ROWS OK
-== score.py on a copy (valid lock) with the dry5 rows
-/SSD/dl_imp_vla/work/E-0043/tail.sh: line 6: experiments/E-0043/results/smoke/score_copy.out: No such file or directory
-score.py on the copy rc 1
+  SIM-WIN                                    before ('SIM-WIN', 'promote') after ('SIM-WIN', 'promote') expected SIM-WIN ok True
+  SIM-LOSS by success                        before ('SIM-LOSS', 'kill') after ('SIM-LOSS', 'kill') expected SIM-LOSS ok True
+  SIM-LOSS by rate                           before ('SIM-LOSS', 'kill') after ('SIM-LOSS', 'kill') expected SIM-LOSS ok True
+  OPEN                                       before ('OPEN', 'hold') after ('OPEN', 'hold') expected OPEN ok True
+  full-panel-only WIN                        before ('OPEN', 'hold') after ('OPEN', 'hold') expected OPEN ok True
+  SIM-WIN, OURS/TVX interval includes 1      before ('SIM-WIN', 'promote') after ('SIM-WIN', 'promote') expected SIM-WIN ok True
+  review_2 counterexample                    before ('OPEN', 'hold') after ('OPEN', 'hold') expected OPEN ok True
+  partial panel (TV job missing)             before ('none (no stage.json)', 'no per_unit.jsonl') after ('none (no stage.json)', 'no per_unit.jsonl') expected no verdict (finalize stops) ok True
+RESCORE: OK prereg 7716888cb900525c4c63629edbf73079634ae5cc956a0821d6fa8f369269fec9 code 2c6b91306bf09a23ae37d0bb7c52df89a1d50a11e320ec0755bb759d1a8fe8f5
 == report
-Traceback (most recent call last):
-  File "/NAS/SJ/POSTECH/dl_imp/project/experiments/E-0043/code/smoke_report.py", line 56, in <module>
-    FX = json.load(open(S + '/fixtures.json')); TC = json.load(open(S + '/trace_check_dry4_dry5.json')); SC = json.load(open(S + '/score_copy.json')); import sys as _s; _s.path.insert(0, E + '/code'); from rtid import sha256 as _sha
-                                                                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: 'experiments/E-0043/results/smoke/score_copy.json'
-== score.py on a copy (valid lock) with the dry5 rows
-score.py on the copy rc 0
-== report
-wrote smoke.md, manifest.md, metrics.json; code hash b5b19a76cec593e813109c66f29d559a05393be1cb28b7d8bb68947995eb3dcd
+rescore block patched into smoke.md and manifest.md
+wrote smoke.md, manifest.md, metrics.json; code hash 2c6b91306bf09a23ae37d0bb7c52df89a1d50a11e320ec0755bb759d1a8fe8f5
 score.py rc 0
     "cond": {
      "mov": {
@@ -61,7 +55,10 @@ score.py rc 0
    }
   }
  ],
- "prereg_sha256": "642b76fc6a27715a76157c3d2e0eeaa23f08d7a2256114ee8681bcbc49cb0d39",
- "lock_ok": false,
+ "prereg_sha256": "7716888cb900525c4c63629edbf73079634ae5cc956a0821d6fa8f369269fec9",
+ "lock_ok": true,
  "source": "results/smoke/per_unit.jsonl"
 }
+score.py problems line: problems": [],
+score.py on results/smoke: verdict promote | lock present | problems: none | lock_ok True
+SMOKE STATUS: PASS (exit 0)

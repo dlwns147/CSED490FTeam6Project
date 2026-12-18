@@ -59,5 +59,6 @@ Decision time reported by the policy server, ms (median, p95, max): GPU servers 
 - PI0 | s0: {'dec_ms': [161.7, 194.7, 402.5], 'rtt_ms': [168.8, 256.4, 548.6], 'gap_ms': [448.8, 565.9, 943.3]}
 
 Pairing: {'units': 8, 'start_differs': 0, 'path_differs': 0}
-Claim: released checkpoint and TurboVLA-BC (OURS / TVX moving ratio interval [4.39, inf]; reaches 1: False)
+Claim: success-margin claim against released TurboVLA only.
+Descriptive, not part of the claim: OURS / TVX moving ratio 12.37 [4.39, inf] (interval reaches 1: False); OURS - TVX success difference +50.0 pp [+0.0, +100.0].
 Board logs: None

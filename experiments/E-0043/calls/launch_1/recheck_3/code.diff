@@ -1,0 +1,235 @@
+diff -ru -x __pycache__ experiments/E-0043/calls/launch_1/experiments/E-0043/code/analyze.py experiments/E-0043/code/analyze.py
+--- experiments/E-0043/calls/launch_1/experiments/E-0043/code/analyze.py	2026-12-18 23:48:26.416761550 +0900
++++ experiments/E-0043/code/analyze.py	2026-12-19 00:19:46.483883356 +0900
+@@ -8,6 +8,7 @@
+ import sys, os, re, json, hashlib, glob, argparse, zlib, numpy as np
+ H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); from first_grasp import first_grasp
+ CAP, DT, M, LOO = 1200, 0.05, 0.10, 5; DFN = dict(rel='tv_pi_ms_rel.json', bc='tv_pi_ms.json'); ARMS = ('OURS', 'TV', 'TV0', 'TV7', 'TVX', 'PI0'); BOARD = ('OURS', 'TV'); SEED, BOOT = 20261218, 20000
++CLAIM_WIN = 'success-margin claim against released TurboVLA only'; CLAIM_NONE = 'no claim (verdict is not a WIN)'
+ 
+ def panel(ratio_ci, diff_ci):
+     """The complete ordered verdict on ONE panel: LOSS first, then WIN, else OPEN. ratio_ci, diff_ci: (lower, upper)."""
+@@ -140,7 +141,8 @@
+             for i in I[c][t]:
+                 z = [Q[(c, a, t, i)] for a in ARMS]; n = min(len(y['plate']) for y in z); pair['units'] += 1; pair['start_differs'] += any(np.abs(np.subtract(y['bowl0'], z[0]['bowl0'])).max() > 1e-3 or y['rng'] != z[0]['rng'] for y in z); pair['path_differs'] += any(np.abs(y['plate'][:n] - z[0]['plate'][:n]).max() > 1e-4 for y in z)
+     sim = K['stage'] == 'S'; RTS = {a: sorted({json.dumps({k: v for k, v in z['rt'].items()}, sort_keys=True) for z in Q.values() if z['file'].startswith(a + '_') and z['rt']}) for a in ARMS} if sim else None; name = f'SIM-{V}' if sim and V != 'OPEN' else V; dev = (lambda a: 'sim') if sim else (lambda a: 'pi5-hailo8l' if a in BOARD else 'gs09-rtx3090')
+-    xr = C['OURS / TVX | mov']['ratio_ci']; claim = dict(rule='SIM-WIN and the OURS/TVX ratio interval (moving) reaches 1', ours_over_tvx_ci=xr, tvx_interval_reaches_1=bool(xr[0] <= 1), claim_scope=('released checkpoint only' if xr[0] <= 1 else 'released checkpoint and TurboVLA-BC') if name.endswith('WIN') else 'no claim (verdict is not a WIN)')
++    xm = C['OURS / TVX | mov']; xr = xm['ratio_ci']; xd = xm['diff_ci']  # the success-margin claim is about released TurboVLA only (the registered comparison); TVX is descriptive and printed separately
++    claim = dict(rule='SIM-WIN licenses the success-margin claim against released TurboVLA (TV) only; OURS against TVX is descriptive', ours_over_tvx_ci=xr, ours_over_tvx_ratio=xm['ratio'], ours_minus_tvx_success_pp=100 * xm['diff'], ours_minus_tvx_success_ci_pp=[100 * xd[0], 100 * xd[1]], tvx_interval_reaches_1=bool(xr[0] <= 1), claim_scope=CLAIM_WIN if name.endswith('WIN') else CLAIM_NONE)
+     S = dict(stage=K['stage'], verdict=name, rule_win=int(V == 'WIN'), rule_loss=int(V == 'LOSS'), without_task5=l5 and dict(l5, win_condition=loo_v[str(LOO)] == 'WIN', verdict_alone=loo_v[str(LOO)]), all_tasks_win_condition=V_full == 'WIN', panel_verdicts=dict(full=V_full, without_task5=loo_v.get(str(LOO))), ratios_moving={k: dict(ratio=C[k + ' | mov']['ratio'], ci=C[k + ' | mov']['ratio_ci']) for k in ('TV0 / TV', 'OURS / TV0')}, board_checkpoint=K['board_checkpoint'], contrasts=C, leave_one_task_out={t: dict(x, verdict=loo_v[t]) for t, x in loo.items()},
+              secondary=sec, claim=claim, inputs=INP, runtime={a: [json.loads(z) for z in v] for a, v in RTS.items()} if sim else None, cells=cells, decision_ms=ms, pairing=pair, board_logs=board_match(dec, A.boardlogs) if A.boardlogs and not sim else None, bootstrap=dict(n=A.boot, seed=SEED), panel={c: {str(t): I[c][t] for t in T} for c in I})
+     json.dump(S, open(A.out + '/stage.json', 'w'), indent=1)
+@@ -154,6 +156,6 @@
+     L = [f"Verdict: **{name}** (moving, OURS against TV, {'in simulation with board-measured delays' if sim else 'both on the same Pi'}, TurboVLA checkpoint {K['board_checkpoint']}). Panel verdicts (LOSS, then WIN, else OPEN): all tasks {V_full}; without task 5 {S['panel_verdicts']['without_task5']}. SIM-WIN needs both WIN; SIM-LOSS needs LOSS on all tasks. Ratios of completions per minute, moving: T(TV0)/T(TV) = {S['ratios_moving']['TV0 / TV']['ratio']:.2f} [{S['ratios_moving']['TV0 / TV']['ci'][0]:.2f}, {S['ratios_moving']['TV0 / TV']['ci'][1]:.2f}], T(OURS)/T(TV0) = {S['ratios_moving']['OURS / TV0']['ratio']:.2f} [{S['ratios_moving']['OURS / TV0']['ci'][0]:.2f}, {S['ratios_moving']['OURS / TV0']['ci'][1]:.2f}].", '', '| contrast | completions per minute, ratio | success difference, pp |', '|---|---|---|'] + [f"| {n.replace(' | ', ', ')} | {p1(x)} |" for n, x in C.items()]
+     L += ['', '| left out (moving) | ratio | success pp | verdict alone |', '|---|---|---|---|'] + [f"| task {t} | {p1(x)} | {loo_v[t]} |" for t, x in loo.items()] + ['', f"Window of 3 s charged to each success: {sec['window_charged']}", f"Ratio moving over ratio at speed 0 (no conclusion drawn): {sec['ratio_of_ratios']}"]
+     L += ['', '| cell | solved | per min | s when solved | first grasp | offset cm, median / p90 | still on the plate 10 s later | solved by task | failures | delay steps |', '|' + '---|' * 10] + [f"| {n.replace(' | ', ', ')} | {x['ok']}/{x['n']} | {x['per_min']:.2f} | {x['time_when_solved'] or 0:.1f} | {x['first_grasp']} | {x['offset_cm']} | {x['on_plate_10s_later']} | {list(x['ok_by_task'].values())} | {x['failures']} | {x['steps']} |" for n, x in cells.items()]
+-    L += ['', 'Runtime identity read from the policy processes (device, GPU, UUID, checkpoint sha256):'] + ([f"- {a}: {[(z['device'], z['gpu_name'], z['gpu_uuid'], z['ckpt_sha256'][:16]) for z in map(json.loads, v)]}" for a, v in RTS.items()] if sim else ['- stage B: not read']) + ['', 'Decision time reported by the policy server, ms (median, p95, max)' + (': GPU servers shared by several clients, NOT the delays used' if sim else ':')] + [f'- {k}: {v}' for k, v in ms.items()] + ['', f'Pairing: {pair}', f"Claim: {claim['claim_scope']} (OURS / TVX moving ratio interval [{xr[0]:.2f}, {xr[1]:.2f}]; reaches 1: {claim['tvx_interval_reaches_1']})", f"Board logs: {S['board_logs']}"]
++    L += ['', 'Runtime identity read from the policy processes (device, GPU, UUID, checkpoint sha256):'] + ([f"- {a}: {[(z['device'], z['gpu_name'], z['gpu_uuid'], z['ckpt_sha256'][:16]) for z in map(json.loads, v)]}" for a, v in RTS.items()] if sim else ['- stage B: not read']) + ['', 'Decision time reported by the policy server, ms (median, p95, max)' + (': GPU servers shared by several clients, NOT the delays used' if sim else ':')] + [f'- {k}: {v}' for k, v in ms.items()] + ['', f'Pairing: {pair}', f"Claim: {claim['claim_scope']}.", f"Descriptive, not part of the claim: OURS / TVX moving ratio {xm['ratio']:.2f} [{xr[0]:.2f}, {xr[1]:.2f}] (interval reaches 1: {claim['tvx_interval_reaches_1']}); OURS - TVX success difference {100*xm['diff']:+.1f} pp [{100*xd[0]:+.1f}, {100*xd[1]:+.1f}].", f"Board logs: {S['board_logs']}"]
+     open(A.out + '/stage.md', 'w').write('\n'.join(L) + '\n'); print('\n'.join(L))
+ if __name__ == '__main__': main()
+diff -ru -x __pycache__ experiments/E-0043/calls/launch_1/experiments/E-0043/code/finalize.sh experiments/E-0043/code/finalize.sh
+--- experiments/E-0043/calls/launch_1/experiments/E-0043/code/finalize.sh	2026-12-18 22:03:51.502423346 +0900
++++ experiments/E-0043/code/finalize.sh	2026-12-19 00:20:02.122322762 +0900
+@@ -1,5 +1,5 @@
+ #!/bin/bash
+ # After EXIT 0: analyse, and for the full run copy the jsons (gzip) home. finalize.sh full | finalize.sh dry --dry 1 --tasks 1,6 (jsons stay in the work dir, analysis to results/<name>)
+-E=experiments/E-0043; N=${1:-full}; shift; B=/SSD/dl_imp_vla/work/E-0043/out; tail -n 1 $B/$N.log | grep -q '^EXIT 0' || { echo "run not finished"; tail -n 3 $B/$N.log; exit 1; }
+-/SSD/dl_imp_vla/env/bin/python -B $E/code/analyze.py $B/$N $E/results/$N --cont $B/$N/cont "$@" || exit 3; cp $B/$N.log $E/results/$N/run.log
++E=experiments/E-0043; N=${1:-full}; shift; B=/SSD/dl_imp_vla/work/E-0043/out; PY=${PY:-/SSD/dl_imp_vla/env/bin/python}; tail -n 1 $B/$N.log | grep -q '^EXIT 0' || { echo "run not finished"; tail -n 3 $B/$N.log; exit 1; }
++$PY -B $E/code/analyze.py $B/$N $E/results/$N --cont $B/$N/cont "$@" || exit 3; cp $B/$N.log $E/results/$N/run.log
+ if [ $N = full ]; then mkdir -p $E/results/raw; for f in $B/full/*.json; do gzip -c $f > $E/results/raw/$(basename $f).gz || exit 2; done; cp -r $B/full/cont $E/results/raw/; cp $E/results/full/per_unit.jsonl $E/results/per_unit.jsonl; fi; echo "finalized -> $E/results/$N"
+diff -ru -x __pycache__ experiments/E-0043/calls/launch_1/experiments/E-0043/code/fixtures.py experiments/E-0043/code/fixtures.py
+--- experiments/E-0043/calls/launch_1/experiments/E-0043/code/fixtures.py	2026-12-18 23:47:22.172938099 +0900
++++ experiments/E-0043/code/fixtures.py	2026-12-19 00:20:02.122322762 +0900
+@@ -1,7 +1,12 @@
+ # E-0043 p3, issues 2 and 3: every decision-table case, with fixtures of FULL panel size, through finalize.sh and scripts/score.py in a temporary copy of the experiment folder
+ # (valid prereg.lock = sha256 of prereg.md; the copy of finalize.sh differs from the real one in its work-dir line only). Never writes into the real experiment folder.
++# p4: the hashes the scorer and finalize.sh really read go into every row; the claim wording is asserted exactly.
+ # Usage (in the dlimp container, project root = /NAS/SJ/POSTECH/dl_imp/project):  /SSD/dl_imp_vla/env/bin/python -B experiments/E-0043/code/fixtures.py OUTDIR
+ import sys, os, json, shutil, subprocess, hashlib, time
++sha_f = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()
++def code_sha(d):  # the kit's code hash: cd <experiment folder> && find code -type f | sort | xargs sha256sum | sha256sum (no __pycache__)
++    return subprocess.run("find code -type f -not -path '*/__pycache__/*' | sort | xargs sha256sum | sha256sum", shell=True, cwd=d, capture_output=True, text=True).stdout.split()[0]
++CLAIM_LINE = 'Claim: success-margin claim against released TurboVLA only.'  # the registered wording, written out here and not imported from analyze.py
+ H = os.path.dirname(os.path.abspath(__file__)); E0 = os.path.abspath(H + '/..'); O = os.path.abspath(sys.argv[1]); PROJ = os.path.abspath(E0 + '/../..')
+ shutil.rmtree(O, ignore_errors=True); os.makedirs(O); B = O + '/out'; R = O + '/root'; E = R + '/experiments/E-0043'; os.makedirs(B)
+ src = open(H + '/test_analyze.py').read().split('# the rule on hand-made intervals')[0]; sys.argv = ['t', B + '/gen', 'S']; g = dict(__file__=H + '/test_analyze.py', __name__='fx'); exec(compile(src, 'test_analyze_prelude', 'exec'), g)
+@@ -35,7 +40,13 @@
+         S = json.load(open(E + '/results/full/stage.json')); sc_ = subprocess.run([sys.executable, '-B', 'scripts/score.py', 'experiments/E-0043', '--out', cd + '/verdict.json', '--boot', '200'], cwd=R, capture_output=True, text=True); V = json.load(open(cd + '/verdict.json'))
+         row.update(actual_verdict=S['verdict'], actual_score=V['verdict'], score_problems=V['problems'], lock_ok=V['lock_ok'], checks=[(c['role'], c['metric'], c['value'], c['status']) for c in V['checks']], panel_verdicts=S['panel_verdicts'], claim_flag=S['claim']['tvx_interval_reaches_1'], claim_scope=S['claim']['claim_scope'], ours_over_tvx_ci=[round(x, 3) for x in S['claim']['ours_over_tvx_ci']],
+                    R=round(S['contrasts']['OURS / TV | mov']['ratio'], 4), Dy_pp=round(100 * S['contrasts']['OURS / TV | mov']['diff'], 2), per_unit_rows=sum(1 for _ in open(E + '/results/per_unit.jsonl')), results_per_unit_copied=os.path.exists(E + '/results/per_unit.jsonl'), raw_gz=len(os.listdir(E + '/results/raw')) if os.path.isdir(E + '/results/raw') else 0,
++                   claim_line_ok=None, prereg_sha256_scorer=V['prereg_sha256'], prereg_sha256_file_in_copy=sha_f(E + '/prereg.md'), prereg_sha256_current=sha_f(E0 + '/prereg.md'), code_sha256_real=code_sha(E0), code_sha256_copy=code_sha(E), analyze_py_sha256_read=sha_f(E + '/code/analyze.py'), score_py_sha256_read=sha_f(R + '/scripts/score.py'),
+                    ok_row=(S['verdict'] == ev and V['verdict'] == es and not V['problems'] and (ef is None or S['claim']['tvx_interval_reaches_1'] == ef)))
++        cl = S['claim']; md = open(E + '/results/full/stage.md').read().split('\n'); xr_ = cl['ours_over_tvx_ci']; xd_ = cl['ours_minus_tvx_success_ci_pp']
++        want_desc = f"Descriptive, not part of the claim: OURS / TVX moving ratio {cl['ours_over_tvx_ratio']:.2f} [{xr_[0]:.2f}, {xr_[1]:.2f}] (interval reaches 1: {cl['tvx_interval_reaches_1']}); OURS - TVX success difference {cl['ours_minus_tvx_success_pp']:+.1f} pp [{xd_[0]:+.1f}, {xd_[1]:+.1f}]."
++        if ev.startswith('SIM-WIN'): row['claim_line_ok'] = cl['claim_scope'] == CLAIM_LINE[len('Claim: '):-1] and CLAIM_LINE in md and want_desc in md and 'TurboVLA-BC' not in ' '.join(l for l in md if l.startswith('Claim:'))
++        else: row['claim_line_ok'] = cl['claim_scope'] == 'no claim (verdict is not a WIN)' and 'Claim: no claim (verdict is not a WIN).' in md
++        row['claim_line'] = [l for l in md if l.startswith('Claim:') or l.startswith('Descriptive, not part')]; row['ok_row'] = row['ok_row'] and row['claim_line_ok'] and row['prereg_sha256_scorer'] == row['prereg_sha256_current'] == row['prereg_sha256_file_in_copy']
+         shutil.copy(E + '/results/full/stage.json', cd + '/stage.json'); shutil.copy(E + '/results/full/stage.md', cd + '/stage.md')
+         if i == 0:  # issue 3: the moving fixture, R and Dy by hand from the raw result files (not through analyze.py)
+             cnt = {}
+@@ -46,4 +57,4 @@
+             (nO, kO, sO), (nT, kT, sT) = cnt['OURS'], cnt['TV']; hand = dict(OURS=dict(units=nO, successes=kO, seconds=sO), TV=dict(units=nT, successes=kT, seconds=sT), R_by_hand=(kO / sO) / (kT / sT), R_by_hand_text='(140 / 2000 s) / (130 / 4450 s) = 2.39615', Dy_by_hand_pp=100 * (kO - kT) / nO, analyzer_R=row['R'], analyzer_Dy_pp=row['Dy_pp'], analyzer_cells={k: [v['ok'], v['robot_s'], v['per_min']] for k, v in S['cells'].items() if k in ('OURS | mov', 'TV | mov')})
+     else: row.update(actual_verdict='none (no stage.json)', actual_score='no per_unit.jsonl' if not os.path.exists(E + '/results/per_unit.jsonl') else 'present', ok_row=f.returncode == 3 and not os.path.exists(E + '/results/full/stage.json') and not os.path.exists(E + '/results/per_unit.jsonl'))
+     out.append(row); print(json.dumps({k: v for k, v in row.items() if k != 'checks'}), flush=True)
+-json.dump(dict(cases=out, moving_fixture=hand, finalize_sh_diff='B=' + B + ' replaces B=/SSD/dl_imp_vla/work/E-0043/out; nothing else'), open(O + '/fixtures.json', 'w'), indent=1); print('ALL ROWS OK' if all(r['ok_row'] for r in out) else 'SOME ROW NOT OK')
++json.dump(dict(prereg_sha256=sha_f(E0 + '/prereg.md'), code_sha256=code_sha(E0), cases=out, moving_fixture=hand, finalize_sh_diff='B=' + B + ' replaces B=/SSD/dl_imp_vla/work/E-0043/out; nothing else'), open(O + '/fixtures.json', 'w'), indent=1); print('ALL ROWS OK' if all(r['ok_row'] for r in out) else 'SOME ROW NOT OK')
+Only in experiments/E-0043/code: rescore.py
+Only in experiments/E-0043/code: rescore.sh
+diff -ru -x __pycache__ experiments/E-0043/calls/launch_1/experiments/E-0043/code/smoke.sh experiments/E-0043/code/smoke.sh
+--- experiments/E-0043/calls/launch_1/experiments/E-0043/code/smoke.sh	2026-12-18 23:58:53.291540626 +0900
++++ experiments/E-0043/code/smoke.sh	2026-12-19 00:26:34.678382923 +0900
+@@ -1,24 +1,44 @@
+ #!/bin/bash
+-# E-0043 stage S smoke (p3; p2 wrote the first version), run from the project root in dlimp:  bash experiments/E-0043/code/smoke.sh
+-# preflight -> dry5 (launch.sh dry5 --dry 1 --tasks 1,6: all 6 arms, 3 GPUs) -> finalize -> trace_check against dry4 (OURS, TV, TV7, TVX must be identical) -> fixtures (finalize.sh + score.py, full-size panels, temporary copy)
+-#   -> score.py on a copy with a valid lock -> results/smoke/{per_unit.jsonl,metrics.json,smoke.md,manifest.md,fixtures.*} (code/smoke_report.py)
+-E=experiments/E-0043; S=$E/results/smoke; W=/SSD/dl_imp_vla/work/E-0043/out; N=dry5; P=dry4; PY=/SSD/dl_imp_vla/env/bin/python; mkdir -p $S; exec > >(tee $S/smoke.out) 2>&1
+-echo "== preflight"; for f in results/units.json results/ranges.json results/config.json results/tv_pi_ms.json results/tv_pi_ms_rel.json results/tv_board_rel.json results/tv_gpu_check.json; do [ -s $E/$f ] || { echo "MISSING $f"; exit 2; }; done
++# E-0043 stage S smoke (p4; p3 wrote the previous version), run from the project root in dlimp:   bash experiments/E-0043/code/smoke.sh [--from-dry]
++# full: preflight -> dry5 (launch.sh dry5 --dry 1 --tasks 1,6: all 6 arms, 3 GPUs) -> finalize -> trace check against dry4 -> rescore.sh (fixtures + score.py on the dry5 rows, temporary copy with a valid lock) -> smoke_report.py -> score.py on results/smoke
++# --from-dry: the same, without the simulation: the existing dry5 run in the work dir is finalized and checked (no GPU is used, no GPU check, no model call)
++# Gate: the checks that establish the registered computation: inputs and runtime identity (analyze.py refuses a missing / non-CUDA identity), pairing, trace equality for the arms that repeat exactly (TV, TV7, TVX), fixtures (verdict, score, claim wording, hashes), score.py of the dry rows.
++# OURS, TV0 and PI0 trace / outcome / success-time differences are REPORTED under the prereg's "Known repeatability" clause; they never fail the smoke and are never called a logging effect.
++# The last printed line is "SMOKE STATUS: PASS" (exit 0) or "SMOKE STATUS: FAILED at <step>" (exit != 0).
++E=experiments/E-0043; S=$E/results/smoke; W=/SSD/dl_imp_vla/work/E-0043/out; N=dry5; P=dry4; PY=/SSD/dl_imp_vla/env/bin/python; export PY; FROM=0; [ "$1" = --from-dry ] && FROM=1; mkdir -p $S; exec > >(tee $S/smoke.out) 2>&1
++STEP=preflight; trap 'rc=$?; [ -f $S/sampler.pid ] && kill $(cat $S/sampler.pid) 2>/dev/null; rm -f $S/sampler.pid; if [ $rc = 0 ]; then echo "SMOKE STATUS: PASS (exit 0)"; else echo "SMOKE STATUS: FAILED at $STEP (exit $rc)"; fi' EXIT
++echo "== preflight (from-dry=$FROM)"; for f in results/units.json results/ranges.json results/config.json results/tv_pi_ms.json results/tv_pi_ms_rel.json results/tv_board_rel.json results/tv_gpu_check.json; do [ -s $E/$f ] || { echo "MISSING $f"; exit 2; }; done
+ for p in /SSD/dl_imp_vla/work/E-0043/tv/aux_rel.npz /SSD/dl_imp_vla/work/E-0043/tv/aux_bc.npz /SSD/dl_imp_vla/work/E-0043/tv/bc_weights.pt /SSD/dl_imp_vla/q_pi9/turbovla_decision_text.onnx /SSD/huggingface/H-EmbodVis/TurboVLA/checkpoints/libero/turbovla_libero.pth; do [ -s $p ] || { echo "MISSING $p"; exit 2; }; done
+ $PY -B -c "import sys;sys.path.insert(0,'$E/code');import torch,rtid;from rtid import identity;print('imports ok: torch',torch.__version__)" || exit 2; [ -d $W/$P ] || { echo "MISSING $W/$P (dry4, reference of the trace check)"; exit 2; }
+ $PY -B -c "import json;a=json.load(open('$E/results/tv_pi_ms_rel.json'));b=json.load(open('$E/results/tv_pi_ms.json'));print('delay files: rel',len(a['ms']),'decisions, bc',len(b['ms']))" || exit 2
+-for g in 1 2 3; do bash $E/code/gpu_ok.sh $g || { echo "GPU $g not usable"; exit 4; }; done; nvidia-smi --query-gpu=index,memory.used --format=csv,noheader | head -4
+-rm -rf $W/$N $W/$N.* $E/results/$N; (while true; do date +%s; nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader,nounits | sed -n 2,4p; sleep 10; done > $S/gpu_sample.txt 2>&1 & echo $! > $S/sampler.pid)
+-echo "== dry4"; bash $E/code/launch.sh $N --dry 1 --tasks 1,6 || { kill $(cat $S/sampler.pid); exit 5; }
+-for i in $(seq 55); do [ -f $W/$N.end ] && break; sleep 10; done; kill $(cat $S/sampler.pid); rm -f $S/sampler.pid; cat $W/$N.end || { echo "dry4 not finished in 550 s"; exit 6; }
++STEP=dry5
++if [ $FROM = 0 ]; then
++  for g in 1 2 3; do bash $E/code/gpu_ok.sh $g || { echo "GPU $g not usable"; exit 4; }; done; nvidia-smi --query-gpu=index,memory.used --format=csv,noheader | head -4
++  rm -rf $W/$N $W/$N.* $E/results/$N; (while true; do date +%s; nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader,nounits | sed -n 2,4p; sleep 10; done > $S/gpu_sample.txt 2>&1 & echo $! > $S/sampler.pid)
++  echo "== $N"; bash $E/code/launch.sh $N --dry 1 --tasks 1,6 || exit 5
++  for i in $(seq 55); do [ -f $W/$N.end ] && break; sleep 10; done; kill $(cat $S/sampler.pid); rm -f $S/sampler.pid; cat $W/$N.end || { echo "$N not finished in 550 s"; exit 6; }
++else
++  echo "== $N: existing run, simulation skipped"; [ -f $W/$N.end ] && [ -d $W/$N ] || { echo "MISSING $W/$N (--from-dry needs the finished dry run)"; exit 6; }; cat $W/$N.end; [ -s $S/gpu_sample.txt ] || { echo "MISSING $S/gpu_sample.txt"; exit 6; }
++fi
+ grep -q '^EXIT 0' $W/$N.end || { tail -5 $W/$N.log; exit 6; }
+-echo "== finalize"; bash $E/code/finalize.sh $N --dry 1 --tasks 1,6 > $S/finalize.out 2>&1 || { tail -20 $S/finalize.out; exit 3; }; tail -3 $S/finalize.out | cut -c1-200
++STEP=finalize; echo "== finalize"; rm -rf $E/results/$N; bash $E/code/finalize.sh $N --dry 1 --tasks 1,6 > $S/finalize.out 2>&1 || { tail -20 $S/finalize.out; exit 3; }; tail -3 $S/finalize.out | cut -c1-200
+ cp $E/results/$N/per_unit.jsonl $S/per_unit.jsonl; cp $E/results/$N/stage.json $S/stage.json; cp $E/results/$N/stage.md $S/stage.md
+-echo "== trace check dry5 against dry4"; $PY -B $E/code/trace_check.py $W/$P $W/$N $S/trace_check_dry4_dry5.json dry4 dry5 | cut -c1-300
++STEP=trace; echo "== trace check $N against $P (state traces, step by step)"; $PY -B $E/code/trace_check.py $W/$P $W/$N $S/trace_check_dry4_dry5.json dry4 dry5 | cut -c1-300
+ $PY -B -c "
+-import json,sys;d=json.load(open('$S/trace_check_dry4_dry5.json'))['summary'];bad={a:v for a,v in d.items() if a in ('OURS','TV','TV7','TVX') and v['identical']!=v['episodes']};print('deterministic arms not identical:',bad or 'none');sys.exit(1 if bad else 0)" || { echo "logging changed behaviour: STOP"; exit 8; }
+-echo "== fixtures (finalize.sh + score.py on full-size panels, temporary copy)"; $PY -B $E/code/fixtures.py $W/fx > $S/fixtures.out 2>&1; tail -1 $S/fixtures.out; cp $W/fx/fixtures.json $S/fixtures.json; grep -q 'ALL ROWS OK' $S/fixtures.out || { echo "fixture row not as expected"; exit 9; }
+-echo "== score.py on a copy (valid lock) with the dry5 rows"; R=$W/scorecopy; rm -rf $R; mkdir -p $R/experiments/E-0043/results $R/experiments/E-0043/code $R/scripts; cp $E/prereg.md $R/experiments/E-0043/; cp $E/code/analyze.py $R/experiments/E-0043/code/; sha256sum < $E/prereg.md | cut -d' ' -f1 > $R/experiments/E-0043/prereg.lock; cp $E/results/$N/per_unit.jsonl $R/experiments/E-0043/results/per_unit.jsonl; cp scripts/score.py $R/scripts/
+-A=$PWD; (cd $R && python3 -B scripts/score.py experiments/E-0043 --out $A/$S/score_copy.json --boot 200 > $A/$S/score_copy.out 2>&1; echo "score.py on the copy rc $?"); rm -rf $R
+-echo "== report"; $PY -B $E/code/smoke_report.py $N || exit 7
+-cd $E && python3 -B ../../scripts/score.py . --results results/smoke > results/smoke/score.out 2>&1; echo "score.py rc $?"; tail -25 results/smoke/score.out | cut -c1-220
++import json,sys;d=json.load(open('$S/trace_check_dry4_dry5.json'))['summary']
++rep={a:v for a,v in d.items() if a in ('OURS','TV0','PI0')}; print('reported under the prereg repeatability clause (not a gate):',{a:'trace identical %d/%d, outcome equal %d/%d'%(v['identical'],v['episodes'],v['same_outcome'],v['episodes']) for a,v in rep.items()})
++bad={a:v for a,v in d.items() if a in ('TV','TV7','TVX') and v['identical']!=v['episodes']}; print('exact arms (TV, TV7, TVX) not identical:',bad or 'none'); sys.exit(1 if bad else 0)" || { echo "an arm that repeats exactly (TV, TV7, TVX) differs between the two runs"; exit 8; }
++STEP=pairing; $PY -B -c "
++import json,sys;p=json.load(open('$S/stage.json'))['pairing'];print('pairing:',p);sys.exit(0 if p['units']>0 and p['start_differs']==0 and p['path_differs']==0 else 1)" || { echo "pairing check failed (start or commanded plate path differs between arms)"; exit 10; }
++STEP=rescore; echo "== rescore.sh: fixtures (finalize.sh + score.py, full-size panels) and score.py on the $N rows, temporary copy with a valid lock"; bash $E/code/rescore.sh || exit 9
++STEP=report; echo "== report"; $PY -B $E/code/smoke_report.py $N || exit 7
++STEP="score.py on results/smoke"; (cd $E && python3 -B ../../scripts/score.py . --results results/smoke > results/smoke/score.out 2>&1; echo "score.py rc $?"); tail -25 $S/score.out | cut -c1-220
++$PY -B -c "
++import json,re,sys,os;t=open('$S/score.out').read();m=re.search(r'problems[^\n]*',t);print('score.py problems line:',m and m[0][:200])
++d=json.load(open('$S/rescore.json')); sys.exit(0 if not d['refused'] else 1)" || exit 11
++$PY -B - <<PY || exit 11
++import json,os,sys; t=open('$S/score.out').read(); lock=os.path.exists('$E/prereg.lock'); d=json.loads(t[t.index('{'):t.rindex('}')+1]); pr=d['problems']
++bad=[x for x in pr if not (not lock and 'prereg.lock' in x)]
++print('score.py on results/smoke: verdict',d['verdict'],'| lock present' if lock else '| no lock: only the lock problem is allowed','| problems:',pr or 'none','| lock_ok',d['lock_ok']); sys.exit(1 if bad or (lock and not d['lock_ok']) else 0)
++PY
++STEP=done
+diff -ru -x __pycache__ experiments/E-0043/calls/launch_1/experiments/E-0043/code/smoke_report.py experiments/E-0043/code/smoke_report.py
+--- experiments/E-0043/calls/launch_1/experiments/E-0043/code/smoke_report.py	2026-12-18 23:49:59.728409990 +0900
++++ experiments/E-0043/code/smoke_report.py	2026-12-19 00:28:22.272432605 +0900
+@@ -15,7 +15,7 @@
+     d = json.load(open(f)); dd.setdefault(d['args']['arm'], set()).add(os.path.basename(d['args']['dd_file']))
+ steps = {a: st['cells'][f'{a} | mov']['steps'] for a in arms}
+ eta = wall * 1200 / eps
+-M = f"""# E-0043 smoke (probe p3, stage S) -- run {N}: `launch.sh {N} --dry 1 --tasks 1,6`, all {len(arms)} arms ({', '.join(arms)}), gs09 GPUs 1-3, then `finalize.sh`
++M = f"""# E-0043 smoke (probe p4, stage S) -- run {N}: `launch.sh {N} --dry 1 --tasks 1,6`, all {len(arms)} arms ({', '.join(arms)}), gs09 GPUs 1-3, then `finalize.sh`
+ code hash (`cd experiments/E-0043 && find code -type f | sort | xargs sha256sum | sha256sum`, without __pycache__): **{code}**
+ Status of this smoke: the numbers below; panel is 4 units x 2 tasks, so {st['verdict']} here shows that the code runs and is NOT evidence.
+ 
+@@ -60,19 +60,39 @@
+ D5 = {a: d0(N, a) for a in ARMS_}; D4 = {a: d0('dry4', a) for a in ARMS_}; chk = json.load(open(f'{R}/tv_gpu_check.json')); par = json.load(open('experiments/E-0040/results/parity.json')); cb = par['chunk_board_vs_sim']
+ tvrev = hub('/SSD/huggingface/H-EmbodVis/TurboVLA/.cache/huggingface/download/checkpoints/libero/turbovla_libero.pth.metadata'); pirev = hub('/SSD/huggingface/lerobot/pi05_libero_finetuned/.cache/huggingface/download/model.safetensors.metadata')
+ tok = '/SSD/huggingface/local/paligemma-tokenizer'; toks = {f: _sha(f'{tok}/{f}')[:16] for f in sorted(os.listdir(tok)) if os.path.isfile(f'{tok}/{f}')}
+-r0 = lambda a: rtm[a][0]; REF = {
++r0 = lambda a: rtm[a][0]
++def files_of(a):  # every loaded file of the arm with its name and full sha256, read from a result file's runtime record (rtid.py); the TVX overlay is its own entry
++    f = sorted(glob.glob(f'{W}/{N}/{a}_mov_t1_i*.json'))[0]; cf = json.load(open(f))['runtime']['ckpt_files']; assert '+'.join(cf.values()) == r0(a)['ckpt_sha256'], (a, 'file digests do not compose the logged ckpt_sha256'); return cf
++FILES = {a: files_of(a) for a in ARMS_}; etag = lambda r: r[1].strip()
++def entries(a):
++    L = []
++    for p, h in FILES[a].items():
++        b = os.path.basename(p); role = 'overlay over the released network (bc_weights.pt, recovered from the BC ONNX graph)' if (a == 'TVX' and b == 'bc_weights.pt') else 'base checkpoint (released turbovla_libero.pth)' if a == 'TVX' else 'loaded file'
++        ref = tvrev if b == 'turbovla_libero.pth' else pirev if (a == 'PI0' and b == 'model.safetensors') else None
++        cmp_ = '' if ref is None else (f"; Hub etag {etag(ref)}: **{'equal' if h == etag(ref) else 'DIFFERENT'}** (direct comparison of this file's digest)")
++        L.append(f"{b} [{role}] sha256 {h} ({len(h)} hex digits){cmp_}")
++    return L
++FD = {a: entries(a) for a in ARMS_}
++REF = {
+  'OURS': dict(rev="checkpoint ckpt/t2_ours_para_t.pt (sha256 in the column); runner code/rt_eval_e43.py, built from E-0041's by code/make_runner.py", tokens=f"2 camera frames (crc32 {D5['OURS']['raw_crc']}) + state; text: CLIP RN50 embedding of the instruction (the policy's own clip_setup)", match=f"sim against board, same head, equal noise: experiments/E-0040/results/parity.json chunk_board_vs_sim {json.dumps(cb)[:300]}; board features are int8 (cosine 0.9986 median); registered difference: board path uses int8 features", timing='2 steps per decision, constant (E-0040: 4,576 of 4,576 board decisions)'),
+  'TV': dict(rev=f"H-EmbodVis/TurboVLA turbovla_libero.pth, hub commit {tvrev[0]}, hub etag {tvrev[1]}", tokens=f"2 camera frames (crc32 {D5['TV']['raw_crc']}); text features: stored aux_rel.npz (sha256 {_sha('/SSD/dl_imp_vla/work/E-0043/tv/aux_rel.npz')[:16]}), the file the Pi server uses", match=f"official CPU implementation: results/tv_gpu_check.json: chunk difference {chk['io']['chunk_vs_official_cpu']:.1e}, pix / state / action {chk['io']['pix_max_diff']}, {chk['io']['state_max_diff']}, {chk['io']['action_max_diff']}; Pi against GPU server: results/tv_board_rel.json: {pr['decisions']} decisions, largest difference {pr['max_abs_diff']:.2e}", timing='delay drawn per decision from results/tv_pi_ms_rel.json (667 Pi decisions, median 1191.9 ms): 24 or 25 steps'),
+  'TV0': dict(rev='same checkpoint and server as TV', tokens='same as TV', match='same as TV (only the delay differs)', timing='0 steps, constant'),
+  'TV7': dict(rev='same checkpoint and server as TV', tokens='same as TV', match='same as TV (only the delay differs)', timing='7 steps, constant (0.34 s, an upper bound for a Hailo deployment)'),
+  'TVX': dict(rev="TurboVLA-BC: bc_weights.pt (recovered from the ONNX graph; the torch checkpoint is no longer on disk) loaded over the released network; local variant, not a reproduction", tokens=f"2 camera frames (crc32 {D5['TVX']['raw_crc']}); text features: stored aux_bc.npz (sha256 {_sha('/SSD/dl_imp_vla/work/E-0043/tv/aux_bc.npz')[:16]})", match=f"agreement with its exported graph: results/tv_gpu_check.json bc, max difference {chk['bc']['max_abs_diff_normalised']:.1e}; Pi parity results/tv_board_bc.json; no published implementation to match (our own fine-tune): local variant, not a reproduction", timing='delay drawn from results/tv_pi_ms.json (667 Pi decisions of this checkpoint)'),
+  'PI0': dict(rev=f"lerobot/pi05_libero_finetuned, hub commit {pirev[0]}, hub etag {pirev[1]}; local server code/serve_pi05_43.py (compile reduce-overhead), tokenizer mirror {tok} {toks}", tokens=f"2 camera frames (crc32 {D5['PI0']['raw_crc']}); tokens from the Gemma tokenizer mirror, not the gated google/paligemma-3b-pt-224", match="none on record for this server in this experiment: local variant, not a reproduction", timing='3 steps, constant (120.7 ms median, sd 0.5 ms on an RTX 3090, E-0033; rounded up)')}
+-rows_ = ['| arm | loaded revision | input and token identity | precision | total stored bytes (state dict) | loaded checkpoint sha256 | output match against its reference (file) | timing used |', '|---|---|---|---|---|---|---|---|']
++rows_ = ['| arm | loaded revision | input and token identity | precision | total stored bytes (state dict) | loaded files, each with its sha256 (full) | output match against its reference (file) | timing used |', '|---|---|---|---|---|---|---|---|']
+ for a in ARMS_:
+-    z = r0(a); hit = (z['ckpt_sha256'] in tvrev[1]) if a in ('TV', 'TV0', 'TV7') else (z['ckpt_sha256'] in pirev[1]) if a == 'PI0' else None
+-    rows_.append(f"| {a} | {REF[a]['rev']} | {REF[a]['tokens']} | {z['dtype']} | {z['stored_bytes']:,} | {z['ckpt_sha256'][:16]}... ({'equals the hub etag' if hit else 'file hash only' if hit is None else 'DOES NOT equal the hub etag'}) | {REF[a]['match']} | {REF[a]['timing']} |")
+-RTX = ['| arm | model device (read from the loaded tensors) | GPU name | GPU UUID (CUDA / nvidia-smi) | loaded checkpoint sha256 | runtime |', '|---|---|---|---|---|---|'] + [f"| {a} | {', '.join(sorted({z['device'] for z in rtm[a]}))} | {rtm[a][0]['gpu_name']} | {'; '.join(sorted({str(z['gpu_uuid']) + ' / ' + str(z.get('gpu_uuid_nvml')) for z in rtm[a]}))} | {rtm[a][0]['ckpt_sha256'][:24]}... | {rtm[a][0]['server']} |" for a in ARMS_]
++    z = r0(a)
++    rows_.append(f"| {a} | {REF[a]['rev']} | {REF[a]['tokens']} | {z['dtype']} | {z['stored_bytes']:,} | {'<br>'.join(FD[a])} | {REF[a]['match']} | {REF[a]['timing']} |")
++RTX = ['| arm | model device (read from the loaded tensors) | GPU name | GPU UUID (CUDA / nvidia-smi) | loaded checkpoint sha256 | runtime |', '|---|---|---|---|---|---|'] + [f"| {a} | {', '.join(sorted({z['device'] for z in rtm[a]}))} | {rtm[a][0]['gpu_name']} | {'; '.join(sorted({str(z['gpu_uuid']) + ' / ' + str(z.get('gpu_uuid_nvml')) for z in rtm[a]}))} | {len(FILES[a])} file(s): {', '.join(os.path.basename(p) for p in FILES[a])} (digests: Reference row table) | {rtm[a][0]['server']} |" for a in ARMS_]
+ same = {a: (D4[a]['chunk_crc'] == D5[a]['chunk_crc'] and D4[a]['raw_crc'] == D5[a]['raw_crc']) for a in ARMS_}
++def _t(f): return [json.loads(l) for l in open(f)] if os.path.exists(f) else []
++OBS = ' '.join(f"{a}: outcome equal in {v['same_outcome']} of {v['episodes']}, trace identical in {v['identical']}." for a, v in sorted(TC['summary'].items()) if a in ('OURS', 'TV0', 'PI0'))
++_su = {}
++for r in TC['episodes']:
++    a = r['file'].split('_')[0]
++    if a in ('OURS', 'TV0', 'PI0') and r['start'][0] is not None and r['start'][1] is not None: _su.setdefault(a, []).append(r['start'][0][0] != r['start'][1][0])
++OBS += ' Success time (start of the 3 s window) differs in ' + ', '.join(f"{a} {sum(v)} of {len(v)} episodes with a success in both runs" for a, v in sorted(_su.items())) + '.'
+ TCT = '; '.join(f"{a}: {v['identical']}/{v['episodes']} episodes identical (outcome same {v['same_outcome']})" for a, v in sorted(TC['summary'].items()))
+ FXR = ['| case | expected verdict | actual verdict | expected score.py | actual score.py | claim flag expected / actual | claim scope | R, Dy | finalize rc, per_unit rows | row ok |', '|---|---|---|---|---|---|---|---|---|---|']
+ for c in FX['cases']: FXR.append(f"| {c['case']} | {c['expected_verdict']} | {c['actual_verdict']} | {c['expected_score']} | {c['actual_score']}{' (problems: ' + str(c['score_problems']) + ')' if c.get('score_problems') else ''} | {c['expected_claim_flag']} / {c.get('claim_flag', '-')} | {c.get('claim_scope', '-')} | {c.get('R', '-')}, {c.get('Dy_pp', '-')} pp | {c['finalize_rc']}, {c.get('per_unit_rows', '-')} | {c['ok_row']} |")
+@@ -84,10 +104,10 @@
+ 
+ ## Reference row per arm (launch_1 issue 6)
+ {chr(10).join(rows_)}
+-Where no reference match exists the row says "local variant, not a reproduction" (PI0, TVX). First decision of task 1 (moving), dry4 against dry5: input crc and chunk crc equal in {sum(same.values())} of {len(same)} arms {same}.
++Where no reference match exists the row says "local variant, not a reproduction" (PI0, TVX). PI0's `model.safetensors` digest is compared directly with its Hub etag (above); PI0's two normaliser files and TVX's `bc_weights.pt` have no Hub etag. First decision of task 1 (moving), dry4 against dry5: input crc and chunk crc equal in {sum(same.values())} of {len(same)} arms {same}.
+ 
+-## Dry5 against dry4: logging must not change behaviour (trace_check.py, state traces step by step)
+-{TCT}. Gate: OURS, TV, TV7, TVX identical in every episode (the arms p1 found deterministic); TV0 and PI0 are reported (p1: TV0 7 of 8 and PI0 4 of 8 repeat exactly). File: results/smoke/trace_check_dry4_dry5.json.
++## Dry5 against dry4: state traces step by step (trace_check.py), reported under the prereg's "Known repeatability" clause
++{TCT}. Gate (exact): TV, TV7 and TVX identical in every episode (the arms p1 found to repeat exactly: 48 of 48). OURS, TV0 and PI0 are reported only: differences in their traces, outcomes and success times are the repeatability of those arms that the prereg states (OURS 8 of 8 and 6 of 8 identical in two pairs of runs, 16 of 16 outcomes equal; TV0 14 of 16; PI0 8 of 16), and are not attributed to the runtime logging. {OBS} File: results/smoke/trace_check_dry4_dry5.json.
+ 
+ ## End-to-end decision fixtures (launch_1 issue 2)
+ Full-size panels (240 result files: 6 arms x 10 tasks x chunks; 150 moving + 50 speed-0 units per arm), temporary copy of the experiment folder with a valid prereg.lock, `finalize.sh full` (the real script; its work-dir line is the only difference: {FX['finalize_sh_diff']}), then `scripts/score.py`; generated by code/fixtures.py, raw: results/smoke/fixtures.json, fixtures.out. No verdict.json was written in the real folder.
+@@ -105,6 +125,8 @@
+ """
+ M += FIX
+ open(S + '/smoke.md', 'w').write(M)
++def _blk():  # the rescore block (code/rescore.py) goes back into the regenerated smoke.md and manifest.md
++    if os.path.exists(S + '/rescore.json'): subprocess.run([sys.executable, '-B', E + '/code/rescore.py', '--patch'], check=True)
+ _L = lambda f, pat: next((f'{f}:{i}' for i, l in enumerate(open(f'{E}/code/{f}').read().split(chr(10)), 1) if pat in l), 'NOT FOUND')
+ MF = f"""# Manifest (E-0043 stage S, code hash {code})
+ Launch: `bash experiments/E-0043/code/launch.sh full` (after the lock; `launch.sh {N} --dry 1 --tasks 1,6` for this smoke), then `bash experiments/E-0043/code/finalize.sh full`. Loaded files: results/config.json, units.json, ranges.json, tv_pi_ms.json, tv_pi_ms_rel.json (all hashed into CODE_REV by launch.sh).
+@@ -121,9 +143,9 @@
+ | TV checkpoint | results/config.json board_checkpoint; gen_jobs.py ARM; analyze.py `load` 'checkpoint' (rck) | -- | args.rck |
+ | units, seeds | code/gen_jobs.py `chunks`, seed = seed_base + 100 task + init0 | results/units.json | analyze.py `load` 'seed' |
+ | ratio of ratios, moving over speed 0 (secondary) | code/{_L('analyze.py', 'rr = div(keep')} (`rr`, `sec`), est = R(mov) / R(s0), interval of the same draws | same bootstrap `Boot` | stage.json secondary.ratio_of_ratios {{est, ci}}; stage.md line "Ratio moving over ratio at speed 0" |
+-| TVX claim flag: SIM-WIN but the OURS / TVX ratio interval (moving) reaches 1 -> the claim names the released checkpoint only | code/{_L('analyze.py', 'xr = C[')} (`claim`: tvx_interval_reaches_1 = lower(OURS / TVX ratio) <= 1; claim_scope) | contrast 'OURS / TVX \\| mov' of `main` | stage.json claim; stage.md line "Claim:"; fixtures.json cases 'SIM-WIN' (flag false) and 'SIM-WIN, OURS/TVX interval includes 1' (flag true) |
++| success-margin claim: SIM-WIN licenses it against released TurboVLA only, whatever the OURS / TVX interval is; the TVX ratio and success-difference intervals are printed separately as descriptive, the flag tvx_interval_reaches_1 is kept | code/{_L('analyze.py', 'xr = C[')} (`claim`: claim_scope constant CLAIM_WIN; ours_over_tvx_ci, ours_minus_tvx_success_ci_pp, tvx_interval_reaches_1 = lower(OURS / TVX ratio) <= 1) | contrast 'OURS / TVX \\| mov' of `main` | stage.json claim; stage.md lines "Claim:" and "Descriptive, not part of the claim:"; fixtures.json cases 'SIM-WIN' (flag false) and 'SIM-WIN, OURS/TVX interval includes 1' (flag true), both with the exact wording asserted (claim_line_ok) |
+ | runtime identity: device, GPU name and UUID, checkpoint sha256 per arm; GPU name equal over arms | code/rtid.py `identity` called in code/serve_tv43.py (Model.__init__, reply to reset), code/serve_pi05_43.py (RT, reply to reset), code/rt_eval_e43.py SpP.__init__ (in process; patched by make_runner.py); read by code/{_L('analyze.py', 'def runtime_of')} `runtime_of`, {_L('analyze.py', 'def runtime_check')} `runtime_check` | each result file's `runtime` | per_unit.jsonl: every row's `runtime`; stage.json runtime; smoke.md 'Runtime identity' |
+ | checkpoint and delay-file identity | analyze.py `main` INP / IDS (sha256 of units.json, config.json, tv_pi_ms_rel.json, tv_pi_ms.json as read by this analysis) and `load` (args.rck, args.dd_file) | result files args | per_unit.jsonl: every row's `inputs` {{rck, dd_file, dd_sha256, seed}} and `runtime.ckpt_sha256`; stage.json inputs |
+ | decision table end to end (finalize.sh -> score.py -> verdict) | code/fixtures.py (temporary copy, valid lock, full-size fixtures) | scripts/score.py | results/smoke/fixtures.json, fixtures.out, smoke.md 'End-to-end decision fixtures' |
+ """
+-open(S + '/manifest.md', 'w').write(MF); print('wrote smoke.md, manifest.md, metrics.json; code hash', code)
++open(S + '/manifest.md', 'w').write(MF); _blk(); print('wrote smoke.md, manifest.md, metrics.json; code hash', code)

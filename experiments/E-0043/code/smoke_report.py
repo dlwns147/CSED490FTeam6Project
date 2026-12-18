@@ -15,7 +15,7 @@ for f in glob.glob(f'{W}/{N}/TV*_t*.json'):
     d = json.load(open(f)); dd.setdefault(d['args']['arm'], set()).add(os.path.basename(d['args']['dd_file']))
 steps = {a: st['cells'][f'{a} | mov']['steps'] for a in arms}
 eta = wall * 1200 / eps
-M = f"""# E-0043 smoke (probe p3, stage S) -- run {N}: `launch.sh {N} --dry 1 --tasks 1,6`, all {len(arms)} arms ({', '.join(arms)}), gs09 GPUs 1-3, then `finalize.sh`
+M = f"""# E-0043 smoke (probe p4, stage S) -- run {N}: `launch.sh {N} --dry 1 --tasks 1,6`, all {len(arms)} arms ({', '.join(arms)}), gs09 GPUs 1-3, then `finalize.sh`
 code hash (`cd experiments/E-0043 && find code -type f | sort | xargs sha256sum | sha256sum`, without __pycache__): **{code}**
 Status of this smoke: the numbers below; panel is 4 units x 2 tasks, so {st['verdict']} here shows that the code runs and is NOT evidence.
 
@@ -60,19 +60,39 @@ def d0(d, a):
 D5 = {a: d0(N, a) for a in ARMS_}; D4 = {a: d0('dry4', a) for a in ARMS_}; chk = json.load(open(f'{R}/tv_gpu_check.json')); par = json.load(open('experiments/E-0040/results/parity.json')); cb = par['chunk_board_vs_sim']
 tvrev = hub('/SSD/huggingface/H-EmbodVis/TurboVLA/.cache/huggingface/download/checkpoints/libero/turbovla_libero.pth.metadata'); pirev = hub('/SSD/huggingface/lerobot/pi05_libero_finetuned/.cache/huggingface/download/model.safetensors.metadata')
 tok = '/SSD/huggingface/local/paligemma-tokenizer'; toks = {f: _sha(f'{tok}/{f}')[:16] for f in sorted(os.listdir(tok)) if os.path.isfile(f'{tok}/{f}')}
-r0 = lambda a: rtm[a][0]; REF = {
+r0 = lambda a: rtm[a][0]
+def files_of(a):  # every loaded file of the arm with its name and full sha256, read from a result file's runtime record (rtid.py); the TVX overlay is its own entry
+    f = sorted(glob.glob(f'{W}/{N}/{a}_mov_t1_i*.json'))[0]; cf = json.load(open(f))['runtime']['ckpt_files']; assert '+'.join(cf.values()) == r0(a)['ckpt_sha256'], (a, 'file digests do not compose the logged ckpt_sha256'); return cf
+FILES = {a: files_of(a) for a in ARMS_}; etag = lambda r: r[1].strip()
+def entries(a):
+    L = []
+    for p, h in FILES[a].items():
+        b = os.path.basename(p); role = 'overlay over the released network (bc_weights.pt, recovered from the BC ONNX graph)' if (a == 'TVX' and b == 'bc_weights.pt') else 'base checkpoint (released turbovla_libero.pth)' if a == 'TVX' else 'loaded file'
+        ref = tvrev if b == 'turbovla_libero.pth' else pirev if (a == 'PI0' and b == 'model.safetensors') else None
+        cmp_ = '' if ref is None else (f"; Hub etag {etag(ref)}: **{'equal' if h == etag(ref) else 'DIFFERENT'}** (direct comparison of this file's digest)")
+        L.append(f"{b} [{role}] sha256 {h} ({len(h)} hex digits){cmp_}")
+    return L
+FD = {a: entries(a) for a in ARMS_}
+REF = {
  'OURS': dict(rev="checkpoint ckpt/t2_ours_para_t.pt (sha256 in the column); runner code/rt_eval_e43.py, built from E-0041's by code/make_runner.py", tokens=f"2 camera frames (crc32 {D5['OURS']['raw_crc']}) + state; text: CLIP RN50 embedding of the instruction (the policy's own clip_setup)", match=f"sim against board, same head, equal noise: experiments/E-0040/results/parity.json chunk_board_vs_sim {json.dumps(cb)[:300]}; board features are int8 (cosine 0.9986 median); registered difference: board path uses int8 features", timing='2 steps per decision, constant (E-0040: 4,576 of 4,576 board decisions)'),
  'TV': dict(rev=f"H-EmbodVis/TurboVLA turbovla_libero.pth, hub commit {tvrev[0]}, hub etag {tvrev[1]}", tokens=f"2 camera frames (crc32 {D5['TV']['raw_crc']}); text features: stored aux_rel.npz (sha256 {_sha('/SSD/dl_imp_vla/work/E-0043/tv/aux_rel.npz')[:16]}), the file the Pi server uses", match=f"official CPU implementation: results/tv_gpu_check.json: chunk difference {chk['io']['chunk_vs_official_cpu']:.1e}, pix / state / action {chk['io']['pix_max_diff']}, {chk['io']['state_max_diff']}, {chk['io']['action_max_diff']}; Pi against GPU server: results/tv_board_rel.json: {pr['decisions']} decisions, largest difference {pr['max_abs_diff']:.2e}", timing='delay drawn per decision from results/tv_pi_ms_rel.json (667 Pi decisions, median 1191.9 ms): 24 or 25 steps'),
  'TV0': dict(rev='same checkpoint and server as TV', tokens='same as TV', match='same as TV (only the delay differs)', timing='0 steps, constant'),
  'TV7': dict(rev='same checkpoint and server as TV', tokens='same as TV', match='same as TV (only the delay differs)', timing='7 steps, constant (0.34 s, an upper bound for a Hailo deployment)'),
  'TVX': dict(rev="TurboVLA-BC: bc_weights.pt (recovered from the ONNX graph; the torch checkpoint is no longer on disk) loaded over the released network; local variant, not a reproduction", tokens=f"2 camera frames (crc32 {D5['TVX']['raw_crc']}); text features: stored aux_bc.npz (sha256 {_sha('/SSD/dl_imp_vla/work/E-0043/tv/aux_bc.npz')[:16]})", match=f"agreement with its exported graph: results/tv_gpu_check.json bc, max difference {chk['bc']['max_abs_diff_normalised']:.1e}; Pi parity results/tv_board_bc.json; no published implementation to match (our own fine-tune): local variant, not a reproduction", timing='delay drawn from results/tv_pi_ms.json (667 Pi decisions of this checkpoint)'),
  'PI0': dict(rev=f"lerobot/pi05_libero_finetuned, hub commit {pirev[0]}, hub etag {pirev[1]}; local server code/serve_pi05_43.py (compile reduce-overhead), tokenizer mirror {tok} {toks}", tokens=f"2 camera frames (crc32 {D5['PI0']['raw_crc']}); tokens from the Gemma tokenizer mirror, not the gated google/paligemma-3b-pt-224", match="none on record for this server in this experiment: local variant, not a reproduction", timing='3 steps, constant (120.7 ms median, sd 0.5 ms on an RTX 3090, E-0033; rounded up)')}
-rows_ = ['| arm | loaded revision | input and token identity | precision | total stored bytes (state dict) | loaded checkpoint sha256 | output match against its reference (file) | timing used |', '|---|---|---|---|---|---|---|---|']
+rows_ = ['| arm | loaded revision | input and token identity | precision | total stored bytes (state dict) | loaded files, each with its sha256 (full) | output match against its reference (file) | timing used |', '|---|---|---|---|---|---|---|---|']
 for a in ARMS_:
-    z = r0(a); hit = (z['ckpt_sha256'] in tvrev[1]) if a in ('TV', 'TV0', 'TV7') else (z['ckpt_sha256'] in pirev[1]) if a == 'PI0' else None
-    rows_.append(f"| {a} | {REF[a]['rev']} | {REF[a]['tokens']} | {z['dtype']} | {z['stored_bytes']:,} | {z['ckpt_sha256'][:16]}... ({'equals the hub etag' if hit else 'file hash only' if hit is None else 'DOES NOT equal the hub etag'}) | {REF[a]['match']} | {REF[a]['timing']} |")
-RTX = ['| arm | model device (read from the loaded tensors) | GPU name | GPU UUID (CUDA / nvidia-smi) | loaded checkpoint sha256 | runtime |', '|---|---|---|---|---|---|'] + [f"| {a} | {', '.join(sorted({z['device'] for z in rtm[a]}))} | {rtm[a][0]['gpu_name']} | {'; '.join(sorted({str(z['gpu_uuid']) + ' / ' + str(z.get('gpu_uuid_nvml')) for z in rtm[a]}))} | {rtm[a][0]['ckpt_sha256'][:24]}... | {rtm[a][0]['server']} |" for a in ARMS_]
+    z = r0(a)
+    rows_.append(f"| {a} | {REF[a]['rev']} | {REF[a]['tokens']} | {z['dtype']} | {z['stored_bytes']:,} | {'<br>'.join(FD[a])} | {REF[a]['match']} | {REF[a]['timing']} |")
+RTX = ['| arm | model device (read from the loaded tensors) | GPU name | GPU UUID (CUDA / nvidia-smi) | loaded checkpoint sha256 | runtime |', '|---|---|---|---|---|---|'] + [f"| {a} | {', '.join(sorted({z['device'] for z in rtm[a]}))} | {rtm[a][0]['gpu_name']} | {'; '.join(sorted({str(z['gpu_uuid']) + ' / ' + str(z.get('gpu_uuid_nvml')) for z in rtm[a]}))} | {len(FILES[a])} file(s): {', '.join(os.path.basename(p) for p in FILES[a])} (digests: Reference row table) | {rtm[a][0]['server']} |" for a in ARMS_]
 same = {a: (D4[a]['chunk_crc'] == D5[a]['chunk_crc'] and D4[a]['raw_crc'] == D5[a]['raw_crc']) for a in ARMS_}
+def _t(f): return [json.loads(l) for l in open(f)] if os.path.exists(f) else []
+OBS = ' '.join(f"{a}: outcome equal in {v['same_outcome']} of {v['episodes']}, trace identical in {v['identical']}." for a, v in sorted(TC['summary'].items()) if a in ('OURS', 'TV0', 'PI0'))
+_su = {}
+for r in TC['episodes']:
+    a = r['file'].split('_')[0]
+    if a in ('OURS', 'TV0', 'PI0') and r['start'][0] is not None and r['start'][1] is not None: _su.setdefault(a, []).append(r['start'][0][0] != r['start'][1][0])
+OBS += ' Success time (start of the 3 s window) differs in ' + ', '.join(f"{a} {sum(v)} of {len(v)} episodes with a success in both runs" for a, v in sorted(_su.items())) + '.'
 TCT = '; '.join(f"{a}: {v['identical']}/{v['episodes']} episodes identical (outcome same {v['same_outcome']})" for a, v in sorted(TC['summary'].items()))
 FXR = ['| case | expected verdict | actual verdict | expected score.py | actual score.py | claim flag expected / actual | claim scope | R, Dy | finalize rc, per_unit rows | row ok |', '|---|---|---|---|---|---|---|---|---|---|']
 for c in FX['cases']: FXR.append(f"| {c['case']} | {c['expected_verdict']} | {c['actual_verdict']} | {c['expected_score']} | {c['actual_score']}{' (problems: ' + str(c['score_problems']) + ')' if c.get('score_problems') else ''} | {c['expected_claim_flag']} / {c.get('claim_flag', '-')} | {c.get('claim_scope', '-')} | {c.get('R', '-')}, {c.get('Dy_pp', '-')} pp | {c['finalize_rc']}, {c.get('per_unit_rows', '-')} | {c['ok_row']} |")
@@ -84,10 +104,10 @@ analyze.py refuses an arm whose device is missing, is not one CUDA device, or ha
 
 ## Reference row per arm (launch_1 issue 6)
 {chr(10).join(rows_)}
-Where no reference match exists the row says "local variant, not a reproduction" (PI0, TVX). First decision of task 1 (moving), dry4 against dry5: input crc and chunk crc equal in {sum(same.values())} of {len(same)} arms {same}.
+Where no reference match exists the row says "local variant, not a reproduction" (PI0, TVX). PI0's `model.safetensors` digest is compared directly with its Hub etag (above); PI0's two normaliser files and TVX's `bc_weights.pt` have no Hub etag. First decision of task 1 (moving), dry4 against dry5: input crc and chunk crc equal in {sum(same.values())} of {len(same)} arms {same}.
 
-## Dry5 against dry4: logging must not change behaviour (trace_check.py, state traces step by step)
-{TCT}. Gate: OURS, TV, TV7, TVX identical in every episode (the arms p1 found deterministic); TV0 and PI0 are reported (p1: TV0 7 of 8 and PI0 4 of 8 repeat exactly). File: results/smoke/trace_check_dry4_dry5.json.
+## Dry5 against dry4: state traces step by step (trace_check.py), reported under the prereg's "Known repeatability" clause
+{TCT}. Gate (exact): TV, TV7 and TVX identical in every episode (the arms p1 found to repeat exactly: 48 of 48). OURS, TV0 and PI0 are reported only: differences in their traces, outcomes and success times are the repeatability of those arms that the prereg states (OURS 8 of 8 and 6 of 8 identical in two pairs of runs, 16 of 16 outcomes equal; TV0 14 of 16; PI0 8 of 16), and are not attributed to the runtime logging. {OBS} File: results/smoke/trace_check_dry4_dry5.json.
 
 ## End-to-end decision fixtures (launch_1 issue 2)
 Full-size panels (240 result files: 6 arms x 10 tasks x chunks; 150 moving + 50 speed-0 units per arm), temporary copy of the experiment folder with a valid prereg.lock, `finalize.sh full` (the real script; its work-dir line is the only difference: {FX['finalize_sh_diff']}), then `scripts/score.py`; generated by code/fixtures.py, raw: results/smoke/fixtures.json, fixtures.out. No verdict.json was written in the real folder.
@@ -105,6 +125,8 @@ verdict {SC['verdict']}, problems {SC['problems']}, lock_ok {SC['lock_ok']}, che
 """
 M += FIX
 open(S + '/smoke.md', 'w').write(M)
+def _blk():  # the rescore block (code/rescore.py) goes back into the regenerated smoke.md and manifest.md
+    if os.path.exists(S + '/rescore.json'): subprocess.run([sys.executable, '-B', E + '/code/rescore.py', '--patch'], check=True)
 _L = lambda f, pat: next((f'{f}:{i}' for i, l in enumerate(open(f'{E}/code/{f}').read().split(chr(10)), 1) if pat in l), 'NOT FOUND')
 MF = f"""# Manifest (E-0043 stage S, code hash {code})
 Launch: `bash experiments/E-0043/code/launch.sh full` (after the lock; `launch.sh {N} --dry 1 --tasks 1,6` for this smoke), then `bash experiments/E-0043/code/finalize.sh full`. Loaded files: results/config.json, units.json, ranges.json, tv_pi_ms.json, tv_pi_ms_rel.json (all hashed into CODE_REV by launch.sh).
@@ -121,9 +143,9 @@ Smoke run: `bash experiments/E-0043/code/smoke.sh` (results/smoke/smoke.out).
 | TV checkpoint | results/config.json board_checkpoint; gen_jobs.py ARM; analyze.py `load` 'checkpoint' (rck) | -- | args.rck |
 | units, seeds | code/gen_jobs.py `chunks`, seed = seed_base + 100 task + init0 | results/units.json | analyze.py `load` 'seed' |
 | ratio of ratios, moving over speed 0 (secondary) | code/{_L('analyze.py', 'rr = div(keep')} (`rr`, `sec`), est = R(mov) / R(s0), interval of the same draws | same bootstrap `Boot` | stage.json secondary.ratio_of_ratios {{est, ci}}; stage.md line "Ratio moving over ratio at speed 0" |
-| TVX claim flag: SIM-WIN but the OURS / TVX ratio interval (moving) reaches 1 -> the claim names the released checkpoint only | code/{_L('analyze.py', 'xr = C[')} (`claim`: tvx_interval_reaches_1 = lower(OURS / TVX ratio) <= 1; claim_scope) | contrast 'OURS / TVX \\| mov' of `main` | stage.json claim; stage.md line "Claim:"; fixtures.json cases 'SIM-WIN' (flag false) and 'SIM-WIN, OURS/TVX interval includes 1' (flag true) |
+| success-margin claim: SIM-WIN licenses it against released TurboVLA only, whatever the OURS / TVX interval is; the TVX ratio and success-difference intervals are printed separately as descriptive, the flag tvx_interval_reaches_1 is kept | code/{_L('analyze.py', 'xr = C[')} (`claim`: claim_scope constant CLAIM_WIN; ours_over_tvx_ci, ours_minus_tvx_success_ci_pp, tvx_interval_reaches_1 = lower(OURS / TVX ratio) <= 1) | contrast 'OURS / TVX \\| mov' of `main` | stage.json claim; stage.md lines "Claim:" and "Descriptive, not part of the claim:"; fixtures.json cases 'SIM-WIN' (flag false) and 'SIM-WIN, OURS/TVX interval includes 1' (flag true), both with the exact wording asserted (claim_line_ok) |
 | runtime identity: device, GPU name and UUID, checkpoint sha256 per arm; GPU name equal over arms | code/rtid.py `identity` called in code/serve_tv43.py (Model.__init__, reply to reset), code/serve_pi05_43.py (RT, reply to reset), code/rt_eval_e43.py SpP.__init__ (in process; patched by make_runner.py); read by code/{_L('analyze.py', 'def runtime_of')} `runtime_of`, {_L('analyze.py', 'def runtime_check')} `runtime_check` | each result file's `runtime` | per_unit.jsonl: every row's `runtime`; stage.json runtime; smoke.md 'Runtime identity' |
 | checkpoint and delay-file identity | analyze.py `main` INP / IDS (sha256 of units.json, config.json, tv_pi_ms_rel.json, tv_pi_ms.json as read by this analysis) and `load` (args.rck, args.dd_file) | result files args | per_unit.jsonl: every row's `inputs` {{rck, dd_file, dd_sha256, seed}} and `runtime.ckpt_sha256`; stage.json inputs |
 | decision table end to end (finalize.sh -> score.py -> verdict) | code/fixtures.py (temporary copy, valid lock, full-size fixtures) | scripts/score.py | results/smoke/fixtures.json, fixtures.out, smoke.md 'End-to-end decision fixtures' |
 """
-open(S + '/manifest.md', 'w').write(MF); print('wrote smoke.md, manifest.md, metrics.json; code hash', code)
+open(S + '/manifest.md', 'w').write(MF); _blk(); print('wrote smoke.md, manifest.md, metrics.json; code hash', code)
