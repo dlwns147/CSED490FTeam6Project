@@ -119,9 +119,11 @@ def validate(p, who: str) -> dict:
         if len(br) < 2:
             die(f"{who} {s['id']}: at least two outcomes, each '<outcome> -> <step> | replan | stop'")
         for b in br:
-            t = re.search(r"(?:->|→)\s*(S\d+|replan|stop)\b", str(b))
-            if not t or (t.group(1)[0] == "S" and t.group(1) not in ids):
-                die(f"{who} {s['id']}: branch '{b}' leads to no step, replan or stop")
+            # words around the target are fine ("-> record it and replan", 261219-0250); none, or two different ones, is not
+            t = set(re.findall(r"(?<![A-Za-z0-9])(S\d+|replan|stop)(?![A-Za-z0-9])", re.split(r"->|→", str(b))[-1])) \
+                if re.search(r"->|→", str(b)) else set()
+            if len(t) != 1 or (min(t)[0] == "S" and min(t) not in ids):
+                die(f"{who} {s['id']}: branch '{b}' leads to no step, replan or stop (one target after '->')")
     caps = p.get("caps")
     if not isinstance(caps, dict) or not all(isinstance(caps.get(k), int) for k in ("scouts", "derivations")):
         die(f"{who}: caps need whole numbers for scouts and derivations")
