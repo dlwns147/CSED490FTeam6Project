@@ -1,0 +1,17 @@
+# On gs09 and not in the cluster's 2026-12-12 copy, but NOT transferred: raw outputs that only an audit cites, and data no planned step reads. Nothing reads this file.
+# path under the assets root <tab> bytes (2026-12-18 12:50 UTC) <tab> what.   Same roots as assets_manifest.tsv. Also left out: work/E-00*/gl_nv (92 MB each: gs09's NVIDIA EGL
+# driver 535.309.01; exp_run.sh links the node's own driver instead).
+dl_imp_vla/work/E-0032/new	2368834099	E-0032 pool and recovery rollouts with pi0.5 labels (LIBERO-10); RESEARCH.md rules out more of these labels
+dl_imp_vla/work/E-0032/eval	26228916	E-0032 raw evaluation outputs of arms C and R
+dl_imp_vla/work/E-0033/out	65767655	E-0033 raw outputs
+dl_imp_vla/work/E-0038/out	227182322	E-0038 raw outputs
+dl_imp_vla/work/E-0039/out	228153277	E-0039 raw outputs
+dl_imp_vla/work/E-0040/out	155244221	E-0040 raw outputs
+dl_imp_vla/work/E-0041/out	851152080	E-0041 gate outputs and saved states
+dl_imp_vla/work/E-0042/out	1410284285	E-0042 episodes with per-step logs (npz); needed only to run its probes elsewhere than gs09
+dl_imp_vla/work/E-0043/out	678321853	E-0043 build, timing and dry-run outputs (still growing)
+dl_imp_vla/work/demo_1218	10543643	demo videos of 2026-12-18
+dl_imp_vla/turbo_ft/dagger_dyn35	3254307798	E-0035 training set (dynamic tasks); E-0035 was abandoned, superseded by E-0038
+dl_imp_vla/ckpt/t2_ours_E35_N.pt	48328224	E-0035 trained head N
+dl_imp_vla/rt/g379	7043038	E-0029 board jsons
+dl_imp_vla/rt/g380	6706949	board run g380 jsons

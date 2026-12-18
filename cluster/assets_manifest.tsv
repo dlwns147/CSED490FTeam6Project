@@ -1,0 +1,23 @@
+# Assets present on gs09 (2026-12-18), not in the cluster's 2026-12-12 copy, and needed for E-0041 to E-0043, the LIBERO-10 head or training.
+# path under the assets root <tab> bytes <tab> sha256 <tab> why.   Root: gs09 /SSD/sj_dl_imp · cluster /data-store1/leesangjun/dl_imp_vla/ssd · /SSD in the image.
+# Judged from file dates: the stage folder /NAS/SJ/dl_imp_vla_stage is deleted (commit 4490a5b, 2026-12-11 22:05 UTC: "both hold the same assets"), so a file whose
+# inode change time on gs09 is later counts as new; feat/ and turbo_ft/ were never staged. The cluster copy itself was not seen: sync_assets.sbatch skips what is already there.
+# 18 files, 5928064405 bytes.
+huggingface/H-EmbodVis/TurboVLA/checkpoints/libero/turbovla_libero.pth	864519666	d031ad7be05a2f5d04afb3194ed26b0cb46083685edee7a5e145078a37d26bab	released TurboVLA weights; TurboVLA servers: E-0041 (baselines/serve_turbovla2.py), E-0043 (code/serve_tv43.py)
+huggingface/google-bert/bert-base-uncased/config.json	570	7160e1553ad2ca51d8c1cb066be533db31826e12d173824c1bb0cb1a4f187d20	text encoder of TurboVLA; TurboVLA servers: E-0041 (baselines/serve_turbovla2.py), E-0043 (code/serve_tv43.py)
+huggingface/google-bert/bert-base-uncased/tokenizer_config.json	48	a025160ef0431f1a392f6f050c1310f4c5d9fb6f275932dbccba73c4d214bf10	text encoder of TurboVLA; TurboVLA servers: E-0041 (baselines/serve_turbovla2.py), E-0043 (code/serve_tv43.py)
+huggingface/google-bert/bert-base-uncased/tokenizer.json	466062	ce64fce797c24f68df90b40a3f74f579b336a493db14bd583fd520ea0d8c9a98	text encoder of TurboVLA; TurboVLA servers: E-0041 (baselines/serve_turbovla2.py), E-0043 (code/serve_tv43.py)
+huggingface/google-bert/bert-base-uncased/vocab.txt	231508	07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3	text encoder of TurboVLA; TurboVLA servers: E-0041 (baselines/serve_turbovla2.py), E-0043 (code/serve_tv43.py)
+huggingface/google-bert/bert-base-uncased/model.safetensors	440449768	68d45e234eb4a928074dfd868cead0219ab85354cc53d20e772753c6bb9169d3	text encoder of TurboVLA; TurboVLA servers: E-0041 (baselines/serve_turbovla2.py), E-0043 (code/serve_tv43.py)
+dl_imp_vla/work/E-0043/tv/bc_weights.pt	425724005	d07be44430278109edd802db08641e94ebfe7cd5e2809bc93d13cc31631e452f	fine-tuned TurboVLA-BC weights, E-0043 code/serve_tv43.py bc
+dl_imp_vla/work/E-0043/tv/aux_rel.npz	225988	06f3db7751eece14d4885535ba856255ee8a6eb7a85473ed054661db42c4ba72	stored text features and statistics, E-0043 code/tv_io.py (released)
+dl_imp_vla/work/E-0043/tv/aux_bc.npz	225988	e98d32d052b6fc1a6e64e05b1ad88a410a6915a079e017c2d9a3d743792e3de0	the same for TurboVLA-BC
+dl_imp_vla/feat/x4dn3_pca.npz	17132	226b36b83c65fea6ca2274338a4a69065f47dd12f292523ad5c0e9a9b65eb50c	PCA of our encoder: every run of our heads (E-0041 to E-0043, LIBERO-10 head); report of E-0032 says it was copied there on 12-12: expected present, checked
+dl_imp_vla/turbo_ft/pi05feat_spatial.npz	664989132	53eb9341c6840c7e461eca4c07588f99884b50e4d75846a4a0de6b53f58ec867	read at start by the pi0.5 servers (baselines/serve_pi05.py, E-0043 code/serve_pi05_43.py); reports of E-0032 and E-0035 say it is there: expected present, checked
+dl_imp_vla/feat/rn50x4_image.npy	1715172608	d842200cc3229693c4164b15873c7684adcc30f5bbc81aa7e69f92ef4fc1a564	training: baselines/train_t2.py --feat ours reads both files for every suite (LIBERO-10 included), third-person camera
+dl_imp_vla/feat/rn50x4_image2.npy	1715172608	8d1cbab9c3b02d5f455e7d2b72339c10b95f5708e20d357cc6bd26d7d52a95b2	training: baselines/train_t2.py --feat ours reads both files for every suite (LIBERO-10 included), wrist camera
+dl_imp_vla/turbo_ft/spatial_meta.npy	4140062	4f136292ad174e1ada912f7a57754051d565c15c1e33f5316bd050199f58e048	training: train_t2.py --suite spatial / both / all (episode order)
+dl_imp_vla/turbo_ft/bcall_text_para.json	72954	876e015af2a1c9dcfc65e9b0e797ca4400c2064927ec4b01c3820e346b924fac	training: instructions and paraphrases of the t2_ours_para_t recipe (--task_text)
+dl_imp_vla/turbo_ft/pi05_action_meanstd.npz	556	77d536feb76e4eeee7af116db270514759385fb31aa9727971949aa6a8fb15a3	training: train_t2.py --space teacher
+dl_imp_vla/ckpt/t2_E32_C.pt	48327875	70d5ba01f7012e2b3a4029ca4660b6e281bca4b733ea9755be72ba334d8b84c8	E-0032 trained LIBERO-10 head, arm C; only to repeat or extend E-0032 (the head E-0042 uses, t2_l10_dagger3bcall.pt, is in the 12-12 copy)
+dl_imp_vla/ckpt/t2_E32_R.pt	48327875	375ae45aa80a552f2e0b0e924c1fc6e924d1a9266f9e9e95bfb9e507555ec806	E-0032 trained LIBERO-10 head, arm R; as above
