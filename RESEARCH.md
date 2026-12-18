@@ -8,8 +8,8 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 - Plan D2: 1219-0545-D2 (referee, in force, after G-15): plate at 10 cm/s, tasks 2, 6, 8, 9 fixed; ours vs released TurboVLA vs TurboVLA-BC at Pi timing, official openpi pi0.5 beside them. S1 = E-0058 p2 goes on (release environment: 179 of 200 clean needed; then shared simulator, one clock) -> S2 prereg (40 + 40 cells) -> S3 sim: ahead of both TurboVLAs on success and rate -> S4 live, reported whatever the ranking. Earlier (E-0043, used for the choice): ours 53, released 45, BC 51, pi0.5 59 of 60. Measure: G-13. Contribution: none.
 - Method in use: t2_ours_para_t on BCall's 9.5M int8 Hailo-8L encoder.
 - Math target: none.
-- Reply owed (user): asked 12-19 05:53: D1 scoring (fresh starts of known variations, success within 280 actions, speed apart; needed before the D1 lock); the machine-level install, Q-008. Storage: do not ask until needed (D-037).
-- Running: (a) E-0058 p2-frozen (TurboVLA in its release environment, 200 episodes, gs09 GPUs 0-3, eta 07:50) and p2-settle (CPU, eta 07:00) -> p3 reads them and finishes the shared-path checks on a quiet host. (b) E-0059 p2 -> readings -> D1 S2.
+- Reply owed (user): asked 12-19 06:42: (1) D1 scoring (same fresh starts, success within 280 actions, speed apart), (2) up to 19 board-hours for the D1 run instead of 12 (210 cells, both policies); the machine-level install, Q-008. Storage: do not ask until needed (D-037).
+- Running: (a) E-0058 p2-frozen (TurboVLA in its release environment, 200 episodes, gs09 GPUs 0-3, eta 07:50), p2-settle (CPU, eta 07:00) -> p3. (b) Codex reading of E-0059 p2 -> D1 plan: branch replan (further-trained TurboVLA checkpoint lost, graph left; board 18.7 h for 210 cells, 12.4 for 140). Records: same 210 cells, both on the Pi: ours 187, theirs 166, +10.0 [+3.8, +15.3] by base task, [+0.9, +20.2] by family; used cells.
 - Next: as above; the board comparison once at the end (D-022). Novelty is not required (G-14).
 - Ruled out: the pause as the cause (E-0039); more of E-0032's labels; belts that drive a grasped bowl (E-0038).
 - Armed wait: watch.py; hourly job.
