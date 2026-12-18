@@ -9,7 +9,7 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 - Method in use: t2_ours_para_t on BCall's 9.5M int8 Hailo-8L encoder.
 - Math target: none.
 - Reply owed (user): do the two evaluations measure what they want (D1: average over seven perturbation families, 520 actions; D2: bowl at rest, plate reversing, 3 s on it); the machine-level install, Q-003, Q-008.
-- Running: (a) E-0058 p1, gs09 GPUs 0-3 -> reading -> S2. (b) E-0057 p2 done: the design fails its own precision conditions (15.2 pp vs 13; clean 18.0 vs 10) and a Camera-only gain (+3.9 pp on the seven-family average) can never pass its +8 pp rule; not run as written. Read by both (D-PI-261219-E57p2) -> joint plan 1219-0422-D1 (Codex writing).
+- Running: (a) E-0058 p1, gs09 GPUs 0-3 -> reading -> S2. (b) E-0057 p2 done: the design fails its own precision conditions (15.2 pp vs 13; clean 18.0 vs 10) and a Camera-only gain (+3.9 pp on the seven-family average) can never pass its +8 pp rule; not run as written. Read by both (D-PI-261219-E57p2) -> joint plan 1219-0422-D1: plans differ, referee running.
 - Next: as above; the board comparison once at the end (D-022). D1's missing piece is still a contribution.
 - Ruled out: the pause as the cause (E-0039); more of E-0032's labels; belts that drive a grasped bowl (E-0038).
 - Armed wait: watch.py; hourly job.
@@ -29,7 +29,7 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 ## Queue
 - R (first reader done 2026-12-18: scouts/frontier-261218/pi_class.md; second blind reader and merge into process/frontier.md after E-0042's result): G-9 (user 12-13 06:20, refines G-8) frontier refresh with a dedicated Pi-class section (edge CPU/NPU small policies: best methods, numbers at matched device cost, limits, what none does) -> theses re-checked -> research batch from its rows. [01:15: both readers merged into process/frontier.md (Goal P refresh); next: theses re-checked against it and the batch areas, as a Direction with Codex, after the E-0043 and E-0042 p4 results. STAR (arXiv:2612.23995) is a new required baseline for D1.]
 (best first; preregs exist and are locked unless noted)
-0. joint plan D1 (Codex writing), E-0058 p1 (running).
+0. joint plan D1 (referee running), E-0058 p1 (running).
 - Storage: /data-store1 user quota 1804 of 2000 GB. Measured 12-18 23:45: this project's largest folders sum to about 75 GB (ckpt 15, huggingface 14, dfc3 13, image 8, es 7.5, dfc4 7), so most of the use is outside it: the user decides. process/site_cleanup.sh stays off: renumbered login2 experiments keep their old names on disk (E-0038 there = E-0048 here).
 2. E-0025 HOLD: 3 Pi repeats, Language-minus-Robot-init 0/+1/+4 (mean +1.67 [-3.50, 6.84]); Robot-init flips more (10-17% vs 3-10%).
 
