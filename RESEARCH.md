@@ -4,12 +4,12 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 
 ## Now
 - Goal status: no deliverable met. D1 (harder benchmark, board): not met; LIBERO-Plus LIBERO-10 board 66/105 vs pi0.5 85/105 sim; 210-cell panel 187/210 vs 172/210 for the predecessor (E-0029). D2 (dynamic vs TurboVLA / pi0.5, board): not met. D3 (novel idea): dropped by the user (G-14). Cycles completed: 0. Closed without meeting the goal: D1 1, D2 0.
-- Plan D1: 1219-0545-D1 (Codex's, in force, after G-15): LIBERO-Plus Spatial, fresh starts of known variants, ours in use vs TurboVLA further trained on pi0.5 rollouts, both on the Pi, overall success. S1 = E-0059 p2 (baseline rerun, paired records, panel, precision, board time) + E-0058 p2 -> S2 prereg -> S3 sim on development cells -> S4 board. Records, same used cells, separate runs: 187 of 210 vs 79.0%. pi0.5 is above us (91.9 sim) and does not fit the board. Contribution: none.
-- Plan D2: 1219-0545-D2 (referee, in force, after G-15): plate at 10 cm/s, tasks 2, 6, 8, 9 fixed; ours vs released TurboVLA vs TurboVLA-BC at Pi timing, official openpi pi0.5 beside them. S1 = E-0058 p2 goes on (release environment: 179 of 200 clean needed; then shared simulator, one clock) -> S2 prereg (40 + 40 cells) -> S3 sim: ahead of both TurboVLAs on success and rate -> S4 live, reported whatever the ranking. Earlier (E-0043, used for the choice): ours 53, released 45, BC 51, pi0.5 59 of 60. Measure: G-13. Contribution: none.
+- Plan D1: 1219-0545-D1 reached replan (E-0059 p2): ours vs TurboVLA further trained on pi0.5 rollouts, LIBERO-Plus Spatial, both on the Pi. Records on 210 used cells: 187 vs 166, +10.0 [+3.8, +15.3] by base task, [+0.9, +20.2] by family. Blocks: the rival's checkpoint and text encoder are missing (graph left); 210 cells need 18.7 board-h, 140 need 12.4. New blind plan 1219-0640-D1. Contribution: none.
+- Plan D2: 1219-0545-D2 (referee, in force): plate at 10 cm/s, tasks 2, 6, 8, 9; ours vs released TurboVLA vs TurboVLA-BC at Pi timing, official pi0.5 beside them. S1 = E-0058 p2, p3 -> S2 prereg (40 + 40 cells) -> S3 sim: ahead of both TurboVLAs on both scores -> S4 live, reported whatever the ranking. Used for the choice (E-0043, sim): 53, 45, 51, pi0.5 59 of 60. Contribution: none.
 - Method in use: t2_ours_para_t on BCall's 9.5M int8 Hailo-8L encoder.
 - Math target: none.
 - Reply owed (user): asked 12-19 06:42: (1) D1 scoring (same fresh starts, success within 280 actions, speed apart), (2) up to 19 board-hours for the D1 run instead of 12 (210 cells, both policies); the machine-level install, Q-008. Storage: do not ask until needed (D-037).
-- Running: (a) E-0058 p2-frozen (TurboVLA in its release environment, 200 episodes, gs09 GPUs 0-3, eta 07:50), p2-settle (CPU, eta 07:00) -> p3. (b) Codex reading of E-0059 p2 -> D1 plan: branch replan (further-trained TurboVLA checkpoint lost, graph left; board 18.7 h for 210 cells, 12.4 for 140). Records: same 210 cells, both on the Pi: ours 187, theirs 166, +10.0 [+3.8, +15.3] by base task, [+0.9, +20.2] by family; used cells.
+- Running: (a) E-0058 p2-frozen (released TurboVLA in its own environment, 179 of 200 needed, gs09 GPUs 0-3, eta 07:50), p2-settle (CPU, eta 07:00) -> p3 (tables, shared simulator, clock). (b) Codex writes plan D1 -> agree or referee.
 - Next: as above; the board comparison once at the end (D-022). Novelty is not required (G-14).
 - Ruled out: the pause as the cause (E-0039); more of E-0032's labels; belts that drive a grasped bowl (E-0038).
 - Armed wait: watch.py; hourly job.
@@ -29,7 +29,7 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 ## Queue
 - R: G-9 frontier refresh: merged into process/frontier.md (done); its theses check and research batch served D3, dropped with it (G-14). STAR (arXiv:2612.23995) stays a required comparison to name for D1.
 (best first; preregs exist and are locked unless noted)
-0. E-0058 p2 runs -> p3 (tables, shared simulator, clock) -> D2 S2; E-0059 p2 (running) -> D1 S2.
+0. E-0058 p2 runs -> p3 -> D2 S2; plan 1219-0640-D1 -> its S1.
 - Storage: /data-store1 user quota 1804 of 2000 GB. Measured 12-18 23:45: this project's largest folders sum to about 75 GB (ckpt 15, huggingface 14, dfc3 13, image 8, es 7.5, dfc4 7), so most of the use is outside it: the user decides. process/site_cleanup.sh stays off: renumbered login2 experiments keep their old names on disk (E-0038 there = E-0048 here).
 2. E-0025 HOLD: 3 Pi repeats, Language-minus-Robot-init 0/+1/+4 (mean +1.67 [-3.50, 6.84]); Robot-init flips more (10-17% vs 3-10%).
 

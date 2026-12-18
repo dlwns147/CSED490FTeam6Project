@@ -1,1 +1,1 @@
-ok: every entry kept, the active part fits the Resume
+Active entries still 2364 chars (the Resume shows 2300)
