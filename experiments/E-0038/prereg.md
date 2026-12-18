@@ -48,6 +48,15 @@
   (7) M2 success also needs the lift-and-release condition of M1.
 - Review 2 (Claude Opus subagent, review_2.md): issues 1, 3, 4, 5 accepted; issue 2 accepted except the rule that frees stuck bowls (it would add an unphysical intervention; stuck events are gated and tested by the sensitivity rule instead).
 
+- Revision after the review_2 re-check (2026-12-18, before any gate result was reported to the PI; overrides the lines above):
+  (1) (g4) uses hold-test episodes separate from (g1) / (g2), up to 40 moving per arm: >= 15 settled holds pooled over OURS and TV, >= 90% of them within 1 cm over 1.2 s. Settled, failed and never-closed counts per arm are results, not gates (failing to grasp a moving bowl is the effect M2 measures).
+  (2) "Stuck" also requires no contact with the table, the plate or any other support.
+  (3) D uses the eligible tasks; R_move and the success margin use all panel tasks.
+  (4) The sensitivity rule removes a flagged unit from all four cells (both arms, moving and static).
+  (5) The analyzer writes rule_go and rule_rival as 0/1 for OURS and 0 for TV.
+  (6) The verdict text names the families that passed their gates.
+- Review 2 re-check: issues 1-4 resolved; issue 5 resolved by (1).
+
 ```predictions
 - {role: win, metric: rule_go, group: OURS, vs: TV, direction: above, threshold: 0.5}
 - {role: kill, metric: rule_rival, group: OURS, vs: TV, direction: above, threshold: 0.5}

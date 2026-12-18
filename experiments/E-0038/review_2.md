@@ -135,3 +135,32 @@ cited only for behaviour already visible in finished traces. Numbers marked (cal
 3. Rule undefined without M2, and predictions cannot be scored: one rule over the gated families, with 0/1 rule rows for the scorer.
 4. Bootstrap too narrow at 5 and 9 clusters: t interval on per-task values.
 5. (d2) hides failed closures: full denominator, both arms, minimum settled holds, artefact check on the failures.
+
+## Re-check (text of "Revision after review_2" and the predictions block only)
+
+**Issues 1, 3, 4 resolved. Issue 2 resolved, and declining the rule that frees a stuck bowl is acceptable: (g2) plus the sensitivity rule
+covers it. Issue 5 is resolved except for gate (g4), which is the one point that still blocks.**
+
+### Still blocking: (g4) can remove M2 because TV is hurt by motion
+- What is wrong: (g4) needs >= 15 settled holds from 20 moving episodes, per arm. My issue 5 asked for >= 15 per arm out of 30; that was
+  already risky, and 20 episodes makes it stricter. Whether an arm reaches a settled grasp on a moving bowl is part of what M2 measures,
+  so the gate depends on the outcome. Also, the hold test used so far ends the episode after the hold, so the same 20 episodes cannot
+  serve (g1)/(g2) over a full episode.
+- Flip: a real M2 effect (TV cannot grasp the moving bowl) becomes "M2 failed its gate". With no further repair round, a GO is lost, and
+  the decision rests on M1 alone.
+- Bound: OURS reached any hold in 21 of 30 old moving episodes (70%); settled holds can only be fewer. At 70%, P(>= 15 of 20) = 42%; at
+  60%, 13%. TV made no two-finger contact in either of its 2 moving smoke episodes.
+- Fix: run hold tests separately from the (g1)/(g2) episodes, up to 40 moving episodes per arm. (g4) passes if there are >= 15 settled holds
+  **pooled over OURS and TV** and >= 90% of them stay within 1 cm. Report settled / failed closure / never closed per arm as a result, not as
+  a gate. If one arm has < 5 settled holds, say that its hold physics was not tested separately; (g2), (g3) and (g5) still apply to it.
+
+### Clarify at the lock (one line each, not blocking)
+- Stuck definition: add "and the bowl has no table, plate or other support". A TV pause lasts 24 steps, longer than the 20-step limit, so a
+  bowl resting on the plate against one open finger during a pause would count as stuck for TV only. The 8 TV smoke episodes show no such
+  false case; the one that fires is a real stuck bowl, with an unsupported run of 42 steps.
+- Tasks used for the success margin and R_move: say all panel tasks, df = tasks - 1. The text gives df = eligible tasks - 1 for the margin;
+  dropping a task where OURS fails at speed 0 would hide that loss (0% vs 90% on 1 of 9 tasks is -10 pp).
+- Sensitivity rule: remove a flagged unit from all four cells (both arms, moving and static), so D stays paired.
+- Predictions: with `vs: TV`, the scorer takes OURS minus TV, and a missing TV row gives hold. The analyzer must write value 0 for TV on both
+  metrics (or drop `vs`).
+- If only one family passes the gates, the verdict text must name it; RIVAL on M1 alone says nothing about M2.
