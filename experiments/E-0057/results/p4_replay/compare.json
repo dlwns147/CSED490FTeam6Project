@@ -1,0 +1,58 @@
+[
+ {
+  "file": "incumbent/c1010_i0_CC.npz",
+  "n_arrays": 39,
+  "arrays_differ": [],
+  "ok": [
+   true,
+   true
+  ],
+  "t": [
+   245,
+   245
+  ],
+  "identical": true
+ },
+ {
+  "file": "incumbent/c690_i1_PP.npz",
+  "n_arrays": 39,
+  "arrays_differ": [],
+  "ok": [
+   true,
+   true
+  ],
+  "t": [
+   223,
+   223
+  ],
+  "identical": true
+ },
+ {
+  "file": "plain/c685_i0_PP.npz",
+  "n_arrays": 39,
+  "arrays_differ": [],
+  "ok": [
+   true,
+   true
+  ],
+  "t": [
+   450,
+   450
+  ],
+  "identical": true
+ },
+ {
+  "file": "plain/c744_i0_PP.npz",
+  "n_arrays": 39,
+  "arrays_differ": [],
+  "ok": [
+   true,
+   true
+  ],
+  "t": [
+   238,
+   238
+  ],
+  "identical": true
+ }
+]

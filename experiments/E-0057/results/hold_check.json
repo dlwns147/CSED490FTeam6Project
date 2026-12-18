@@ -1,0 +1,114 @@
+{
+ "incumbent/c1010_i0_CC.npz": {
+  "events": [
+   {
+    "obj": 0,
+    "held_at_reset": false,
+    "grasps": [
+     66
+    ],
+    "releases": [
+     125
+    ],
+    "aperture_cm_at_grasp": [
+     6.42
+    ],
+    "steps_held": 59
+   },
+   {
+    "obj": 1,
+    "held_at_reset": false,
+    "grasps": [
+     188
+    ],
+    "releases": [],
+    "aperture_cm_at_grasp": [
+     4.44
+    ],
+    "steps_held": 57
+   }
+  ],
+  "ok": true
+ },
+ "incumbent/c690_i1_PP.npz": {
+  "events": [
+   {
+    "obj": 0,
+    "held_at_reset": false,
+    "grasps": [
+     64
+    ],
+    "releases": [
+     130
+    ],
+    "aperture_cm_at_grasp": [
+     6.3
+    ],
+    "steps_held": 66
+   },
+   {
+    "obj": 1,
+    "held_at_reset": false,
+    "grasps": [
+     193
+    ],
+    "releases": [
+     222
+    ],
+    "aperture_cm_at_grasp": [
+     4.51
+    ],
+    "steps_held": 29
+   }
+  ],
+  "ok": true
+ },
+ "plain/c685_i0_PP.npz": {
+  "events": [
+   {
+    "obj": 0,
+    "held_at_reset": false,
+    "grasps": [
+     55
+    ],
+    "releases": [
+     137
+    ],
+    "aperture_cm_at_grasp": [
+     6.35
+    ],
+    "steps_held": 82
+   },
+   {
+    "obj": 1,
+    "held_at_reset": false,
+    "grasps": [
+     390
+    ],
+    "releases": [],
+    "aperture_cm_at_grasp": [
+     5.65
+    ],
+    "steps_held": 60
+   }
+  ],
+  "ok": true
+ },
+ "plain/c744_i0_PP.npz": {
+  "events": [
+   {
+    "obj": 0,
+    "held_at_reset": false,
+    "grasps": [
+     180
+    ],
+    "releases": [],
+    "aperture_cm_at_grasp": [
+     5.62
+    ],
+    "steps_held": 58
+   }
+  ],
+  "ok": true
+ }
+}

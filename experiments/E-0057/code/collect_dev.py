@@ -1,6 +1,6 @@
 # E-0057 p2: per-episode rows from a run dir (both heads), with hold-event extraction from the logged per-object hold flag. argv: RUNDIR MANIFEST OUT.jsonl
 import json, sys, os, glob, hashlib, numpy as np
-R, MAN, OUT = sys.argv[1], sys.argv[2], sys.argv[3]; UN = json.load(open(MAN))['units']; H5 = lambda s: hashlib.sha256(s.encode()).hexdigest()[:12]
+R, MAN, OUT = sys.argv[1], sys.argv[2], sys.argv[3]; UN = json.load(open(MAN))['units'] if MAN != 'x' else []; H5 = lambda s: hashlib.sha256(s.encode()).hexdigest()[:12]
 def hold_events(held, fing):
     """held: (T, n_obj) bool per step from reset; fing: (T, 2). A grasp = off->on transition of the object's hold flag after reset (t >= 1), release = on->off; held at reset (t = 0) is logged apart."""
     held = np.asarray(held, bool); T, n = held.shape if held.ndim == 2 else (len(held), 1); held = held.reshape(T, n); ap = (np.asarray(fing)[:, 0] - np.asarray(fing)[:, 1]) * 100  # cm

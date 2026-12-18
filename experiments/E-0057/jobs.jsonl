@@ -1,2 +1,8 @@
 {"run_id": "E-0057-p2-dev", "where": "gs09 container dlimp", "gpus": 4, "gpu_ids": "4,5,6,7", "gpu_type": "RTX3090", "log": "/SSD/dl_imp_vla/work/E-0057/results/dev_run/job.log", "cmd": "code/dev_job.sh results/dev_manifest.json results/dev_run dev incumbent,plain", "code_rev": "3baa25f7+uncommitted", "status": "running", "host": "gs09", "eta": "2026-12-19T04:09:30", "end_file": "/SSD/dl_imp_vla/work/E-0057/results/dev_run/job.log"}
 {"run_id": "E-0057-p2-dev", "event": "submitted", "job_id": "docker-exec-d dlimp (detached)"}
+{"run_id": "E-0057-p2-dev", "status": "done", "rc": 0, "start": 1797618271, "end": 1797619992}
+{"run_id": "E-0057-p2-extra", "where": "gs09 container dlimp", "gpus": 4, "gpu_ids": "4,5,6,7", "gpu_type": "RTX3090", "log": "/SSD/dl_imp_vla/work/E-0057/results/extra_job.log", "cmd": "code/extra_job.sh", "code_rev": "23552651+uncommitted", "status": "running", "host": "gs09", "eta": "2026-12-19T04:09", "end_file": "/SSD/dl_imp_vla/work/E-0057/results/extra_job.log"}
+{"run_id": "E-0057-p2-extra", "event": "submitted", "job_id": "docker-exec-d dlimp (detached)"}
+{"run_id": "E-0057-p2-extra", "status": "failed", "rc": 1, "start": 1797620070, "end": 1797620081}
+{"run_id": "E-0057-p2-extra2", "where": "gs09 container dlimp", "gpus": 4, "gpu_ids": "4,5,6,7", "gpu_type": "RTX3090", "log": "/SSD/dl_imp_vla/work/E-0057/results/extra_job2.log", "cmd": "code/extra_job.sh (repeat of the first launch, which failed on a missing unit list)", "code_rev": "23552651+uncommitted", "status": "running", "host": "gs09", "eta": "2026-12-19T04:10", "end_file": "/SSD/dl_imp_vla/work/E-0057/results/extra_job2.log"}
+{"run_id": "E-0057-p2-extra2", "event": "submitted", "job_id": "docker-exec-d dlimp (detached)"}

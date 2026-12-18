@@ -1,0 +1,268 @@
+{
+ "Background Textures": {
+  "sev": 0,
+  "instruction_equal": true,
+  "qpos_reset_equal": true,
+  "qpos_reset_maxdiff": 0.0,
+  "perturbation_params_equal": {
+   "cam_pos": true,
+   "cam_quat": true,
+   "cam_fovy": true,
+   "light_pos": true,
+   "light_dir": true,
+   "light_diffuse": true,
+   "light_ambient": true,
+   "light_specular": true,
+   "geom_rgba": true,
+   "mat_rgba": true,
+   "geom_matid": true,
+   "tex_data": true,
+   "body_pos": true,
+   "body_quat": true,
+   "geom_size": true
+  },
+  "images_equal_30_steps": 30,
+  "qpos_equal_30_steps": 30,
+  "success_flag_equal_30_steps": 30,
+  "first_step_image_maxdiff": {
+   "agentview": 0.0,
+   "robot0_eye_in_hand": 0.0
+  }
+ },
+ "Camera Viewpoints": {
+  "sev": 0,
+  "instruction_equal": true,
+  "qpos_reset_equal": true,
+  "qpos_reset_maxdiff": 0.0,
+  "perturbation_params_equal": {
+   "cam_pos": true,
+   "cam_quat": true,
+   "cam_fovy": true,
+   "light_pos": true,
+   "light_dir": true,
+   "light_diffuse": true,
+   "light_ambient": true,
+   "light_specular": true,
+   "geom_rgba": true,
+   "mat_rgba": true,
+   "geom_matid": true,
+   "tex_data": true,
+   "body_pos": true,
+   "body_quat": true,
+   "geom_size": true
+  },
+  "images_equal_30_steps": 30,
+  "qpos_equal_30_steps": 30,
+  "success_flag_equal_30_steps": 30,
+  "first_step_image_maxdiff": {
+   "agentview": 0.0,
+   "robot0_eye_in_hand": 0.0
+  }
+ },
+ "Light Conditions": {
+  "sev": 0,
+  "instruction_equal": true,
+  "qpos_reset_equal": true,
+  "qpos_reset_maxdiff": 0.0,
+  "perturbation_params_equal": {
+   "cam_pos": true,
+   "cam_quat": true,
+   "cam_fovy": true,
+   "light_pos": true,
+   "light_dir": true,
+   "light_diffuse": true,
+   "light_ambient": true,
+   "light_specular": true,
+   "geom_rgba": true,
+   "mat_rgba": true,
+   "geom_matid": true,
+   "tex_data": true,
+   "body_pos": true,
+   "body_quat": true,
+   "geom_size": true
+  },
+  "images_equal_30_steps": 30,
+  "qpos_equal_30_steps": 30,
+  "success_flag_equal_30_steps": 30,
+  "first_step_image_maxdiff": {
+   "agentview": 0.0,
+   "robot0_eye_in_hand": 0.0
+  }
+ },
+ "Sensor Noise": {
+  "sev": 10,
+  "instruction_equal": true,
+  "qpos_reset_equal": true,
+  "qpos_reset_maxdiff": 0.0,
+  "perturbation_params_equal": {
+   "cam_pos": true,
+   "cam_quat": true,
+   "cam_fovy": true,
+   "light_pos": true,
+   "light_dir": true,
+   "light_diffuse": true,
+   "light_ambient": true,
+   "light_specular": true,
+   "geom_rgba": true,
+   "mat_rgba": true,
+   "geom_matid": true,
+   "tex_data": true,
+   "body_pos": true,
+   "body_quat": true,
+   "geom_size": true
+  },
+  "images_equal_30_steps": 30,
+  "qpos_equal_30_steps": 30,
+  "success_flag_equal_30_steps": 30,
+  "first_step_image_maxdiff": {
+   "agentview": 0.0,
+   "robot0_eye_in_hand": 0.0
+  },
+  "sensor_note": "stock noisy image drawn with global stream seeded 555 at the step call; compared below on the next two lines",
+  "sensor_stock_noisy_equals_ours_corrupt_of_stock_clean": true,
+  "sensor_corrupt_maxdiff": 0.0,
+  "sensor_wrist_unchanged_in_stock": true
+ },
+ "Language Instructions": {
+  "sev": 0,
+  "instruction_equal": true,
+  "qpos_reset_equal": true,
+  "qpos_reset_maxdiff": 0.0,
+  "perturbation_params_equal": {
+   "cam_pos": true,
+   "cam_quat": true,
+   "cam_fovy": true,
+   "light_pos": true,
+   "light_dir": true,
+   "light_diffuse": true,
+   "light_ambient": true,
+   "light_specular": true,
+   "geom_rgba": true,
+   "mat_rgba": true,
+   "geom_matid": true,
+   "tex_data": true,
+   "body_pos": true,
+   "body_quat": true,
+   "geom_size": true
+  },
+  "images_equal_30_steps": 30,
+  "qpos_equal_30_steps": 30,
+  "success_flag_equal_30_steps": 30,
+  "first_step_image_maxdiff": {
+   "agentview": 0.0,
+   "robot0_eye_in_hand": 0.0
+  }
+ },
+ "Robot Initial States": {
+  "sev": 0,
+  "instruction_equal": true,
+  "qpos_reset_equal": true,
+  "qpos_reset_maxdiff": 0.0,
+  "perturbation_params_equal": {
+   "cam_pos": true,
+   "cam_quat": true,
+   "cam_fovy": true,
+   "light_pos": true,
+   "light_dir": true,
+   "light_diffuse": true,
+   "light_ambient": true,
+   "light_specular": true,
+   "geom_rgba": true,
+   "mat_rgba": true,
+   "geom_matid": true,
+   "tex_data": true,
+   "body_pos": true,
+   "body_quat": true,
+   "geom_size": true
+  },
+  "images_equal_30_steps": 30,
+  "qpos_equal_30_steps": 30,
+  "success_flag_equal_30_steps": 30,
+  "first_step_image_maxdiff": {
+   "agentview": 0.0,
+   "robot0_eye_in_hand": 0.0
+  }
+ },
+ "Objects Layout": {
+  "sev": 0,
+  "instruction_equal": true,
+  "qpos_reset_equal": true,
+  "qpos_reset_maxdiff": 0.0,
+  "perturbation_params_equal": {
+   "cam_pos": true,
+   "cam_quat": true,
+   "cam_fovy": true,
+   "light_pos": true,
+   "light_dir": true,
+   "light_diffuse": true,
+   "light_ambient": true,
+   "light_specular": true,
+   "geom_rgba": true,
+   "mat_rgba": true,
+   "geom_matid": true,
+   "tex_data": true,
+   "body_pos": true,
+   "body_quat": true,
+   "geom_size": true
+  },
+  "images_equal_30_steps": 30,
+  "qpos_equal_30_steps": 30,
+  "success_flag_equal_30_steps": 30,
+  "first_step_image_maxdiff": {
+   "agentview": 0.0,
+   "robot0_eye_in_hand": 0.0
+  }
+ },
+ "Nominal": {
+  "sev": 0,
+  "instruction_equal": true,
+  "qpos_reset_equal": true,
+  "qpos_reset_maxdiff": 0.0,
+  "perturbation_params_equal": {
+   "cam_pos": true,
+   "cam_quat": true,
+   "cam_fovy": true,
+   "light_pos": true,
+   "light_dir": true,
+   "light_diffuse": true,
+   "light_ambient": true,
+   "light_specular": true,
+   "geom_rgba": true,
+   "mat_rgba": true,
+   "geom_matid": true,
+   "tex_data": true,
+   "body_pos": true,
+   "body_quat": true,
+   "geom_size": true
+  },
+  "images_equal_30_steps": 30,
+  "qpos_equal_30_steps": 30,
+  "success_flag_equal_30_steps": 30,
+  "first_step_image_maxdiff": {
+   "agentview": 0.0,
+   "robot0_eye_in_hand": 0.0
+  }
+ },
+ "policy_equal": {
+  "t2_l10_dagger3bcall.pt": {
+   "equal": true,
+   "maxdiff": 0.0,
+   "norms": [
+    2.887118101119995,
+    2.8432023525238037,
+    2.853461980819702,
+    2.835707426071167
+   ]
+  },
+  "t2_l10_p4_plain.pt": {
+   "equal": true,
+   "maxdiff": 0.0,
+   "norms": [
+    2.9230058193206787,
+    2.871011257171631,
+    2.905684471130371,
+    2.894493579864502
+   ]
+  }
+ }
+}
