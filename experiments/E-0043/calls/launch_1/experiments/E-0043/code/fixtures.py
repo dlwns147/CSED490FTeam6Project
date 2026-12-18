@@ -4,8 +4,8 @@
 # Usage (in the dlimp container, project root = /NAS/SJ/POSTECH/dl_imp/project):  /SSD/dl_imp_vla/env/bin/python -B experiments/E-0043/code/fixtures.py OUTDIR
 import sys, os, json, shutil, subprocess, hashlib, time
 sha_f = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()
-def code_sha(d):  # the kit's code hash: cd <experiment folder> && find code -type f | sort | xargs sha256sum | sha256sum (no __pycache__)
-    return subprocess.run("find code -type f -not -path '*/__pycache__/*' | sort | xargs sha256sum | sha256sum", shell=True, cwd=d, capture_output=True, text=True).stdout.split()[0]
+def code_sha(d):  # the kit's code hash: cd <experiment folder> && find code -type f | LC_ALL=C sort | xargs sha256sum | sha256sum (no __pycache__)
+    return subprocess.run("find code -type f -not -path '*/__pycache__/*' | LC_ALL=C sort | xargs sha256sum | sha256sum", shell=True, cwd=d, capture_output=True, text=True).stdout.split()[0]
 CLAIM_LINE = 'Claim: success-margin claim against released TurboVLA only.'  # the registered wording, written out here and not imported from analyze.py
 H = os.path.dirname(os.path.abspath(__file__)); E0 = os.path.abspath(H + '/..'); O = os.path.abspath(sys.argv[1]); PROJ = os.path.abspath(E0 + '/../..')
 shutil.rmtree(O, ignore_errors=True); os.makedirs(O); B = O + '/out'; R = O + '/root'; E = R + '/experiments/E-0043'; os.makedirs(B)

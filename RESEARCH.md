@@ -9,7 +9,7 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 - Method in use: t2_ours_para_t on BCall's 9.5M int8 Hailo-8L encoder.
 - Math target: none.
 - Reply owed: the user decides the machine-level install, Q-003, Q-008.
-- Running: (a) E-0043 (revision 6 locked): launch_3 found two wrong report entries, run code intact; exec_p5 fixes them -> recheck_4 -> ok: `bash experiments/E-0043/code/launch.sh full` on gs09 in dlimp (30-50 min) + second reader of Queue R. No pull on gs09 (local copies there): compare code file by file, copy results back. (b) E-0042 exec_p4 (gs09 GPUs 4-7, <= 8 GPU-h; rendering, then training): paired camera views, agreement vs plain -> p4.md -> Codex reading: agreement better -> untouched simulation comparison; both equal -> plain is the baseline; neither -> stop head-only work, restore the picture.
+- Running: (a) E-0043 stage S, launched 00:57 (launch_4 passed; gs09 GPUs 1-3; 1200 episodes, eta 01:30-01:45) -> EXIT 0: `bash experiments/E-0043/code/finalize.sh full` in dlimp, copy results here, score, Codex audit and reading; no pull on gs09 (local copies there). (b) E-0042 exec_p4 (gs09 GPUs 4-7, <= 8 GPU-h; rendering, then training): paired camera views, agreement vs plain -> p4.md -> Codex reading: agreement better -> untouched simulation comparison; both equal -> plain is the baseline; neither -> stop head-only work, restore the picture.
 - Next: as above; the board comparison once at the end (D-022). D1's missing piece is still a contribution: both p4 arms are published methods (D-PI-261218-D1cam2).
 - Ruled out: the pause as the cause (E-0039); more of E-0032's labels; belts that drive a grasped bowl (E-0038).
 - Armed wait: watch.py; hourly job.
@@ -27,9 +27,9 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
   - E-0019 paraphrase-trained head qualified on board 29/30 vs BCall 23/30 (6-0), control 21/30; sim +28 net vs BCall.
 
 ## Queue
-- R (first reader done 2026-12-18: scouts/frontier-261218/pi_class.md; second blind reader and merge into process/frontier.md after E-0042's result): G-9 (user 12-13 06:20, refines G-8) frontier refresh with a dedicated Pi-class section (edge CPU/NPU small policies: best methods, numbers at matched device cost, limits, what none does) -> theses re-checked -> research batch from its rows. [23:45: E-0042 is closed, so the second reader is due; it starts in the turn that launches E-0043 stage S, because both call slots are taken until then.]
+- R (first reader done 2026-12-18: scouts/frontier-261218/pi_class.md; second blind reader and merge into process/frontier.md after E-0042's result): G-9 (user 12-13 06:20, refines G-8) frontier refresh with a dedicated Pi-class section (edge CPU/NPU small policies: best methods, numbers at matched device cost, limits, what none does) -> theses re-checked -> research batch from its rows. [00:59: second reader (Codex) runs: scouts/frontier-261218/reader2/codex.md -> merge both into process/frontier.md.]
 (best first; preregs exist and are locked unless noted)
-0. E-0043 stage S (launch evidence being fixed), E-0042 p4 (running).
+0. E-0043 stage S, E-0042 p4 (both running).
 - Storage: /data-store1 user quota 1804 of 2000 GB. Measured 12-18 23:45: this project's largest folders sum to about 75 GB (ckpt 15, huggingface 14, dfc3 13, image 8, es 7.5, dfc4 7), so most of the use is outside it: the user decides. process/site_cleanup.sh stays off: renumbered login2 experiments keep their old names on disk (E-0038 there = E-0048 here).
 2. E-0025 HOLD: 3 Pi repeats, Language-minus-Robot-init 0/+1/+4 (mean +1.67 [-3.50, 6.84]); Robot-init flips more (10-17% vs 3-10%).
 

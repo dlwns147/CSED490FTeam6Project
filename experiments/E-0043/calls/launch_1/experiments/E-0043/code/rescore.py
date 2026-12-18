@@ -2,7 +2,7 @@
 import sys, os, json, re, shutil, subprocess, hashlib, tempfile
 E = 'experiments/E-0043'; S = E + '/results/smoke'; ROWS = E + '/results/dry5/per_unit.jsonl'; PY = os.environ.get('PY') or sys.executable
 sha_f = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()
-def code_sha(): return subprocess.run("find code -type f -not -path '*/__pycache__/*' | sort | xargs sha256sum | sha256sum", shell=True, cwd=E, capture_output=True, text=True).stdout.split()[0]
+def code_sha(): return subprocess.run("find code -type f -not -path '*/__pycache__/*' | LC_ALL=C sort | xargs sha256sum | sha256sum", shell=True, cwd=E, capture_output=True, text=True).stdout.split()[0]
 if '--units-rows' in sys.argv: ROWS = sys.argv[sys.argv.index('--units-rows') + 1]
 if not os.path.exists(ROWS): ROWS = S + '/per_unit.jsonl'
 def patch(blk):  # the block between the markers of smoke.md and manifest.md (appended when absent)
@@ -50,7 +50,7 @@ try:
     out = dict(prereg_sha256=pre, code_sha256=code_sha(), stored_before=before, stored_before_matches=all(v == pre for v in before.values()), fixtures_before_after=[dict(case=t[0], before=t[1], after=t[2], expected=t[3], ok=t[5]) for t in tab], score_copy=dict(verdict=V['verdict'], problems=V['problems'], lock_ok=V['lock_ok']), refused=why or None)
     json.dump(out, open(S + '/rescore.json', 'w'), indent=1)
     blk = ['<!-- rescore:begin -->', f"## Rescore (code/rescore.sh, no GPU, no model call): temporary copy with a valid lock of the prereg.md in the folder at that moment", f"- prereg.md sha256 read by the scorer: **{V['rescore']['prereg_sha256_scorer']}** (current file: {pre}; stored hashes before this run: {before or 'none'})",
-           f"- code sha256 (`cd experiments/E-0043 && find code -type f | sort | xargs sha256sum | sha256sum`, no __pycache__): **{out['code_sha256']}**; score.py sha256 {V['rescore']['score_py_sha256_read'][:16]}, rows scored: {ROWS} ({V['rescore']['per_unit_rows']} rows, sha256 {V['rescore']['per_unit_sha256'][:16]}): verdict {V['verdict']}, problems {V['problems']}, lock_ok {V['lock_ok']} (results/smoke/score_copy.json)",
+           f"- code sha256 (`cd experiments/E-0043 && find code -type f | LC_ALL=C sort | xargs sha256sum | sha256sum`, no __pycache__): **{out['code_sha256']}**; score.py sha256 {V['rescore']['score_py_sha256_read'][:16]}, rows scored: {ROWS} ({V['rescore']['per_unit_rows']} rows, sha256 {V['rescore']['per_unit_sha256'][:16]}): verdict {V['verdict']}, problems {V['problems']}, lock_ok {V['lock_ok']} (results/smoke/score_copy.json)",
            '| fixture | verdict before (p3) | verdict after | score.py before / after | expected | prereg sha256 read by the scorer | code sha256 (copy) | row ok |', '|---|---|---|---|---|---|---|---|']
     for c, t in zip(FX['cases'], tab): blk.append(f"| {t[0]} | {t[1][0]} | {t[2][0]} | {t[1][1]} / {t[2][1]} | {t[3]} | {c.get('prereg_sha256_scorer', 'no scorer run (finalize stops)')[:16]} | {c.get('code_sha256_copy', '-')[:16]} | {t[5]} |")
     blk += [f"- status: {'REFUSED: ' + '; '.join(why) if why else 'OK'}", '<!-- rescore:end -->']; blk = '\n'.join(blk)

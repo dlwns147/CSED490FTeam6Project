@@ -1,5 +1,6 @@
 # p4 harness v1, part 2: assemble rows (stored nominal F / state / teacher label; re-rendered moved-view external features) of the frozen split.
 import os, json, glob, numpy as np
+INCLUDE_TASKS = {0, 1, 2, 4, 5, 6, 7}  # tasks whose static episodes replay exactly (replay_stats.py: 24 of 24 train, 4 of 4 held-out); tasks 3, 8, 9 do not (2, 2-4, 2 of 24)
 def load_rows(split, featdir, datadir, role):
     S = json.load(open(split)); E = [e for e in S['episodes'] if e['role'] == role and e['rows']]; out = dict(Fn=[], Fm=[], st=[], lbl=[], task=[], ep=[], row=[], pose=[], tclose=[], phase=[]); bad = []; cache = {}
     for e in E:
@@ -7,6 +8,9 @@ def load_rows(split, featdir, datadir, role):
         if not os.path.exists(fn): bad.append((e['file'], e['ep'], 'missing')); continue
         f = np.load(fn)
         if float(f['state_diff']) > 1e-4: bad.append((e['file'], e['ep'], 'state_diff %.2e' % float(f['state_diff']))); continue
+        nd = max([0.0] + f['nom_ext_diff'].tolist() + f['nom_wrist_diff'].tolist())
+        if nd > 0.2: bad.append((e['file'], e['ep'], 'nominal re-render differs from the stored feature by %.2f' % nd)); continue
+        if e['task'] not in INCLUDE_TASKS: bad.append((e['file'], e['ep'], 'task %d: fewer than 20 of 24 episodes replay exactly' % e['task'])); continue
         key = (e['set'], e['file'])
         if key not in cache: cache = {key: np.load(f"{datadir}/{e['set']}/{e['file']}.npz", allow_pickle=True)}
         z = cache[key]; ix = np.where(z['ep'] == e['ep'])[0]; F, st, lbl = z['F'][ix], z['st'][ix], z['lbl'][ix]; rows = f['rows']; prev = np.maximum(rows - 1, 0); Fm = f['Fm']  # (R, K, 2 frames, 49, 64) external only

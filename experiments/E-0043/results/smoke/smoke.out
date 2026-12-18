@@ -29,10 +29,10 @@ ALL ROWS OK
   SIM-WIN, OURS/TVX interval includes 1      before ('SIM-WIN', 'promote') after ('SIM-WIN', 'promote') expected SIM-WIN ok True
   review_2 counterexample                    before ('OPEN', 'hold') after ('OPEN', 'hold') expected OPEN ok True
   partial panel (TV job missing)             before ('none (no stage.json)', 'no per_unit.jsonl') after ('none (no stage.json)', 'no per_unit.jsonl') expected no verdict (finalize stops) ok True
-RESCORE: OK prereg 7716888cb900525c4c63629edbf73079634ae5cc956a0821d6fa8f369269fec9 code 2c6b91306bf09a23ae37d0bb7c52df89a1d50a11e320ec0755bb759d1a8fe8f5
+RESCORE: OK prereg 7716888cb900525c4c63629edbf73079634ae5cc956a0821d6fa8f369269fec9 code d2805ea695bcecf9d1edb0d27b4206825079bd869a2613b2abe5a46a632b29e6
 == report
 rescore block patched into smoke.md and manifest.md
-wrote smoke.md, manifest.md, metrics.json; code hash 2c6b91306bf09a23ae37d0bb7c52df89a1d50a11e320ec0755bb759d1a8fe8f5
+wrote smoke.md, manifest.md, metrics.json; code hash d2805ea695bcecf9d1edb0d27b4206825079bd869a2613b2abe5a46a632b29e6
 score.py rc 0
     "cond": {
      "mov": {
