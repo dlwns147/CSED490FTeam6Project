@@ -1,0 +1,32 @@
+One raw file per arm, condition, task and init block. Fields of one episode row (type, length, first element):
+e33 dict 19 {'t_near15': 35, 'fired': None, 't_ev': None, 'f2_cm': 0.0, 't_arr0': 2, 'close_t': 44, 'sw_t': None, 'sw_obj'
+takeover NoneType  None
+retries int  0
+ep int  0
+v float  0.0
+dd NoneType  None
+clear NoneType  None
+ok bool  False
+t_ok NoneType  None
+t_lift int  55
+t int  1200
+acts int  1198
+holds int  2
+ninf int  150
+dmin float  0.0037662164807982794
+hyb NoneType  None
+sel NoneType  None
+camth NoneType  None
+m dict 9 {'fam': 'M1', 'v': 10.0, 'rng': [-0.075, 0.1], 'ev': {'c_gt': 51, 'c_bp': 90, 'c_gp': 135, 'cl': [44, 137, 159
+mtr list 1200 [0, 0.0741, 0.0283, 0.9172, 0.7071, -0.0, 0.0, 0.7071, 0.0564, 0.2069, 0.9025, 0.7071, -0.0, 0.0, 0.7071, -0.2
+st list 1200 [0.0, 0.00125, 0.05, 0.00127, 0.05636, 0.20819, 0.90251, 0.07413, 0.02833, 0.91719, 1.0, -0.20435, 0.02409, 1.
+st_cols list 34 t
+st_why dict 6 {'on': 0, 'hand': 1, 'table': 0, 'open': 0, 'lifted': 1, 'reversal': 0}
+stay dict 3 {'acc': {'2': [98, 137]}, 'breaks': [[98, 145, 'hand'], [171, 172, 'hand'], [206, 236, 'hand'], [246, 248, 'ha
+fin_all dict 7 {'akita_black_bowl_1': [0.0603, 0.0779, 1.0063], 'akita_black_bowl_2': [0.0448, -0.2675, 1.1264], 'cookies_1':
+rise dict 7 {'akita_black_bowl_1': 0.1324, 'akita_black_bowl_2': 0.0, 'cookies_1': 0.0045, 'glazed_rim_porcelain_ramekin_1
+first_close dict 2 {'t': 44, 'd': {'akita_black_bowl_1': 0.0474, 'akita_black_bowl_2': 0.3405, 'cookies_1': 0.0473, 'glazed_rim_p
+target str 18 akita_black_bowl_1
+tr list 1200 [0, 0.0741, 0.0283, 0.9172, -0.2045, 0.0241, 1.1891, -1.0, 0.0, 0, 0.03873, -0.03873, 0.0, 0.0, 0.0]
+poi dict 2 {'akita_black_bowl_1': [0.0603, 0.0779, 1.0063], 'plate_1': [0.0564, 0.1419, 0.9025]}
+z0 float  0.9172

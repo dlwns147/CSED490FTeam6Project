@@ -25,7 +25,7 @@ def episode(init, arm):
     t0 = time.time(); seed = A.seed + init; native = A.noise == 'e32' and S.sev > 0; torch.manual_seed(seed); np.random.seed(seed)
     raw = S.reset(init, seed, native=native); tr = time.time() - t0; S.nrend = 0; OB = {0: (raw, rstate(raw))}; fs = lambda k: (seed * 1009 + k) % 2 ** 32; phys = dict(S.physdiff); z0 = None
     PC_ = {}
-    WANT = set(json.load(open(os.environ['P5STEPS'])).get(f'{A.cell}:{init}:{arm}', [])) if 'P5STEPS' in os.environ else set(); FR = {}  # p5: pictures (view P or C of the arm's first letter, both cameras) of the listed steps, drawn from the snapshot like the policy's own
+    WANT = set(json.load(open(os.environ['P5STEPS']))['steps'].get(f'{A.cell}:{init}:{arm}', [])) if 'P5STEPS' in os.environ else set(); FR = {}  # p5: pictures (view P or C of the arm's first letter, both cameras) of the listed steps, drawn from the snapshot like the policy's own
     def pic(t, v):  # each picture is drawn (and corrupted) once
         if v == 'P' and native: return {c: OB[t][0][c + '_image'] for c in CAMS}
         if (t, v) not in PC_: [PC_.pop(k) for k in list(PC_) if k[0] < t - 1]; PC_[t, v] = S.draw(t, v, fs(t))
@@ -54,10 +54,10 @@ def episode(init, arm):
         for k, x in dict(near=near, view='PC'.index(v), hand=st['hand'], handR=st['handq'], fing=st['fing'], opos=[o['pos'] for o in st['objs']], oquat=[o['quat'] for o in st['objs']], touch=[o['touch'] for o in st['objs']], held=[o['held'] for o in st['objs']], pred=[o['pred'] for o in st['objs']], dpos=[o['dpos'] for o in st['objs']], dax=[o['ax'] for o in st['objs']], dhalf=[o['half'] for o in st['objs']],
                          fpos=[f['pos'] for f in st['fixt']], fdone=[f['done'] for f in st['fixt']], joint=st['joint'], act=act, plan_t=t_plan, forced=forced).items(): log[k].append(x)
         cause.append(cs); raw, term = S.step(act); t += 1; OB[t] = (raw, rstate(raw)); OB.pop(t - 3, None); ok = bool(S.P.check_success()); done = term or ok
-    end = S.state(); f = f'{A.out_dir}/c{A.cell}_i{init}_{arm}'
-    if FR: np.savez_compressed(f + '_frames.npz', steps=np.array(sorted(FR)), pix=np.stack([FR[k] for k in sorted(FR)])); Z = {k: np.array(x) for k, x in log.items()}
+    end = S.state(); f = f'{A.out_dir}/c{A.cell}_i{init}_{arm}'; Z = {k: np.array(x) for k, x in log.items()}
     Z.update(cause=np.array(cause), dec=np.array(dec), end_opos=np.array([o['pos'] for o in end['objs']]), end_joint=end['joint'], end_hand=end['hand'], end_pred=np.array([o['pred'] for o in end['objs']] + [x['done'] for x in end['fixt']]))
     for k in (NE[0] if NE else {}): Z['ne_' + k] = np.array([e[k] for e in NE])
+    if FR: np.savez_compressed(f + '_frames.npz', steps=np.array(sorted(FR)), pix=np.stack([FR[k] for k in sorted(FR)]))  # p5
     np.savez_compressed(f + '.tmp.npz', **Z); os.replace(f + '.tmp.npz', f + '.npz')
     J = dict(cell=A.cell, name=S.name, base=S.base, desc=S.desc, init=init, seed=seed, arm=arm, ok=ok, t=t, acts=acts, holds=holds, n_dec=len(dec), n_forced=nf, n_dropped=nd, n_near_entry=len(NE), near_steps=int(Z['near'].sum()), objs=[o['name'] for o in S.ob], dests=[o['dest'] for o in S.ob], fixt=[x['name'] for x in S.fx], goals=S.goals, sev=S.sev, mode=A.mode, force=A.force, noise=A.noise, physdiff=phys, nrend=S.nrend, s=round(time.time() - t0, 1), s_reset=round(tr, 1), torch=torch.__version__, gpu=torch.cuda.get_device_name())
     json.dump(J, open(f + '.json.tmp', 'w'), default=str); os.replace(f + '.json.tmp', f + '.json'); print('done', A.cell, init, arm, 'steps', t, 'near', J['near_steps'], 'entries', len(NE), 'forced', nf, 'renders', S.nrend, 's', J['s'], 'reset', J['s_reset'], flush=True)

@@ -50,3 +50,5 @@
 {"run_id": "E-0042-p5-timing", "status": "done", "rc": 0, "end": 1797613534}
 {"exp": "E-0042", "event": "release", "lanes": "Pi (board)", "call": "p5", "at": "2026-12-19T02:05"}
 {"run_id": "E-0042-p5-sheets", "where": "gs09 container GPU 4", "gpus": 1, "gpu_ids": "4", "gpu_type": "RTX3090", "log": "experiments/E-0042/results/probes/p5_logs/sheets.log", "cmd": "launch_sheets.sh (probes_code/p5)", "code_rev": "p5 v1", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T02:35"}
+{"run_id": "E-0042-p5-sheets", "status": "done", "rc": 0, "end": 1797614091}
+{"exp": "E-0042", "event": "release", "lanes": "gs09:4", "call": "p5", "at": "2026-12-19T02:14"}
