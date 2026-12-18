@@ -23,6 +23,7 @@ other files. Public repository: no addresses, user names, ports or keys here (ss
 
 ## gs09-dlimp  dlimp
 - Runs only (no PI session here); started from the login node by ssh.
+- 2026-12-18: PI session runs here while gsai-login-2 / Slurm are unreachable (user). GitHub key present (push/pull work; github.com added to known_hosts). No codex CLI here: reviews go to a Claude Opus subagent (deviation noted in each prereg). The container was restarted 12-18 (NVML had failed); gs09 work/E-0035 was gone after it.
 - Project root (run checkout): /NAS/SJ/POSTECH/dl_imp/project (pi.env there, untracked). Update before a run: `ssh gs02-gs11 docker exec actquant git -C /NAS/SJ/POSTECH/dl_imp/project pull --ff-only` (dlimp has no GitHub key).
 - Slurm smoke 2026-12-12 (jobs 1756614, 1756726): torch sees the RTX3090 in the SIF; LIBERO spatial env resets and steps with EGL via cluster/smoke_sim.py.
 - Smoke 2026-12-12: torch 2.5.1 sees the 3090; env / env_pro / env_plus (with the MAGICK_* vars of rt_run_plus.sh) import LIBERO; a LIBERO-Plus env resets and steps with EGL rendering. Python envs are venvs inside the assets (/SSD/dl_imp_vla/env*/bin/python), not the image's /opt/conda.

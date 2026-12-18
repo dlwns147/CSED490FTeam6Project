@@ -1,4 +1,4 @@
-status: running        # base arm unfinished (lanes e0a-e3b on gs09), see Call 5
+status: superseded     # 2026-12-18: base jsons and code lost (login2 unreachable, gs09 work dir gone); panel invalid by G-10; head N evaluated in E-0038
 
 # Report E-0035
 <!-- Created at the start of the executor call and updated at every milestone; the PI reads only this page. -->
@@ -79,3 +79,6 @@ Deleted: gs09 turbo_ft/dagger_dyn35_smoke and ckpt/t2_E35_smoke.pt (smoke leftov
 - Files changed: code/gs09_base_lane5.sh, code/breakdown2.py (new), code/finalize2.sh (adds the base pull, python3, breakdown2), results/probes/p1.md, results/collect_stats.md, results/rawN, results/logs, jobs.jsonl, this report. gs09: work/E-0035/code4/gs09_base_lane5.sh, `*.lock` dirs in basefull/.
 - Deviation additions: base shards run on both Slurm (s0-s3) and gs09 (s4-s11, GPUs 0,1,2,3,6,7 shared with other loads); prereg rev 1 was not reviewed before data; dynamic weight 0.5; static scored at 220 steps (see above).
 - Cleanup: removed the partial-copy scratch (results/rawbase_partial, breakdown_partial.md). Left on purpose: gs09 work/E-0035 (running lanes), basefull locks, turbo_ft sets and N checkpoint (audit / D-019 cleanup after the verdict).
+
+## Close (PI, 2026-12-18)
+- No verdict. The registered base arm was never complete (14/30 jsons), the code and all result jsons lived only on gsai-login-2 (unreachable) and gs09 work/E-0035 (gone after the 12-18 container restart). The F3 v10 panel itself stops moving after release (G-10), so its estimand no longer answers D2. Trained head ckpt/t2_ours_E35_N.pt and turbo_ft/dagger_dyn35 survive on gs09 and N is an arm of E-0038 (secondary N - OURS).
