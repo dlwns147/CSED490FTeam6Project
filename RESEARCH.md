@@ -4,17 +4,17 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 
 ## Now
 - Goal status: no deliverable met. D1 (harder benchmark, board): not met; LIBERO-Plus LIBERO-10 board 66/105 vs pi0.5 85/105 sim; 210-cell panel 187/210 vs 172/210 for the predecessor (E-0029). D2 (dynamic vs TurboVLA / pi0.5, board): not met. D3 (novel idea): none adopted. Cycles completed: 0. Closed without meeting the goal: D1 1, D2 0 since the strategy review (D-PI-261218-D2).
-- Cycle D1: theory: the LIBERO-10 head loses to pi0.5 mainly when the camera viewpoint changes (E-0042, descriptive: 30 -> 87% with the clean view), not through background or noise -> method: none (contribution: none yet; closest existing: paired-view velocity agreement, arXiv:2608.06965, a baseline) -> baseline t2_l10_dagger3bcall -> prediction: none -> last result: E-0042 OPEN on appearance -> missing link: is it the view or the instruction tag (p1), then a design. Budget 8 GPU-h, 2 spent.
+- Cycle D1: theory: the LIBERO-10 head loses to pi0.5 mainly when the camera viewpoint changes (E-0042, descriptive: 30 -> 87% with the clean view); probe p1 (unaudited): the benchmark's instruction tag is not shown to lower success (plain minus tag -5.6 [-18.9, +6.7]), Camera gap stays +50.0 [+23.3, +73.3] with plain text -> method: none (contribution: none yet; closest existing: paired-view velocity agreement, arXiv:2608.06965, a baseline) -> baseline t2_l10_dagger3bcall -> prediction: none -> missing link: a design for viewpoint change through the gate. Budget 8 GPU-h, about 2.6 spent.
 - Cycle D2: theory "the pause costs moving grasps" refuted (E-0039); the board matches sim for our head (E-0040) -> method: head in use (contribution: none, a system comparison) -> baseline TurboVLA at Pi timing -> prediction: E-0043 prereg -> missing link: test. Budget 20 GPU-h, then 8 board-h.
 - Method in use: t2_ours_para_t on BCall's 9.5M int8 Hailo-8L encoder.
 - Math target: none.
 - Reply owed: the user decides the machine-level install, Q-003, Q-008.
-- Running (Opus subagents): E-0042 probe p1 (Opus subagent, GPUs 4-7, about 0.6 GPU-h): cost of the benchmark's instruction tag. E-0043 exec_1, plate that never stops, Pi timing of TurboVLA, checkpoint pilot, GPUs 1-3 and the Pi.
-- Next: p1 -> D1 design for viewpoint change through the gate. E-0043 report -> fix check -> lock -> stage S in sim; the board once at the end (D-022).
-- Moving (D-023): to gsai-login-2 / Slurm. Not reachable from here, so the arriving session starts there by cluster/README.md (Opus subagent prepares it: manifest, sync job, Slurm wrapper, preflight). E-0042 and E-0043's build finish on gs09 first. One PI at a time: this session ends before that one acts.
+- Running: nothing. Probe p1 ended (experiments/E-0042/results/probes/p1.md; needs its Result reading). E-0043 build ended, NOT locked (experiments/E-0043/report.md). The Pi is free; no process of this project runs on gs09.
+- Next (PI on gsai-login-2): merge origin/main -> cluster/README.md steps (preflight, asset sync, two smokes) -> E-0043: settle the 4 decisions in report.md, fix check, lock, stage S in sim; the board once at the end (D-022). In parallel: p1 Result reading -> D1 design for viewpoint change through the gate.
+- Moved (D-023, 2026-12-18 13:05 UTC): the gs09 PI session has ended; the PI is the session on gsai-login-2. That checkout renumbered its own E-0038..E-0046 to E-0048..E-0056 and restored E-0035 (reported by the user); every number in this commit is the gs09 one.
 - Ruled out: the pause as the cause (E-0039); more of E-0032's labels; belts that drive a grasped bowl (E-0038).
 - Just finished: E-0039 KILL, E-0040 HOLDS, E-0042 hold (audits pass); E-0041 gates pass.
-- Armed wait: subagent notifications; watch.py; hourly job. Idle GPUs are assigned to the builds.
+- Armed wait: none on gs09 (hourly job removed); the arriving session arms its own.
 - Open decisions: Q-002, Q-003, Q-004, Q-008.
 - Site: PI in gs09 dlimp; login2 / Slurm unreachable; E-0035 results and the G-9 refresh are only there. No Codex here (Opus seats).
 

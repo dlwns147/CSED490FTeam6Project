@@ -12,7 +12,7 @@ for (c, i, m), J in n.items():
     assert O[c, i, m]['desc'].startswith(J['desc'] + ' ')
 S = []  # the clean scene does not depend on the cell; every episode starts as the stored one
 for b, v in T.items():
-    A, B = (np.load(f'{W}/p1/out/c{c}_i0_CC.npz') for c in (v[0], v[-1])); S.append(A['hand'].shape == B['hand'].shape and np.array_equal(A['hand'], B['hand']) and np.array_equal(A['act'], B['act']) and np.array_equal(A['ne_pix'], B['ne_pix']))
+    A, B = (np.load(f'{W}/p1/out/c{c}_i0_CC.npz') for c in (v[0], v[-1])); S.append(A['hand'].shape == B['hand'].shape and np.array_equal(A['hand'], B['hand']) and np.array_equal(A['act'], B['act']) and np.array_equal(A['opos'], B['opos']) and np.array_equal(A['ne_pix'][:, 1], B['ne_pix'][:, 1]))
 st = [all(np.array_equal(a[k][0], b[k][0]) for k in ('hand', 'opos', 'oquat')) for (c, i, m) in n for a, b in [(np.load(f'{W}/out/full/c{c}_i{i}_{m}.npz'), np.load(f'{W}/p1/out/c{c if m == "PP" else T[base[c]][0]}_i{i}_{m}.npz'))]]
 val = lambda src, m: np.array([np.mean([src[c, i, m]['ok'] for i in (0, 1)]) for c in CE]); PT, CT, PN, CN = val(O, 'PP'), val(O, 'CC'), val(n, 'PP'), val(n, 'CC')
 fam = np.array([FAM[c] for c in CE]); tk = np.array([base[c] for c in CE]); Q = dict(PP_tag=PT, PP_plain=PN, CC_tag=CT, CC_plain=CN, T_P=PN - PT, T_C=CN - CT, gap_tag=CT - PT, gap_plain=CN - PN, gap_change=(CN - PN) - (CT - PT)); R = {}
@@ -28,3 +28,7 @@ print('clean same', sum(S), len(S), 'start same', sum(st), len(st), 'distinct pl
 for nm, r in R.items(): print(nm, r['cells'], r['tasks']); [print('   %-10s %6.1f  cells [%.1f, %.1f]  tasks [%.1f, %.1f]' % (k, *r[k])) for k in Q]
 for m, v in ch.items(): print(m, 'changed', len(v), collections.Counter((x[2], x[4]) for x in v)); [print('  ', *x) for x in v]
 print({b: [round(100 * float(x[[c in T[b] for c in CE]].mean())) for x in (PT, PN, CT, CN)] for b in T})
+
+with open(D + '/results/probes/p1_episodes.csv', 'w') as fo:
+    fo.write('cell,init,seed,family,arm,task,ok_tag,ok_plain,steps_tag,steps_plain,plain_episode_file\n')
+    for (c, i, m), J in sorted(n.items()): o = O[c, i, m]; fo.write(f"{c},{i},{J['seed']},{FAM[c]},{m},{base[c]},{int(o['ok'])},{int(J['ok'])},{o['t']},{J['t']},c{J['cell']}_i{i}_{m}\n")

@@ -72,3 +72,4 @@
 {"run_id": "E-0038-smoke4", "event": "end", "end": 1797581008, "status": "EXIT 0, 12/12"}
 {"run_id": "E-0038-full", "where": "gs09 dlimp", "gpus": 8, "gpu_ids": "0,1,2,3,4,5,6,7", "gpu_type": "RTX 3090", "log": "/SSD/dl_imp_vla/work/E-0038/out/full.log", "cmd": "code/launch.sh full --fams M2", "code_rev": "24f87bc6541c3d25", "status": "running", "start": 1797581051}
 {"run_id": "E-0038-full", "event": "end", "end": 1797581945, "status": "EXIT 0, 60/60 jobs, 582 episodes"}
+{"run_id": "E-0038-sanity", "exp": "E-0038", "event": "end", "by": "PI check (watch.py --reconcile)", "status": "done", "rc": 0, "end": 1797574970, "from": "log", "start": 1797574685}
