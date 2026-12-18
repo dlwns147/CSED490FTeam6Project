@@ -31,3 +31,9 @@
 {"run_id": "E-0058-c-cache", "status": "unknown", "by": "PI check", "from": "log"}
 {"run_id": "E-0058-c-cache2", "status": "done", "rc": 0, "end": 1797625779, "by": "PI check", "from": "log"}
 {"run_id": "E-0058-c-cache", "status": "abandoned", "by": "PI check", "from": "gs09: no log, no process left, GPUs 0-7 at 1 MiB; its replacement c-cache2 finished"}
+{"run_id": "E-0058-p2-ka", "where": "gs09 dlimp", "gpus": 2, "gpu_ids": "0,1", "gpu_type": "RTX3090", "log": "/SSD/dl_imp_vla/work/E-0058/p2_ka.log", "cmd": "code/p2_ka.sh", "code_rev": "p2", "status": "running", "host": "gs09", "eta": "2026-12-19T06:35"}
+{"run_id": "E-0058-p2-settle", "where": "gs09 dlimp", "gpus": 0, "gpu_ids": "", "gpu_type": "none (CPU)", "log": "/SSD/dl_imp_vla/work/E-0058/p2_settle.log", "cmd": "code/p2_settle_all.sh", "code_rev": "p2", "status": "running", "host": "gs09", "eta": "2026-12-19T07:00"}
+{"run_id": "E-0058-p2-ka", "status": "aborted", "note": "killed by exact pid after 22 min: 1 episode per task done (15 min per episode, OSMesa single thread); known-answer units run inside the split frozen run instead", "by": "exec_p2"}
+{"run_id": "E-0058-p2-frozen", "where": "gs09 dlimp", "gpus": 4, "gpu_ids": "0,1,2,3", "gpu_type": "RTX3090", "log": "/SSD/dl_imp_vla/work/E-0058/p2_frozen.log", "cmd": "code/p2_frozen.sh", "code_rev": "p2", "status": "running", "host": "gs09", "eta": "2026-12-19T07:50"}
+{"run_id": "E-0058-p2-settle", "event": "submitted", "job_id": "pid (waiter) - the settle script itself was launched earlier by docker exec -d"}
+{"run_id": "E-0058-p2-frozen", "event": "submitted", "job_id": "pid (docker exec -d p2_job.sh)"}

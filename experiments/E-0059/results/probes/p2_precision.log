@@ -1,0 +1,10 @@
+family SD obs 0.14018052112130983 noise SE 0.07663560447348135 shrink 0.8373336156998796 | base SD obs 0.10125671132480632 noise SE 0.09159706696033974 excess 0.04316131268367769
+config obs176 kappa 0.6273513793945311 s 0.0 disagreement at lead 10 0.17682539682539683
+config p1noise kappa 1.2 s 0.0 disagreement at lead 10 0.20623650793650794
+config wide25 kappa 1.2 s 3.802001953125 disagreement at lead 10 0.250831746031746
+obs176 diffuse 7 s
+obs176 observed 12 s
+p1noise diffuse 19 s
+p1noise observed 24 s
+wide25 diffuse 31 s
+wide25 observed 37 s

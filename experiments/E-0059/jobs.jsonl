@@ -4,3 +4,28 @@
 {"run_id": "E-0059-p1-prec-inner20000", "event": "submitted", "job_id": "1836875"}
 {"run_id": "E-0059-p1-prec-main", "status": "done", "rc": 0, "start": 1797624999, "end": 1797625899, "note": "end line written by the executor after the sbatch job finished (no sacct access); job scripts do not stamp their own end"}
 {"run_id": "E-0059-p1-prec-inner20000", "status": "done", "rc": 0, "start": 1797624999, "end": 1797625899, "note": "end line written by the executor after the sbatch job finished (no sacct access); job scripts do not stamp their own end"}
+{"run_id": "E-0059-p2-part1", "where": "ssh:gs02-gs09 (container dlimp)", "gpus": 1, "gpu_ids": "gs09:3", "gpu_type": "RTX3090", "log": "gs09:/SSD/dl_imp_vla/e59p2/out/run.log", "cmd": "/SSD/dl_imp_vla/e59p2/p2_part1_run.sh (10 cells x adapted TurboVLA local ONNX relay + ours sim)", "code_rev": "dad06c1c+worktree", "status": "running", "host": "gs09", "eta": "2026-12-19T07:00"}
+{"run_id": "E-0059-p2-part1", "event": "submitted", "job_id": "docker exec -d (gs09)"}
+{"run_id": "E-0059-p2-prec", "where": "slurm cpu-max10", "gpus": 0, "gpu_ids": "", "gpu_type": "none", "log": "experiments/E-0059/results/probes/p2_precision.log", "cmd": "python3 experiments/E-0059/code/p2_precision.py results/probes/p2_precision.json 1000 2000 (via sbatch)", "code_rev": "dad06c1c+worktree", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T06:40"}
+{"run_id": "E-0059-p2-prec", "event": "submitted", "job_id": "1837044"}
+{"run_id": "E-0059-p2-prec", "event": "submitted", "job_id": "1837045", "note": "first submit 1837044 cancelled (wrong qos); resubmitted with -q nogpu"}
+{"run_id": "E-0059-p2-prec", "status": "done", "rc": 0, "end": 1797628065}
+{"run_id": "E-0059-p2-prec", "event": "note", "note": "job 1837045 ran the first version of p2_precision.py (kappa bisection direction wrong, obs176 config invalid); the corrected script was rerun once by hand on the login node (30 s, one core) and wrote the final p2_precision.json / .log"}
+{"run_id": "E-0059-p2-part1", "status": "stopped", "by": "executor", "note": "driver script (pid 1138164/1138172) stopped after tv_t15 to run the remaining cells as parallel shards p2-part1-sA..sE; the episode of cell 615 and its relay (pid 1138176 / 1139536) were left to finish"}
+{"run_id": "E-0059-p2-part1-sA", "where": "ssh:gs02-gs09 (container dlimp)", "gpus": 0, "gpu_ids": "gs09:3", "gpu_type": "RTX3090", "log": "gs09:/SSD/dl_imp_vla/e59p2/run_sA.log", "cmd": "p2_part1_shard.sh sA 9962 \"1002 2169\"", "code_rev": "dad06c1c+worktree", "status": "running", "host": "gs09", "eta": "2026-12-19T07:00"}
+{"run_id": "E-0059-p2-part1-sA", "event": "submitted", "job_id": "docker exec -d (gs09)"}
+{"run_id": "E-0059-p2-part1-sB", "where": "ssh:gs02-gs09 (container dlimp)", "gpus": 0, "gpu_ids": "gs09:3", "gpu_type": "RTX3090", "log": "gs09:/SSD/dl_imp_vla/e59p2/run_sB.log", "cmd": "p2_part1_shard.sh sB 9963 \"1725 297\"", "code_rev": "dad06c1c+worktree", "status": "running", "host": "gs09", "eta": "2026-12-19T07:00"}
+{"run_id": "E-0059-p2-part1-sB", "event": "submitted", "job_id": "docker exec -d (gs09)"}
+{"run_id": "E-0059-p2-part1-sC", "where": "ssh:gs02-gs09 (container dlimp)", "gpus": 0, "gpu_ids": "gs09:3", "gpu_type": "RTX3090", "log": "gs09:/SSD/dl_imp_vla/e59p2/run_sC.log", "cmd": "p2_part1_shard.sh sC 9964 \"1397 173\"", "code_rev": "dad06c1c+worktree", "status": "running", "host": "gs09", "eta": "2026-12-19T07:00"}
+{"run_id": "E-0059-p2-part1-sC", "event": "submitted", "job_id": "docker exec -d (gs09)"}
+{"run_id": "E-0059-p2-part1-sD", "where": "ssh:gs02-gs09 (container dlimp)", "gpus": 0, "gpu_ids": "gs09:3", "gpu_type": "RTX3090", "log": "gs09:/SSD/dl_imp_vla/e59p2/run_sD.log", "cmd": "p2_part1_shard.sh sD 9965 \"185 797\"", "code_rev": "dad06c1c+worktree", "status": "running", "host": "gs09", "eta": "2026-12-19T07:00"}
+{"run_id": "E-0059-p2-part1-sD", "event": "submitted", "job_id": "docker exec -d (gs09)"}
+{"run_id": "E-0059-p2-part1-oursA", "where": "ssh:gs02-gs09 (container dlimp)", "gpus": 1, "gpu_ids": "gs09:3", "gpu_type": "RTX3090", "log": "gs09:/SSD/dl_imp_vla/e59p2/run_oursA.log", "cmd": "p2_part1_shard.sh oursA 0 \"15 615 1002 2169 1725 297 1397 173 185 797\"", "code_rev": "dad06c1c+worktree", "status": "running", "host": "gs09", "eta": "2026-12-19T07:00"}
+{"run_id": "E-0059-p2-part1-oursA", "event": "submitted", "job_id": "docker exec -d (gs09)"}
+{"run_id": "E-0059-p2-part1-sA", "status": "done", "rc": 0, "end": 1797629334, "note": "outputs checked present; end line written by the executor"}
+{"run_id": "E-0059-p2-part1-sB", "status": "done", "rc": 0, "end": 1797629334, "note": "outputs checked present; end line written by the executor"}
+{"run_id": "E-0059-p2-part1-sC", "status": "done", "rc": 0, "end": 1797629334, "note": "outputs checked present; end line written by the executor"}
+{"run_id": "E-0059-p2-part1-sD", "status": "done", "rc": 0, "end": 1797629334, "note": "outputs checked present; end line written by the executor"}
+{"run_id": "E-0059-p2-part1-oursA", "status": "done", "rc": 0, "end": 1797629334, "note": "outputs checked present; end line written by the executor"}
+{"run_id": "E-0059-p2-part1", "status": "done", "rc": 0, "end": 1797629334, "note": "cell 615 tv and its relay finished under the first driver; remaining via shards"}
+{"exp": "E-0059", "event": "release", "lanes": "gs09:3", "call": "exec_p2", "at": "2026-12-19T06:28"}

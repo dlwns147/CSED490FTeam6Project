@@ -1,0 +1,13 @@
+# p2 part 3: text-table coverage of the proposed cells
+
+## panel210: cells 210, distinct strings 210; in ours g339_names 0; in the 20 stored TurboVLA-BC feature strings 0; task id is a key of bcall_text_para.json (text-only or training keys of the head in use) 30
+  by family (cells, string in g339_names, string in the 20 TV strings, task id in bcall_text_para): {'Backg': [30, 0, 0, 0], 'Camer': [30, 0, 0, 0], 'Langu': [30, 0, 0, 30], 'Light': [30, 0, 0, 0], 'Objec': [30, 0, 0, 0], 'Robot': [30, 0, 0, 0], 'Senso': [30, 0, 0, 0]}
+  strings not in ours table: 210; examples: Backg: pick up the black bowl between the plate and the ramekin and place it on the plate table 24; Backg: pick up the black bowl between the plate and the ramekin and place it on the plate tb 12; Backg: pick up the black bowl between the plate and the ramekin and place it on the plate tb 2
+## half140: cells 140, distinct strings 140; in ours g339_names 0; in the 20 stored TurboVLA-BC feature strings 0; task id is a key of bcall_text_para.json (text-only or training keys of the head in use) 20
+  by family (cells, string in g339_names, string in the 20 TV strings, task id in bcall_text_para): {'Backg': [20, 0, 0, 0], 'Camer': [20, 0, 0, 0], 'Langu': [20, 0, 0, 20], 'Light': [20, 0, 0, 0], 'Objec': [20, 0, 0, 0], 'Robot': [20, 0, 0, 0], 'Senso': [20, 0, 0, 0]}
+  strings not in ours table: 140; examples: Backg: pick up the black bowl between the plate and the ramekin and place it on the plate table 24; Backg: pick up the black bowl between the plate and the ramekin and place it on the plate tb 12; Backg: pick up the black bowl from table center and place it on the plate table 15
+## dev70: cells 70, distinct strings 70; in ours g339_names 1; in the 20 stored TurboVLA-BC feature strings 0; task id is a key of bcall_text_para.json (text-only or training keys of the head in use) 12
+  by family (cells, string in g339_names, string in the 20 TV strings, task id in bcall_text_para): {'Backg': [10, 0, 0, 1], 'Camer': [10, 0, 0, 0], 'Langu': [10, 1, 0, 10], 'Light': [10, 0, 0, 1], 'Objec': [10, 0, 0, 0], 'Robot': [10, 0, 0, 0], 'Senso': [10, 0, 0, 0]}
+  strings not in ours table: 69; examples: Backg: pick up the black bowl between the plate and the ramekin and place it on the plate tb 21; Backg: pick up the black bowl from table center and place it on the plate table 27; Backg: pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate table 4
+
+stored TurboVLA-BC text strings: 20; ours names: 250

@@ -1,4 +1,10 @@
-status: probed        # probe call p1 only (no prereg, no lock, no full run); full text: results/probes/p1.md
+status: running        # probe call p2 running (see "Probe p2" below); p1 was (no prereg, no lock, no full run); full text: results/probes/p1.md
+
+# Probe p2 (exec_p2, 2026-12-19) — status: launched, results pending
+- Release environment built apart from ours (gs09 work/E-0058/relenv; every pin matches except Python 3.9.23 for 3.9.25 and conda-forge Mesa 21.2.5 for 21.2.6; list in results/probes/p2_data/relenv_pip.txt). The unchanged released evaluator runs in it.
+- OSMesa is single-threaded: ~15 min per episode, so the frozen 200 is split into 40 processes (10 tasks x 5 inits; one shim: INIT_OFF slices the init list). Run **E-0058-p2-frozen**, GPUs 0-3, eta 07:50 local. Start-scene settle study (CPU, both stacks, 10 tasks x 50 inits) **E-0058-p2-settle** running.
+- **No score yet.** Not done: A.3, pose swap, Part C, Part D (the host is saturated; timings would not be quiet-GPU). Details and the next call's steps: results/probes/p2.md. Read-out: `python3 code/p2_read.py` on gs09.
+- Release of GPUs 0-3 is NOT yet appended: the frozen run still uses them.
 
 # Report E-0058 — probe p1: qualification of the two references (TurboVLA, pi0.5), repeatability, labels after success
 
@@ -45,6 +51,9 @@ none yet.
 - A faithful reference environment (MuJoCo 2.3.7 + Python 3.9 + torch 2.3.1 + OSMesa) to settle the TurboVLA task-5 question and to re-state TurboVLA's moving-panel numbers.
 - A stageB dry run (Pi policy + pi0.5 GPU server + TurboVLA on one environment clock) before S3/S4.
 - pi0.5 servers need a fresh compile cache per start to repeat; the cause of variant B in the shared cache is not established.
+
+## Calls (p2)
+- 2026-12-19 · exec_p2 · built release env, split the frozen run, started settle study; files written: code/p2_*.sh, p2_rel_run.py, p2_settle.py, p2_read.py, results/probes/p2.md, p2_data/relenv_pip.txt, jobs.jsonl, report.md; gs09 work/E-0058/{relenv,pipcache,condapkgs,libero_cfg_rel,p2b,rel/p2_*}; nothing outside experiments/E-0058; nothing committed.
 
 ## Cleanup
 Deleted on gs09 work/E-0058: uv_cache 7.8 GB, uv_boot, openpi_venv 138 MB, openpi_data 12 GB (official checkpoint; re-downloadable by code/b_openpi_setup.sh), gj, c/cache_*, c/*/snaps, c/*/g, d/frames, rel/video; local scratch copy of rollout.py, a temporary tar. Kept on purpose: gs09 work/E-0058/{code, rel, a2_ours, b, c, d, mj237 (14 MB, private MuJoCo 2.3.7 for a rerun), opc, openpi_repo (clone, small)}; local results/ (p1_data 7 MB gz, sheets, cells.json, inventory.json). No process of mine left; GPUs 0-3 of gs09 released in jobs.jsonl.
