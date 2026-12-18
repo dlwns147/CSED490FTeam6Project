@@ -9,8 +9,9 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 - Method in use: t2_ours_para_t on BCall's 9.5M int8 Hailo-8L encoder.
 - Math target: none.
 - Reply owed: the user decides the machine-level install, Q-003, Q-008.
-- Running (Opus subagents): E-0042 exec_1, phase-rule edit and 20 clients, GPUs 4-7. E-0043 exec_1, plate that never stops, Pi timing of TurboVLA, checkpoint pilot, GPUs 1-3 and the Pi.
-- Next: E-0042 report -> fix check -> lock -> run (about 20 min) -> audit -> design for the cause. E-0043 report -> fix check -> lock -> stage S in sim; the board once at the end (D-022).
+- Running (Opus subagents): E-0042 scored, audit running (not final): 30 appearance cells OPEN (I +7.5 [-1.7,+16.7], S +4.2 [-5.0,+13.3], CC-PP +11.7 [-3.3,+26.7]); 45 cells BOTH, carried by Camera (CC-PP +56.7, I +38.3 [+20.0,+56.7], S +18.3 [+5.0,+31.7]); Sensor gap 0. Registered action: no training on this account for appearance. E-0043 exec_1, plate that never stops, Pi timing of TurboVLA, checkpoint pilot, GPUs 1-3 and the Pi.
+- Next: E-0042 audit -> design for the cause. E-0043 report -> fix check -> lock -> stage S in sim; the board once at the end (D-022).
+- Moving (D-023): to gsai-login-2 / Slurm. Not reachable from here, so the arriving session starts there by cluster/README.md (Opus subagent prepares it: manifest, sync job, Slurm wrapper, preflight). E-0042 and E-0043's build finish on gs09 first. One PI at a time: this session ends before that one acts.
 - Ruled out: the pause as the cause (E-0039); more of E-0032's labels; belts that drive a grasped bowl (E-0038).
 - Just finished: E-0039 KILL, E-0040 HOLDS (audits pass); E-0041 gates pass.
 - Armed wait: subagent notifications; watch.py; hourly job. Idle GPUs are assigned to the builds.
@@ -27,7 +28,7 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
   - E-0019 paraphrase-trained head qualified on board 29/30 vs BCall 23/30 (6-0), control 21/30; sim +28 net vs BCall.
 
 ## Queue
-- R (in progress 2026-12-18, Opus subagent -> scouts/frontier-261218/pi_class.md; the first version is only on login2): G-9 (user 12-13 06:20, refines G-8) frontier refresh with a dedicated Pi-class section (edge CPU/NPU small policies: best methods, numbers at matched device cost, limits, what none does) -> theses re-checked -> research batch from its rows.
+- R (first reader done 2026-12-18: scouts/frontier-261218/pi_class.md; second blind reader and merge into process/frontier.md after E-0042's result): G-9 (user 12-13 06:20, refines G-8) frontier refresh with a dedicated Pi-class section (edge CPU/NPU small policies: best methods, numbers at matched device cost, limits, what none does) -> theses re-checked -> research batch from its rows.
 (best first; preregs exist and are locked unless noted)
 0. E-0042, E-0043 (building).
 - Kit follow-ups: none open.
