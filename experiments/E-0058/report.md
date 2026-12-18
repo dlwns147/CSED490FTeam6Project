@@ -1,33 +1,50 @@
-status: running        # running | smoke_pending | ready | done | failed | infeasible | blocked
+status: probed        # probe call p1 only (no prereg, no lock, no full run); full text: results/probes/p1.md
 
-# Report {id}
-<!-- Created at the start of the executor call and updated at every milestone; the PI reads only this page. -->
+# Report E-0058 — probe p1: qualification of the two references (TurboVLA, pi0.5), repeatability, labels after success
+
+## Answer (plan 1219-0343-D2 S1)
+**Not "both qualify -> S2"; replan, with a one-line fix available.**
+- **TurboVLA fails the frozen line by 1.2 pp: 176/200 = 88.0% against 89.2%** (released evaluator, paper protocol, 20 per task, our simulator). All of the shortfall is task 5 (2/20); the other nine tasks give 174/180 = 96.7%. The released evaluator itself fails task 5 here, so the gap is **not our runner's**; it is our **simulator version**: MuJoCo 3.8.1 here, 2.3.7 for the release. Under 3.8.1 the bowl that sits on the ramekin in task 5 settles 3.7 cm off-centre and 0.8 cm higher in the 10 wait steps (under 2.3.7: 0.5 cm, seated). The paper's 99.2% is reproduced in neither simulator (my private 2.3.7 copy gives 77% overall, not a faithful stack).
+- **pi0.5 qualifies, but as a different model**: our server serves LeRobot's `pi05_libero_finetuned`, not the official openpi `pi05_libero`. Clean Spatial 50/50 (official-like schedule), 48/50 (deployed schedule); the official checkpoint through the official server and client: 49/50 = 98.0% (published 98.8%). Actions of the two on 20 recorded observations differ by 0.025 mean (3.6% of range), as much as the official model differs from itself between two noise draws (0.020).
+- **Repeatability:** pi0.5 has two variants of its first chunk (differ by 0.0042 max) depending on the server start; a fresh inductor/triton cache per start gives one variant, bit for bit, in 6 of 6 starts. Outcomes flip in 1 of 20 moving episodes between variants. TurboVLA repeats exactly (10/10 traces, 2 starts). The moving runner reproduces E-0043's rows (stop-if not triggered).
+- **Labels after success (12 moving + 6 at rest):** all reached the stay; in the 5 s after it the bowl is still on the plate in 10/12 moving (6/6 at rest); the hand touches the bowl in 8/12, comes back in 9/12 and re-closes the gripper in 9/12 (at rest: stays away, 0 closes). Usable only with a "bowl on plate, no table contact" filter. Our head's training episodes stop at the success (0 chunks after it).
+- **Cells frozen**, but scenes cannot be disjoint (tasks 0, 1, 6, 8 have no unused init state): cells are (task, init, plate seed) triples with fresh seeds; collection scenes are disjoint from scoring scenes. Development run not made (A did not pass).
+- **Chain (F):** exists on paper in E-0043 stageB (untested end to end); feasible in principle, needs a dry run.
+
+## What the PI decides
+1. TurboVLA qualification: (a) accept the nine-task panel (174/180 = 96.7%) and carry task 5 as a stated simulator artifact (E-0043 already has a task-5-excluded panel), or (b) rebuild the release's environment (MuJoCo 2.3.7, Python 3.9, torch 2.3.1, OSMesa) and rerun the 200.
+2. Earlier results touched by the simulator fault (not changed): E-0038 parity (44/50), E-0034, E-0041, E-0043 full panels (every TurboVLA number that includes task 5, e.g. 112/150 and R 1.370; without task 5 R 1.142 [0.72, 1.82], OPEN), the D2 plan's baseline line. Sign: TurboVLA's task 5 would rise, so OURS-over-TV on full panels shrinks, possibly reverses. Whether OURS fails task 5 for the same reason is not known.
+3. Call the pi0.5 reference "LeRobot pi05_libero_finetuned", or add the official checkpoint (recipe: code/b_openpi_setup.sh).
 
 ## Milestones
-- [ ] code written (files)
-- [ ] sanity test (result)
-- [ ] smoke through the production scorer (1-2 units; per_unit.jsonl written; score.py runs)
-- [ ] full run launched (run ids in jobs.jsonl)
-- [ ] done (results/per_unit.jsonl complete; `python scripts/score.py` output saved as verdict.json)
+- [x] code written (experiments/E-0058/code, hash c6f811a0e8a90a45)
+- [x] sanity: released evaluator on nine tasks 17/18; our runner vs released on the same units agree on outcomes; moving runner reproduces E-0043 rows (TV 10/10 identical traces)
+- [ ] smoke / production scorer / full run: not applicable (probe call, no prereg)
+- [x] probe p1 written: results/probes/p1.md
 
 ## Against published work
-<!-- PI, at close, from the audit's `published` lines: published vs our value, difference and tolerance,
-reproduction status; for settings that cannot be compared, the difference and the claim still open -->
+| quantity | published | ours | note |
+|---|---|---|---|
+| TurboVLA clean Spatial | 99.2% (arXiv:2607.27205, Table 1) | 176/200 = 88.0% (82.8-91.8); without task 5 174/180 = 96.7%; task 5 2/20 | simulator version (A.3); pass line 89.2% not met |
+| pi0.5 (official openpi checkpoint) clean Spatial | 98.8% (openpi README) | 49/50 = 98.0%, official server + client unmodified | reproduced |
+| pi0.5 (LeRobot checkpoint, in use) | none found | 50/50 official-like, 48/50 deployed schedule | different checkpoint |
 
 ## Calls
-<!-- one line per executor call: date · what it did · files changed -->
+- 2026-12-19 · exec_p1 · probe p1: Parts A-F (released TurboVLA evaluator and variants, our runner on the same units, simulator-version test, official openpi pi05_libero setup and run, pi0.5 timing and repeatability, after-success runs, cells, chain notes) · files changed: only inside experiments/E-0058 (code/, results/, jobs.jsonl, report.md); gs09 /SSD/dl_imp_vla/work/E-0058; no other experiment's file touched, nothing committed.
 
 ## Breakdown and outputs
-<!-- score.py per-level table (every Breakdown factor); failure types counted in the outputs; 2-3 quoted examples per
-arm (a win, a loss) with their signals -->
+Per task, per arm and per setting: results/probes/p1.md (A.2, A.4, B.3, C.2, D tables). Failure types counted: TurboVLA task 5 under 3.8.1: wrong bowl reached (results/a2/released_t5_ep0_sheet.png); pi0.5 after success: bowl lost 2/12 (t3 i7: 11 table steps, 11 contact steps, 10.4 cm off; t5 i8: 36 table steps, 15 contact steps, 10.8 cm off). Examples: released task 5 init 0 fails (cap 220); pi0.5 t5 i9 touches the bowl 12 steps and re-closes for 55 steps yet the bowl stays on the plate (6.5 cm off-centre); at rest, t9 i30 stays 0.05 m away, 0 closes, bowl on plate (1.2 cm). Contact sheets: results/probes/PI0_mov_t3_i7_e0_sheet.png, t3_i8, t3_i9, t4_i7.
 
 ## Deviations from the prereg
-<!-- each: what, registered, ran, does it change what the win / kill rows compare -->
+None (no prereg). Deviations from the brief: Part E's development run was not made (the brief conditions it on A and B passing; A did not); Part B's "official inference path" was run through the official openpi server and client, not through our server; the MuJoCo 2.3.7 test is a private pip copy (not the release's full stack); P2 (pi0.5 start 2) has 15 of 20 moving episodes because I stopped its server by mistake.
 
 ## Audit findings
-<!-- - Audit N finding k: rerun | corrected estimate <old -> new> | scope narrowed <how> | caveat | rejected — why -->
+none yet.
 
 ## Problems / what a fix round needs
+- A faithful reference environment (MuJoCo 2.3.7 + Python 3.9 + torch 2.3.1 + OSMesa) to settle the TurboVLA task-5 question and to re-state TurboVLA's moving-panel numbers.
+- A stageB dry run (Pi policy + pi0.5 GPU server + TurboVLA on one environment clock) before S3/S4.
+- pi0.5 servers need a fresh compile cache per start to repeat; the cause of variant B in the shared cache is not established.
 
 ## Cleanup
-<!-- deleted (paths, size); left on purpose (path, why) -->
+Deleted on gs09 work/E-0058: uv_cache 7.8 GB, uv_boot, openpi_venv 138 MB, openpi_data 12 GB (official checkpoint; re-downloadable by code/b_openpi_setup.sh), gj, c/cache_*, c/*/snaps, c/*/g, d/frames, rel/video; local scratch copy of rollout.py, a temporary tar. Kept on purpose: gs09 work/E-0058/{code, rel, a2_ours, b, c, d, mj237 (14 MB, private MuJoCo 2.3.7 for a rerun), opc, openpi_repo (clone, small)}; local results/ (p1_data 7 MB gz, sheets, cells.json, inventory.json). No process of mine left; GPUs 0-3 of gs09 released in jobs.jsonl.

@@ -1,0 +1,6 @@
+{"run_id": "E-0059-p1-prec-main", "where": "slurm cpu-max10", "gpus": 0, "gpu_ids": "", "gpu_type": "none", "log": "experiments/E-0059/results/probes/p1_precision.json.log", "cmd": "python3 experiments/E-0059/code/s4_precision.py (via sbatch)", "code_rev": "bca332d6", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T05:53"}
+{"run_id": "E-0059-p1-prec-main", "event": "submitted", "job_id": "1836874"}
+{"run_id": "E-0059-p1-prec-inner20000", "where": "slurm cpu-max10", "gpus": 0, "gpu_ids": "", "gpu_type": "none", "log": "experiments/E-0059/results/probes/p1_precision_inner20000.json.log", "cmd": "python3 experiments/E-0059/code/s4_precision.py (via sbatch)", "code_rev": "bca332d6", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T05:53"}
+{"run_id": "E-0059-p1-prec-inner20000", "event": "submitted", "job_id": "1836875"}
+{"run_id": "E-0059-p1-prec-main", "status": "done", "rc": 0, "start": 1797624999, "end": 1797625899, "note": "end line written by the executor after the sbatch job finished (no sacct access); job scripts do not stamp their own end"}
+{"run_id": "E-0059-p1-prec-inner20000", "status": "done", "rc": 0, "start": 1797624999, "end": 1797625899, "note": "end line written by the executor after the sbatch job finished (no sacct access); job scripts do not stamp their own end"}

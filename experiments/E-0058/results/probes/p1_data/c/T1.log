@@ -1,0 +1,4 @@
+START 1797623001 T1
+ready 10 s
+repeat within start: max abs 0.0
+EXIT 0 1797623993

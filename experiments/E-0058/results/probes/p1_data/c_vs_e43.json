@@ -1,0 +1,78 @@
+{
+ "E1": {
+  "n": 0,
+  "same_outcome": 0,
+  "identical_t": 0,
+  "recorded_ok": 0,
+  "rerun_ok": 0,
+  "differing_outcome": []
+ },
+ "P1": {
+  "n": 20,
+  "same_outcome": 19,
+  "identical_t": 18,
+  "recorded_ok": 18,
+  "rerun_ok": 19,
+  "differing_outcome": [
+   [
+    "PI0_mov_t7_i10#0",
+    1200,
+    345
+   ]
+  ]
+ },
+ "P2": {
+  "n": 15,
+  "same_outcome": 15,
+  "identical_t": 1,
+  "recorded_ok": 15,
+  "rerun_ok": 15,
+  "differing_outcome": []
+ },
+ "P3": {
+  "n": 20,
+  "same_outcome": 20,
+  "identical_t": 2,
+  "recorded_ok": 18,
+  "rerun_ok": 18,
+  "differing_outcome": []
+ },
+ "P4": {
+  "n": 20,
+  "same_outcome": 19,
+  "identical_t": 18,
+  "recorded_ok": 18,
+  "rerun_ok": 19,
+  "differing_outcome": [
+   [
+    "PI0_mov_t7_i10#0",
+    1200,
+    345
+   ]
+  ]
+ },
+ "P5": {
+  "n": 20,
+  "same_outcome": 20,
+  "identical_t": 2,
+  "recorded_ok": 18,
+  "rerun_ok": 18,
+  "differing_outcome": []
+ },
+ "T1": {
+  "n": 10,
+  "same_outcome": 10,
+  "identical_t": 10,
+  "recorded_ok": 7,
+  "rerun_ok": 7,
+  "differing_outcome": []
+ },
+ "T2": {
+  "n": 10,
+  "same_outcome": 10,
+  "identical_t": 10,
+  "recorded_ok": 7,
+  "rerun_ok": 7,
+  "differing_outcome": []
+ }
+}

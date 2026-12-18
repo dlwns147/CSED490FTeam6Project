@@ -1,0 +1,4 @@
+START 1797624150 E1 compile=0 mode=default
+ready 80 s
+repeat within start: max abs 0.0
+EXIT 0 1797624256
