@@ -1,0 +1,950 @@
+{
+ "stage": "S",
+ "verdict": "SIM-WIN",
+ "rule_win": 1,
+ "rule_loss": 0,
+ "without_task5": null,
+ "all_tasks_win_condition": true,
+ "panel_verdicts": {
+  "full": "WIN",
+  "without_task5": null
+ },
+ "ratios_moving": {
+  "TV0 / TV": {
+   "ratio": 0.949826989619377,
+   "ci": [
+    0.11601176156107992,
+    4.302425106990014
+   ]
+  },
+  "OURS / TV0": {
+   "ratio": 3.6466876971608837,
+   "ci": [
+    0.9394904458598726,
+    28.18079096045198
+   ]
+  }
+ },
+ "board_checkpoint": "rel",
+ "contrasts": {
+  "OURS / TV | mov": {
+   "ratio": 3.4637223974763405,
+   "ratio_ci": [
+    2.9142857142857146,
+    4.0701754385964914
+   ],
+   "diff": 0.0,
+   "diff_ci": [
+    0.0,
+    0.0
+   ]
+  },
+  "OURS / TV | s0": {
+   "ratio": 2.3434504792332267,
+   "ratio_ci": [
+    1.4844720496894406,
+    3.3095238095238106
+   ],
+   "diff": 0.0,
+   "diff_ci": [
+    0.0,
+    0.0
+   ]
+  },
+  "OURS / PI0 | mov": {
+   "ratio": 3.8086225026288116,
+   "ratio_ci": [
+    0.8627187079407804,
+    29.589251439539343
+   ],
+   "diff": 0.25,
+   "diff_ci": [
+    0.0,
+    0.75
+   ]
+  },
+  "OURS / PI0 | s0": {
+   "ratio": 0.7619808306709265,
+   "ratio_ci": [
+    0.5124223602484471,
+    1.0606060606060606
+   ],
+   "diff": 0.0,
+   "diff_ci": [
+    0.0,
+    0.0
+   ]
+  },
+  "OURS / TV0 | mov": {
+   "ratio": 3.6466876971608837,
+   "ratio_ci": [
+    0.9394904458598726,
+    28.18079096045198
+   ],
+   "diff": 0.25,
+   "diff_ci": [
+    0.0,
+    0.75
+   ]
+  },
+  "OURS / TV0 | s0": {
+   "ratio": 3.586794462193822,
+   "ratio_ci": [
+    1.0735930735930737,
+    15.407867494824016
+   ],
+   "diff": 0.25,
+   "diff_ci": [
+    0.0,
+    0.75
+   ]
+  },
+  "TV0 / TV | mov": {
+   "ratio": 0.949826989619377,
+   "ratio_ci": [
+    0.11601176156107992,
+    4.302425106990014
+   ],
+   "diff": -0.25,
+   "diff_ci": [
+    -0.75,
+    0.0
+   ]
+  },
+  "TV0 / TV | s0": {
+   "ratio": 0.6533551068883612,
+   "ratio_ci": [
+    0.09634506852996504,
+    3.008064516129033
+   ],
+   "diff": -0.25,
+   "diff_ci": [
+    -0.75,
+    0.0
+   ]
+  },
+  "OURS / TV7 | mov": {
+   "ratio": 2.2145110410094637,
+   "ratio_ci": [
+    1.4454912516823686,
+    3.2667946257197698
+   ],
+   "diff": 0.0,
+   "diff_ci": [
+    0.0,
+    0.0
+   ]
+  },
+  "OURS / TV7 | s0": {
+   "ratio": 4.998935037273696,
+   "ratio_ci": [
+    2.0216450216450212,
+    17.3871635610766
+   ],
+   "diff": 0.25,
+   "diff_ci": [
+    0.0,
+    0.75
+   ]
+  },
+  "TV7 / TV | mov": {
+   "ratio": 1.5641025641025639,
+   "ratio_ci": [
+    0.9400705052878965,
+    2.5866209262435675
+   ],
+   "diff": 0.0,
+   "diff_ci": [
+    0.0,
+    0.0
+   ]
+  },
+  "TV7 / TV | s0": {
+   "ratio": 0.46878994461014056,
+   "ratio_ci": [
+    0.08537747082638722,
+    1.6370449678800862
+   ],
+   "diff": -0.25,
+   "diff_ci": [
+    -0.75,
+    0.0
+   ]
+  },
+  "OURS / TVX | mov": {
+   "ratio": 12.365930599369085,
+   "ratio_ci": [
+    4.391554702495202,
+    Infinity
+   ],
+   "diff": 0.5,
+   "diff_ci": [
+    0.0,
+    1.0
+   ]
+  },
+  "OURS / TVX | s0": {
+   "ratio": 2.309904153354632,
+   "ratio_ci": [
+    1.5020703933747412,
+    3.217777777777778
+   ],
+   "diff": 0.0,
+   "diff_ci": [
+    0.0,
+    0.0
+   ]
+  },
+  "TV / TVX | mov": {
+   "ratio": 3.570127504553734,
+   "ratio_ci": [
+    1.4299999999999997,
+    Infinity
+   ],
+   "diff": 0.5,
+   "diff_ci": [
+    0.0,
+    1.0
+   ]
+  },
+  "TV / TVX | s0": {
+   "ratio": 0.9856850715746421,
+   "ratio_ci": [
+    0.941137998691955,
+    1.0132867132867136
+   ],
+   "diff": 0.0,
+   "diff_ci": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "leave_one_task_out": {
+  "1": {
+   "ratio": 3.1711026615969584,
+   "ratio_ci": [
+    2.968992248062016,
+    3.3656716417910446
+   ],
+   "diff": 0.0,
+   "diff_ci": [
+    0.0,
+    0.0
+   ],
+   "verdict": "WIN"
+  },
+  "6": {
+   "ratio": 3.6711590296495955,
+   "ratio_ci": [
+    2.8763440860215055,
+    4.470270270270271
+   ],
+   "diff": 0.0,
+   "diff_ci": [
+    0.0,
+    0.0
+   ],
+   "verdict": "WIN"
+  }
+ },
+ "secondary": {
+  "ratio_of_ratios": {
+   "est": 1.4780437769735442,
+   "ci": [
+    0.9236735761265906,
+    2.741833663657051
+   ]
+  },
+  "window_charged": {
+   "mov": {
+    "ratio": 2.7871853546910756,
+    "ratio_ci": [
+     2.3862068965517245,
+     3.319062181447503
+    ]
+   },
+   "s0": {
+    "ratio": 1.9711316397228633,
+    "ratio_ci": [
+     1.3880597014925369,
+     2.5199430199430197
+    ]
+   }
+  }
+ },
+ "claim": {
+  "rule": "SIM-WIN and the OURS/TVX ratio interval (moving) reaches 1",
+  "ours_over_tvx_ci": [
+   4.391554702495202,
+   Infinity
+  ],
+  "tvx_interval_reaches_1": false,
+  "claim_scope": "released checkpoint and TurboVLA-BC"
+ },
+ "inputs": {
+  "units_json_sha256": "4a5c57bfb1318ad01a98b9d3f2baf8d9cbdd971384a15788a0e7c9f0e0758b15",
+  "config_json_sha256": "d7431ed23a8316c4977b40f0152ca8dc44456852677f7b7fd48ecb9c63c8161e",
+  "delay_files_sha256": {
+   "tv_pi_ms_rel.json": "3cc4216e5fddb3989cb7d3cb6922567d5391fa66b22029a254f00ad6d96fc614",
+   "tv_pi_ms.json": "df12b2cf5031adb811e343b0e016c3987de1cb343cfcd8f7724cb3c9dc4795bb"
+  },
+  "board_checkpoint": "rel"
+ },
+ "runtime": {
+  "OURS": [
+   {
+    "ckpt_sha256": "5735f2a9581d937d58fd7e0339225f77e9d89eacc3aeb58f6a95c8c10a1bed3f+226b36b83c65fea6ca2274338a4a69065f47dd12f292523ad5c0e9a9b65eb50c",
+    "device": "cuda:1",
+    "dtype": "torch.float32",
+    "gpu_name": "NVIDIA GeForce RTX 3090",
+    "gpu_uuid": "39bbebd8-a574-78ed-6d49-d8ea8a4d25f8",
+    "gpu_uuid_nvml": "GPU-39bbebd8-a574-78ed-6d49-d8ea8a4d25f8",
+    "server": "rt_eval_e43.py (in process)",
+    "stored_bytes": 48308680
+   },
+   {
+    "ckpt_sha256": "5735f2a9581d937d58fd7e0339225f77e9d89eacc3aeb58f6a95c8c10a1bed3f+226b36b83c65fea6ca2274338a4a69065f47dd12f292523ad5c0e9a9b65eb50c",
+    "device": "cuda:2",
+    "dtype": "torch.float32",
+    "gpu_name": "NVIDIA GeForce RTX 3090",
+    "gpu_uuid": "6b7254f5-0396-735c-4e47-82ef3abc6b7e",
+    "gpu_uuid_nvml": "GPU-6b7254f5-0396-735c-4e47-82ef3abc6b7e",
+    "server": "rt_eval_e43.py (in process)",
+    "stored_bytes": 48308680
+   },
+   {
+    "ckpt_sha256": "5735f2a9581d937d58fd7e0339225f77e9d89eacc3aeb58f6a95c8c10a1bed3f+226b36b83c65fea6ca2274338a4a69065f47dd12f292523ad5c0e9a9b65eb50c",
+    "device": "cuda:3",
+    "dtype": "torch.float32",
+    "gpu_name": "NVIDIA GeForce RTX 3090",
+    "gpu_uuid": "9a9f2772-daa4-b7ca-c445-d4f06c74fee6",
+    "gpu_uuid_nvml": "GPU-9a9f2772-daa4-b7ca-c445-d4f06c74fee6",
+    "server": "rt_eval_e43.py (in process)",
+    "stored_bytes": 48308680
+   }
+  ],
+  "TV": [
+   {
+    "ckpt_sha256": "d031ad7be05a2f5d04afb3194ed26b0cb46083685edee7a5e145078a37d26bab",
+    "device": "cuda:1",
+    "dtype": "torch.float32",
+    "gpu_name": "NVIDIA GeForce RTX 3090",
+    "gpu_uuid": "39bbebd8-a574-78ed-6d49-d8ea8a4d25f8",
+    "gpu_uuid_nvml": "GPU-39bbebd8-a574-78ed-6d49-d8ea8a4d25f8",
+    "server": "serve_tv43.py",
+    "stored_bytes": 864292956
+   },
+   {
+    "ckpt_sha256": "d031ad7be05a2f5d04afb3194ed26b0cb46083685edee7a5e145078a37d26bab",
+    "device": "cuda:2",
+    "dtype": "torch.float32",
+    "gpu_name": "NVIDIA GeForce RTX 3090",
+    "gpu_uuid": "6b7254f5-0396-735c-4e47-82ef3abc6b7e",
+    "gpu_uuid_nvml": "GPU-6b7254f5-0396-735c-4e47-82ef3abc6b7e",
+    "server": "serve_tv43.py",
+    "stored_bytes": 864292956
+   },
+   {
+    "ckpt_sha256": "d031ad7be05a2f5d04afb3194ed26b0cb46083685edee7a5e145078a37d26bab",
+    "device": "cuda:3",
+    "dtype": "torch.float32",
+    "gpu_name": "NVIDIA GeForce RTX 3090",
+    "gpu_uuid": "9a9f2772-daa4-b7ca-c445-d4f06c74fee6",
+    "gpu_uuid_nvml": "GPU-9a9f2772-daa4-b7ca-c445-d4f06c74fee6",
+    "server": "serve_tv43.py",
+    "stored_bytes": 864292956
+   }
+  ],
+  "TV0": [
+   {
+    "ckpt_sha256": "d031ad7be05a2f5d04afb3194ed26b0cb46083685edee7a5e145078a37d26bab",
+    "device": "cuda:1",
+    "dtype": "torch.float32",
+    "gpu_name": "NVIDIA GeForce RTX 3090",
+    "gpu_uuid": "39bbebd8-a574-78ed-6d49-d8ea8a4d25f8",
+    "gpu_uuid_nvml": "GPU-39bbebd8-a574-78ed-6d49-d8ea8a4d25f8",
+    "server": "serve_tv43.py",
+    "stored_bytes": 864292956
+   },
+   {
+    "ckpt_sha256": "d031ad7be05a2f5d04afb3194ed26b0cb46083685edee7a5e145078a37d26bab",
+    "device": "cuda:2",
+    "dtype": "torch.float32",
+    "gpu_name": "NVIDIA GeForce RTX 3090",
+    "gpu_uuid": "6b7254f5-0396-735c-4e47-82ef3abc6b7e",
+    "gpu_uuid_nvml": "GPU-6b7254f5-0396-735c-4e47-82ef3abc6b7e",
+    "server": "serve_tv43.py",
+    "stored_bytes": 864292956
+   },
+   {
+    "ckpt_sha256": "d031ad7be05a2f5d04afb3194ed26b0cb46083685edee7a5e145078a37d26bab",
+    "device": "cuda:3",
+    "dtype": "torch.float32",
+    "gpu_name": "NVIDIA GeForce RTX 3090",
+    "gpu_uuid": "9a9f2772-daa4-b7ca-c445-d4f06c74fee6",
+    "gpu_uuid_nvml": "GPU-9a9f2772-daa4-b7ca-c445-d4f06c74fee6",
+    "server": "serve_tv43.py",
+    "stored_bytes": 864292956
+   }
+  ],
+  "TV7": [
+   {
+    "ckpt_sha256": "d031ad7be05a2f5d04afb3194ed26b0cb46083685edee7a5e145078a37d26bab",
+    "device": "cuda:2",
+    "dtype": "torch.float32",
+    "gpu_name": "NVIDIA GeForce RTX 3090",
+    "gpu_uuid": "6b7254f5-0396-735c-4e47-82ef3abc6b7e",
+    "gpu_uuid_nvml": "GPU-6b7254f5-0396-735c-4e47-82ef3abc6b7e",
+    "server": "serve_tv43.py",
+    "stored_bytes": 864292956
+   },
+   {
+    "ckpt_sha256": "d031ad7be05a2f5d04afb3194ed26b0cb46083685edee7a5e145078a37d26bab",
+    "device": "cuda:3",
+    "dtype": "torch.float32",
+    "gpu_name": "NVIDIA GeForce RTX 3090",
+    "gpu_uuid": "9a9f2772-daa4-b7ca-c445-d4f06c74fee6",
+    "gpu_uuid_nvml": "GPU-9a9f2772-daa4-b7ca-c445-d4f06c74fee6",
+    "server": "serve_tv43.py",
+    "stored_bytes": 864292956
+   }
+  ],
+  "TVX": [
+   {
+    "ckpt_sha256": "d031ad7be05a2f5d04afb3194ed26b0cb46083685edee7a5e145078a37d26bab+d07be44430278109edd802db08641e94ebfe7cd5e2809bc93d13cc31631e452f",
+    "device": "cuda:1",
+    "dtype": "torch.float32",
+    "gpu_name": "NVIDIA GeForce RTX 3090",
+    "gpu_uuid": "39bbebd8-a574-78ed-6d49-d8ea8a4d25f8",
+    "gpu_uuid_nvml": "GPU-39bbebd8-a574-78ed-6d49-d8ea8a4d25f8",
+    "server": "serve_tv43.py",
+    "stored_bytes": 864292956
+   },
+   {
+    "ckpt_sha256": "d031ad7be05a2f5d04afb3194ed26b0cb46083685edee7a5e145078a37d26bab+d07be44430278109edd802db08641e94ebfe7cd5e2809bc93d13cc31631e452f",
+    "device": "cuda:2",
+    "dtype": "torch.float32",
+    "gpu_name": "NVIDIA GeForce RTX 3090",
+    "gpu_uuid": "6b7254f5-0396-735c-4e47-82ef3abc6b7e",
+    "gpu_uuid_nvml": "GPU-6b7254f5-0396-735c-4e47-82ef3abc6b7e",
+    "server": "serve_tv43.py",
+    "stored_bytes": 864292956
+   },
+   {
+    "ckpt_sha256": "d031ad7be05a2f5d04afb3194ed26b0cb46083685edee7a5e145078a37d26bab+d07be44430278109edd802db08641e94ebfe7cd5e2809bc93d13cc31631e452f",
+    "device": "cuda:3",
+    "dtype": "torch.float32",
+    "gpu_name": "NVIDIA GeForce RTX 3090",
+    "gpu_uuid": "9a9f2772-daa4-b7ca-c445-d4f06c74fee6",
+    "gpu_uuid_nvml": "GPU-9a9f2772-daa4-b7ca-c445-d4f06c74fee6",
+    "server": "serve_tv43.py",
+    "stored_bytes": 864292956
+   }
+  ],
+  "PI0": [
+   {
+    "ckpt_sha256": "877b3ec1130548b69af7f8aeef3ec9d3fc7738040f0b9beb490857ec970997ae+a002c0df7f79c5b169c5a899ad151d4ea1bed246c7d82bd93ed1556558d517a9+a002c0df7f79c5b169c5a899ad151d4ea1bed246c7d82bd93ed1556558d517a9",
+    "device": "cuda:1",
+    "dtype": "torch.float32",
+    "gpu_name": "NVIDIA GeForce RTX 3090",
+    "gpu_uuid": "39bbebd8-a574-78ed-6d49-d8ea8a4d25f8",
+    "gpu_uuid_nvml": "GPU-39bbebd8-a574-78ed-6d49-d8ea8a4d25f8",
+    "server": "serve_pi05_43.py",
+    "stored_bytes": 8526250848
+   },
+   {
+    "ckpt_sha256": "877b3ec1130548b69af7f8aeef3ec9d3fc7738040f0b9beb490857ec970997ae+a002c0df7f79c5b169c5a899ad151d4ea1bed246c7d82bd93ed1556558d517a9+a002c0df7f79c5b169c5a899ad151d4ea1bed246c7d82bd93ed1556558d517a9",
+    "device": "cuda:2",
+    "dtype": "torch.float32",
+    "gpu_name": "NVIDIA GeForce RTX 3090",
+    "gpu_uuid": "6b7254f5-0396-735c-4e47-82ef3abc6b7e",
+    "gpu_uuid_nvml": "GPU-6b7254f5-0396-735c-4e47-82ef3abc6b7e",
+    "server": "serve_pi05_43.py",
+    "stored_bytes": 8526250848
+   }
+  ]
+ },
+ "cells": {
+  "OURS | mov": {
+   "n": 4,
+   "ok": 4,
+   "robot_s": 31.7,
+   "per_min": 7.570977917981073,
+   "time_when_solved": 7.925,
+   "ok_by_task": {
+    "1": 2,
+    "6": 2
+   },
+   "per_min_by_task": {
+    "1": 6.47,
+    "6": 9.13
+   },
+   "first_grasp": 4,
+   "offset_cm": [
+    3.5,
+    4.35
+   ],
+   "failures": {},
+   "decisions": 110,
+   "steps": {
+    "2": 1.0
+   },
+   "on_plate_10s_later": [
+    4,
+    4
+   ]
+  },
+  "TV | mov": {
+   "n": 4,
+   "ok": 4,
+   "robot_s": 109.8,
+   "per_min": 2.185792349726776,
+   "time_when_solved": 27.45,
+   "ok_by_task": {
+    "1": 2,
+    "6": 2
+   },
+   "per_min_by_task": {
+    "1": 1.76,
+    "6": 2.88
+   },
+   "first_grasp": 4,
+   "offset_cm": [
+    4.32,
+    5.63
+   ],
+   "failures": {},
+   "decisions": 66,
+   "steps": {
+    "24": 0.8788,
+    "25": 0.1212
+   },
+   "on_plate_10s_later": [
+    4,
+    4
+   ]
+  },
+  "TV0 | mov": {
+   "n": 4,
+   "ok": 3,
+   "robot_s": 86.7,
+   "per_min": 2.0761245674740483,
+   "time_when_solved": 8.9,
+   "ok_by_task": {
+    "1": 2,
+    "6": 1
+   },
+   "per_min_by_task": {
+    "1": 6.11,
+    "6": 0.89
+   },
+   "first_grasp": 4,
+   "offset_cm": [
+    2.49,
+    2.54
+   ],
+   "failures": {
+    "released on the plate, did not stay 3 s": 1
+   },
+   "decisions": 160,
+   "steps": {
+    "0": 1.0
+   },
+   "on_plate_10s_later": [
+    3,
+    3
+   ]
+  },
+  "TV7 | mov": {
+   "n": 4,
+   "ok": 4,
+   "robot_s": 70.2,
+   "per_min": 3.4188034188034186,
+   "time_when_solved": 17.55,
+   "ok_by_task": {
+    "1": 2,
+    "6": 2
+   },
+   "per_min_by_task": {
+    "1": 4.29,
+    "6": 2.84
+   },
+   "first_grasp": 4,
+   "offset_cm": [
+    2.0,
+    4.4
+   ],
+   "failures": {},
+   "decisions": 87,
+   "steps": {
+    "7": 1.0
+   },
+   "on_plate_10s_later": [
+    4,
+    4
+   ]
+  },
+  "TVX | mov": {
+   "n": 4,
+   "ok": 2,
+   "robot_s": 196.0,
+   "per_min": 0.6122448979591837,
+   "time_when_solved": 38.0,
+   "ok_by_task": {
+    "1": 0,
+    "6": 2
+   },
+   "per_min_by_task": {
+    "1": 0.0,
+    "6": 1.58
+   },
+   "first_grasp": 4,
+   "offset_cm": [
+    3.56,
+    3.75
+   ],
+   "failures": {
+    "released on the plate, did not stay 3 s": 2
+   },
+   "decisions": 111,
+   "steps": {
+    "24": 0.7748,
+    "25": 0.2072,
+    "29": 0.018
+   },
+   "on_plate_10s_later": [
+    2,
+    2
+   ]
+  },
+  "PI0 | mov": {
+   "n": 4,
+   "ok": 3,
+   "robot_s": 90.55,
+   "per_min": 1.9878520154610713,
+   "time_when_solved": 10.183333333333335,
+   "ok_by_task": {
+    "1": 2,
+    "6": 1
+   },
+   "per_min_by_task": {
+    "1": 6.72,
+    "6": 0.83
+   },
+   "first_grasp": 4,
+   "offset_cm": [
+    4.22,
+    4.83
+   ],
+   "failures": {
+    "released on the plate, did not stay 3 s": 1
+   },
+   "decisions": 248,
+   "steps": {
+    "3": 1.0
+   },
+   "on_plate_10s_later": [
+    3,
+    3
+   ]
+  },
+  "OURS | s0": {
+   "n": 4,
+   "ok": 4,
+   "robot_s": 31.300000000000004,
+   "per_min": 7.6677316293929705,
+   "time_when_solved": 7.825000000000001,
+   "ok_by_task": {
+    "1": 2,
+    "6": 2
+   },
+   "per_min_by_task": {
+    "1": 6.03,
+    "6": 10.53
+   },
+   "first_grasp": 4,
+   "offset_cm": [
+    0.6,
+    1.25
+   ],
+   "failures": {},
+   "decisions": 108,
+   "steps": {
+    "2": 1.0
+   },
+   "on_plate_10s_later": [
+    0,
+    0
+   ]
+  },
+  "TV | s0": {
+   "n": 4,
+   "ok": 4,
+   "robot_s": 73.35,
+   "per_min": 3.2719836400817996,
+   "time_when_solved": 18.3375,
+   "ok_by_task": {
+    "1": 2,
+    "6": 2
+   },
+   "per_min_by_task": {
+    "1": 3.35,
+    "6": 3.2
+   },
+   "first_grasp": 4,
+   "offset_cm": [
+    1.29,
+    1.55
+   ],
+   "failures": {},
+   "decisions": 45,
+   "steps": {
+    "24": 0.8667,
+    "25": 0.1333
+   },
+   "on_plate_10s_later": [
+    0,
+    0
+   ]
+  },
+  "TV0 | s0": {
+   "n": 4,
+   "ok": 3,
+   "robot_s": 84.19999999999999,
+   "per_min": 2.1377672209026133,
+   "time_when_solved": 8.066666666666668,
+   "ok_by_task": {
+    "1": 1,
+    "6": 2
+   },
+   "per_min_by_task": {
+    "1": 0.91,
+    "6": 6.61
+   },
+   "first_grasp": 4,
+   "offset_cm": [
+    1.09,
+    1.67
+   ],
+   "failures": {
+    "released on the plate, did not stay 3 s": 1
+   },
+   "decisions": 157,
+   "steps": {
+    "0": 1.0
+   },
+   "on_plate_10s_later": [
+    0,
+    0
+   ]
+  },
+  "TV7 | s0": {
+   "n": 4,
+   "ok": 3,
+   "robot_s": 117.35000000000001,
+   "per_min": 1.5338730293992329,
+   "time_when_solved": 19.116666666666667,
+   "ok_by_task": {
+    "1": 1,
+    "6": 2
+   },
+   "per_min_by_task": {
+    "1": 0.67,
+    "6": 4.38
+   },
+   "first_grasp": 4,
+   "offset_cm": [
+    1.2,
+    2.33
+   ],
+   "failures": {
+    "released on the plate, did not stay 3 s": 1
+   },
+   "decisions": 134,
+   "steps": {
+    "7": 1.0
+   },
+   "on_plate_10s_later": [
+    0,
+    0
+   ]
+  },
+  "TVX | s0": {
+   "n": 4,
+   "ok": 4,
+   "robot_s": 72.3,
+   "per_min": 3.319502074688797,
+   "time_when_solved": 18.075,
+   "ok_by_task": {
+    "1": 2,
+    "6": 2
+   },
+   "per_min_by_task": {
+    "1": 3.31,
+    "6": 3.33
+   },
+   "first_grasp": 4,
+   "offset_cm": [
+    1.97,
+    2.37
+   ],
+   "failures": {},
+   "decisions": 44,
+   "steps": {
+    "24": 0.7727,
+    "25": 0.1818,
+    "29": 0.0455
+   },
+   "on_plate_10s_later": [
+    0,
+    0
+   ]
+  },
+  "PI0 | s0": {
+   "n": 4,
+   "ok": 4,
+   "robot_s": 23.85,
+   "per_min": 10.062893081761006,
+   "time_when_solved": 5.9625,
+   "ok_by_task": {
+    "1": 2,
+    "6": 2
+   },
+   "per_min_by_task": {
+    "1": 9.8,
+    "6": 10.34
+   },
+   "first_grasp": 4,
+   "offset_cm": [
+    1.36,
+    2.29
+   ],
+   "failures": {},
+   "decisions": 89,
+   "steps": {
+    "3": 1.0
+   },
+   "on_plate_10s_later": [
+    0,
+    0
+   ]
+  }
+ },
+ "decision_ms": {
+  "OURS | mov": {
+   "dec_ms": [
+    44.5,
+    61.4,
+    346.0
+   ]
+  },
+  "OURS | s0": {
+   "dec_ms": [
+    37.5,
+    47.4,
+    298.9
+   ]
+  },
+  "TV | mov": {
+   "dec_ms": [
+    66.0,
+    99.3,
+    986.9
+   ],
+   "rtt_ms": [
+    70.2,
+    152.3,
+    991.2
+   ],
+   "gap_ms": [
+    1298.1,
+    1491.9,
+    2169.9
+   ]
+  },
+  "TV | s0": {
+   "dec_ms": [
+    64.5,
+    86.6,
+    101.3
+   ],
+   "rtt_ms": [
+    71.5,
+    131.9,
+    397.6
+   ],
+   "gap_ms": [
+    1311.3,
+    1516.6,
+    1540.0
+   ]
+  },
+  "PI0 | mov": {
+   "dec_ms": [
+    151.5,
+    208.0,
+    378.0
+   ],
+   "rtt_ms": [
+    155.8,
+    268.7,
+    425.6
+   ],
+   "gap_ms": [
+    412.1,
+    547.9,
+    728.7
+   ]
+  },
+  "PI0 | s0": {
+   "dec_ms": [
+    161.7,
+    194.7,
+    402.5
+   ],
+   "rtt_ms": [
+    168.8,
+    256.4,
+    548.6
+   ],
+   "gap_ms": [
+    448.8,
+    565.9,
+    943.3
+   ]
+  }
+ },
+ "pairing": {
+  "units": 8,
+  "start_differs": 0,
+  "path_differs": 0
+ },
+ "board_logs": null,
+ "bootstrap": {
+  "n": 20000,
+  "seed": 20261218
+ },
+ "panel": {
+  "mov": {
+   "1": [
+    40,
+    41
+   ],
+   "6": [
+    40,
+    41
+   ]
+  },
+  "s0": {
+   "1": [
+    40,
+    41
+   ],
+   "6": [
+    40,
+    41
+   ]
+  }
+ }
+}

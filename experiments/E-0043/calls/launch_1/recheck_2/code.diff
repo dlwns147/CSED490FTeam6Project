@@ -1,0 +1,364 @@
+diff -ru -x __pycache__ experiments/E-0043/calls/launch_1/experiments/E-0043/code/analyze.py experiments/E-0043/code/analyze.py
+--- experiments/E-0043/calls/launch_1/experiments/E-0043/code/analyze.py	2026-12-18 23:01:00.291974240 +0900
++++ experiments/E-0043/code/analyze.py	2026-12-18 23:48:26.416761550 +0900
+@@ -5,7 +5,7 @@
+ # Rule on the moving units (ordered verdict per panel): LOSS if upper(T ratio) < 1 or upper(Y difference) < 0; else WIN if lower(T ratio) > 1 and lower(Y difference) > -10 pp; else OPEN. Applied to the full moving panel and again with task 5 left out. SIM-LOSS if the full panel gives LOSS; SIM-WIN only if BOTH panels give WIN; everything else OPEN (a LOSS only without task 5 is OPEN).
+ # No sentence attributes the lead to decision time: the report prints T(TV0)/T(TV) and T(OURS)/T(TV0) with their intervals (moving) and nothing more.
+ # The verdict of record: results/<name>/stage.json + the rule rows (rule_win, rule_loss; unit "rule") in per_unit.jsonl, read by scripts/score.py.
+-import sys, os, re, json, glob, argparse, zlib, numpy as np
++import sys, os, re, json, hashlib, glob, argparse, zlib, numpy as np
+ H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); from first_grasp import first_grasp
+ CAP, DT, M, LOO = 1200, 0.05, 0.10, 5; DFN = dict(rel='tv_pi_ms_rel.json', bc='tv_pi_ms.json'); ARMS = ('OURS', 'TV', 'TV0', 'TV7', 'TVX', 'PI0'); BOARD = ('OURS', 'TV'); SEED, BOOT = 20261218, 20000
+ 
+@@ -41,7 +41,7 @@
+     return dict(ratio=float(div(rate(X['ok'].sum(), X['s'].sum()), rate(Y['ok'].sum(), Y['s'].sum()))), ratio_ci=b.ci(r), diff=float((X['ok'] - Y['ok']).mean()), diff_ci=b.ci(d)), r
+ 
+ def load(res, want_units, K, dry):
+-    q, dec = {}, []; ot = {'rel': 'bc', 'bc': 'rel'}[K['board_checkpoint']]
++    q, dec = {}, []; RT = {}; ot = {'rel': 'bc', 'bc': 'rel'}[K['board_checkpoint']]
+     for f in sorted(glob.glob(res + '/*.json')):
+         m = re.match(r'(OURS|TV|TV0|TV7|TVX|PI0)_(mov|s0)_t(\d+)_i(\d+)\.json$', os.path.basename(f))
+         if not m: continue
+@@ -49,6 +49,7 @@
+         assert (g['arm'], g['cond'], g['task'], g['init0']) == (a, c, t, lo) and g['stay'] == 3 and g['stage'] == 1 and g['m1'] == 1 and g['v'] == (10 if c == 'mov' else 0), ('settings', f)
+         assert g['seed'] == K['seed_base'] + 100 * t + lo, ('seed', f); sim = K['stage'] == 'S'; assert g['policy'] == ('sp' if sim else 'pi') * (a == 'OURS') + 'remote' * (a != 'OURS') and g['pace'] == int(a in BOARD and not sim), ('policy / pace', f); assert not sim or a != 'OURS' or (g['ckpt'] == 't2_ours_para_t.pt' and d['e40_noise'] == '1'), ('head', f)
+         want = dict(TV=f"{K['board_checkpoint']}@{'gpu' if sim else 'pi'}", TV0=f"{K['board_checkpoint']}@gpu", TV7=f"{K['board_checkpoint']}@gpu", TVX=f'{ot}@gpu').get(a); assert want is None or g['rck'] == want, ('checkpoint', f)
++        if sim: RT[os.path.basename(f)] = runtime_of(d.get('runtime'), a, f)
+         for r in d['rows']:
+             k = (c, a, t, lo + r['ep']); assert k not in q, ('double unit', k); acc = r['stay']['acc'].get('3'); ok = bool(r['ok']) and acc is not None and acc[0] <= CAP; p = [x for x in P if x['ep'] == r['ep']]; arr = r['m']['arr']; steps = [b_ - a_ for a_, b_ in arr]
+             if sim:
+@@ -64,11 +65,30 @@
+             L = np.array(r['st'], float); ix = {n: i for i, n in enumerate(r['st_cols'])}; off = None
+             if ok: z = L[acc[0] - 1]; off = 100 * float(np.hypot(z[ix['bx']] - z[ix['px']], z[ix['by']] - z[ix['py']]))
+             fg = first_grasp(r); su = r['m']['suc']; kind = None if ok else 'bowl never lifted' if not su['lifted'] else 'lifted, never released on the plate' if not r['stay']['rel'] else 'released on the plate, did not stay 3 s'
+-            q[k] = dict(ok=int(ok), s=(acc[0] if ok else CAP) * DT, win_s=(acc[1] - acc[0] + 1) * DT if ok else 0.0, fg=int(fg['ok']), fg_kind=fg['kind'], off_cm=off, fail=kind, steps=list(map(int, steps)), n_dec=len(steps), rng=r['m']['rng'], bowl0=[round(float(v), 4) for v in L[0][[ix['bx'], ix['by']]]], plate=L[:, ix['cmd_off']], file=os.path.basename(f)[:-5] + f"_e{r['ep']}")
++            q[k] = dict(rt=RT.get(os.path.basename(f)), inp=dict(rck=g.get('rck') or None, dd_file=os.path.basename(g['dd_file']) if g.get('dd_file') else None, seed=g['seed']), ok=int(ok), s=(acc[0] if ok else CAP) * DT, win_s=(acc[1] - acc[0] + 1) * DT if ok else 0.0, fg=int(fg['ok']), fg_kind=fg['kind'], off_cm=off, fail=kind, steps=list(map(int, steps)), n_dec=len(steps), rng=r['m']['rng'], bowl0=[round(float(v), 4) for v in L[0][[ix['bx'], ix['by']]]], plate=L[:, ix['cmd_off']], file=os.path.basename(f)[:-5] + f"_e{r['ep']}")
+     W = {(c, a, t, i) for a in ARMS for t, u in want_units.items() for c in ('mov', 's0') for i in (u['dry'] if dry else u[c])}; miss, extra = sorted(W - set(q)), sorted(set(q) - W)
+     if miss or extra: sys.exit(f'INCOMPLETE PANEL: no verdict. {len(miss)} missing units {miss[:5]}, {len(extra)} unexpected units {extra[:5]}')
++    if RT: runtime_check(RT)
+     return q, dec
+ 
++def runtime_of(x, arm, f):
++    """The identity the policy runtime itself logged (rtid.py): refuse a file whose device is missing or not one CUDA device, or without GPU name, UUID and checkpoint sha256."""
++    why = None if isinstance(x, dict) else 'no runtime record'
++    if why is None:
++        if not x.get('devices') or len(x['devices']) != 1 or not str(x['devices'][0]).startswith('cuda'): why = f"device of the loaded model is {x.get('devices')}, not one GPU"
++        elif not x.get('gpu_name') or not x.get('gpu_uuid') or not x.get('ckpt_sha256'): why = 'GPU name, UUID or checkpoint sha256 missing'
++    if why: sys.exit(f'RUNTIME IDENTITY: no verdict. arm {arm}, {os.path.basename(f)}: {why}')
++    return {k: x.get(k) for k in ('device', 'gpu_name', 'gpu_uuid', 'gpu_uuid_nvml', 'ckpt_sha256', 'dtype', 'stored_bytes', 'server')}
++
++def runtime_check(RT):
++    """One GPU model name over all arms (the registered 'one GPU type'); one checkpoint sha256 per arm."""
++    names = sorted({x['gpu_name'] for x in RT.values()})
++    if len(names) != 1: sys.exit(f'RUNTIME IDENTITY: no verdict. GPU names differ between files: {names}')
++    sh = {}
++    for f, x in RT.items(): sh.setdefault(re.match(r'(\w+?)_(mov|s0)_', f)[1], set()).add(x['ckpt_sha256'])
++    bad = {a: sorted(v) for a, v in sh.items() if len(v) != 1}
++    if bad: sys.exit(f'RUNTIME IDENTITY: no verdict. checkpoint sha256 differs within an arm: {bad}')
++
+ def board_match(dec, D):
+     """Every board decision of the episodes against the board's own log lines: same input checksum, same chunk checksum, same time."""
+     L = {}; n = 0
+@@ -89,6 +109,7 @@
+     p = argparse.ArgumentParser(); p.add_argument('res'); p.add_argument('out'); p.add_argument('--units', default=H + '/../results/units.json'); p.add_argument('--config', default=H + '/../results/config.json'); p.add_argument('--delays', default=H + '/../results', help='folder with tv_pi_ms_rel.json (released) and tv_pi_ms.json (BC)'); p.add_argument('--tasks', default=''); p.add_argument('--dry', type=int, default=0); p.add_argument('--boardlogs', default=''); p.add_argument('--cont', default=''); p.add_argument('--boot', type=int, default=BOOT); A = p.parse_args()
+     if os.path.exists(A.res + '/GPU_LOST'): sys.exit('GPU_LOST marker: resume the run first')
+     U = json.load(open(A.units)); K = dict(json.load(open(A.config)), seed_base=U['seed_base']); K['pi_steps'] = {k: {max(1, int(np.ceil(x / 50))) for x in json.load(open(f'{A.delays}/{f}'))['ms']} for k, f in DFN.items()}; T = [int(x) for x in A.tasks.split(',')] if A.tasks else U['tasks']; un = {t: U['units'][str(t)] for t in T}; Q, dec = load(A.res, un, K, A.dry); os.makedirs(A.out, exist_ok=True)
++    sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest(); IDS = {f: sha(f'{A.delays}/{f}') for f in DFN.values()}; INP = dict(units_json_sha256=sha(A.units), config_json_sha256=sha(A.config), delay_files_sha256=IDS, board_checkpoint=K['board_checkpoint'])
+     I = {c: {t: (un[t]['dry'] if A.dry else un[t][c]) for t in T} for c in ('mov', 's0')}; arr = lambda c, a, f, TT=T: np.array([[float(Q[(c, a, t, i)][f]) for i in I[c][t]] for t in TT]); cell = lambda c, a, TT=T: dict(ok=arr(c, a, 'ok', TT), s=arr(c, a, 's', TT), sw=arr(c, a, 's', TT) + 3.0 * arr(c, a, 'ok', TT)); nu = lambda: {c: len(I[c][T[0]]) for c in I}
+     B = Boot(len(T), nu(), A.boot); X = {(c, a): cell(c, a) for c in I for a in ARMS}; C = {}; keep = {}
+     for nm, a, b in (('OURS / TV', 'OURS', 'TV'), ('OURS / PI0', 'OURS', 'PI0'), ('OURS / TV0', 'OURS', 'TV0'), ('TV0 / TV', 'TV0', 'TV'), ('OURS / TV7', 'OURS', 'TV7'), ('TV7 / TV', 'TV7', 'TV'), ('OURS / TVX', 'OURS', 'TVX'), ('TV / TVX', 'TV', 'TVX')):
+@@ -118,20 +139,21 @@
+         for t in T:
+             for i in I[c][t]:
+                 z = [Q[(c, a, t, i)] for a in ARMS]; n = min(len(y['plate']) for y in z); pair['units'] += 1; pair['start_differs'] += any(np.abs(np.subtract(y['bowl0'], z[0]['bowl0'])).max() > 1e-3 or y['rng'] != z[0]['rng'] for y in z); pair['path_differs'] += any(np.abs(y['plate'][:n] - z[0]['plate'][:n]).max() > 1e-4 for y in z)
+-    sim = K['stage'] == 'S'; name = f'SIM-{V}' if sim and V != 'OPEN' else V; dev = (lambda a: 'sim') if sim else (lambda a: 'pi5-hailo8l' if a in BOARD else 'gs09-rtx3090')
++    sim = K['stage'] == 'S'; RTS = {a: sorted({json.dumps({k: v for k, v in z['rt'].items()}, sort_keys=True) for z in Q.values() if z['file'].startswith(a + '_') and z['rt']}) for a in ARMS} if sim else None; name = f'SIM-{V}' if sim and V != 'OPEN' else V; dev = (lambda a: 'sim') if sim else (lambda a: 'pi5-hailo8l' if a in BOARD else 'gs09-rtx3090')
++    xr = C['OURS / TVX | mov']['ratio_ci']; claim = dict(rule='SIM-WIN and the OURS/TVX ratio interval (moving) reaches 1', ours_over_tvx_ci=xr, tvx_interval_reaches_1=bool(xr[0] <= 1), claim_scope=('released checkpoint only' if xr[0] <= 1 else 'released checkpoint and TurboVLA-BC') if name.endswith('WIN') else 'no claim (verdict is not a WIN)')
+     S = dict(stage=K['stage'], verdict=name, rule_win=int(V == 'WIN'), rule_loss=int(V == 'LOSS'), without_task5=l5 and dict(l5, win_condition=loo_v[str(LOO)] == 'WIN', verdict_alone=loo_v[str(LOO)]), all_tasks_win_condition=V_full == 'WIN', panel_verdicts=dict(full=V_full, without_task5=loo_v.get(str(LOO))), ratios_moving={k: dict(ratio=C[k + ' | mov']['ratio'], ci=C[k + ' | mov']['ratio_ci']) for k in ('TV0 / TV', 'OURS / TV0')}, board_checkpoint=K['board_checkpoint'], contrasts=C, leave_one_task_out={t: dict(x, verdict=loo_v[t]) for t, x in loo.items()},
+-             secondary=sec, cells=cells, decision_ms=ms, pairing=pair, board_logs=board_match(dec, A.boardlogs) if A.boardlogs and not sim else None, bootstrap=dict(n=A.boot, seed=SEED), panel={c: {str(t): I[c][t] for t in T} for c in I})
++             secondary=sec, claim=claim, inputs=INP, runtime={a: [json.loads(z) for z in v] for a, v in RTS.items()} if sim else None, cells=cells, decision_ms=ms, pairing=pair, board_logs=board_match(dec, A.boardlogs) if A.boardlogs and not sim else None, bootstrap=dict(n=A.boot, seed=SEED), panel={c: {str(t): I[c][t] for t in T} for c in I})
+     json.dump(S, open(A.out + '/stage.json', 'w'), indent=1)
+     with open(A.out + '/per_unit.jsonl', 'w') as fb:
+         wr = lambda **k: fb.write(json.dumps(k) + '\n')
+         for mt in ('rule_win', 'rule_loss'):
+-            for g, v in (('OURS', S[mt]), ('TV', 0)): wr(ran_on=dev('OURS'), metric=mt, group=g, unit='rule', value=v)
++            for g, v in (('OURS', S[mt]), ('TV', 0)): wr(ran_on=dev('OURS'), runtime=RTS and {x: json.loads(RTS[x][0]) for x in ('OURS', 'TV')}, metric=mt, group=g, unit='rule', value=v)
+         for (c, a, t, i), v in sorted(Q.items()):
+-            for mt, x in (('success_60s', v['ok']), ('episode_s', v['s']), ('first_grasp', v['fg'])): wr(ran_on=dev(a), metric=mt, group=f'{a}|{c}', unit=f't{t}_i{i}', value=x, by=dict(task=str(t), cond=c))
++            for mt, x in (('success_60s', v['ok']), ('episode_s', v['s']), ('first_grasp', v['fg'])): wr(ran_on=dev(a), runtime=v['rt'], inputs=dict(v['inp'], dd_sha256=IDS.get(v['inp']['dd_file'])), metric=mt, group=f'{a}|{c}', unit=f't{t}_i{i}', value=x, by=dict(task=str(t), cond=c))
+     p1 = lambda x: f"{x['ratio']:.2f} [{x['ratio_ci'][0]:.2f}, {x['ratio_ci'][1]:.2f}] | {100*x['diff']:+.1f} [{100*x['diff_ci'][0]:+.1f}, {100*x['diff_ci'][1]:+.1f}]"
+     L = [f"Verdict: **{name}** (moving, OURS against TV, {'in simulation with board-measured delays' if sim else 'both on the same Pi'}, TurboVLA checkpoint {K['board_checkpoint']}). Panel verdicts (LOSS, then WIN, else OPEN): all tasks {V_full}; without task 5 {S['panel_verdicts']['without_task5']}. SIM-WIN needs both WIN; SIM-LOSS needs LOSS on all tasks. Ratios of completions per minute, moving: T(TV0)/T(TV) = {S['ratios_moving']['TV0 / TV']['ratio']:.2f} [{S['ratios_moving']['TV0 / TV']['ci'][0]:.2f}, {S['ratios_moving']['TV0 / TV']['ci'][1]:.2f}], T(OURS)/T(TV0) = {S['ratios_moving']['OURS / TV0']['ratio']:.2f} [{S['ratios_moving']['OURS / TV0']['ci'][0]:.2f}, {S['ratios_moving']['OURS / TV0']['ci'][1]:.2f}].", '', '| contrast | completions per minute, ratio | success difference, pp |', '|---|---|---|'] + [f"| {n.replace(' | ', ', ')} | {p1(x)} |" for n, x in C.items()]
+     L += ['', '| left out (moving) | ratio | success pp | verdict alone |', '|---|---|---|---|'] + [f"| task {t} | {p1(x)} | {loo_v[t]} |" for t, x in loo.items()] + ['', f"Window of 3 s charged to each success: {sec['window_charged']}", f"Ratio moving over ratio at speed 0 (no conclusion drawn): {sec['ratio_of_ratios']}"]
+     L += ['', '| cell | solved | per min | s when solved | first grasp | offset cm, median / p90 | still on the plate 10 s later | solved by task | failures | delay steps |', '|' + '---|' * 10] + [f"| {n.replace(' | ', ', ')} | {x['ok']}/{x['n']} | {x['per_min']:.2f} | {x['time_when_solved'] or 0:.1f} | {x['first_grasp']} | {x['offset_cm']} | {x['on_plate_10s_later']} | {list(x['ok_by_task'].values())} | {x['failures']} | {x['steps']} |" for n, x in cells.items()]
+-    L += ['', 'Decision time reported by the policy server, ms (median, p95, max)' + (': GPU servers shared by several clients, NOT the delays used' if sim else ':')] + [f'- {k}: {v}' for k, v in ms.items()] + ['', f'Pairing: {pair}', f"Board logs: {S['board_logs']}"]
++    L += ['', 'Runtime identity read from the policy processes (device, GPU, UUID, checkpoint sha256):'] + ([f"- {a}: {[(z['device'], z['gpu_name'], z['gpu_uuid'], z['ckpt_sha256'][:16]) for z in map(json.loads, v)]}" for a, v in RTS.items()] if sim else ['- stage B: not read']) + ['', 'Decision time reported by the policy server, ms (median, p95, max)' + (': GPU servers shared by several clients, NOT the delays used' if sim else ':')] + [f'- {k}: {v}' for k, v in ms.items()] + ['', f'Pairing: {pair}', f"Claim: {claim['claim_scope']} (OURS / TVX moving ratio interval [{xr[0]:.2f}, {xr[1]:.2f}]; reaches 1: {claim['tvx_interval_reaches_1']})", f"Board logs: {S['board_logs']}"]
+     open(A.out + '/stage.md', 'w').write('\n'.join(L) + '\n'); print('\n'.join(L))
+ if __name__ == '__main__': main()
+Only in experiments/E-0043/code: fixtures.py
+diff -ru -x __pycache__ experiments/E-0043/calls/launch_1/experiments/E-0043/code/make_runner.py experiments/E-0043/code/make_runner.py
+--- experiments/E-0043/calls/launch_1/experiments/E-0043/code/make_runner.py	2026-12-18 23:00:17.233751449 +0900
++++ experiments/E-0043/code/make_runner.py	2026-12-18 23:47:31.113191851 +0900
+@@ -36,5 +36,11 @@
+         P.prof.append(dict(ep=ep,step=t,dec_ms=1e3*(time.time()-_t),raw_crc=zlib.crc32(_b(o1)),prev_crc=zlib.crc32(_b(o0)),st_crc=zlib.crc32(o1['observation.state'][0].numpy().tobytes()+o0['observation.state'][0].numpy().tobytes()),chunk_crc=zlib.crc32(np.asarray(r_,np.float32).tobytes()),where='gpu')); return r_
+     P.plan=_pl1
+ """)
++# p3 (launch_1 issue 5): runtime identity of the policy, read from the loaded modules (rtid.py); logging only
++rep("        if A.npu:\n            from npu_client import NPU; s.npu=NPU(n=49*64*4)", """        from rtid import identity; s.rt=dict(identity([s.p,s.m,s.P,s.mu]+s.extra,[f"{S}/ckpt/{A.ckpt or 'sp_RN50_flow_s0.pt'}"]+([f'{S}/feat/{fe}_pca.npz'] if fe!='pi05' else [])),server='rt_eval_e43.py (in process)',dtype=str(next(s.p.parameters()).dtype),stored_bytes=sum(t.numel()*t.element_size() for t in s.p.state_dict().values()))  # runtime identity (E-0043 p3): read from the loaded modules, logging only
++        if A.npu:
++            from npu_client import NPU; s.npu=NPU(n=49*64*4)""")
++rep("s.ep=ep; s.n=0; assert not A.rck", "s.ep=ep; s.n=0; s.rt=_i.get('rt', getattr(s,'rt',None)); assert not A.rck")
++rep("json.dump(dict(e40_noise=os.environ.get('E40_NOISE'),", "json.dump(dict(runtime=getattr(P,'rt',None),e40_noise=os.environ.get('E40_NOISE'),")
+ i = src.index('\nimport '); src = src[:i] + '\nimport zlib' + src[i:]
+ open('rt_eval_e43.py', 'w').write(src); print('ok')
+diff -ru -x __pycache__ experiments/E-0043/calls/launch_1/experiments/E-0043/code/rt_eval_e43.py experiments/E-0043/code/rt_eval_e43.py
+--- experiments/E-0043/calls/launch_1/experiments/E-0043/code/rt_eval_e43.py	2026-12-18 23:00:17.247751847 +0900
++++ experiments/E-0043/code/rt_eval_e43.py	2026-12-18 23:42:21.969417352 +0900
+@@ -200,6 +200,7 @@
+             if hasattr(s.p,'xy'): p2.xy=s.p.xy.clone()
+             p2.load_state_dict(C2['sd']); p2.to(dev); s.extra.append(p2)
+         Pz=np.load(f'{S}/feat/{fe}_pca.npz') if fe!='pi05' else dict(P=np.eye(64,dtype=np.float32),mu=np.zeros(64,dtype=np.float32)); s.P=torch.tensor(Pz['P'],device=dev); s.mu=torch.tensor(Pz['mu'],device=dev); s.sm,s.ss,s.amin,s.amax=[torch.tensor(C[k]) for k in ['smean','sstd','amin','amax']]
++        from rtid import identity; s.rt=dict(identity([s.p,s.m,s.P,s.mu]+s.extra,[f"{S}/ckpt/{A.ckpt or 'sp_RN50_flow_s0.pt'}"]+([f'{S}/feat/{fe}_pca.npz'] if fe!='pi05' else [])),server='rt_eval_e43.py (in process)',dtype=str(next(s.p.parameters()).dtype),stored_bytes=sum(t.numel()*t.element_size() for t in s.p.state_dict().values()))  # runtime identity (E-0043 p3): read from the loaded modules, logging only
+         if A.npu:
+             from npu_client import NPU; s.npu=NPU(n=49*64*4); s.Mp=np.load(f'{S}/sp_npu_map.npz') if fe=='rn50sp' else None  # x4d: chip already outputs the final 64 channels
+     def feat(s,o):
+@@ -378,7 +379,7 @@
+             b+=d
+         return bytes(b)
+     def plan(s,o1,o0,f=None,pre_a=None,ref=None):
+-        if s.ep!=ep: _i=s._io(dict(reset=True,task=desc)); s.ep=ep; s.n=0; assert not A.rck or (_i.get('ck'),_i.get('where'))==tuple(A.rck.split('@')),('wrong TurboVLA server',_i)
++        if s.ep!=ep: _i=s._io(dict(reset=True,task=desc)); s.ep=ep; s.n=0; s.rt=_i.get('rt', getattr(s,'rt',None)); assert not A.rck or (_i.get('ck'),_i.get('where'))==tuple(A.rck.split('@')),('wrong TurboVLA server',_i)
+         # --lab_camfx 1 (non-privileged teacher control, 2026-11-24): the labelling teacher sees the same camera-degraded frames as the student
+         fx_=(lambda x:camfx(x.float())) if (getattr(s,'fx',False)) else (lambda x:x)
+         img={k:(fx_(o1[k])[0].permute(1,2,0).numpy()*255).round().clip(0,255).astype(np.uint8) for k in ('observation.images.image','observation.images.image2')}
+@@ -1235,4 +1236,4 @@
+ if os.environ.get('E31_ACTS')=='1' and getattr(P,'acts',None): np.save(A.out.replace('.json','.act.npy'),np.stack(P.acts))
+ import subprocess as _sp; _gc=_sp.run(['bash',os.path.join(os.path.dirname(os.path.abspath(__file__)),'gpu_ok.sh'),os.environ.get('E38_GL','0')]).returncode  # E-0038: no output if the GPU is gone (episodes after the loss are not failures)
+ if _gc: print('GPU_LOST: output not written',flush=True); os._exit(75)
+-_fo=open(A.out+'.tmp','w'); json.dump(dict(e40_noise=os.environ.get('E40_NOISE'),prof=PROF,prof_dec=getattr(P,'prof',None),args=vars(A),desc=desc,pi_ms=getattr(P,'ms',None),rows=rows,rate=float(np.mean([r['ok'] for r in rows]))),_fo); _fo.close(); os.replace(A.out+'.tmp',A.out); print('RATE',np.mean([r['ok'] for r in rows]))
++_fo=open(A.out+'.tmp','w'); json.dump(dict(runtime=getattr(P,'rt',None),e40_noise=os.environ.get('E40_NOISE'),prof=PROF,prof_dec=getattr(P,'prof',None),args=vars(A),desc=desc,pi_ms=getattr(P,'ms',None),rows=rows,rate=float(np.mean([r['ok'] for r in rows]))),_fo); _fo.close(); os.replace(A.out+'.tmp',A.out); print('RATE',np.mean([r['ok'] for r in rows]))
+Only in experiments/E-0043/code: rtid.py
+diff -ru -x __pycache__ experiments/E-0043/calls/launch_1/experiments/E-0043/code/serve_pi05_43.py experiments/E-0043/code/serve_pi05_43.py
+--- experiments/E-0043/calls/launch_1/experiments/E-0043/code/serve_pi05_43.py	2026-12-18 22:03:51.516423744 +0900
++++ experiments/E-0043/code/serve_pi05_43.py	2026-12-18 23:42:21.974417494 +0900
+@@ -4,7 +4,7 @@
+ #   PYTHONPATH=/SSD/dl_imp_vla/baselines/pi05_site python serve_pi05.py PORT cuda:N
+ # Each request: the env-processed observation as RemoteP sends it (two uint8 256x256 cameras, 8-D state, task text) -> the full
+ # 50-step action chunk in environment units (LeRobot pre / post processors from the checkpoint, as SmolP does in-process).
+-import sys,socket,struct,pickle,time,numpy as np,torch
++import os,sys,socket,struct,pickle,time,numpy as np,torch
+ from lerobot.policies.pi05.modeling_pi05 import PI05Policy
+ from lerobot.policies.factory import make_pre_post_processors
+ CK='/SSD/huggingface/lerobot/pi05_libero_finetuned'; PORT=int(sys.argv[1]); DEV=sys.argv[2]
+@@ -20,6 +20,9 @@
+     t=t.float(); B_,T_,C_=t.shape; g=int(T_**0.5); t=torch.nn.functional.adaptive_avg_pool2d(t.reshape(B_,g,g,C_).permute(0,3,1,2),7).flatten(2).transpose(1,2)
+     return ((t-_MU)@_PP).cpu().numpy()   # (B, 49, 64)
+ sys.path.insert(0,'/NAS/SJ/POSTECH/dl_imp/project/baselines'); from pi05_vel import teacher_vel,action_norm
++from rtid import identity, sha256
++import os,glob
++RT=dict(identity([pol],sorted(glob.glob(CK+'/*.safetensors'))),server='serve_pi05_43.py',dtype=str(next(pol.parameters()).dtype),stored_bytes=sum(t.numel()*t.element_size() for t in pol.state_dict().values()),config_sha256=sha256(CK+'/config.json'))  # identity of the loaded model, read once
+ print('params',sum(p.numel() for p in pol.parameters()),'chunk',pol.config.chunk_size,flush=True)
+ def rd(c,n):
+     b=bytearray()
+@@ -37,7 +40,7 @@
+         h=W_ or rd(c,4)
+         if h is None: c.close(); CONNS.remove(c); continue
+         m=W_.pop() if c is None else pickle.loads(rd(c,struct.unpack('!I',h)[0]))
+-        if m.get('reset'): pol.reset(); out=dict(ok=True)
++        if m.get('reset'): pol.reset(); out=dict(ok=True,rt=RT)
+         elif m.get('feat'): out=dict(feat=pi05_feat(np.stack([m['images']['observation.images.image'],m['images']['observation.images.image2']])))
+         # P-V2 (2026-11-26): velocity-level teacher queries (pi05_vel.py) and the action normalisation that defines their space
+         elif m.get('vel'): t0=time.perf_counter(); out=teacher_vel(pol,pre,post,m,DEV); out['ms']=1e3*(time.perf_counter()-t0)
+diff -ru -x __pycache__ experiments/E-0043/calls/launch_1/experiments/E-0043/code/serve_tv43.py experiments/E-0043/code/serve_tv43.py
+--- experiments/E-0043/calls/launch_1/experiments/E-0043/code/serve_tv43.py	2026-12-18 22:03:51.516423744 +0900
++++ experiments/E-0043/code/serve_tv43.py	2026-12-18 23:42:04.578923751 +0900
+@@ -2,6 +2,7 @@
+ # Protocol of baselines/serve_turbovla2.py (pickle). Usage: serve_tv43.py rel|bc PORT cuda:G   (import Model for the parity test)
+ import sys, os, socket, struct, pickle, time, numpy as np, torch
+ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, '/SSD/dl_imp_vla/baselines/turbovla'); from tv_io import IO
++from rtid import identity
+ A = '/SSD/dl_imp_vla/work/E-0043/tv'; S = '/SSD/dl_imp_vla'
+ class Model:
+     def __init__(s, ck, dev):
+@@ -10,6 +11,7 @@
+                                                                    device='cpu', precision='fp32', verbose=False, stats_path=S + '/baselines/turbovla/experiments/libero/configs/libero_all4_stats.json', stats_key='libero_all4_no_noops')
+         if ck == 'bc': w = torch.load(A + '/bc_weights.pt', map_location='cpu'); r = p.model.load_state_dict(w, strict=False); assert not r.unexpected_keys and all(k.startswith('text_encoder') or k.split('backbone.')[-1] in ('embeddings.mask_token', 'norm.weight', 'norm.bias') for k in r.missing_keys), r
+         s.m = p.model.float().to(dev).eval(); s.m.vision_encoder.set_compute_precision('fp32'); torch.backends.mha.set_fastpath_enabled(False)
++        s.rt = dict(identity([s.m], ['/SSD/huggingface/H-EmbodVis/TurboVLA/checkpoints/libero/turbovla_libero.pth'] + ([A + '/bc_weights.pt'] if ck == 'bc' else [])), arm_ck=ck, server='serve_tv43.py', dtype=str(next(s.m.parameters()).dtype), stored_bytes=sum(t.numel() * t.element_size() for t in s.m.state_dict().values()))  # read from the loaded model, once
+     def raw(s, pix, st, tt, kpm, sam):
+         with torch.inference_mode():
+             f = lambda x: torch.as_tensor(np.ascontiguousarray(x)).to(s.dev); v = s.m.encode_vision(f(pix)); v, t = s.m.vision_language_interaction(visual_tokens=v, text_tokens=f(tt), text_key_padding_mask=f(kpm), text_self_attention_masks=f(sam))
+@@ -32,7 +34,7 @@
+             h = rd(c, 4)
+             if h is None: c.close(); return
+             m = pickle.loads(rd(c, struct.unpack('!I', h)[0]))
+-            if m.get('reset'): out = dict(ok=True, ck=sys.argv[1], where='gpu')
++            if m.get('reset'): out = dict(ok=True, ck=sys.argv[1], where='gpu', rt=M.rt)
+             else:
+                 im = m['images']
+                 with LOCK: t0 = time.perf_counter(); ch = M.act(im['observation.images.image'], im['observation.images.image2'], m['state'], m['task']); out = dict(chunk=ch, ms=1e3 * (time.perf_counter() - t0), ck=sys.argv[1], where='gpu')
+diff -ru -x __pycache__ experiments/E-0043/calls/launch_1/experiments/E-0043/code/smoke.sh experiments/E-0043/code/smoke.sh
+--- experiments/E-0043/calls/launch_1/experiments/E-0043/code/smoke.sh	2026-12-18 23:07:06.682379179 +0900
++++ experiments/E-0043/code/smoke.sh	2026-12-18 23:58:53.291540626 +0900
+@@ -1,9 +1,11 @@
+ #!/bin/bash
+-# E-0043 stage S smoke (p2), run from the project root in dlimp:  bash experiments/E-0043/code/smoke.sh
+-# preflight -> dry4 (launch.sh dry4 --dry 1 --tasks 1,6: all 6 arms, 3 GPUs) -> finalize -> score.py -> results/smoke/{per_unit.jsonl,metrics.json,smoke.md,manifest.md} (code/smoke_report.py)
+-E=experiments/E-0043; S=$E/results/smoke; W=/SSD/dl_imp_vla/work/E-0043/out; N=dry4; PY=/SSD/dl_imp_vla/env/bin/python; mkdir -p $S; exec > >(tee $S/smoke.out) 2>&1
++# E-0043 stage S smoke (p3; p2 wrote the first version), run from the project root in dlimp:  bash experiments/E-0043/code/smoke.sh
++# preflight -> dry5 (launch.sh dry5 --dry 1 --tasks 1,6: all 6 arms, 3 GPUs) -> finalize -> trace_check against dry4 (OURS, TV, TV7, TVX must be identical) -> fixtures (finalize.sh + score.py, full-size panels, temporary copy)
++#   -> score.py on a copy with a valid lock -> results/smoke/{per_unit.jsonl,metrics.json,smoke.md,manifest.md,fixtures.*} (code/smoke_report.py)
++E=experiments/E-0043; S=$E/results/smoke; W=/SSD/dl_imp_vla/work/E-0043/out; N=dry5; P=dry4; PY=/SSD/dl_imp_vla/env/bin/python; mkdir -p $S; exec > >(tee $S/smoke.out) 2>&1
+ echo "== preflight"; for f in results/units.json results/ranges.json results/config.json results/tv_pi_ms.json results/tv_pi_ms_rel.json results/tv_board_rel.json results/tv_gpu_check.json; do [ -s $E/$f ] || { echo "MISSING $f"; exit 2; }; done
+ for p in /SSD/dl_imp_vla/work/E-0043/tv/aux_rel.npz /SSD/dl_imp_vla/work/E-0043/tv/aux_bc.npz /SSD/dl_imp_vla/work/E-0043/tv/bc_weights.pt /SSD/dl_imp_vla/q_pi9/turbovla_decision_text.onnx /SSD/huggingface/H-EmbodVis/TurboVLA/checkpoints/libero/turbovla_libero.pth; do [ -s $p ] || { echo "MISSING $p"; exit 2; }; done
++$PY -B -c "import sys;sys.path.insert(0,'$E/code');import torch,rtid;from rtid import identity;print('imports ok: torch',torch.__version__)" || exit 2; [ -d $W/$P ] || { echo "MISSING $W/$P (dry4, reference of the trace check)"; exit 2; }
+ $PY -B -c "import json;a=json.load(open('$E/results/tv_pi_ms_rel.json'));b=json.load(open('$E/results/tv_pi_ms.json'));print('delay files: rel',len(a['ms']),'decisions, bc',len(b['ms']))" || exit 2
+ for g in 1 2 3; do bash $E/code/gpu_ok.sh $g || { echo "GPU $g not usable"; exit 4; }; done; nvidia-smi --query-gpu=index,memory.used --format=csv,noheader | head -4
+ rm -rf $W/$N $W/$N.* $E/results/$N; (while true; do date +%s; nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader,nounits | sed -n 2,4p; sleep 10; done > $S/gpu_sample.txt 2>&1 & echo $! > $S/sampler.pid)
+@@ -12,5 +14,11 @@
+ grep -q '^EXIT 0' $W/$N.end || { tail -5 $W/$N.log; exit 6; }
+ echo "== finalize"; bash $E/code/finalize.sh $N --dry 1 --tasks 1,6 > $S/finalize.out 2>&1 || { tail -20 $S/finalize.out; exit 3; }; tail -3 $S/finalize.out | cut -c1-200
+ cp $E/results/$N/per_unit.jsonl $S/per_unit.jsonl; cp $E/results/$N/stage.json $S/stage.json; cp $E/results/$N/stage.md $S/stage.md
++echo "== trace check dry5 against dry4"; $PY -B $E/code/trace_check.py $W/$P $W/$N $S/trace_check_dry4_dry5.json dry4 dry5 | cut -c1-300
++$PY -B -c "
++import json,sys;d=json.load(open('$S/trace_check_dry4_dry5.json'))['summary'];bad={a:v for a,v in d.items() if a in ('OURS','TV','TV7','TVX') and v['identical']!=v['episodes']};print('deterministic arms not identical:',bad or 'none');sys.exit(1 if bad else 0)" || { echo "logging changed behaviour: STOP"; exit 8; }
++echo "== fixtures (finalize.sh + score.py on full-size panels, temporary copy)"; $PY -B $E/code/fixtures.py $W/fx > $S/fixtures.out 2>&1; tail -1 $S/fixtures.out; cp $W/fx/fixtures.json $S/fixtures.json; grep -q 'ALL ROWS OK' $S/fixtures.out || { echo "fixture row not as expected"; exit 9; }
++echo "== score.py on a copy (valid lock) with the dry5 rows"; R=$W/scorecopy; rm -rf $R; mkdir -p $R/experiments/E-0043/results $R/experiments/E-0043/code $R/scripts; cp $E/prereg.md $R/experiments/E-0043/; cp $E/code/analyze.py $R/experiments/E-0043/code/; sha256sum < $E/prereg.md | cut -d' ' -f1 > $R/experiments/E-0043/prereg.lock; cp $E/results/$N/per_unit.jsonl $R/experiments/E-0043/results/per_unit.jsonl; cp scripts/score.py $R/scripts/
++A=$PWD; (cd $R && python3 -B scripts/score.py experiments/E-0043 --out $A/$S/score_copy.json --boot 200 > $A/$S/score_copy.out 2>&1; echo "score.py on the copy rc $?"); rm -rf $R
+ echo "== report"; $PY -B $E/code/smoke_report.py $N || exit 7
+ cd $E && python3 -B ../../scripts/score.py . --results results/smoke > results/smoke/score.out 2>&1; echo "score.py rc $?"; tail -25 results/smoke/score.out | cut -c1-220
+diff -ru -x __pycache__ experiments/E-0043/calls/launch_1/experiments/E-0043/code/smoke_report.py experiments/E-0043/code/smoke_report.py
+--- experiments/E-0043/calls/launch_1/experiments/E-0043/code/smoke_report.py	2026-12-18 23:07:06.685379264 +0900
++++ experiments/E-0043/code/smoke_report.py	2026-12-18 23:49:59.728409990 +0900
+@@ -1,4 +1,4 @@
+-# E-0043 p2: writes results/smoke/smoke.md, manifest.md, metrics.json from the dry4 run (called by smoke.sh from the project root). Usage: smoke_report.py NAME
++# E-0043 p3 (p2 wrote the first version): writes results/smoke/smoke.md, manifest.md, metrics.json from the dry4 run (called by smoke.sh from the project root). Usage: smoke_report.py NAME
+ import sys, os, json, glob, hashlib, subprocess, re, numpy as np
+ N = sys.argv[1]; E = 'experiments/E-0043'; R = E + '/results'; S = R + '/smoke'; W = '/SSD/dl_imp_vla/work/E-0043/out'; sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()[:16]
+ code = subprocess.run(f'cd {E} && find code -type f -not -path "*/__pycache__/*" | sort | xargs sha256sum | sha256sum', shell=True, capture_output=True, text=True).stdout.split()[0]
+@@ -15,7 +15,7 @@
+     d = json.load(open(f)); dd.setdefault(d['args']['arm'], set()).add(os.path.basename(d['args']['dd_file']))
+ steps = {a: st['cells'][f'{a} | mov']['steps'] for a in arms}
+ eta = wall * 1200 / eps
+-M = f"""# E-0043 smoke (probe p2, stage S) -- run {N}: `launch.sh {N} --dry 1 --tasks 1,6`, all {len(arms)} arms ({', '.join(arms)}), gs09 GPUs 1-3, then `finalize.sh`
++M = f"""# E-0043 smoke (probe p3, stage S) -- run {N}: `launch.sh {N} --dry 1 --tasks 1,6`, all {len(arms)} arms ({', '.join(arms)}), gs09 GPUs 1-3, then `finalize.sh`
+ code hash (`cd experiments/E-0043 && find code -type f | sort | xargs sha256sum | sha256sum`, without __pycache__): **{code}**
+ Status of this smoke: the numbers below; panel is 4 units x 2 tasks, so {st['verdict']} here shows that the code runs and is NOT evidence.
+ 
+@@ -34,9 +34,9 @@
+ - pairing: {st['pairing']}
+ 
+ ## Sanity / known-answer / decision cases (results/test_analyze_S.txt, code/test_analyze.py, same analyze.py that finalize.sh runs, same rule rows score.py reads)
+-- sanity (arm values known): case `win`, ratio {2.15:.2f} = 28/13 computed by hand, diff +6.7 pp: asserted to 1e-9 in the test.
++- sanity: the 28/13 = 2.15 asserted in test_analyze.py is the speed-zero ratio with the 3 s success window charged (secondary.window_charged), NOT the primary contrast; the primary moving contrast is checked in 'Moving known-answer' below, from raw counts and times.
+ - known-answer contrast: OURS and TV differ by a known amount in each case; ratio and difference equal the independent computation; intervals equal an independent pure-python bootstrap within tolerance.
+-- decision cases (expected = actual, all asserted): WIN, LOSS (success), LOSS (rate), OPEN, win only on task 5 -> OPEN, **review_2 counterexample -> OPEN (full panel WIN, panel without task 5 LOSS: no SIM-WIN)**, full LOSS stays LOSS, both panels WIN -> SIM-WIN; refused: missing job, missing unit, extra unit, wrong delay step, wrong checkpoint, TV step outside its own checkpoint's times, TV with BC's delay file, TVX with the released file.
++- decision cases through analyze.py alone (test_analyze.py; the end-to-end ones through finalize.sh and score.py are in 'End-to-end decision fixtures' below) (expected = actual, all asserted): WIN, LOSS (success), LOSS (rate), OPEN, win only on task 5 -> OPEN, **review_2 counterexample -> OPEN (full panel WIN, panel without task 5 LOSS: no SIM-WIN)**, full LOSS stays LOSS, both panels WIN -> SIM-WIN; refused: missing job, missing unit, extra unit, wrong delay step, wrong checkpoint, TV step outside its own checkpoint's times, TV with BC's delay file, TVX with the released file.
+ - this run: panel verdicts {st['panel_verdicts']}, verdict {st['verdict']}, rule rows rule_win {st['rule_win']} rule_loss {st['rule_loss']}; per_unit.jsonl rows {len(pu)}; `score.py` output: results/smoke/score.out.
+ - T(TV0)/T(TV) {st['ratios_moving']['TV0 / TV']}; T(OURS)/T(TV0) {st['ratios_moving']['OURS / TV0']}
+ 
+@@ -51,7 +51,61 @@
+ | precision / stored bytes | FP32, 4 bytes per value (no quantisation; the budget of this experiment is time, not bytes) | FP32 |
+ Differences between the sim path and the deployed path (named): decision time is injected (draw from the Pi's times), the model runs on a GPU with full FP32 (no autocast); the Pi's text features are the same stored ones; network and queue time are left out for all arms (registered delay rule).
+ """
++
++# ---- p3 additions: runtime identity, reference rows, fixtures, trace check, score on a copy
++FX = json.load(open(S + '/fixtures.json')); TC = json.load(open(S + '/trace_check_dry4_dry5.json')); SC = json.load(open(S + '/score_copy.json')); import sys as _s; _s.path.insert(0, E + '/code'); from rtid import sha256 as _sha
++ARMS_ = ['OURS', 'TV', 'TV0', 'TV7', 'TVX', 'PI0']; rtm = st['runtime']; hub = lambda p: (open(p).read().split('\n')[:2] if os.path.exists(p) else ['no hub metadata', ''])
++def d0(d, a):
++    f = sorted(glob.glob(f'{W}/{d}/{a}_mov_t1_i*.json'))[0]; x = json.load(open(f)); p = x['prof_dec'][0]; return dict(file=os.path.basename(f), desc=x['desc'], raw_crc=p['raw_crc'], chunk_crc=p['chunk_crc'], n_dec=len(x['prof_dec']))
++D5 = {a: d0(N, a) for a in ARMS_}; D4 = {a: d0('dry4', a) for a in ARMS_}; chk = json.load(open(f'{R}/tv_gpu_check.json')); par = json.load(open('experiments/E-0040/results/parity.json')); cb = par['chunk_board_vs_sim']
++tvrev = hub('/SSD/huggingface/H-EmbodVis/TurboVLA/.cache/huggingface/download/checkpoints/libero/turbovla_libero.pth.metadata'); pirev = hub('/SSD/huggingface/lerobot/pi05_libero_finetuned/.cache/huggingface/download/model.safetensors.metadata')
++tok = '/SSD/huggingface/local/paligemma-tokenizer'; toks = {f: _sha(f'{tok}/{f}')[:16] for f in sorted(os.listdir(tok)) if os.path.isfile(f'{tok}/{f}')}
++r0 = lambda a: rtm[a][0]; REF = {
++ 'OURS': dict(rev="checkpoint ckpt/t2_ours_para_t.pt (sha256 in the column); runner code/rt_eval_e43.py, built from E-0041's by code/make_runner.py", tokens=f"2 camera frames (crc32 {D5['OURS']['raw_crc']}) + state; text: CLIP RN50 embedding of the instruction (the policy's own clip_setup)", match=f"sim against board, same head, equal noise: experiments/E-0040/results/parity.json chunk_board_vs_sim {json.dumps(cb)[:300]}; board features are int8 (cosine 0.9986 median); registered difference: board path uses int8 features", timing='2 steps per decision, constant (E-0040: 4,576 of 4,576 board decisions)'),
++ 'TV': dict(rev=f"H-EmbodVis/TurboVLA turbovla_libero.pth, hub commit {tvrev[0]}, hub etag {tvrev[1]}", tokens=f"2 camera frames (crc32 {D5['TV']['raw_crc']}); text features: stored aux_rel.npz (sha256 {_sha('/SSD/dl_imp_vla/work/E-0043/tv/aux_rel.npz')[:16]}), the file the Pi server uses", match=f"official CPU implementation: results/tv_gpu_check.json: chunk difference {chk['io']['chunk_vs_official_cpu']:.1e}, pix / state / action {chk['io']['pix_max_diff']}, {chk['io']['state_max_diff']}, {chk['io']['action_max_diff']}; Pi against GPU server: results/tv_board_rel.json: {pr['decisions']} decisions, largest difference {pr['max_abs_diff']:.2e}", timing='delay drawn per decision from results/tv_pi_ms_rel.json (667 Pi decisions, median 1191.9 ms): 24 or 25 steps'),
++ 'TV0': dict(rev='same checkpoint and server as TV', tokens='same as TV', match='same as TV (only the delay differs)', timing='0 steps, constant'),
++ 'TV7': dict(rev='same checkpoint and server as TV', tokens='same as TV', match='same as TV (only the delay differs)', timing='7 steps, constant (0.34 s, an upper bound for a Hailo deployment)'),
++ 'TVX': dict(rev="TurboVLA-BC: bc_weights.pt (recovered from the ONNX graph; the torch checkpoint is no longer on disk) loaded over the released network; local variant, not a reproduction", tokens=f"2 camera frames (crc32 {D5['TVX']['raw_crc']}); text features: stored aux_bc.npz (sha256 {_sha('/SSD/dl_imp_vla/work/E-0043/tv/aux_bc.npz')[:16]})", match=f"agreement with its exported graph: results/tv_gpu_check.json bc, max difference {chk['bc']['max_abs_diff_normalised']:.1e}; Pi parity results/tv_board_bc.json; no published implementation to match (our own fine-tune): local variant, not a reproduction", timing='delay drawn from results/tv_pi_ms.json (667 Pi decisions of this checkpoint)'),
++ 'PI0': dict(rev=f"lerobot/pi05_libero_finetuned, hub commit {pirev[0]}, hub etag {pirev[1]}; local server code/serve_pi05_43.py (compile reduce-overhead), tokenizer mirror {tok} {toks}", tokens=f"2 camera frames (crc32 {D5['PI0']['raw_crc']}); tokens from the Gemma tokenizer mirror, not the gated google/paligemma-3b-pt-224", match="none on record for this server in this experiment: local variant, not a reproduction", timing='3 steps, constant (120.7 ms median, sd 0.5 ms on an RTX 3090, E-0033; rounded up)')}
++rows_ = ['| arm | loaded revision | input and token identity | precision | total stored bytes (state dict) | loaded checkpoint sha256 | output match against its reference (file) | timing used |', '|---|---|---|---|---|---|---|---|']
++for a in ARMS_:
++    z = r0(a); hit = (z['ckpt_sha256'] in tvrev[1]) if a in ('TV', 'TV0', 'TV7') else (z['ckpt_sha256'] in pirev[1]) if a == 'PI0' else None
++    rows_.append(f"| {a} | {REF[a]['rev']} | {REF[a]['tokens']} | {z['dtype']} | {z['stored_bytes']:,} | {z['ckpt_sha256'][:16]}... ({'equals the hub etag' if hit else 'file hash only' if hit is None else 'DOES NOT equal the hub etag'}) | {REF[a]['match']} | {REF[a]['timing']} |")
++RTX = ['| arm | model device (read from the loaded tensors) | GPU name | GPU UUID (CUDA / nvidia-smi) | loaded checkpoint sha256 | runtime |', '|---|---|---|---|---|---|'] + [f"| {a} | {', '.join(sorted({z['device'] for z in rtm[a]}))} | {rtm[a][0]['gpu_name']} | {'; '.join(sorted({str(z['gpu_uuid']) + ' / ' + str(z.get('gpu_uuid_nvml')) for z in rtm[a]}))} | {rtm[a][0]['ckpt_sha256'][:24]}... | {rtm[a][0]['server']} |" for a in ARMS_]
++same = {a: (D4[a]['chunk_crc'] == D5[a]['chunk_crc'] and D4[a]['raw_crc'] == D5[a]['raw_crc']) for a in ARMS_}
++TCT = '; '.join(f"{a}: {v['identical']}/{v['episodes']} episodes identical (outcome same {v['same_outcome']})" for a, v in sorted(TC['summary'].items()))
++FXR = ['| case | expected verdict | actual verdict | expected score.py | actual score.py | claim flag expected / actual | claim scope | R, Dy | finalize rc, per_unit rows | row ok |', '|---|---|---|---|---|---|---|---|---|---|']
++for c in FX['cases']: FXR.append(f"| {c['case']} | {c['expected_verdict']} | {c['actual_verdict']} | {c['expected_score']} | {c['actual_score']}{' (problems: ' + str(c['score_problems']) + ')' if c.get('score_problems') else ''} | {c['expected_claim_flag']} / {c.get('claim_flag', '-')} | {c.get('claim_scope', '-')} | {c.get('R', '-')}, {c.get('Dy_pp', '-')} pp | {c['finalize_rc']}, {c.get('per_unit_rows', '-')} | {c['ok_row']} |")
++mv = FX['moving_fixture']
++FIX = f"""
++## Runtime identity (read from the policy processes; logged by code/rtid.py, stored in each result file under `runtime`, copied into every per_unit.jsonl row under `runtime`, summarised in stage.json `runtime`)
++{chr(10).join(RTX)}
++analyze.py refuses an arm whose device is missing, is not one CUDA device, or has no GPU name / UUID / checkpoint sha256, a GPU name that differs between arms, and a checkpoint sha256 that differs inside an arm (tests rt_missing, rt_cpu, rt_mixed, rt_name_differs, rt_sha_differs, rt_no_uuid in results/test_analyze_S.txt). `ran_on` of every row is "sim", written only after that check passed (the prereg's `Runs on: sim (GPU)`; score.py compares the string); the device itself is in the row's `runtime`.
++
++## Reference row per arm (launch_1 issue 6)
++{chr(10).join(rows_)}
++Where no reference match exists the row says "local variant, not a reproduction" (PI0, TVX). First decision of task 1 (moving), dry4 against dry5: input crc and chunk crc equal in {sum(same.values())} of {len(same)} arms {same}.
++
++## Dry5 against dry4: logging must not change behaviour (trace_check.py, state traces step by step)
++{TCT}. Gate: OURS, TV, TV7, TVX identical in every episode (the arms p1 found deterministic); TV0 and PI0 are reported (p1: TV0 7 of 8 and PI0 4 of 8 repeat exactly). File: results/smoke/trace_check_dry4_dry5.json.
++
++## End-to-end decision fixtures (launch_1 issue 2)
++Full-size panels (240 result files: 6 arms x 10 tasks x chunks; 150 moving + 50 speed-0 units per arm), temporary copy of the experiment folder with a valid prereg.lock, `finalize.sh full` (the real script; its work-dir line is the only difference: {FX['finalize_sh_diff']}), then `scripts/score.py`; generated by code/fixtures.py, raw: results/smoke/fixtures.json, fixtures.out. No verdict.json was written in the real folder.
++{chr(10).join(FXR)}
++The missing-job case stops inside finalize.sh (analyze.py INCOMPLETE PANEL, rc 3); no per_unit.jsonl exists afterwards, so score.py has nothing to score and no action is authorised. The claim flag is printed for every case; it only matters for SIM-WIN.
++
++## Moving known-answer (launch_1 issue 3): fixture 'SIM-WIN' above, moving panel, OURS against TV
++- by hand from the fixture's raw result files (not through analyze.py): OURS {mv['OURS']['successes']} successes of {mv['OURS']['units']} units in {mv['OURS']['seconds']:.0f} s of episode time (140 x 10 s + 10 x 60 s = 2000 s); TV {mv['TV']['successes']} of {mv['TV']['units']} in {mv['TV']['seconds']:.0f} s (130 x 25 s + 20 x 60 s = 4450 s).
++- R = (140 / 2000 s) / (130 / 4450 s) = {mv['R_by_hand']:.5f} ({mv['R_by_hand_text']}); Dy = (140 - 130) / 150 = {mv['Dy_by_hand_pp']:+.2f} pp.
++- analyzer (stage.json contrasts['OURS / TV | mov']): R = {mv['analyzer_R']}, Dy = {mv['analyzer_Dy_pp']} pp; cells {mv['analyzer_cells']}.
++- 28/13 = 2.15 is a different quantity (speed 0, window charged) and is not used for this contrast.
++
++## score.py on a copy with a valid lock, rows of {N} (dry panel; results/smoke/score_copy.json)
++verdict {SC['verdict']}, problems {SC['problems']}, lock_ok {SC['lock_ok']}, checks {[(c['metric'], c['value'], c['status']) for c in SC['checks']]}. On the real folder (no prereg.lock yet) score.py reports `invalid` with the single problem "prereg.lock missing" (results/smoke/score.out).
++"""
++M += FIX
+ open(S + '/smoke.md', 'w').write(M)
++_L = lambda f, pat: next((f'{f}:{i}' for i, l in enumerate(open(f'{E}/code/{f}').read().split(chr(10)), 1) if pat in l), 'NOT FOUND')
+ MF = f"""# Manifest (E-0043 stage S, code hash {code})
+ Launch: `bash experiments/E-0043/code/launch.sh full` (after the lock; `launch.sh {N} --dry 1 --tasks 1,6` for this smoke), then `bash experiments/E-0043/code/finalize.sh full`. Loaded files: results/config.json, units.json, ranges.json, tv_pi_ms.json, tv_pi_ms_rel.json (all hashed into CODE_REV by launch.sh).
+ Smoke run: `bash experiments/E-0043/code/smoke.sh` (results/smoke/smoke.out).
+@@ -66,5 +120,10 @@
+ | delay of TV / TVX per decision | code/make_runner.py (patched into rt_eval_e43.py: DDF draw with u = DMR.random()) with --dd_file from code/gen_jobs.py `DF(k)`; allowed steps checked in analyze.py `load` ('delay rule', 'delay file') | tv_pi_ms_rel.json (TV), tv_pi_ms.json (TVX) | result files args.dd_file |
+ | TV checkpoint | results/config.json board_checkpoint; gen_jobs.py ARM; analyze.py `load` 'checkpoint' (rck) | -- | args.rck |
+ | units, seeds | code/gen_jobs.py `chunks`, seed = seed_base + 100 task + init0 | results/units.json | analyze.py `load` 'seed' |
++| ratio of ratios, moving over speed 0 (secondary) | code/{_L('analyze.py', 'rr = div(keep')} (`rr`, `sec`), est = R(mov) / R(s0), interval of the same draws | same bootstrap `Boot` | stage.json secondary.ratio_of_ratios {{est, ci}}; stage.md line "Ratio moving over ratio at speed 0" |
++| TVX claim flag: SIM-WIN but the OURS / TVX ratio interval (moving) reaches 1 -> the claim names the released checkpoint only | code/{_L('analyze.py', 'xr = C[')} (`claim`: tvx_interval_reaches_1 = lower(OURS / TVX ratio) <= 1; claim_scope) | contrast 'OURS / TVX \\| mov' of `main` | stage.json claim; stage.md line "Claim:"; fixtures.json cases 'SIM-WIN' (flag false) and 'SIM-WIN, OURS/TVX interval includes 1' (flag true) |
++| runtime identity: device, GPU name and UUID, checkpoint sha256 per arm; GPU name equal over arms | code/rtid.py `identity` called in code/serve_tv43.py (Model.__init__, reply to reset), code/serve_pi05_43.py (RT, reply to reset), code/rt_eval_e43.py SpP.__init__ (in process; patched by make_runner.py); read by code/{_L('analyze.py', 'def runtime_of')} `runtime_of`, {_L('analyze.py', 'def runtime_check')} `runtime_check` | each result file's `runtime` | per_unit.jsonl: every row's `runtime`; stage.json runtime; smoke.md 'Runtime identity' |
++| checkpoint and delay-file identity | analyze.py `main` INP / IDS (sha256 of units.json, config.json, tv_pi_ms_rel.json, tv_pi_ms.json as read by this analysis) and `load` (args.rck, args.dd_file) | result files args | per_unit.jsonl: every row's `inputs` {{rck, dd_file, dd_sha256, seed}} and `runtime.ckpt_sha256`; stage.json inputs |
++| decision table end to end (finalize.sh -> score.py -> verdict) | code/fixtures.py (temporary copy, valid lock, full-size fixtures) | scripts/score.py | results/smoke/fixtures.json, fixtures.out, smoke.md 'End-to-end decision fixtures' |
+ """
+ open(S + '/manifest.md', 'w').write(MF); print('wrote smoke.md, manifest.md, metrics.json; code hash', code)
+diff -ru -x __pycache__ experiments/E-0043/calls/launch_1/experiments/E-0043/code/test_analyze.py experiments/E-0043/code/test_analyze.py
+--- experiments/E-0043/calls/launch_1/experiments/E-0043/code/test_analyze.py	2026-12-18 23:09:05.523754109 +0900
++++ experiments/E-0043/code/test_analyze.py	2026-12-18 23:42:54.251333616 +0900
+@@ -10,6 +10,7 @@
+     m = []
+     for t in range(40): w = [0.] * 43; w[0] = t; w[3] = .9 + (.05 if t >= 34 else 0); w[27] = 1. if t >= 27 else -1.; w[31] = w[32] = float(t >= 30); m.append(w)
+     return dict(ep=ep, ok=ok, dd=[d, d] if arm in (('TV', 'TVX') if SIM else ('OURS', 'TV', 'PI0')) else None, z0=.9, mtr=m, st=st, st_cols=COLS, stay=dict(acc={'3': [k, k + 60]} if ok else {}, rel=[[k, .02, 1.]]), m=dict(arr=arr, rng=[-.05, .1], suc=dict(lifted=True)))
++RUNT = lambda a: dict(device='cuda:1', devices=['cuda:1'], gpu_name='NVIDIA GeForce RTX 3090', gpu_uuid='GPU-0000', ckpt_sha256='sha_' + dict(TV0='TV', TV7='TV').get(a, a), dtype='torch.float32', stored_bytes=4, server='fixture')
+ def make(nm, ok, sec, edit=None, args=()):
+     """ok(cond, arm, task, j) -> solved; sec(cond, arm, task) -> seconds when solved; j = position among the task's units"""
+     D = f'{T}/{nm}'; shutil.rmtree(D, ignore_errors=True); shutil.rmtree(D + '_out', ignore_errors=True); os.makedirs(D)
+@@ -21,7 +22,7 @@
+                     I = [i for i in u if lo <= i <= hi]
+                     if not I: continue
+                     P = []; g = dict(arm=a, cond=c, task=t, init0=lo, stay=3, stage=1, m1=1, v=10. if c == 'mov' else 0., seed=SB + 100 * t + lo, policy=('sp' if SIM else 'pi') if a == 'OURS' else 'remote', ckpt='t2_ours_para_t.pt', dd_file='x/' + dict(TV='tv_pi_ms_rel.json', TVX='tv_pi_ms.json').get(a, ''), pace=int(a in ('OURS', 'TV') and not SIM), dd_mix=0., rck=dict(TV='rel@gpu' if SIM else 'rel@pi', TV0='rel@gpu', TV7='rel@gpu', TVX='bc@gpu').get(a, ''))
+-                    d = dict(args=g, e40_noise='1', prof_dec=P, rows=[row(i - lo, bool(ok(c, a, t, u.index(i))), sec(c, a, t), a, P) for i in I])
++                    d = dict(args=g, runtime=RUNT(a), e40_noise='1', prof_dec=P, rows=[row(i - lo, bool(ok(c, a, t, u.index(i))), sec(c, a, t), a, P) for i in I])
+                     if edit and edit(d, c, a, t, lo): continue
+                     json.dump(d, open(f'{D}/{a}_{c}_t{t}_i{lo}.json', 'w'))
+     r = subprocess.run([sys.executable, C + '/analyze.py', D, D + '_out', '--config', T + '/config.json', '--delays', T, *args], capture_output=True, text=True); return r, json.load(open(D + '_out/stage.json')) if r.returncode == 0 else None
+@@ -85,4 +86,12 @@
+     bad('tv_step_of_bc_file', own, 'delay rule')
+     bad('tv_with_bc_file', lambda d, c, a, t, lo: d['args'].update(dd_file='x/tv_pi_ms.json') if (a, c, t, lo) == ('TV', 'mov', 4, 10) and SIM else None, 'delay file')
+     bad('tvx_with_rel_file', lambda d, c, a, t, lo: d['args'].update(dd_file='x/tv_pi_ms_rel.json') if (a, c, t, lo) == ('TVX', 'mov', 4, 10) and SIM else None, 'delay file')
++# runtime identity (p3): a file without it, a CPU model, a mixed device, a GPU name that differs between arms, a checkpoint that differs within an arm: refused
++if SIM:
++    bad('rt_missing', lambda d, c, a, t, lo: d.pop('runtime') and None if (a, c, t, lo) == ('PI0', 'mov', 4, 10) else None, 'RUNTIME IDENTITY')
++    bad('rt_cpu', lambda d, c, a, t, lo: d['runtime'].update(devices=['cpu'], device='cpu') if (a, c, t, lo) == ('PI0', 'mov', 4, 10) else None, 'RUNTIME IDENTITY')
++    bad('rt_mixed', lambda d, c, a, t, lo: d['runtime'].update(devices=['cuda:1', 'cpu']) if a == 'OURS' else None, 'RUNTIME IDENTITY')
++    bad('rt_name_differs', lambda d, c, a, t, lo: d['runtime'].update(gpu_name='NVIDIA RTX A5000') if a == 'PI0' else None, 'GPU names differ')
++    bad('rt_sha_differs', lambda d, c, a, t, lo: d['runtime'].update(ckpt_sha256='other') if (a, c, t, lo) == ('TV', 'mov', 4, 10) else None, 'checkpoint sha256 differs')
++    bad('rt_no_uuid', lambda d, c, a, t, lo: d['runtime'].update(gpu_uuid=None) if a == 'TV0' else None, 'RUNTIME IDENTITY')
+ print('ALL PASS')

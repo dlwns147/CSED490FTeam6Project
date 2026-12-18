@@ -1,0 +1,32 @@
+[
+ {
+  "task": 0,
+  "init": 40,
+  "states": 120,
+  "states_with_a_difference": 4,
+  "draws": 2400,
+  "draws_different": 4,
+  "max_pixels": 3,
+  "max_levels": 1
+ },
+ {
+  "task": 1,
+  "init": 41,
+  "states": 120,
+  "states_with_a_difference": 10,
+  "draws": 2400,
+  "draws_different": 40,
+  "max_pixels": 3,
+  "max_levels": 1
+ },
+ {
+  "task": 2,
+  "init": 40,
+  "states": 120,
+  "states_with_a_difference": 12,
+  "draws": 2400,
+  "draws_different": 29,
+  "max_pixels": 3,
+  "max_levels": 1
+ }
+]

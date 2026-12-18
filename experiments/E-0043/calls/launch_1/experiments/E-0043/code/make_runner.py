@@ -36,5 +36,11 @@ if A.policy=='sp':  # E-0043: the same per-decision record as the other arms: ch
         P.prof.append(dict(ep=ep,step=t,dec_ms=1e3*(time.time()-_t),raw_crc=zlib.crc32(_b(o1)),prev_crc=zlib.crc32(_b(o0)),st_crc=zlib.crc32(o1['observation.state'][0].numpy().tobytes()+o0['observation.state'][0].numpy().tobytes()),chunk_crc=zlib.crc32(np.asarray(r_,np.float32).tobytes()),where='gpu')); return r_
     P.plan=_pl1
 """)
+# p3 (launch_1 issue 5): runtime identity of the policy, read from the loaded modules (rtid.py); logging only
+rep("        if A.npu:\n            from npu_client import NPU; s.npu=NPU(n=49*64*4)", """        from rtid import identity; s.rt=dict(identity([s.p,s.m,s.P,s.mu]+s.extra,[f"{S}/ckpt/{A.ckpt or 'sp_RN50_flow_s0.pt'}"]+([f'{S}/feat/{fe}_pca.npz'] if fe!='pi05' else [])),server='rt_eval_e43.py (in process)',dtype=str(next(s.p.parameters()).dtype),stored_bytes=sum(t.numel()*t.element_size() for t in s.p.state_dict().values()))  # runtime identity (E-0043 p3): read from the loaded modules, logging only
+        if A.npu:
+            from npu_client import NPU; s.npu=NPU(n=49*64*4)""")
+rep("s.ep=ep; s.n=0; assert not A.rck", "s.ep=ep; s.n=0; s.rt=_i.get('rt', getattr(s,'rt',None)); assert not A.rck")
+rep("json.dump(dict(e40_noise=os.environ.get('E40_NOISE'),", "json.dump(dict(runtime=getattr(P,'rt',None),e40_noise=os.environ.get('E40_NOISE'),")
 i = src.index('\nimport '); src = src[:i] + '\nimport zlib' + src[i:]
 open('rt_eval_e43.py', 'w').write(src); print('ok')

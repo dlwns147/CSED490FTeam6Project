@@ -200,6 +200,7 @@ class SpP:
             if hasattr(s.p,'xy'): p2.xy=s.p.xy.clone()
             p2.load_state_dict(C2['sd']); p2.to(dev); s.extra.append(p2)
         Pz=np.load(f'{S}/feat/{fe}_pca.npz') if fe!='pi05' else dict(P=np.eye(64,dtype=np.float32),mu=np.zeros(64,dtype=np.float32)); s.P=torch.tensor(Pz['P'],device=dev); s.mu=torch.tensor(Pz['mu'],device=dev); s.sm,s.ss,s.amin,s.amax=[torch.tensor(C[k]) for k in ['smean','sstd','amin','amax']]
+        from rtid import identity; s.rt=dict(identity([s.p,s.m,s.P,s.mu]+s.extra,[f"{S}/ckpt/{A.ckpt or 'sp_RN50_flow_s0.pt'}"]+([f'{S}/feat/{fe}_pca.npz'] if fe!='pi05' else [])),server='rt_eval_e43.py (in process)',dtype=str(next(s.p.parameters()).dtype),stored_bytes=sum(t.numel()*t.element_size() for t in s.p.state_dict().values()))  # runtime identity (E-0043 p3): read from the loaded modules, logging only
         if A.npu:
             from npu_client import NPU; s.npu=NPU(n=49*64*4); s.Mp=np.load(f'{S}/sp_npu_map.npz') if fe=='rn50sp' else None  # x4d: chip already outputs the final 64 channels
     def feat(s,o):
@@ -378,7 +379,7 @@ class RemoteP:  # --policy remote: a baseline policy served from its own environ
             b+=d
         return bytes(b)
     def plan(s,o1,o0,f=None,pre_a=None,ref=None):
-        if s.ep!=ep: _i=s._io(dict(reset=True,task=desc)); s.ep=ep; s.n=0; assert not A.rck or (_i.get('ck'),_i.get('where'))==tuple(A.rck.split('@')),('wrong TurboVLA server',_i)
+        if s.ep!=ep: _i=s._io(dict(reset=True,task=desc)); s.ep=ep; s.n=0; s.rt=_i.get('rt', getattr(s,'rt',None)); assert not A.rck or (_i.get('ck'),_i.get('where'))==tuple(A.rck.split('@')),('wrong TurboVLA server',_i)
         # --lab_camfx 1 (non-privileged teacher control, 2026-11-24): the labelling teacher sees the same camera-degraded frames as the student
         fx_=(lambda x:camfx(x.float())) if (getattr(s,'fx',False)) else (lambda x:x)
         img={k:(fx_(o1[k])[0].permute(1,2,0).numpy()*255).round().clip(0,255).astype(np.uint8) for k in ('observation.images.image','observation.images.image2')}
@@ -1235,4 +1236,4 @@ if os.environ.get('E40_DUMP') and getattr(P,'dump',None): np.savez_compressed(os
 if os.environ.get('E31_ACTS')=='1' and getattr(P,'acts',None): np.save(A.out.replace('.json','.act.npy'),np.stack(P.acts))
 import subprocess as _sp; _gc=_sp.run(['bash',os.path.join(os.path.dirname(os.path.abspath(__file__)),'gpu_ok.sh'),os.environ.get('E38_GL','0')]).returncode  # E-0038: no output if the GPU is gone (episodes after the loss are not failures)
 if _gc: print('GPU_LOST: output not written',flush=True); os._exit(75)
-_fo=open(A.out+'.tmp','w'); json.dump(dict(e40_noise=os.environ.get('E40_NOISE'),prof=PROF,prof_dec=getattr(P,'prof',None),args=vars(A),desc=desc,pi_ms=getattr(P,'ms',None),rows=rows,rate=float(np.mean([r['ok'] for r in rows]))),_fo); _fo.close(); os.replace(A.out+'.tmp',A.out); print('RATE',np.mean([r['ok'] for r in rows]))
+_fo=open(A.out+'.tmp','w'); json.dump(dict(runtime=getattr(P,'rt',None),e40_noise=os.environ.get('E40_NOISE'),prof=PROF,prof_dec=getattr(P,'prof',None),args=vars(A),desc=desc,pi_ms=getattr(P,'ms',None),rows=rows,rate=float(np.mean([r['ok'] for r in rows]))),_fo); _fo.close(); os.replace(A.out+'.tmp',A.out); print('RATE',np.mean([r['ok'] for r in rows]))

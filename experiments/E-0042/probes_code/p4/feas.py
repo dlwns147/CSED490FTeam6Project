@@ -13,6 +13,7 @@ for k, i in enumerate(ix):
     rs = rs_of(raw); pic = S.draw(S.t, 'C', None)
     ob = policy.observation({'agentview': pic[CAMS[0]], 'robot0_eye_in_hand': pic[CAMS[1]]}, rs); st = ob['observation.state'][0].numpy()
     ds.append(float(np.abs(st - z['st'][i]).max()))
+    if k in (0, 30): print('DBG', k, 'mine', st.round(4).tolist(), 'stored', z['st'][i].round(4).tolist())
     Fn = (H.feat(ob)[0] * H.C['Is']).half().cpu().numpy(); df.append(float(np.abs(Fn.astype(np.float32) - z['F'][i].astype(np.float32)).max()))
     raw, term = S.step(z['act'][i])
     if term: print('terminated at', k); break

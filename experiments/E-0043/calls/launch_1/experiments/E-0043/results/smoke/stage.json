@@ -18,9 +18,9 @@
    ]
   },
   "OURS / TV0": {
-   "ratio": 3.652448657187994,
+   "ratio": 3.6466876971608837,
    "ci": [
-    0.9365079365079365,
+    0.9394904458598726,
     28.18079096045198
    ]
   }
@@ -28,10 +28,10 @@
  "board_checkpoint": "rel",
  "contrasts": {
   "OURS / TV | mov": {
-   "ratio": 3.4691943127962084,
+   "ratio": 3.4637223974763405,
    "ratio_ci": [
-    2.9329073482428116,
-    4.064690026954178
+    2.9142857142857146,
+    4.0701754385964914
    ],
    "diff": 0.0,
    "diff_ci": [
@@ -52,22 +52,22 @@
    ]
   },
   "OURS / PI0 | mov": {
-   "ratio": 1.8483412322274884,
+   "ratio": 3.8086225026288116,
    "ratio_ci": [
-    0.8685636856368562,
-    3.5386064030131834
+    0.8627187079407804,
+    29.589251439539343
    ],
-   "diff": 0.0,
+   "diff": 0.25,
    "diff_ci": [
     0.0,
-    0.0
+    0.75
    ]
   },
   "OURS / PI0 | s0": {
-   "ratio": 0.7651757188498404,
+   "ratio": 0.7619808306709265,
    "ratio_ci": [
-    0.5144927536231884,
-    1.0692640692640694
+    0.5124223602484471,
+    1.0606060606060606
    ],
    "diff": 0.0,
    "diff_ci": [
@@ -76,9 +76,9 @@
    ]
   },
   "OURS / TV0 | mov": {
-   "ratio": 3.652448657187994,
+   "ratio": 3.6466876971608837,
    "ratio_ci": [
-    0.9365079365079365,
+    0.9394904458598726,
     28.18079096045198
    ],
    "diff": 0.25,
@@ -124,9 +124,9 @@
    ]
   },
   "OURS / TV7 | mov": {
-   "ratio": 2.218009478672986,
+   "ratio": 2.2145110410094637,
    "ratio_ci": [
-    1.4552845528455283,
+    1.4454912516823686,
     3.2667946257197698
    ],
    "diff": 0.0,
@@ -172,7 +172,7 @@
    ]
   },
   "OURS / TVX | mov": {
-   "ratio": 12.385466034755135,
+   "ratio": 12.365930599369085,
    "ratio_ci": [
     4.391554702495202,
     Infinity
@@ -235,10 +235,10 @@
    "verdict": "WIN"
   },
   "6": {
-   "ratio": 3.681081081081081,
+   "ratio": 3.6711590296495955,
    "ratio_ci": [
-    2.907608695652174,
-    4.446236559139785
+    2.8763440860215055,
+    4.470270270270271
    ],
    "diff": 0.0,
    "diff_ci": [
@@ -250,18 +250,18 @@
  },
  "secondary": {
   "ratio_of_ratios": {
-   "est": 1.4803787592436446,
+   "est": 1.4780437769735442,
    "ci": [
     0.9236735761265906,
-    2.7381384700402616
+    2.741833663657051
    ]
   },
   "window_charged": {
    "mov": {
-    "ratio": 2.7903780068728516,
+    "ratio": 2.7871853546910756,
     "ratio_ci": [
-     2.3972286374133946,
-     3.315682281059063
+     2.3862068965517245,
+     3.319062181447503
     ]
    },
    "s0": {
@@ -273,25 +273,217 @@
    }
   }
  },
+ "claim": {
+  "rule": "SIM-WIN and the OURS/TVX ratio interval (moving) reaches 1",
+  "ours_over_tvx_ci": [
+   4.391554702495202,
+   Infinity
+  ],
+  "tvx_interval_reaches_1": false,
+  "claim_scope": "released checkpoint and TurboVLA-BC"
+ },
+ "inputs": {
+  "units_json_sha256": "4a5c57bfb1318ad01a98b9d3f2baf8d9cbdd971384a15788a0e7c9f0e0758b15",
+  "config_json_sha256": "d7431ed23a8316c4977b40f0152ca8dc44456852677f7b7fd48ecb9c63c8161e",
+  "delay_files_sha256": {
+   "tv_pi_ms_rel.json": "3cc4216e5fddb3989cb7d3cb6922567d5391fa66b22029a254f00ad6d96fc614",
+   "tv_pi_ms.json": "df12b2cf5031adb811e343b0e016c3987de1cb343cfcd8f7724cb3c9dc4795bb"
+  },
+  "board_checkpoint": "rel"
+ },
+ "runtime": {
+  "OURS": [
+   {
+    "ckpt_sha256": "5735f2a9581d937d58fd7e0339225f77e9d89eacc3aeb58f6a95c8c10a1bed3f+226b36b83c65fea6ca2274338a4a69065f47dd12f292523ad5c0e9a9b65eb50c",
+    "device": "cuda:1",
+    "dtype": "torch.float32",
+    "gpu_name": "NVIDIA GeForce RTX 3090",
+    "gpu_uuid": "39bbebd8-a574-78ed-6d49-d8ea8a4d25f8",
+    "gpu_uuid_nvml": "GPU-39bbebd8-a574-78ed-6d49-d8ea8a4d25f8",
+    "server": "rt_eval_e43.py (in process)",
+    "stored_bytes": 48308680
+   },
+   {
+    "ckpt_sha256": "5735f2a9581d937d58fd7e0339225f77e9d89eacc3aeb58f6a95c8c10a1bed3f+226b36b83c65fea6ca2274338a4a69065f47dd12f292523ad5c0e9a9b65eb50c",
+    "device": "cuda:2",
+    "dtype": "torch.float32",
+    "gpu_name": "NVIDIA GeForce RTX 3090",
+    "gpu_uuid": "6b7254f5-0396-735c-4e47-82ef3abc6b7e",
+    "gpu_uuid_nvml": "GPU-6b7254f5-0396-735c-4e47-82ef3abc6b7e",
+    "server": "rt_eval_e43.py (in process)",
+    "stored_bytes": 48308680
+   },
+   {
+    "ckpt_sha256": "5735f2a9581d937d58fd7e0339225f77e9d89eacc3aeb58f6a95c8c10a1bed3f+226b36b83c65fea6ca2274338a4a69065f47dd12f292523ad5c0e9a9b65eb50c",
+    "device": "cuda:3",
+    "dtype": "torch.float32",
+    "gpu_name": "NVIDIA GeForce RTX 3090",
+    "gpu_uuid": "9a9f2772-daa4-b7ca-c445-d4f06c74fee6",
+    "gpu_uuid_nvml": "GPU-9a9f2772-daa4-b7ca-c445-d4f06c74fee6",
+    "server": "rt_eval_e43.py (in process)",
+    "stored_bytes": 48308680
+   }
+  ],
+  "TV": [
+   {
+    "ckpt_sha256": "d031ad7be05a2f5d04afb3194ed26b0cb46083685edee7a5e145078a37d26bab",
+    "device": "cuda:1",
+    "dtype": "torch.float32",
+    "gpu_name": "NVIDIA GeForce RTX 3090",
+    "gpu_uuid": "39bbebd8-a574-78ed-6d49-d8ea8a4d25f8",
+    "gpu_uuid_nvml": "GPU-39bbebd8-a574-78ed-6d49-d8ea8a4d25f8",
+    "server": "serve_tv43.py",
+    "stored_bytes": 864292956
+   },
+   {
+    "ckpt_sha256": "d031ad7be05a2f5d04afb3194ed26b0cb46083685edee7a5e145078a37d26bab",
+    "device": "cuda:2",
+    "dtype": "torch.float32",
+    "gpu_name": "NVIDIA GeForce RTX 3090",
+    "gpu_uuid": "6b7254f5-0396-735c-4e47-82ef3abc6b7e",
+    "gpu_uuid_nvml": "GPU-6b7254f5-0396-735c-4e47-82ef3abc6b7e",
+    "server": "serve_tv43.py",
+    "stored_bytes": 864292956
+   },
+   {
+    "ckpt_sha256": "d031ad7be05a2f5d04afb3194ed26b0cb46083685edee7a5e145078a37d26bab",
+    "device": "cuda:3",
+    "dtype": "torch.float32",
+    "gpu_name": "NVIDIA GeForce RTX 3090",
+    "gpu_uuid": "9a9f2772-daa4-b7ca-c445-d4f06c74fee6",
+    "gpu_uuid_nvml": "GPU-9a9f2772-daa4-b7ca-c445-d4f06c74fee6",
+    "server": "serve_tv43.py",
+    "stored_bytes": 864292956
+   }
+  ],
+  "TV0": [
+   {
+    "ckpt_sha256": "d031ad7be05a2f5d04afb3194ed26b0cb46083685edee7a5e145078a37d26bab",
+    "device": "cuda:1",
+    "dtype": "torch.float32",
+    "gpu_name": "NVIDIA GeForce RTX 3090",
+    "gpu_uuid": "39bbebd8-a574-78ed-6d49-d8ea8a4d25f8",
+    "gpu_uuid_nvml": "GPU-39bbebd8-a574-78ed-6d49-d8ea8a4d25f8",
+    "server": "serve_tv43.py",
+    "stored_bytes": 864292956
+   },
+   {
+    "ckpt_sha256": "d031ad7be05a2f5d04afb3194ed26b0cb46083685edee7a5e145078a37d26bab",
+    "device": "cuda:2",
+    "dtype": "torch.float32",
+    "gpu_name": "NVIDIA GeForce RTX 3090",
+    "gpu_uuid": "6b7254f5-0396-735c-4e47-82ef3abc6b7e",
+    "gpu_uuid_nvml": "GPU-6b7254f5-0396-735c-4e47-82ef3abc6b7e",
+    "server": "serve_tv43.py",
+    "stored_bytes": 864292956
+   },
+   {
+    "ckpt_sha256": "d031ad7be05a2f5d04afb3194ed26b0cb46083685edee7a5e145078a37d26bab",
+    "device": "cuda:3",
+    "dtype": "torch.float32",
+    "gpu_name": "NVIDIA GeForce RTX 3090",
+    "gpu_uuid": "9a9f2772-daa4-b7ca-c445-d4f06c74fee6",
+    "gpu_uuid_nvml": "GPU-9a9f2772-daa4-b7ca-c445-d4f06c74fee6",
+    "server": "serve_tv43.py",
+    "stored_bytes": 864292956
+   }
+  ],
+  "TV7": [
+   {
+    "ckpt_sha256": "d031ad7be05a2f5d04afb3194ed26b0cb46083685edee7a5e145078a37d26bab",
+    "device": "cuda:2",
+    "dtype": "torch.float32",
+    "gpu_name": "NVIDIA GeForce RTX 3090",
+    "gpu_uuid": "6b7254f5-0396-735c-4e47-82ef3abc6b7e",
+    "gpu_uuid_nvml": "GPU-6b7254f5-0396-735c-4e47-82ef3abc6b7e",
+    "server": "serve_tv43.py",
+    "stored_bytes": 864292956
+   },
+   {
+    "ckpt_sha256": "d031ad7be05a2f5d04afb3194ed26b0cb46083685edee7a5e145078a37d26bab",
+    "device": "cuda:3",
+    "dtype": "torch.float32",
+    "gpu_name": "NVIDIA GeForce RTX 3090",
+    "gpu_uuid": "9a9f2772-daa4-b7ca-c445-d4f06c74fee6",
+    "gpu_uuid_nvml": "GPU-9a9f2772-daa4-b7ca-c445-d4f06c74fee6",
+    "server": "serve_tv43.py",
+    "stored_bytes": 864292956
+   }
+  ],
+  "TVX": [
+   {
+    "ckpt_sha256": "d031ad7be05a2f5d04afb3194ed26b0cb46083685edee7a5e145078a37d26bab+d07be44430278109edd802db08641e94ebfe7cd5e2809bc93d13cc31631e452f",
+    "device": "cuda:1",
+    "dtype": "torch.float32",
+    "gpu_name": "NVIDIA GeForce RTX 3090",
+    "gpu_uuid": "39bbebd8-a574-78ed-6d49-d8ea8a4d25f8",
+    "gpu_uuid_nvml": "GPU-39bbebd8-a574-78ed-6d49-d8ea8a4d25f8",
+    "server": "serve_tv43.py",
+    "stored_bytes": 864292956
+   },
+   {
+    "ckpt_sha256": "d031ad7be05a2f5d04afb3194ed26b0cb46083685edee7a5e145078a37d26bab+d07be44430278109edd802db08641e94ebfe7cd5e2809bc93d13cc31631e452f",
+    "device": "cuda:2",
+    "dtype": "torch.float32",
+    "gpu_name": "NVIDIA GeForce RTX 3090",
+    "gpu_uuid": "6b7254f5-0396-735c-4e47-82ef3abc6b7e",
+    "gpu_uuid_nvml": "GPU-6b7254f5-0396-735c-4e47-82ef3abc6b7e",
+    "server": "serve_tv43.py",
+    "stored_bytes": 864292956
+   },
+   {
+    "ckpt_sha256": "d031ad7be05a2f5d04afb3194ed26b0cb46083685edee7a5e145078a37d26bab+d07be44430278109edd802db08641e94ebfe7cd5e2809bc93d13cc31631e452f",
+    "device": "cuda:3",
+    "dtype": "torch.float32",
+    "gpu_name": "NVIDIA GeForce RTX 3090",
+    "gpu_uuid": "9a9f2772-daa4-b7ca-c445-d4f06c74fee6",
+    "gpu_uuid_nvml": "GPU-9a9f2772-daa4-b7ca-c445-d4f06c74fee6",
+    "server": "serve_tv43.py",
+    "stored_bytes": 864292956
+   }
+  ],
+  "PI0": [
+   {
+    "ckpt_sha256": "877b3ec1130548b69af7f8aeef3ec9d3fc7738040f0b9beb490857ec970997ae+a002c0df7f79c5b169c5a899ad151d4ea1bed246c7d82bd93ed1556558d517a9+a002c0df7f79c5b169c5a899ad151d4ea1bed246c7d82bd93ed1556558d517a9",
+    "device": "cuda:1",
+    "dtype": "torch.float32",
+    "gpu_name": "NVIDIA GeForce RTX 3090",
+    "gpu_uuid": "39bbebd8-a574-78ed-6d49-d8ea8a4d25f8",
+    "gpu_uuid_nvml": "GPU-39bbebd8-a574-78ed-6d49-d8ea8a4d25f8",
+    "server": "serve_pi05_43.py",
+    "stored_bytes": 8526250848
+   },
+   {
+    "ckpt_sha256": "877b3ec1130548b69af7f8aeef3ec9d3fc7738040f0b9beb490857ec970997ae+a002c0df7f79c5b169c5a899ad151d4ea1bed246c7d82bd93ed1556558d517a9+a002c0df7f79c5b169c5a899ad151d4ea1bed246c7d82bd93ed1556558d517a9",
+    "device": "cuda:2",
+    "dtype": "torch.float32",
+    "gpu_name": "NVIDIA GeForce RTX 3090",
+    "gpu_uuid": "6b7254f5-0396-735c-4e47-82ef3abc6b7e",
+    "gpu_uuid_nvml": "GPU-6b7254f5-0396-735c-4e47-82ef3abc6b7e",
+    "server": "serve_pi05_43.py",
+    "stored_bytes": 8526250848
+   }
+  ]
+ },
  "cells": {
   "OURS | mov": {
    "n": 4,
    "ok": 4,
-   "robot_s": 31.65,
-   "per_min": 7.5829383886255926,
-   "time_when_solved": 7.9125,
+   "robot_s": 31.7,
+   "per_min": 7.570977917981073,
+   "time_when_solved": 7.925,
    "ok_by_task": {
     "1": 2,
     "6": 2
    },
    "per_min_by_task": {
-    "1": 6.49,
+    "1": 6.47,
     "6": 9.13
    },
    "first_grasp": 4,
    "offset_cm": [
-    3.82,
-    4.28
+    3.5,
+    4.35
    ],
    "failures": {},
    "decisions": 110,
@@ -428,31 +620,33 @@
   },
   "PI0 | mov": {
    "n": 4,
-   "ok": 4,
-   "robot_s": 58.5,
-   "per_min": 4.102564102564102,
-   "time_when_solved": 14.625,
+   "ok": 3,
+   "robot_s": 90.55,
+   "per_min": 1.9878520154610713,
+   "time_when_solved": 10.183333333333335,
    "ok_by_task": {
     "1": 2,
-    "6": 2
+    "6": 1
    },
    "per_min_by_task": {
     "1": 6.72,
-    "6": 2.95
+    "6": 0.83
    },
    "first_grasp": 4,
    "offset_cm": [
-    4.42,
-    5.34
+    4.22,
+    4.83
    ],
-   "failures": {},
-   "decisions": 175,
+   "failures": {
+    "released on the plate, did not stay 3 s": 1
+   },
+   "decisions": 248,
    "steps": {
     "3": 1.0
    },
    "on_plate_10s_later": [
-    4,
-    4
+    3,
+    3
    ]
   },
   "OURS | s0": {
@@ -610,24 +804,24 @@
   "PI0 | s0": {
    "n": 4,
    "ok": 4,
-   "robot_s": 23.950000000000003,
-   "per_min": 10.020876826722336,
-   "time_when_solved": 5.987500000000001,
+   "robot_s": 23.85,
+   "per_min": 10.062893081761006,
+   "time_when_solved": 5.9625,
    "ok_by_task": {
     "1": 2,
     "6": 2
    },
    "per_min_by_task": {
-    "1": 9.72,
+    "1": 9.8,
     "6": 10.34
    },
    "first_grasp": 4,
    "offset_cm": [
-    1.19,
-    2.23
+    1.36,
+    2.29
    ],
    "failures": {},
-   "decisions": 90,
+   "decisions": 89,
    "steps": {
     "3": 1.0
    },
@@ -640,84 +834,84 @@
  "decision_ms": {
   "OURS | mov": {
    "dec_ms": [
-    42.7,
-    56.8,
-    357.3
+    44.5,
+    61.4,
+    346.0
    ]
   },
   "OURS | s0": {
    "dec_ms": [
     37.5,
-    49.9,
-    316.2
+    47.4,
+    298.9
    ]
   },
   "TV | mov": {
    "dec_ms": [
-    61.5,
-    82.9,
-    990.1
+    66.0,
+    99.3,
+    986.9
    ],
    "rtt_ms": [
-    65.8,
-    148.4,
-    994.0
+    70.2,
+    152.3,
+    991.2
    ],
    "gap_ms": [
-    1256.0,
-    1492.6,
-    2157.9
+    1298.1,
+    1491.9,
+    2169.9
    ]
   },
   "TV | s0": {
    "dec_ms": [
-    59.8,
-    72.0,
-    77.5
+    64.5,
+    86.6,
+    101.3
    ],
    "rtt_ms": [
-    65.5,
-    92.4,
-    575.5
+    71.5,
+    131.9,
+    397.6
    ],
    "gap_ms": [
-    1252.3,
-    1471.0,
-    1685.8
+    1311.3,
+    1516.6,
+    1540.0
    ]
   },
   "PI0 | mov": {
    "dec_ms": [
-    159.3,
-    187.5,
-    225.1
+    151.5,
+    208.0,
+    378.0
    ],
    "rtt_ms": [
-    162.9,
-    195.4,
-    336.7
+    155.8,
+    268.7,
+    425.6
    ],
    "gap_ms": [
-    425.9,
-    472.8,
-    611.9
+    412.1,
+    547.9,
+    728.7
    ]
   },
   "PI0 | s0": {
    "dec_ms": [
-    159.5,
-    193.6,
-    199.0
+    161.7,
+    194.7,
+    402.5
    ],
    "rtt_ms": [
-    166.0,
-    214.6,
-    351.7
+    168.8,
+    256.4,
+    548.6
    ],
    "gap_ms": [
-    433.0,
-    500.3,
-    633.3
+    448.8,
+    565.9,
+    943.3
    ]
   }
  },

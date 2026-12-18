@@ -1,0 +1,4 @@
+Recheck of launch_1 for E-0043. Files here were updated in place: experiments/E-0043/{prereg.md,code,results/smoke,results/probes/p3.md,fixcheck_1.md}. Diffs since your check: recheck_2/code.diff, recheck_2/prereg.diff.
+Check each of your 7 raised issues and every changed function; do not re-trace unchanged code.
+Facts: (1) fixcheck_1 passed for revision 4; revision 5 is in fixcheck_2 now, and the lock is written only after it passes, so a missing lock and a pending marker are expected here and not an issue. (2) `ran_on` stays "sim" because the prereg's target is simulation; the device is in each row's `runtime`. (3) p3 ended "failed" on one gate: OURS is not identical between dry4 and dry5. The control without the logging varies in the same way (results/probes/p3_diag.txt). Say whether the logging can change any arm's behaviour, from the code.
+End with the same ```launch block (ok_to_launch, code_sha256 from results/smoke/smoke.md, issues).

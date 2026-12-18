@@ -9,7 +9,7 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 - Method in use: t2_ours_para_t on BCall's 9.5M int8 Hailo-8L encoder.
 - Math target: none.
 - Reply owed: the user decides the machine-level install, Q-003, Q-008.
-- Running (2 calls): (a) E-0043 exec_p3 (gs09 GPUs 1-3): evidence launch_1 asked for (verdict path end to end, device and checkpoint per arm, new smoke dry5) -> fixcheck_2 on prereg revision 5 + launch recheck -> lock -> `bash experiments/E-0043/code/launch.sh full` in dlimp (30-50 min). fixcheck_1 passed. (b) E-0042 exec_p4 (gs09 GPUs 4-7, <= 8 GPU-h): head trained on paired camera views, agreement term vs plain -> p4.md -> Codex reading: agreement better -> untouched simulation comparison; both equal -> plain augmentation is the baseline; neither -> head-only work stops, restore the picture.
+- Running: (a) E-0043 fixcheck_2 (prereg revision 5) + launch_2 (recheck; code hash b5b19a76) -> both ok: Fix-checked line, lock, `bash experiments/E-0043/code/launch.sh full` in dlimp after a pull (30-50 min), and the second reader of Queue R; p3: evidence complete, OURS is not bit-repeatable (D-PI-261219-E43c). (b) E-0042 exec_p4 (gs09 GPUs 4-7, <= 8 GPU-h): head trained on paired camera views, agreement term vs plain -> p4.md -> Codex reading: agreement better -> untouched simulation comparison; both equal -> plain augmentation is the baseline; neither -> head-only work stops, restore the picture.
 - Next: as above; the board comparison once at the end (D-022). D1's missing piece is still a contribution: both p4 arms are published methods (D-PI-261218-D1cam2).
 - Ruled out: the pause as the cause (E-0039); more of E-0032's labels; belts that drive a grasped bowl (E-0038).
 - Armed wait: watch.py; hourly job.

@@ -9,6 +9,12 @@
 - Premises: for TurboVLA, "simulation stands in for the board" rests only on output parity and timing on the Pi, both measured with the released checkpoint itself (61 decisions, largest difference 1.55e-6, 0 of 732 gripper signs differ; 667 timed decisions), not on board episodes.
 - Contrast: kind = comparison of complete systems, no attribution | varies: policy together with its own decision time and execution mode | fixed: units, scenes, plate paths, 60 s limit, success check.
 - Reference: TurboVLA, the released checkpoint, FP32, unmodified.
+- Suite: v1, with these deviations and their reasons:
+  - task: a plate that moves until success is judged, instead of F2 d8t / F3 v10, whose target stops (G-10: the stop makes the last part static);
+  - harness: code/rt_eval_e43.py, built on the E-0041 runner, because the suite's harness has no plate that keeps moving; bootstrap seed 20261218; scene and plate seeds in results/units.json;
+  - TurboVLA in FP32 in simulation instead of bf16, because FP32 is what runs on the Pi; its delay is drawn from its own Pi times;
+  - TurboVLA's parity with its paper is not met on clean Spatial: 44/50 here (E-0038) against 99.2% in the paper (arXiv:2607.27205, Table 1). Task 5 fails 0/5, the other tasks give 44/45. This is why the verdict is also computed without task 5; the result is about this checkpoint in our setup and not a reproduction of the paper;
+  - image: container dlimp (actquant:261212slim) on gs09.
 - Family: the bowl stands still until it is grasped; the plate moves on one axis at about 10 cm/s before, during and after release. Success = the bowl stays on the plate for 3 s, including a reversal (g3c). Success time = the start of that window.
 - Arms, each moving and at speed 0:
   - OURS: t2_ours_para_t, asynchronous, 2 steps per decision (E-0040: 4,576 of 4,576 board decisions).
@@ -42,14 +48,14 @@
 - Claim allowed on SIM-WIN: "in simulation with board-measured delays, more completions per minute than the released TurboVLA, with a success loss of 10 pp or more ruled out, when the plate moves until success is judged and the object to grasp stands still". Not "equal success", not "moving objects", not "on the board".
 - Always stated with the result: our head was trained on moving bowls, the released TurboVLA on demonstrations, BC on pi0.5 rollouts plus demonstrations; text features of both policies are computed off the board; TurboVLA has no board episodes behind it.
 - Secondary, descriptive: the contrasts against TVX and PI0; per task; first-grasp success; placement offset; failures by stage; delay distribution; share of successes still on the plate 10 s later; R with the 3 s window charged to each success.
-- Known repeatability (results/probes/p1.md; 48 episodes run twice, before the delay file of TV changed): OURS, TV, TVX, TV7 identical in 32 of 32; TV0 in 7 of 8; PI0 in 4 of 8, with one outcome changed. PI0 is read with that limit.
+- Known repeatability (dry runs of the same 8 units per arm; results/probes/p1.md, p3.md, p3_diag.txt): OURS does **not** repeat exactly: 8 of 8 episodes identical in one pair of runs, 6 of 8 in another, and one job repeated 9 times gave several traces, with and without the runtime logging. Its outcomes were equal in 16 of 16. A cause is not established; the NVIDIA renderer is known not to be bit-exact (results/render_check.json). TV, TV7 and TVX: 48 of 48 identical; TV0 14 of 16, outcomes equal; PI0 8 of 16, two outcomes changed. The registered panel is run once; this variation is part of its noise and is stated with the result.
 - Sanity, done: scripted gates pass on the tasks not covered in E-0041; GPU and Pi outputs of TurboVLA agree; 5 plain Spatial episodes: OURS 5/5, TV 4/5 (task 3 init 38, wrong grasp; a policy failure as far as the signals show).
-- Code: code/ with hash bba7de7fed095e8b37d6827c9955edb4a0f05d5d01579ab22406de8e79bf4f55 (results/smoke/smoke.md), unchanged until the run ends. Analyzer code/analyze.py (known-answer tests pass); score.py reads its two rule rows (p1).
-- Recorded per unit: outcome, times, state trace, every decision with its delay.
+- Code: the code/ hash recorded in results/smoke/smoke.md and confirmed by the passing launch check, unchanged until the run ends. Analyzer code/analyze.py (known-answer tests pass); score.py reads its two rule rows (p1).
+- Recorded per unit: outcome, times, state trace, every decision with its delay; per arm the device, GPU name and checkpoint sha256 read from the running policy.
 - Where: gs09 GPUs, one GPU type, container dlimp. Budget: 4 GPU-h (expected 1.5-2.5), 30-50 min.
 - Verdict of record: code/analyze.py, scored by score.py through the rule rows.
 - Reviewed: review_2 (ok_to_lock: false; 3 blocking issues, all accepted below)
-- Fix-checked: pending fixcheck_1
+- Fix-checked: fixcheck_1, sha256 52617e31571eeba0b7520e6a39e257015c336f1bed12e4dc6bc4f12ce0c5f898 (revision 4); revision 5 pending fixcheck_2
 
 ```predictions
 - {role: win, metric: rule_win, group: OURS, vs: TV, direction: above, threshold: 0.5, rule: true, analyzer: code/analyze.py}
@@ -72,3 +78,4 @@
 - Revision 1 (2026-12-18, before the build): the fixes of review_1. Revision 2 (2026-12-18, D-022): split into stages S and B. Full texts: prereg.r1.md, prereg.r2.md.
 - Revision 3 (2026-12-18, before any registered unit): one clean body for stage S; the open points of report.md settled (D-PI-261218-E43); p1 results added.
 - Revision 4 (2026-12-18, before any registered unit): the three fixes review_2 asked for, nothing else. Reviewed version: prereg.r3.md.
+- Revision 5 (2026-12-18, before any registered unit): asked by launch_1: the Suite line with its deviations, the runtime identity in the records, the code hash by reference. The repeatability line is corrected from p3. No arm, unit, measure or rule changed. Previous version: prereg.r4.md.

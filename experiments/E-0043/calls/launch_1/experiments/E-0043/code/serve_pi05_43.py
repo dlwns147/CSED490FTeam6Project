@@ -4,7 +4,7 @@
 #   PYTHONPATH=/SSD/dl_imp_vla/baselines/pi05_site python serve_pi05.py PORT cuda:N
 # Each request: the env-processed observation as RemoteP sends it (two uint8 256x256 cameras, 8-D state, task text) -> the full
 # 50-step action chunk in environment units (LeRobot pre / post processors from the checkpoint, as SmolP does in-process).
-import sys,socket,struct,pickle,time,numpy as np,torch
+import os,sys,socket,struct,pickle,time,numpy as np,torch
 from lerobot.policies.pi05.modeling_pi05 import PI05Policy
 from lerobot.policies.factory import make_pre_post_processors
 CK='/SSD/huggingface/lerobot/pi05_libero_finetuned'; PORT=int(sys.argv[1]); DEV=sys.argv[2]
@@ -20,6 +20,9 @@ def pi05_feat(u8):
     t=t.float(); B_,T_,C_=t.shape; g=int(T_**0.5); t=torch.nn.functional.adaptive_avg_pool2d(t.reshape(B_,g,g,C_).permute(0,3,1,2),7).flatten(2).transpose(1,2)
     return ((t-_MU)@_PP).cpu().numpy()   # (B, 49, 64)
 sys.path.insert(0,'/NAS/SJ/POSTECH/dl_imp/project/baselines'); from pi05_vel import teacher_vel,action_norm
+from rtid import identity, sha256
+import os,glob
+RT=dict(identity([pol],sorted(glob.glob(CK+'/*.safetensors'))),server='serve_pi05_43.py',dtype=str(next(pol.parameters()).dtype),stored_bytes=sum(t.numel()*t.element_size() for t in pol.state_dict().values()),config_sha256=sha256(CK+'/config.json'))  # identity of the loaded model, read once
 print('params',sum(p.numel() for p in pol.parameters()),'chunk',pol.config.chunk_size,flush=True)
 def rd(c,n):
     b=bytearray()
@@ -37,7 +40,7 @@ while True:
         h=W_ or rd(c,4)
         if h is None: c.close(); CONNS.remove(c); continue
         m=W_.pop() if c is None else pickle.loads(rd(c,struct.unpack('!I',h)[0]))
-        if m.get('reset'): pol.reset(); out=dict(ok=True)
+        if m.get('reset'): pol.reset(); out=dict(ok=True,rt=RT)
         elif m.get('feat'): out=dict(feat=pi05_feat(np.stack([m['images']['observation.images.image'],m['images']['observation.images.image2']])))
         # P-V2 (2026-11-26): velocity-level teacher queries (pi05_vel.py) and the action normalisation that defines their space
         elif m.get('vel'): t0=time.perf_counter(); out=teacher_vel(pol,pre,post,m,DEV); out['ms']=1e3*(time.perf_counter()-t0)

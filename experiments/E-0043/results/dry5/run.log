@@ -1,0 +1,31 @@
+START 1797605425 gpus 1,2,3 k 7
+servers ready 9
+done 1 of 24 TV0_mov_t1_i40.json 41 s gpu 1 at 43
+done 2 of 24 PI0_s0_t1_i40.json 40 s gpu 1 at 43
+done 3 of 24 PI0_s0_t6_i40.json 40 s gpu 2 at 43
+done 4 of 24 PI0_mov_t1_i40.json 45 s gpu 1 at 46
+done 5 of 24 TV7_mov_t1_i40.json 47 s gpu 2 at 47
+done 6 of 24 OURS_mov_t6_i40.json 45 s gpu 1 at 48
+done 7 of 24 OURS_mov_t1_i40.json 46 s gpu 3 at 48
+done 8 of 24 TV7_s0_t6_i40.json 46 s gpu 2 at 49
+done 9 of 24 TVX_s0_t6_i40.json 48 s gpu 3 at 49
+done 10 of 24 TV_s0_t1_i40.json 49 s gpu 3 at 50
+done 11 of 24 TVX_s0_t1_i40.json 51 s gpu 2 at 52
+done 12 of 24 TV_s0_t6_i40.json 51 s gpu 1 at 53
+done 13 of 24 TV_mov_t6_i40.json 55 s gpu 2 at 55
+done 14 of 24 TV7_mov_t6_i40.json 55 s gpu 3 at 56
+done 15 of 24 TV_mov_t1_i40.json 70 s gpu 1 at 70
+done 16 of 24 TV0_mov_t6_i40.json 71 s gpu 2 at 73
+done 17 of 24 TV0_s0_t1_i40.json 71 s gpu 3 at 74
+done 18 of 24 TVX_mov_t6_i40.json 74 s gpu 1 at 74
+done 19 of 24 TV0_s0_t6_i40.json 32 s gpu 1 at 75
+done 20 of 24 OURS_s0_t6_i40.json 35 s gpu 2 at 78
+done 21 of 24 OURS_s0_t1_i40.json 40 s gpu 1 at 83
+done 22 of 24 TV7_s0_t1_i40.json 83 s gpu 3 at 86
+done 23 of 24 TVX_mov_t1_i40.json 93 s gpu 3 at 93
+done 24 of 24 PI0_mov_t6_i40.json 94 s gpu 2 at 95
+wall 95 s 24 jobs
+stopped
+STAGE cont 4 of 4 wall 40 s
+stopped
+EXIT 0 1797605680
