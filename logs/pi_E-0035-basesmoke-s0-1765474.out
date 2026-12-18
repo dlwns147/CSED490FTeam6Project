@@ -1,0 +1,9 @@
+slurmstepd-n27: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n27: error: Setting TMPDIR to /tmp
+host n27 gpus 0 start 2026-12-13T02:20:50+09:00
+START 1797096050
+mkdir: cannot create directory '/data-store1': Read-only file system
+/NAS/SJ/POSTECH/dl_imp/project/experiments/E-0035/code/slurm_base_run.sh: line 8: /data-store1/leesangjun/dl_imp_vla/ssd/dl_imp_vla/work/E-0035/basesmoke/F3_v10_base_t0.log: No such file or directory
+EXIT 1 1797096050
+end 2026-12-13T02:20:50+09:00
+EXIT 1 1797096050

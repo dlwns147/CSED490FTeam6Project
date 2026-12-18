@@ -1,0 +1,24 @@
+saved /SSD/dl_imp_vla/work/E-0031/out/img/cpu_531.npz [('image', (1, 256, 256, 3)), ('image2', (1, 256, 256, 3))] None
+saved /SSD/dl_imp_vla/work/E-0031/out/img/gpu_531.npz [('image', (1, 256, 256, 3)), ('image2', (1, 256, 256, 3))] 0
+image_0 (1, 256, 256, 3) max abs diff 103 mean abs diff 1.0134 frac px differing 0.5357
+image2_0 (1, 256, 256, 3) max abs diff 94 mean abs diff 0.7122 frac px differing 0.4495
+image_1 (1, 256, 256, 3) max abs diff 103 mean abs diff 1.0159 frac px differing 0.5369
+image2_1 (1, 256, 256, 3) max abs diff 86 mean abs diff 0.7079 frac px differing 0.4494
+image_2 (1, 256, 256, 3) max abs diff 103 mean abs diff 1.018 frac px differing 0.5362
+image2_2 (1, 256, 256, 3) max abs diff 86 mean abs diff 0.721 frac px differing 0.4504
+saved /SSD/dl_imp_vla/work/E-0031/out/img/cpu_1208.npz [('image', (1, 256, 256, 3)), ('image2', (1, 256, 256, 3))] None
+saved /SSD/dl_imp_vla/work/E-0031/out/img/gpu_1208.npz [('image', (1, 256, 256, 3)), ('image2', (1, 256, 256, 3))] 0
+image_0 (1, 256, 256, 3) max abs diff 111 mean abs diff 0.9936 frac px differing 0.5248
+image2_0 (1, 256, 256, 3) max abs diff 90 mean abs diff 0.8594 frac px differing 0.457
+image_1 (1, 256, 256, 3) max abs diff 111 mean abs diff 0.9828 frac px differing 0.5248
+image2_1 (1, 256, 256, 3) max abs diff 78 mean abs diff 0.8575 frac px differing 0.4556
+image_2 (1, 256, 256, 3) max abs diff 111 mean abs diff 0.9839 frac px differing 0.5248
+image2_2 (1, 256, 256, 3) max abs diff 84 mean abs diff 0.859 frac px differing 0.4565
+saved /SSD/dl_imp_vla/work/E-0031/out/img/cpu_463.npz [('image', (1, 256, 256, 3)), ('image2', (1, 256, 256, 3))] None
+saved /SSD/dl_imp_vla/work/E-0031/out/img/gpu_463.npz [('image', (1, 256, 256, 3)), ('image2', (1, 256, 256, 3))] 0
+image_0 (1, 256, 256, 3) max abs diff 111 mean abs diff 0.9938 frac px differing 0.5248
+image2_0 (1, 256, 256, 3) max abs diff 96 mean abs diff 0.8213 frac px differing 0.4495
+image_1 (1, 256, 256, 3) max abs diff 111 mean abs diff 0.987 frac px differing 0.5244
+image2_1 (1, 256, 256, 3) max abs diff 81 mean abs diff 0.8026 frac px differing 0.4486
+image_2 (1, 256, 256, 3) max abs diff 111 mean abs diff 0.984 frac px differing 0.5247
+image2_2 (1, 256, 256, 3) max abs diff 74 mean abs diff 0.8087 frac px differing 0.4477

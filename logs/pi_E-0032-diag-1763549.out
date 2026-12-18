@@ -1,0 +1,17 @@
+slurmstepd-n30: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n30: error: Setting TMPDIR to /tmp
+host n30 gpus 0 start 2026-12-12T21:24:28+09:00
+CVD=[] NVCVD=[all]
+GPU 0: NVIDIA GeForce RTX 3090 (UUID: GPU-f10dbd89-89c8-ad21-4d73-07f34962feea)
+               total        used        free      shared  buff/cache   available
+Mem:             251           4           9           6         238         238
+-- A: CVD kept
+True 1
+ok
+-- B: CVD unset
+True 1
+ok
+-- C: PYTHONPATH pi05_site
+ok
+end 2026-12-12T21:24:46+09:00
+EXIT 0 1797078286

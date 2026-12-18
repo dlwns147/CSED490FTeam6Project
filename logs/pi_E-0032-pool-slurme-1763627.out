@@ -1,0 +1,9 @@
+slurmstepd-n28: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n28: error: Setting TMPDIR to /tmp
+host n28 gpus 0,1,2,3 start 2026-12-12T21:35:03+09:00
+GPU 0: NVIDIA GeForce RTX 3090 (UUID: GPU-9b6412a5-764f-7889-e57a-3932c5b45285)
+GPU 1: NVIDIA GeForce RTX 3090 (UUID: GPU-efd25265-ffe1-e362-0389-31244fa2b92f)
+GPU 2: NVIDIA GeForce RTX 3090 (UUID: GPU-e6efa728-cb01-0d00-8fd6-a9006903c3d5)
+GPU 3: NVIDIA GeForce RTX 3090 (UUID: GPU-044c635a-bf56-8204-536e-c000d7fae231)
+Mem:             251           3          36           6         211         239
+slurmstepd-n28: error: *** JOB 1763627 ON n28 CANCELLED AT 2026-12-12T21:42:24 ***

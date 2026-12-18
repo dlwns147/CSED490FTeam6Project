@@ -1,0 +1,7 @@
+slurmstepd-n27: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n27: error: Setting TMPDIR to /tmp
+host n27 gpus 0 start 2026-12-13T02:39:51+09:00
+START 1797097191
+EXIT 0 1797103979
+end 2026-12-13T04:32:59+09:00
+EXIT 0 1797103979

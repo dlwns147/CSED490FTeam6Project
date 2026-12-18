@@ -1,0 +1,7 @@
+slurmstepd-n33: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n33: error: Setting TMPDIR to /tmp
+host n33 gpus 0 start 2026-12-13T02:39:51+09:00
+START 1797097191
+EXIT 0 1797104731
+end 2026-12-13T04:45:31+09:00
+EXIT 0 1797104731

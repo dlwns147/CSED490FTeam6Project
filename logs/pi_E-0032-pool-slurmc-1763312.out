@@ -1,0 +1,12 @@
+slurmstepd-n40: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n40: error: Setting TMPDIR to /tmp
+host n40 gpus 0,1,2,3 start 2026-12-12T20:53:00+09:00
+START 1797076380 n40 GPUS=
+teachers not ready
+/SSD/dl_imp_vla/work/E-0032/pool.sh: line 12: kill: (127529) - No such process
+/SSD/dl_imp_vla/work/E-0032/pool.sh: line 12: kill: (127530) - No such process
+/SSD/dl_imp_vla/work/E-0032/pool.sh: line 12: kill: (127531) - No such process
+/SSD/dl_imp_vla/work/E-0032/pool.sh: line 12: kill: (127532) - No such process
+EXIT 3 1797077280
+end 2026-12-12T21:08:00+09:00
+EXIT 3 1797077280

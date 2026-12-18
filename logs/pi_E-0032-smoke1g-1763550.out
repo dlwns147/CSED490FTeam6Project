@@ -1,0 +1,8 @@
+slurmstepd-n30: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n30: error: Setting TMPDIR to /tmp
+host n30 gpus 0 start 2026-12-12T21:24:55+09:00
+GPU 0: NVIDIA GeForce RTX 3090 (UUID: GPU-f10dbd89-89c8-ad21-4d73-07f34962feea)
+Mem:             251           4           9           6         238         238
+_: 1: cannot create : Directory nonexistent
+end 2026-12-12T21:28:20+09:00
+EXIT 123 1797078500

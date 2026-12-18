@@ -1,0 +1,5 @@
+slurmstepd-n56: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n56: error: Setting TMPDIR to /tmp
+host n56 gpus 0,1,2,3 start 2026-12-12T20:42:50+09:00
+START 1797075770 n56 GPUS=
+slurmstepd-n56: error: *** JOB 1763171 ON n56 CANCELLED AT 2026-12-12T20:52:59 ***
