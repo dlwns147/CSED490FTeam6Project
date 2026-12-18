@@ -5,11 +5,11 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 ## Now
 - Goal status: no deliverable met. D1 (harder benchmark, board): not met; LIBERO-Plus LIBERO-10 board 66/105 vs pi0.5 85/105 sim; 210-cell panel 187/210 vs 172/210 for the predecessor (E-0029). D2 (dynamic vs TurboVLA / pi0.5, board): not met. D3 (novel idea): dropped by the user (G-14). Cycles completed: 0. Closed without meeting the goal: D1 1, D2 0.
 - Plan D1: 1219-0509-D1 reached replan (E-0059 p1): on Spatial the board sees only gains from 7.8 points (one run per cell); recoverable 8.1, all failures 10.95; collection 19-29 GPU-h against 12; no unseen Language variant. New blind plan running; both readings point to a records check of Object (81.0% board). G-12: overall success decides. Contribution: none.
-- Plan D2: 1219-0452-D2 reached replan (E-0058 p1): released TurboVLA 176/200 clean, line 89.2%; task 5 2/20, the rest 174/180; likely our simulator version (bowl settles 3.7 cm off), not proven. pi0.5 = LeRobot checkpoint (50/50 clean; official 49/50). New blind plan running. Measure: plate-only motion (G-13). Tasks 2, 6, 8, 9 in E-0043: ours 53, TurboVLA 45, pi0.5 59 of 60. E-0043 without task 5 (sim, audited, OPEN): vs TurboVLA 1.14x [0.72, 1.82], -5.2 pp [-20.7, +9.6]; all tasks vs pi0.5 -12.7 pp [-22.7, -3.3]. Contribution: none.
+- Plan D2: 1219-0541-D2 (Codex's, in force): moving plate, tasks 2, 5, 6, 8, 9, panel without task 5 beside it; pi0.5 = official openpi. S1 = E-0058 p2: release-native TurboVLA environment, 179 of 200 clean needed (ours gave 176, task 5 2/20), shared simulator, one clock -> S2 prereg -> S3 sim -> S4 live, whatever the ranking. Measure: G-13. E-0043 on tasks 2, 6, 8, 9: ours 53, TurboVLA 45, pi0.5 59 of 60; without task 5 (sim, audited, OPEN) vs TurboVLA 1.14x [0.72, 1.82]; all tasks vs pi0.5 -12.7 pp [-22.7, -3.3]. Contribution: none.
 - Method in use: t2_ours_para_t on BCall's 9.5M int8 Hailo-8L encoder.
 - Math target: none.
 - Reply owed (user): the machine-level install, Q-008. D1 board-confirmation question goes with the new plan. Storage: do not ask until needed (D-037).
-- Running: (a) referee on 1219-0541-D1: both start with a records check of Object; they differ on the board bar (PI: same sign inside the simulation interval; Codex: both board lower bounds above 0). (b) Codex writes plan D2 blind (1219-0541-D2). Then each S1. GPU lanes idle: no gated run until a plan names one.
+- Running: (a) E-0058 p2, gs09 GPUs 0-7, at most 30 min on the board -> readings -> D2 S2 or replan. (b) referee on 1219-0541-D1: both start with a records check of Object; they differ on the board bar (PI: same sign inside the simulation interval; Codex: both board lower bounds above 0) -> its S1.
 - Next: as above; the board comparison once at the end (D-022). Novelty is not required (G-14).
 - Ruled out: the pause as the cause (E-0039); more of E-0032's labels; belts that drive a grasped bowl (E-0038).
 - Armed wait: watch.py; hourly job.
@@ -29,7 +29,7 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 ## Queue
 - R: G-9 frontier refresh: merged into process/frontier.md (done); its theses check and research batch served D3, dropped with it (G-14). STAR (arXiv:2612.23995) stays a required comparison to name for D1.
 (best first; preregs exist and are locked unless noted)
-0. Joint plans D1, D2 (running) -> their S1.
+0. E-0058 p2 (running) -> D2 S2; referee D1 (running) -> its S1.
 - Storage: /data-store1 user quota 1804 of 2000 GB. Measured 12-18 23:45: this project's largest folders sum to about 75 GB (ckpt 15, huggingface 14, dfc3 13, image 8, es 7.5, dfc4 7), so most of the use is outside it: the user decides. process/site_cleanup.sh stays off: renumbered login2 experiments keep their old names on disk (E-0038 there = E-0048 here).
 2. E-0025 HOLD: 3 Pi repeats, Language-minus-Robot-init 0/+1/+4 (mean +1.67 [-3.50, 6.84]); Robot-init flips more (10-17% vs 3-10%).
 
