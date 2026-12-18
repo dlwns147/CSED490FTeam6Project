@@ -1,35 +1,35 @@
 {
  "coverage": {
   "OURS": {
-   "releases": 1679,
+   "releases": 1680,
    "placements": 438,
    "src_f_found": 0,
    "src_found": 0,
    "dd_unknown": 0
   },
   "PI0": {
-   "releases": 841,
+   "releases": 821,
    "placements": 267,
    "src_f_found": 0,
    "src_found": 0,
    "dd_unknown": 0
   },
   "TV": {
-   "releases": 567,
+   "releases": 503,
    "placements": 216,
    "src_f_found": 0,
    "src_found": 0,
    "dd_unknown": 0
   },
   "TV0": {
-   "releases": 1475,
+   "releases": 1342,
    "placements": 364,
    "src_f_found": 0,
    "src_found": 0,
    "dd_unknown": 0
   },
   "TV7": {
-   "releases": 1234,
+   "releases": 1134,
    "placements": 337,
    "src_f_found": 0,
    "src_found": 0,
@@ -140,13 +140,15 @@
    "last_end": {
     "table": 8,
     "hand": 6,
-    "no_stay": 3,
+    "no_release": 2,
+    "no_stay": 1,
     "air": 1
    },
    "longest_end": {
     "table": 4,
     "hand": 10,
-    "no_stay": 3,
+    "no_release": 2,
+    "no_stay": 1,
     "air": 1
    },
    "first_end": {
@@ -228,16 +230,16 @@
     "9": 5
    },
    "last_end": {
-    "no_stay": 14,
+    "no_stay": 11,
     "table": 10,
     "hand": 11,
-    "no_release": 3
+    "no_release": 6
    },
    "longest_end": {
-    "no_stay": 14,
+    "no_stay": 11,
     "hand": 15,
     "table": 6,
-    "no_release": 3
+    "no_release": 6
    },
    "first_end": {
     "none": 17,
@@ -317,14 +319,12 @@
    "last_end": {
     "table": 16,
     "hand": 14,
-    "no_release": 4,
-    "no_stay": 4
+    "no_release": 8
    },
    "longest_end": {
     "hand": 28,
     "table": 2,
-    "no_release": 4,
-    "no_stay": 4
+    "no_release": 8
    },
    "first_end": {
     "table": 3,
@@ -407,15 +407,15 @@
     "hand": 18,
     "table": 17,
     "air": 2,
-    "no_stay": 6,
-    "no_release": 7
+    "no_stay": 2,
+    "no_release": 11
    },
    "longest_end": {
     "hand": 26,
     "air": 3,
     "table": 8,
-    "no_stay": 6,
-    "no_release": 7
+    "no_stay": 2,
+    "no_release": 11
    },
    "first_end": {
     "hand": 29,
@@ -2309,7 +2309,7 @@
      "ep": 3
     },
     {
-     "n_rel": 33,
+     "n_rel": 34,
      "n_place": 1,
      "stale": false,
      "recontact": true,
@@ -2337,7 +2337,7 @@
      "ep": 4
     },
     {
-     "n_rel": 36,
+     "n_rel": 35,
      "n_place": 9,
      "stale": false,
      "recontact": true,
@@ -2747,13 +2747,13 @@
    "last_end": {
     "table": 7,
     "hand": 6,
-    "no_stay": 2,
+    "no_release": 2,
     "air": 1
    },
    "longest_end": {
     "table": 3,
     "hand": 10,
-    "no_stay": 2,
+    "no_release": 2,
     "air": 1
    },
    "rows": [
@@ -2898,14 +2898,14 @@
      "ep": 1
     },
     {
-     "n_rel": 16,
+     "n_rel": 0,
      "n_place": 0,
      "stale": false,
      "recontact": false,
      "recontact_bridge": false,
      "state": false,
-     "last_end": "no_stay",
-     "longest_end": "no_stay",
+     "last_end": "no_release",
+     "longest_end": "no_release",
      "longest_s": 0.0,
      "task": 4,
      "init": 10,
@@ -2926,14 +2926,14 @@
      "ep": 2
     },
     {
-     "n_rel": 2,
+     "n_rel": 0,
      "n_place": 0,
      "stale": false,
      "recontact": false,
      "recontact_bridge": false,
      "state": false,
-     "last_end": "no_stay",
-     "longest_end": "no_stay",
+     "last_end": "no_release",
+     "longest_end": "no_release",
      "longest_s": 0.0,
      "task": 4,
      "init": 2,
@@ -2998,14 +2998,16 @@
     "SH": 1
    },
    "last_end": {
-    "no_stay": 9,
+    "no_stay": 7,
     "table": 9,
-    "hand": 10
+    "hand": 10,
+    "no_release": 2
    },
    "longest_end": {
-    "no_stay": 9,
+    "no_stay": 7,
     "hand": 14,
-    "table": 5
+    "table": 5,
+    "no_release": 2
    },
    "rows": [
     {
@@ -3065,7 +3067,7 @@
      "ep": 3
     },
     {
-     "n_rel": 8,
+     "n_rel": 2,
      "n_place": 0,
      "stale": false,
      "recontact": false,
@@ -3275,7 +3277,7 @@
      "ep": 1
     },
     {
-     "n_rel": 14,
+     "n_rel": 7,
      "n_place": 0,
      "stale": false,
      "recontact": false,
@@ -3303,28 +3305,28 @@
      "ep": 0
     },
     {
-     "n_rel": 12,
+     "n_rel": 0,
      "n_place": 0,
      "stale": false,
      "recontact": false,
      "recontact_bridge": false,
      "state": false,
-     "last_end": "no_stay",
-     "longest_end": "no_stay",
+     "last_end": "no_release",
+     "longest_end": "no_release",
      "longest_s": 0.0,
      "task": 8,
      "init": 2,
      "ep": 2
     },
     {
-     "n_rel": 13,
+     "n_rel": 0,
      "n_place": 0,
      "stale": false,
      "recontact": false,
      "recontact_bridge": false,
      "state": false,
-     "last_end": "no_stay",
-     "longest_end": "no_stay",
+     "last_end": "no_release",
+     "longest_end": "no_release",
      "longest_s": 0.0,
      "task": 8,
      "init": 2,
@@ -3419,12 +3421,12 @@
    "last_end": {
     "table": 14,
     "hand": 14,
-    "no_stay": 3
+    "no_release": 3
    },
    "longest_end": {
     "hand": 26,
     "table": 2,
-    "no_stay": 3
+    "no_release": 3
    },
    "rows": [
     {
@@ -3778,7 +3780,7 @@
      "ep": 3
     },
     {
-     "n_rel": 32,
+     "n_rel": 31,
      "n_place": 3,
      "stale": false,
      "recontact": true,
@@ -3806,42 +3808,42 @@
      "ep": 4
     },
     {
-     "n_rel": 43,
+     "n_rel": 0,
      "n_place": 0,
      "stale": false,
      "recontact": false,
      "recontact_bridge": false,
      "state": false,
-     "last_end": "no_stay",
-     "longest_end": "no_stay",
+     "last_end": "no_release",
+     "longest_end": "no_release",
      "longest_s": 0.0,
      "task": 8,
      "init": 2,
      "ep": 0
     },
     {
-     "n_rel": 19,
+     "n_rel": 0,
      "n_place": 0,
      "stale": false,
      "recontact": false,
      "recontact_bridge": false,
      "state": false,
-     "last_end": "no_stay",
-     "longest_end": "no_stay",
+     "last_end": "no_release",
+     "longest_end": "no_release",
      "longest_s": 0.0,
      "task": 8,
      "init": 2,
      "ep": 2
     },
     {
-     "n_rel": 28,
+     "n_rel": 0,
      "n_place": 0,
      "stale": false,
      "recontact": false,
      "recontact_bridge": false,
      "state": false,
-     "last_end": "no_stay",
-     "longest_end": "no_stay",
+     "last_end": "no_release",
+     "longest_end": "no_release",
      "longest_s": 0.0,
      "task": 8,
      "init": 2,
@@ -3882,15 +3884,15 @@
     "hand": 17,
     "table": 11,
     "air": 2,
-    "no_stay": 6,
-    "no_release": 1
+    "no_stay": 2,
+    "no_release": 5
    },
    "longest_end": {
     "hand": 25,
     "air": 2,
     "table": 3,
-    "no_stay": 6,
-    "no_release": 1
+    "no_stay": 2,
+    "no_release": 5
    },
    "rows": [
     {
@@ -4286,7 +4288,7 @@
      "ep": 2
     },
     {
-     "n_rel": 11,
+     "n_rel": 9,
      "n_place": 1,
      "stale": false,
      "recontact": true,
@@ -4314,28 +4316,28 @@
      "ep": 2
     },
     {
-     "n_rel": 23,
+     "n_rel": 0,
      "n_place": 0,
      "stale": false,
      "recontact": false,
      "recontact_bridge": false,
      "state": false,
-     "last_end": "no_stay",
-     "longest_end": "no_stay",
+     "last_end": "no_release",
+     "longest_end": "no_release",
      "longest_s": 0.0,
      "task": 8,
      "init": 10,
      "ep": 3
     },
     {
-     "n_rel": 27,
+     "n_rel": 0,
      "n_place": 0,
      "stale": false,
      "recontact": false,
      "recontact_bridge": false,
      "state": false,
-     "last_end": "no_stay",
-     "longest_end": "no_stay",
+     "last_end": "no_release",
+     "longest_end": "no_release",
      "longest_s": 0.0,
      "task": 8,
      "init": 15,
@@ -4356,28 +4358,28 @@
      "ep": 2
     },
     {
-     "n_rel": 11,
+     "n_rel": 0,
      "n_place": 0,
      "stale": false,
      "recontact": false,
      "recontact_bridge": false,
      "state": false,
-     "last_end": "no_stay",
-     "longest_end": "no_stay",
+     "last_end": "no_release",
+     "longest_end": "no_release",
      "longest_s": 0.0,
      "task": 8,
      "init": 2,
      "ep": 3
     },
     {
-     "n_rel": 23,
+     "n_rel": 0,
      "n_place": 0,
      "stale": false,
      "recontact": false,
      "recontact_bridge": false,
      "state": false,
-     "last_end": "no_stay",
-     "longest_end": "no_stay",
+     "last_end": "no_release",
+     "longest_end": "no_release",
      "longest_s": 0.0,
      "task": 8,
      "init": 2,
