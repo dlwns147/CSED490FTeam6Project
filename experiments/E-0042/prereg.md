@@ -28,6 +28,9 @@
   (4) Units are grouped by their first failure in arm PP. That selects on an outcome, so the groups are read for sign only, as registered, never for size.
   (5) "Clean" is the LIBERO-Plus unperturbed scene.
 
+  (6) If rule_resolved and rule_nogap are both 1, the gap is too small to act on: the result is kill and no training follows, whatever analyze.py names.
+- Fix-checked: fixcheck_1, sha256 0f820423a417c2edd494298aff477d02f4ede9fe94fdc5c3603dd8c8b7b2cb77; item (6), the sentence it asked for, and this line were added after it.
+
 ```predictions
 - {role: win, metric: rule_resolved, group: V30, vs: OPEN, direction: above, threshold: 0.5, rule: true, analyzer: code/analyze.py}
 - {role: kill, metric: rule_nogap, group: V30, vs: OPEN, direction: above, threshold: 0.5, rule: true, analyzer: code/analyze.py}
