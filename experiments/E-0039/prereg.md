@@ -29,6 +29,13 @@
   (3) Two-sided 95% intervals; the margin is 17 pp, half of TV's own 33 pp first-grasp loss to motion.
   (4) Rule, per policy P, with M_P = moving G(fast) - G(pause). TIMING: A_P and M_P lower bounds > 0 and the A_P estimate stays >= +5 pp after dropping its most influential task. NOT-TIMING: not TIMING, and the upper bounds of A_P and M_P both < +17 pp. Else OPEN. Experiment, in this order: WIN if both are TIMING; KILL if TV is NOT-TIMING and OURS is not TIMING; else INCONCLUSIVE, reported per policy. The 10% artefact gate and its sensitivity rule stay. rule_win and rule_kill are written 0/1 for OURS and 0 for TV.
 
+- Final revision after exec_1 (2026-12-18, before any registered data):
+  (1) The registered verdict is the one code/analyze.py writes from the rule above, recomputed independently by the audit. The kit's scripts/score.py (14b8358) marks any single-row rule metric "invalid", so its verdict is not used here.
+  (2) The primary label stays as registered (two-finger contact). The hand check agreed on 17 of 20 traces; 2 of the 3 misses are real one-finger carries. The analyzer's one-finger variant is therefore a second sensitivity rule: if it gives another verdict, the result is INCONCLUSIVE.
+  (3) The 10% artefact gate covers the 8 decision cells; its sensitivity run drops a unit from all four cells of a policy.
+  (4) Limits stated in advance: fast arms still hold one step; the arm comes to rest during the long hold only; pause arms close later (about 8.5-11 s against 2.8 s) and so meet another belt phase. "Pause" means all of this together.
+  (5) The PI saw the smoke only as "10 cells complete", not its rates.
+
 ```predictions
 - {role: win, metric: rule_win, group: OURS, vs: TV, direction: above, threshold: 0.5}
 - {role: kill, metric: rule_kill, group: OURS, vs: TV, direction: above, threshold: 0.5}

@@ -27,6 +27,8 @@
   (5) CLAIM: "for this policy on M2 (target moves until touched, 10 cm/s), success@60 s with the policy running on the Pi 5 + Hailo-8L is within 10 pp of simulation; the environment is simulated and waits for the board". Sim may stand in for first-grasp or throughput statements only if those agree too: first-grasp difference inside (-10, +10) pp and BOARD / SIM throughput ratio inside (0.8, 1.25). First grasp uses E-0039's label (3-step closed command, no time window), because E-0039's review showed that the 4 s window counts second attempts. Nothing is said about TurboVLA or pi0.5.
   Known before the run (review_1, from E-0029 decisions): with one client the board gives a one-step delay in 55-74% of decisions, against 93% in E-0038's simulated mix, so E-0038 may have flattered OURS.
 
+- The registered verdict is the one code/analyze.py writes, recomputed by the audit; scripts/score.py (14b8358) marks single-row rule metrics "invalid" and is not used (as E-0039).
+
 ```predictions
 - {role: win, metric: rule_holds, group: BOARD, vs: SIM, direction: above, threshold: 0.5}
 - {role: kill, metric: rule_gap, group: BOARD, vs: SIM, direction: above, threshold: 0.5}
