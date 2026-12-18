@@ -1,0 +1,17 @@
+{"run_id": "E-0041-rng", "where": "gs09 dlimp", "gpu_ids": "1", "log": "/SSD/dl_imp_vla/work/E-0041/out/dev/rng*.log", "cmd": "code/clearance.py, tasks 3 4 5 7 9, inits 31-38 (no policy)", "status": "running", "start": 1797588312}
+{"run_id": "E-0041-rng", "event": "end", "end": 1797588383, "status": "done, results/ranges.json"}
+{"run_id": "E-0041-gate12", "where": "gs09 dlimp", "gpu_ids": "1,2,3", "log": "/SSD/dl_imp_vla/work/E-0041/out/gate/*.log", "cmd": "code/gate_scripted.sh (120 scripted trials, g1 g2)", "status": "running", "start": 1797588413}
+{"run_id": "E-0041-gate12", "event": "end", "end": 1797588837, "status": "done, 120 of 120 trials; g2 pass, g1 drop 60/60, hand 35/40 (5 released from about 2 cm, free fall > 0.5 m/s); results/gates_scripted_run1.json"}
+{"run_id": "E-0041-gate1b", "where": "gs09 dlimp", "gpu_ids": "1,2,3", "log": "/SSD/dl_imp_vla/work/E-0041/out/gate2/*.log", "cmd": "code/gate_scripted2.sh (40 hand placements, lower release)", "status": "running", "start": 1797588838}
+{"run_id": "E-0041-gate1b", "event": "end", "end": 1797588954, "status": "done, 40 of 40; results/gates_scripted.json"}
+{"run_id": "E-0041-g4", "where": "gs09 dlimp", "gpus": 3, "gpu_ids": "1,2,3", "log": "/SSD/dl_imp_vla/work/E-0041/out/g4.log", "cmd": "code/g4_jobs.py + pool.py: OURS, TV x moving, speed 0; tasks 3 4 5 7 9 x inits 31-34, 80 episodes", "status": "running", "start": 1797588954}
+{"run_id": "E-0041-g4", "event": "end", "end": 1797589062, "status": "EXIT 5, no episode ran (a name was undefined in the new runner branch); fixed"}
+{"run_id": "E-0041-g4-r2", "where": "gs09 dlimp", "gpus": 3, "gpu_ids": "1,2,3", "log": "/SSD/dl_imp_vla/work/E-0041/out/g4.log", "cmd": "code/g4.sh: OURS, TV x moving, speed 0; tasks 3 4 5 7 9 x inits 31-34, 80 episodes", "status": "running", "start": 1797589090}
+{"run_id": "E-0041-g4-r2", "event": "end", "end": 1797589434, "status": "EXIT 0, 20 of 20 jobs, 80 episodes"}
+{"run_id": "E-0041-g3b", "where": "gs09 dlimp", "gpu_ids": "1,2,3", "log": "/SSD/dl_imp_vla/work/E-0041/out/g3b/*.log", "cmd": "code/g3_scenes.sh (15 scripted near misses, check 2)", "status": "running", "start": 1797589561}
+{"run_id": "E-0041-g3b", "event": "end", "end": 1797589562, "status": "done"}
+{"run_id": "E-0041-g3b", "event": "end", "end": 1797589642, "status": "done, 15 scenes (a first start failed on an indentation error, nothing ran)"}
+{"run_id": "E-0041-g4b", "where": "gs09 dlimp", "gpus": 3, "gpu_ids": "1,2,3", "log": "/SSD/dl_imp_vla/work/E-0041/out/g4b.log", "cmd": "code/g4.sh with success check 2, same 80 episodes", "status": "running", "start": 1797589642}
+{"run_id": "E-0041-g4b", "event": "end", "end": 1797590065, "status": "EXIT 0, 20 of 20 jobs, 80 episodes, results/g4.json"}
+{"run_id": "E-0041-g3", "where": "gs09 dlimp", "gpu_ids": "2,3", "log": "/SSD/dl_imp_vla/work/E-0041/out/g3/*.log", "cmd": "code/g3_scenes.sh, first version (14 near misses, check 1)", "status": "running", "start": 1797589277, "note": "logged afterwards, start = first output file"}
+{"run_id": "E-0041-g3", "event": "end", "end": 1797589327, "status": "done, 14 scenes; results/g3_run1"}

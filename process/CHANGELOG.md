@@ -17,3 +17,6 @@
 
 ## 2026-12-18 kit 14b8358 -> 0e782c0
 PROCESS.md, score.py (composite rule rows), watch.py (UNASSESSED), templates; CLAUDE.md one sentence. No derivations here to assess.
+
+## 2026-12-18 kit 0e782c0 -> 60bae6b
+Cycle lines in Now; Advances: in probe briefs; strategy review reminder.

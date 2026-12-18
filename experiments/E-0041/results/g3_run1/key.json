@@ -1,0 +1,142 @@
+{
+ "00": {
+  "file": "g3/fr/drop_t3_i36_k1_2_free.npz",
+  "run": 98,
+  "check": true,
+  "last_frame": true,
+  "reader": true
+ },
+ "01": {
+  "file": "g4/fr/TV_mov_t5_e1.npz",
+  "run": 0,
+  "check": false,
+  "last_frame": false,
+  "reader": false
+ },
+ "02": {
+  "file": "g3/fr/hand_t7_i35_k0_2_held.npz",
+  "run": 0,
+  "check": false,
+  "last_frame": false,
+  "reader": false
+ },
+ "03": {
+  "file": "g4/fr/OURS_mov_t5_e2.npz",
+  "run": 0,
+  "check": true,
+  "last_frame": true,
+  "reader": true
+ },
+ "04": {
+  "file": "g3/fr/drop_t5_i35_k1_2_free.npz",
+  "run": 0,
+  "check": false,
+  "last_frame": false,
+  "reader": false
+ },
+ "05": {
+  "file": "g3/fr/drop_t3_i35_k0_2_free.npz",
+  "run": 0,
+  "check": false,
+  "last_frame": false,
+  "reader": false
+ },
+ "06": {
+  "file": "g3/fr/drop_t5_i36_k1_2_free.npz",
+  "run": 0,
+  "check": false,
+  "last_frame": false,
+  "reader": false
+ },
+ "07": {
+  "file": "g4/fr/OURS_mov_t5_e0.npz",
+  "run": 0,
+  "check": false,
+  "last_frame": false,
+  "reader": false
+ },
+ "08": {
+  "file": "g4/fr/OURS_mov_t9_e2.npz",
+  "run": 0,
+  "check": true,
+  "last_frame": true,
+  "reader": true
+ },
+ "09": {
+  "file": "g4/fr/OURS_mov_t9_e3.npz",
+  "run": 0,
+  "check": true,
+  "last_frame": true,
+  "reader": true
+ },
+ "10": {
+  "file": "g3/fr/drop_t3_i35_k1_2_free.npz",
+  "run": 0,
+  "check": false,
+  "last_frame": false,
+  "reader": false
+ },
+ "11": {
+  "file": "g3/fr/hand_t9_i36_k0_2_stay.npz",
+  "run": 57,
+  "check": true,
+  "last_frame": true,
+  "reader": false
+ },
+ "12": {
+  "file": "g3/fr/drop_t5_i35_k0_2_free.npz",
+  "run": 0,
+  "check": false,
+  "last_frame": false,
+  "reader": false
+ },
+ "13": {
+  "file": "g3/fr/drop_t3_i36_k0_2_free.npz",
+  "run": 97,
+  "check": true,
+  "last_frame": true,
+  "reader": false
+ },
+ "14": {
+  "file": "g3/fr/hand_t4_i35_k0_2_free.npz",
+  "run": 0,
+  "check": true,
+  "last_frame": false,
+  "reader": false
+ },
+ "15": {
+  "file": "g3/fr/drop_t5_i36_k0_2_free.npz",
+  "run": 0,
+  "check": false,
+  "last_frame": false,
+  "reader": false
+ },
+ "16": {
+  "file": "g3/fr/hand_t7_i36_k0_2_held.npz",
+  "run": 0,
+  "check": false,
+  "last_frame": false,
+  "reader": false
+ },
+ "17": {
+  "file": "g4/fr/TV_mov_t7_e1.npz",
+  "run": 0,
+  "check": false,
+  "last_frame": false,
+  "reader": false
+ },
+ "18": {
+  "file": "g3/fr/hand_t4_i36_k0_2_free.npz",
+  "run": 0,
+  "check": false,
+  "last_frame": false,
+  "reader": false
+ },
+ "19": {
+  "file": "g3/fr/hand_t9_i35_k0_2_stay.npz",
+  "run": 56,
+  "check": true,
+  "last_frame": true,
+  "reader": false
+ }
+}
