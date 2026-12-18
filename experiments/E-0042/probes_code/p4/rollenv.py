@@ -6,7 +6,17 @@ class Roll:
     def __init__(s, task, suite='libero_10'):
         cfg = LiberoEnv(task=suite, task_ids=[task], observation_height=256, observation_width=256); s.env = make_env(cfg, n_envs=1)[suite][task]; s.pre, _ = make_env_pre_post_processors(cfg, None)
         s.w = s.env.envs[0]; s.R = s.w._env.env; s.R.horizon = 10 ** 8; s.task = task
+        s.allow = set(); s._r0 = s.R.sim.render; s.R.sim.render = s._hook  # steps draw nothing; a picture is drawn only for the cameras in s.allow (the benchmark's render call, unchanged, for those)
         qa = s.R.robots[0]._ref_joint_pos_indexes; s.cid = s.R.sim.model.camera_name2id('agentview'); s.p0 = s.R.sim.model.cam_pos[s.cid].copy(); s.q0 = s.R.sim.model.cam_quat[s.cid].copy()
+    def _hook(s, *a, **kw):
+        cam = kw.get('camera_name', a[2] if len(a) > 2 else None); h = kw.get('height', a[1] if len(a) > 1 else 256); w_ = kw.get('width', a[0] if len(a) > 0 else 256)
+        if cam in s.allow: return s._r0(*a, **kw)
+        return np.zeros((h, w_, 3), np.uint8) if not kw.get('depth') else (np.zeros((h, w_, 3), np.uint8), np.zeros((h, w_), np.float32))
+    def draw(s, cams):
+        """processed observation of the current state with the given cameras drawn (the others are zeros)."""
+        s.allow = set(cams)
+        try: return s.proc(s.rerender())
+        finally: s.allow = set()
     def _free(s, n):
         try: return isinstance(s.R.sim.model.get_joint_qpos_addr(s.R.get_object(n).joints[-1]), tuple) and n in s.R.obj_body_id
         except Exception: return False
@@ -40,8 +50,10 @@ def quat_of(M):
     elif M[1, 1] > M[2, 2]: s = np.sqrt(1 + M[1, 1] - M[0, 0] - M[2, 2]) * 2; q = [(M[0, 2]-M[2, 0]) / s, (M[0, 1]+M[1, 0]) / s, s / 4, (M[1, 2]+M[2, 1]) / s]
     else: s = np.sqrt(1 + M[2, 2] - M[0, 0] - M[1, 1]) * 2; q = [(M[1, 0]-M[0, 1]) / s, (M[0, 2]+M[2, 0]) / s, (M[1, 2]+M[2, 1]) / s, s / 4]
     q = np.array(q); return q / np.linalg.norm(q)
+import mujoco
+def _cl(R): mujoco.mj_camlight(R.R.sim.model._model, R.R.sim.data._data)  # updates camera / light world poses only (sim.forward() would rewrite the solver warm start and make later steps differ)
 def set_pose(R, a, b, c):
     """The agentview camera of the Plus parametrisation 'view a b c 0 0' (campose.apply, validated on the 15 measured cells), from the nominal pose of this scene; no physics step."""
-    m = R.R.sim.model; M0 = mat_of(R.q0); p, M = _apply(R.p0, M0, a, b, c, 0, 0, (1, 1, 1, -1)); m.cam_pos[R.cid] = p; m.cam_quat[R.cid] = quat_of(M); R.R.sim.forward()
-def set_nominal(R): m = R.R.sim.model; m.cam_pos[R.cid] = R.p0; m.cam_quat[R.cid] = R.q0; R.R.sim.forward()
+    m = R.R.sim.model; M0 = mat_of(R.q0); p, M = _apply(R.p0, M0, a, b, c, 0, 0, (1, 1, 1, -1)); m.cam_pos[R.cid] = p; m.cam_quat[R.cid] = quat_of(M); _cl(R)
+def set_nominal(R): m = R.R.sim.model; m.cam_pos[R.cid] = R.p0; m.cam_quat[R.cid] = R.q0; _cl(R)
 Roll.set_pose = set_pose; Roll.set_nominal = set_nominal
