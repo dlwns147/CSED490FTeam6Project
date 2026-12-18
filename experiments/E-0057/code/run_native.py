@@ -23,6 +23,7 @@ CFG = dict(runner='native-v1', E=E, D=D, H=H, NFE=4, maxs=MAXS, force=0, noise='
 def key(u, h): return f"{h}/{H5(u['unit'])}"
 todo = [u for i, u in enumerate(UN) if i % A.nshards == A.shard]
 if A.only: ids = set(json.load(open(A.only))); todo = [u for u in UN if u['unit'] in ids][A.shard::A.nshards]
+todo.sort(key=lambda u: u['family'] != 'Sensor Noise')  # Sensor noise episodes are the slowest: first
 if A.limit: todo = todo[:A.limit]
 valid = lambda f: os.path.exists(f + '.json') and os.path.exists(f + '.npz') and json.load(open(f + '.json')).get('cfg') == CFG | dict(tag=A.tag)
 todo = [(u, [h for h in heads if not valid(f'{A.out_dir}/{key(u, h)}')]) for u in todo]; todo = [(u, hs) for u, hs in todo if hs]
