@@ -17,6 +17,7 @@ reproduction status; for settings that cannot be compared, the difference and th
 ## Calls
 <!-- one line per executor call: date · what it did · files changed -->
 - 2026-12-19 · call p1 (probe): built the catalog, exclusion list and manifest builder; the manifest quota cannot be filled, so stopped before any episode (no GPU used). Files: code/{catalog,exclusions,std_ref,manifest}.py, code/{sync,g09}.sh, results/{catalog_raw,exclusions,manifest_report}.json, results/probes/p1.md.
+- 2026-12-19 · call p2 (probe, status probed): froze both manifests (208+100 verdict, 140+40 development), built the native runner, ran 360 development episodes on gs09 GPUs 4-7 (28.7 min, 1.9 GPU-h), repeats, sheets, precision projection. Registered-bootstrap separations 15.2 pp (primary, needs <13) and 18.0 pp (nominal, needs <10): not met; registered run projected 3.1 GPU-h. Details: results/probes/p2.md. Files: code/{manifest,audit_manifest,scene57,policy57,phases,run_native,run_native_frames,nrun,dev_job,extra_job,sanity_native,check_dispatch,collect_dev,analyze_dev,compare_runs,make_sheets,p4_replay,p4_replay_cmp,rg}.*, results/{manifest,dev_manifest}.json etc., results/probes/p2.md, jobs.jsonl.
 
 ## Breakdown and outputs
 <!-- score.py per-level table (every Breakdown factor); failure types counted in the outputs; 2-3 quoted examples per
