@@ -1,5 +1,18 @@
 # Findings digest (newest first)
 
+## 2026-12-19 02:45 KST
+Goal status: no deliverable is met. Wanted: a board-measured gain on a harder benchmark over the policy in use (best 66 of 105; pi0.5 85 of 105 in simulation); a board-measured win on moving targets against TurboVLA or pi0.5; one adopted new idea. Derived designs tested against a baseline: 0. Missing most: whether the new camera-trained policy head helps over the whole benchmark, and why our policy loses the object after releasing it on a moving target.
+
+**A target that never stops: no advantage over TurboVLA shown.** In simulation, with decision times measured on the Raspberry Pi, our policy and the released TurboVLA had to put a bowl on a plate that keeps moving back and forth. Ours solved 113 of 150 episodes, TurboVLA 112. Ours finished 1.37 times as many per minute, with an uncertainty of 0.81 to 2.47, so neither is shown to be better. With the plate at rest both solved all 50 and ours was 2.4 times as fast (1.9 to 3.1). pi0.5 on a GPU solved 132 of 150, clearly more than ours. By the rule fixed in advance there is no board run. Registered, audited, one run. In our setup TurboVLA is weaker than in its paper (88 against 99.2% on the standard task). [E-0043]
+
+**Our failures come after the release.** Our policy lifted the bowl in all 150 moving episodes; 36 of its 37 failures were bowls put on the plate that did not stay three seconds. Descriptive; the cause is being analysed from the logged episodes. [E-0043]
+
+**Training on two views of the same scene helps when the camera has moved.** With the encoder unchanged, the policy head trained on paired views solved 39 of 60 episodes from a moved camera, against 20 for the head in use (+27 points, uncertainty +8 to +47). An extra term that asks for equal outputs in both views added nothing that can be told from noise. The three tasks without training data did not improve, and solved 8 instead of 12 of 16 from the normal camera. A known method; one training run, development scenes, not audited. [E-0042 p4]
+
+**That gain is not lost on the real chip.** With features computed by the Hailo-8L in 8-bit precision, the new head's advantage in command error is the same as in floating point (ratio 1.00, uncertainty 0.97 to 1.06). Success on the board was not measured. [E-0042 p5]
+
+**Literature.** Two independent searches found no policy running on a Pi-class board with a success rate under visual perturbations, and no comparison with pi0.5 and TurboVLA on a target that keeps moving at timing measured on the device. [G-9]
+
 ## 2026-12-18 22:45 KST
 Goal status: no deliverable is met. Wanted: a board-measured gain on a harder benchmark over the policy in use; a board-measured win on moving targets against TurboVLA or pi0.5; one adopted new idea. Derived designs tested against a baseline: 0. Missing most: the comparison with TurboVLA on a target that never stops (its simulation stage is in review), and the cause of failures when the camera moves.
 
