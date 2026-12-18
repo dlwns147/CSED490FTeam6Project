@@ -39,14 +39,18 @@ def unit(r, split, kind, k, sha, prior):
     ident = f"{r['name']}|init{k}"
     return dict(unit=ident, setting='perturbed', split=split, family=r['cls'], task=r['task'], cell=r['id'], name=r['name'], subtype=r['sub'], view=r.get('view'), lang=r['lang'], init=k, init_sha=sha, bddl_sha=bddl_sha(r), prior_exposed=prior, ep_seed=int(H(f"epseed|{SEED}|{ident}")[:8], 16) % (2 ** 31), rank=H(f"{SEED}|{r['name']}")[:12])
 dev, ver = [], []; fail = []
+NV = lambda t, f: 2 if (t == 7 and f in ('Background Textures', 'Light Conditions')) else 3  # prereg Revision 1: two verdict variants in task 7 Background and Light
 for f in FAM:
     for t in range(10):
-        C = sorted([r for r in cells[(t, f)] if not r['identity_cam'] and len(init_sha(r['id'])) >= 20], key=lambda r: H(f"{SEED}|{r['name']}")); prior = [r for r in C if r['name'] in X]; fresh = [r for r in C if r['name'] not in X]
-        d = (prior + fresh)[:2]; v = [r for r in fresh if r not in d][:3]
-        rep['quota'][f'{t}|{f}'] = dict(total=len(cells[(t, f)]), identity_cam=sum(r['identity_cam'] for r in cells[(t, f)]), short_init=sum(len(init_sha(r['id'])) < 20 for r in cells[(t, f)]), prior=len(prior), fresh=len(fresh), fresh_any_init=sum(r['name'] not in X and not r['identity_cam'] for r in cells[(t, f)]), n_init_values=sorted({len(init_sha(r['id'])) for r in cells[(t, f)]}), dev=[(r['name'], r['name'] in X) for r in d], dev_prior=sum(r['name'] in X for r in d), n_verdict=len(v))
-        if len(v) < 3 or len(d) < 2: fail.append((t, f))
-        for r, split, lst in [(x, 'dev', dev) for x in d] + [(x, 'verdict', ver) for x in v]:
-            k, sha = pick_init(r, range(6, 20), split)
+        need = 1 if f == 'Objects Layout' else 20  # Object: the sole native state (index 0); others: indices 6-19 must exist
+        C = sorted([r for r in cells[(t, f)] if not r['identity_cam'] and len(init_sha(r['id'])) >= need], key=lambda r: H(f"{SEED}|{r['name']}")); prior = [r for r in C if r['name'] in X]; fresh = [r for r in C if r['name'] not in X]
+        v = fresh[:NV(t, f)]  # verdict first, from fresh variants in hash order
+        rest_fresh = [r for r in fresh if r not in v]
+        d = (rest_fresh if f == 'Objects Layout' else prior + rest_fresh)[:2]  # development: Object from remaining fresh; others exposed first, then fresh
+        rep['quota'][f'{t}|{f}'] = dict(total=len(cells[(t, f)]), identity_cam=sum(r['identity_cam'] for r in cells[(t, f)]), short_init=sum(len(init_sha(r['id'])) < need for r in cells[(t, f)]), prior=len(prior), fresh=len(fresh), n_init_values=sorted({len(init_sha(r['id'])) for r in cells[(t, f)]}), dev=[(r['name'], r['name'] in X) for r in d], dev_prior=sum(r['name'] in X for r in d), n_verdict=len(v), want_verdict=NV(t, f))
+        if len(v) < NV(t, f) or len(d) < 2: fail.append((t, f, 'variants'))
+        for r, split, lst in [(x, 'verdict', ver) for x in v] + [(x, 'dev', dev) for x in d]:
+            k, sha = pick_init(r, [0] if f == 'Objects Layout' else range(6, 20), split)
             if k is None: fail.append((t, f, 'init', r['name'])); continue
             lst.append(unit(r, split, 'p', k, sha, r['name'] in X))
 # nominal: canonical task, plus-package base bddl and init files; dev: 4 of indices 0-5; verdict: 10 of 6-19
@@ -65,10 +69,10 @@ for s in std:
 # audit: identity of a verdict unit never equals a dev unit's (task, scene, instruction, init content), and unique units
 key = lambda u: (u['task'], u['bddl_sha'], u['lang'], u['init_sha'])
 dk = {key(u) for u in dev}; vk = [key(u) for u in ver]
-rep['verdict_in_dev'] = sum(k in dk for k in vk); rep['verdict_dup'] = len(vk) - len(set(vk)); rep['dev_dup'] = len(dev) - len(dk); rep['verdict_prior_exposed'] = sum(u['prior_exposed'] for u in ver and [x for x in ver if x['setting'] == 'perturbed'])
+rep['verdict_in_dev'] = sum(k in dk for k in vk); rep['verdict_dup'] = len(vk) - len(set(vk)); rep['dev_dup'] = len(dev) - len(dk); rep['verdict_prior_exposed'] = sum(u['prior_exposed'] for u in ver if u['setting'] == 'perturbed')
 rep['verdict_name_in_exclusions'] = sum(u['name'] in X for u in ver if u['setting'] == 'perturbed'); rep['verdict_in_dev_names'] = len({u['name'] for u in ver} & {u['name'] for u in dev if u['setting'] == 'perturbed'})
 rep['counts'] = dict(dev_perturbed=sum(u['setting'] == 'perturbed' for u in dev), dev_nominal=sum(u['setting'] == 'nominal' for u in dev), verdict_perturbed=sum(u['setting'] == 'perturbed' for u in ver), verdict_nominal=sum(u['setting'] == 'nominal' for u in ver))
-rep['dev_prior_variants'] = sum(u['prior_exposed'] for u in dev if u['setting'] == 'perturbed'); rep['fail'] = fail
+rep['dev_prior_variants'] = sum(u['prior_exposed'] for u in dev if u['setting'] == 'perturbed'); rep['fail'] = fail; rep['sparse_dev'] = {k: v['dev'] for k, v in rep['quota'].items() if k in ('7|Background Textures', '7|Light Conditions')}; rep['verdict_per_stratum'] = dict(collections.Counter(f"{u['task']}|{u['family']}" for u in ver if u['setting'] == 'perturbed')); rep['dev_per_stratum'] = dict(collections.Counter(f"{u['task']}|{u['family']}" for u in dev if u['setting'] == 'perturbed'))
 json.dump(rep, open(OUT + '/manifest_report.json', 'w'), indent=1)
 if fail: print('QUOTA FAIL', fail); sys.exit(3)
 for n, L in (('dev_manifest', dev), ('manifest', ver)): json.dump(dict(seed=SEED, units=L), open(f'{OUT}/{n}.json', 'w'), indent=0)

@@ -1,0 +1,86 @@
+{
+ "verdict_init_content_equals_training_state": [],
+ "verdict_init_content_equals_E0042_state_0_1": [],
+ "verdict_nominal_idx_in_0_5_or_20_38": [],
+ "verdict_in_dev_by_content": [],
+ "verdict_variant_names_in_dev": [],
+ "verdict_prior_exposed": [],
+ "duplicate_units_verdict": 0,
+ "duplicate_units_dev": 0,
+ "seeds_unique_verdict": true,
+ "verdict_perturbed_strata": 70,
+ "verdict_stratum_sizes": {
+  "3": 68,
+  "2": 2
+ },
+ "verdict_two_unit_strata": [
+  [
+   7,
+   "Background Textures"
+  ],
+  [
+   7,
+   "Light Conditions"
+  ]
+ ],
+ "verdict_by_family": {
+  "Background Textures": 29,
+  "Camera Viewpoints": 30,
+  "Light Conditions": 29,
+  "Sensor Noise": 30,
+  "Language Instructions": 30,
+  "Robot Initial States": 30,
+  "Objects Layout": 30,
+  "Nominal": 100
+ },
+ "verdict_by_task_perturbed": {
+  "0": 21,
+  "1": 21,
+  "2": 21,
+  "3": 21,
+  "4": 21,
+  "5": 21,
+  "6": 21,
+  "7": 19,
+  "8": 21,
+  "9": 21
+ },
+ "verdict_nominal_by_task": {
+  "0": 10,
+  "1": 10,
+  "2": 10,
+  "3": 10,
+  "4": 10,
+  "5": 10,
+  "6": 10,
+  "7": 10,
+  "8": 10,
+  "9": 10
+ },
+ "dev_by_family": {
+  "Background Textures": 20,
+  "Camera Viewpoints": 20,
+  "Light Conditions": 20,
+  "Sensor Noise": 20,
+  "Language Instructions": 20,
+  "Robot Initial States": 20,
+  "Objects Layout": 20,
+  "Nominal": 40
+ },
+ "dev_prior_exposed_by_family": {
+  "Background Textures": 20,
+  "Camera Viewpoints": 20,
+  "Light Conditions": 19,
+  "Sensor Noise": 20,
+  "Language Instructions": 20,
+  "Robot Initial States": 20
+ },
+ "objects_verdict_init": [
+  0
+ ],
+ "nonobject_verdict_init_range": [
+  6,
+  19
+ ],
+ "ok": true
+}
