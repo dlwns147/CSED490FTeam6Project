@@ -1,0 +1,8 @@
+START 1797598531 gpus 1,2,3 k 7
+servers ready 9
+done 1 of 1 TV_mov_t6_i40.json 50 s gpu 1 at 50
+wall 50 s 1 jobs
+stopped
+STAGE cont 4 of 4 wall 0 s
+stopped
+EXIT 0 1797598705

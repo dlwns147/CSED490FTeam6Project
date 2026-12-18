@@ -1,0 +1,15 @@
+none_g1 warm-up s 2.8
+none_g1 ms med 606.1 repeat diff 0.0
+default_g2 warm-up s 1.7
+default_g2 ms med 330.1 repeat diff 0.0
+default_g3 warm-up s 43.6
+default_g3 ms med 337.5 repeat diff 0.0
+ro_g1 warm-up s 205.5
+ro_g1 ms med 127.3 repeat diff 0.0
+none_g1 default_g2 0.02051551640033722
+none_g1 default_g3 0.02051551640033722
+default_g2 default_g3 0.0
+none_g1 ro_g1 0.02051551640033722
+default_g2 ro_g1 0.0
+default_g3 ro_g1 0.0
+END

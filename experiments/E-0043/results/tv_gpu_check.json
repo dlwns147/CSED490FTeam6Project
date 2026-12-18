@@ -1,0 +1,20 @@
+{
+ "rel": {
+  "pairs": 24,
+  "max_abs_diff_normalised": 2.9206275939941406e-06,
+  "mean_abs_output": 0.35009607672691345,
+  "text_same": true
+ },
+ "io": {
+  "pix_max_diff": 0.0,
+  "state_max_diff": 0.0,
+  "action_max_diff": 0.0,
+  "chunk_vs_official_cpu": 8.344650268554688e-07
+ },
+ "bc": {
+  "pairs": 24,
+  "max_abs_diff_normalised": 3.2186508178710938e-06,
+  "mean_abs_output": 0.3506145179271698,
+  "text_same": true
+ }
+}
