@@ -1,0 +1,6 @@
+slurmstepd-n47: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n47: error: Setting TMPDIR to /tmp
+host n47 job 1834611 restart 0 gpus 0 start 2026-12-18T22:05:25+09:00
+plan: E-0042 sl1 job 1834611 node n47 gpus 0 (RTX 3090, 1 visible) cpus 8 mem 65536 MB clients/gpu 5
+2 jobs 8 episodes
+start E-0042-sl1: 0 of 8 episodes present, log /SSD/dl_imp_vla/work/E-0042/out/sl1.log

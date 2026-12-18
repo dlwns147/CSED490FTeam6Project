@@ -16,3 +16,4 @@
 {"run_id": "E-0043-dry2-1797598236", "event": "end", "end": 1797598518, "status": "EXIT 0"}
 {"run_id": "E-0043-dry2-1797598531", "where": "gs09 dlimp", "gpus": 3, "log": "/SSD/dl_imp_vla/work/E-0043/out/dry2.log", "cmd": "code/launch.sh dry2 --dry 1 --tasks 1,6 (stage S, code_rev 56ba2ad694d39403)", "status": "running", "start": 1797598531}
 {"run_id": "E-0043-dry2-1797598531", "event": "end", "end": 1797598705, "status": "EXIT 0"}
+{"run_id": "E-0043-sl1", "where": "slurm RTX3090", "job_id": "1834612", "host": "gsai-login-2", "node": "n49", "restart": 0, "gpus": 1, "gpu_ids": "0", "gpu_type": "RTX 3090", "clients_per_gpu": 6, "cpus": 8, "log": "logs/pi_E-0043-sl1-1834612.out", "cmd": "cluster/exp.sbatch E-0043 sl1 --dry 1 --tasks 1 --arms PI0,OURS,TV --conds mov", "code_rev": "0e23f1826a80af29", "status": "running", "start": 1797599166}

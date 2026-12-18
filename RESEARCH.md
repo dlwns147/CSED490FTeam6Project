@@ -9,8 +9,8 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 - Method in use: t2_ours_para_t on BCall's 9.5M int8 Hailo-8L encoder.
 - Math target: none.
 - Reply owed: the user decides the machine-level install, Q-003, Q-008.
-- Running: Slurm job 1834608 asset copy (CPU only). Then two smokes on Slurm, 1 GPU each: pi_E-0042-sl1, then pi_E-0043-sl1 (cluster/README.md steps 5-6). Each ends -> compare with the gs09 episode lengths / outcomes; same -> Slurm runs may be used, different -> no pooling with gs09.
-- Next: smokes -> E-0043: settle the 4 decisions in its report.md, fix check, lock, stage S in sim; the board once at the end (D-022). In parallel: probe p1 (experiments/E-0042/results/probes/p1.md) needs its Result reading -> D1 design for viewpoint change through the gate.
+- Running: Slurm smokes, 1 GPU each: 1834611 pi_E-0042-sl1, 1834612 pi_E-0043-sl1 (cluster/README.md steps 5-6; assets copied, 16 files). Each ends -> compare with the gs09 episode lengths / outcomes; same -> Slurm runs may be used, different -> no pooling with gs09. Codex reading of probe p1: process/readings/E-0042-p1/reading.md -> its `next` or a decision review.
+- Next: smokes -> E-0043: settle the 4 decisions in its report.md, fix check, lock, stage S in sim; the board once at the end (D-022). reading E-0042-p1 (PI): shows no support for the tag lowering success, not that it is harmless (T_P interval reaches -18.9); Camera gap stays large (+50.0, lower bound 23.3, just under the 25 bar) / next: D1 design for viewpoint change through the gate.
 - Moved (D-023, D-025): the PI is this session on gsai-login-2; the gs09 session ended 2026-12-18 22:03 KST after its last push; nothing of ours runs on gs09 and the Pi is free.
 - Ruled out: the pause as the cause (E-0039); more of E-0032's labels; belts that drive a grasped bowl (E-0038).
 - Just finished: E-0039 KILL, E-0040 HOLDS, E-0042 hold (audits pass); E-0041 gates pass.

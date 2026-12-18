@@ -1,0 +1,24 @@
+slurmstepd-n1: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n1: error: Setting TMPDIR to /tmp
+start 2026-12-18T22:03:30+09:00 on n1: 18 files -> /data-store1/leesangjun/dl_imp_vla/ssd
+to fetch 5263 MB, free 196856707 MB (a quota may be lower)
+FETCHED huggingface/H-EmbodVis/TurboVLA/checkpoints/libero/turbovla_libero.pth 22:03:42
+FETCHED huggingface/google-bert/bert-base-uncased/config.json 22:03:43
+FETCHED huggingface/google-bert/bert-base-uncased/tokenizer_config.json 22:03:43
+FETCHED huggingface/google-bert/bert-base-uncased/tokenizer.json 22:03:43
+FETCHED huggingface/google-bert/bert-base-uncased/vocab.txt 22:03:43
+FETCHED huggingface/google-bert/bert-base-uncased/model.safetensors 22:03:49
+FETCHED dl_imp_vla/work/E-0043/tv/bc_weights.pt 22:03:56
+FETCHED dl_imp_vla/work/E-0043/tv/aux_rel.npz 22:03:56
+FETCHED dl_imp_vla/work/E-0043/tv/aux_bc.npz 22:03:56
+HAVE dl_imp_vla/feat/x4dn3_pca.npz
+HAVE dl_imp_vla/turbo_ft/pi05feat_spatial.npz
+FETCHED dl_imp_vla/feat/rn50x4_image.npy 22:04:23
+FETCHED dl_imp_vla/feat/rn50x4_image2.npy 22:04:47
+FETCHED dl_imp_vla/turbo_ft/spatial_meta.npy 22:04:48
+FETCHED dl_imp_vla/turbo_ft/bcall_text_para.json 22:04:48
+FETCHED dl_imp_vla/turbo_ft/pi05_action_meanstd.npz 22:04:48
+FETCHED dl_imp_vla/ckpt/t2_E32_C.pt 22:04:49
+FETCHED dl_imp_vla/ckpt/t2_E32_R.pt 22:04:50
+have 2 fetched 16 replaced 0 differs 0 failed 0
+EXIT 0 1797599090
