@@ -1,7 +1,131 @@
-# Literature map: 2608.06965 2611.24455 2612.23995 2609.03715 2610.25376 camera viewpoint robustness small policy LIBERO-Plus
+# Literature map: 2608.06965, 2611.24455, 2612.23995, 2609.03715, 2610.25376, 2604.11757, camera, viewpoint
 
-0 papers (newest none); showing 0. Ids listed here need not be searched again.
+22 papers (newest 2026-12); showing 22. Ids listed here need not be searched again.
 
+- arXiv:2612.06802 (2026-12) GRACE-VLA: Geometry-Guided Rapid and Adaptive Contact-Aware Execution for Flow-Matching Vision-Language-Action Models
+  - result: ToolHang SmolVLA at NFE 2 scores 28.25% with geometry-based routing versus 14.75% with fixed horizon, while using 36.1% fewer calls.
+  - assumption: Predicted gripper geometry can identify when a fresh observation helps near contact.
+  - endpoint: Simulated precision-task success over four seeds and inference calls.
+  - open: Whether a camera-conditioned Pi head is correcting toward the right location in the first place.
+- arXiv:2612.14488 (2026-12) ViewLA: Recovering Frozen VLA Performance through Active Camera Control
+  - result: Mean π0.5 success under camera rotation and focal-length perturbations rises from 88.1% to 96.2%. ChunkAlign alone also reaches 96.2%.
+  - assumption: Pan, tilt, and zoom can bring the view closer to the training camera geometry.
+  - endpoint: Executed success across four perturbed LIBERO suites with frozen policies.
+  - open: Information gathering through the incumbent arm and camera setup when camera geometry is already correct.
+- arXiv:2612.26913 (2026-12) Learn Your Geometry
+  - result: Leads on four nominal tasks and generally on one-camera-shift Lift
+  - assumption: Calibrated multi-view ACT
+  - endpoint: Closed-loop simulated success, three training seeds
+  - open: Transfer to a frozen int8 encoder and severe all-camera shifts
+- arXiv:2612.22658 (2026-12) ScaleMore
+  - result: Camera 86.12% vs pi0.5 78.4%
+  - assumption: 2.8B motion expert and joint action-motion training
+  - endpoint: LIBERO-Plus Camera success
+  - open: A Camera-specific mechanism or matched edge cost
+- arXiv:2612.10381 (2026-12) VM-VLA
+  - result: Camera 79.2% vs pi0 13.8%
+  - assumption: Multiview supervision and monocular RGB deployment
+  - endpoint: LIBERO-Plus Camera success
+  - open: Fine manipulation under monocular spatial ambiguity
+- arXiv:2612.23995 (2026-12) STAR: Stratified Invariance and Action Refinement Empower Tiny Policies to Rival Billion-Parameter VLAs
+  - result: 65.95% and 66.88% Plus at 0.59M and 4.96M
+  - assumption: Task IDs and six-family Plus aggregate
+  - endpoint: Episode success (%)
+  - open: Selected physical rollouts, desktop timing, Pi success unverified
+- hf:GensPI/Motubrain2.0-LIBERO-Plus (2026-11) Motubrain 2.0 · LIBERO-Plus
+  - result: 9,538/10,030 = 95.1%
+  - assumption: Two camera histories, four denoising steps, 12 executed actions
+  - endpoint: Pooled Plus success
+  - open: No edge latency or energy
+- arXiv:2609.05178 (2026-11) LIBERO-RECOVER: Beyond Task Success Towards Failure Recovery in Robotic Manipulation Models
+  - result: The v4 results report temporal context raising OpenVLA-OFT recovery from 20.8% to 26.8% and GR00T N1.5 from 17.8% to 18.9%.
+  - assumption: Prior observations help identify deviations from the intended task state.
+  - endpoint: Original-task completion from reconstructed LIBERO failure states.
+  - open: Whether recovery context helps because it reveals the changed grasp or provides a broader reference for what failed.
+  - contradicts: arXiv:2610.25376 (teacher-state coverage as sufficient for recovery)
+- arXiv:2611.29068 (2026-11) ViewPACT: Multi-View Geometric Augmentation and Pose-Action Co-Training for Viewpoint-Robust Manipulation
+  - result: Joint geometric supervision raises mean unseen-view success from 37.4% to 78.4% in simulation and reaches 68.1% on four physical tasks.
+  - assumption: Training-time camera-frame pose supervision can support image-only deployment.
+  - endpoint: Unseen camera viewpoints and physical manipulation.
+  - open: A response to translated observations may arise from projection or state dependence even when the intended grasp is object-relative.
+- arXiv:2611.24455 (2026-11) Homeward
+  - result: Frozen pi0.5 76.5% to 95.1%
+  - assumption: Reference view, estimated 3D geometry and kinematic rendering
+  - endpoint: Success across 1,599 LIBERO-Plus Camera variants
+  - open: Wide-baseline pose drift, physical transfer and Pi cost
+- arXiv:2611.24360 (2026-11) Towards Pose-Robust Few-Shot Vision-Language-Action Models
+  - result: Plain prompts 63.8% to 87.7% with runtime alone
+  - assumption: RGB-D, scene calibration bundle and kinematic anchor
+  - endpoint: LIBERO-Plus Camera success over three evaluation seeds
+  - open: Signed first-command attribution and Pi cost
+- arXiv:2610.00317 (2026-10) DriftOPD
+  - result: teacher-free, rollout-free one-step distillation (drift loss plus frozen Q critic). Per the search summary, success on Plus tracks perturbation type more than distillation method (camera ~71, lighting ~98)
+  - assumption: offline demos plus approximate critic
+  - endpoint: LIBERO-Plus 10,030 instances × 1 episode; RoboCasa; real kit
+  - open: per-family table not read; λ=1 collapses
+- arXiv:2610.25376 (2026-10) TILDE: Teacher-in-the-Loop Distillation from Embodied Foundation Models
+  - result: on-policy distillation at student states plus teacher recovery trajectories via AutoDAgger (reward-model-triggered intervention, >2x faster collection than human-in-the-loop); up to 4.1x over BC on three real tasks (abstract)
+  - assumption: teacher can recover from student states
+  - endpoint: real-task success; LIBERO numbers per the project map
+  - open: student-capacity dependence untested
+  - contradicts: frontier A2 #1 (FastOPD Long 59.6 as the on-policy result)
+- arXiv:2610.23378 (2026-10) Look Before You Act: Bridging Active Perception and Vision-Language-Action Models via Observation-Aligned Data Adaptation
+  - result: On initial-occlusion LIBERO-Long, π0.5 scores 7.8% with standard training, 0.2% with naive active viewing, and 42.4% with ActiveAlign. The Spatial matched-state control scores 54.6% versus 78.2% with informative views.
+  - assumption: Training on the views and robot states induced by active perception makes those observations usable.
+  - endpoint: Closed-loop success on perturbed-start LIBERO and initial-occlusion LIBERO-Occ.
+  - open: Whether action supervision can teach the policy to obtain information during execution without a separate viewpoint-selection phase.
+- arXiv:2609.03715 (2026-09) MINERVA: How Small Can a Manipulation Policy Be and Still Solve LIBERO?
+  - result: 0.54M reaches 95.05% clean and 46.7% on its own Plus sample
+  - assumption: Task IDs and distinct Plus sampling from STAR
+  - endpoint: Simulated episode success (%)
+  - open: 11.5% camera and 1.1% light at 0.54M
+  - contradicts: implies LIBERO success without language grounding
+- arXiv:2609.36518 (2026-09) LIBERO-MAX: Do Robot Policies Adapt When the World Changes?
+  - result: Mid-task events reduce success by 11.0–25.7 pp across fourteen policies. Appendix G evaluates 18 policy/cadence combinations on 800 matched cases each, totaling 14,400 pairs. Every tested cadence leaves a dynamic deficit. For X-VLA on 1,000 camera-change cases at 50% intervention strength, mid-task success exceeds reset-change success by 22.1 pp [19.3,24.9].
+  - assumption: Holding initial conditions, policy seed and pre-event execution fixed within each pair identifies the consequence of introducing the event.
+  - endpoint: Paired closed-loop completion on LIBERO-Plus and PRO-derived cases under persistent environment changes.
+  - open: The cadence sweep changes pre-event prefixes across configurations. The timing comparison demonstrated in the checked appendix concerns camera changes. The paper leaves the controlled action-channel effect of a reversing receptacle open.
+- arXiv:2608.06965 (2026-08) Cross-View Action Consistency for Camera-Robust Vision-Language-Action Policies
+  - result: 79.8% to 87.2% with the same training pairs
+  - assumption: Action-equivalent paired views and shared flow coordinates, wrist masked
+  - endpoint: LIBERO-Plus Camera success, three training seeds
+  - open: Transfer to a frozen encoder with a retained wrist view
+- arXiv:2606.23625 (2026-06) Learning to See While Learning to Act: Diffusion Models for Active Perception in Robot Imitation
+  - result: The abstract reports improvements of up to 34% over prior methods on RLBench and zero-shot physical pick-and-place transfer after 50 digital-twin demonstrations.
+  - assumption: Demonstration keyframes can anchor viewpoint targets, with viewpoint refinement coupled to action denoising at test time.
+  - endpoint: Manipulation under occlusion in Ravens, RLBench, and physical depth-based pick-and-place.
+  - open: Transfer to native Plus L10 failures with fixed cameras and the incumbent four-evaluation Pi runtime.
+- arXiv:2606.10862 (2026-06) LIBERO-Occ: Evaluating and Improving Vision-Language-Action Models under Scene-Induced Occlusion via Viewpoint Imagination
+  - result: Viewpoint imagination reaches 65.05% average LIBERO-Occ success, 7.95 points above the strongest reported baseline. Supplying the complementary ground-truth observation raises success to 74.00%.
+  - assumption: A generated complementary view can infer task-relevant evidence from available observations.
+  - endpoint: Closed-loop success under scene-induced occlusion across LIBERO suites.
+  - open: How often an actual observation acquired through an ordinary robot motion resolves uncertainty that imagination cannot resolve.
+- arXiv:2604.24921 (2026-04) Libra-VLA
+  - result: LIBERO-Plus zero-shot avg 79.5 (Robot 48.8, Camera 68.9). SFT avg 82.3 (Robot 41.8, Camera 94.5). Reproduced SFT baselines: π0.5* Robot 41.7 / Camera 70.3; OFT+ Robot 30.3 / Camera 92.8.
+  - assumption: SFT on the LIBERO-Plus training set (perturbation content unstated)
+  - endpoint: LIBERO-Plus per-axis success
+  - open: Why SFT lifts Camera but not Robot (Robot falls 48.8→41.8)
+  - contradicts: the frontier's data-coverage account for the Robot axis
+- neurips2026:178329 () Same Scene, Different Answer: Variance and Rollout Budgets for Flow-Policy Evaluation
+  - result: fixed initial state leaves 61-84% of outcome variance (3 LIBERO policies); flow sampler 38.5% and system nondeterminism 46.0% on the informative task; seed-only reruns span 2.2 pp, a band that contains 27% of claimed gains in 50 papers; pi0.5 1-step Euler at horizon 10 indistinguishable from 10-step at 2.7x lower latency (costs 4.7 pp under camera shift)
+  - assumption: fixed simulated timing; GPU nondeterminism is the system term
+  - endpoint: LIBERO success variance per episode
+  - open: no hardware timing jitter or board deployment; ~15% of variance unpartitioned
+- OpenReview:jBuHTKYsK4 () LIBERO-MAX
+  - result: 8,000 paired Base/Dynamic rollouts, 14 policies; one persistent event drops success 11.0-25.7 pp; 20.8-56.1% of Base successes fail after the event; target/receptacle relocation and camera/sensor changes give the largest shared losses; query cadence sweep (800 pairs) does not close the gap
+  - assumption: a single persistent event after a shared action prefix isolates adaptation
+  - endpoint: paired success, LIBERO tasks, sim
+  - open: no static displaced-object control, so relocation loss is not separated from static position generalization; models and sizes not on the abstract page
+  - contradicts: arXiv:2609.22587 / arXiv:2611.15491 (inference timing as the main lever for changing targets)
 
 ## Searches already made
 
+- Motubrain 2.0 LIBERO-Plus per-dimension results Robot initial state Camera -> Motubrain per-axis Robot score not found
+- TILDE arXiv:2610.25376 abstract check -> abstract has no LIBERO-10 numbers, student size or capacity ablation; full HTML not read
+- Direct frontier checks 2611.03103, 2609.22587, 2610.25376, 2610.21522, 2611.15491, 2610.24579 -> The checked accounts support timing, continuity and student-state correction. None of the checked abstracts resolves the interaction between an endogenous stopping location and subsequent static recovery.
+- "LIBERO" active perception wrist camera next best view VLA occlusion December 2026 teacher-student after:2026-12-08 -> ViewLA restores perturbed camera geometry. ActiveAlign tests informative views and adaptation at episode start. Neither establishes that a single small distilled head can actively expose a decision-relevant cue through the existing cameras on standard Plus L10 starts.
+- after:2026-12-13 LIBERO Plus small student VLA self occlusion counterfactual policy hand camera reveal imitation -> No newer qualifying primary result surfaced. The December 10 VSAS paper provides an additional recovery comparator.
+- December 2026 robot camera geometry viewpoint generalization calibrated multi-view imitation -> §III-C and §§IV-A–E give the one-camera comparison and the limit under simultaneous shifts
+- LIBERO-Plus camera perturbation December 2026 viewpoint generalization -> ScaleMore Table 14 and VM-VLA Table S2 compare whole systems, leaving signed action effects unresolved
+- camera canonicalization nominal training view robot policy LIBERO-Plus Camera -> Homeward 2D and 3D comparisons and WACO Table VII isolate the value of a restoration front end within each study
+- December 2026 tiny manipulation policy LIBERO-Plus camera perturbation -> STAR Table 1, §4.3 and Apps. A/C/D; MINERVA §V-I and §VI
