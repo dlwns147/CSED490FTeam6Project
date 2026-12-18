@@ -4,12 +4,12 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 
 ## Now
 - Goal status: no deliverable met. D1 (harder benchmark, board): not met; LIBERO-Plus LIBERO-10 board 66/105 vs pi0.5 85/105 sim; 210-cell panel 187/210 vs 172/210 for the predecessor (E-0029). D2 (dynamic vs TurboVLA / pi0.5, board): not met. D3 (novel idea): dropped by the user (G-14). Cycles completed: 0. Closed without meeting the goal: D1 1, D2 0.
-- Plan D1: being planned again (G-15: show, on the board, that our policy beats the strongest baseline on the same board, where it can; G-12 overall success). Records: LIBERO-Plus Spatial, same 210 cells, ours 187 (E-0029) vs further-trained TurboVLA 79.0% (Q-Pi40), separate runs, used cells; Object 81.0 board vs released TurboVLA 60.0 sim; pi0.5 above us on both (91.9, 88.6 sim). 1219-0541-D1 (retrain the Object head) not agreed. Contribution: none.
+- Plan D1: 1219-0545-D1 (Codex's, in force, after G-15): LIBERO-Plus Spatial, fresh starts of known variants, ours in use vs TurboVLA further trained on pi0.5 rollouts, both on the Pi, overall success. S1 = E-0059 p2 (baseline rerun, paired records, panel, precision, board time) + E-0058 p2 -> S2 prereg -> S3 sim on development cells -> S4 board. Records, same used cells, separate runs: 187 of 210 vs 79.0%. pi0.5 is above us (91.9 sim) and does not fit the board. Contribution: none.
 - Plan D2: 1219-0541-D2 (Codex's, in force): moving plate, tasks 2, 5, 6, 8, 9, panel without task 5 beside it; pi0.5 = official openpi. S1 = E-0058 p2: release-native TurboVLA environment, 179 of 200 clean needed (ours gave 176, task 5 2/20), shared simulator, one clock -> S2 prereg -> S3 sim -> S4 live, whatever the ranking. Measure: G-13. E-0043 on tasks 2, 6, 8, 9: ours 53, TurboVLA 45, pi0.5 59 of 60; without task 5 (sim, audited, OPEN) vs TurboVLA 1.14x [0.72, 1.82]; all tasks vs pi0.5 -12.7 pp [-22.7, -3.3]. Contribution: none.
 - Method in use: t2_ours_para_t on BCall's 9.5M int8 Hailo-8L encoder.
 - Math target: none.
-- Reply owed (user): the machine-level install, Q-008. D1 board-confirmation question goes with the new plan. Storage: do not ask until needed (D-037).
-- Running: (a) E-0058 p2, gs09 GPUs 0-7, at most 30 min on the board -> readings; needed by both goals. (b) Codex writes 1219-0545-D1 and -D2 blind after G-15 (D2 plan 1219-0541-D2 stays in force for S1 only) -> agree or referee.
+- Reply owed (user): asked 12-19 05:53: D1 scoring (fresh starts of known variations, success within 280 actions, speed apart; needed before the D1 lock); the machine-level install, Q-008. Storage: do not ask until needed (D-037).
+- Running: (a) E-0058 p2, gs09 GPUs 0-7, at most 30 min on the board -> readings; both goals need it. (b) E-0059 p2 -> readings -> D1 S2. (c) referee on 1219-0545-D2 (after G-15: PI looks for a faster motion on development units; Codex fixes tasks 2, 6, 8, 9 at 10 cm/s, adds the further-trained TurboVLA, 51 vs our 53 of 60).
 - Next: as above; the board comparison once at the end (D-022). Novelty is not required (G-14).
 - Ruled out: the pause as the cause (E-0039); more of E-0032's labels; belts that drive a grasped bowl (E-0038).
 - Armed wait: watch.py; hourly job.
@@ -29,7 +29,7 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 ## Queue
 - R: G-9 frontier refresh: merged into process/frontier.md (done); its theses check and research batch served D3, dropped with it (G-14). STAR (arXiv:2612.23995) stays a required comparison to name for D1.
 (best first; preregs exist and are locked unless noted)
-0. E-0058 p2 (running); plans 1219-0545-D1, -D2 (running) -> their steps.
+0. E-0058 p2, E-0059 p2, referee D2 (all running) -> their next steps.
 - Storage: /data-store1 user quota 1804 of 2000 GB. Measured 12-18 23:45: this project's largest folders sum to about 75 GB (ckpt 15, huggingface 14, dfc3 13, image 8, es 7.5, dfc4 7), so most of the use is outside it: the user decides. process/site_cleanup.sh stays off: renumbered login2 experiments keep their old names on disk (E-0038 there = E-0048 here).
 2. E-0025 HOLD: 3 Pi repeats, Language-minus-Robot-init 0/+1/+4 (mean +1.67 [-3.50, 6.84]); Robot-init flips more (10-17% vs 3-10%).
 
