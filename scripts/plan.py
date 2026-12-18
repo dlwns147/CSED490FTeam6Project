@@ -137,6 +137,12 @@ def plan_of(f: Path, who: str) -> dict:
     return validate(block(f.read_text(errors="replace"), "plan"), who)
 
 
+def in_force(d: Path) -> dict:
+    """An agreed plan passed the form check of its day: a later rule never refuses it (261219-0340)."""
+    p = block((d / "plan.md").read_text(errors="replace"), "plan")
+    return p if isinstance(p, dict) else die(f"{d}/plan.md has no readable ```plan block")
+
+
 def new(a) -> int:
     from watch import strategy_due
     draft = Path(a.draft)
@@ -273,7 +279,7 @@ def check(a) -> int:
     newest = agreed(me["goal"])[0]
     if newest[1].name != pid:
         die(f"{pid} was replaced by {newest[1].name}")
-    p = plan_of(d / "plan.md", pid)
+    p = in_force(d)
     step = next((x for x in p["steps"] if x["id"] == sid), None)
     if not step:
         die(f"{pid} has no step {sid}")
@@ -309,7 +315,7 @@ def show(a) -> int:
         if m["goal"] in seen:
             continue
         seen.add(m["goal"])
-        p = plan_of(d / "plan.md", d.name)
+        p = in_force(d)
         n = {k: sum(names(line_of(x), d.name) for x in Path(".").glob(g))
              for k, g in (("scouts", "scouts/*/areas.md"), ("derivations", "process/derivations/*/task.md"))}
         u = uncovered(d.name, t)
