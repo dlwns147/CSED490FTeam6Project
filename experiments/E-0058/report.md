@@ -1,4 +1,11 @@
-status: running        # probe call p6 in progress (started 2026-12-19 18:32); last finished: p5, results/probes/p5.md
+status: probed        # probe call p6 ended 'probed'; full text: results/probes/p6.md
+
+
+# Probe p6 (exec_p6, 2026-12-19) — status: probed; answer: rules 2-7 pass in run 2, rule 1 (host load < 8) fails; full text: results/probes/p6.md
+- **Answer, one line per rule (p6_rules.md v2):** 1 host **fail** (node n57 load 46-53, limit 8; physical GPU id of the reference not logged); 2 reference **pass** (first clean direct start, designated before any chunk was read; an earlier attempt failed at its traces and is logged); 3 repair **run 1 fail** (cache copied to another path: 0 hits, 20 misses) / **run 2 pass** (same path: 20 hits, 0 misses, 21 files before and after, 4 of 4 starts); 4 order **pass**; 5 **run 2 pass**: tensors, noise and 20 of 20 chunks bit-equal in 4 starts (2 direct, 2 served) x 2 passes, both traces equal in applied actions, scorer events and every chunk CRC (8 of 8); run 1: smoke equal, one raw-chunk CRC differs in one trace (decision 3, t9 i10 D1); 6 **no boundary mismatch**; 7 scorer **pass** (17 of 17 cases: 9 p5 fixtures + the review's, arithmetic 1.3333); 8 audit done (diagnostic); 9 n/a.
+- Same request twice in the reference process: 20 of 20 bit-equal. Diagnostic: two unseeded default starts on the same node differ from the reference in 20 of 20 chunks (max 3.9e-3, 2.9e-3) with bit-equal inputs, and their traces diverge from decision 1: the p5 spread reproduces and starting from the reference's cache removes it.
+- **Audit (E-0043 moving runs, diagnostic):** 679 successes, 17 cannot be judged (another movable object touches the bowl inside the accepted window; the log ends at the old success), fixture contact is not logged at all; completions per minute old to new (lower bound - upper): OURS 1.92 to 1.76-1.92, PI0 3.55 to 3.15-3.55, TV 1.40 to 1.38-1.40, TV0 1.76 to 1.65-1.76, TV7 1.22 to 1.17-1.22, TVX 1.33 to 1.26-1.33; on tasks 2, 6, 8, 9 only task 2 is touched (OURS 1, TV 1, TV7 2 episodes). E-0058 p4's 50 moving episodes cannot be judged (logs deleted).
+- Missing for a pass: a quiet node (load < 8) and a rerun of the reference and of run 2's starts there (about 12 GPU-min); latency not measured.
 
 
 # Probe p4 (exec_p4, 2026-12-19) — status: probed; Part 4 not run
@@ -74,6 +81,9 @@ none yet.
 - A stageB dry run (Pi policy + pi0.5 GPU server + TurboVLA on one environment clock) before S3/S4.
 - pi0.5 servers need a fresh compile cache per start to repeat; the cause of variant B in the shared cache is not established.
 
+## Calls (p6)
+- 2026-12-19 · exec_p6 · probe p6 (rules p6_rules.md v2): copy of the openpi environment to the Slurm SSD (checksummed), five starts of the official openpi on one RTX 3090 (reference, 4 repaired with the reference cache, run 1 without hits and run 2 with 20 hits), 2 unseeded diagnostic starts, scorer copy recv_e58.py with 17 fixtures, audit of E-0043 moving runs. Files changed: experiments/E-0058/code/{p6_*.py,p6_*.sh,recv_e58.py,recv58_p6.py,rt_eval_p6.py}, results/probes/p6.md, results/probes/p6_data/, logs/p6-*.log, jobs.jsonl, report.md; none outside E-0058.
+
 ## Calls (p4)
 - 2026-12-19 · exec_p4 · adapters (harness code/harness/p4h.py v1), ten cells at rest on two paths, poses inside the moving runner (code/rt_eval_e58p4.py), moving ten cells with three Pi arms, scripted gates, official openpi install + server + timing + two starts; files written: code/harness/*, code/p4_*.sh, p4_*.py, serve_openpi58.py, rt_eval_e58p4.py, results/probes/p4.md, results/probes/p4_data/*, jobs.jsonl, report.md; gs09 work/E-0058/{p4, openpi_venv, openpi_data}; no file outside experiments/E-0058; nothing committed.
 
@@ -84,4 +94,5 @@ none yet.
 - 2026-12-19 · exec_p2 · built release env, split the frozen run, started settle study; files written: code/p2_*.sh, p2_rel_run.py, p2_settle.py, p2_read.py, results/probes/p2.md, p2_data/relenv_pip.txt, jobs.jsonl, report.md; gs09 work/E-0058/{relenv,pipcache,condapkgs,libero_cfg_rel,p2b,rel/p2_*}; nothing outside experiments/E-0058; nothing committed.
 
 ## Cleanup
+- p6: deleted /tmp leftovers and the cache of the failed attempt-0; kept the 20.7 GB copy at /data-store1/leesangjun/dl_imp_vla/ssd/dl_imp_vla/work/E-0058 (needed for the quiet-node rerun) and work/E-0058/p6 (356 MB); details in results/probes/p6.md. No process of mine left; GPU lanes released after each run.
 Deleted on gs09 work/E-0058: uv_cache 7.8 GB, uv_boot, openpi_venv 138 MB, openpi_data 12 GB (official checkpoint; re-downloadable by code/b_openpi_setup.sh), gj, c/cache_*, c/*/snaps, c/*/g, d/frames, rel/video; local scratch copy of rollout.py, a temporary tar. Kept on purpose: gs09 work/E-0058/{code, rel, a2_ours, b, c, d, mj237 (14 MB, private MuJoCo 2.3.7 for a rerun), opc, openpi_repo (clone, small)}; local results/ (p1_data 7 MB gz, sheets, cells.json, inventory.json). No process of mine left; GPUs 0-3 of gs09 released in jobs.jsonl.

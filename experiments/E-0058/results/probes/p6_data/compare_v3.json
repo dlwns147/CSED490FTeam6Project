@@ -1,0 +1,577 @@
+{
+ "order": [
+  18,
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  19
+ ],
+ "starts": {
+  "ref": {
+   "cache": {
+    "hits": 0,
+    "misses": 20,
+    "miss_names": [
+     "jit__threefry_seed",
+     "jit__threefry_split",
+     "jit__unstack",
+     "jit_broadcast_in_dim",
+     "jit_convert_element_type",
+     "jit_dynamic_slice",
+     "jit_fun",
+     "jit_multiply",
+     "jit_squeeze",
+     "jit_subtract",
+     "jit_true_divide"
+    ],
+    "compile_lines": 20,
+    "compiled_names": [
+     "_threefry_seed",
+     "_threefry_split",
+     "_unstack",
+     "broadcast_in_dim",
+     "convert_element_type",
+     "dynamic_slice",
+     "fun",
+     "multiply",
+     "squeeze",
+     "subtract",
+     "true_divide"
+    ]
+   },
+   "start": {
+    "mode": "direct",
+    "tag": "ref",
+    "host": "n57",
+    "pid": 2011957,
+    "load_start": [
+     52.0625,
+     49.94091796875,
+     42.15576171875
+    ],
+    "cache_files_at_start": 2,
+    "jax": "0.5.3",
+    "devices": [
+     "cuda:0"
+    ],
+    "t_load_s": 10.339985847473145,
+    "t_smoke_done_s": 61.6973614692688,
+    "load_end": [
+     48.92724609375,
+     49.5166015625,
+     43.38671875
+    ],
+    "cache_files_at_end": 21,
+    "t_total_s": 191.36791706085205
+   },
+   "smoke_pass1_vs_ref_pass1": {
+    "tensors_not_bit_equal": 0,
+    "tensor_names": [],
+    "chunks_not_bit_equal": 0,
+    "requests_with_chunk_diff": [],
+    "max_abs_chunk": 0.0,
+    "first_mismatch": null,
+    "n_tensors_compared": 200
+   },
+   "smoke_pass2_vs_ref_pass1": {
+    "tensors_not_bit_equal": 0,
+    "tensor_names": [],
+    "chunks_not_bit_equal": 0,
+    "requests_with_chunk_diff": [],
+    "max_abs_chunk": 0.0,
+    "first_mismatch": null,
+    "n_tensors_compared": 200
+   },
+   "traces_vs_ref": {
+    "t8_i47": {
+     "tr": true,
+     "mtr": true,
+     "st": true,
+     "stay": true,
+     "ok": true,
+     "t_ok": true,
+     "t": true,
+     "acts": true,
+     "holds": true,
+     "ninf": true,
+     "st_why": true,
+     "decision_crcs_equal": true,
+     "n_decisions": [
+      46,
+      46
+     ],
+     "all_equal": true
+    },
+    "t9_i10": {
+     "tr": true,
+     "mtr": true,
+     "st": true,
+     "stay": true,
+     "ok": true,
+     "t_ok": true,
+     "t": true,
+     "acts": true,
+     "holds": true,
+     "ninf": true,
+     "st_why": true,
+     "decision_crcs_equal": true,
+     "n_decisions": [
+      36,
+      36
+     ],
+     "all_equal": true
+    }
+   }
+  },
+  "U1": {
+   "cache": {
+    "hits": 0,
+    "misses": 20,
+    "miss_names": [
+     "jit__threefry_seed",
+     "jit__threefry_split",
+     "jit__unstack",
+     "jit_broadcast_in_dim",
+     "jit_convert_element_type",
+     "jit_dynamic_slice",
+     "jit_fun",
+     "jit_multiply",
+     "jit_squeeze",
+     "jit_subtract",
+     "jit_true_divide"
+    ],
+    "compile_lines": 20,
+    "compiled_names": [
+     "_threefry_seed",
+     "_threefry_split",
+     "_unstack",
+     "broadcast_in_dim",
+     "convert_element_type",
+     "dynamic_slice",
+     "fun",
+     "multiply",
+     "squeeze",
+     "subtract",
+     "true_divide"
+    ]
+   },
+   "start": {
+    "mode": "direct",
+    "tag": "U1",
+    "host": "n57",
+    "pid": 2016939,
+    "load_start": [
+     49.1494140625,
+     48.9716796875,
+     46.88525390625
+    ],
+    "cache_files_at_start": 2,
+    "jax": "0.5.3",
+    "devices": [
+     "cuda:0"
+    ],
+    "t_load_s": 8.975121021270752,
+    "t_smoke_done_s": 60.1787371635437,
+    "load_end": [
+     47.88818359375,
+     48.7607421875,
+     47.11767578125
+    ],
+    "cache_files_at_end": 21,
+    "t_total_s": 148.2685523033142
+   },
+   "smoke_pass1_vs_ref_pass1": {
+    "tensors_not_bit_equal": 0,
+    "tensor_names": [],
+    "chunks_not_bit_equal": 20,
+    "requests_with_chunk_diff": [
+     18,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     19
+    ],
+    "max_abs_chunk": 0.0039054155349731445,
+    "first_mismatch": {
+     "request": 18,
+     "what": "chunk",
+     "kind": "chunk",
+     "max_abs": 0.0019527673721313477
+    },
+    "n_tensors_compared": 200
+   },
+   "smoke_pass2_vs_ref_pass1": {
+    "tensors_not_bit_equal": 0,
+    "tensor_names": [],
+    "chunks_not_bit_equal": 20,
+    "requests_with_chunk_diff": [
+     18,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     19
+    ],
+    "max_abs_chunk": 0.0039054155349731445,
+    "first_mismatch": {
+     "request": 18,
+     "what": "chunk",
+     "kind": "chunk",
+     "max_abs": 0.0019527673721313477
+    },
+    "n_tensors_compared": 200
+   },
+   "traces_vs_ref": {
+    "t8_i47": {
+     "tr": false,
+     "tr_first_diff_row": 4,
+     "mtr": false,
+     "mtr_first_diff_row": 5,
+     "st": false,
+     "st_first_diff_row": 4,
+     "stay": false,
+     "ok": true,
+     "t_ok": false,
+     "t": false,
+     "acts": false,
+     "holds": true,
+     "ninf": false,
+     "st_why": true,
+     "decision_crcs_equal": false,
+     "n_decisions": [
+      46,
+      85
+     ],
+     "first_diff_decision": 1,
+     "all_equal": false
+    },
+    "t9_i10": {
+     "tr": false,
+     "tr_first_diff_row": 4,
+     "mtr": false,
+     "mtr_first_diff_row": 5,
+     "st": false,
+     "st_first_diff_row": 4,
+     "stay": false,
+     "ok": true,
+     "t_ok": false,
+     "t": false,
+     "acts": false,
+     "holds": true,
+     "ninf": true,
+     "st_why": true,
+     "decision_crcs_equal": false,
+     "n_decisions": [
+      36,
+      36
+     ],
+     "first_diff_decision": 1,
+     "all_equal": false
+    }
+   }
+  },
+  "U2": {
+   "cache": {
+    "hits": 0,
+    "misses": 20,
+    "miss_names": [
+     "jit__threefry_seed",
+     "jit__threefry_split",
+     "jit__unstack",
+     "jit_broadcast_in_dim",
+     "jit_convert_element_type",
+     "jit_dynamic_slice",
+     "jit_fun",
+     "jit_multiply",
+     "jit_squeeze",
+     "jit_subtract",
+     "jit_true_divide"
+    ],
+    "compile_lines": 20,
+    "compiled_names": [
+     "_threefry_seed",
+     "_threefry_split",
+     "_unstack",
+     "broadcast_in_dim",
+     "convert_element_type",
+     "dynamic_slice",
+     "fun",
+     "multiply",
+     "squeeze",
+     "subtract",
+     "true_divide"
+    ]
+   },
+   "start": {
+    "mode": "direct",
+    "tag": "U2",
+    "host": "n57",
+    "pid": 2018147,
+    "load_start": [
+     51.5263671875,
+     49.49853515625,
+     47.39404296875
+    ],
+    "cache_files_at_start": 2,
+    "jax": "0.5.3",
+    "devices": [
+     "cuda:0"
+    ],
+    "t_load_s": 9.10798192024231,
+    "t_smoke_done_s": 60.27749586105347,
+    "load_end": [
+     48.6728515625,
+     49.1923828125,
+     47.54638671875
+    ],
+    "cache_files_at_end": 21,
+    "t_total_s": 128.43325996398926
+   },
+   "smoke_pass1_vs_ref_pass1": {
+    "tensors_not_bit_equal": 0,
+    "tensor_names": [],
+    "chunks_not_bit_equal": 20,
+    "requests_with_chunk_diff": [
+     18,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     19
+    ],
+    "max_abs_chunk": 0.0029291510581970215,
+    "first_mismatch": {
+     "request": 18,
+     "what": "chunk",
+     "kind": "chunk",
+     "max_abs": 0.0010281801223754883
+    },
+    "n_tensors_compared": 200
+   },
+   "smoke_pass2_vs_ref_pass1": {
+    "tensors_not_bit_equal": 0,
+    "tensor_names": [],
+    "chunks_not_bit_equal": 20,
+    "requests_with_chunk_diff": [
+     18,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     19
+    ],
+    "max_abs_chunk": 0.0029291510581970215,
+    "first_mismatch": {
+     "request": 18,
+     "what": "chunk",
+     "kind": "chunk",
+     "max_abs": 0.0010281801223754883
+    },
+    "n_tensors_compared": 200
+   },
+   "traces_vs_ref": {
+    "t8_i47": {
+     "tr": false,
+     "tr_first_diff_row": 4,
+     "mtr": false,
+     "mtr_first_diff_row": 7,
+     "st": false,
+     "st_first_diff_row": 4,
+     "stay": false,
+     "ok": true,
+     "t_ok": false,
+     "t": false,
+     "acts": false,
+     "holds": true,
+     "ninf": false,
+     "st_why": true,
+     "decision_crcs_equal": false,
+     "n_decisions": [
+      46,
+      34
+     ],
+     "first_diff_decision": 1,
+     "all_equal": false
+    },
+    "t9_i10": {
+     "tr": false,
+     "tr_first_diff_row": 4,
+     "mtr": false,
+     "mtr_first_diff_row": 9,
+     "st": false,
+     "st_first_diff_row": 4,
+     "stay": false,
+     "ok": true,
+     "t_ok": false,
+     "t": false,
+     "acts": false,
+     "holds": true,
+     "ninf": false,
+     "st_why": true,
+     "decision_crcs_equal": false,
+     "n_decisions": [
+      36,
+      37
+     ],
+     "first_diff_decision": 1,
+     "all_equal": false
+    }
+   }
+  }
+ },
+ "ref_twice_in_process": {
+  "tensors_not_bit_equal": 0,
+  "tensor_names": [],
+  "chunks_not_bit_equal": 0,
+  "requests_with_chunk_diff": [],
+  "max_abs_chunk": 0.0,
+  "first_mismatch": null,
+  "n_tensors_compared": 200
+ },
+ "ref_outcome": {
+  "t8_i47": {
+   "ok": true,
+   "t_ok": 232,
+   "t": 232,
+   "acts": 228,
+   "holds": 4,
+   "ninf": 46,
+   "stay_acc": {
+    "2": [
+     173,
+     212
+    ],
+    "3": [
+     173,
+     232
+    ]
+   },
+   "stay_breaks": [],
+   "n_decisions": 46
+  },
+  "t9_i10": {
+   "ok": true,
+   "t_ok": 180,
+   "t": 180,
+   "acts": 176,
+   "holds": 4,
+   "ninf": 36,
+   "stay_acc": {
+    "2": [
+     121,
+     160
+    ],
+    "3": [
+     121,
+     180
+    ]
+   },
+   "stay_breaks": [],
+   "n_decisions": 36
+  }
+ },
+ "attempts": [
+  {
+   "attempt": "U1",
+   "mode": "direct",
+   "cache_from": "ref",
+   "at": "2026-12-19T19:10:29+09:00",
+   "load": "48.28 48.83 46.81",
+   "cache_path": "/SSD/dl_imp_vla/work/E-0058/p6/v3/U1/cache",
+   "cache_files": 0
+  },
+  {
+   "attempt_end": "U1",
+   "ok": true,
+   "at": "2026-12-19T19:13:09+09:00",
+   "load": "48.14 48.80 47.14"
+  },
+  {
+   "attempt": "U2",
+   "mode": "direct",
+   "cache_from": "ref",
+   "at": "2026-12-19T19:13:09+09:00",
+   "load": "48.14 48.80 47.14",
+   "cache_path": "/SSD/dl_imp_vla/work/E-0058/p6/v3/U2/cache",
+   "cache_files": 0
+  },
+  {
+   "attempt_end": "U2",
+   "ok": true,
+   "at": "2026-12-19T19:15:28+09:00",
+   "load": "48.67 49.19 47.55"
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+{"attempt": "D1", "mode": "direct", "cache_from": "ref", "at": "2026-12-19T19:03:42+09:00", "load": "46.40 48.34 45.54", "cache_path": "/SSD/dl_imp_vla/work/E-0058/p6/ref/cache", "cache_files": 21}
+{"attempt_end": "D1", "ok": true, "at": "2026-12-19T19:05:23+09:00", "load": "47.22 48.19 45.79"}
+{"attempt": "D2", "mode": "direct", "cache_from": "ref", "at": "2026-12-19T19:05:24+09:00", "load": "47.12 48.15 45.79", "cache_path": "/SSD/dl_imp_vla/work/E-0058/p6/ref/cache", "cache_files": 21}
+{"attempt_end": "D2", "ok": true, "at": "2026-12-19T19:07:00+09:00", "load": "48.99 48.67 46.22"}
+{"attempt": "S1", "mode": "served", "cache_from": "ref", "at": "2026-12-19T19:07:00+09:00", "load": "48.99 48.67 46.22", "cache_path": "/SSD/dl_imp_vla/work/E-0058/p6/ref/cache", "cache_files": 21}
+{"attempt_end": "S1", "ok": true, "at": "2026-12-19T19:08:37+09:00", "load": "47.91 48.54 46.42"}
+{"attempt": "S2", "mode": "served", "cache_from": "ref", "at": "2026-12-19T19:08:37+09:00", "load": "47.91 48.54 46.42", "cache_path": "/SSD/dl_imp_vla/work/E-0058/p6/ref/cache", "cache_files": 21}
+{"attempt_end": "S2", "ok": true, "at": "2026-12-19T19:10:12+09:00", "load": "48.81 48.96 46.80"}

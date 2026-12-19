@@ -1,0 +1,3 @@
+{"attempt": "ref", "mode": "direct", "cache_from": "", "at": "2026-12-19T18:48:44+09:00", "load": "47.32 45.51 38.81", "cache_files": 0}
+{"attempt_end": "ref", "ok": true, "at": "2026-12-19T18:50:45+09:00", "load": "50.73 48.34 40.73"}
+{"attempt": "D1", "mode": "direct", "cache_from": "ref", "at": "2026-12-19T18:50:45+09:00", "load": "50.73 48.34 40.73", "cache_files": 0}

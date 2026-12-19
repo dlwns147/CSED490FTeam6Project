@@ -1,0 +1,1 @@
+PI's comparison (19:20): different. Codex keeps the 14-second limit with the user's consent, 210 pairs, 23 board-h; the PI drops the limit for completions per minute (failure 60 s), 70 pairs, 9 board-h. Referee called.

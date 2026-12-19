@@ -1,0 +1,10 @@
+{"attempt": "ref", "mode": "direct", "cache_from": "", "at": "2026-12-19T18:52:10+09:00", "load": "51.95 49.79 41.94", "cache_files": 0}
+{"attempt_end": "ref", "ok": true, "at": "2026-12-19T18:55:32+09:00", "load": "48.93 49.52 43.39"}
+{"attempt": "D1", "mode": "direct", "cache_from": "ref", "at": "2026-12-19T18:55:33+09:00", "load": "48.93 49.52 43.39", "cache_files": 21}
+{"attempt_end": "D1", "ok": true, "at": "2026-12-19T18:57:20+09:00", "load": "49.82 50.02 44.29"}
+{"attempt": "D2", "mode": "direct", "cache_from": "ref", "at": "2026-12-19T18:57:20+09:00", "load": "49.82 50.02 44.29", "cache_files": 21}
+{"attempt_end": "D2", "ok": true, "at": "2026-12-19T18:59:06+09:00", "load": "48.41 49.53 44.74"}
+{"attempt": "S1", "mode": "served", "cache_from": "ref", "at": "2026-12-19T18:59:06+09:00", "load": "48.41 49.53 44.74", "cache_files": 21}
+{"attempt_end": "S1", "ok": true, "at": "2026-12-19T19:00:49+09:00", "load": "48.73 49.47 45.24"}
+{"attempt": "S2", "mode": "served", "cache_from": "ref", "at": "2026-12-19T19:00:49+09:00", "load": "48.73 49.47 45.24", "cache_files": 21}
+{"attempt_end": "S2", "ok": true, "at": "2026-12-19T19:02:33+09:00", "load": "47.69 49.00 45.52"}

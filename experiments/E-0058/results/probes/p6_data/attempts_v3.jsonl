@@ -1,0 +1,4 @@
+{"attempt": "U1", "mode": "direct", "cache_from": "ref", "at": "2026-12-19T19:10:29+09:00", "load": "48.28 48.83 46.81", "cache_path": "/SSD/dl_imp_vla/work/E-0058/p6/v3/U1/cache", "cache_files": 0}
+{"attempt_end": "U1", "ok": true, "at": "2026-12-19T19:13:09+09:00", "load": "48.14 48.80 47.14"}
+{"attempt": "U2", "mode": "direct", "cache_from": "ref", "at": "2026-12-19T19:13:09+09:00", "load": "48.14 48.80 47.14", "cache_path": "/SSD/dl_imp_vla/work/E-0058/p6/v3/U2/cache", "cache_files": 0}
+{"attempt_end": "U2", "ok": true, "at": "2026-12-19T19:15:28+09:00", "load": "48.67 49.19 47.55"}
