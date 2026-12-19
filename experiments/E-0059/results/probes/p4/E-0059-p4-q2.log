@@ -1,3 +1,7 @@
 START 1797647527 gsai-login-2 GPUS=2
 START 1797647527 46b9340cfd1f GPU=2 WID=E-0059-p4-q2
 known-answer: cuda graph vs ref.npz max abs 3.2186508178710938e-06
+ITEM v2p5_tv_1072_draw rc=0 1797647734 load=29.67
+ITEM v2p5_tv_1072_nodraw rc=0 1797647788 load=25.88
+ITEM v2p5_ours_15_draw rc=0 1797647862 load=25.87
+ITEM v2p5_ours_15_nodraw rc=0 1797647917 load=23.58

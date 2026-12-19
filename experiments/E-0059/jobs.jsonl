@@ -286,3 +286,5 @@
 {"run_id": "E-0059-p4-q2", "event": "submitted", "pid": 4012670}
 {"run_id": "E-0059-p4-q3", "where": "gs09 container", "gpus": 1, "gpu_ids": "3", "gpu_type": "RTX3090", "log": "/login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0059/results/probes/p4/E-0059-p4-q3.log", "cmd": "p4_worker2.sh E-0059-p4-q3 3 9974 /SSD/dl_imp_vla/work/E-0059/items_q3.txt", "code_rev": "7329c806+p4", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T12:40"}
 {"run_id": "E-0059-p4-q3", "event": "submitted", "pid": 4012707}
+{"run_id": "E-0059-p4-c3", "status": "done", "rc": 0, "start": 1797647083, "end": 1797647925}
+{"run_id": "E-0059-p4-w2", "status": "done", "rc": 0, "start": 1797644739, "end": 1797647985}
