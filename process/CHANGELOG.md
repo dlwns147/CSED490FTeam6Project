@@ -35,4 +35,4 @@ Scripts and prompts of the idea cycle copied; not switched on (the trial names t
 ## 2026-12-19 kit 1f9aab4 -> 5399cae
 Shorter probe briefs after 19:00; plan line read at its first branch (our issue 261219-1814). The optional Gemini slot stays off (kit.json has no `gemini`).
 - 2026-12-19 19:42: kit 5399cae -> 205e903 (PROCESS.md, prompts/idea_select.md, scripts/kit.sh, idea.py, idea_cycle.sh; local copies equalled the old version).
-- 2026-12-19 20:45: kit 205e903 -> 711ef92 (PROCESS.md, 6 scripts, prompts/idea_author_onecall.md; CLAUDE.md Models and wake lines). Gemini slot stays off.
+- 2026-12-19 20:41: kit 205e903 -> 711ef92 (PROCESS.md, 6 scripts, prompts/idea_author_onecall.md; CLAUDE.md Models and wake lines). Gemini slot stays off.

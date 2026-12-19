@@ -1,0 +1,9 @@
+3 rival 111 49 Backg
+3 rival 952 49 Camer
+3 rival 2288 48 Light
+3 rival 331 48 Robot
+3 rival 1557 47 Senso
+3 ours 247 49 Backg
+3 ours 1056 49 Langu
+3 ours 1773 0 Objec
+3 ours 430 46 Robot

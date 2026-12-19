@@ -1,0 +1,15 @@
+{
+ "stage": "S3",
+ "accept_d1": 0,
+ "reject_d1": 0,
+ "status": "invalid",
+ "action": "invalid: replan; publish diagnostics",
+ "reason": "missing cells of ours: 70 e.g. [(13, 5), (33, 6), (75, 7)]",
+ "audit_reasons": [
+  "block 1: last attempt broken (preflight: loaded hash mismatch; pi_loaded_ours.txt empty) - campaign incomplete",
+  "block 2: last attempt broken (preflight: loaded hash mismatch; pi_loaded_ours.txt empty) - campaign incomplete",
+  "block 3: last attempt broken (preflight: loaded hash mismatch; pi_loaded_ours.txt empty) - campaign incomplete",
+  "block 4: last attempt broken (preflight: loaded hash mismatch; pi_loaded_ours.txt empty) - campaign incomplete",
+  "block 5: last attempt broken (preflight: loaded hash mismatch; pi_loaded_ours.txt empty) - campaign incomplete"
+ ]
+}

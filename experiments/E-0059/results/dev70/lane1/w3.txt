@@ -1,0 +1,8 @@
+1 rival 833 48 Camer
+1 rival 1337 49 Langu
+1 rival 1915 0 Objec
+1 rival 1449 49 Senso
+1 ours 657 48 Camer
+1 ours 1173 46 Langu
+1 ours 1855 0 Objec
+1 ours 571 49 Robot

@@ -1,0 +1,9 @@
+{
+ "stage": "S2",
+ "accept_d1": 0,
+ "reject_d1": 0,
+ "status": "invalid",
+ "action": "invalid: replan; publish diagnostics",
+ "reason": "missing cells of ours: 2 e.g. [(15, 0), (95, 0)]",
+ "audit_reasons": []
+}

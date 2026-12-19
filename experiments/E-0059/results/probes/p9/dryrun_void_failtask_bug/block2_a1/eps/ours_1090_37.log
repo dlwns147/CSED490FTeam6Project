@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/NAS/SJ/POSTECH/dl_imp/project/experiments/E-0059/code/p9_dry_episode.py", line 8, in <module>
+    fail=os.environ.get('DRY_FAIL','').split(':'); broken=len(fail)>=2 and int(fail[0])==B and int(fail[1])==att and arm=='ours' and task==int(os.environ.get('DRY_FAIL_TASK',task))
+                                                                                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: ''

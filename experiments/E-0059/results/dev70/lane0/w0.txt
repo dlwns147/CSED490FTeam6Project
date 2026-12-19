@@ -1,0 +1,9 @@
+0 rival 23 44 Backg
+0 rival 693 49 Camer
+0 rival 2205 48 Light
+0 rival 2038 0 Objec
+0 rival 1675 48 Senso
+0 ours 918 49 Camer
+0 ours 2113 44 Light
+0 ours 1955 0 Objec
+0 ours 1515 43 Senso

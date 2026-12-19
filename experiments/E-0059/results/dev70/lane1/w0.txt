@@ -1,0 +1,9 @@
+1 rival 45 47 Backg
+1 rival 789 49 Camer
+1 rival 2252 48 Light
+1 rival 2071 0 Objec
+1 rival 1421 49 Senso
+1 ours 619 48 Camer
+1 ours 2159 46 Light
+1 ours 1997 0 Objec
+1 ours 1601 49 Senso

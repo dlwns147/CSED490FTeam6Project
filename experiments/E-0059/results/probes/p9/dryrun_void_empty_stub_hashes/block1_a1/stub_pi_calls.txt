@@ -1,0 +1,58 @@
+STUBPI uptime; pgrep -fa "hailo-venv|npu_server|pi_policy|pi_turbov
+STUBPI pgrep -f "hailo-venv/bin/python (npu_server|pi_policy_server
+STUBPI ls -d ~/llm_cost/vla_rt_p8 ~/llm_cost/q_pi9_bc 2>/dev/null
+STUBPI cd ~/llm_cost; ls -la --time-style=+%s . vla_rt hefs 2>&1 | 
+STUBPI cd ~/llm_cost; for c in 0 1 2 3; do echo cpu$c $(cat /sys/de
+STUBPI cd ~/llm_cost && (NPU_SERVER_HOURS=5 setsid nohup ~/hailo-ve
+STUBPI grep -q ready ~/llm_cost/npu_server_p8.log
+STUBPI mkdir -p ~/llm_cost/vla_rt_p8; cd ~/llm_cost/vla_rt_p8 && cp
+STUBSCP /NAS/SJ/POSTECH/dl_imp/project/experiments/E-0059/code/pi_policy_server_p7.py /NAS/SJ/POSTECH/dl_imp/project/experiments/E-0059/code/noise_rule.py /SSD/dl_imp_vla/work_e59p7/t2_ours_para_t_pi_full_530.pt vla_rt_p8
+STUBPI cd ~/llm_cost/vla_rt_p8 && sha256sum * | sed "s#/home/[^/]*/
+STUBPI cd ~/llm_cost/vla_rt_p8 && (P7_VLA_DIR=~/llm_cost/vla_rt_p8 
+STUBPI grep -q ready ~/llm_cost/vla_rt_p8/srv_p8.log
+STUBPI for p in $(pgrep -f "hailo-venv/bin/python (npu_server|pi_po
+STUBPI cd ~/llm_cost; for c in 0 1 2 3; do echo cpu$c $(cat /sys/de
+STUBPI cd ~/llm_cost; for c in 0 1 2 3; do echo cpu$c $(cat /sys/de
+STUBPI cd ~/llm_cost; for c in 0 1 2 3; do echo cpu$c $(cat /sys/de
+STUBPI cd ~/llm_cost; for c in 0 1 2 3; do echo cpu$c $(cat /sys/de
+STUBPI cd ~/llm_cost; for c in 0 1 2 3; do echo cpu$c $(cat /sys/de
+STUBPI cd ~/llm_cost; for c in 0 1 2 3; do echo cpu$c $(cat /sys/de
+STUBPI cd ~/llm_cost; for c in 0 1 2 3; do echo cpu$c $(cat /sys/de
+STUBPI cd ~/llm_cost; for c in 0 1 2 3; do echo cpu$c $(cat /sys/de
+STUBPI cd ~/llm_cost; for c in 0 1 2 3; do echo cpu$c $(cat /sys/de
+STUBPI cd ~/llm_cost; for c in 0 1 2 3; do echo cpu$c $(cat /sys/de
+STUBPI cd ~/llm_cost; for c in 0 1 2 3; do echo cpu$c $(cat /sys/de
+STUBPI cd ~/llm_cost; for c in 0 1 2 3; do echo cpu$c $(cat /sys/de
+STUBPI cd ~/llm_cost; for c in 0 1 2 3; do echo cpu$c $(cat /sys/de
+STUBPI cd ~/llm_cost; for c in 0 1 2 3; do echo cpu$c $(cat /sys/de
+STUBPI cd ~/llm_cost; for c in 0 1 2 3; do echo cpu$c $(cat /sys/de
+STUBPI cat ~/llm_cost/vla_rt_p8/srv_p8.jsonl
+STUBPI cat ~/llm_cost/vla_rt_p8/srv_p8.log
+STUBPI for n in pi_policy_server_p7.py pi_policy_server.py pi_turbo
+STUBPI rm -rf ~/llm_cost/vla_rt_p8 ~/llm_cost/npu_server_p8.log; ls
+STUBPI mkdir -p ~/llm_cost/q_pi9_bc
+STUBSCP /SSD/dl_imp_vla/q_pi9_bc/turbovla_decision_text.onnx /SSD/dl_imp_vla/q_pi9_bc/pi_turbovla_server.py q_pi9_bc
+STUBPI cd ~/llm_cost/q_pi9_bc && (PI_SERVER_HOURS=5 setsid nohup ~/
+STUBPI grep -q ready ~/llm_cost/pi_turbovla_server_p8.log
+STUBPI for p in $(pgrep -f "hailo-venv/bin/python pi_turbovla_serve
+STUBPI cd ~/llm_cost; for c in 0 1 2 3; do echo cpu$c $(cat /sys/de
+STUBPI cd ~/llm_cost; for c in 0 1 2 3; do echo cpu$c $(cat /sys/de
+STUBPI cd ~/llm_cost; for c in 0 1 2 3; do echo cpu$c $(cat /sys/de
+STUBPI cd ~/llm_cost; for c in 0 1 2 3; do echo cpu$c $(cat /sys/de
+STUBPI cd ~/llm_cost; for c in 0 1 2 3; do echo cpu$c $(cat /sys/de
+STUBPI cd ~/llm_cost; for c in 0 1 2 3; do echo cpu$c $(cat /sys/de
+STUBPI cd ~/llm_cost; for c in 0 1 2 3; do echo cpu$c $(cat /sys/de
+STUBPI cd ~/llm_cost; for c in 0 1 2 3; do echo cpu$c $(cat /sys/de
+STUBPI cd ~/llm_cost; for c in 0 1 2 3; do echo cpu$c $(cat /sys/de
+STUBPI cd ~/llm_cost; for c in 0 1 2 3; do echo cpu$c $(cat /sys/de
+STUBPI cd ~/llm_cost; for c in 0 1 2 3; do echo cpu$c $(cat /sys/de
+STUBPI cd ~/llm_cost; for c in 0 1 2 3; do echo cpu$c $(cat /sys/de
+STUBPI cd ~/llm_cost; for c in 0 1 2 3; do echo cpu$c $(cat /sys/de
+STUBPI cd ~/llm_cost; for c in 0 1 2 3; do echo cpu$c $(cat /sys/de
+STUBPI cd ~/llm_cost; for c in 0 1 2 3; do echo cpu$c $(cat /sys/de
+STUBPI for n in pi_policy_server_p7.py pi_policy_server.py pi_turbo
+STUBPI rm -rf ~/llm_cost/q_pi9_bc ~/llm_cost/pi_turbovla_server_p8.
+STUBPI for n in pi_policy_server_p7.py pi_policy_server.py pi_turbo
+STUBPI rm -rf ~/llm_cost/vla_rt_p8 ~/llm_cost/q_pi9_bc ~/llm_cost/n
+STUBPI cd ~/llm_cost; ls -la --time-style=+%s . vla_rt hefs 2>&1 | 
+STUBPI cd ~/llm_cost; for c in 0 1 2 3; do echo cpu$c $(cat /sys/de

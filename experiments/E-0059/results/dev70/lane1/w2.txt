@@ -1,0 +1,8 @@
+1 rival 247 49 Backg
+1 rival 1056 49 Langu
+1 rival 1773 0 Objec
+1 rival 430 46 Robot
+1 ours 189 47 Backg
+1 ours 1223 49 Langu
+1 ours 2384 49 Light
+1 ours 295 48 Robot

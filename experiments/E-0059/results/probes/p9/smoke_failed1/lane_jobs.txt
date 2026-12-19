@@ -1,0 +1,4 @@
+0 rival 15 0 Smoke
+0 rival 95 0 Smoke
+0 ours 15 0 Smoke
+0 ours 95 0 Smoke

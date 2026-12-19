@@ -1,0 +1,9 @@
+1 rival 127 49 Backg
+1 rival 1072 49 Langu
+1 rival 2318 47 Light
+1 rival 467 48 Robot
+1 rival 1693 49 Senso
+1 ours 952 49 Camer
+1 ours 2288 48 Light
+1 ours 331 48 Robot
+1 ours 1557 47 Senso

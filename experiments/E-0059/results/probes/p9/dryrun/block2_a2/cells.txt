@@ -1,0 +1,14 @@
+33 6 Backg
+651 17 Camer
+1064 6 Langu
+2152 17 Light
+1769 0 Objec
+328 17 Robot
+1441 6 Senso
+149 37 Backg
+687 47 Camer
+1090 37 Langu
+2291 47 Light
+1948 0 Objec
+363 47 Robot
+1475 37 Senso

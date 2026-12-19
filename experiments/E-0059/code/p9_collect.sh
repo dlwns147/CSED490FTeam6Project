@@ -1,0 +1,5 @@
+#!/bin/bash
+# E-0059 p9: rows from the lane outputs, then the analyzer at stage S2 (dev70) or the smoke list. usage (project root): p9_collect.sh dev70|smoke   (CPU job; writes results/dev70_rows.jsonl, dev70_verdict.json, dev70_per_unit.jsonl; smoke writes under results/probes/p9/smoke)
+E=experiments/E-0059; C=$E/code; M=$1
+if [ $M = smoke ]; then D=$E/results/probes/p9/smoke; python3 $C/p9_rows.py $D/rows.jsonl - $D && python3 $C/analyze_e0059_throughput.py $D/rows.jsonl --stage S2 --cells_list $E/results/probes/p9/smoke_cells.json --out $D/verdict.json --per_unit $D/per_unit.jsonl
+else SHA=$(sha256sum $E/results/cells_d1.json | cut -d' ' -f1); python3 $C/p9_rows.py $E/results/dev70_rows.jsonl $SHA $E/results/dev70/lane0 $E/results/dev70/lane1 $E/results/dev70/lane2 $E/results/dev70/lane3 $E/results/dev70/gs_lane4 $E/results/dev70/gs_lane5 $E/results/dev70/gs_lane6 $E/results/dev70/gs_lane7 && python3 $C/analyze_e0059_throughput.py $E/results/dev70_rows.jsonl --stage S2 --out $E/results/dev70_verdict.json --per_unit $E/results/dev70_per_unit.jsonl; fi

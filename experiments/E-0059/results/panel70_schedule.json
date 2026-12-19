@@ -1,0 +1,578 @@
+{
+ "blocks": [
+  {
+   "arm_order": [
+    "ours",
+    "rival"
+   ],
+   "base_tasks": [
+    "between_the_plate_and_the_ramekin",
+    "next_to_the_ramekin"
+   ],
+   "block": 1,
+   "cells": [
+    {
+     "base": "between_the_plate_and_the_ramekin",
+     "family": "Backg",
+     "init": 5,
+     "task": 13
+    },
+    {
+     "base": "between_the_plate_and_the_ramekin",
+     "family": "Camer",
+     "init": 12,
+     "task": 609
+    },
+    {
+     "base": "between_the_plate_and_the_ramekin",
+     "family": "Langu",
+     "init": 5,
+     "task": 986
+    },
+    {
+     "base": "between_the_plate_and_the_ramekin",
+     "family": "Light",
+     "init": 12,
+     "task": 2110
+    },
+    {
+     "base": "between_the_plate_and_the_ramekin",
+     "family": "Objec",
+     "init": 0,
+     "task": 1726
+    },
+    {
+     "base": "between_the_plate_and_the_ramekin",
+     "family": "Robot",
+     "init": 12,
+     "task": 258
+    },
+    {
+     "base": "between_the_plate_and_the_ramekin",
+     "family": "Senso",
+     "init": 5,
+     "task": 1375
+    },
+    {
+     "base": "next_to_the_ramekin",
+     "family": "Backg",
+     "init": 13,
+     "task": 129
+    },
+    {
+     "base": "next_to_the_ramekin",
+     "family": "Camer",
+     "init": 45,
+     "task": 614
+    },
+    {
+     "base": "next_to_the_ramekin",
+     "family": "Langu",
+     "init": 13,
+     "task": 1030
+    },
+    {
+     "base": "next_to_the_ramekin",
+     "family": "Light",
+     "init": 45,
+     "task": 2281
+    },
+    {
+     "base": "next_to_the_ramekin",
+     "family": "Objec",
+     "init": 0,
+     "task": 1911
+    },
+    {
+     "base": "next_to_the_ramekin",
+     "family": "Robot",
+     "init": 45,
+     "task": 290
+    },
+    {
+     "base": "next_to_the_ramekin",
+     "family": "Senso",
+     "init": 13,
+     "task": 1407
+    }
+   ]
+  },
+  {
+   "arm_order": [
+    "rival",
+    "ours"
+   ],
+   "base_tasks": [
+    "from_table_center",
+    "on_the_cookie_box"
+   ],
+   "block": 2,
+   "cells": [
+    {
+     "base": "from_table_center",
+     "family": "Backg",
+     "init": 6,
+     "task": 33
+    },
+    {
+     "base": "from_table_center",
+     "family": "Camer",
+     "init": 17,
+     "task": 651
+    },
+    {
+     "base": "from_table_center",
+     "family": "Langu",
+     "init": 6,
+     "task": 1064
+    },
+    {
+     "base": "from_table_center",
+     "family": "Light",
+     "init": 17,
+     "task": 2152
+    },
+    {
+     "base": "from_table_center",
+     "family": "Objec",
+     "init": 0,
+     "task": 1769
+    },
+    {
+     "base": "from_table_center",
+     "family": "Robot",
+     "init": 17,
+     "task": 328
+    },
+    {
+     "base": "from_table_center",
+     "family": "Senso",
+     "init": 6,
+     "task": 1441
+    },
+    {
+     "base": "on_the_cookie_box",
+     "family": "Backg",
+     "init": 37,
+     "task": 149
+    },
+    {
+     "base": "on_the_cookie_box",
+     "family": "Camer",
+     "init": 47,
+     "task": 687
+    },
+    {
+     "base": "on_the_cookie_box",
+     "family": "Langu",
+     "init": 37,
+     "task": 1090
+    },
+    {
+     "base": "on_the_cookie_box",
+     "family": "Light",
+     "init": 47,
+     "task": 2291
+    },
+    {
+     "base": "on_the_cookie_box",
+     "family": "Objec",
+     "init": 0,
+     "task": 1948
+    },
+    {
+     "base": "on_the_cookie_box",
+     "family": "Robot",
+     "init": 47,
+     "task": 363
+    },
+    {
+     "base": "on_the_cookie_box",
+     "family": "Senso",
+     "init": 37,
+     "task": 1475
+    }
+   ]
+  },
+  {
+   "arm_order": [
+    "ours",
+    "rival"
+   ],
+   "base_tasks": [
+    "in_the_top_drawer_of_the_wooden_cabinet",
+    "on_the_ramekin"
+   ],
+   "block": 3,
+   "cells": [
+    {
+     "base": "in_the_top_drawer_of_the_wooden_cabinet",
+     "family": "Backg",
+     "init": 7,
+     "task": 75
+    },
+    {
+     "base": "in_the_top_drawer_of_the_wooden_cabinet",
+     "family": "Camer",
+     "init": 15,
+     "task": 735
+    },
+    {
+     "base": "in_the_top_drawer_of_the_wooden_cabinet",
+     "family": "Langu",
+     "init": 7,
+     "task": 1132
+    },
+    {
+     "base": "in_the_top_drawer_of_the_wooden_cabinet",
+     "family": "Light",
+     "init": 15,
+     "task": 2202
+    },
+    {
+     "base": "in_the_top_drawer_of_the_wooden_cabinet",
+     "family": "Objec",
+     "init": 0,
+     "task": 1807
+    },
+    {
+     "base": "in_the_top_drawer_of_the_wooden_cabinet",
+     "family": "Robot",
+     "init": 15,
+     "task": 387
+    },
+    {
+     "base": "in_the_top_drawer_of_the_wooden_cabinet",
+     "family": "Senso",
+     "init": 7,
+     "task": 1509
+    },
+    {
+     "base": "on_the_ramekin",
+     "family": "Backg",
+     "init": 16,
+     "task": 169
+    },
+    {
+     "base": "on_the_ramekin",
+     "family": "Camer",
+     "init": 5,
+     "task": 785
+    },
+    {
+     "base": "on_the_ramekin",
+     "family": "Langu",
+     "init": 16,
+     "task": 1169
+    },
+    {
+     "base": "on_the_ramekin",
+     "family": "Light",
+     "init": 5,
+     "task": 2315
+    },
+    {
+     "base": "on_the_ramekin",
+     "family": "Objec",
+     "init": 0,
+     "task": 1993
+    },
+    {
+     "base": "on_the_ramekin",
+     "family": "Robot",
+     "init": 5,
+     "task": 427
+    },
+    {
+     "base": "on_the_ramekin",
+     "family": "Senso",
+     "init": 16,
+     "task": 1551
+    }
+   ]
+  },
+  {
+   "arm_order": [
+    "rival",
+    "ours"
+   ],
+   "base_tasks": [
+    "next_to_the_cookie_box",
+    "on_the_stove"
+   ],
+   "block": 4,
+   "cells": [
+    {
+     "base": "next_to_the_cookie_box",
+     "family": "Backg",
+     "init": 14,
+     "task": 101
+    },
+    {
+     "base": "next_to_the_cookie_box",
+     "family": "Camer",
+     "init": 42,
+     "task": 829
+    },
+    {
+     "base": "next_to_the_cookie_box",
+     "family": "Langu",
+     "init": 14,
+     "task": 1205
+    },
+    {
+     "base": "next_to_the_cookie_box",
+     "family": "Light",
+     "init": 42,
+     "task": 2248
+    },
+    {
+     "base": "next_to_the_cookie_box",
+     "family": "Objec",
+     "init": 0,
+     "task": 1852
+    },
+    {
+     "base": "next_to_the_cookie_box",
+     "family": "Robot",
+     "init": 42,
+     "task": 459
+    },
+    {
+     "base": "next_to_the_cookie_box",
+     "family": "Senso",
+     "init": 14,
+     "task": 1589
+    },
+    {
+     "base": "on_the_stove",
+     "family": "Backg",
+     "init": 14,
+     "task": 213
+    },
+    {
+     "base": "on_the_stove",
+     "family": "Camer",
+     "init": 6,
+     "task": 873
+    },
+    {
+     "base": "on_the_stove",
+     "family": "Langu",
+     "init": 14,
+     "task": 1247
+    },
+    {
+     "base": "on_the_stove",
+     "family": "Light",
+     "init": 6,
+     "task": 2349
+    },
+    {
+     "base": "on_the_stove",
+     "family": "Objec",
+     "init": 0,
+     "task": 2033
+    },
+    {
+     "base": "on_the_stove",
+     "family": "Robot",
+     "init": 6,
+     "task": 487
+    },
+    {
+     "base": "on_the_stove",
+     "family": "Senso",
+     "init": 14,
+     "task": 1617
+    }
+   ]
+  },
+  {
+   "arm_order": [
+    "ours",
+    "rival"
+   ],
+   "base_tasks": [
+    "next_to_the_plate",
+    "on_the_wooden_cabinet"
+   ],
+   "block": 5,
+   "cells": [
+    {
+     "base": "next_to_the_plate",
+     "family": "Backg",
+     "init": 13,
+     "task": 123
+    },
+    {
+     "base": "next_to_the_plate",
+     "family": "Camer",
+     "init": 21,
+     "task": 914
+    },
+    {
+     "base": "next_to_the_plate",
+     "family": "Langu",
+     "init": 13,
+     "task": 1285
+    },
+    {
+     "base": "next_to_the_plate",
+     "family": "Light",
+     "init": 21,
+     "task": 2277
+    },
+    {
+     "base": "next_to_the_plate",
+     "family": "Objec",
+     "init": 0,
+     "task": 1884
+    },
+    {
+     "base": "next_to_the_plate",
+     "family": "Robot",
+     "init": 21,
+     "task": 529
+    },
+    {
+     "base": "next_to_the_plate",
+     "family": "Senso",
+     "init": 13,
+     "task": 1665
+    },
+    {
+     "base": "on_the_wooden_cabinet",
+     "family": "Backg",
+     "init": 39,
+     "task": 249
+    },
+    {
+     "base": "on_the_wooden_cabinet",
+     "family": "Camer",
+     "init": 8,
+     "task": 948
+    },
+    {
+     "base": "on_the_wooden_cabinet",
+     "family": "Langu",
+     "init": 39,
+     "task": 1328
+    },
+    {
+     "base": "on_the_wooden_cabinet",
+     "family": "Light",
+     "init": 8,
+     "task": 2381
+    },
+    {
+     "base": "on_the_wooden_cabinet",
+     "family": "Objec",
+     "init": 0,
+     "task": 2067
+    },
+    {
+     "base": "on_the_wooden_cabinet",
+     "family": "Robot",
+     "init": 8,
+     "task": 566
+    },
+    {
+     "base": "on_the_wooden_cabinet",
+     "family": "Senso",
+     "init": 39,
+     "task": 1687
+    }
+   ]
+  }
+ ],
+ "cells_file": "experiments/E-0059/results/cells_d1.json",
+ "cells_file_sha256": "ef4c52a99a5aa1d5763738adacd7e7587d30164108bea5a2f28c18229536eb7f",
+ "checks": {
+  "base_counts": {
+   "between_the_plate_and_the_ramekin": 7,
+   "from_table_center": 7,
+   "in_the_top_drawer_of_the_wooden_cabinet": 7,
+   "next_to_the_cookie_box": 7,
+   "next_to_the_plate": 7,
+   "next_to_the_ramekin": 7,
+   "on_the_cookie_box": 7,
+   "on_the_ramekin": 7,
+   "on_the_stove": 7,
+   "on_the_wooden_cabinet": 7
+  },
+  "distinct_cells": 70,
+  "distinct_variants": 70,
+  "families_per_block": [
+   [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ]
+  ],
+  "family_counts": {
+   "Backg": 10,
+   "Camer": 10,
+   "Langu": 10,
+   "Light": 10,
+   "Objec": 10,
+   "Robot": 10,
+   "Senso": 10
+  },
+  "in_dev70": 0,
+  "n_cells": 70,
+  "per_block": [
+   14,
+   14,
+   14,
+   14,
+   14
+  ],
+  "slots": {
+   "0": 70
+  },
+  "strata_unique": true
+ },
+ "rule": "slot==0 of panel210; base tasks sorted, block = index mod 5; cells ordered by base task then family; ours first in blocks 1,3,5",
+ "schedule_sha256": "20212c6d573a76c7de66edd5de482297cc936c98708268a0ae7dbf874502edd1"
+}
