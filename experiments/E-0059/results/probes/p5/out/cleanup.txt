@@ -1,0 +1,1 @@
+3064449 bash -c for n in pi_policy_server.py npu_server.py pi_turbovla_server.py; do P=$(pgrep -f "hailo-venv/bin/python $n"); [ -n "$P" ] && kill $P; done; sleep 2; rm -rf ~/llm_cost/q_pi9_bc ~/llm_cost/npu_server_p5.log ~/llm_cost/vla_rt/pi_policy_server_p5.log ~/llm_cost/pi_turbovla_server_p5.log; pgrep -fa "hailo-venv" || echo pi servers stopped

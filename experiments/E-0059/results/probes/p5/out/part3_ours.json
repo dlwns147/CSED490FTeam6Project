@@ -1,0 +1,416 @@
+{
+ "mode": "ours",
+ "A_chipcheck": {
+  "n": 512,
+  "max_abs": 4.569479942321777,
+  "mean_abs": 0.13620543479919434,
+  "cos_mean": 0.9981521368026733,
+  "cos_min": 0.9954692125320435,
+  "err_over_var": 0.0034624841064214706,
+  "ref_abs_mean": 1.7922451496124268,
+  "ref_abs_max": 36.73777770996094,
+  "seconds": 4.955989360809326,
+  "frames": 512,
+  "ref": "handover/part1/x4dn3_test_ref.npy (fp32 student on the same frames)"
+ },
+ "B_raw_roundtrip_max_dev_from_integer": 3.0517578125e-05,
+ "D_host_fp32_student_vs_stored_ref": {
+  "n": 40,
+  "max_abs": 0.061964571475982666,
+  "mean_abs": 0.0014534142101183534,
+  "cos_mean": 0.9999998211860657,
+  "cos_min": 0.9999993443489075,
+  "err_over_var": 4.214624027554237e-07,
+  "ref_abs_mean": 1.8212124109268188,
+  "ref_abs_max": 36.317138671875
+ },
+ "B_chip_vs_fp32student": {
+  "n": 40,
+  "max_abs": 3.5993690490722656,
+  "mean_abs": 0.13776478171348572,
+  "cos_mean": 0.9981397390365601,
+  "cos_min": 0.9956466555595398,
+  "err_over_var": 0.003562595695257187,
+  "ref_abs_mean": 1.8029404878616333,
+  "ref_abs_max": 35.893192291259766
+ },
+ "B_chip_vs_fp32student_on_uint8_input": {
+  "n": 40,
+  "max_abs": 3.5258989334106445,
+  "mean_abs": 0.13766370713710785,
+  "cos_mean": 0.9981527328491211,
+  "cos_min": 0.9958041310310364,
+  "err_over_var": 0.003547624684870243,
+  "ref_abs_mean": 1.8027807474136353,
+  "ref_abs_max": 35.89065170288086
+ },
+ "B_fp32_float_input_vs_uint8_input": {
+  "n": 40,
+  "max_abs": 0.6113471984863281,
+  "mean_abs": 0.010101020336151123,
+  "cos_mean": 0.9999801516532898,
+  "cos_min": 0.9999061226844788,
+  "err_over_var": 3.560665572877042e-05,
+  "ref_abs_mean": 1.8029404878616333,
+  "ref_abs_max": 35.893192291259766
+ },
+ "B_chip_vs_fp32_per_camera": {
+  "0": {
+   "n": 20,
+   "max_abs": 2.2463722229003906,
+   "mean_abs": 0.12837085127830505,
+   "cos_mean": 0.9987149238586426,
+   "cos_min": 0.9985238909721375,
+   "err_over_var": 0.002580423606559634,
+   "ref_abs_mean": 1.9374566078186035,
+   "ref_abs_max": 34.213951110839844
+  },
+  "1": {
+   "n": 20,
+   "max_abs": 3.5993690490722656,
+   "mean_abs": 0.14715872704982758,
+   "cos_mean": 0.9975646138191223,
+   "cos_min": 0.9956466555595398,
+   "err_over_var": 0.004735823255032301,
+   "ref_abs_mean": 1.668424367904663,
+   "ref_abs_max": 35.893192291259766
+  }
+ },
+ "B_note": "20 observations = ref.npz[0:20] (the rival's stored inputs, de-normalised); frames (image, image2); features are before the /Is of the head; size 224",
+ "C_rows": [
+  {
+   "j": 0,
+   "name": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+   "pi_vs_host_fp32feat_max": 0.006886869668960571,
+   "pi_vs_host_fp32feat_mean": 0.0016028245445340872,
+   "pi_vs_host_chipfeat_max": 2.384185791015625e-06,
+   "host_chip_vs_fp32feat_max": 0.006887227296829224,
+   "chunk_scale_mean_abs": 1.0498628616333008,
+   "first_action_dev_env": 3.7980504035949707,
+   "pi_ms": [
+    15.995377540588379,
+    19.226774215698242,
+    39.314640045166016
+   ],
+   "wall_ms": 81.5131664276123
+  },
+  {
+   "j": 1,
+   "name": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+   "pi_vs_host_fp32feat_max": 0.0038399696350097656,
+   "pi_vs_host_fp32feat_mean": 0.0013328001368790865,
+   "pi_vs_host_chipfeat_max": 2.86102294921875e-06,
+   "host_chip_vs_fp32feat_max": 0.003840208053588867,
+   "chunk_scale_mean_abs": 1.1269227266311646,
+   "first_action_dev_env": 11.646445274353027,
+   "pi_ms": [
+    15.840673446655273,
+    19.260032653808594,
+    33.469600677490234
+   ],
+   "wall_ms": 76.48468017578125
+  },
+  {
+   "j": 2,
+   "name": "put the yellow and white mug in the microwave and close it",
+   "pi_vs_host_fp32feat_max": 0.0047304630279541016,
+   "pi_vs_host_fp32feat_mean": 0.0012671593576669693,
+   "pi_vs_host_chipfeat_max": 3.814697265625e-06,
+   "host_chip_vs_fp32feat_max": 0.004727840423583984,
+   "chunk_scale_mean_abs": 1.2088117599487305,
+   "first_action_dev_env": 10.96000862121582,
+   "pi_ms": [
+    15.813377380371094,
+    19.202682495117188,
+    28.257041931152344
+   ],
+   "wall_ms": 69.91100311279297
+  },
+  {
+   "j": 3,
+   "name": "turn on the stove and put the moka pot on it",
+   "pi_vs_host_fp32feat_max": 0.0012912750244140625,
+   "pi_vs_host_fp32feat_mean": 0.0003541338664945215,
+   "pi_vs_host_chipfeat_max": 4.291534423828125e-06,
+   "host_chip_vs_fp32feat_max": 0.0012922286987304688,
+   "chunk_scale_mean_abs": 1.2405458688735962,
+   "first_action_dev_env": 12.796955108642578,
+   "pi_ms": [
+    15.688432693481445,
+    19.23158836364746,
+    29.72868537902832
+   ],
+   "wall_ms": 71.13146781921387
+  },
+  {
+   "j": 4,
+   "name": "put both the alphabet soup and the cream cheese box in the basket",
+   "pi_vs_host_fp32feat_max": 0.005336403846740723,
+   "pi_vs_host_fp32feat_mean": 0.0015285499393939972,
+   "pi_vs_host_chipfeat_max": 2.86102294921875e-06,
+   "host_chip_vs_fp32feat_max": 0.005336642265319824,
+   "chunk_scale_mean_abs": 1.1058070659637451,
+   "first_action_dev_env": 5.170987129211426,
+   "pi_ms": [
+    15.717081069946289,
+    19.239181518554688,
+    29.653705596923828
+   ],
+   "wall_ms": 71.20871543884277
+  },
+  {
+   "j": 5,
+   "name": "put both the alphabet soup and the tomato sauce in the basket",
+   "pi_vs_host_fp32feat_max": 0.001979827880859375,
+   "pi_vs_host_fp32feat_mean": 0.00045514217345044017,
+   "pi_vs_host_chipfeat_max": 5.7220458984375e-06,
+   "host_chip_vs_fp32feat_max": 0.0019855499267578125,
+   "chunk_scale_mean_abs": 1.1713027954101562,
+   "first_action_dev_env": 13.246252059936523,
+   "pi_ms": [
+    15.706452369689941,
+    19.24701499938965,
+    28.6142635345459
+   ],
+   "wall_ms": 70.20306587219238
+  },
+  {
+   "j": 6,
+   "name": "put both moka pots on the stove",
+   "pi_vs_host_fp32feat_max": 0.005584716796875,
+   "pi_vs_host_fp32feat_mean": 0.0012273641768842936,
+   "pi_vs_host_chipfeat_max": 3.814697265625e-06,
+   "host_chip_vs_fp32feat_max": 0.005584836006164551,
+   "chunk_scale_mean_abs": 1.1477830410003662,
+   "first_action_dev_env": 11.059356689453125,
+   "pi_ms": [
+    15.700006484985352,
+    19.240976333618164,
+    28.44772720336914
+   ],
+   "wall_ms": 71.3803768157959
+  },
+  {
+   "j": 7,
+   "name": "put both the cream cheese box and the butter in the basket",
+   "pi_vs_host_fp32feat_max": 0.003329753875732422,
+   "pi_vs_host_fp32feat_mean": 0.0008195206755772233,
+   "pi_vs_host_chipfeat_max": 3.814697265625e-06,
+   "host_chip_vs_fp32feat_max": 0.0033286213874816895,
+   "chunk_scale_mean_abs": 1.078697681427002,
+   "first_action_dev_env": 12.528082847595215,
+   "pi_ms": [
+    15.666913986206055,
+    19.24555206298828,
+    28.227617263793945
+   ],
+   "wall_ms": 69.6249008178711
+  },
+  {
+   "j": 8,
+   "name": "put the black bowl in the bottom drawer of the cabinet and close it",
+   "pi_vs_host_fp32feat_max": 0.011654973030090332,
+   "pi_vs_host_fp32feat_mean": 0.002003768924623728,
+   "pi_vs_host_chipfeat_max": 2.384185791015625e-06,
+   "host_chip_vs_fp32feat_max": 0.011654078960418701,
+   "chunk_scale_mean_abs": 1.1821937561035156,
+   "first_action_dev_env": 4.362436294555664,
+   "pi_ms": [
+    15.729025840759277,
+    19.251291275024414,
+    29.32750129699707
+   ],
+   "wall_ms": 70.82462310791016
+  },
+  {
+   "j": 9,
+   "name": "pick up the book and place it in the back compartment of the caddy",
+   "pi_vs_host_fp32feat_max": 0.0012998580932617188,
+   "pi_vs_host_fp32feat_mean": 0.0003691048186738044,
+   "pi_vs_host_chipfeat_max": 1.9073486328125e-06,
+   "host_chip_vs_fp32feat_max": 0.0013000965118408203,
+   "chunk_scale_mean_abs": 1.1687936782836914,
+   "first_action_dev_env": 11.868881225585938,
+   "pi_ms": [
+    15.761025428771973,
+    19.231571197509766,
+    29.032224655151367
+   ],
+   "wall_ms": 70.6787109375
+  },
+  {
+   "j": 10,
+   "name": "put the bowl on the plate",
+   "pi_vs_host_fp32feat_max": 0.0018253326416015625,
+   "pi_vs_host_fp32feat_mean": 0.0003609973064158112,
+   "pi_vs_host_chipfeat_max": 4.76837158203125e-06,
+   "host_chip_vs_fp32feat_max": 0.0018301010131835938,
+   "chunk_scale_mean_abs": 1.1811549663543701,
+   "first_action_dev_env": 11.814220428466797,
+   "pi_ms": [
+    15.722488403320312,
+    19.233978271484375,
+    29.037281036376953
+   ],
+   "wall_ms": 70.45221328735352
+  },
+  {
+   "j": 11,
+   "name": "put the wine bottle on the rack",
+   "pi_vs_host_fp32feat_max": 0.003833770751953125,
+   "pi_vs_host_fp32feat_mean": 0.0007666746969334781,
+   "pi_vs_host_chipfeat_max": 2.384185791015625e-06,
+   "host_chip_vs_fp32feat_max": 0.003833293914794922,
+   "chunk_scale_mean_abs": 1.1474754810333252,
+   "first_action_dev_env": 5.0496368408203125,
+   "pi_ms": [
+    15.703784942626953,
+    19.24371910095215,
+    28.7670955657959
+   ],
+   "wall_ms": 70.31369209289551
+  },
+  {
+   "j": 12,
+   "name": "open the top drawer and put the bowl inside",
+   "pi_vs_host_fp32feat_max": 0.014020979404449463,
+   "pi_vs_host_fp32feat_mean": 0.0021041291765868664,
+   "pi_vs_host_chipfeat_max": 2.86102294921875e-06,
+   "host_chip_vs_fp32feat_max": 0.01402062177658081,
+   "chunk_scale_mean_abs": 1.1620292663574219,
+   "first_action_dev_env": 5.257689476013184,
+   "pi_ms": [
+    15.70152473449707,
+    19.245681762695312,
+    28.874040603637695
+   ],
+   "wall_ms": 70.42717933654785
+  },
+  {
+   "j": 13,
+   "name": "put the cream cheese in the bowl",
+   "pi_vs_host_fp32feat_max": 0.002681910991668701,
+   "pi_vs_host_fp32feat_mean": 0.00044799031456932425,
+   "pi_vs_host_chipfeat_max": 2.384185791015625e-06,
+   "host_chip_vs_fp32feat_max": 0.0026827454566955566,
+   "chunk_scale_mean_abs": 1.1396983861923218,
+   "first_action_dev_env": 12.847567558288574,
+   "pi_ms": [
+    15.722025871276855,
+    19.252532958984375,
+    28.039579391479492
+   ],
+   "wall_ms": 69.58532333374023
+  },
+  {
+   "j": 14,
+   "name": "put the wine bottle on top of the cabinet",
+   "pi_vs_host_fp32feat_max": 0.005652904510498047,
+   "pi_vs_host_fp32feat_mean": 0.0017858073115348816,
+   "pi_vs_host_chipfeat_max": 1.9073486328125e-06,
+   "host_chip_vs_fp32feat_max": 0.005651950836181641,
+   "chunk_scale_mean_abs": 1.2659416198730469,
+   "first_action_dev_env": 2.649700880050659,
+   "pi_ms": [
+    15.680654525756836,
+    19.2486629486084,
+    28.235431671142578
+   ],
+   "wall_ms": 69.84949111938477
+  },
+  {
+   "j": 15,
+   "name": "push the plate to the front of the stove",
+   "pi_vs_host_fp32feat_max": 0.0036067962646484375,
+   "pi_vs_host_fp32feat_mean": 0.0008800569921731949,
+   "pi_vs_host_chipfeat_max": 2.86102294921875e-06,
+   "host_chip_vs_fp32feat_max": 0.0036039352416992188,
+   "chunk_scale_mean_abs": 1.2457295656204224,
+   "first_action_dev_env": 14.450258255004883,
+   "pi_ms": [
+    15.670618057250977,
+    19.24795913696289,
+    28.18165397644043
+   ],
+   "wall_ms": 69.68927383422852
+  },
+  {
+   "j": 16,
+   "name": "turn on the stove",
+   "pi_vs_host_fp32feat_max": 0.008275985717773438,
+   "pi_vs_host_fp32feat_mean": 0.0017821610672399402,
+   "pi_vs_host_chipfeat_max": 4.76837158203125e-06,
+   "host_chip_vs_fp32feat_max": 0.008275508880615234,
+   "chunk_scale_mean_abs": 1.2310640811920166,
+   "first_action_dev_env": 14.029481887817383,
+   "pi_ms": [
+    15.718785285949707,
+    19.252050399780273,
+    28.63755989074707
+   ],
+   "wall_ms": 70.19448280334473
+  },
+  {
+   "j": 17,
+   "name": "put the bowl on the stove",
+   "pi_vs_host_fp32feat_max": 0.0028541088104248047,
+   "pi_vs_host_fp32feat_mean": 0.0005039042443968356,
+   "pi_vs_host_chipfeat_max": 1.9073486328125e-06,
+   "host_chip_vs_fp32feat_max": 0.0028537511825561523,
+   "chunk_scale_mean_abs": 1.194451928138733,
+   "first_action_dev_env": 12.063324928283691,
+   "pi_ms": [
+    15.698246955871582,
+    19.25238609313965,
+    28.06339454650879
+   ],
+   "wall_ms": 69.79751586914062
+  },
+  {
+   "j": 18,
+   "name": "put the bowl on top of the cabinet",
+   "pi_vs_host_fp32feat_max": 0.0018928050994873047,
+   "pi_vs_host_fp32feat_mean": 0.0005428610602393746,
+   "pi_vs_host_chipfeat_max": 1.9073486328125e-06,
+   "host_chip_vs_fp32feat_max": 0.0018923282623291016,
+   "chunk_scale_mean_abs": 1.2463709115982056,
+   "first_action_dev_env": 10.284750938415527,
+   "pi_ms": [
+    15.690581321716309,
+    19.249534606933594,
+    28.235153198242188
+   ],
+   "wall_ms": 69.85163688659668
+  },
+  {
+   "j": 19,
+   "name": "open the middle drawer of the cabinet",
+   "pi_vs_host_fp32feat_max": 0.00744783878326416,
+   "pi_vs_host_fp32feat_mean": 0.001366650452837348,
+   "pi_vs_host_chipfeat_max": 1.9073486328125e-06,
+   "host_chip_vs_fp32feat_max": 0.007448554039001465,
+   "chunk_scale_mean_abs": 1.2788804769515991,
+   "first_action_dev_env": 3.0362298488616943,
+   "pi_ms": [
+    15.671785354614258,
+    19.257366180419922,
+    28.20722770690918
+   ],
+   "wall_ms": 69.80323791503906
+  }
+ ],
+ "C": {
+  "steps": 4,
+  "pi_vs_host_fp32feat_max": 0.014020979404449463,
+  "pi_vs_host_fp32feat_mean_of_means": 0.0010750800618552602,
+  "pi_vs_host_chipfeat_max": 5.7220458984375e-06,
+  "chunk_scale_mean_abs": 1.1786758959293366,
+  "pi_ms_mean": [
+   15.729943084716798,
+   19.24302682876587,
+   29.41757125854492
+  ],
+  "wall_ms_mean": 71.14623785018921,
+  "units": "normalised flow units (a in [-1,1]); noise = default_rng(0) draws in request order on a freshly started server; host head = torch fp32 with t2_ours_para_t.pt (weights equal to the board file, p4)"
+ }
+}

@@ -1,0 +1,45 @@
+## Answer (computed by code/p5_read.py from the tables below; the rule for "may the switch be used" is mine, not the brief's: delays equal (chi-square p >= 0.05 for both policies) and every cell run gives the same outcome with and without the switch)
+- 70 pairs: with the switch 2.7 h (95% of bootstrap, slowest measured s/tick: 3.0 h), fits 12 h: yes; without the switch 7.0 h (upper 7.9 h), fits 12 h: yes
+- 140 pairs: with the switch 5.4 h (95% of bootstrap, slowest measured s/tick: 5.9 h), fits 12 h: yes; without the switch 14.1 h (upper 15.5 h), fits 12 h: no
+- 210 pairs: with the switch 8.1 h (95% of bootstrap, slowest measured s/tick: 8.8 h), fits 12 h: yes; without the switch 21.1 h (upper 23.0 h), fits 12 h: no
+- delays (ticks) with vs without the switch: ours: share of 2-tick-or-longer delays draw 0.37, nodraw 0.11, recorded run 0.32, chi-square p 0.000328; riv: share of 2-tick-or-longer delays draw 1.00, nodraw 1.00, recorded run 1.00, chi-square p 0.285; outcome equal in every cell run: False
+- **the switch may be used under this rule: no**
+
+# E-0059 p5 — tables from the live board session (code/p5_read.py)
+
+## Episodes (one process per episode; seconds: start = python up after the shell started it, policy = policy/model set-up, env = env build, reset, loop, end = after the loop to process exit; plan = seconds inside P.plan (all decisions); nondec = loop - plan)
+| policy | cell | class | family | switch | ok (recorded) | acts | ticks (rec) | decisions (rec) | start | policy | env | reset | loop | plan | nondec loop | s/tick nondec | end | total | skipped/ticks stepped | render s | step s | load 1m |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ours | 15 | ordinary_success | Backg | draw | 1 (1) | 110 | 112 (76) | 14 (10) | 1.4 | 10.8 | 0.0 | 8.9 | 63.0 | 1.3 | 61.7 | 0.550 | 1.5 | 85.5 | 0/0 | 0.0 | 61.5 | 13.1 |
+| ours | 15 | ordinary_success | Backg | nodraw | 1 (1) | 77 | 79 (76) | 10 (10) | 1.4 | 10.9 | 0.0 | 8.9 | 25.1 | 0.9 | 24.2 | 0.306 | 1.4 | 47.7 | 49/79 | 13.1 | 24.1 | 13.8 |
+| ours | 95 | ours_fails_to_limit | Backg | draw | 0 (0) | 280 | 282 (282) | 36 (36) | 1.4 | 10.4 | 0.0 | 8.6 | 135.5 | 3.5 | 132.1 | 0.468 | 1.5 | 157.5 | 0/0 | 0.0 | 131.8 | 12.7 |
+| ours | 95 | ours_fails_to_limit | Backg | nodraw | 0 (0) | 280 | 282 (282) | 36 (36) | 1.4 | 10.4 | 0.0 | 8.6 | 57.9 | 3.1 | 54.8 | 0.194 | 1.5 | 79.9 | 172/282 | 45.9 | 54.6 | 12.7 |
+| ours | 113 | rival_fails_to_limit | Backg | draw | 1 (1) | 109 | 111 (111) | 14 (14) | 1.4 | 10.9 | 0.0 | 8.8 | 65.4 | 1.3 | 64.2 | 0.578 | 1.5 | 88.0 | 0/0 | 0.0 | 64.0 | 13.2 |
+| ours | 113 | rival_fails_to_limit | Backg | nodraw | 1 (1) | 109 | 111 (111) | 14 (14) | 1.5 | 10.8 | 0.0 | 8.9 | 33.7 | 1.2 | 32.4 | 0.292 | 1.5 | 56.3 | 68/111 | 19.9 | 32.3 | 13.3 |
+| ours | 1397 | sensor | Senso | draw | 1 (1) | 112 | 114 (115) | 14 (15) | 1.4 | 10.7 | 0.0 | 8.8 | 64.5 | 1.4 | 63.2 | 0.554 | 1.6 | 87.0 | 0/0 | 0.0 | 63.0 | 12.4 |
+| ours | 1397 | sensor | Senso | nodraw | 1 (1) | 117 | 119 (115) | 15 (15) | 1.5 | 10.8 | 0.0 | 8.8 | 34.0 | 1.3 | 32.6 | 0.274 | 1.6 | 56.6 | 74/119 | 19.5 | 32.5 | 12.2 |
+| riv | 15 | ordinary_success | Backg | draw | 1 (1) | 172 | 548 (516) | 15 (14) | 1.4 | 10.6 | 0.0 | 8.9 | 280.0 | 21.7 | 258.3 | 0.471 | 1.4 | 302.3 | 0/0 | 0.0 | 258.1 | 14.8 |
+| riv | 15 | ordinary_success | Backg | nodraw | 1 (1) | 131 | 406 (516) | 11 (14) | 1.4 | 10.7 | 0.0 | 9.0 | 50.7 | 14.5 | 36.2 | 0.089 | 1.4 | 73.1 | 363/406 | 18.2 | 36.0 | 16.3 |
+| riv | 95 | ours_fails_to_limit | Backg | draw | 1 (1) | 142 | 443 (444) | 12 (12) | 1.4 | 10.2 | 0.0 | 8.5 | 247.1 | 16.0 | 231.1 | 0.522 | 1.4 | 268.6 | 0/0 | 0.0 | 230.9 | 12.7 |
+| riv | 95 | ours_fails_to_limit | Backg | nodraw | 1 (1) | 142 | 442 (444) | 12 (12) | 1.4 | 10.1 | 0.0 | 8.6 | 59.0 | 17.7 | 41.3 | 0.093 | 1.5 | 80.6 | 396/442 | 21.2 | 41.1 | 13.6 |
+| riv | 113 | rival_fails_to_limit | Backg | draw | 1 (0) | 120 | 371 (879) | 10 (24) | 1.4 | 10.4 | 0.0 | 9.1 | 206.5 | 15.2 | 191.3 | 0.516 | 1.4 | 228.7 | 0/0 | 0.0 | 191.2 | 12.7 |
+| riv | 113 | rival_fails_to_limit | Backg | nodraw | 1 (0) | 120 | 371 (879) | 10 (24) | 1.4 | 10.6 | 0.0 | 8.9 | 48.9 | 13.2 | 35.6 | 0.096 | 1.4 | 71.2 | 331/371 | 18.1 | 35.5 | 14.1 |
+| riv | 1397 | sensor | Senso | draw | 1 (1) | 147 | 473 (474) | 13 (13) | 1.5 | 10.5 | 0.0 | 8.7 | 244.2 | 17.3 | 226.9 | 0.480 | 1.5 | 266.3 | 0/0 | 0.0 | 226.7 | 11.9 |
+| riv | 1397 | sensor | Senso | nodraw | 0 (1) | 280 | 880 (474) | 24 (13) | 1.4 | 10.5 | 0.0 | 8.8 | 95.8 | 33.6 | 62.2 | 0.071 | 1.4 | 117.9 | 786/880 | 38.6 | 62.0 | 11.6 |
+
+## Per policy and switch: means over the cells run (n episodes each)
+| policy | switch | n | total s | loop s | nondec loop s | s per tick (nondec) | decision wall s each | Pi/server ms each | start+policy+env+reset+end s |
+|---|---|---|---|---|---|---|---|---|---|
+| ours | draw | 4 | 104.5 | 82.1 | 80.3 | 0.538 (max 0.578) | 0.094 | 48.0 | 22.4 |
+| ours | nodraw | 4 | 60.1 | 37.7 | 36.0 | 0.267 (max 0.306) | 0.088 | 45.7 | 22.5 |
+| riv | draw | 4 | 266.5 | 244.4 | 226.9 | 0.497 (max 0.522) | 1.404 | 1235.1 | 22.0 |
+| riv | nodraw | 4 | 85.7 | 63.6 | 43.8 | 0.087 (max 0.096) | 1.387 | 1223.4 | 22.1 |
+
+Paired by cell (same cell, the two arms): draw -> nodraw
+| policy | cell | class | total s draw | total s nodraw | saved s | s/tick draw | s/tick nodraw | ratio | ok draw/nodraw | ticks draw/nodraw | decisions draw/nodraw |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| ours | 15 | ordinary_success | 85.5 | 47.7 | 37.7 | 0.550 | 0.306 | 0.56 | 1/1 | 112/79 | 14/10 |
+| ours | 95 | ours_fails_to_limit | 157.5 | 79.9 | 77.6 | 0.468 | 0.194 | 0.42 | 0/0 | 282/282 | 36/36 |
+| ours | 113 | rival_fails_to_limit | 88.0 | 56.3 | 31.7 | 0.578 | 0.292 | 0.51 | 1/1 | 111/111 | 14/14 |
+| ours | 1397 | sensor | 87.0 | 56.6 | 30.4 | 0.554 | 0.274 | 0.49 | 1/1 | 114/119 | 14/15 |
+| riv | 15 | ordinary_success | 302.3 | 73.1 | 229.1 | 0.471 | 0.089 | 0.19 | 1/1 | 548/406 | 15/1

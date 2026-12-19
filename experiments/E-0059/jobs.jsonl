@@ -299,3 +299,5 @@
 {"exp": "E-0059", "event": "release", "lanes": "gs09:0, gs09:1, gs09:2, gs09:3", "call": "exec_p4", "at": "2026-12-19T11:57"}
 {"run_id": "E-0059-p5-board", "where": "gs09 container", "gpus": 1, "gpu_ids": "0", "gpu_type": "RTX3090", "log": "/login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0059/results/probes/p5/E-0059-p5-board.log", "cmd": "bash /SSD/dl_imp_vla/work/E-0059/p5_chain.sh", "code_rev": "e5cfcc54+p5", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T13:35"}
 {"run_id": "E-0059-p5-board", "event": "submitted", "pid": 1169}
+{"run_id": "E-0059-p5-board", "status": "done", "rc": 0, "start": 1797650721, "end": 1797652878}
+{"exp": "E-0059", "event": "release", "lanes": "gs09:0", "call": "exec_p5", "at": "2026-12-19T13:01"}
