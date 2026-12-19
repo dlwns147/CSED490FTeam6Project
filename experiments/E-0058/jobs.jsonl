@@ -100,3 +100,6 @@
 {"run_id": "E-0058-p4-rest-rel-run-b", "event": "submitted", "job_id": "pid (docker exec -d p4_job.sh)"}
 {"run_id": "E-0058-p4-rest-bc-run-b", "where": "gs09 dlimp", "gpus": 1, "gpu_ids": "7", "gpu_type": "RTX3090", "log": "/SSD/dl_imp_vla/work/E-0058/p4/E-0058-p4-rest-bc-run-b.log", "cmd": "code/p4_rest.sh 7 bc run /SSD/dl_imp_vla/work/E-0058/p4/rest", "code_rev": "p4", "status": "running", "host": "gs09", "eta": "2026-12-19T11:20"}
 {"run_id": "E-0058-p4-rest-bc-run-b", "event": "submitted", "job_id": "pid (docker exec -d p4_job.sh)"}
+{"run_id": "E-0058-p2-frozen", "status": "done", "rc": 0, "by": "PI", "note": "200 of 200 episodes, 197 successes (results/p2_frozen.md)"}
+{"run_id": "E-0058-p3-rep", "status": "done", "rc": 0, "by": "PI", "note": "EXIT 0 in its log"}
+{"run_id": "E-0058-p3-mj337", "status": "done", "rc": 0, "by": "PI", "note": "EXIT 0 in its log"}

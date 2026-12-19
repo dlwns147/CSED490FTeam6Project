@@ -195,3 +195,4 @@
 {"run_id": "E-0059-p4-smoke-o2", "event": "submitted", "pid": 3826539}
 {"run_id": "E-0059-p4-smoke-o1", "status": "done", "rc": 0, "start": 1797644325, "end": 1797644421}
 {"run_id": "E-0059-p4-smoke-o2", "status": "done", "rc": 0, "start": 1797644326, "end": 1797644422}
+{"run_id": "E-0059-p4-smoke-tv", "event": "eta", "eta": "2026-12-19T11:00", "reason": "its first eta was written in the container clock (UTC)", "by": "PI"}
