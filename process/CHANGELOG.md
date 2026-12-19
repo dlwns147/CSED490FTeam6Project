@@ -34,3 +34,4 @@ Cheaper executors and plans, retry briefs name the cause, marks on goal_sources 
 Scripts and prompts of the idea cycle copied; not switched on (the trial names two other projects, kit.json has no `idea_cycle`).
 ## 2026-12-19 kit 1f9aab4 -> 5399cae
 Shorter probe briefs after 19:00; plan line read at its first branch (our issue 261219-1814). The optional Gemini slot stays off (kit.json has no `gemini`).
+- 2026-12-19 19:42: kit 5399cae -> 205e903 (PROCESS.md, prompts/idea_select.md, scripts/kit.sh, idea.py, idea_cycle.sh; local copies equalled the old version).
