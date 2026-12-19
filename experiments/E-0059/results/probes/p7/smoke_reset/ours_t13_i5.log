@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/NAS/SJ/POSTECH/dl_imp/project/experiments/E-0059/code/rt_eval_p7.py", line 86, in <module>
+    if A.dev.startswith('cuda:'): torch.cuda.set_device(int(A.dev.split(':')[1]))  # default CUDA device = the job's GPU, so stray default-device allocations stop landing on GPU 0 (OOM 2026-11-20). CUDA_VISIBLE_DEVICES breaks robosuite's EGL device check
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/dl_imp_vla/env_plus/lib/python3.11/site-packages/torch/cuda/__init__.py", line 529, in set_device
+    torch._C._cuda_setDevice(device)
+  File "/SSD/dl_imp_vla/env_plus/lib/python3.11/site-packages/torch/cuda/__init__.py", line 372, in _lazy_init
+    torch._C._cuda_init()
+RuntimeError: Found no NVIDIA driver on your system. Please check that you have an NVIDIA GPU and installed a driver from http://www.nvidia.com/Download/index.aspx

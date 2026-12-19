@@ -1,1 +1,5 @@
 START 1797662204 n3 CPU
+-rw-r--r-- 1 leesangjun usercl 1729149231 Dec 19 15:37 /data-store1/leesangjun/dl_imp_vla/ssd/dl_imp_vla/turbo_ft/turbo_bcall.pth
+79c72e1f9f7fc25127ba716f69c2478c  /data-store1/leesangjun/dl_imp_vla/ssd/dl_imp_vla/turbo_ft/turbo_bcall.pth
+expect 79c72e1f9f7fc25127ba716f69c2478c
+EXIT 0 1797662268

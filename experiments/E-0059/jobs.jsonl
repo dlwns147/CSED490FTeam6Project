@@ -421,3 +421,10 @@
 {"exp": "E-0059", "event": "note", "call": "exec_p6", "at": "2026-12-19T13:45", "note": "p6 CPU jobs finished; no GPU or board used"}
 {"run_id": "E-0059-p7-copy-rival", "where": "slurm cpu", "gpus": 0, "gpu_ids": "", "gpu_type": "none", "log": "experiments/E-0059/results/probes/p7/logs/E-0059-p7-copy-rival.log", "cmd": "bash experiments/E-0059/code/p7_copy_rival.sh", "code_rev": "202082ef", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T15:51"}
 {"run_id": "E-0059-p7-copy-rival", "event": "submitted", "job_id": "1840022"}
+{"run_id": "E-0059-p7-copy-rival", "status": "done", "rc": 0, "start": 1797662204, "end": 1797662268}
+{"run_id": "E-0059-p7-resetsmoke", "where": "slurm gpu", "gpus": 1, "gpu_ids": "", "gpu_type": "RTX3090|RTXA5000", "log": "experiments/E-0059/results/probes/p7/logs/E-0059-p7-resetsmoke.log", "cmd": "bash experiments/E-0059/code/p7_reset_batch.sh experiments/E-0059/results/probes/p7/smoke_reset 0 105 4", "code_rev": "71944a4d", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T15:53"}
+{"run_id": "E-0059-p7-resetsmoke", "event": "submitted", "job_id": "1840025"}
+{"run_id": "E-0059-p7-resetsmoke", "status": "done", "rc": 0, "start": 1797662340, "end": 1797662344}
+{"run_id": "E-0059-p7-resetsmoke2", "where": "slurm gpu", "gpus": 1, "gpu_ids": "", "gpu_type": "RTX3090|RTXA5000", "log": "experiments/E-0059/results/probes/p7/logs/E-0059-p7-resetsmoke2.log", "cmd": "bash experiments/E-0059/code/p7_reset_batch.sh experiments/E-0059/results/probes/p7/smoke_reset 0 105 4", "code_rev": "71944a4d", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T15:54"}
+{"run_id": "E-0059-p7-resetsmoke2", "event": "submitted", "job_id": "1840029"}
+{"run_id": "E-0059-p7-resetsmoke2", "status": "done", "rc": 0, "start": 1797662394, "end": 1797662420}
