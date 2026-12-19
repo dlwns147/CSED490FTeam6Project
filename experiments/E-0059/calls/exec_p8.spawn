@@ -1,0 +1,2 @@
+ex: probe p8 of E-0059 refused: plan: process/readings/E-0059-p7/reading.md says the result leads to replan, not S1 (PROCESS.md 'Joint plan') (PROCESS.md 'Step 3: Probe')
+exec_p8 of E-0059 started: pid 896307

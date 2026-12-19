@@ -1,0 +1,1 @@
+A script reads your `plan:` line and takes its last arrow. Yours names two branches: the one this result lands on and one for other outcomes. Give your whole `result_reading` block again with the `plan:` line naming only the branch this result lands on now, as you judge it, with one arrow. Change nothing else.
