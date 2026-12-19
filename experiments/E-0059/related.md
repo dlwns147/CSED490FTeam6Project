@@ -1,0 +1,246 @@
+# Literature map: TurboVLA, LIBERO-Plus, STAR
+
+39 papers (newest 2026-12); showing 39. Ids listed here need not be searched again.
+
+- NeurIPS2026-WS-170031 (2026-12) Same Policy, Different Artifacts: Paired Task Audits for On-Device Neural Control
+  - result: only the calibration states changed on a fixed Hailo-8 path: terminal success 96.6% vs 21.4% over 1,024 paired starts; 7 of 8 FetchReach policies; 70 configurations on Edge TPU / Hailo-8; at opt levels 0-1, 256-row builds equal first-64-row builds
+  - assumption: the deployment instance (artifact plus runtime) is the unit of evidence
+  - endpoint: terminal success and return, simulated FetchReach with the accelerator in the loop
+  - open: visuomotor / manipulation policies; which calibration states help; CNN vs MLP sensitivity
+  - contradicts: arXiv:2611.32718 (CNN chip ≈ float); Go1 quant-control-bench
+- arXiv:2612.13296 (2026-12) Knowing Where It Matters: Branching Off Demonstrations for On-Policy and Corrective Preferences in VLA Post-Training
+  - result: Reports gains over post-training baselines for two VLA policies. Table 1 evaluates ten seeds and 10,030 LIBERO-Plus perturbation instances. Exact treatment effects unverified.
+  - assumption: Demonstration-anchored corrective actions and continuation success identify consequential deviations.
+  - endpoint: LIBERO, LIBERO-Plus and physical e-waste disassembly.
+  - open: Whether an irreversible environment transition makes the demonstrated recovery route unavailable to both student and teacher.
+- arXiv:2612.16579 (2026-12) REUSE: REgrasping for USE in Task-Conditioned In-Hand Manipulation
+  - result: Teacher-delivered pencil starts yield 46.7% direct-use success, 89.7% with judgment and teacher regrasp, and 75.9% with autonomous VLA execution.
+  - assumption: Grasp suitability is conditioned on the downstream use and current attachment.
+  - endpoint: Simulated dexterous tool use on three tools.
+  - open: Whether a parallel-gripper compact policy compensates across feasible first grasps.
+- arXiv:2612.16143 (2026-12) Visual State-Attention Stagnation for Detecting and Escaping VLA Failures
+  - result: Table 19 reports π0.5 improving from 79.1% to 81.1% and GR00T N1.7 from 66.6% to 68.0% over 2,519 Plus Long variants and three noise seeds.
+  - assumption: Repeated visual-attention states identify failures amenable to runtime steering.
+  - endpoint: Executed LIBERO-Plus Long success with calibration transferred from clean LIBERO.
+  - open: Whether escaping stagnation helps through new visual evidence, changed geometry or generic trajectory diversification.
+- arXiv:2612.13613 (2026-12) VLA-HIL: Hardware-Aware Closed-Loop Evaluation of VLA Policies on Embedded Platforms
+  - result: Orin NX 47% grasping and 10% pushing vs RTX 5090 67% and 45%
+  - assumption: Matched SmolVLA checkpoint and Isaac Sim starts
+  - endpoint: 100 episodes/task/platform; ms/query and successful-episode J
+  - open: Physical trial parity; timing mechanism under DVFS
+- arXiv:2612.01383 (2026-12) CUE-VLA: Adaptive Reuse and Grounded Refinement for Efficient and Reliable Manipulation
+  - result: The 0.437B model adds 2.96M trainable parameters, preserves 30/30 original LIBERO-Object completions and reaches 26/30 switched-target completions versus 0/30 for TurboVLA.
+  - assumption: Explicit referent binding, geometric plans and short history supply sufficient information for bounded action corrections.
+  - endpoint: Matched instruction-switch completion and first reliable grasp on 30 LIBERO-Object scenes.
+  - open: Target-switch performance under the smaller Pi budget when target evidence is initially occluded.
+- arXiv:2612.22658 (2026-12) ScaleMore
+  - result: Camera 86.12% vs pi0.5 78.4%
+  - assumption: 2.8B motion expert and joint action-motion training
+  - endpoint: LIBERO-Plus Camera success
+  - open: A Camera-specific mechanism or matched edge cost
+- arXiv:2612.10381 (2026-12) VM-VLA
+  - result: Camera 79.2% vs pi0 13.8%
+  - assumption: Multiview supervision and monocular RGB deployment
+  - endpoint: LIBERO-Plus Camera success
+  - open: Fine manipulation under monocular spatial ambiguity
+- arXiv:2612.24688 (2026-12) Think, SteerACT, and Verify: Orchestrating Intent-Driven Robot Systems in Real Time
+  - result: 52.28% Dynamic vs 56.89% pi0.5 and 34.72% TurboVLA
+  - assumption: Fixed stage plans in simulation and GPT planning on physical robot
+  - endpoint: Episode success (%)
+  - open: 16.6 ms excludes planner, verifier and communication
+- arXiv:2612.23995 (2026-12) STAR: Stratified Invariance and Action Refinement Empower Tiny Policies to Rival Billion-Parameter VLAs
+  - result: 65.95% and 66.88% Plus at 0.59M and 4.96M
+  - assumption: Task IDs and six-family Plus aggregate
+  - endpoint: Episode success (%)
+  - open: Selected physical rollouts, desktop timing, Pi success unverified
+- hf:GensPI/Motubrain2.0-LIBERO-Plus (2026-11) Motubrain 2.0 · LIBERO-Plus
+  - result: 9,538/10,030 = 95.1%
+  - assumption: Two camera histories, four denoising steps, 12 executed actions
+  - endpoint: Pooled Plus success
+  - open: No edge latency or energy
+- arXiv:2611.20314 (2026-11) NF-VLA
+  - result: LIBERO-Plus 72.6 zero-shot; Robot 53.8; LIBERO 98.4; 74.1 ms on 4080S
+  - assumption: SmolVLM backbone
+  - endpoint: %
+  - open: Language 64.8 weak; no limitations section
+- report:Motubrain-2.0 (2026-11) Motubrain 2.0: An Agentic World Action Model with Aligned and Scaled Data
+  - result: 95.1% pooled LIBERO-Plus, 9,538/10,030
+  - assumption: About 20B WAM, two views
+  - endpoint: Simulated pooled success %
+  - open: Matched edge timing and energy
+- arXiv:2611.05093 (2026-11) LoopQ: Fair, Closed-Loop Evaluation of Quantized Vision-Language-Action Models
+  - result: ActQuant at 3 bits lost 5.3 points against its engine's F16 reference on LIBERO-Plus. Same-engine round-to-nearest was 0.5 points higher than ActQuant, p=0.56.
+  - assumption: Matched-engine comparisons and paired shifted tasks reveal losses that clean LIBERO or offline action error can miss.
+  - endpoint: Closed-loop LIBERO and LIBERO-Plus success and batch-one GPU profiling.
+  - open: Whether a matched-engine robustness difference follows encoder arithmetic or the dispatch schedule in a CPU/NPU policy.
+  - contradicts: ["arXiv:2605.24011, on whether specialized bit allocation gives a measurable advantage over plain rounding in LoopQ's matched 3-bit comparison"]
+- arXiv:2611.30178 (2026-11) Quantizing in the Loop: Drift-Aware Ultra-Low-Bit Vision-Language-Action Models
+  - result: Two-bit π0.5 reached 74.9% on LIBERO-Plus versus 76.5% full precision and 72.6% with QTIP. Closed-loop calibration alone reached 73.4%.
+  - assumption: Calibration on quantized rollouts and teacher readout alignment address distinct errors.
+  - endpoint: LIBERO-Plus success with all 414 π0.5 linear layers quantized, supplemented by physical robot trials.
+  - open: Whether comparable remedies preserve success and reduce energy for a compact, separately hosted Pi action head.
+- arXiv:2611.24455 (2026-11) Homeward
+  - result: Frozen pi0.5 76.5% to 95.1%
+  - assumption: Reference view, estimated 3D geometry and kinematic rendering
+  - endpoint: Success across 1,599 LIBERO-Plus Camera variants
+  - open: Wide-baseline pose drift, physical transfer and Pi cost
+- arXiv:2611.24360 (2026-11) Towards Pose-Robust Few-Shot Vision-Language-Action Models
+  - result: Plain prompts 63.8% to 87.7% with runtime alone
+  - assumption: RGB-D, scene calibration bundle and kinematic anchor
+  - endpoint: LIBERO-Plus Camera success over three evaluation seeds
+  - open: Signed first-command attribution and Pi cost
+- arXiv:2610.14885 (2026-10) Verify, Act, Distill
+  - result: LIBERO-Plus +3.9 ± 1.4 on 35 tasks
+  - assumption: success filter
+  - endpoint: pp
+  - open: gain vanishes without the filter
+- arXiv:2611.01011 (2026-10) Leap-VLA
+  - result: LIBERO 95.2 at 1 s cache refresh; 97.1 with soft-nudge
+  - assumption: cache age as input
+  - endpoint: %
+  - open: no hardware or LIBERO-Plus
+- arXiv:2610.00317 (2026-10) DriftOPD
+  - result: teacher-free, rollout-free one-step distillation (drift loss plus frozen Q critic). Per the search summary, success on Plus tracks perturbation type more than distillation method (camera ~71, lighting ~98)
+  - assumption: offline demos plus approximate critic
+  - endpoint: LIBERO-Plus 10,030 instances × 1 episode; RoboCasa; real kit
+  - open: per-family table not read; λ=1 collapses
+- arXiv:2610.04616 (2026-10) Perturbot
+  - result: data-side perturbative training (wrist distractors, captions, relabelled random / failed segments) against salience capture, noun lock-in and motor inertia; π0.5 backbone; GroundFscore diagnostic
+  - assumption: shortcuts come from demonstration sufficiency
+  - endpoint: real pick-and-place, RoboTwin 2.0
+  - open: no LIBERO-Plus / PRO numbers; annotation cost; small models
+- arXiv:2610.19438 (2026-10) Paraphrase Consensus Is Not Self-Consistency: Instruction Reliance and Robustness in VLA Policies
+  - result: OpenVLA Spatial: one paraphrase 85.6→47.6 (−38.0); medoid over K=4 paraphrases −16.8. LoRA paraphrase post-training: −38.0→+2.0, ~+2 on withheld phrasings; Goal −36.8→−4.0; OFT Goal −10.4→0.0. Instruction reliance: OFT Goal 100%, Object 2%, Spatial ~26%; π0.5 27/67/100/39%. Per-paraphrase cost correlates with embedding similarity ρ≈0.47 and surface similarity ρ≈0.36; human equivalence ρ=0.00. Structural rewrites cost −48.0, lexical −14.8.
+  - assumption: Paraphrases carry a systematic bias, so aggregation cannot remove it; one 7B backbone for the remedy
+  - endpoint: LIBERO suite success under LLM-generated paraphrases; wrong-instruction success
+  - open: small or pooled-embedding policies, hardware, human-written phrasings; what explains the remaining cost variance beyond embedding similarity
+  - contradicts: LIBERO-Plus ('models ignore language'): reliance depends on the suite
+- arXiv:2610.23378 (2026-10) Look Before You Act: Bridging Active Perception and Vision-Language-Action Models via Observation-Aligned Data Adaptation
+  - result: On initial-occlusion LIBERO-Long, π0.5 scores 7.8% with standard training, 0.2% with naive active viewing, and 42.4% with ActiveAlign. The Spatial matched-state control scores 54.6% versus 78.2% with informative views.
+  - assumption: Training on the views and robot states induced by active perception makes those observations usable.
+  - endpoint: Closed-loop success on perturbed-start LIBERO and initial-occlusion LIBERO-Occ.
+  - open: Whether action supervision can teach the policy to obtain information during execution without a separate viewpoint-selection phase.
+- arXiv:2609.25562 (2026-09) IndustrialVLA-Bench
+  - result: Clean→Para drop π0.5 25.19 pp; Plus-language rank ≠ Para rank
+  - endpoint: pp
+  - open: unverified beyond snippet
+  - contradicts: using LIBERO-Plus Language as a paraphrase measure
+- arXiv:2609.03715 (2026-09) MINERVA: How Small Can a Manipulation Policy Be and Still Solve LIBERO?
+  - result: 0.54M reaches 95.05% clean and 46.7% on its own Plus sample
+  - assumption: Task IDs and distinct Plus sampling from STAR
+  - endpoint: Simulated episode success (%)
+  - open: 11.5% camera and 1.1% light at 0.54M
+  - contradicts: implies LIBERO success without language grounding
+- Entropy:28(9):975 (2026-09) Restoring the Right Stream: Training-Free OOD Robustness for VLA Policies (G-PSMR)
+  - result: Frozen OpenVLA-OFT on LIBERO-Plus. Robot-init 26.3→32.2 (+5.8, CI [3.2, 8.5]) with proprio orientation debiasing on 600 gated instances. Blind test 23.8→28.7, not significant after Holm correction. Overall 71.4→72.1. Latency +1.9 ms.
+  - assumption: Robot-init perturbation acts through the proprioceptive token
+  - endpoint: LIBERO-Plus per-factor success, OpenVLA-OFT
+  - open: Gain shrinks to +2.0 at ≥0.35 rad with no dose-response, so most Robot-init loss is unexplained. Single policy, sim only.
+  - contradicts: data-coverage account as the only route (training-free gain)
+- arXiv:2609.39038 (2026-09) Looking Back to Move Forward: Temporal Verification for Generative Robot Policies
+  - result: TeV scored 79.8% on the seven-family average versus 76.0% for TACO and 73.2% for base π0.5. On Robot-init, TeV scored 75.6%, TACO 77.1%, and base π0.5 72.3%.
+  - assumption: The verifier can access recent observations and actions and rank four candidate chunks per decision.
+  - endpoint: Executed success in simulation on the LIBERO-10 portion of LIBERO-Plus, covering 2,519 task instances.
+  - open: Transfer of candidate selection into a single-sample student at matched Pi latency and energy.
+- arXiv:2609.18374 (2026-09) Decoupling Vision, Language, and Action for Efficient Multi-Task Robot Policies (DEM)
+  - result: 417M (195M active): frozen NeoBERT tokens, cached per instruction, + DINOv3 + MeanFlow head. RoboCasa held-out paraphrases 55.6 vs GR00T N1.7 56.9 vs π0.5 54.6; real robot 66.0 vs TurboVLA 53.3. One-hot task code 37.4 vs 55.6 with language; 6.1 ms vs π0.5 103.3 ms on GPU
+  - assumption: A frozen text encoder cached per instruction suffices for paraphrase robustness
+  - endpoint: RoboCasa / real-robot success with unseen paraphrases
+  - open: no LIBERO / LIBERO-Para; no edge device; single training run; no unseen objects
+- MERL TR2026-146 (2026-09) DYNAMIT: Dynamic Zero-Shot Manipulation via Instruction-Grounded Visual Tracking and Interception in Industrial Conveyor Environments
+  - result: Moving-receptacle full-task success was 50/75, versus 7/75 for the strongest reported baseline, CaP. At 12.5 cm/s it reached 23/25.
+  - assumption: Tracked RGB-D motion and arm travel time yield a feasible placement interception that can be updated until release.
+  - endpoint: Three correct placements per simulated episode, at three conveyor speeds, with 25 matched starts per speed.
+  - open: Continuous belt motion and an explicit execution controller leave unexpected reversals and the Pi cost boundary untested.
+- arXiv:2609.36518 (2026-09) LIBERO-MAX: Do Robot Policies Adapt When the World Changes?
+  - result: Mid-task events reduce success by 11.0–25.7 pp across fourteen policies. Appendix G evaluates 18 policy/cadence combinations on 800 matched cases each, totaling 14,400 pairs. Every tested cadence leaves a dynamic deficit. For X-VLA on 1,000 camera-change cases at 50% intervention strength, mid-task success exceeds reset-change success by 22.1 pp [19.3,24.9].
+  - assumption: Holding initial conditions, policy seed and pre-event execution fixed within each pair identifies the consequence of introducing the event.
+  - endpoint: Paired closed-loop completion on LIBERO-Plus and PRO-derived cases under persistent environment changes.
+  - open: The cadence sweep changes pre-event prefixes across configurations. The timing comparison demonstrated in the checked appendix concerns camera changes. The paper leaves the controlled action-channel effect of a reversing receptacle open.
+- arXiv:2608.06965 (2026-08) Cross-View Action Consistency for Camera-Robust Vision-Language-Action Policies
+  - result: 79.8% to 87.2% with the same training pairs
+  - assumption: Action-equivalent paired views and shared flow coordinates, wrist masked
+  - endpoint: LIBERO-Plus Camera success, three training seeds
+  - open: Transfer to a frozen encoder with a retained wrist view
+- arXiv:2607.27205 (2026-07) TurboVLA
+  - result: 0.2B, LIBERO average 97.7%, 31.2 ms on RTX 4090
+  - assumption: GPU deployment
+  - endpoint: LIBERO success; ms on GPU
+  - open: no CPU numbers
+- arXiv:2607.25487 (2026-07) CoTinyVLA: Chain-of-Thought Distillation for a Sub-Billion-Parameter Vision-Language-Action Model
+  - result: 90.8/87.3/86.6/80.7% across Plus suites; 1.37 s/query
+  - assumption: Plus-related training and generated reasoning
+  - endpoint: Simulated suite success and L40S latency
+  - open: 7.1% on hardest Spatial robot starts
+- project:DreamActVLA (2026-06) DreamActVLA: Temporally Aligned Asynchronous Inference for Vision-Language-Action Models
+  - result: On drifting LIBERO-Object at 0.4 mm per control step, success was 40% with naive asynchronous execution, 69% with predicted observations and 71% with zero delay. At 1.0 mm per step the corresponding rates were 14%, 22% and 46%.
+  - assumption: The predictor receives one stale frame and the queued robot actions. These convey self-motion but provide no direct measurement of independent object velocity.
+  - endpoint: Task completion over 100 simulated episodes per drift condition.
+  - open: The naive baseline starts each arriving chunk at its first action. Its deficit combines visual staleness and action timing. The authors also report 50 ms of extra prediction time on their hardware; matched Pi latency and energy remain unverified.
+- arXiv:2604.24921 (2026-04) Libra-VLA
+  - result: LIBERO-Plus zero-shot avg 79.5 (Robot 48.8, Camera 68.9). SFT avg 82.3 (Robot 41.8, Camera 94.5). Reproduced SFT baselines: π0.5* Robot 41.7 / Camera 70.3; OFT+ Robot 30.3 / Camera 92.8.
+  - assumption: SFT on the LIBERO-Plus training set (perturbation content unstated)
+  - endpoint: LIBERO-Plus per-axis success
+  - open: Why SFT lifts Camera but not Robot (Robot falls 48.8→41.8)
+  - contradicts: the frontier's data-coverage account for the Robot axis
+- arXiv:2511.15605 (2025-11) SRPO
+  - result: LIBERO-Plus 82.1 (perturbed RL) from 30.7; zero-shot block 59.6
+  - assumption: online RL in perturbed simulators
+  - endpoint: LIBERO-Plus %
+  - open: perturbation source unspecified; 7B
+- arXiv:2510.13626 (2025-10) LIBERO-Plus
+  - result: OFT 69.6 zero-shot, OFT+ 79.5; models largely ignore language
+  - assumption: 1 trial per cell
+  - endpoint: success % across 7 dimensions
+  - open: π0.5 absent; file-name instructions
+- github:PrahladhRaja/vla-liberoplus () vla-liberoplus
+  - result: TurboVLA LIBERO-Plus 45.5 → 68.9 after fine-tuning; about 82.1 with clean instructions; 2.56 ms on A30
+  - assumption: 1 trial per task; fixed order; McNemar tests
+  - endpoint: LIBERO-Plus %
+  - open: not peer-reviewed
+  - contradicts: reading LIBERO-Plus Language scores as instruction-insensitivity
+- NeurIPS2026:152584 () Counterfactual Instruction Grounding for VLA Models
+  - result: LIBERO-Plus 86.3; RoboCasa 71.3
+  - assumption: imitation optimum is language-invariant
+  - endpoint: %
+  - open: base model and protocol unverified
+
+## Searches already made
+
+- TurboVLA edge distilled pi0.5 Jetson; VLA-HWBench edge latency -> Fresh-query latency, action supply and success use different measurements.
+- LIBERO-Plus leaderboard December 2026; InteractVLA 99.4; Motubrain 2.0 LIBERO Plus model card; official OpenVLA-OFT+ leaderboard -> Agent practice, pooled success and seven-family means differ.
+- LIBERO-Plus leaderboard robustness VLA 2026 -> π0.5 not in the official table; 1 trial per cell
+- TurboVLA edge vision-language-action -> no LIBERO-Plus/PRO in paper
+- VLA leaderboard LIBERO-Plus pi0.5 total success 2026 robust fine-tuning -> π0.5 LIBERO-Plus total not found
+- LIBERO-Plus state-of-the-art robustness VLA total arXiv 2026 -> StarVLA-α table not parsed
+- SRPO VLA LIBERO-Plus 82.1 -> perturbation source unspecified
+- lightweight VLA under 300M LIBERO-Plus November 2026 -> file-name instruction artifact
+- distilled student robustness LIBERO-Plus / LIBERO-PRO 2026 -> inheritance of teacher robustness untested
+- VLA distillation small student instruction paraphrase robustness inherits teacher language generalization LIBERO-Plus December 2026 -> student vs teacher paraphrase inheritance untested
+- LIBERO long-horizon flow integration steps, teacher robustness, TurboVLA and Raspberry Pi deployment -> Model- and horizon-dependent integration effects already have direct tests. The project's one-versus-four-step interval includes zero.
+- LIBERO-Plus robot initial state perturbation failure proprioception VLA -> no study separates controller/kinematic feasibility from policy failure on the Robot axis; proprio debiasing gains shrink with offset
+- robot initial state robustness VLA out-of-support start states homing recovery LIBERO-Plus 2026 -> no oracle/scripted ceiling on the Robot axis
+- Motubrain 2.0 LIBERO-Plus per-dimension results Robot initial state Camera -> Motubrain per-axis Robot score not found
+- LIBERO-Plus Robot initial state per-dimension table 2026 state of the art -> no Robot score ≥62 found; perturbed SFT does not lift Robot
+- InteractVLA LIBERO-Plus 99.4 per-dimension -> InteractVLA not found; its Robot column is the main kill precheck
+- LIBERO-Plus robot initial state perturbation failure cause small VLA proprioception overfitting 2026 -> the cause of Robot-init failure (pose vs scene) is asserted, not tested
+- LIBERO-PRO position task RageVLA LIBERO-Plus robot initial state Libra-VLA Robot generalization distillation December -> PRO position changes and Plus robot-start changes perturb different quantities. The Robot-init audit cannot establish damage on PRO Position.
+- on-policy distillation VLA student DAgger teacher labels robot initial state perturbation LIBERO-Plus December 2026 -> no on-policy vs offline teacher-rollout comparison at matched teacher queries; no ≤20M student; no hardware
+- robot initial state perturbation robustness VLA LIBERO-Plus method proprioception joint configuration 2026 -> no method paper targeting Robot-init found; perturbation = random initial joint offsets 0.1-0.5
+- LIBERO-Plus robot initial state failure analysis early trajectory compounding error distillation student teacher 2026 -> no work links Robot-init failures to distillation or compounding error
+- vision-language-action language influence decays during episode proprioception shortcut instruction ignored after motion starts -> no per-timestep measure of language influence; none on a ≤0.3B student
+- arXiv 2612 on-policy distillation VLA small policy LIBERO-Plus LIBERO-PRO -> no on-policy distillation paper reports Plus + PRO + dynamic; SynthDemo-RL and TILDE not opened
+- LIBERO-PRO LIBERO-Plus new state of the art small VLA November December 2026 -> no new small-model PRO or Plus leader found; Kairos numbers come from a search snippet
+- VLA asynchronous manipulation 2026 timeout throughput failures task completion deadline success moving target stop and think TurboVLA tail -> Timeout accounting explains why faster successful episodes need not improve aggregate resource efficiency. It does not locate the cause of F3 timeouts.
+- "ADAPT" "2612.13296" LIBERO-Plus "ADAPT" success rate improvement % table 1 -> The primary abstract and Table 1 setup were accessible. Numerical ADAPT treatment effects were not independently verified in the retrieved passages.
+- TurboVLA lightweight VLA edge CPU 0.2B LIBERO -> no CPU numbers; edge claims are GPU measurements
+- TurboVLA CPU LIBERO Raspberry Pi; NanoVLA Jetson Orin Nano robot manipulation; Hailo 8L attention free distillation; phone Snapdragon Coral microcontroller learned robot arm -> Read Pi CPU Tables III–VII and NanoVLA matched chunk comparison. Phone and Coral manipulation endpoints unverified.
+- LIBERO-Plus long-horizon progress conditioning, perceptual aliasing, action-history memory and student-state velocity distillation -> Which subgoals remain unfinished may matter at the same progress and current observation. The retrieved comparisons leave that intervention open on the Pi student.
+- Raspberry Pi Hailo edge VLA manipulation and LIBERO-Plus memory or distillation results newer than the 2026-12-13 frontier refresh -> The refresh-day search found no newer eligible result that resolves either comparison.
+- does distilled student inherit teacher robustness held-out perturbation LIBERO-Plus small student policy distillation per-family 2026 -> no leave-family-out distillation result for robot policies
+- test-time sampling verification small robot policy best-of-N LIBERO-Plus RoboMonkey 2026 lightweight verifier latency -> No result on small or distilled students. Sample-scaling gains assume an oracle or a 7B VLM verifier, so none is Pi-feasible.
+- 2026 LIBERO-Plus long-horizon flow action head 1 4 steps robot action numerical error initial noise direction phase integration trajectory solver locally stable execution numerical bias -> Numerical error and local stability have different step requirements. Their separate contributions to this student's closed-loop losses remain unidentified.
+- LIBERO-Plus LIBERO-10 per-task results pi0.5 moka both moka pots stove -> No published per-task pi0.5 numbers for Plus moka-pot variants
+- LIBERO-Plus camera perturbation December 2026 viewpoint generalization -> ScaleMore Table 14 and VM-VLA Table S2 compare whole systems, leaving signed action effects unresolved
+- camera canonicalization nominal training view robot policy LIBERO-Plus Camera -> Homeward 2D and 3D comparisons and WACO Table VII isolate the value of a restoration front end within each study
+- December 2026 tiny manipulation policy LIBERO-Plus camera perturbation -> STAR Table 1, §4.3 and Apps. A/C/D; MINERVA §V-I and §VI
