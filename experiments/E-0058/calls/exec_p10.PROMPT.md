@@ -49,7 +49,7 @@ Probe p10 of E-0058: a short demonstration video of the plate that passes once, 
 - Advances: D2 — design
 - Contribution: none — a demonstration
 - Method: unchanged — our policy in the runner of p8; the number decides nothing, the user sees the environment
-- Basis: reading process/readings/E-0058-p8
+- Basis: review process/plans/1219-2136-D2/codex.md
 - Follows: none — the user asked to see the environment before deciding on it
 - Grounding: none — pictures of runs that were made
 - Already measured: p8, starts and outcomes in results/probes/p8_data

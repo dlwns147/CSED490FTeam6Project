@@ -216,3 +216,5 @@
 {"run_id": "E-0058-p8-sheet", "event": "submitted", "pid": "docker exec setsid p8_pool.py"}
 {"run_id": "E-0058-p8-sheet", "status": "done", "rc": 0, "start": 1797683100, "end": 1797683200, "note": "end line by hand after the pool's 6 of 6"}
 {"exp": "E-0058", "event": "release", "lanes": "gs09:4,5,6,7", "call": "p8", "at": "2026-12-19T21:20"}
+{"run_id": "E-0058-p9-timing", "where": "gs09 container dlimp", "gpus": 1, "gpu_ids": "7", "gpu_type": "RTX3090", "log": "/SSD/dl_imp_vla/work/E-0058/p9/timing/run.log", "cmd": "code/p4_openpi_timing.sh 7 /SSD/dl_imp_vla/work/E-0058/p9/timing (official openpi, 200 decisions, host load recorded; Slurm host not possible: E-0059 holds the 4 Slurm GPUs)", "code_rev": "p4 code unchanged (/SSD/dl_imp_vla/work/E-0058/code)", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T21:52"}
+{"run_id": "E-0058-p9-timing", "event": "submitted", "pid": "docker exec -d p4_openpi_timing.sh"}

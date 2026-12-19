@@ -1,3 +1,4 @@
 ex: probe p10 of E-0058 refused: 'Derivation: none' needs its reason (PROCESS.md 'Step 3: Probe')
 ex: probe p10 of E-0058 refused: probe 5+ of one experiment needs a 'Plan:' line (the facts still open, one call for all, what each answer changes) (PROCESS.md 'Step 3: Probe')
 ex: probe p10 of E-0058 refused: reading process/readings/E-0058-p8 is already the basis of exec_p9.PROMPT.md: one reading, one next step; a further step needs a new reading (PROCESS.md 'Step 3: Probe')
+exec_p10 of E-0058 started: pid 1529090
