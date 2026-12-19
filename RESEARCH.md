@@ -8,7 +8,7 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 - Plan D2: 1219-1134-D2 (in force, G-16): MuJoCo 3.8.1, plate at 10 cm/s, tasks 2, 6, 8, 9; ours vs released TurboVLA vs TurboVLA-BC at Pi timing, official pi0.5 beside them. S1 openpi repeats, quiet timing, clock -> S2 prereg -> S3 sim -> S4 live. Data (sim): 53, 45, 51, pi0.5 59 of 60; ten cells in p4: 7, 7, 8, 9-10.
 - Method in use: t2_ours_para_t on BCall's 9.5M int8 Hailo-8L encoder.
 - Math target: none.
-- Reply owed (user): Q-008. D1's score and D2's reused layouts: go-ahead read from G-16, told to the user, who may object before the final runs.
+- Reply owed (user): "그럼왜하는거임" (why run D1 at all when the GPU shows no difference): both plans being written (15:50); lock waits for them. Q-008. D1's score and D2's reused layouts: go-ahead read from G-16, told to the user, who may object before the final runs.
 - Running (15:37): (a) E-0059 p7 (Slurm: exposure, resets, per-episode noise, harness, analyzer, blocks) -> reading -> prereg revision + review -> lock -> sim screen. (b) E-0058 p5 (gs09 GPUs 4-7, then Pi <= 0.5 h: openpi repeatability, timing, rehearsal) -> reading -> D2 prereg or replan. Gs09 stays quiet for (b).
 - E-0058 p2, p3: released TurboVLA 197 of 200 in its own environment, 176 in ours: task 5's bowl settles 3.5 cm off under MuJoCo 3.8.1 (moved back: 0 -> 9 of 10). Moving-plate checks pass only under 3.8.1.
 - Next: as above; the board comparison once at the end (D-022). Novelty is not required (G-14).

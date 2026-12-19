@@ -419,3 +419,5 @@
 {"run_id": "E-0059-p6-part1", "status": "done", "rc": 0, "start": 1797654509, "end": 1797654510}
 {"run_id": "E-0059-p6-part4", "status": "done", "rc": 0, "start": 1797654509, "end": 1797654519}
 {"exp": "E-0059", "event": "note", "call": "exec_p6", "at": "2026-12-19T13:45", "note": "p6 CPU jobs finished; no GPU or board used"}
+{"run_id": "E-0059-p7-copy-rival", "where": "slurm cpu", "gpus": 0, "gpu_ids": "", "gpu_type": "none", "log": "experiments/E-0059/results/probes/p7/logs/E-0059-p7-copy-rival.log", "cmd": "bash experiments/E-0059/code/p7_copy_rival.sh", "code_rev": "202082ef", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T15:51"}
+{"run_id": "E-0059-p7-copy-rival", "event": "submitted", "job_id": "1840022"}
