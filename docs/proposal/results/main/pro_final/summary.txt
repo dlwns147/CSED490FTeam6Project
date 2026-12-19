@@ -75,3 +75,8 @@ ours all    starts 230  Pi 119  GPU 105  only Pi 22  only GPU 8  median s [7.2, 
 ours object starts  90  Pi 56  GPU 48  only Pi 11  only GPU 3  median s [6.7, 6.5]
 ours lan    starts  90  Pi 63  GPU 57  only Pi 11  only GPU 5  median s [7.3, 7.0]
 ours swap   starts  50  Pi 0  GPU 0  only Pi 0  only GPU 0  median s [None, None]
+
+Pi against GPU, same starts, object + lan (2026-12-20; exact paired sign test)
+ours 180: Pi 119, GPU 105 (50 ms), only Pi 22, only GPU 8, p 0.016; LIBERO-10 35 vs 25 of 60 (p 0.031), Object 45 vs 43, Spatial 39 vs 37. Against GPU at 100 ms: 119 vs 110, p 0.12.
+TurboVLA 60: Pi 31, GPU 32. SmolVLA 10: Pi 1, GPU 2.
+Head weights identical on both sides (51 tensors, all three suites). Known differences for ours: int8 chip encoder vs float on the GPU, varying vs fixed delay. Cause of the gap not established.
