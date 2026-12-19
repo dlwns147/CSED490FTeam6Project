@@ -1,0 +1,4 @@
+W=/SSD/dl_imp_vla/work/mainmv; O=$W/vid; mkdir -p $O; cd $W; export W O P4_NODRAW=0; : > vid.jobs
+for z in "object t2_obj_dagger3bcall.pt 0,1,2,4,6,9" "spatial t2_ours_para_t.pt 0,1,2,8" "10 t2_l10_dagger3bcall.pt 0,4"; do set -- $z
+ for t in ${3//,/ }; do for k in "" _swap; do echo "--policy sp --ckpt $2 --dev cuda:$((4+t%4)) --E 8 --d 1 --mode async --nfe 4 --suite libero_$1$k --belt rand --v 10 --rel 0.03 --grel 0.06 --task $t --eps 1 --seed 5000 --init0 0 --trace 1 --frames_every 2 --frames_wrist 0 --frames $O/$1${k}_t$t.npz --out $O/$1${k}_t$t.json" >> vid.jobs; done; done; done
+xargs -P 12 -L 1 bash -c 'for a; do o=$a; done; export XDG_RUNTIME_DIR=$(mktemp -d /tmp/xdg-vd-XXXX); bash $W/fast_run.sh "$@" > ${o%json}log 2>&1 < /dev/null; rm -rf $XDG_RUNTIME_DIR; [ -s $o ] && echo ok $o || echo FAILED $o' _ < vid.jobs; echo VDONE

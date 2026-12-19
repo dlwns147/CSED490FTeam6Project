@@ -37,3 +37,4 @@
 - G-30 2026-12-19: "Pro 로 Pi 에서 돌리면 대충 언제쯤 끝나는데?" (a question about time) [for: D1, D2; question]
 - G-31 2026-12-19: "그러면 GPU 에서 지금 실험을 지연도 반영해서 돌려봐"; "크게 영향안미치면 걍 50ms로 맞추든가 아니면 조금 늘리든가"; "pi 에서 돌리는 실험도 우리꺼 먼저 돌려서 결과에 차이가 있나 정도만 보자" (read: the main LIBERO-PRO comparison runs on GPUs with the Pi's decision times, 270 starts per policy; the Pi run, ours first, only checks that the result is the same; replaces G-29's Pi-only reading) [for: D1, D2; direction]
 - G-32 2026-12-19: "1분당 완료 횟수 는 별로 안중요한듯" (read: report success and time to success; completions per minute out of the tables) [for: D1, D2; direction]; `rejected: completions per minute as a reported measure (not important)`
+- G-33 2026-12-20: "물체 위치 교환 는 왜 실패하지? 시연확인해봤나?"; "우리 모델은 무슨 데이터로 학습이 된거지?" (questions) -> docs/proposal/results/main/swap/README.md [for: D1, D2; question]
