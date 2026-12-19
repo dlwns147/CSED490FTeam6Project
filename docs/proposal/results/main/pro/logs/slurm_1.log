@@ -1,3 +1,7 @@
 slurmstepd-n29: error: Unable to create TMPDIR [/login-scratch]: Permission denied
 slurmstepd-n29: error: Setting TMPDIR to /tmp
 host n29 gpus 0 start 2026-12-19T22:27:22+09:00
+ok ours_spatial_object_t7.json
+ok ours_spatial_object_t1.json
+ok ours_spatial_object_t3.json
+ok ours_spatial_object_t9.json

@@ -2,3 +2,8 @@ slurmstepd-n28: error: Unable to create TMPDIR [/login-scratch]: Permission deni
 slurmstepd-n28: error: Setting TMPDIR to /tmp
 host n28 gpus 0 start 2026-12-19T22:27:22+09:00
 FAILED ours_spatial_object_t2.json
+ok ours_spatial_object_t0.json
+ok ours_spatial_object_t6.json
+ok turbo_spatial_object_t2.json
+ok ours_spatial_object_t4.json
+ok ours_spatial_object_t8.json
