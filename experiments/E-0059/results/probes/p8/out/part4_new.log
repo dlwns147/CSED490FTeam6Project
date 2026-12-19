@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/SSD/dl_imp_vla/work/E-0059/p8_part4_ours.py", line 29, in <module>
+    ph=SpPolicy(H=B.get('H',16),w=B.get('w',1024),blocks=B.get('blocks',4),tsa=B.get('tsa',0),state=B.get('state_dim',8)).eval(); ph.load_state_dict(B['sd']); Tt=Z['T'].float()
+                                                                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/SSD/dl_imp_vla/env_plus/lib/python3.11/site-packages/torch/nn/modules/module.py", line 2593, in load_state_dict
+    raise RuntimeError(
+RuntimeError: Error(s) in loading state_dict for SpPolicy:
+	size mismatch for inp.weight: copying a param with shape torch.Size([1024, 1072]) from checkpoint, the shape in current model is torch.Size([1024, 896]).

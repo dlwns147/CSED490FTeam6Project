@@ -1,0 +1,1 @@
+{"largest_p5_spread_request": 18, "spread": 0.004112556576728821, "order": [18, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 19], "rule": "p6_rules v2 rule 4: largest recorded p5 spread first (ties by original index), then the other 19 in original order"}

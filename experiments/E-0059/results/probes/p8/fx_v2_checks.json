@@ -1,0 +1,27 @@
+[
+ {
+  "name": "v2 harness: success on a hold tick (sync, tick 46) flags hold_terminal",
+  "ok": true,
+  "detail": "(46, 12, 34, True)"
+ },
+ {
+  "name": "v2 harness: success on an action tick (sync, tick 30) does not flag hold_terminal",
+  "ok": true,
+  "detail": "(30, 6, 24, False)"
+ },
+ {
+  "name": "v2 harness: tick 280 scores 14 s 1",
+  "ok": true,
+  "detail": "(280, False)"
+ },
+ {
+  "name": "v2 harness: late answer 279th action at tick >280: 14 s 0, 280-action 1",
+  "ok": true,
+  "detail": "(279, 305)"
+ },
+ {
+  "name": "v2 harness: forced tick 40 during the late answer wait (async) is a hold tick and counted at tick 40",
+  "ok": true,
+  "detail": "(40, 30, 10, True)"
+ }
+]

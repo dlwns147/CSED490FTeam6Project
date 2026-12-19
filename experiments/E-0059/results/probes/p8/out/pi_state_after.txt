@@ -1,0 +1,8 @@
+cpu0 ondemand cur 2400000 min 1500000 max 2400000
+cpu1 ondemand cur 2400000 min 1500000 max 2400000
+cpu2 ondemand cur 2400000 min 1500000 max 2400000
+cpu3 ondemand cur 2400000 min 1500000 max 2400000
+throttled=0x80000
+frequency(0)=2400033792
+temp=47.7'C
+ 18:44:39 up 36 days, 22:30,  2 users,  load average: 0.05, 0.25, 0.20

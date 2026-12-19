@@ -1,0 +1,8 @@
+START 1797673487 gsai-login-2 GPUS=4
+chain start Sat Dec 19 09:44:47 UTC 2026 host 46b9340cfd1f load 5.14 5.96 6.31
+common.py
+npu_client.py
+part4 new rc=0
+episode ours_c15 rc=0 67.626458953 s
+chain end Sat Dec 19 09:46:25 UTC 2026
+EXIT 0 1797673587

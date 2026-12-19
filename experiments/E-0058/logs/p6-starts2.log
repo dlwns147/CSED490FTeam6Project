@@ -1,0 +1,9 @@
+slurmstepd-n57: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n57: error: Setting TMPDIR to /tmp
+host n57 gpus 0 start 2026-12-19T18:51:48+09:00
+START 1797673909 n57 GPUS=
+host load at start: 53.60 49.93 41.81 47/1220 2011677
+NVIDIA GeForce RTX 3090, 1 MiB, 0 %
+node n57 2026-12-19T18:51:49+09:00 cuda=
+NVIDIA GeForce RTX 3090, 1 MiB, 0 %
+slurmstepd-n57: error: *** JOB 1840668 ON n57 CANCELLED AT 2026-12-19T18:52:02 ***

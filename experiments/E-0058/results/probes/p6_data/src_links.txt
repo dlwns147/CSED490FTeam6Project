@@ -1,0 +1,4 @@
+openpi_venv/bin/python -> /opt/conda/bin/python3.11
+openpi_venv/bin/python3 -> python
+openpi_venv/bin/python3.11 -> python
+openpi_venv/lib64 -> lib

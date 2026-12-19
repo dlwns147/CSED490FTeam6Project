@@ -1,0 +1,36 @@
+{
+ "ours c15 (chain 1, harness v1)": {
+  "n": 10,
+  "seed": true,
+  "pos": true,
+  "mono": true,
+  "khz": {
+   "1500000": 5,
+   "2400000": 5
+  }
+ },
+ "ours c95 (chain 1, v1)": {
+  "n": 36,
+  "seed": true,
+  "pos": true,
+  "mono": true,
+  "khz": {
+   "1500000": 18,
+   "2400000": 18
+  }
+ },
+ "ours c15 (chain 2, harness v2)": {
+  "n": 10,
+  "seed": true,
+  "pos": true,
+  "mono": true,
+  "khz": {
+   "1500000": 5,
+   "2400000": 5
+  }
+ },
+ "old_new": {
+  "bit_equal": 40,
+  "max_diff": 0.0
+ }
+}

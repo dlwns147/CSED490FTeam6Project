@@ -1,0 +1,8 @@
+# PI's own reading of E-0059 p8 (2026-12-19 19:03, before Codex's reading)
+- The chain is ready: old and new server bit-equal on 40 of 40, seeds and clocks logged, fixtures pass on v2, Pi left as found.
+- The 14-second score is sound as a count and nearly decided in advance: +82 points at 14 s, +61 at 16 s, +23 at 20 s, +10 without a limit. The rival spends 68% of its ticks waiting. A win at 14 s shows that a 1.2 s decision is too slow for a 14 s job; it shows nothing about better choices. It must never be shown without the curve over all limits and the 280-action score.
+- 210 pairs are not needed for the 14-second score (70 give 100% at +40 and 84% at +20). They are needed only for the 280-action score, which by this plan decides nothing. Either the hours are cut to about 8, or the 280-action score gets a stated role.
+- A score without a chosen limit would be fairer and still count speed: completions per minute of robot time (the second goal's score) or the area under the success-against-time curve. From the archive ours is about three times faster per success.
+- Clock: the Pi drops to 1.5 GHz while the simulator draws, and then our delay is 2 ticks in 40 to 80% of decisions, else 1. The registered chain therefore measures ours slower than a robot would. Conservative for us; say so, keep the governor as found, log it. No pinning for a better number.
+- Back-to-back requests at 2.4 GHz were above 50 ms in 68%: so the pinned clock would not simply give 1 tick. The cause is not only the governor.
+- Branch: S1 goes on to the amended registration and its review, once the user has answered on the score. The user must see the curve before answering: the question as asked did not show how much hangs on the limit.

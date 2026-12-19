@@ -156,9 +156,9 @@
    "detail": "(280, 282, 2, True)"
   },
   {
-   "name": "fx_sync_none ran",
-   "ok": false,
-   "detail": "no output"
+   "name": "fx_sync_none: no success, runs to the 280-action cap, scores 0/0",
+   "ok": true,
+   "detail": "(280, 856, 576, True)"
   },
   {
    "name": "success during a hold: tick 46 is a hold tick, counted at tick 46, flagged hold_terminal",
@@ -242,6 +242,13 @@
    "acts": 280,
    "holds": 2,
    "ticks": 282
+  },
+  {
+   "run": "fx_sync_none",
+   "t_ok": null,
+   "acts": 280,
+   "holds": 576,
+   "ticks": 856
   },
   {
    "run": "fx_sync_hold46",

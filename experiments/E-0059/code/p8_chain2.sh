@@ -24,7 +24,7 @@ PIRUN "$LIST" > $O/pi_list_before.txt 2>&1; PIRUN "$STATE" > $O/pi_state_before.
 trap cleanup EXIT
 ss -ltn 2>/dev/null | grep -E ":(9911|9912|9913|9960) " && { echo "PORT BUSY"; exit 7; }
 run_ep(){ tag=$1; shift; echo "load $(cut -d' ' -f1-3 /proc/loadavg)" > $O/$tag.load; s=$(now)
-  P5_T0=$s P4_NODRAW=0 bash $W/p8_rr.sh "$@" --out $O/$tag.json > $O/$tag.log 2>&1 < /dev/null; rc=$?; e=$(now); echo "$tag 0 $s $e $rc" >> $O/times.txt; echo "episode $tag rc=$rc $(echo "$e - $s" | bc) s"; }
+  P5_T0=$s P4_NODRAW=0 bash $W/p8_rr2.sh "$@" --out $O/$tag.json > $O/$tag.log 2>&1 < /dev/null; rc=$?; e=$(now); echo "$tag 0 $s $e $rc" >> $O/times.txt; echo "episode $tag rc=$rc $(echo "$e - $s" | bc) s"; }
 tunnel(){ ssh -o BatchMode=yes -o ServerAliveInterval=30 -i $PI_KEY -N "$@" -p $PI_PORT $PI_USER@$PI_HOST < /dev/null & TUN=$!; sleep 4; }
 # ================= stage 1: ours
 mark ours_npu_begin
@@ -38,6 +38,8 @@ PIRUN 'cd ~/llm_cost/vla_rt_p8 && (P7_VLA_DIR=~/llm_cost/vla_rt_p8 P7_LOG=~/llm_
 tunnel -L 9911:127.0.0.1:9911 -L 9912:127.0.0.1:9912; mark new_tunnel_ready
 PIRUN 'for p in $(pgrep -f "hailo-venv/bin/python (npu_server|pi_policy_server_p7)"); do echo PID $p $(tr "\0" " " < /proc/$p/cmdline | sed "s#/home/[^/]*/#~/#g"); ls -l /proc/$p/fd 2>/dev/null | grep -E "\.hef|\.pt|\.onnx|\.npz" | sed "s#/home/[^/]*/#~/#g"; done; cd ~/llm_cost; sha256sum vla_rt_p8/*.pt vla_rt_p8/*.py hefs/x4dn3.hef npu_server.py' > $O/pi_loaded_ours.txt 2>&1
 ( . /SSD/dl_imp_vla/renv.sh; cd /tmp; CUDA_VISIBLE_DEVICES=$GPU /SSD/dl_imp_vla/env_plus/bin/python -W ignore $W/p8_part4_ours.py new $O/part4_new.json names530.json t2_ours_para_t_pi_full_530.pt > $O/part4_new.log 2>&1 ); echo "part4 new rc=$?"; mark part4_new_done
+export PI_NAMES=$W/names530.json PI_HEAD=t2_ours_para_t_pi_full_530.pt
+run_ep ours_c15 --policy pi --p7_noise 1 --dauto 1 --suite libero_spatial --v 0 --E 8 --d 2 --mode async --nfe 4 --task 15 --eps 1 --seed 5000 --init0 0 --dev cuda:$GPU --trace 1; PIRUN "$STATE" > $O/pi_state_after_ours_c15.txt 2>&1
 mark ours_eps_done
 PIRUN 'cat ~/llm_cost/vla_rt_p8/srv_p8.jsonl' > $O/srv_p8.jsonl 2>&1; PIRUN 'cat ~/llm_cost/vla_rt_p8/srv_p8.log' > $O/srv_p8.log 2>&1
 kill $TUN; TUN=""; sleep 2; killpi; unset PI_NAMES PI_HEAD

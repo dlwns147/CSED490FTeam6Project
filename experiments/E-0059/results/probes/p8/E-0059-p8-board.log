@@ -8,3 +8,6 @@ episode ours_c15 rc=0 69.008537192 s
 episode ours_c95 rc=0 157.518763554 s
 part3 rival rc=0
 episode riv_c15 rc=0 286.178966334 s
+episode riv_c95 rc=0 275.464584304 s
+chain end Sat Dec 19 09:44:36 UTC 2026
+EXIT 0 1797673479

@@ -1,0 +1,18 @@
+slurmstepd-n57: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n57: error: Setting TMPDIR to /tmp
+host n57 gpus 0 start 2026-12-19T18:52:10+09:00
+START 1797673930 n57 GPUS=
+host load at start: 51.95 49.79 41.94 50/1219 2011937
+NVIDIA GeForce RTX 3090, 1 MiB, 0 %
+node n57 2026-12-19T18:52:10+09:00 cuda=
+NVIDIA GeForce RTX 3090, 1 MiB, 0 %
+trace ref t8 i47 rc 0
+trace ref t9 i10 rc 0
+done ref 2026-12-19T18:55:32+09:00 load 48.93 49.52 43.39
+trace D1 t8 i47 rc 0
+trace D1 t9 i10 rc 0
+done D1 2026-12-19T18:57:20+09:00 load 49.82 50.02 44.29
+trace D2 t8 i47 rc 0
+trace D2 t9 i10 rc 0
+done D2 2026-12-19T18:59:06+09:00 load 48.41 49.53 44.74
+trace S1 t8 i47 rc 0

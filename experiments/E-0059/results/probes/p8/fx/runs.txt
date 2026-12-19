@@ -8,3 +8,4 @@ RUN fx_async_abort rc=0 wall 54.362829018
 RUN fx_async_none rc=0 wall 215.729699516
 RUN fx_sync_t281 rc=0 wall 226.276903840
 RUN fx_async_late rc=0 wall 244.456320538
+RUN fx_sync_none rc=0 wall 595.298230176

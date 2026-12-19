@@ -1,4 +1,4 @@
-status: probed        # probe call p5 ended 'probed'; full text: results/probes/p5.md
+status: running        # probe call p6 in progress (started 2026-12-19 18:32); last finished: p5, results/probes/p5.md
 
 
 # Probe p4 (exec_p4, 2026-12-19) — status: probed; Part 4 not run
