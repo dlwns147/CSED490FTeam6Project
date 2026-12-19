@@ -1,0 +1,31 @@
+Real Pi, ours vs TurboVLA, object + lan, 180 starts each (2026-12-20 05:50; TurboVLA rounds 1-2 run 04:25-05:44 KST)
+== starts finished by ['ours', 'turbo'] 180
+all
+   ours   119/180  66.1%  median   7.2 s
+   turbo   81/180  45.0%  median  22.4 s
+object
+   ours    56/90   62.2%  median   6.7 s
+   turbo   39/90   43.3%  median  21.7 s
+lan
+   ours    63/90   70.0%  median   7.3 s
+   turbo   42/90   46.7%  median  28.8 s
+suite spatial
+   ours    39/60   65.0%  median   5.3 s
+   turbo   24/60   40.0%  median  17.1 s
+suite object
+   ours    45/60   75.0%  median   7.2 s
+   turbo   31/60   51.7%  median  22.3 s
+suite 10
+   ours    35/60   58.3%  median  13.2 s
+   turbo   26/60   43.3%  median  38.4 s
+ours-turbo all           n 180  +21.1 pp [+12.2, +30.0]
+ours-turbo object        n 90  +18.9 pp [+7.8, +30.0]
+ours-turbo lan           n 90  +23.3 pp [+10.0, +37.8]
+ours-turbo spatial       n 60  +25.0 pp [+11.7, +40.0]
+ours-turbo object suite  n 60  +23.3 pp [+5.0, +41.7]
+ours-turbo 10            n 60  +15.0 pp [+3.3, +26.7]
+== TurboVLA Pi against GPU (same starts, incl. 20 swap)
+turbo all    starts 200  Pi 82  GPU 95  only Pi 8  only GPU 21  median s [22.4, 25.1]
+turbo object starts  90  Pi 39  GPU 39  only Pi 6  only GPU 6  median s [21.7, 21.9]
+turbo lan    starts  90  Pi 42  GPU 53  only Pi 2  only GPU 13  median s [28.8, 26.9]
+turbo swap   starts  20  Pi 1  GPU 3  only Pi 0  only GPU 2  median s [26.6, 54.1]
