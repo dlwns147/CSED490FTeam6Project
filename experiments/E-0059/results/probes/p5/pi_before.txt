@@ -1,0 +1,164 @@
+hefs 4096 2026-11-15
+hefs/clip_resnet_50.hef 57466521 2026-11-07
+hefs/mnv2.hef 7277459 2026-11-14
+hefs/rn50l3.hef 16873453 2026-11-12
+hefs/rn50s160.hef 36096590 2026-11-12
+hefs/rn50sp.hef 37021898 2026-11-08
+hefs/rn50x4.hef 95408879 2026-11-12
+hefs/x4d.hef 21233387 2026-11-13
+hefs/x4dm.hef 8047235 2026-11-14
+hefs/x4dn3.hef 19883156 2026-11-15
+hefs/x4dnb3.hef 21168321 2026-11-15
+hefs/x4dn.hef 21707019 2026-11-15
+npu_server.py 1784 2026-11-07
+vla_rt 4096 2026-12-19
+vla_rt/common.py 2060 2026-11-07
+vla_rt/gate_RN50_flow_s0.pt 50516926 2026-11-07
+vla_rt/npu_client.py 380 2026-11-08
+vla_rt/npu_map.npz 8401860 2026-11-07
+vla_rt/pi_e2e2.py 3414 2026-11-08
+vla_rt/pi_e2e.py 2208 2026-11-07
+vla_rt/pi_head2.py 2695 2026-11-08
+vla_rt/pi_head.py 1688 2026-11-08
+vla_rt/pi_policy_server31.py 6440 2026-12-12
+vla_rt/pi_policy_server.log 6 2026-11-15
+vla_rt/pi_policy_server.py 4657 2026-11-14
+vla_rt/pi_policy_server_q25.log 6 2026-11-19
+vla_rt/pi_policy_server_qpi1b.log 6 2026-11-26
+vla_rt/pi_policy_server_qpi1_dag2b.log 6 2026-11-24
+vla_rt/pi_policy_server_qpi1_dag2.log 6 2026-11-24
+vla_rt/pi_policy_server_qpi1_demo.log 6 2026-11-23
+vla_rt/pi_policy_server_qpi2.log 6 2026-11-24
+vla_rt/pi_policy_server_qpi3.log 6 2026-11-26
+vla_rt/pi_policy_server_qpi4.log 6 2026-11-27
+vla_rt/pi_policy_server_qpi6.log 6 2026-11-27
+vla_rt/pi_policy_server_qpi7.log 6 2026-11-27
+vla_rt/pi_policy_server_qpi8.log 6 2026-11-27
+vla_rt/pi_policy_server_w.py 4840 2026-11-27
+vla_rt/pi_sp_e2e.py 4374 2026-11-08
+vla_rt/pi_x4d_e2e.py 4376 2026-11-13
+vla_rt/__pycache__ 4096 2026-11-08
+vla_rt/smolvla_pi_nodnn.py 2705 2026-11-08
+vla_rt/sp_npu_map.npz 17624 2026-11-08
+vla_rt/sp_pi.pt 48320536 2026-11-08
+vla_rt/t2_goal_dagger2_lang_pi_full.pt 48745489 2026-11-30
+vla_rt/t2_goal_dagger2_pi_full.pt 48493851 2026-11-26
+vla_rt/t2_goal_dagger2_plus_pi_full.pt 48995985 2026-11-28
+vla_rt/t2_goal_dagger2_pro_pi_full.pt 48828115 2026-11-29
+vla_rt/t2_goal_dagger3bclang_pi_full.pt 48619983 2026-11-30
+vla_rt/t2_goal_demo_pi_full.pt 48493601 2026-11-26
+vla_rt/t2_l10_dagger2_lang_pi_full.pt 48745427 2026-11-30
+vla_rt/t2_l10_dagger2_pi_full.pt 48493789 2026-11-26
+vla_rt/t2_l10_dagger2_plus_pi_full.pt 48995923 2026-11-28
+vla_rt/t2_l10_dagger2_pro_pi_full.pt 48828053 2026-11-29
+vla_rt/t2_l10_dagger3bclang_pi_full.pt 48619921 2026-11-30
+vla_rt/t2_l10_dagger3bcvp_pi_full.pt 48494037 2026-11-30
+vla_rt/t2_l10_dagger3bcvp_plus_pi_full.pt 48996107 2026-11-30
+vla_rt/t2_l10_dagger3hyb_pi_full.pt 48493975 2026-11-30
+vla_rt/t2_l10_dagger3lr_pi_full.pt 48492825 2026-11-28
+vla_rt/t2_l10_dagger3mix_pi_full.pt 48493975 2026-11-29
+vla_rt/t2_l10_dagger3vp_pi_full.pt 48492825 2026-11-29
+vla_rt/t2_l10_demo_pi_full.pt 48493539 2026-11-26
+vla_rt/t2_obj_dagger2_lang_pi_full.pt 48745427 2026-11-30
+vla_rt/t2_obj_dagger2_plus_pi_full.pt 48995923 2026-11-28
+vla_rt/t2_obj_dagger2_pro_pi_full.pt 48828053 2026-11-29
+vla_rt/t2_obj_dagger3app_appOb_pi_full.pt 48745035 2026-11-30
+vla_rt/t2_obj_dagger3_appOb_pi_full.pt 48744849 2026-11-30
+vla_rt/t2_obj_dagger3app_plus_pi_full.pt 48996045 2026-11-30
+vla_rt/t2_obj_dagger3jd_pi_full.pt 48492825 2026-11-28
+vla_rt/t2_obj_dagger3lr_pi_full.pt 48492825 2026-11-28
+vla_rt/t2_obj_demo_pi_full.pt 48493539 2026-11-24
+vla_rt/t2_ours_dagger2_lang_pi_full.pt 48745489 2026-11-30
+vla_rt/t2_ours_dagger2_pi_full.pt 48493851 2026-11-23
+vla_rt/t2_ours_dagger2_plus_pi_full.pt 48995985 2026-11-28
+vla_rt/t2_ours_dagger2_pro_pi_full.pt 48828115 2026-11-29
+vla_rt/t2_ours_dagger2pv_pi_full.pt 48493975 2026-11-27
+vla_rt/t2_ours_dagger2_w512_pi_full.pt 16653969 2026-11-27
+vla_rt/t2_ours_dagger3app_app_pi_full.pt 48746253 2026-11-29
+vla_rt/t2_ours_dagger3app_plus_pi_full.pt 48996107 2026-11-30
+vla_rt/t2_ours_dagger3bcall_pi_full.pt 48934865 2026-12-01
+vla_rt/t2_ours_dagger3bcall_pro_pi_full.pt 48536009 2026-12-01
+vla_rt/t2_ours_dagger3bcapp_app_pi_full.pt 48746377 2026-11-30
+vla_rt/t2_ours_dagger3r_app_pi_full.pt 48746129 2026-11-29
+vla_rt/t2_ours_demo_pi_full.pt 48493601 2026-11-23
+vla_rt/t2_ours_para_t_pi_full.pt 49375261 2026-12-13
+vla_rt/x4dn3_pi_full.pt 48493231 2026-11-15
+vla_rt/x4dn3si3v_pi_full.pt 48491974 2026-11-19
+vla_rt/x4dnb3_pi_full.pt 48493293 2026-11-16
+vla_rt/x4d_pi_full.pt 48492979 2026-11-14
+vla_rt/x4si_pi.pt 48324490 2026-11-13
+---sha
+eb7b4cd2c0f6cc64db16b0402d428fd0aece04e5f25528852a8296f92752b81c  vla_rt/gate_RN50_flow_s0.pt
+196cea606b1ffb6ed782e531e788b90e8fa35a1af571ee25062f71b9d831cead  vla_rt/sp_pi.pt
+4d408fe9416dbfa6a2de4d26740877b4f7d954638ef6b2f5da85c3a6dde5029d  vla_rt/t2_goal_dagger2_lang_pi_full.pt
+45641202540b0db87bb9d76d3b78379d4e15042517def4411744e9546669c900  vla_rt/t2_goal_dagger2_pi_full.pt
+fd983a495e0b75502caddcd915c6ea52edbfea8e72bae82a514cf6709ac9d863  vla_rt/t2_goal_dagger2_plus_pi_full.pt
+eeefeeea7f738c1cb2544c46c2bd31e9549ae94f2599ce5bbe309582fb19d82f  vla_rt/t2_goal_dagger2_pro_pi_full.pt
+e22d57f11f8b2dde2638b192e84f4031283932e9eac759b00dacc30e16d7f25c  vla_rt/t2_goal_dagger3bclang_pi_full.pt
+6d54a66233c898acdef5d607d3b97e6c34cca7c6df82eb44ce33eb021a7bce28  vla_rt/t2_goal_demo_pi_full.pt
+43eaeae3528352e1e0fc52ca9ba8d60c23b34178f6a3323581aef2f11a9da677  vla_rt/t2_l10_dagger2_lang_pi_full.pt
+1a95be0e423f713908783c7b325085f907bcd7f981f2e1472575bab88dd8be88  vla_rt/t2_l10_dagger2_pi_full.pt
+4b0fa4c48a669d14aa1f164e173622af39fdefb812493f64b2bf2cf9bab93c6b  vla_rt/t2_l10_dagger2_plus_pi_full.pt
+71d29c589dc778fdc4f1b0ccba48108d058483e50b71584a5d1201f8d19f6b8d  vla_rt/t2_l10_dagger2_pro_pi_full.pt
+0c69342e65775f89689002ca559f8b3735aa7f574f3c72fb484612cb3edb6905  vla_rt/t2_l10_dagger3bclang_pi_full.pt
+695d9b94a9039d5fde8e70bb57992b9dcf8ba31791223a1cf86f155a30dbde5b  vla_rt/t2_l10_dagger3bcvp_pi_full.pt
+4ebe6882e815654f3014c9c435726204e7cb51068ae1fe3591be58f2e1840457  vla_rt/t2_l10_dagger3bcvp_plus_pi_full.pt
+aa585aba94b0d8670537c05304d7b4be3f690dd711b927f83d8a07bc6d93e091  vla_rt/t2_l10_dagger3hyb_pi_full.pt
+2eb1b731cc3594e2ee37f97bd51ac8c442f183e694b559c40efcff3e00780797  vla_rt/t2_l10_dagger3lr_pi_full.pt
+c527d70cbd29694a20db169a395f2acdc8e8cff8f23be68a3d869f2f4063f79f  vla_rt/t2_l10_dagger3mix_pi_full.pt
+ac9ffd08cb2da5820aef2b487d5f40a4707468844fd289643e51cea8a4841967  vla_rt/t2_l10_dagger3vp_pi_full.pt
+3f66d12d6df61167eb5824b1b89e261321dfaf7ac756329e08f4ce9ca518b613  vla_rt/t2_l10_demo_pi_full.pt
+57037b9a2c129669b2dd985a6a9c51bea264e9592d5551e28db62765dcc4ef98  vla_rt/t2_obj_dagger2_lang_pi_full.pt
+7a78ddec2708f5dca6d6dfc1a00b659f5581e8938fd284aa94cbb544657333bc  vla_rt/t2_obj_dagger2_plus_pi_full.pt
+30beeecab27375707580d34101bdb401f987aa0ac051b4a709d801d7f22e0732  vla_rt/t2_obj_dagger2_pro_pi_full.pt
+94b94850de01f4bd02eb222c53bf78896b061b818e20842ee567f643304a0855  vla_rt/t2_obj_dagger3app_appOb_pi_full.pt
+cb5f3edade5be099e6e16afb1ccd8c40e9d77ffc5074526cec12f62ce087ca49  vla_rt/t2_obj_dagger3_appOb_pi_full.pt
+71b003b03023836b2ab22cf256e344d21e827aac3867ca0c7e9a9a88de681f6a  vla_rt/t2_obj_dagger3app_plus_pi_full.pt
+33fec459d1dba153d8beb9df10570f7a946fd5a41391e6210fedb23f1d37a7c4  vla_rt/t2_obj_dagger3jd_pi_full.pt
+3f68aadd848e3cbbaa6c8b7082d00b57b19dcf8a3d0704dc2a44e991d4b05657  vla_rt/t2_obj_dagger3lr_pi_full.pt
+fc96ffb15cedce55befc0714d4a2c2430130571c6b622c1d461281c9cf9b6c1b  vla_rt/t2_obj_demo_pi_full.pt
+1f587d58f6b37af6d06e7e30e54a3d5282fd9ac72b1f18414ba46aa2f93cefa4  vla_rt/t2_ours_dagger2_lang_pi_full.pt
+caa29d13d4b830c467744eca747b272cf8fa67649f8de6610fda89109d14c8a6  vla_rt/t2_ours_dagger2_pi_full.pt
+a365bf5746a10ebd2f44ce9189e93f52351e3b7b28fe873f34acccc8ee214567  vla_rt/t2_ours_dagger2_plus_pi_full.pt
+d9e17c74100ed0410f3237ff31eb371dc51db39fd0d8b3be2b694a110664bca9  vla_rt/t2_ours_dagger2_pro_pi_full.pt
+0cde3641ac8982c7ec72f2ece6b9a6c8161178098190dd277d88af5060c7d5a9  vla_rt/t2_ours_dagger2pv_pi_full.pt
+9e2e5ba10e98dfaf57f2bbc84e82b3ddc97bc5d478aa2cf4614a2ae2a4504d07  vla_rt/t2_ours_dagger2_w512_pi_full.pt
+2a2d1e21b7e22582feeb592b0c24e01fa8dd988334ac639220599f666c5711f4  vla_rt/t2_ours_dagger3app_app_pi_full.pt
+b1b75251ac3bfca54c0ea0419e2e527b3a4443a99fedf76f3b6314c15e5d1813  vla_rt/t2_ours_dagger3app_plus_pi_full.pt
+9edc1ba5fc53e726db437282a6a57831ab3e4ca280834ca6e086d98f7865bcf7  vla_rt/t2_ours_dagger3bcall_pi_full.pt
+c8466a9ed590075694673b806a889e65ddde28631174707fa4833848470c0232  vla_rt/t2_ours_dagger3bcall_pro_pi_full.pt
+648dc48742f4bacea7f5a280f614c9732ba9a7a7b7528656d3488a10c44f864f  vla_rt/t2_ours_dagger3bcapp_app_pi_full.pt
+d3865103dffafc3efdbba4fb35023e4a9110c6d8b47d430dc7f76273f4a5512b  vla_rt/t2_ours_dagger3r_app_pi_full.pt
+64ef3ba98c223df1c41742b8590241130044fd1170191c8d0bc8ad291f2909bc  vla_rt/t2_ours_demo_pi_full.pt
+6ff9e84f2926090eedf26a939f3a56e528e6cd9d1ff642206127f549fa8f18ac  vla_rt/t2_ours_para_t_pi_full.pt
+b6e831d275b1f07af75631e5e756d576a91fb8c3804c74c068ed1229b1e4abb0  vla_rt/x4dn3_pi_full.pt
+891e491816548f8d60cf89cfdeaba0011835c03ca38a7655df8ae2b4a032df0c  vla_rt/x4dn3si3v_pi_full.pt
+4949ca8680d679207ccab0e77503062559bcdd51688a6b64a527508dd3928638  vla_rt/x4dnb3_pi_full.pt
+15650e34d05a8c8991201016270d53f56e27012a58ff0eef396eaedf750dc102  vla_rt/x4d_pi_full.pt
+734c59a0e5ac4c1af462415174cfc52aaecbd3247fa394c0a34268e181a4c7ae  vla_rt/x4si_pi.pt
+d82f605c6d73a768ded58aaee5c56a8a4983b137f8519b50a5e377849b95b0aa  vla_rt/common.py
+b9511b169cc52fc3173f0d28c89d40361237f0f57760ea7543eba6ca4fb42015  vla_rt/npu_client.py
+b5cf203fe175bc67d1bb2d3b64f63fc2949ca71e1b9f305cf5eca310ce0a4a90  vla_rt/pi_e2e2.py
+f6ec26d15cb07de9e3c158bdb7f905f0e7d32f03d28ca7ea4b19668b412516e0  vla_rt/pi_e2e.py
+73a2ffed225b069ee39a80fa4f0ef4dcd424346b4c6d809957578f2239a0a63e  vla_rt/pi_head2.py
+4f7fa5451cc5c52c0dd09542bb177e1bf1987009fbd76dd712939b678253f279  vla_rt/pi_head.py
+19ac2424e91881b305eac5bc363a9bccc4f793a8e67f70d75bf324fd38ebccac  vla_rt/pi_policy_server31.py
+a0531461e37340b53480e4c73b4e9076b161693858cc9fbb5fe5d2a6c7d0dfa5  vla_rt/pi_policy_server.py
+379f74e86e401db354a789ae4bc5b898a436039cbfc383a70c6553d690b9205d  vla_rt/pi_policy_server_w.py
+35fb5b31140cafd0f0d1f0b46cc2972d673c9f6ff5f981fc79d173efe983fb1f  vla_rt/pi_sp_e2e.py
+11be6158ae3af53569647161561c4cf5896aef7add11def3471ffa4757202522  vla_rt/pi_x4d_e2e.py
+862233e517e6949371395c61ab9f4f976a5d8894a66ab3768e51a5fdec51a6a5  vla_rt/smolvla_pi_nodnn.py
+be0961ff662e9ae6a0e34abeb0ba70abd54cd222048df80441ae767eedcbc7bf  vla_rt/npu_map.npz
+27ba2726692766aec9efbc07033609d9b58f9bd62e79a0896be70eb66aeb254a  vla_rt/sp_npu_map.npz
+f1f2cd7ac902b391dc9b89a14894402734c294660a79f1a9c84c0ac57ebd9fb2  hefs/clip_resnet_50.hef
+2b11a03c236adfb01849d3bf7cba770a8c9b38b8275a53f36e1a440bc6726d9f  hefs/mnv2.hef
+9562467cf24e3a9cf7c059f1ebcb743a58516549170728ca8e9a72ebdae2c91d  hefs/rn50l3.hef
+dab0bf160929c104652d4ea414f138ed9191032a707df902ee390573440f365c  hefs/rn50s160.hef
+07be7e690b6862f891355f302966cdc5298e9e9f1a06249f905f378118e7987f  hefs/rn50sp.hef
+cea906c0cb920162af4a32aec843b63a51c4332130bee54d2b78402acae0e488  hefs/rn50x4.hef
+decb5a86e6bb214b2bd2b6808b128f11c118354a45dd7fafdaf91c4fa050593c  hefs/x4d.hef
+8fdc020ca9b3647506966e645545d1cfa1a163194cff99bf0391d4308e079500  hefs/x4dm.hef
+e68560fc574f8286655c1ac2d9661bd1564d289148b5be5fb5b4d86c3070ec79  hefs/x4dn3.hef
+03a03b1a1b6279e6d65d0b15e3990ebb81f328a1bf49bfe68e032c689ea83bfc  hefs/x4dnb3.hef
+f4ee9aa766d3d0543aaa5307a980e208cd7f11f4a666eb2fc1cebd909e88e1c2  hefs/x4dn.hef
+4ee55768e81aa1f14caa75a0f24ac82e1cc7ae78a2d126fe2eb5936281aa3aaa  npu_server.py

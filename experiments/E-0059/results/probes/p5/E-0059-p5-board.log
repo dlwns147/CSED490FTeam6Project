@@ -1,0 +1,11 @@
+START 1797650721 gsai-login-2 GPUS=0
+chain start Sat Dec 19 03:25:21 UTC 2026 host 46b9340cfd1f load 12.19 11.71 12.57
+part3 ours rc=0
+episode ours_c15_nd0 nodraw=0 rc=0 85.450392370 s
+episode ours_c15_nd1 nodraw=1 rc=0 47.717636265 s
+episode ours_c1397_nd1 nodraw=1 rc=0 56.638971332 s
+episode ours_c1397_nd0 nodraw=0 rc=0 86.995245451 s
+episode ours_c113_nd0 nodraw=0 rc=0 88.016142230 s
+episode ours_c113_nd1 nodraw=1 rc=0 56.309611809 s
+episode ours_c95_nd1 nodraw=1 rc=0 79.873106998 s
+episode ours_c95_nd0 nodraw=0 rc=0 157.464240287 s
