@@ -1,0 +1,43 @@
+ours  fast  0 cm/s  98/120  81.7%  median 6.9 s
+ours  fast  5 cm/s  84/120  70.0%  median 7.7 s
+ours  fast 10 cm/s  76/120  63.3%  median 9.0 s
+ours  fast 15 cm/s  72/120  60.0%  median 7.8 s
+ours  slow  0 cm/s 103/120  85.8%  median 19.6 s
+ours  slow  5 cm/s  80/120  66.7%  median 25.1 s
+ours  slow 10 cm/s  72/120  60.0%  median 25.4 s
+ours  slow 15 cm/s  67/120  55.8%  median 27.1 s
+turbo fast  0 cm/s  93/120  77.5%  median 7.5 s
+turbo fast  5 cm/s  79/120  65.8%  median 7.9 s
+turbo fast 10 cm/s  65/120  54.2%  median 8.4 s
+turbo fast 15 cm/s  64/120  53.3%  median 8.2 s
+turbo slow  0 cm/s  88/120  73.3%  median 21.4 s
+turbo slow  5 cm/s  66/120  55.0%  median 24.5 s
+turbo slow 10 cm/s  63/120  52.5%  median 26.9 s
+turbo slow 15 cm/s  56/120  46.7%  median 31.2 s
+ours - TurboVLA, both fast, 0 cm/s                   +4.2 pp [-4.2, +13.3]
+ours - TurboVLA, both fast, 5 cm/s                   +4.2 pp [-7.5, +15.8]
+ours - TurboVLA, both fast, 10 cm/s                  +9.2 pp [-0.8, +19.2]
+ours - TurboVLA, both fast, 15 cm/s                  +6.7 pp [-2.5, +16.7]
+ours - TurboVLA, both fast, mean moving              +6.7 pp [-1.1, +14.7]
+ours - TurboVLA, both slow, 0 cm/s                   +12.5 pp [+3.3, +22.5]
+ours - TurboVLA, both slow, 5 cm/s                   +11.7 pp [+0.8, +23.3]
+ours - TurboVLA, both slow, 10 cm/s                  +7.5 pp [-2.5, +18.3]
+ours - TurboVLA, both slow, 15 cm/s                  +9.2 pp [+0.0, +19.2]
+ours - TurboVLA, both slow, mean moving              +9.4 pp [+1.4, +17.5]
+ours: slow - fast, 0 cm/s                            +4.2 pp [-0.8, +9.2]
+ours: slow - fast, 5 cm/s                            -3.3 pp [-13.3, +7.5]
+ours: slow - fast, 10 cm/s                           -3.3 pp [-12.5, +5.8]
+ours: slow - fast, 15 cm/s                           -4.2 pp [-13.3, +5.0]
+ours: (slow - fast) mean moving - still  [prereg]    -7.8 pp [-14.7, -0.8]
+turbo: slow - fast, 0 cm/s                           -4.2 pp [-10.0, +1.7]
+turbo: slow - fast, 5 cm/s                           -10.8 pp [-20.0, -1.7]
+turbo: slow - fast, 10 cm/s                          -1.7 pp [-11.7, +8.3]
+turbo: slow - fast, 15 cm/s                          -6.7 pp [-14.2, +0.0]
+turbo: (slow - fast) mean moving - still  [prereg]   -2.2 pp [-10.0, +5.6]
+both: (slow - fast) mean moving - still  [prereg]    -5.0 pp [-10.7, +0.6]
+
+Reading (2026-12-20 04:15, 1440 runs, 0 failed; GPU with fixed delays, same object + lan starts as the speed sweep):
+- Prereg (both policies lose more from 50 ms to 1.2 s when the target moves than when still): -5.0 pp [-10.7, +0.6]. Direction as written, interval reaches 0: not shown. Ours alone -7.8 [-14.7, -0.8]; TurboVLA alone -2.2 [-10.0, +5.6].
+- At equal delay ours still leads: moving mean +6.7 [-1.1, +14.7] at 50 ms, +9.4 [+1.4, +17.5] at 1.2 s; still +4.2 / +12.5.
+- Deployed comparison (ours 50 ms async vs TurboVLA 1.2 s, speed sweep): moving mean +13.6 [+3.6, +23.9]. Rough split: about +7 to +9 pp from the policy at equal timing, about +6 pp from TurboVLA's own 1.2 s (its fast-minus-slow moving mean 57.8 vs 51.4%).
+- Limit: ours at 1.2 s is better than at 50 ms on still targets (+4.2 [-0.8, +9.2]); one execution scheme (12 actions then wait), GPU not Pi, 60 tasks x 2.

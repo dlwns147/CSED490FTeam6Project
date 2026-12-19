@@ -1,0 +1,18 @@
+[robosuite WARNING] No private macro file found! (__init__.py:7)
+WARNING:robosuite_logs:No private macro file found!
+[robosuite WARNING] It is recommended to use a private macro file (__init__.py:8)
+WARNING:robosuite_logs:It is recommended to use a private macro file
+[robosuite WARNING] To setup, run: python /SSD/dl_imp_vla/env_pro/lib/python3.11/site-packages/robosuite/scripts/setup_macros.py (__init__.py:9)
+WARNING:robosuite_logs:To setup, run: python /SSD/dl_imp_vla/env_pro/lib/python3.11/site-packages/robosuite/scripts/setup_macros.py
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+MESA-EGL: warning: Not allowed to force software rendering when API explicitly selects a hardware device.
+Creating LIBERO envs | suites=['libero_object_lan'] | n_envs(per task)=1 | init_states=True
+Restricting to task_ids=[1]
+[info] Using default task order for benchmark 'libero_object_lan' (10 tasks).
+[Warning]: datasets path /SSD/dl_imp_vla/bench/libero_pro/libero/libero/../datasets does not exist!
+[Warning]: datasets path /SSD/dl_imp_vla/bench/libero_pro/libero/libero/../datasets does not exist!
+Built vec env | suite=libero_object_lan | task_id=1 | n_envs=1
+sp 1 0 {'takeover': None, 'retries': 0, 'ep': 0, 'v': 0.0, 'dd': None, 'clear': None, 'ok': True, 't_ok': 132, 't_lift': 66, 't': 132, 'acts': 121, 'holds': 11, 'ninf': 11, 'dmin': 0.0015186384986730153, 'hyb': None, 'sel': None, 'camth': None} 25
+RATE 1.0
