@@ -133,3 +133,4 @@
 {"exp": "E-0058", "event": "release", "lanes": "gs09:4, gs09:5, gs09:6, gs09:7", "call": "p4", "at": "2026-12-19T11:06"}
 {"run_id": "E-0058-p3-a3", "event": "eta", "eta": "unknown", "why": "2 of 12 OSMesa processes (F3 task 8, slices o0 and o5; GPUs 4 and 6) still running after 2 h 16 min, one unit left in F3; read at p4 time: F2 30/30, F3 26/29", "by": "p4"}
 {"run_id": "E-0058-p3-a3", "status": "done", "rc": 0, "by": "PI", "note": "its end file on gs09"}
+{"run_id": "E-0058-p5-starts", "where": "gs09 container dlimp", "gpus": 1, "gpu_ids": "4", "gpu_type": "RTX3090", "log": "gs09:/SSD/dl_imp_vla/work/E-0058/p5/starts.log", "cmd": "code/p5_part1_starts.sh 4 p5/starts", "code_rev": "uncommitted", "status": "running", "host": "gs09", "eta": "2026-12-19T13:40"}

@@ -80,7 +80,7 @@ Every prereg cites `- Suite: v1` and lists only its deviations. A change bumps t
 - Compute: gs09 (8× RTX 3090, ssh, actquant container; dedicated) and Slurm partitions RTX3090 + RTXA5000 (shared, at
   most 4 GPUs of ours at once), per process/sites.md (D-011, D-013, D-014); one Raspberry Pi 5 + Hailo-8L, one board job at a time.
 - Cycle: 4 h (each run returns a readable result within 4 h wall clock; longer studies are staged; kit e2889b2).
-- Per-experiment cap: ≤ 12 GPU-h sim and ≤ 12 board-hours unless the user approves more. No total budget (G-3).
+- Per-experiment cap: ≤ 12 GPU-h sim and ≤ 12 board-hours unless the user approves more (approved G-16: about 23 board-hours for D1's final comparison of 210 pairs, blocks ≤ 4 h). No total budget (G-3).
 - Security: public repository — never commit Pi host / user / port / key material; Codex sees only packets.
 
 ## 5. What counts as a result
