@@ -1,0 +1,15 @@
+starts 180
+gpu   92/180  object 39/90  lan 53/90
+pi    81/180  object 39/90  lan 42/90
+rep   92/180  object 39/90  lan 53/90
+d25   86/180  object 44/90  lan 42/90
+cpu   89/180  object 40/90  lan 49/90
+rep vs gpu: only rep 0, only gpu 0, p 1.000
+d25 vs gpu: only d25 20, only gpu 26, p 0.461
+cpu vs gpu: only cpu 6, only gpu 9, p 0.607
+pi vs gpu: only pi 8, only gpu 19, p 0.052
+pi vs cpu: only pi 10, only cpu 18, p 0.185
+pi vs d25: only pi 18, only d25 23, p 0.533
+cpu vs d25: only cpu 24, only d25 21, p 0.766
+
+Reading (2026-12-20 08:55, 540 runs, 0 failed): the GPU run repeats exactly (rep = gpu, 0 flips), but a one-step longer delay alone flips 46 of 180 starts (20 up, 26 down; net -6, lan 53 -> 42 as on the Pi) and CPU numerics flip 15 (net -3). The Pi's 27 flips (8 up, 19 down; p 0.052 without swapped positions, 0.024 was with them) are of the same size as these perturbations; no single factor is shown. Reading: single episodes are chaotic under tiny changes; the Pi-vs-GPU gap of either policy is within that spread. Consequence for the main result: ours ahead on both, GPU +7.2 [-2.8, +17.2], real Pi +21.1 [+12.2, +30.0]; the size depends on the run, the sign does not.
