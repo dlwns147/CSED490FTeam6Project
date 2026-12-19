@@ -1,0 +1,77 @@
+{'ours': 180, 'turbo': 180, 'smol': 180}
+== starts finished by ['ours', 'turbo'] 180
+all
+   ours   105/180  58.3%  median   6.8 s
+   turbo   92/180  51.1%  median  23.3 s
+object
+   ours    48/90   53.3%  median   6.5 s
+   turbo   39/90   43.3%  median  21.9 s
+lan
+   ours    57/90   63.3%  median   7.0 s
+   turbo   53/90   58.9%  median  26.9 s
+suite spatial
+   ours    37/60   61.7%  median   5.3 s
+   turbo   27/60   45.0%  median  17.6 s
+suite object
+   ours    43/60   71.7%  median   7.3 s
+   turbo   35/60   58.3%  median  21.8 s
+suite 10
+   ours    25/60   41.7%  median  12.2 s
+   turbo   30/60   50.0%  median  37.6 s
+== starts finished by ['ours', 'turbo', 'smol'] 180
+all
+   ours   105/180  58.3%  median   6.8 s
+   turbo   92/180  51.1%  median  23.3 s
+   smol    29/180  16.1%  median  98.0 s
+object
+   ours    48/90   53.3%  median   6.5 s
+   turbo   39/90   43.3%  median  21.9 s
+   smol    14/90   15.6%  median 113.5 s
+lan
+   ours    57/90   63.3%  median   7.0 s
+   turbo   53/90   58.9%  median  26.9 s
+   smol    15/90   16.7%  median  97.8 s
+suite spatial
+   ours    37/60   61.7%  median   5.3 s
+   turbo   27/60   45.0%  median  17.6 s
+   smol     9/60   15.0%  median 128.9 s
+suite object
+   ours    43/60   71.7%  median   7.3 s
+   turbo   35/60   58.3%  median  21.8 s
+   smol    14/60   23.3%  median  97.4 s
+suite 10
+   ours    25/60   41.7%  median  12.2 s
+   turbo   30/60   50.0%  median  37.6 s
+   smol     6/60   10.0%  median 190.7 s
+ours-turbo all           n 180  +7.2 pp [-2.8, +17.2]
+ours-turbo object        n 90  +10.0 pp [-4.4, +25.6]
+ours-turbo lan           n 90  +4.4 pp [-8.9, +17.8]
+ours-turbo spatial       n 60  +16.7 pp [+1.7, +31.7]
+ours-turbo object suite  n 60  +13.3 pp [-5.0, +31.7]
+ours-turbo 10            n 60  -8.3 pp [-25.0, +10.0]
+ours-smol all           n 180  +42.2 pp [+32.2, +52.2]
+ours-smol object        n 90  +37.8 pp [+25.6, +51.1]
+ours-smol lan           n 90  +46.7 pp [+32.2, +61.1]
+ours-smol spatial       n 60  +46.7 pp [+31.7, +61.7]
+ours-smol object suite  n 60  +48.3 pp [+30.0, +66.7]
+ours-smol 10            n 60  +31.7 pp [+15.0, +50.0]
+== ours at 100 ms
+{'ours': 180}
+== starts finished by ['ours'] 180
+all
+   ours   110/180  61.1%  median   6.7 s
+object
+   ours    52/90   57.8%  median   6.4 s
+lan
+   ours    58/90   64.4%  median   7.1 s
+suite spatial
+   ours    36/60   60.0%  median   5.2 s
+suite object
+   ours    43/60   71.7%  median   6.9 s
+suite 10
+   ours    31/60   51.7%  median  12.7 s
+== Pi against GPU
+ours all    starts 230  Pi 119  GPU 105  only Pi 22  only GPU 8  median s [7.2, 6.8]
+ours object starts  90  Pi 56  GPU 48  only Pi 11  only GPU 3  median s [6.7, 6.5]
+ours lan    starts  90  Pi 63  GPU 57  only Pi 11  only GPU 5  median s [7.3, 7.0]
+ours swap   starts  50  Pi 0  GPU 0  only Pi 0  only GPU 0  median s [None, None]
