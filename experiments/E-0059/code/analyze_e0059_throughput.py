@@ -9,12 +9,14 @@
 # Win (S3): both ratio lower bounds > 1 and no veto; veto: both success-difference upper bounds < 0 (an upper bound of 0 does not veto).
 # usage: analyze_e0059_throughput.py ROWS.jsonl --stage S2|S3 [--attempts attempts.json] [--hours H] [--out results/verdict_record.json --per_unit results/per_unit.jsonl]
 import sys,json,math,hashlib,collections,numpy as np
-sys.path.insert(0,'experiments/E-0059/code'); import analyze_e0059 as A
+import os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import analyze_e0059 as A
 Refused=A.Refused; CAP=A.CAP; SEED=A.SEED; DRAWS=A.DRAWS; FAIL_CHARGE_S=60.0; TICK_S=0.05; ARMS=A.ARMS
 CURVE_TICKS=list(range(100,1201))   # 5 s .. 60 s inclusive, every 50 ms tick
 S2_TOL_PP=-5.0; CAMPAIGN_CAP_H=12.0; MAX_RERUNS=2; BLOCKS=5; PAIRS_PER_BLOCK=14
 CELLS_SHA=A.CELLS_SHA; MANIFEST_SHA='c6a637d8d88f750c5b50759f94f4fe853fc08b6eeae5c22c97e669790f60f844'
 INF=float('inf')
+WINKEY='static_pi_throughput_win_no_demonstrated_success_loss'
+CLAIM='Higher completion throughput under the static Pi contract, with no demonstrated loss in 280-action success. Success noninferiority and the contribution of better action choices remain unresolved.'
 # ---------------------------------------------------------------- one row
 def score_row(row):
     """-> dict(success, minutes_fixed, minutes_own_end, t_ok, t_end, acts, hold_terminal). Refuses abort/unlabelled/early-ended/281st-action/waits-as-ticks rows."""
@@ -33,7 +35,7 @@ def score_row(row):
         if acts<CAP: raise Refused(f'episode ended after {acts} actions without success and without reaching the cap')
         if te is None: raise Refused('cap failure without an end tick (own-end charge undefined)')
         mf=FAIL_CHARGE_S/60; mo=int(te)*TICK_S/60
-    return dict(success=int(s),minutes_fixed=mf,minutes_own_end=mo,t_ok=(int(t) if ok else None),t_end=int(te),acts=acts,hold_terminal=bool(row.get('hold_terminal',False)))
+    return dict(success=int(s),acts_ok=(int(row.get('acts_at_success',acts)) if ok else None),minutes_fixed=mf,minutes_own_end=mo,t_ok=(int(t) if ok else None),t_end=int(te),acts=acts,hold_terminal=bool(row.get('hold_terminal',False)))
 # ---------------------------------------------------------------- rates, ratio
 def ratio(a,b):
     """a,b: rates. rival 0 -> +inf if ours>0; both 0 -> None (undefined)"""
@@ -112,10 +114,10 @@ def intervals(per,fam,base,draws=DRAWS,weight='family'):
 def _per(rows,cells,cells_sha,start_manifest):
     seen=A.validate(rows,cells,cells_sha,start_manifest); keys=sorted((c['task'],c['init']) for c in cells)
     fam={(c['task'],c['init']):c['family'] for c in cells}; base={(c['task'],c['init']):c['base'] for c in cells}
-    per={a:dict(succ=[],min_fixed=[],min_own=[],t_ok=[],t_end=[],ok=[]) for a in ARMS}; sc={}
+    per={a:dict(succ=[],min_fixed=[],min_own=[],t_ok=[],t_end=[],ok=[],acts_ok=[]) for a in ARMS}; sc={}
     for k in keys:
         for a in ARMS:
-            r=score_row(seen[(k,a)]); sc[(k,a)]=r; per[a]['succ'].append(r['success']); per[a]['min_fixed'].append(r['minutes_fixed']); per[a]['min_own'].append(r['minutes_own_end']); per[a]['t_ok'].append(r['t_ok']); per[a]['t_end'].append(r['t_end'])
+            r=score_row(seen[(k,a)]); sc[(k,a)]=r; per[a]['succ'].append(r['success']); per[a]['min_fixed'].append(r['minutes_fixed']); per[a]['min_own'].append(r['minutes_own_end']); per[a]['t_ok'].append(r['t_ok']); per[a]['acts_ok'].append(r['acts_ok']); per[a]['t_end'].append(r['t_end'])
     return keys,[fam[k] for k in keys],[base[k] for k in keys],per,sc,seen
 def curve(per,fam,ticks=CURVE_TICKS):
     """equal-family cumulative success by tick; all cells in the denominator; t_ok None never counts"""
@@ -124,6 +126,23 @@ def curve(per,fam,ticks=CURVE_TICKS):
     for a in ARMS:
         t=np.array([x if x is not None else 10**9 for x in per[a]['t_ok']]); cum=np.array([[ (t[fa==f]<=T).mean() for T in ticks] for f in fl]); out[a]=cum.mean(0)
     return out
+def rate_split(per,fam,weight='family'):
+    """Breakdown: split of log(rate ratio, 60 s charge) into success fraction p, actions per success a, ticks per action k (family-weighted rows).
+    p = weighted success fraction; a = weighted successful actions / weighted successes; k = weighted successful ticks / weighted successful actions.
+    rate(p,a,k) = 60p / (0.05 p a k + 60 (1-p)); the rival's (p,a,k) are replaced by ours in the order p, a, k. Undefined if either arm has no success."""
+    fl=sorted(set(fam)); fa=np.array(fam)
+    def wm(x):
+        x=np.asarray(x,float)
+        return float(np.mean([x[fa==f].mean() for f in fl])) if weight=='family' else float(x.mean())
+    pk={}
+    for arm in ARMS:
+        s=np.array(per[arm]['succ'],float)
+        if s.sum()==0: return dict(status='undefined',reason=f'{arm} has zero successes')
+        ac=np.array([x if x is not None else 0 for x in per[arm]['acts_ok']],float); tk=np.array([x if x is not None else 0 for x in per[arm]['t_ok']],float)
+        p=wm(s); pk[arm]=(p,wm(ac)/p,wm(tk)/wm(ac))
+    def lr(p,a,k): return math.log(60*p/(TICK_S*p*a*k+60*(1-p)))
+    r=pk['rival']; o=pk['ours']; s0=lr(*r); s1=lr(o[0],r[1],r[2]); s2=lr(o[0],o[1],r[2]); s3=lr(*o)
+    return dict(status='ok',weight=weight,rival=dict(zip('pak',r)),ours=dict(zip('pak',o)),log_ratio=s3-s0,success_fraction=s1-s0,actions_per_success=s2-s1,ticks_per_action=s3-s2,order=['p','a','k'])
 def breakdown(keys,fam,base,per,seen,cells):
     meta={(c['task'],c['init']):c for c in cells}; rows=[]
     def grp(name,lab):
@@ -162,6 +181,7 @@ def analyze_panel(rows,cells,cells_sha=None,start_manifest=None,draws=DRAWS,weig
     res['balanced']=bool(len({int((fa==f).sum()) for f in fl})==1 and len({base.count(b) for b in set(base)})==1)
     if with_curve:
         c=curve(per,fam); res['curve_ticks']=[CURVE_TICKS[0],CURVE_TICKS[-1]]; res['curve']={a:[float(x) for x in c[a]] for a in ARMS}
+    res['rate_split']=rate_split(per,fam,weight)
     res['breakdown']=breakdown(keys,fam,base,per,seen,cells)
     return res
 def lower_both(ci): return min(ci['base_task'][0],ci['family'][0])
@@ -170,10 +190,10 @@ def decide_s3(res):
     lo=lambda x:x>1; up_le1=lambda x:x<=1
     win=bool(r['base_task'][0]>1 and r['family'][0]>1)
     nonsup=bool(r['base_task'][1]<=1 and r['family'][1]<=1)
-    if veto: return dict(status='success_veto',veto=True,accept_d1=0,reject_d1=1,action='reject the D1 win for lower success; report both endpoints; replan')
-    if win: return dict(status='win',veto=False,accept_d1=1,reject_d1=0,action='accept D1 for the registered scope',note=('success estimate negative with an inactive veto: report that deficit as unresolved' if res['success_diff_pp']<0 else ''))
-    if nonsup: return dict(status='confirmed_nonsuperior',veto=False,accept_d1=0,reject_d1=1,action='record confirmed non-superiority in throughput; replan')
-    return dict(status='inconclusive',veto=False,accept_d1=0,reject_d1=0,action='report inconclusive throughput; replan')
+    if veto: return dict(status='success_veto',veto=True,**{WINKEY:0},reject_d1=1,action='reject the D1 win for lower success; report both endpoints; replan')
+    if win: return dict(status='win',veto=False,**{WINKEY:1},reject_d1=0,action='record the static-Pi throughput win with no demonstrated success loss',accepted_claim=CLAIM,success_noninferiority='unresolved',note=('success estimate negative with an inactive veto: report that deficit as unresolved' if res['success_diff_pp']<0 else ''))
+    if nonsup: return dict(status='confirmed_nonsuperior',veto=False,**{WINKEY:0},reject_d1=1,action='record confirmed non-superiority in throughput; replan')
+    return dict(status='inconclusive',veto=False,**{WINKEY:0},reject_d1=0,action='report inconclusive throughput; replan')
 def decide_s2(res,over_cap=False):
     r=res['ratio']; d=res['success_diff_pp']
     if over_cap: return dict(status='cap_exhausted',open_s3=0,action='replan with S3 sealed')
@@ -232,16 +252,16 @@ def validate_slot0(cells_path,manifest_path):
     if not {(x['task'],x['init']) for x in s0}<=mk: R.append('slot-0 ids not all in the manifest')
     return (not R),R,s0
 def verdict(rows,cells,cells_sha=None,start_manifest=None,stage='S3',complete=True,audited=True,over_cap=False,audit_reasons=(),draws=DRAWS):
-    base=dict(stage=stage,accept_d1=0,reject_d1=0)
+    base=dict(stage=stage,**{WINKEY:0},reject_d1=0,success_noninferiority='unresolved')
     try: res=analyze_panel(rows,cells,cells_sha,start_manifest,draws)
     except Refused as e: return _jf(dict(base,status='invalid',action='invalid: replan; publish diagnostics',reason=str(e),audit_reasons=list(audit_reasons)))
     if not complete or over_cap or not audited: return _jf(dict(base,status='invalid',action='invalid: replan; neither a win nor a rejection',reason=f'complete={complete} over_cap={over_cap} audited={audited}',audit_reasons=list(audit_reasons),result=res))
-    if stage=='S2': d=decide_s2(res,over_cap); return _jf(dict(base,result=res,accept_d1=0,reject_d1=0,**d))
+    if stage=='S2': d=decide_s2(res,over_cap); return _jf(dict(base,result=res,**{WINKEY:0},reject_d1=0,**d))
     return _jf(dict(base,result=res,**decide_s3(res)))
 def write(v,out,per_unit):
     json.dump(v,open(out,'w'),indent=1)
     with open(per_unit,'w') as f:
-        for m in ('accept_d1','reject_d1'): f.write(json.dumps(dict(metric=m,group='board',unit='rule',value=v[m]))+'\n')
+        for m in (WINKEY,'reject_d1'): f.write(json.dumps(dict(metric=m,group='board',unit='rule',value=v[m]))+'\n')
 if __name__=='__main__':
     import argparse; ap=argparse.ArgumentParser(); ap.add_argument('rows'); ap.add_argument('--stage',default='S3'); ap.add_argument('--cells',default='experiments/E-0059/results/cells_d1.json')
     ap.add_argument('--out',default='experiments/E-0059/results/verdict_record.json'); ap.add_argument('--per_unit',default='experiments/E-0059/results/per_unit.jsonl'); ap.add_argument('--attempts',default=None); ap.add_argument('--hours',type=float,default=None)

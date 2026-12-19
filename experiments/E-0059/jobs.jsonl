@@ -621,3 +621,11 @@
 {"run_id": "E-0059-s2c1-tests3", "where": "slurm cpu", "gpus": 0, "gpu_ids": "", "gpu_type": "none", "log": "experiments/E-0059/results/s2call1/tests3.log", "cmd": "run_all.sh: fixtures + archive split (copy in code/_new)", "code_rev": "d254ae44", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T21:32"}
 {"run_id": "E-0059-s2c1-tests3", "event": "submitted", "job_id": "1841235"}
 {"run_id": "E-0059-s2c1-tests3", "status": "done", "rc": 0, "start": 1797682859, "end": 1797682863}
+{"run_id": "E-0059-p9-dev70-lane2", "status": "done", "rc": 0, "start": 1797682412, "end": 1797684369}
+{"run_id": "E-0059-p9-dev70-lane3", "status": "done", "rc": 0, "start": 1797682412, "end": 1797684414}
+{"run_id": "E-0059-p9-dev70-lane1", "status": "done", "rc": 0, "start": 1797682412, "end": 1797684466}
+{"run_id": "E-0059-p9-dev70-lane0", "status": "done", "rc": 0, "start": 1797682412, "end": 1797684800}
+{"run_id": "E-0059-s2c1-final", "where": "slurm cpu", "gpus": 0, "gpu_ids": "", "gpu_type": "none", "log": "experiments/E-0059/results/s2call1/final.slurm", "cmd": "s2c1_run_all.sh", "code_rev": "d764391a", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T22:08"}
+{"run_id": "E-0059-s2c1-final", "event": "submitted", "job_id": "1841736"}
+{"run_id": "E-0059-s2c1-final", "status": "done", "rc": 0, "start": 1797684841, "end": 1797684845}
+{"run_id": "E-0059-board-b1a1", "where": "gs09 container + Pi board", "gpus": 1, "gpu_ids": "5", "gpu_type": "RTX3090", "log": "experiments/E-0059/results/board/block1_a1/chain.log", "cmd": "p9_board_gs.sh all (block 1 attempt 1)", "code_rev": "d764391a", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T23:48"}

@@ -1,0 +1,13 @@
+slurmstepd-n28: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n28: error: Setting TMPDIR to /tmp
+host n28 gpus 0 start 2026-12-19T21:56:25+09:00
+START 1797684985 n28 GPUS=
+name, memory.free [MiB]
+NVIDIA GeForce RTX 3090, 24123 MiB
+FAST_pass.log
+FAST_rest.log
+SLOW_pass.log
+SLOW_rest.log
+EXIT 0 1797684992
+end 2026-12-19T21:56:32+09:00
+EXIT 0 1797684992

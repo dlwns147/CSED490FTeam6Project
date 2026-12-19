@@ -1,6 +1,8 @@
 # Pi 5 + Hailo-8L robot policy — PI instructions
 <!-- Rebuilt from templates/CLAUDE.md at kit updates; project: fields carried forward. -->
 
+> D-039 (user, 2026-12-19): the rloop process below (joint plans, Codex readings, hourly check, kit updates) is no longer required; Claude works alone. The project limits (one Pi job, no Pi values in git, GPU limits) stay.
+
 ## Project
 <!-- project:scope -->
 - Goal: measured improvements (novelty not required, G-14) to a distilled 12M robot policy on Pi 5 + Hailo-8L, judged by board-measured

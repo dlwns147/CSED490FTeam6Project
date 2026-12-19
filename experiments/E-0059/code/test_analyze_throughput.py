@@ -14,7 +14,7 @@ def mk(f,cs=cells,csha=sha):
 D=4000  # draws for the fixtures that only need the sign of a bound
 # 1 identical arms
 v=T.verdict(mk(lambda c,a:r_(True,100)),cells,sha,draws=D); res=v['result']
-check('identical arms: ratio exactly 1, success difference 0, no win, no veto',res['ratio']==1 and res['success_diff_pp']==0 and v['status']!='win' and v['accept_d1']==0 and not v['veto'],(res['ratio'],v['status']))
+check('identical arms: ratio exactly 1, success difference 0, no win, no veto',res['ratio']==1 and res['success_diff_pp']==0 and v['status']!='win' and v[T.WINKEY]==0 and not v['veto'],(res['ratio'],v['status']))
 check('identical arms: both ratio CIs are the point 1 (degenerate), upper <= 1 -> confirmed non-superiority (rule), not accept',res['ratio_ci']['base_task']==[1.0,1.0] and v['status']=='confirmed_nonsuperior' and v['reject_d1']==1,v['status'])
 # 2 waits-only difference
 x=r_(True,100); x['env_step_at_success']=110
@@ -73,7 +73,7 @@ check('vectorised paired cluster bootstrap equals a brute-force resample with mu
 rows=mk(lambda c,ar:r_(True,100) if ar=='ours' else r_(False,te=500)); res=T.analyze_panel(rows,cells,sha,draws=300); res=T._jf(res)
 check('rival rate 0, ours positive: ratio +inf, all bounds +inf, serialised as "inf"',res['ratio']=='inf' and res['ratio_ci']['base_task']==['inf','inf'],res['ratio_ci'])
 rows=mk(lambda c,ar:r_(False,te=500)); v=T.verdict(rows,cells,sha,draws=300)
-check('both rates 0: ratio undefined (serialised "undefined"), bounds [0, inf], no accept and no reject',v['result']['ratio']=='undefined' and v['result']['ratio_ci']['base_task']==[0.0,'inf'] and v['accept_d1']==0 and v['reject_d1']==0 and v['status']=='inconclusive',(v['result']['ratio_ci'],v['status']))
+check('both rates 0: ratio undefined (serialised "undefined"), bounds [0, inf], no accept and no reject',v['result']['ratio']=='undefined' and v['result']['ratio_ci']['base_task']==[0.0,'inf'] and v[T.WINKEY]==0 and v['reject_d1']==0 and v['status']=='inconclusive',(v['result']['ratio_ci'],v['status']))
 # draws with both zero: a panel where one base task alone carries all of ours' and rival's success
 def one(c,ar): return r_(True,100) if c['base']==BASES[0] else r_(False,te=500)
 res=T.analyze_panel(mk(one),cells,sha,draws=2000); _,bb=T.intervals(*[(T._per(mk(one),cells,sha,None)[i]) for i in (3,1,2)],draws=2000)
@@ -92,16 +92,16 @@ def veto(c,ar):
     if ar=='rival': return r_(True,1000)
     return r_(True,10) if (fi[c['family']]+bi[c['base']])%7>=2 else r_(False,te=282)
 v=T.verdict(mk(veto),cells,sha,draws=D); res=v['result']
-check('speed win with a large success loss: ratio lower bounds > 1 but both success upper bounds < 0: veto, reject_d1=1, accept_d1=0',min(res['ratio_ci']['base_task'][0],res['ratio_ci']['family'][0])>1 and v['veto'] and v['accept_d1']==0 and v['reject_d1']==1 and v['status']=='success_veto',(res['ratio_ci'],res['success_diff_ci'],res['success_diff_pp']))
+check('speed win with a large success loss: ratio lower bounds > 1 but both success upper bounds < 0: veto, reject_d1=1, accept_d1=0',min(res['ratio_ci']['base_task'][0],res['ratio_ci']['family'][0])>1 and v['veto'] and v[T.WINKEY]==0 and v['reject_d1']==1 and v['status']=='success_veto',(res['ratio_ci'],res['success_diff_ci'],res['success_diff_pp']))
 wins=T.verdict(mk(lambda c,ar:r_(True,100) if ar=='ours' else r_(True,500)),cells,sha,draws=D)
-check('plain speed win, equal success: status win, accept_d1=1, reject_d1=0',wins['status']=='win' and wins['accept_d1']==1 and wins['reject_d1']==0,wins['status'])
+check('plain speed win, equal success: status win, accept_d1=1, reject_d1=0',wins['status']=='win' and wins[T.WINKEY]==1 and wins['reject_d1']==0,wins['status'])
 # 9 equality at thresholds (decision functions on synthetic result dicts)
 def rs(rlo,rhi,dlo,dhi,diff=0.0,ratio=2.0): return dict(ratio_ci=dict(base_task=[rlo[0],rhi[0]],family=[rlo[1],rhi[1]]),success_diff_ci=dict(base_task=[dlo[0],dhi[0]],family=[dlo[1],dhi[1]]),success_diff_pp=diff,ratio=ratio)
-d=T.decide_s3(rs((1.0,1.5),(3,3),(-5,-5),(5,5))); check('ratio lower bound exactly 1 on one axis: not a win (strict)',d['status']!='win' and d['accept_d1']==0,d['status'])
+d=T.decide_s3(rs((1.0,1.5),(3,3),(-5,-5),(5,5))); check('ratio lower bound exactly 1 on one axis: not a win (strict)',d['status']!='win' and d[T.WINKEY]==0,d['status'])
 d=T.decide_s3(rs((1.01,1.01),(3,3),(-9,-9),(0.0,-1.0))); check('success upper bound exactly 0 on one axis and below 0 on the other: no veto',d['status']=='win' and not d['veto'],d['status'])
 d=T.decide_s3(rs((1.01,1.01),(3,3),(-9,-9),(-0.001,-0.001))); check('both success upper bounds below 0: veto even with a throughput win',d['status']=='success_veto' and d['reject_d1']==1)
 d=T.decide_s3(rs((0.5,0.5),(1.0,1.0),(-5,-5),(5,5),ratio=0.8)); check('both ratio upper bounds exactly 1: confirmed non-superiority, reject_d1=1',d['status']=='confirmed_nonsuperior' and d['reject_d1']==1)
-d=T.decide_s3(rs((0.9,0.9),(1.0,1.2),(-5,-5),(5,5),ratio=1.0)); check('one ratio upper bound above 1 and no lower bound above 1: inconclusive',d['status']=='inconclusive' and d['accept_d1']==0 and d['reject_d1']==0)
+d=T.decide_s3(rs((0.9,0.9),(1.0,1.2),(-5,-5),(5,5),ratio=1.0)); check('one ratio upper bound above 1 and no lower bound above 1: inconclusive',d['status']=='inconclusive' and d[T.WINKEY]==0 and d['reject_d1']==0)
 d=T.decide_s3(rs((1.2,1.3),(2,2),(-12,-12),(3,3),diff=-4.0)); check('win with a negative unvetoed success estimate carries the unresolved-deficit note',d['status']=='win' and 'unresolved' in d['note'])
 check('S2: ratio exactly 1 -> replan',T.decide_s2(dict(ratio=1.0,success_diff_pp=0.0))['open_s3']==0)
 check('S2: ratio just above 1 and success difference exactly -5.0 -> open S3 (>= -5)',T.decide_s2(dict(ratio=1.0001,success_diff_pp=-5.0))['open_s3']==1)
@@ -110,7 +110,7 @@ check('S2: success difference -5.0001 -> replan; undefined ratio -> replan; cap 
 rows=mk(lambda c,ar:r_(True,100) if ar=='ours' else r_(True,300))
 check('missing row -> invalid, no accept, no reject',T.verdict(rows[:-1],cells,sha,draws=200)['status']=='invalid')
 check('duplicate row -> invalid',T.verdict(rows+[rows[0]],cells,sha,draws=200)['status']=='invalid')
-bad=[dict(x) for x in rows]; bad[5]['aborted']=True; vb=T.verdict(bad,cells,sha,draws=200); check('aborted row -> invalid, accept 0, reject 0',vb['status']=='invalid' and vb['accept_d1']==0 and vb['reject_d1']==0)
+bad=[dict(x) for x in rows]; bad[5]['aborted']=True; vb=T.verdict(bad,cells,sha,draws=200); check('aborted row -> invalid, accept 0, reject 0',vb['status']=='invalid' and vb[T.WINKEY]==0 and vb['reject_d1']==0)
 bad=[dict(x) for x in rows]; bad[2]['cells_sha']='0'*64; check('row carrying another cells hash -> invalid',T.verdict(bad,cells,sha,draws=200)['status']=='invalid')
 bad=[dict(x) for x in rows]; bad[1]['start_sha']='x'; check('arms with different start hashes -> invalid',T.verdict(bad,cells,sha,draws=200)['status']=='invalid')
 man={f'{c["task"]}:{c["init"]}':f'{c["task"]}:{c["init"]}' for c in cells}; man[f'{cells[0]["task"]}:{cells[0]["init"]}']='other'
@@ -124,7 +124,7 @@ c,o,why,val=T.audit_blocks([at(1,1,True),at(1,2,True)]+base_att[1:]); check('sec
 c,o,why,val=T.audit_blocks([at(1,1,True),at(1,2,False),at(2,1,True),at(2,2,False),at(3,1,True),at(3,2,False)]+base_att[3:]); check('three reruns across S3 exceed the allowance of two: incomplete',(not c) and any('reruns' in w for w in why),why)
 c,o,why,val=T.audit_blocks(base_att[:4]); check('a block with no attempt: incomplete',(not c))
 c,o,why,val=T.audit_blocks(base_att,12.5); check('board hours 12.5 > hard cap 12: over cap',o and not c)
-vc=T.verdict(rows,cells,sha,complete=c,over_cap=o,audit_reasons=why,draws=200); check('cap exhausted / incomplete: verdict invalid, neither win nor rejection',vc['status']=='invalid' and vc['accept_d1']==0 and vc['reject_d1']==0)
+vc=T.verdict(rows,cells,sha,complete=c,over_cap=o,audit_reasons=why,draws=200); check('cap exhausted / incomplete: verdict invalid, neither win nor rejection',vc['status']=='invalid' and vc[T.WINKEY]==0 and vc['reject_d1']==0)
 c,o,why,val=T.audit_blocks(base_att,12.0); check('exactly 12.0 h is within the cap',c and not o)
 good=dict(rc_list=[0,0],end_lines=4,end_lines_expected=4,throttled_word=0x80000,max_gap_s=20,wall_h=2.0)
 check('broken-block rule: clean attempt (historic 0x80000 throttle word allowed) -> no reason',T.broken_block_reasons(good)==[],T.broken_block_reasons(good))
@@ -153,7 +153,30 @@ v1=T.verdict(mk(lambda c,ar:r_(True,100) if ar=='ours' else r_(True,300)),cells,
 check('same rows twice: identical verdict',json.dumps(v1,sort_keys=True)==json.dumps(v2,sort_keys=True))
 T.write(v1,'/dev/null','/dev/null') if False else None
 import tempfile,os; td=tempfile.mkdtemp(); T.write(v1,td+'/v.json',td+'/p.jsonl'); pu=[json.loads(l) for l in open(td+'/p.jsonl')]
-check('per-unit rows: accept_d1 and reject_d1, group board, unit rule',[ (x['metric'],x['group'],x['unit']) for x in pu]==[('accept_d1','board','rule'),('reject_d1','board','rule')] and pu[0]['value']==1 and pu[1]['value']==0,pu)
-json.dump(dict(tests=[dict(name=n,ok=o,detail=str(d_)[:400]) for n,o,d_ in R],archive={k:(v if k!='family' and k!='cell' else {kk:vv for kk,vv in v.items() if kk not in('breakdown',)}) for k,v in out.items()}),open('experiments/E-0059/results/probes/p9/analyzer_tests.json','w'),indent=1,default=str)
+check('per-unit rows: accept_d1 and reject_d1, group board, unit rule',[ (x['metric'],x['group'],x['unit']) for x in pu]==[(T.WINKEY,'board','rule'),('reject_d1','board','rule')] and pu[0]['value']==1 and pu[1]['value']==0,pu)
+# 16 (S2 call 1) win metric, accepted claim, rate split
+W='static_pi_throughput_win_no_demonstrated_success_loss'
+check('win metric name is the registered one',T.WINKEY==W)
+vw=T.verdict(mk(lambda c,ar:r_(True,100) if ar=='ours' else r_(True,500)),cells,sha,draws=D)
+check('win verdict carries the accepted claim and success noninferiority "unresolved"; no accept_d1 key',vw[W]==1 and 'static Pi contract' in vw['accepted_claim'] and vw['success_noninferiority']=='unresolved' and 'accept_d1' not in vw,list(vw))
+vl=T.verdict(mk(lambda c,ar:r_(True,100) if ar=='ours' else r_(True,100)),cells,sha,draws=D); check('non-win verdict: win metric 0, noninferiority unresolved, no accepted claim',vl[W]==0 and vl['success_noninferiority']=='unresolved' and 'accepted_claim' not in vl)
+def spl(f,cs=cells,w='family'):
+    csha=sha if cs is cells else None
+    rows=mk(f,cs,csha); keys,fam,base,per,sc,seen=T._per(rows,cs,csha,None); return T.rate_split(per,fam,w),T.estimate(per,fam,base,w)['fixed']
+sp,es=spl(lambda c,ar:r_(True,100,acts=50) if ar=='ours' else r_(True,300,acts=150))
+check('split: terms sum to the log ratio, and the log ratio equals log of the estimator ratio',abs(sp['success_fraction']+sp['actions_per_success']+sp['ticks_per_action']-sp['log_ratio'])<1e-12 and abs(sp['log_ratio']-math.log(es['ratio']))<1e-12,(sp,es['ratio']))
+check('split: identical arms give zero in every term',all(abs(spl(lambda c,ar:r_(True,120,acts=60))[0][k])<1e-12 for k in ('success_fraction','actions_per_success','ticks_per_action','log_ratio')))
+sp,_=spl(lambda c,ar:r_(True,100,acts=50) if ar=='ours' else r_(True,110,acts=50))
+check('split: a waits-only difference (same actions, rival 10 ticks later) lands in the ticks-per-action term only',abs(sp['success_fraction'])<1e-12 and abs(sp['actions_per_success'])<1e-12 and abs(sp['ticks_per_action']-math.log(1.1))<1e-12,sp)
+sp,_=spl(lambda c,ar:r_(True,100,acts=50) if ar=='ours' else r_(True,200,acts=100))
+check('split: same ticks per action, twice the actions per success: the actions term carries it, ticks per action equal',abs(sp['ticks_per_action'])<1e-12 and sp['actions_per_success']>0 and abs(sp['success_fraction'])<1e-12,sp)
+fi_={f:i for i,f in enumerate(FAMS)}
+sp,es=spl(lambda c,ar:r_(True,100,acts=50) if (ar=='rival' or fi_[c['family']]%2==0) else r_(False,te=282))
+check('split: a success-fraction difference moves the first term; terms still sum to the log ratio',sp['success_fraction']<0 and abs(sp['success_fraction']+sp['actions_per_success']+sp['ticks_per_action']-math.log(es['ratio']))<1e-12,sp)
+sp,_=spl(lambda c,ar:r_(True,100) if ar=='ours' else r_(False,te=282)); check('split undefined when the rival has no success',sp['status']=='undefined')
+sp,_=spl(lambda c,ar:r_(False,te=282) if ar=='ours' else r_(True,100)); check('split undefined when ours has no success',sp['status']=='undefined')
+vz=T.verdict(mk(lambda c,ar:r_(False,te=282)),cells,sha,draws=200); check('split undefined is serialised in the verdict (both arms without success)',vz['result']['rate_split']['status']=='undefined')
+spu,esu=spl(fs,syn); check('split on the unbalanced panel (family weight) equals log of the family-weighted ratio',spu['status']=='ok' and abs(spu['log_ratio']-math.log(esu['ratio']))<1e-12,(spu,esu['ratio']))
+json.dump(dict(tests=[dict(name=n,ok=o,detail=str(d_)[:400]) for n,o,d_ in R],archive={k:(v if k!='family' and k!='cell' else {kk:vv for kk,vv in v.items() if kk not in('breakdown',)}) for k,v in out.items()}),open('experiments/E-0059/results/s2call1/analyzer_tests.json','w'),indent=1,default=str)
 import shutil; shutil.rmtree(td)
 print('all pass (%d)'%len(R) if all(o for _,o,_ in R) else 'SOME FAIL: '+str([n for n,o,_ in R if not o]))

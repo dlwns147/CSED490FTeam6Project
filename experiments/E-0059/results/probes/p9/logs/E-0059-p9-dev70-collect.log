@@ -1,0 +1,4 @@
+slurmstepd-n6: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n6: error: Setting TMPDIR to /tmp
+140 rows -> experiments/E-0059/results/dev70_rows.jsonl
+{"stage": "S2", "accept_d1": 0, "reject_d1": 0, "status": "open_s3", "open_s3": 1, "action": "open S3"}

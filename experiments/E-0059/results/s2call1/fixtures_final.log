@@ -1,0 +1,90 @@
+PASS  identical arms: ratio exactly 1, success difference 0, no win, no veto (1.0, 'confirmed_nonsuperior')
+PASS  identical arms: both ratio CIs are the point 1 (degenerate), upper <= 1 -> confirmed non-superiority (rule), not accept confirmed_nonsuperior
+PASS  a row whose env step is the tick + 10 settling waits is refused 
+PASS  env step = tick accepted, charge 100*0.05 s 
+PASS  rival 10 ticks (0.5 s) slower on every cell: ratio exactly 1.1, not a refusal 1.0999999999999996
+PASS  cap failure charged 60 s (fixed) and 1000*0.05=50 s (own end) {'success': 0, 'acts_ok': None, 'minutes_fixed': 1.0, 'minutes_own_end': 0.8333333333333334, 't_ok': None, 't_end': 1000, 'acts': 280, 'hold_terminal': False}
+PASS  own-end charge of a 282-tick cap failure = 14.1 s while fixed stays 60 s 
+PASS  own-end sensitivity differs from the fixed charge (rival failures end at 44.1 s, charged 60 s fixed) (13.333333333333332, 10.33)
+PASS  equal-family estimate on an unbalanced panel equals the hand value; the cell-weighted one differs (0.15384615384615385, 0.15384615384615385, 0.5882352941176472, 0.5882352941176472)
+PASS  vectorised paired cluster bootstrap equals a brute-force resample with multiplicities (60 draws x 2 axes, same PCG64 stream, base draws first) 1.3322676295501878e-15
+PASS  rival rate 0, ours positive: ratio +inf, all bounds +inf, serialised as "inf" {'base_task': ['inf', 'inf'], 'family': ['inf', 'inf']}
+PASS  both rates 0: ratio undefined (serialised "undefined"), bounds [0, inf], no accept and no reject ({'base_task': [0.0, 'inf'], 'family': [0.0, 'inf']}, 'inconclusive')
+PASS  both-zero draws occur on a one-base-task panel (base draws that miss the base task) and the lower bound counts them as 0 and the upper as +inf (704, [0.0, inf])
+PASS  late answer: 279th action at tick 330 is a success (280-action allowance), charged 330*0.05 = 16.5 s 
+PASS  success during a hold after executed actions counts and carries its tick 
+PASS  success at 279 actions counts 
+PASS  success at 280 actions counts 
+PASS  refused: 281st action 
+PASS  refused: hold success before any action 
+PASS  refused: abort 
+PASS  refused: early end 
+PASS  refused: failure with a tick 
+PASS  refused: success without a tick 
+PASS  speed win with a large success loss: ratio lower bounds > 1 but both success upper bounds < 0: veto, reject_d1=1, accept_d1=0 ({'base_task': [2.0408163265306123, 2.0408163265306136], 'family': [1.5721120984278876, 2.7355623100303954]}, {'base_task': [-28.57142857142856, -28.571428571428548], 'family': [-34.2857142857143, -22
+PASS  plain speed win, equal success: status win, accept_d1=1, reject_d1=0 win
+PASS  ratio lower bound exactly 1 on one axis: not a win (strict) inconclusive
+PASS  success upper bound exactly 0 on one axis and below 0 on the other: no veto win
+PASS  both success upper bounds below 0: veto even with a throughput win 
+PASS  both ratio upper bounds exactly 1: confirmed non-superiority, reject_d1=1 
+PASS  one ratio upper bound above 1 and no lower bound above 1: inconclusive 
+PASS  win with a negative unvetoed success estimate carries the unresolved-deficit note 
+PASS  S2: ratio exactly 1 -> replan 
+PASS  S2: ratio just above 1 and success difference exactly -5.0 -> open S3 (>= -5) 
+PASS  S2: success difference -5.0001 -> replan; undefined ratio -> replan; cap exhausted -> replan 
+PASS  missing row -> invalid, no accept, no reject 
+PASS  duplicate row -> invalid 
+PASS  aborted row -> invalid, accept 0, reject 0 
+PASS  row carrying another cells hash -> invalid 
+PASS  arms with different start hashes -> invalid 
+PASS  start hash differing from the manifest -> invalid 
+PASS  five clean blocks within the cap: complete []
+PASS  one broken block replaced once: complete, the replacement is scored (attempt 2) []
+PASS  second break in the same block: campaign incomplete ['block 1: last attempt broken () - campaign incomplete']
+PASS  three reruns across S3 exceed the allowance of two: incomplete ['3 whole-block reruns > 2']
+PASS  a block with no attempt: incomplete 
+PASS  board hours 12.5 > hard cap 12: over cap 
+PASS  cap exhausted / incomplete: verdict invalid, neither win nor rejection 
+PASS  exactly 12.0 h is within the cap 
+PASS  broken-block rule: clean attempt (historic 0x80000 throttle word allowed) -> no reason []
+PASS  broken-block rule fires: rc_list ['a chain process exited nonzero']
+PASS  broken-block rule fires: end_lines ['a run has no end line']
+PASS  broken-block rule fires: tunnel_ok ['tunnel lost']
+PASS  broken-block rule fires: relay_ok ['relay lost']
+PASS  broken-block rule fires: server_ok ['server lost']
+PASS  broken-block rule fires: rows_missing ['row missing']
+PASS  broken-block rule fires: rows_doubled ['row doubled']
+PASS  broken-block rule fires: rows_aborted ['row aborted']
+PASS  broken-block rule fires: rows_early ['row ended early without success']
+PASS  broken-block rule fires: start_hash_mismatch ['start hash mismatch']
+PASS  broken-block rule fires: seed_mismatch ['seed mismatch']
+PASS  broken-block rule fires: position_mismatch ['position mismatch']
+PASS  broken-block rule fires: arrivals_mismatch ['Pi arrivals and decision counts disagree']
+PASS  broken-block rule fires: competing_pi_process ['preflight: competing Pi process']
+PASS  broken-block rule fires: loaded_hash_mismatch ['preflight: loaded hash mismatch']
+PASS  broken-block rule fires: throttled_word ['preflight: current under-voltage/throttling (bits 0-3 of 0x80001)']
+PASS  broken-block rule fires: throttled_word ['preflight: current under-voltage/throttling (bits 0-3 of 0x8)']
+PASS  broken-block rule fires: max_gap_s ['a decision gap exceeds 60 s']
+PASS  broken-block rule fires: wall_h ['block wall time exceeds 4 h']
+PASS  gap exactly 60 s and wall exactly 4 h do not break 
+PASS  slot-0 selection: 70 cells, one per family x base task, ids in the manifest, file hashes as registered []
+PASS  archive, cell weight: 187 vs 166 successes, ratio 2.62 (60 s charge) and 4.09 (own end) as the PI computed (2.6155543150788865, 4.094661202029902)
+PASS  archive, equal family weight: ratio 2.62 and 4.11 (the PI value 4.09 is the cell-weighted one) (2.6231740802872525, 4.105050289980577)
+PASS  archive: both registered cluster lower bounds above 1 {'base_task': [2.070251989535234, 3.543150924298827], 'family': [1.8757492144337105, 3.879386276019075]}
+PASS  archive: i.i.d. pair resampling reproduces the PI interval 2.09 to 3.34 (within 0.03); the registered cluster intervals are wider [2.09294113 3.36366737]
+PASS  curve: ticks 100..1200 (5 s to 60 s, 1101 points), monotone, equal-family, all cells in the denominator (1101, 0.89045500291329, 0.7894591874569628)
+PASS  same rows twice: identical verdict 
+PASS  per-unit rows: accept_d1 and reject_d1, group board, unit rule [{'metric': 'static_pi_throughput_win_no_demonstrated_success_loss', 'group': 'board', 'unit': 'rule', 'value': 1}, {'metric': 'reject_d1', 'group': 'board', 'unit': 'rule', 'value': 0}]
+PASS  win metric name is the registered one 
+PASS  win verdict carries the accepted claim and success noninferiority "unresolved"; no accept_d1 key ['stage', 'static_pi_throughput_win_no_demonstrated_success_loss', 'reject_d1', 'success_noninferiority', 'result', 'status', 'veto', 'action', 'accepted_claim', 'note']
+PASS  non-win verdict: win metric 0, noninferiority unresolved, no accepted claim 
+PASS  split: terms sum to the log ratio, and the log ratio equals log of the estimator ratio ({'status': 'ok', 'weight': 'family', 'rival': {'p': 1.0, 'a': 150.0, 'k': 2.0}, 'ours': {'p': 1.0, 'a': 50.0, 'k': 2.0}, 'log_ratio': 1.0986122886681098, 'success_fraction': 0.0, 'actions_per_success
+PASS  split: identical arms give zero in every term 
+PASS  split: a waits-only difference (same actions, rival 10 ticks later) lands in the ticks-per-action term only {'status': 'ok', 'weight': 'family', 'rival': {'p': 1.0, 'a': 50.0, 'k': 2.2}, 'ours': {'p': 1.0, 'a': 50.0, 'k': 2.0}, 'log_ratio': 0.09531017980432477, 'success_fraction': 0.0, 'actions_per_success'
+PASS  split: same ticks per action, twice the actions per success: the actions term carries it, ticks per action equal {'status': 'ok', 'weight': 'family', 'rival': {'p': 1.0, 'a': 100.0, 'k': 2.0}, 'ours': {'p': 1.0, 'a': 50.0, 'k': 2.0}, 'log_ratio': 0.6931471805599454, 'success_fraction': 0.0, 'actions_per_success'
+PASS  split: a success-fraction difference moves the first term; terms still sum to the log ratio {'status': 'ok', 'weight': 'family', 'rival': {'p': 1.0, 'a': 50.0, 'k': 2.0}, 'ours': {'p': 0.5714285714285714, 'a': 50.00000000000001, 'k': 2.0}, 'log_ratio': -2.302585092994046, 'success_fraction':
+PASS  split undefined when the rival has no success 
+PASS  split undefined when ours has no success 
+PASS  split undefined is serialised in the verdict (both arms without success) 
+PASS  split on the unbalanced panel (family weight) equals log of the family-weighted ratio ({'status': 'ok', 'weight': 'family', 'rival': {'p': 1.0, 'a': 200.0, 'k': 1.0}, 'ours': {'p': 0.5, 'a': 100.0, 'k': 1.0}, 'log_ratio': -1.8718021769015913, 'success_fraction': -1.9459101490553132, 'a
+all pass (89)

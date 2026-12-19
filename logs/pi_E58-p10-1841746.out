@@ -1,0 +1,19 @@
+slurmstepd-n57: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n57: error: Setting TMPDIR to /tmp
+host n57 gpus 0 start 2026-12-19T21:56:52+09:00
+START 1797685012 n57
+FAST_pass.json
+FAST_pass.log
+FAST_rest.json
+FAST_rest.log
+SLOW_pass.json
+SLOW_pass.log
+SLOW_rest.json
+SLOW_rest.log
+VID_FAST_pass_e0.npz
+VID_FAST_rest_e0.npz
+VID_SLOW_pass_e0.npz
+VID_SLOW_rest_e0.npz
+EXIT 0 1797685085
+end 2026-12-19T21:58:05+09:00
+EXIT 0 1797685085
