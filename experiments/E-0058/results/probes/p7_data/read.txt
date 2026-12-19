@@ -1,0 +1,57 @@
+episodes read 240 per cell {'NAT/mov': 40, 'NAT/s0': 40, 'SLOWH/mov': 40, 'SLOWH/s0': 40, 'SLOW/mov': 40, 'SLOW/s0': 40}
+identity: initial state row (mtr[0]) and plate command path over the common steps equal across arms for ALL units
+identity: initial state equal between plate at rest and moving plate (NAT): ALL units
+delay logged per decision == delay asked: ALL decisions
+  NAT: decisions 3448, delay steps min/mean/max 2/2.0/2 (100 ms mean)
+  SLOWH: decisions 1507, delay steps min/mean/max 24/24.3/31 (1216 ms mean)
+  SLOW: decisions 3713, delay steps min/mean/max 24/24.3/31 (1216 ms mean)
+native vs E-0043 OURS on the same units (60): ok equal 60, t_ok equal 57, t_lift equal 60, acts equal 57, release list equal 56
+  differing units: [('mov', 2, 13), ('mov', 8, 11), ('s0', 2, 12), ('s0', 2, 14), ('s0', 6, 11)]
+
+## success at 60 s, by arm and task (n ok / n)
+mov NAT {2: '10/10', 6: '7/10', 8: '9/10', 9: '10/10'} total 36/40
+mov SLOWH {2: '8/10', 6: '8/10', 8: '10/10', 9: '9/10'} total 35/40
+mov SLOW {2: '0/10', 6: '1/10', 8: '3/10', 9: '0/10'} total 4/40
+s0 NAT {2: '10/10', 6: '10/10', 8: '9/10', 9: '10/10'} total 39/40
+s0 SLOWH {2: '10/10', 6: '10/10', 8: '10/10', 9: '10/10'} total 40/40
+s0 SLOW {2: '0/10', 6: '1/10', 8: '4/10', 9: '0/10'} total 5/40
+
+## paired NAT minus SLOWH (d = successes native - slow)
+mov all units {'n': 40, 'a': 36, 'b': 35, 'd': 1, 'a_only': 5, 'b_only': 4, 'se_units': 3.0339954194309855}
+   task 2 {'n': 10, 'a': 10, 'b': 8, 'd': 2, 'a_only': 2, 'b_only': 0, 'se_units': 1.3333333333333333}
+   task 6 {'n': 10, 'a': 7, 'b': 8, 'd': -1, 'a_only': 2, 'b_only': 3, 'se_units': 2.333333333333333}
+   task 8 {'n': 10, 'a': 9, 'b': 10, 'd': -1, 'a_only': 0, 'b_only': 1, 'se_units': 0.9999999999999999}
+   task 9 {'n': 10, 'a': 10, 'b': 9, 'd': 1, 'a_only': 1, 'b_only': 0, 'se_units': 0.9999999999999999}
+mov marked 16 {'n': 16, 'a': 14, 'b': 13, 'd': 1, 'a_only': 3, 'b_only': 2, 'se_units': 2.2949219304078006}
+s0 all units {'n': 40, 'a': 39, 'b': 40, 'd': -1, 'a_only': 0, 'b_only': 1, 'se_units': 0.9999999999999999}
+   task 2 {'n': 10, 'a': 10, 'b': 10, 'd': 0, 'a_only': 0, 'b_only': 0, 'se_units': 0.0}
+   task 6 {'n': 10, 'a': 10, 'b': 10, 'd': 0, 'a_only': 0, 'b_only': 0, 'se_units': 0.0}
+   task 8 {'n': 10, 'a': 9, 'b': 10, 'd': -1, 'a_only': 0, 'b_only': 1, 'se_units': 0.9999999999999999}
+   task 9 {'n': 10, 'a': 10, 'b': 10, 'd': 0, 'a_only': 0, 'b_only': 0, 'se_units': 0.0}
+s0 marked 16 {'n': 16, 'a': 16, 'b': 16, 'd': 0, 'a_only': 0, 'b_only': 0, 'se_units': 0.0}
+  moving episodes native-ok / SLOWH-failed (5), failure kinds of the slow episode: {'missed placement': 5}
+  RULE {'d_mov': 1, 'd_rest': -1, 'd_mov_ge5': False, 'diff_ge5': False, 'miss_half': True, 'd_mov_16': 1, 'd_rest_16': 0, 'diff_16': 1, 'reaction_counts': False}
+
+## paired NAT minus SLOW (d = successes native - slow)
+mov all units {'n': 40, 'a': 36, 'b': 4, 'd': 32, 'a_only': 33, 'b_only': 1, 'se_units': 2.935197542821371}
+   task 2 {'n': 10, 'a': 10, 'b': 0, 'd': 10, 'a_only': 10, 'b_only': 0, 'se_units': 0.0}
+   task 6 {'n': 10, 'a': 7, 'b': 1, 'd': 6, 'a_only': 6, 'b_only': 0, 'se_units': 1.632993161855452}
+   task 8 {'n': 10, 'a': 9, 'b': 3, 'd': 6, 'a_only': 7, 'b_only': 1, 'se_units': 2.2110831935702664}
+   task 9 {'n': 10, 'a': 10, 'b': 0, 'd': 10, 'a_only': 10, 'b_only': 0, 'se_units': 0.0}
+mov marked 16 {'n': 16, 'a': 14, 'b': 0, 'd': 14, 'a_only': 14, 'b_only': 0, 'se_units': 1.3662601021279464}
+s0 all units {'n': 40, 'a': 39, 'b': 5, 'd': 34, 'a_only': 34, 'b_only': 0, 'se_units': 2.287087499587462}
+   task 2 {'n': 10, 'a': 10, 'b': 0, 'd': 10, 'a_only': 10, 'b_only': 0, 'se_units': 0.0}
+   task 6 {'n': 10, 'a': 10, 'b': 1, 'd': 9, 'a_only': 9, 'b_only': 0, 'se_units': 0.9999999999999999}
+   task 8 {'n': 10, 'a': 9, 'b': 4, 'd': 5, 'a_only': 5, 'b_only': 0, 'se_units': 1.6666666666666665}
+   task 9 {'n': 10, 'a': 10, 'b': 0, 'd': 10, 'a_only': 10, 'b_only': 0, 'se_units': 0.0}
+s0 marked 16 {'n': 16, 'a': 16, 'b': 2, 'd': 14, 'a_only': 14, 'b_only': 0, 'se_units': 1.3662601021279464}
+  moving episodes native-ok / SLOW-failed (33), failure kinds of the slow episode: {'never lifted': 11, 'lifted, never released on the plate': 20, 'missed placement': 2}
+  RULE {'d_mov': 32, 'd_rest': 34, 'd_mov_ge5': True, 'diff_ge5': False, 'miss_half': False, 'd_mov_16': 14, 'd_rest_16': 14, 'diff_16': 0, 'reaction_counts': False}
+
+## per arm and condition: first-pass, retry-only, time, offsets, age, waiting
+NAT mov {'n': 40, 'ok': 36, 'first_pass': 10, 'retry_only': 26, 'mean_retries': 4.975, 'n_with_release': 40, 't_succ_start_s_med': 12.1, 't_succ_done_s_med': 12.1, 'rel_first_cm_med': 1.78, 'rel_win_cm_med': 1.96, 'age_mean_steps': 5.488, 'age_p90_steps': 9.0, 'age_max': 9, 'wait_share': 0.007, 'kinds': {'missed placement (released on plate, then lost: table)': 4}}
+SLOWH mov {'n': 40, 'ok': 35, 'first_pass': 9, 'retry_only': 26, 'mean_retries': 3.075, 'n_with_release': 40, 't_succ_start_s_med': 30.0, 't_succ_done_s_med': 30.0, 'rel_first_cm_med': 2.32, 'rel_win_cm_med': 2.12, 'age_mean_steps': 27.816, 'age_p90_steps': 31.0, 'age_max': 38, 'wait_share': 0.758, 'kinds': {'missed placement (released on plate, then lost: hand)': 2, 'missed placement (released on plate, then lost: other)': 1, 'missed placement (released on plate, then lost: table)': 2}}
+SLOW mov {'n': 40, 'ok': 4, 'first_pass': 1, 'retry_only': 3, 'mean_retries': 1.0, 'n_with_release': 6, 't_succ_start_s_med': 29.475, 't_succ_done_s_med': 29.475, 'rel_first_cm_med': 4.265, 'rel_win_cm_med': 2.915, 'age_mean_steps': 31.801, 'age_p90_steps': 38.0, 'age_max': 46, 'wait_share': 0.355, 'kinds': {'never lifted': 11, 'lifted, never released on the plate': 23, 'missed placement (released on plate, then lost: hand)': 2}}
+NAT s0 {'n': 40, 'ok': 39, 'first_pass': 27, 'retry_only': 12, 'mean_retries': 1.65, 'n_with_release': 40, 't_succ_start_s_med': 8.95, 't_succ_done_s_med': 8.95, 'rel_first_cm_med': 1.015, 'rel_win_cm_med': 1.09, 'age_mean_steps': 5.479, 'age_p90_steps': 9.0, 'age_max': 9, 'wait_share': 0.01, 'kinds': {'missed placement (released on plate, then lost: hand)': 1}}
+SLOWH s0 {'n': 40, 'ok': 40, 'first_pass': 30, 'retry_only': 10, 'mean_retries': 0.425, 'n_with_release': 40, 't_succ_start_s_med': 26.35, 't_succ_done_s_med': 26.35, 'rel_first_cm_med': 1.18, 'rel_win_cm_med': 1.18, 'age_mean_steps': 27.795, 'age_p90_steps': 31.0, 'age_max': 38, 'wait_share': 0.761, 'kinds': {}}
+SLOW s0 {'n': 40, 'ok': 5, 'first_pass': 4, 'retry_only': 1, 'mean_retries': 0.2, 'n_with_release': 10, 't_succ_start_s_med': 32.3, 't_succ_done_s_med': 32.3, 'rel_first_cm_med': 7.25, 'rel_win_cm_med': 5.05, 'age_mean_steps': 31.798, 'age_p90_steps': 38.0, 'age_max': 46, 'wait_share': 0.354, 'kinds': {'never lifted': 16, 'lifted, never released on the plate': 14, 'missed placement (released on plate, then lost: table)': 5}}

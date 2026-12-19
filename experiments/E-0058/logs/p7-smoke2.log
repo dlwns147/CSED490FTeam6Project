@@ -1,0 +1,19 @@
+START 1797677247 gsai-login-2 GPUS=4,5,6,7
+done 1 of 16 NAT_mov_t2_i10.json 34 s gpu 4 at 35
+done 2 of 16 NAT_mov_t9_i10.json 36 s gpu 7 at 37
+done 3 of 16 SLOW_s0_t8_i10.json 55 s gpu 6 at 56
+done 4 of 16 SLOW_s0_t9_i10.json 57 s gpu 7 at 57
+done 5 of 16 SLOW_s0_t2_i10.json 57 s gpu 4 at 58
+done 6 of 16 SLOW_s0_t6_i10.json 57 s gpu 5 at 58
+done 7 of 16 SLOW_mov_t6_i10.json 60 s gpu 5 at 60
+done 8 of 16 SLOW_mov_t2_i10.json 61 s gpu 4 at 61
+done 9 of 16 SLOW_mov_t8_i10.json 65 s gpu 6 at 65
+done 10 of 16 NAT_mov_t6_i10.json 65 s gpu 5 at 66
+done 11 of 16 SLOW_mov_t9_i10.json 66 s gpu 7 at 66
+done 12 of 16 NAT_mov_t8_i10.json 69 s gpu 6 at 70
+done 13 of 16 NAT_s0_t6_i10.json 36 s gpu 7 at 73
+done 14 of 16 NAT_s0_t2_i10.json 47 s gpu 4 at 82
+done 15 of 16 NAT_s0_t9_i10.json 40 s gpu 7 at 98
+done 16 of 16 NAT_s0_t8_i10.json 49 s gpu 6 at 105
+wall 105 s 16 jobs
+EXIT 0 1797677352

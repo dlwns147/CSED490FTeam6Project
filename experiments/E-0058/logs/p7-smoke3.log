@@ -1,0 +1,11 @@
+START 1797677474 gsai-login-2 GPUS=4,5,6,7
+done 1 of 8 SLOWH_s0_t2_i10.json 46 s gpu 4 at 47
+done 2 of 8 SLOWH_mov_t8_i10.json 47 s gpu 6 at 47
+done 3 of 8 SLOWH_s0_t9_i10.json 46 s gpu 7 at 47
+done 4 of 8 SLOWH_s0_t8_i10.json 48 s gpu 6 at 49
+done 5 of 8 SLOWH_mov_t2_i10.json 53 s gpu 4 at 53
+done 6 of 8 SLOWH_s0_t6_i10.json 56 s gpu 5 at 56
+done 7 of 8 SLOWH_mov_t9_i10.json 61 s gpu 7 at 61
+done 8 of 8 SLOWH_mov_t6_i10.json 65 s gpu 5 at 65
+wall 65 s 8 jobs
+EXIT 0 1797677540

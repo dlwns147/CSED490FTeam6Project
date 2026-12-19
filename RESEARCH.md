@@ -8,8 +8,8 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 - Plan D2 (and D1): 1219-1940-D2 in force (Codex's): S1 our policy native vs slowed to 1.2 s, plate at rest vs swinging, 40 paired units -> speed counts: S3; else S2, a plate that passes once (user asked 19:45) -> S3 sim 40 units with TurboVLA x2 and pi0.5 -> S4 board 40.
 - Method in use: t2_ours_para_t on BCall's 9.5M int8 Hailo-8L encoder.
 - Math target: none.
-- Reply owed (user): the new environment, as one plain question once both plans are in (G-18). Q-008.
-- Running (19:41): E-0058 p7 (S1, gs09 GPUs 4-7) -> PI and Codex readings -> S3 or S2.
+- Reply owed (user): none; asked 19:45 whether the single-pass plate may be used if the swinging one hides speed. Q-008.
+- Running (20:07): E-0058 p7 done: swinging plate does not reward speed (native 36, slowed 35 of 40; first release holds 10 vs 9; median 12 vs 30 s) -> Codex reading -> replan likely: single pass as written would fail both.
 - E-0058 p2, p3: released TurboVLA 197 of 200 in its own environment, 176 in ours: task 5's bowl settles 3.5 cm off under MuJoCo 3.8.1 (moved back: 0 -> 9 of 10). Moving-plate checks pass only under 3.8.1.
 - Next: as above; the board comparison once at the end (D-022). Novelty is not required (G-14).
 - Ruled out: the pause as the cause (E-0039); more of E-0032's labels; belts that drive a grasped bowl (E-0038).

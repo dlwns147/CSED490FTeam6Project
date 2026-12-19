@@ -1,0 +1,8 @@
+# PI's own reading of E-0058 p7 (2026-12-19 20:07, before Codex's reading)
+- The swinging plate does not reward a fast reaction: native 36, slowed 35 of 40; at rest 39 and 40. The rule's two margins (5 and 5) are missed by far. Not S3.
+- Retries are not the whole reason. On the FIRST release, where no second chance helps, native holds 10 of 40 and the slowed one 9 of 40. So our policy places no better on a moving plate when it sees it 1.1 s fresher; the offsets differ little (1.8 against 2.3 cm). E-0039 said the same of grasps (110 against 114 of 150 at a 24-step hold). Observation, two settings.
+- What speed does buy: time. Median 12 against 30 s; done within 20 s 25 against 0 of 40 moving, 35 against 0 at rest; within 30 s 29 against 18 and 38 against 38. Post hoc.
+- So S2 as written (plate leaves after the lift, one release) is likely to fail: the plate is gone after 0.6 s, native needs 2.9 s from lift to release, and one release holds in about a quarter of the cases for both speeds. A slower pass makes the plate nearly still, where both are good.
+- Two honest ways on: (a) an environment where the world sets how long the chance lasts (the plate or the bowl is taken away after a time; objects keep arriving), where speed means finishing in time; (b) make the policy really react: labels on moving scenes, the plate's movement in its input; then test single pass. (a) shows what we have, (b) is a new method and needs training.
+- Limits: 40 development units, four tasks picked for our strength, own policy only, two slow rules; the second slow arm fails at rest and says nothing.
+- Branch: the user has not answered on the single pass, and the facts above speak against it as written -> replan.

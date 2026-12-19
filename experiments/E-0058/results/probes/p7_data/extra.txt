@@ -1,0 +1,21 @@
+## success by deadline (episodes whose 3 s stay window COMPLETED by the deadline; n=40 each)
+mov NAT {'15s': 23, '20s': 25, '30s': 29, '40s': 35, '50s': 36, '60s': 36}
+mov SLOWH {'15s': 0, '20s': 0, '30s': 18, '40s': 32, '50s': 35, '60s': 35}
+mov SLOW {'15s': 0, '20s': 0, '30s': 3, '40s': 4, '50s': 4, '60s': 4}
+s0 NAT {'15s': 31, '20s': 35, '30s': 38, '40s': 39, '50s': 39, '60s': 39}
+s0 SLOWH {'15s': 0, '20s': 0, '30s': 38, '40s': 39, '50s': 40, '60s': 40}
+s0 SLOW {'15s': 0, '20s': 0, '30s': 2, '40s': 3, '50s': 5, '60s': 5}
+
+## plate geometry at the lift, NAT moving units (offset of the commanded plate path, cm; range = clearance range lo..hi of the unit)
+units 40 reach width cm min/median/max 5.25 13.375 18.25
+lift -> first release on the plate, native, s: min/median/p90/max 1.9500000000000002 2.875 4.25 7.050000000000001
+lift -> success window start, native successes, s: median 
+v= 5 cm/s exit toward hi: time in reach after lift s min/median/max 0.00/0.88/3.40
+v= 5 cm/s exit toward lo: time in reach after lift s min/median/max 0.03/1.05/2.90
+v= 5 cm/s random direction: mean time in reach 1.23 s; units where the plate leaves before median lift->release time (2.9 s): 85 % (even for the farther exit)
+v=10 cm/s exit toward hi: time in reach after lift s min/median/max 0.00/0.44/1.70
+v=10 cm/s exit toward lo: time in reach after lift s min/median/max 0.01/0.52/1.45
+v=10 cm/s random direction: mean time in reach 0.61 s; units where the plate leaves before median lift->release time (2.9 s): 100 % (even for the farther exit)
+v=20 cm/s exit toward hi: time in reach after lift s min/median/max 0.00/0.22/0.85
+v=20 cm/s exit toward lo: time in reach after lift s min/median/max 0.01/0.26/0.73
+v=20 cm/s random direction: mean time in reach 0.31 s; units where the plate leaves before median lift->release time (2.9 s): 100 % (even for the farther exit)
