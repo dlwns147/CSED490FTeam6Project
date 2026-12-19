@@ -12,19 +12,21 @@ a="REPLAY_FALLBACK=(int(sorted(REPLAY)[len(REPLAY)//2]) if REPLAY else 0); REPLA
 setup='''import hashlib
 P4_POSE=os.environ.get('P4_POSE',''); P4_TBL=json.load(open(os.environ['P4_POSE_FILE'])) if P4_POSE=='rel' else None; P4_OBJ=os.environ.get('P4_OBJ','akita_black_bowl_1'); P4_LOG=[]
 P4_NODRAW=bool(int(os.environ.get('P4_NODRAW','0'))); P4_SKIP=dict(on=False,n=0,all=0,cache={},hits=0,calls=0,step_s=0.0,render_s=0.0); P4_FORCE_N=int(os.environ.get('P4_FORCE_ACT','0')); P4_FORCE=dict(on=False)
-if P4_NODRAW:
+def P4_install():  # reset() builds a new MjSim (hard reset), so the render hook goes on after every reset
+    if not P4_NODRAW: return
     _rend0=R.sim.render
     def _rend(*a_,**k_):
         key=repr((a_,sorted(k_.items()))); P4_SKIP['calls']+=1
         if P4_SKIP['on'] and key in P4_SKIP['cache']: P4_SKIP['hits']+=1; return P4_SKIP['cache'][key]
         _t_=time.time(); r_=_rend0(*a_,**k_); P4_SKIP['render_s']+=time.time()-_t_; P4_SKIP['cache'][key]=r_; return r_
     R.sim.render=_rend
-if P4_FORCE_N: R._check_success=lambda *a_,**k_: bool(P4_FORCE['on'])
 '''
 s=ins_after(s,a,setup)
 # after the reset line
 i=s.index("    obs,_=env.reset(seed=[(A.seed if A.reset_seed is None else A.reset_seed)+ep]);"); j=s.index("\n",i)+1
-pose='''    P4_FORCE['on']=False; P4_H=hashlib.sha256(); P4_SKIP.update(n=0,all=0,hits=0,calls=0,step_s=0.0,render_s=0.0); P4_T0=time.time()
+pose='''    P4_install(); P4_SKIP['cache']={}
+    if P4_FORCE_N: R._check_success=lambda *a_,**k_: bool(P4_FORCE['on'])
+    P4_FORCE['on']=False; P4_H=hashlib.sha256(); P4_SKIP.update(n=0,all=0,hits=0,calls=0,step_s=0.0,render_s=0.0); P4_T0=time.time()
     if P4_POSE:
         _bi=R.obj_body_id[P4_OBJ]; _jj=R.sim.model.body_jntadr[_bi]; _qq=R.sim.model.jnt_qposadr[_jj]; _vv=R.sim.model.jnt_dofadr[_jj]
         _pb=[float(x) for x in R.sim.data.body_xpos[_bi]]+[float(x) for x in R.sim.data.body_xquat[_bi]]

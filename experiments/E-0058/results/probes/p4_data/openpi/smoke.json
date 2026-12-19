@@ -1,0 +1,24 @@
+{
+ "rt_keys": [
+  "server",
+  "ckpt",
+  "config",
+  "action_horizon",
+  "action_dim",
+  "ckpt_files",
+  "norm_sha256"
+ ],
+ "action_horizon": 10,
+ "ck": "openpi",
+ "where": "gpu",
+ "n_ckpt_files": 16,
+ "norm_sha256": "b3a44bb2810436fb62917decaea58bd4d9110255df527dea21e8fd40c960bd84",
+ "shape": [
+  10,
+  7
+ ],
+ "server_vs_direct_max": 0.004318171323835718,
+ "same_key_twice_max": 0.0,
+ "other_key_min_diff": 0.031496867537498474,
+ "other_key_median_diff": 0.07437624037265778
+}

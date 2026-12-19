@@ -1,0 +1,16 @@
+p1_tv_185_a tv 185 none 1
+p1_tv_185_b tv 185 rel 1
+p1_ours_185_a ours 185 none 1
+p1_ours_185_b ours 185 rel 1
+p1_tv_1549_a tv 1549 none 1
+p1_tv_1549_b tv 1549 rel 1
+p1_ours_1549_a ours 1549 none 1
+p1_ours_1549_b ours 1549 rel 1
+p1_tv_2344_a tv 2344 none 1
+p1_tv_2344_b tv 2344 rel 1
+p1_ours_2344_a ours 2344 none 1
+p1_ours_2344_b ours 2344 rel 1
+p5_tv_2103_draw tv 2103 none 0
+p5_tv_2103_nodraw tv 2103 none 1
+p5_ours_2103_draw ours 2103 none 0
+p5_ours_2103_nodraw ours 2103 none 1

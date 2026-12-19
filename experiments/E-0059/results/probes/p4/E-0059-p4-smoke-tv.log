@@ -1,3 +1,7 @@
 START 1797644325 gsai-login-2 GPUS=0
 START 1797644325 46b9340cfd1f GPU=0 WID=E-0059-p4-smoke-tv
 known-answer: cuda graph vs ref.npz max abs 3.2186508178710938e-06
+ITEM t_tv_797_none rc=0 1797644534 load=22.26
+ITEM t_tv_797_nodraw rc=0 1797644591 load=19.84
+EXIT 0 1797644591
+EXIT 0 1797644591

@@ -1,0 +1,25 @@
+runner row keys: ['takeover', 'retries', 'ep', 'v', 'dd', 'clear', 'ok', 't_ok', 't_lift', 't', 'acts', 'holds', 'ninf', 'dmin', 'hyb', 'sel', 'camth', 'fin_all', 'rise', 'first_close', 'target', 'tr', 'poi', 'z0']
+== rel: cell | evaluator success (steps from log) | runner success, steps
+  t2 i27: ev 1 | run 1 ok-key=True t_ok=92 steps=92 rate=1.0
+  t2 i10: ev 1 | run 1 ok-key=True t_ok=104 steps=104 rate=1.0
+  t2 i11: ev 1 | run 1 ok-key=True t_ok=97 steps=97 rate=1.0
+  t8 i4: ev 0 | run 0 ok-key=False t_ok=None steps=220 rate=0.0
+  t8 i47: ev 0 | run 0 ok-key=False t_ok=None steps=220 rate=0.0
+  t8 i10: ev 1 | run 1 ok-key=True t_ok=133 steps=133 rate=1.0
+  t6 i10: ev 1 | run 1 ok-key=True t_ok=109 steps=109 rate=1.0
+  t6 i11: ev 1 | run 1 ok-key=True t_ok=108 steps=108 rate=1.0
+  t9 i10: ev 1 | run 1 ok-key=True t_ok=116 steps=116 rate=1.0
+  t9 i11: ev 1 | run 1 ok-key=True t_ok=117 steps=117 rate=1.0
+  totals evaluator 8 runner 8 of 10; disagreeing cells []
+== bc: cell | evaluator success (steps from log) | runner success, steps
+  t2 i27: ev 1 | run 1 ok-key=True t_ok=93 steps=93 rate=1.0
+  t2 i10: ev 1 | run 1 ok-key=True t_ok=99 steps=99 rate=1.0
+  t2 i11: ev 1 | run 1 ok-key=True t_ok=96 steps=96 rate=1.0
+  t8 i4: ev 0 | run 0 ok-key=False t_ok=None steps=220 rate=0.0
+  t8 i47: ev 0 | run 0 ok-key=False t_ok=None steps=220 rate=0.0
+  t8 i10: ev 1 | run 1 ok-key=True t_ok=91 steps=91 rate=1.0
+  t6 i10: ev 1 | run 1 ok-key=True t_ok=110 steps=110 rate=1.0
+  t6 i11: ev 1 | run 1 ok-key=True t_ok=112 steps=112 rate=1.0
+  t9 i10: ev 1 | run 1 ok-key=True t_ok=119 steps=119 rate=1.0
+  t9 i11: ev 1 | run 1 ok-key=True t_ok=115 steps=115 rate=1.0
+  totals evaluator 8 runner 8 of 10; disagreeing cells []

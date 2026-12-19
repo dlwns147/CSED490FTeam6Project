@@ -1,0 +1,16 @@
+p1_tv_431_a tv 431 none 1
+p1_tv_431_b tv 431 rel 1
+p1_ours_431_a ours 431 none 1
+p1_ours_431_b ours 431 rel 1
+p1_tv_1996_a tv 1996 none 1
+p1_tv_1996_b tv 1996 rel 1
+p1_ours_1996_a ours 1996 none 1
+p1_ours_1996_b ours 1996 rel 1
+ct_tv_919 tv 919 same 1
+ct_ours_919 ours 919 same 1
+ct_tv_722 tv 722 same 1
+ct_ours_722 ours 722 same 1
+p5_tv_722_draw tv 722 none 0
+p5_tv_722_nodraw tv 722 none 1
+p5_ours_722_draw ours 722 none 0
+p5_ours_722_nodraw ours 722 none 1

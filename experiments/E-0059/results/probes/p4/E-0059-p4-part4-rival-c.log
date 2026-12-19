@@ -1,0 +1,4 @@
+START 1797645708 gsai-login-2 GPUS=
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /login2-home/leesangjun/.ssh/cm/bb12a205d6cd132e939655bfeb15becd6eaff6de already exists, disabling multiplexing
+START 1797645709 46b9340cfd1f rival

@@ -196,3 +196,58 @@
 {"run_id": "E-0059-p4-smoke-o1", "status": "done", "rc": 0, "start": 1797644325, "end": 1797644421}
 {"run_id": "E-0059-p4-smoke-o2", "status": "done", "rc": 0, "start": 1797644326, "end": 1797644422}
 {"run_id": "E-0059-p4-smoke-tv", "event": "eta", "eta": "2026-12-19T11:00", "reason": "its first eta was written in the container clock (UTC)", "by": "PI"}
+{"run_id": "E-0059-p4-smoke-u1", "where": "gs09 container", "gpus": 1, "gpu_ids": "1", "gpu_type": "RTX3090", "log": "/login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0059/results/probes/p4/E-0059-p4-smoke-u1.log", "cmd": "p4_worker.sh E-0059-p4-smoke-u1 1 9981 /SSD/dl_imp_vla/work/E-0059/items_u1.txt", "code_rev": "31a1617d+p4", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T02:30"}
+{"run_id": "E-0059-p4-smoke-u1", "event": "submitted", "pid": 3832846}
+{"run_id": "E-0059-p4-smoke-u2", "where": "gs09 container", "gpus": 1, "gpu_ids": "2", "gpu_type": "RTX3090", "log": "/login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0059/results/probes/p4/E-0059-p4-smoke-u2.log", "cmd": "p4_worker.sh E-0059-p4-smoke-u2 2 9982 /SSD/dl_imp_vla/work/E-0059/items_u2.txt", "code_rev": "31a1617d+p4", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T02:30"}
+{"run_id": "E-0059-p4-smoke-u2", "event": "submitted", "pid": 3832882}
+{"run_id": "E-0059-p4-part4-rival", "where": "gs09 container", "gpus": 0, "gpu_ids": "", "gpu_type": "RTX3090", "log": "/login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0059/results/probes/p4/E-0059-p4-part4-rival.log", "cmd": "bash /SSD/dl_imp_vla/work/E-0059/p4_part4.sh rival 9941 0 279 280 281 300 100", "code_rev": "31a1617d+p4", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T02:40"}
+{"run_id": "E-0059-p4-part4-rival", "event": "submitted", "pid": 3833621}
+{"run_id": "E-0059-p4-part4-ours", "where": "gs09 container", "gpus": 0, "gpu_ids": "", "gpu_type": "RTX3090", "log": "/login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0059/results/probes/p4/E-0059-p4-part4-ours.log", "cmd": "bash /SSD/dl_imp_vla/work/E-0059/p4_part4.sh ours 9942 0 279 280 281 300 100", "code_rev": "31a1617d+p4", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T02:40"}
+{"run_id": "E-0059-p4-part4-ours", "event": "submitted", "pid": 3833654}
+{"run_id": "E-0059-p4-smoke-u1", "status": "done", "rc": 0, "start": 1797644478, "end": 1797644542}
+{"run_id": "E-0059-p4-smoke-u2", "status": "done", "rc": 0, "start": 1797644478, "end": 1797644573}
+{"run_id": "E-0059-p4-smoke-tv", "status": "done", "rc": 0, "start": 1797644325, "end": 1797644591}
+{"run_id": "E-0059-p4-part3", "where": "gs09 container", "gpus": 0, "gpu_ids": "", "gpu_type": "RTX3090", "log": "/login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0059/results/probes/p4/E-0059-p4-part3.log", "cmd": "cd /SSD/dl_imp_vla/work/E-0059 && /SSD/dl_imp_vla/env/bin/python -W ignore p4_part3.py /SSD/dl_imp_vla/work/E-0059/part3.json", "code_rev": "31a1617d+p4", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T02:50"}
+{"run_id": "E-0059-p4-part3", "event": "submitted", "pid": 3837705}
+{"run_id": "E-0059-p4-part3", "status": "done", "rc": 0, "start": 1797644602, "end": 1797644711}
+{"run_id": "E-0059-p4-w0", "where": "gs09 container", "gpus": 1, "gpu_ids": "0", "gpu_type": "RTX3090", "log": "/login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0059/results/probes/p4/E-0059-p4-w0.log", "cmd": "p4_worker.sh E-0059-p4-w0 0 9950 /SSD/dl_imp_vla/work/E-0059/items_w0.txt", "code_rev": "31a1617d+p4", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T11:30"}
+{"run_id": "E-0059-p4-w0", "event": "submitted", "pid": 3854671}
+{"run_id": "E-0059-p4-w1", "where": "gs09 container", "gpus": 1, "gpu_ids": "1", "gpu_type": "RTX3090", "log": "/login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0059/results/probes/p4/E-0059-p4-w1.log", "cmd": "p4_worker.sh E-0059-p4-w1 1 9951 /SSD/dl_imp_vla/work/E-0059/items_w1.txt", "code_rev": "31a1617d+p4", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T11:30"}
+{"run_id": "E-0059-p4-w1", "event": "submitted", "pid": 3854766}
+{"run_id": "E-0059-p4-w2", "where": "gs09 container", "gpus": 1, "gpu_ids": "2", "gpu_type": "RTX3090", "log": "/login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0059/results/probes/p4/E-0059-p4-w2.log", "cmd": "p4_worker.sh E-0059-p4-w2 2 9952 /SSD/dl_imp_vla/work/E-0059/items_w2.txt", "code_rev": "31a1617d+p4", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T11:30"}
+{"run_id": "E-0059-p4-w2", "event": "submitted", "pid": 3854803}
+{"run_id": "E-0059-p4-w3", "where": "gs09 container", "gpus": 1, "gpu_ids": "3", "gpu_type": "RTX3090", "log": "/login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0059/results/probes/p4/E-0059-p4-w3.log", "cmd": "p4_worker.sh E-0059-p4-w3 3 9953 /SSD/dl_imp_vla/work/E-0059/items_w3.txt", "code_rev": "31a1617d+p4", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T11:30"}
+{"run_id": "E-0059-p4-w3", "event": "submitted", "pid": 3854853}
+{"run_id": "E-0059-p4-w4", "where": "gs09 container", "gpus": 1, "gpu_ids": "0", "gpu_type": "RTX3090", "log": "/login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0059/results/probes/p4/E-0059-p4-w4.log", "cmd": "p4_worker.sh E-0059-p4-w4 0 9954 /SSD/dl_imp_vla/work/E-0059/items_w4.txt", "code_rev": "31a1617d+p4", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T11:30"}
+{"run_id": "E-0059-p4-w4", "event": "submitted", "pid": 3855028}
+{"run_id": "E-0059-p4-w5", "where": "gs09 container", "gpus": 1, "gpu_ids": "1", "gpu_type": "RTX3090", "log": "/login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0059/results/probes/p4/E-0059-p4-w5.log", "cmd": "p4_worker.sh E-0059-p4-w5 1 9955 /SSD/dl_imp_vla/work/E-0059/items_w5.txt", "code_rev": "31a1617d+p4", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T11:30"}
+{"run_id": "E-0059-p4-w5", "event": "submitted", "pid": 3855150}
+{"run_id": "E-0059-p4-w6", "where": "gs09 container", "gpus": 1, "gpu_ids": "2", "gpu_type": "RTX3090", "log": "/login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0059/results/probes/p4/E-0059-p4-w6.log", "cmd": "p4_worker.sh E-0059-p4-w6 2 9956 /SSD/dl_imp_vla/work/E-0059/items_w6.txt", "code_rev": "31a1617d+p4", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T11:30"}
+{"run_id": "E-0059-p4-w6", "event": "submitted", "pid": 3855299}
+{"run_id": "E-0059-p4-w7", "where": "gs09 container", "gpus": 1, "gpu_ids": "3", "gpu_type": "RTX3090", "log": "/login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0059/results/probes/p4/E-0059-p4-w7.log", "cmd": "p4_worker.sh E-0059-p4-w7 3 9957 /SSD/dl_imp_vla/work/E-0059/items_w7.txt", "code_rev": "31a1617d+p4", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T11:30"}
+{"run_id": "E-0059-p4-w7", "event": "submitted", "pid": 3855385}
+{"run_id": "E-0059-p4-part2a", "where": "gs09 container", "gpus": 0, "gpu_ids": "", "gpu_type": "RTX3090", "log": "/login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0059/results/probes/p4/E-0059-p4-part2a.log", "cmd": "bash /SSD/dl_imp_vla/work/E-0059/p4_rrpy.sh /SSD/dl_imp_vla/work/E-0059/p4_part2.py /SSD/dl_imp_vla/work/E-0059/part2a.json 1807:0 1811:0 173:0", "code_rev": "31a1617d+p4", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T11:20"}
+{"run_id": "E-0059-p4-part2a", "event": "submitted", "pid": 3856284}
+{"run_id": "E-0059-p4-part2a", "status": "failed", "rc": 1, "start": 1797644746, "end": 1797644859}
+{"run_id": "E-0059-p4-settle-ours0", "where": "gs09 container", "gpus": 0, "gpu_ids": "", "gpu_type": "RTX3090", "log": "/login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0059/results/probes/p4/E-0059-p4-settle-ours0.log", "cmd": "bash /SSD/dl_imp_vla/work/E-0059/p4_settle_run.sh ours 0 2", "code_rev": "31a1617d+p4", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T11:40"}
+{"run_id": "E-0059-p4-settle-ours0", "event": "submitted", "pid": 3876656}
+{"run_id": "E-0059-p4-settle-rel0", "where": "gs09 container", "gpus": 1, "gpu_ids": "0", "gpu_type": "RTX3090", "log": "/login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0059/results/probes/p4/E-0059-p4-settle-rel0.log", "cmd": "bash /SSD/dl_imp_vla/work/E-0059/p4_settle_run.sh rel 0 2 0", "code_rev": "31a1617d+p4", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T11:40"}
+{"run_id": "E-0059-p4-settle-rel0", "event": "submitted", "pid": 3876717}
+{"run_id": "E-0059-p4-settle-ours1", "where": "gs09 container", "gpus": 0, "gpu_ids": "", "gpu_type": "RTX3090", "log": "/login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0059/results/probes/p4/E-0059-p4-settle-ours1.log", "cmd": "bash /SSD/dl_imp_vla/work/E-0059/p4_settle_run.sh ours 1 2", "code_rev": "31a1617d+p4", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T11:40"}
+{"run_id": "E-0059-p4-settle-ours1", "event": "submitted", "pid": 3876760}
+{"run_id": "E-0059-p4-settle-rel1", "where": "gs09 container", "gpus": 1, "gpu_ids": "1", "gpu_type": "RTX3090", "log": "/login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0059/results/probes/p4/E-0059-p4-settle-rel1.log", "cmd": "bash /SSD/dl_imp_vla/work/E-0059/p4_settle_run.sh rel 1 2 1", "code_rev": "31a1617d+p4", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T11:40"}
+{"run_id": "E-0059-p4-settle-rel1", "event": "submitted", "pid": 3876813}
+{"run_id": "E-0059-p4-part4-ours", "status": "done", "rc": 0, "start": 1797644498, "end": 1797645600}
+{"run_id": "E-0059-p4-w5", "status": "done", "rc": 0, "start": 1797644740, "end": 1797645612}
+{"run_id": "E-0059-p4-part4-rival-b", "where": "gs09 container", "gpus": 0, "gpu_ids": "", "gpu_type": "RTX3090", "log": "/login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0059/results/probes/p4/E-0059-p4-part4-rival-b.log", "cmd": "bash /SSD/dl_imp_vla/work/E-0059/p4_part4.sh rival 9945 281 100", "code_rev": "31a1617d+p4", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T11:45"}
+{"run_id": "E-0059-p4-part4-rival-b", "event": "submitted", "pid": 3899379}
+{"run_id": "E-0059-p4-part4-rival-c", "where": "gs09 container", "gpus": 0, "gpu_ids": "", "gpu_type": "RTX3090", "log": "/login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0059/results/probes/p4/E-0059-p4-part4-rival-c.log", "cmd": "bash /SSD/dl_imp_vla/work/E-0059/p4_part4.sh rival 9946 300", "code_rev": "31a1617d+p4", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T11:45"}
+{"run_id": "E-0059-p4-part4-rival-c", "event": "submitted", "pid": 3899415}
+{"run_id": "E-0059-p4-part4-rival", "status": "failed", "rc": 143, "start": 1797644498, "end": 1797645717}
+{"run_id": "E-0059-p4-w4", "status": "done", "rc": 0, "start": 1797644740, "end": 1797645800}
+{"run_id": "E-0059-p4-w6", "status": "done", "rc": 0, "start": 1797644740, "end": 1797645929}
+{"run_id": "E-0059-p4-w0", "status": "done", "rc": 0, "start": 1797644739, "end": 1797646041}
+{"run_id": "E-0059-p4-settle-rel1", "status": "done", "rc": 0, "start": 1797645096, "end": 1797646121}
+{"run_id": "E-0059-p4-settle-rel0", "status": "done", "rc": 0, "start": 1797645095, "end": 1797646134}
+{"run_id": "E-0059-p4-w3", "status": "done", "rc": 0, "start": 1797644739, "end": 1797646150}
+{"run_id": "E-0059-p4-w7", "status": "done", "rc": 0, "start": 1797644740, "end": 1797646152}

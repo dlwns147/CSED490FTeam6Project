@@ -1,0 +1,12 @@
+p1_tv_432_a tv 432 none 1
+p1_tv_432_b tv 432 rel 1
+p1_ours_432_a ours 432 none 1
+p1_ours_432_b ours 432 rel 1
+p1_tv_2003_a tv 2003 none 1
+p1_tv_2003_b tv 2003 rel 1
+p1_ours_2003_a ours 2003 none 1
+p1_ours_2003_b ours 2003 rel 1
+ct_tv_1072 tv 1072 same 1
+ct_ours_1072 ours 1072 same 1
+ct_tv_2282 tv 2282 same 1
+ct_ours_2282 ours 2282 same 1

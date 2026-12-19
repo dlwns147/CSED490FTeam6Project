@@ -1,0 +1,14 @@
+p1_tv_1172_a tv 1172 none 1
+p1_tv_1172_b tv 1172 rel 1
+p1_ours_1172_a ours 1172 none 1
+p1_ours_1172_b ours 1172 rel 1
+p1_tv_2029_a tv 2029 none 1
+p1_tv_2029_b tv 2029 rel 1
+p1_ours_2029_a ours 2029 none 1
+p1_ours_2029_b ours 2029 rel 1
+ct_tv_2103 tv 2103 same 1
+ct_ours_2103 ours 2103 same 1
+p5_tv_15_draw tv 15 none 0
+p5_tv_15_nodraw tv 15 none 1
+p5_ours_15_draw ours 15 none 0
+p5_ours_15_nodraw ours 15 none 1

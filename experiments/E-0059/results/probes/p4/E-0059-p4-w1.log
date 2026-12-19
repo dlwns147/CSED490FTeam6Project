@@ -1,0 +1,8 @@
+START 1797644739 gsai-login-2 GPUS=1
+START 1797644739 46b9340cfd1f GPU=1 WID=E-0059-p4-w1
+known-answer: cuda graph vs ref.npz max abs 3.2186508178710938e-06
+ITEM p1_tv_185_a rc=0 1797644884 load=70.49
+ITEM p1_tv_185_b rc=0 1797644967 load=52.48
+ITEM p1_ours_185_a rc=0 1797645064 load=39.03
+ITEM p1_ours_185_b rc=0 1797645159 load=42.24
+ITEM p1_tv_1549_a rc=0 1797645939 load=33.25

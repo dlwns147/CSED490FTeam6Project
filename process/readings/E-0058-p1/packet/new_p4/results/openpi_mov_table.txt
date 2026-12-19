@@ -1,0 +1,34 @@
+== OPENPI_A: cell class | ok (success within the run) t_ok(s) | E-0043 recorded success_60s, episode_s | n decisions, median dec delay steps
+  t2 i27 shifted: ok=True t_ok=9.9s t_lift=53 | ref None, None | decisions 39
+  t2 i10 unshifted: ok=True t_ok=9.3s t_lift=49 | ref None, None | decisions 37
+  t2 i11 unshifted: ok=True t_ok=8.55s t_lift=65 | ref None, None | decisions 34
+  t8 i4 shifted: ok=True t_ok=17.95s t_lift=55 | ref None, None | decisions 71
+  t8 i47 shifted: ok=False t_ok=Nones t_lift=55 | ref None, None | decisions 240
+  t8 i10 unshifted: ok=True t_ok=29.5s t_lift=59 | ref None, None | decisions 118
+  t6 i10 control: ok=True t_ok=24.6s t_lift=63 | ref None, None | decisions 98
+  t6 i11 control: ok=True t_ok=14.65s t_lift=68 | ref None, None | decisions 58
+  t9 i10 control: ok=True t_ok=8.9s t_lift=43 | ref None, None | decisions 35
+  t9 i11 control: ok=True t_ok=16.05s t_lift=45 | ref None, None | decisions 64
+== OPENPI_B: cell class | ok (success within the run) t_ok(s) | E-0043 recorded success_60s, episode_s | n decisions, median dec delay steps
+  t2 i27 shifted: ok=True t_ok=13.05s t_lift=53 | ref None, None | decisions 52
+  t2 i10 unshifted: ok=True t_ok=9.35s t_lift=49 | ref None, None | decisions 37
+  t2 i11 unshifted: ok=True t_ok=8.7s t_lift=65 | ref None, None | decisions 34
+  t8 i4 shifted: ok=True t_ok=10.2s t_lift=52 | ref None, None | decisions 40
+  t8 i47 shifted: ok=True t_ok=22.15s t_lift=55 | ref None, None | decisions 88
+  t8 i10 unshifted: ok=True t_ok=22.2s t_lift=59 | ref None, None | decisions 88
+  t6 i10 control: ok=True t_ok=13.1s t_lift=63 | ref None, None | decisions 52
+  t6 i11 control: ok=True t_ok=17.95s t_lift=68 | ref None, None | decisions 71
+  t9 i10 control: ok=True t_ok=9.0s t_lift=42 | ref None, None | decisions 36
+  t9 i11 control: ok=True t_ok=15.9s t_lift=45 | ref None, None | decisions 63
+== two server starts (A, B): same outcome | decisions | first decision whose chunk differs (chunk crc over bytes; GPU kernels may differ in the last bit) | t_ok A, B
+  t2 i27 shifted: True / True | 39 / 52 | first differing decision 0 | 198, 261
+  t2 i10 unshifted: True / True | 37 / 37 | first differing decision 0 | 186, 187
+  t2 i11 unshifted: True / True | 34 / 34 | first differing decision 0 | 171, 174
+  t8 i4 shifted: True / True | 71 / 40 | first differing decision 0 | 359, 204
+  t8 i47 shifted: False / True | 240 / 88 | first differing decision 0 | None, 443
+  t8 i10 unshifted: True / True | 118 / 88 | first differing decision 0 | 590, 444
+  t6 i10 control: True / True | 98 / 52 | first differing decision 0 | 492, 262
+  t6 i11 control: True / True | 58 / 71 | first differing decision 0 | 293, 359
+  t9 i10 control: True / True | 35 / 36 | first differing decision 0 | 178, 180
+  t9 i11 control: True / True | 64 / 63 | first differing decision 0 | 321, 318
+  same outcome in 9 of 10

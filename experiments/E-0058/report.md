@@ -1,4 +1,12 @@
-status: running        # probe call p3 ended 'probed' with E-0058-p3-a3 (strict OSMesa arms of A.3) still running on gs09 GPUs 4-7 (eta 10:40 local); full text: results/probes/p3.md (finishes p2); p2: results/probes/p2.md; p1: results/probes/p1.md
+status: probed        # probe call p4 ended 'probed'; E-0058-p3-a3 (two F3 task-8 processes) still running; full text: results/probes/p4.md
+
+
+# Probe p4 (exec_p4, 2026-12-19) — status: probed; Part 4 not run
+- **Answer (plan 1219-1023-D2 S1): replan.** Unresolved: official openpi pi0.5 does not repeat across server starts (first chunk differs in all 10 cells, outcome same in 9 of 10, up to 4e-3 per chunk between processes) and its timing (median 156.7 ms = 4 steps of 50 ms, p95 165.3 ms) was taken at host load 41 (not quiet; GPU idle). Part 4 not run (precondition), board untouched.
+- **Part 1 adapters pass:** pictures bit-equal, state 5e-7, chunks equal to 8e-7 (released) and 6e-7 (BC, against the whole turbo_bcall.pth) when the reference's DINOv3 runs in fp32; against the evaluator's own "fp32" (DINOv3 in bf16 autocast) the gap is 4.2e-3 / 8.5e-3 normalised, a precision definition, not an adapter fault. BC's stored text features equal turbo_bcall.pth's own text encoder (9e-5); the served model alone has the released one (differs 0.25), unused. Ten cells at rest: evaluator and runner agree 20 of 20 (8 of 10 each; both shifted task-8 cells fail on both paths).
+- **Part 2 scene passes:** runner poses at the first control step = our settled poses (0.009 cm); inits passing the 1 cm rule: task 2 48/50 (not 18, 27), task 6 50/50, task 8 45/50 (not 3, 4, 33, 46, 47), task 9 50/50. Moving, ten cells, three Pi arms: shifted cells 5 of 9 successes (OURS 2, TV released 1, TV BC 2) against 9 of 9 on the unshifted cells of tasks 2 and 8; controls reproduce E-0043's recorded outcomes 24 of 24. Scripted gates on tasks 2, 6, 8, 9: g1 80/80, g2 pass (max 3.79 mm), g3c gate true.
+- **Pending p3 arms:** F2 (3.3.7, OSMesa) 30/30; F3 (torch 2.7.1, OSMesa) 26/29, one unit still running.
+
 
 # Probe p3 (exec_p3, 2026-12-19) — status: probed (A, B, C, D1 question); D not done; one registered run still going
 - **Frozen release run: 197 of 200** (line 179; failed: task 9 inits 0, 16, 18). Against our stack (176): +24 / -3; task 5 20/20 (ours 2/20).
@@ -62,6 +70,9 @@ none yet.
 - A faithful reference environment (MuJoCo 2.3.7 + Python 3.9 + torch 2.3.1 + OSMesa) to settle the TurboVLA task-5 question and to re-state TurboVLA's moving-panel numbers.
 - A stageB dry run (Pi policy + pi0.5 GPU server + TurboVLA on one environment clock) before S3/S4.
 - pi0.5 servers need a fresh compile cache per start to repeat; the cause of variant B in the shared cache is not established.
+
+## Calls (p4)
+- 2026-12-19 · exec_p4 · adapters (harness code/harness/p4h.py v1), ten cells at rest on two paths, poses inside the moving runner (code/rt_eval_e58p4.py), moving ten cells with three Pi arms, scripted gates, official openpi install + server + timing + two starts; files written: code/harness/*, code/p4_*.sh, p4_*.py, serve_openpi58.py, rt_eval_e58p4.py, results/probes/p4.md, results/probes/p4_data/*, jobs.jsonl, report.md; gs09 work/E-0058/{p4, openpi_venv, openpi_data}; no file outside experiments/E-0058; nothing committed.
 
 ## Calls (p3)
 - 2026-12-19 · exec_p3 · finished p2's parts A.3, B, C and the D1 question, ran the frozen read-out; files written: code/p3_*.sh, p3_*.py, p2_settle2.py; results/probes/p3.md, results/probes/p3_data/*, results/probes/p2.md (PENDING pointers only), jobs.jsonl, report.md; gs09 work/E-0058/{ov, ovo, ovp, c41, pose, p2b/*, rel/p3_*}. No file of another experiment changed.

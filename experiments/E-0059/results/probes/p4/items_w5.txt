@@ -1,0 +1,12 @@
+p1_tv_797_a tv 797 none 1
+p1_tv_797_b tv 797 rel 1
+p1_ours_797_a ours 797 none 1
+p1_ours_797_b ours 797 rel 1
+p1_tv_2023_a tv 2023 none 1
+p1_tv_2023_b tv 2023 rel 1
+p1_ours_2023_a ours 2023 none 1
+p1_ours_2023_b ours 2023 rel 1
+ct_tv_2169 tv 2169 same 1
+ct_ours_2169 ours 2169 same 1
+ct_tv_367 tv 367 same 1
+ct_ours_367 ours 367 same 1

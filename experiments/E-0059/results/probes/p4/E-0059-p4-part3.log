@@ -1,0 +1,130 @@
+START 1797644602 gsai-login-2 GPUS=
+{
+ "board_keys": [
+  "sd",
+  "Is",
+  "smean",
+  "sstd",
+  "amin",
+  "amax",
+  "T",
+  "names",
+  "src"
+ ],
+ "host_keys": [
+  "state_dim",
+  "role_state",
+  "camframe",
+  "lookat",
+  "stage",
+  "sd",
+  "Is",
+  "smean",
+  "sstd",
+  "amin",
+  "amax",
+  "feat",
+  "suite",
+  "grid",
+  "H",
+  "w",
+  "blocks",
+  "tsa",
+  "t2"
+ ],
+ "board_src": "t2_ours_para_t.pt + 210 benchmark instructions",
+ "sd_keys_board": 51,
+ "sd_keys_host": 51,
+ "sd_keys_only_board": [],
+ "sd_keys_only_host": [],
+ "sd_max_abs_diff": 0.0,
+ "sd_n_tensors_compared": 51,
+ "sd_n_nonzero_diff": 0,
+ "sd_worst": [
+  [
+   "out.1.bias",
+   0.0
+  ],
+  [
+   "c.2.bias",
+   0.0
+  ],
+  [
+   "v.weight",
+   0.0
+  ],
+  [
+   "c.0.bias",
+   0.0
+  ],
+  [
+   "b.0.n.weight",
+   0.0
+  ]
+ ],
+ "sd_dtypes": [
+  "torch.float32"
+ ],
+ "sd_numel": 12077170,
+ "const_Is": 0.0,
+ "const_smean": 0.0,
+ "const_sstd": 0.0,
+ "const_amin": 0.0,
+ "const_amax": 0.0,
+ "host_other": {
+  "state_dim": 8,
+  "role_state": 0,
+  "camframe": 0,
+  "lookat": null,
+  "stage": 0,
+  "Is": 3.246467351913452,
+  "feat": "x4dn3",
+  "suite": "spatial",
+  "grid": 7,
+  "H": 16,
+  "w": 1024,
+  "blocks": 4,
+  "tsa": 0,
+  "t2": "dict"
+ },
+ "T_shape": [
+  250,
+  1024
+ ],
+ "n_names": 250,
+ "T_recomputed_vs_board_max_all": 0.0,
+ "T_recomputed_vs_board_max_first20": 0.0,
+ "T_row_norm_board_min_max": [
+  0.9999997019767761,
+  1.0000003576278687
+ ],
+ "n_new_strings": 280,
+ "new_strings_already_in_board_names": 1,
+ "known20_equal_after_extension_max_abs": 0.0,
+ "known20_same_in_batch_with_new": 0.0,
+ "new_rows_batch_vs_alone_max": 0.0,
+ "new_rows_norm_min_max": [
+  0.9999996423721313,
+  1.000000238418579
+ ],
+ "new_vs_old_nearest_cos_max": 0.9999997615814209,
+ "new_vs_new_offdiag_cos_max": 0.9995744228363037,
+ "extended_table_rows": 530,
+ "extended_table_file": "text_ours_extended.npz",
+ "tsa_board": 0,
+ "tsa_host": 0,
+ "outputs_steps4": {
+  "max": 3.814697265625e-06,
+  "mean": 1.6301870346069337e-06,
+  "max_tablerow": 3.814697265625e-06,
+  "scale_mean_abs": 1.0433524787425994
+ },
+ "outputs_steps8": {
+  "max": 3.814697265625e-06,
+  "mean": 1.341104507446289e-06,
+  "max_tablerow": 3.814697265625e-06,
+  "scale_mean_abs": 1.0023773849010467
+ },
+ "inputs": "rn50sp_test_ref.npy[0:80] (4 maps per input), q_pi9_bc/ref.npz states, names[0:20] of the board table; the Pi path = rt_gate/pi_policy_server.py NumPy head run on the host in fp32; the Hailo encoder (int8 on the chip) is not in this comparison"
+}
+EXIT 0 1797644711

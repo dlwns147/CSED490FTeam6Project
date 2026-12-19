@@ -1,0 +1,450 @@
+{
+ "board_keys": [
+  "sd",
+  "Is",
+  "smean",
+  "sstd",
+  "amin",
+  "amax",
+  "T",
+  "names",
+  "src"
+ ],
+ "host_keys": [
+  "state_dim",
+  "role_state",
+  "camframe",
+  "lookat",
+  "stage",
+  "sd",
+  "Is",
+  "smean",
+  "sstd",
+  "amin",
+  "amax",
+  "feat",
+  "suite",
+  "grid",
+  "H",
+  "w",
+  "blocks",
+  "tsa",
+  "t2"
+ ],
+ "board_src": "t2_ours_para_t.pt + 210 benchmark instructions",
+ "sd_keys_board": 51,
+ "sd_keys_host": 51,
+ "sd_keys_only_board": [],
+ "sd_keys_only_host": [],
+ "sd_max_abs_diff": 0.0,
+ "sd_n_tensors_compared": 51,
+ "sd_n_nonzero_diff": 0,
+ "sd_worst": [
+  [
+   "out.1.bias",
+   0.0
+  ],
+  [
+   "c.2.bias",
+   0.0
+  ],
+  [
+   "v.weight",
+   0.0
+  ],
+  [
+   "c.0.bias",
+   0.0
+  ],
+  [
+   "b.0.n.weight",
+   0.0
+  ]
+ ],
+ "sd_dtypes": [
+  "torch.float32"
+ ],
+ "sd_numel": 12077170,
+ "const_Is": 0.0,
+ "const_smean": 0.0,
+ "const_sstd": 0.0,
+ "const_amin": 0.0,
+ "const_amax": 0.0,
+ "host_other": {
+  "state_dim": 8,
+  "role_state": 0,
+  "camframe": 0,
+  "lookat": null,
+  "stage": 0,
+  "Is": 3.246467351913452,
+  "feat": "x4dn3",
+  "suite": "spatial",
+  "grid": 7,
+  "H": 16,
+  "w": 1024,
+  "blocks": 4,
+  "tsa": 0,
+  "t2": "dict"
+ },
+ "T_shape": [
+  250,
+  1024
+ ],
+ "n_names": 250,
+ "T_recomputed_vs_board_max_all": 0.0,
+ "T_recomputed_vs_board_max_first20": 0.0,
+ "T_row_norm_board_min_max": [
+  0.9999997019767761,
+  1.0000003576278687
+ ],
+ "n_new_strings": 280,
+ "new_strings_already_in_board_names": 1,
+ "known20_equal_after_extension_max_abs": 0.0,
+ "known20_same_in_batch_with_new": 0.0,
+ "new_rows_batch_vs_alone_max": 0.0,
+ "new_rows_norm_min_max": [
+  0.9999996423721313,
+  1.000000238418579
+ ],
+ "new_vs_old_nearest_cos_max": 0.9999997615814209,
+ "new_vs_new_offdiag_cos_max": 0.9995744228363037,
+ "extended_table_rows": 530,
+ "extended_table_file": "text_ours_extended.npz",
+ "tsa_board": 0,
+ "tsa_host": 0,
+ "outputs_steps4": {
+  "max": 3.814697265625e-06,
+  "mean": 1.6301870346069337e-06,
+  "max_tablerow": 3.814697265625e-06,
+  "scale_mean_abs": 1.0433524787425994
+ },
+ "outputs_steps8": {
+  "max": 3.814697265625e-06,
+  "mean": 1.341104507446289e-06,
+  "max_tablerow": 3.814697265625e-06,
+  "scale_mean_abs": 1.0023773849010467
+ },
+ "output_rows": [
+  {
+   "steps": 4,
+   "input": 0,
+   "name": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+   "pi_vs_host_max": 1.9073486328125e-06,
+   "pi_vs_host_tablerow_max": 1.9073486328125e-06,
+   "out_scale": 0.9411358833312988
+  },
+  {
+   "steps": 4,
+   "input": 1,
+   "name": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+   "pi_vs_host_max": 9.5367431640625e-07,
+   "pi_vs_host_tablerow_max": 9.5367431640625e-07,
+   "out_scale": 1.1155859231948853
+  },
+  {
+   "steps": 4,
+   "input": 2,
+   "name": "put the yellow and white mug in the microwave and close it",
+   "pi_vs_host_max": 6.556510925292969e-07,
+   "pi_vs_host_tablerow_max": 6.556510925292969e-07,
+   "out_scale": 0.8162078261375427
+  },
+  {
+   "steps": 4,
+   "input": 3,
+   "name": "turn on the stove and put the moka pot on it",
+   "pi_vs_host_max": 1.9073486328125e-06,
+   "pi_vs_host_tablerow_max": 1.9073486328125e-06,
+   "out_scale": 1.2551501989364624
+  },
+  {
+   "steps": 4,
+   "input": 4,
+   "name": "put both the alphabet soup and the cream cheese box in the basket",
+   "pi_vs_host_max": 1.430511474609375e-06,
+   "pi_vs_host_tablerow_max": 1.430511474609375e-06,
+   "out_scale": 0.9812389016151428
+  },
+  {
+   "steps": 4,
+   "input": 5,
+   "name": "put both the alphabet soup and the tomato sauce in the basket",
+   "pi_vs_host_max": 1.9073486328125e-06,
+   "pi_vs_host_tablerow_max": 1.9073486328125e-06,
+   "out_scale": 1.0244492292404175
+  },
+  {
+   "steps": 4,
+   "input": 6,
+   "name": "put both moka pots on the stove",
+   "pi_vs_host_max": 1.430511474609375e-06,
+   "pi_vs_host_tablerow_max": 1.430511474609375e-06,
+   "out_scale": 0.8273296356201172
+  },
+  {
+   "steps": 4,
+   "input": 7,
+   "name": "put both the cream cheese box and the butter in the basket",
+   "pi_vs_host_max": 3.814697265625e-06,
+   "pi_vs_host_tablerow_max": 3.814697265625e-06,
+   "out_scale": 1.1384646892547607
+  },
+  {
+   "steps": 4,
+   "input": 8,
+   "name": "put the black bowl in the bottom drawer of the cabinet and close it",
+   "pi_vs_host_max": 1.430511474609375e-06,
+   "pi_vs_host_tablerow_max": 1.430511474609375e-06,
+   "out_scale": 1.018711805343628
+  },
+  {
+   "steps": 4,
+   "input": 9,
+   "name": "pick up the book and place it in the back compartment of the caddy",
+   "pi_vs_host_max": 1.430511474609375e-06,
+   "pi_vs_host_tablerow_max": 1.430511474609375e-06,
+   "out_scale": 0.878329336643219
+  },
+  {
+   "steps": 4,
+   "input": 10,
+   "name": "put the bowl on the plate",
+   "pi_vs_host_max": 1.9073486328125e-06,
+   "pi_vs_host_tablerow_max": 1.9073486328125e-06,
+   "out_scale": 1.1107064485549927
+  },
+  {
+   "steps": 4,
+   "input": 11,
+   "name": "put the wine bottle on the rack",
+   "pi_vs_host_max": 9.5367431640625e-07,
+   "pi_vs_host_tablerow_max": 9.5367431640625e-07,
+   "out_scale": 0.9532601237297058
+  },
+  {
+   "steps": 4,
+   "input": 12,
+   "name": "open the top drawer and put the bowl inside",
+   "pi_vs_host_max": 9.5367431640625e-07,
+   "pi_vs_host_tablerow_max": 9.5367431640625e-07,
+   "out_scale": 1.1486445665359497
+  },
+  {
+   "steps": 4,
+   "input": 13,
+   "name": "put the cream cheese in the bowl",
+   "pi_vs_host_max": 1.9073486328125e-06,
+   "pi_vs_host_tablerow_max": 1.9073486328125e-06,
+   "out_scale": 1.2228753566741943
+  },
+  {
+   "steps": 4,
+   "input": 14,
+   "name": "put the wine bottle on top of the cabinet",
+   "pi_vs_host_max": 2.86102294921875e-06,
+   "pi_vs_host_tablerow_max": 2.86102294921875e-06,
+   "out_scale": 1.1462838649749756
+  },
+  {
+   "steps": 4,
+   "input": 15,
+   "name": "push the plate to the front of the stove",
+   "pi_vs_host_max": 9.5367431640625e-07,
+   "pi_vs_host_tablerow_max": 9.5367431640625e-07,
+   "out_scale": 1.0847865343093872
+  },
+  {
+   "steps": 4,
+   "input": 16,
+   "name": "turn on the stove",
+   "pi_vs_host_max": 9.5367431640625e-07,
+   "pi_vs_host_tablerow_max": 9.5367431640625e-07,
+   "out_scale": 0.9588196873664856
+  },
+  {
+   "steps": 4,
+   "input": 17,
+   "name": "put the bowl on the stove",
+   "pi_vs_host_max": 9.5367431640625e-07,
+   "pi_vs_host_tablerow_max": 9.5367431640625e-07,
+   "out_scale": 0.9986411929130554
+  },
+  {
+   "steps": 4,
+   "input": 18,
+   "name": "put the bowl on top of the cabinet",
+   "pi_vs_host_max": 2.86102294921875e-06,
+   "pi_vs_host_tablerow_max": 2.86102294921875e-06,
+   "out_scale": 1.1549574136734009
+  },
+  {
+   "steps": 4,
+   "input": 19,
+   "name": "open the middle drawer of the cabinet",
+   "pi_vs_host_max": 1.430511474609375e-06,
+   "pi_vs_host_tablerow_max": 1.430511474609375e-06,
+   "out_scale": 1.0914709568023682
+  },
+  {
+   "steps": 8,
+   "input": 0,
+   "name": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+   "pi_vs_host_max": 2.86102294921875e-06,
+   "pi_vs_host_tablerow_max": 2.86102294921875e-06,
+   "out_scale": 1.0368086099624634
+  },
+  {
+   "steps": 8,
+   "input": 1,
+   "name": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+   "pi_vs_host_max": 9.5367431640625e-07,
+   "pi_vs_host_tablerow_max": 9.5367431640625e-07,
+   "out_scale": 0.9404245018959045
+  },
+  {
+   "steps": 8,
+   "input": 2,
+   "name": "put the yellow and white mug in the microwave and close it",
+   "pi_vs_host_max": 7.152557373046875e-07,
+   "pi_vs_host_tablerow_max": 7.152557373046875e-07,
+   "out_scale": 0.693503201007843
+  },
+  {
+   "steps": 8,
+   "input": 3,
+   "name": "turn on the stove and put the moka pot on it",
+   "pi_vs_host_max": 1.9073486328125e-06,
+   "pi_vs_host_tablerow_max": 1.9073486328125e-06,
+   "out_scale": 1.1969168186187744
+  },
+  {
+   "steps": 8,
+   "input": 4,
+   "name": "put both the alphabet soup and the cream cheese box in the basket",
+   "pi_vs_host_max": 9.5367431640625e-07,
+   "pi_vs_host_tablerow_max": 9.5367431640625e-07,
+   "out_scale": 1.0045220851898193
+  },
+  {
+   "steps": 8,
+   "input": 5,
+   "name": "put both the alphabet soup and the tomato sauce in the basket",
+   "pi_vs_host_max": 9.5367431640625e-07,
+   "pi_vs_host_tablerow_max": 9.5367431640625e-07,
+   "out_scale": 1.0049909353256226
+  },
+  {
+   "steps": 8,
+   "input": 6,
+   "name": "put both moka pots on the stove",
+   "pi_vs_host_max": 7.152557373046875e-07,
+   "pi_vs_host_tablerow_max": 7.152557373046875e-07,
+   "out_scale": 0.8957566022872925
+  },
+  {
+   "steps": 8,
+   "input": 7,
+   "name": "put both the cream cheese box and the butter in the basket",
+   "pi_vs_host_max": 1.9073486328125e-06,
+   "pi_vs_host_tablerow_max": 1.9073486328125e-06,
+   "out_scale": 1.2766742706298828
+  },
+  {
+   "steps": 8,
+   "input": 8,
+   "name": "put the black bowl in the bottom drawer of the cabinet and close it",
+   "pi_vs_host_max": 9.5367431640625e-07,
+   "pi_vs_host_tablerow_max": 9.5367431640625e-07,
+   "out_scale": 0.8848616480827332
+  },
+  {
+   "steps": 8,
+   "input": 9,
+   "name": "pick up the book and place it in the back compartment of the caddy",
+   "pi_vs_host_max": 9.5367431640625e-07,
+   "pi_vs_host_tablerow_max": 9.5367431640625e-07,
+   "out_scale": 0.9046496152877808
+  },
+  {
+   "steps": 8,
+   "input": 10,
+   "name": "put the bowl on the plate",
+   "pi_vs_host_max": 9.5367431640625e-07,
+   "pi_vs_host_tablerow_max": 9.5367431640625e-07,
+   "out_scale": 1.1513384580612183
+  },
+  {
+   "steps": 8,
+   "input": 11,
+   "name": "put the wine bottle on the rack",
+   "pi_vs_host_max": 5.960464477539062e-07,
+   "pi_vs_host_tablerow_max": 5.960464477539062e-07,
+   "out_scale": 0.9303349852561951
+  },
+  {
+   "steps": 8,
+   "input": 12,
+   "name": "open the top drawer and put the bowl inside",
+   "pi_vs_host_max": 1.9073486328125e-06,
+   "pi_vs_host_tablerow_max": 1.9073486328125e-06,
+   "out_scale": 1.112910270690918
+  },
+  {
+   "steps": 8,
+   "input": 13,
+   "name": "put the cream cheese in the bowl",
+   "pi_vs_host_max": 9.5367431640625e-07,
+   "pi_vs_host_tablerow_max": 9.5367431640625e-07,
+   "out_scale": 1.1305724382400513
+  },
+  {
+   "steps": 8,
+   "input": 14,
+   "name": "put the wine bottle on top of the cabinet",
+   "pi_vs_host_max": 1.9073486328125e-06,
+   "pi_vs_host_tablerow_max": 1.9073486328125e-06,
+   "out_scale": 0.9306777119636536
+  },
+  {
+   "steps": 8,
+   "input": 15,
+   "name": "push the plate to the front of the stove",
+   "pi_vs_host_max": 3.814697265625e-06,
+   "pi_vs_host_tablerow_max": 3.814697265625e-06,
+   "out_scale": 1.0050657987594604
+  },
+  {
+   "steps": 8,
+   "input": 16,
+   "name": "turn on the stove",
+   "pi_vs_host_max": 9.5367431640625e-07,
+   "pi_vs_host_tablerow_max": 9.5367431640625e-07,
+   "out_scale": 0.8080741167068481
+  },
+  {
+   "steps": 8,
+   "input": 17,
+   "name": "put the bowl on the stove",
+   "pi_vs_host_max": 9.5367431640625e-07,
+   "pi_vs_host_tablerow_max": 9.5367431640625e-07,
+   "out_scale": 0.9805245995521545
+  },
+  {
+   "steps": 8,
+   "input": 18,
+   "name": "put the bowl on top of the cabinet",
+   "pi_vs_host_max": 9.5367431640625e-07,
+   "pi_vs_host_tablerow_max": 9.5367431640625e-07,
+   "out_scale": 1.1230772733688354
+  },
+  {
+   "steps": 8,
+   "input": 19,
+   "name": "open the middle drawer of the cabinet",
+   "pi_vs_host_max": 9.5367431640625e-07,
+   "pi_vs_host_tablerow_max": 9.5367431640625e-07,
+   "out_scale": 1.0358637571334839
+  }
+ ],
+ "inputs": "rn50sp_test_ref.npy[0:80] (4 maps per input), q_pi9_bc/ref.npz states, names[0:20] of the board table; the Pi path = rt_gate/pi_policy_server.py NumPy head run on the host in fp32; the Hailo encoder (int8 on the chip) is not in this comparison"
+}

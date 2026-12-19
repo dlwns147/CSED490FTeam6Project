@@ -1,0 +1,21 @@
+START 1797644740 gsai-login-2 GPUS=2
+mux_client_request_session: session request failed: Session open refused by peer
+ControlSocket /login2-home/leesangjun/.ssh/cm/bb12a205d6cd132e939655bfeb15becd6eaff6de already exists, disabling multiplexing
+START 1797644741 46b9340cfd1f GPU=2 WID=E-0059-p4-w6
+known-answer: cuda graph vs ref.npz max abs 3.2186508178710938e-06
+ITEM p1_tv_1172_a rc=0 1797644853 load=77.99
+ITEM p1_tv_1172_b rc=0 1797644922 load=57.39
+ITEM p1_ours_1172_a rc=0 1797644985 load=52.45
+ITEM p1_ours_1172_b rc=0 1797645050 load=39.32
+ITEM p1_tv_2029_a rc=0 1797645110 load=44.68
+ITEM p1_tv_2029_b rc=0 1797645174 load=42.34
+ITEM p1_ours_2029_a rc=0 1797645237 load=43.29
+ITEM p1_ours_2029_b rc=0 1797645301 load=54.88
+ITEM ct_tv_2103 rc=0 1797645367 load=48.61
+ITEM ct_ours_2103 rc=0 1797645433 load=41.16
+ITEM p5_tv_15_draw rc=0 1797645723 load=36.37
+ITEM p5_tv_15_nodraw rc=0 1797645795 load=34.09
+ITEM p5_ours_15_draw rc=0 1797645872 load=32.45
+ITEM p5_ours_15_nodraw rc=0 1797645929 load=33.77
+EXIT 0 1797645929
+EXIT 0 1797645929

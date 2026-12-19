@@ -1,0 +1,48 @@
+{
+ "g1": {
+  "drop": {
+   "n": 48,
+   "ok": 48,
+   "stay": 48,
+   "launch": 0,
+   "pen_over2": 0,
+   "check_ok": 48,
+   "max": {
+    "vmax": 0.3318,
+    "pen_mm": 0.47,
+    "drift_mm": 0.76,
+    "vrel_step": 0.0053
+   },
+   "nrev_total": 798,
+   "min_path_m": 0.765
+  },
+  "hand": {
+   "n": 32,
+   "ok": 32,
+   "stay": 32,
+   "launch": 0,
+   "pen_over2": 0,
+   "check_ok": 32,
+   "max": {
+    "vmax": 0.4621,
+    "pen_mm": 0.63,
+    "drift_mm": 0.78,
+    "vrel_step": 0.0024
+   },
+   "nrev_total": 947,
+   "min_path_m": 0.872
+  }
+ },
+ "g1_pooled": "80/80",
+ "g1_pass": true,
+ "g2": {
+  "drop": {
+   "free": {
+----
+{'n': 147, 'scenes': 32, 'near': 71, 'by_source': {'scripted:near_drop': 32, 'scripted:near_hand': 35, 'scripted:gate_drop': 48, 'scripted:gate_hand': 32}, 'artefacts_left_out': 0, 'W_chosen_on_A': 2, 'confirmed_on_B': True, 'gate': True, 'episode_passes': {'W2': {'n': 0, 'fell_within_10s': []}, 'W3': {'n': 0, 'fell_within_10s': []}, 'W4': {'n': 0, 'fell_within_10s': []}}, 'fall_time_s': [0.45, 0.55, 1.0, 1.45, 2.05, 2.35, 2.4, 2.75]}
+A 2 {'all': {'n': 74, 'agree': 73, 'pct': 98.6, 'accepted': 71, 'stable': 70, 'falls_among_accepted': 1, 'rejected_but_stable': 0, 'false_accept': ['near_drop_free_t9_i37_k0#0'], 'false_reject': []}, 'near': {'n': 34, 'agree': 33, 'pct': 97.1, 'accepted': 31, 'stable': 30, 'falls_among_accepted': 1, 'rejected_but_stable': 0}, 'hard': {'n': 74, 'agree': 73, 'pct': 98.6, 'accepted': 71, 'stable': 70, 'falls_among_accepted': 1, 'rejected_but_stable': 0}, 'policy': {'n': 0, 'agree': 0, 'pct': 0.0, 'accepted': 0, 'stable': 0, 'falls_among_accepted': 0, 'rejected_but_stable': 0}}
+A 3 {'all': {'n': 74, 'agree': 74, 'pct': 100.0, 'accepted': 70, 'stable': 70, 'falls_among_accepted': 0, 'rejected_but_stable': 0, 'false_accept': [], 'false_reject': []}, 'near': {'n': 34, 'agree': 34, 'pct': 100.0, 'accepted': 30, 'stable': 30, 'falls_among_accepted': 0, 'rejected_but_stable': 0}, 'hard': {'n': 74, 'agree': 74, 'pct': 100.0, 'accepted': 70, 'stable': 70, 'falls_among_accepted': 0, 'rejected_but_stable': 0}, 'policy': {'n': 0, 'agree': 0, 'pct': 0.0, 'accepted': 0, 'stable': 0, 'falls_among_accepted': 0, 'rejected_but_stable': 0}}
+A 4 {'all': {'n': 74, 'agree': 74, 'pct': 100.0, 'accepted': 70, 'stable': 70, 'falls_among_accepted': 0, 'rejected_but_stable': 0, 'false_accept': [], 'false_reject': []}, 'near': {'n': 34, 'agree': 34, 'pct': 100.0, 'accepted': 30, 'stable': 30, 'falls_among_accepted': 0, 'rejected_but_stable': 0}, 'hard': {'n': 74, 'agree': 74, 'pct': 100.0, 'accepted': 70, 'stable': 70, 'falls_among_accepted': 0, 'rejected_but_stable': 0}, 'policy': {'n': 0, 'agree': 0, 'pct': 0.0, 'accepted': 0, 'stable': 0, 'falls_among_accepted': 0, 'rejected_but_stable': 0}}
+B 2 {'all': {'n': 73, 'agree': 73, 'pct': 100.0, 'accepted': 69, 'stable': 69, 'falls_among_accepted': 0, 'rejected_but_stable': 0, 'false_accept': [], 'false_reject': []}, 'near': {'n': 37, 'agree': 37, 'pct': 100.0, 'accepted': 33, 'stable': 33, 'falls_among_accepted': 0, 'rejected_but_stable': 0}, 'hard': {'n': 70, 'agree': 70, 'pct': 100.0, 'accepted': 69, 'stable': 69, 'falls_among_accepted': 0, 'rejected_but_stable': 0}, 'policy': {'n': 0, 'agree': 0, 'pct': 0.0, 'accepted': 0, 'stable': 0, 'falls_among_accepted': 0, 'rejected_but_stable': 0}}
+B 3 {'all': {'n': 73, 'agree': 73, 'pct': 100.0, 'accepted': 69, 'stable': 69, 'falls_among_accepted': 0, 'rejected_but_stable': 0, 'false_accept': [], 'false_reject': []}, 'near': {'n': 37, 'agree': 37, 'pct': 100.0, 'accepted': 33, 'stable': 33, 'falls_among_accepted': 0, 'rejected_but_stable': 0}, 'hard': {'n': 70, 'agree': 70, 'pct': 100.0, 'accepted': 69, 'stable': 69, 'falls_among_accepted': 0, 'rejected_but_stable': 0}, 'policy': {'n': 0, 'agree': 0, 'pct': 0.0, 'accepted': 0, 'stable': 0, 'falls_among_accepted': 0, 'rejected_but_stable': 0}}
+B 4 {'all': {'n': 73, 'agree': 73, 'pct': 100.0, 'accepted': 69, 'stable': 69, 'falls_among_accepted': 0, 'rejected_but_stable': 0, 'false_accept': [], 'false_reject': []}, 'near': {'n': 37, 'agree': 37, 'pct': 100.0, 'accepted': 33, 'stable': 33, 'falls_among_accepted': 0, 'rejected_but_stable': 0}, 'hard': {'n': 70, 'agree': 70, 'pct': 100.0, 'accepted': 69, 'stable': 69, 'falls_among_accepted': 0, 'rejected_but_stable': 0}, 'policy': {'n': 0, 'agree': 0, 'pct': 0.0, 'accepted': 0, 'stable': 0, 'falls_among_accepted': 0, 'rejected_but_stable': 0}}

@@ -1,0 +1,102 @@
+{
+ "g1": {
+  "drop": {
+   "n": 48,
+   "ok": 48,
+   "stay": 48,
+   "launch": 0,
+   "pen_over2": 0,
+   "check_ok": 48,
+   "max": {
+    "vmax": 0.3318,
+    "pen_mm": 0.47,
+    "drift_mm": 0.76,
+    "vrel_step": 0.0053
+   },
+   "nrev_total": 798,
+   "min_path_m": 0.765
+  },
+  "hand": {
+   "n": 32,
+   "ok": 32,
+   "stay": 32,
+   "launch": 0,
+   "pen_over2": 0,
+   "check_ok": 32,
+   "max": {
+    "vmax": 0.4621,
+    "pen_mm": 0.63,
+    "drift_mm": 0.78,
+    "vrel_step": 0.0024
+   },
+   "nrev_total": 947,
+   "min_path_m": 0.872
+  }
+ },
+ "g1_pooled": "80/80",
+ "g1_pass": true,
+ "g2": {
+  "drop": {
+   "free": {
+    "steps": 10773,
+    "over5": 0,
+    "max_mm": 0.23,
+    "fmax": 0.0
+   },
+   "hand_on_bowl": {
+    "steps": 0,
+    "over5": 0,
+    "max_mm": 0.0,
+    "fmax": 0.0
+   },
+   "hand_on_plate": {
+    "steps": 0,
+    "over5": 0,
+    "max_mm": 0.0,
+    "fmax": 0.0
+   }
+  },
+  "hand": {
+   "free": {
+    "steps": 9495,
+    "over5": 0,
+    "max_mm": 0.26,
+    "fmax": 0.0
+   },
+   "hand_on_bowl": {
+    "steps": 3142,
+    "over5": 0,
+    "max_mm": 0.26,
+    "fmax": 0.0
+   },
+   "hand_on_plate": {
+    "steps": 0,
+    "over5": 0,
+    "max_mm": 0.0,
+    "fmax": 0.0
+   }
+  },
+  "press": {
+   "free": {
+    "steps": 6814,
+    "over5": 0,
+    "max_mm": 1.38,
+    "fmax": 0.0
+   },
+   "hand_on_bowl": {
+    "steps": 1721,
+    "over5": 0,
+    "max_mm": 3.79,
+    "fmax": 0.0
+   },
+   "hand_on_plate": {
+    "steps": 317,
+    "over5": 0,
+    "max_mm": 2.83,
+    "fmax": 774.3
+   }
+  }
+ },
+ "g2_pass": true,
+ "failed": []
+}
