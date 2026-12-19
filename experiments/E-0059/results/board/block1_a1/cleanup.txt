@@ -1,0 +1,1 @@
+3069858 bash -c rm -rf ~/llm_cost/vla_rt_p8 ~/llm_cost/q_pi9_bc ~/llm_cost/npu_server_p8.log ~/llm_cost/pi_turbovla_server_p8.log; pgrep -fa "hailo-venv" || echo pi servers stopped

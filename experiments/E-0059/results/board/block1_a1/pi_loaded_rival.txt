@@ -1,0 +1,4 @@
+PID 3069216 ~/hailo-venv/bin/python pi_turbovla_server.py
+PID 3069270 bash -c for p in $(pgrep -f "hailo-venv/bin/python pi_turbovla_server"); do echo PID $p $(tr "\0" " " < /proc/$p/cmdline | sed "s#~/]*/#~/#g"); done; cd ~/llm_cost/q_pi9_bc; sha256sum turbovla_decision_text.onnx pi_turbovla_server.py
+7c55fc2678445bec4af17181e86bcc0d5c524123342132e795472ba495a06de2  turbovla_decision_text.onnx
+dadf101ae35d0ae12e912b65be65f1a6a8d3fa7a04a8348534340c9f64dbbd76  pi_turbovla_server.py

@@ -1,0 +1,18 @@
+slurmstepd-n28: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n28: error: Setting TMPDIR to /tmp
+host n28 gpus 0 start 2026-12-19T22:00:41+09:00
+FAST_pass.json
+FAST_pass.log
+FAST_rest.json
+FAST_rest.log
+SLOW_pass.json
+SLOW_pass.log
+SLOW_rest.json
+SLOW_rest.log
+VID_FAST_pass_e0.npz
+VID_FAST_rest_e0.npz
+VID_SLOW_pass_e0.npz
+VID_SLOW_rest_e0.npz
+EXIT 0 1797685298
+end 2026-12-19T22:01:38+09:00
+EXIT 0 1797685298

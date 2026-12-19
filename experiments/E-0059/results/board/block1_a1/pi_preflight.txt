@@ -1,0 +1,9 @@
+ 21:58:08 up 37 days,  1:44,  2 users,  load average: 0.00, 0.00, 0.00
+ls: cannot access '/home/team6/llm_cost/vla_rt_p8': No such file or directory
+ls: cannot access '/home/team6/llm_cost/q_pi9_bc': No such file or directory
+6ff9e84f2926090eedf26a939f3a56e528e6cd9d1ff642206127f549fa8f18ac  vla_rt/t2_ours_para_t_pi_full.pt
+e68560fc574f8286655c1ac2d9661bd1564d289148b5be5fb5b4d86c3070ec79  hefs/x4dn3.hef
+4ee55768e81aa1f14caa75a0f24ac82e1cc7ae78a2d126fe2eb5936281aa3aaa  npu_server.py
+a0531461e37340b53480e4c73b4e9076b161693858cc9fbb5fe5d2a6c7d0dfa5  vla_rt/pi_policy_server.py
+d82f605c6d73a768ded58aaee5c56a8a4983b137f8519b50a5e377849b95b0aa  vla_rt/common.py
+b9511b169cc52fc3173f0d28c89d40361237f0f57760ea7543eba6ca4fb42015  vla_rt/npu_client.py

@@ -79,3 +79,4 @@ scripts/session_check.py
 experiments/*/results/probes/**/frames/
 experiments/E-0058/results/probes/p6_data/*.sha256
 experiments/E-0058/results/probes/p6_data/starts/
+experiments/E-0058/results/probes/p10_data/**/*.npz

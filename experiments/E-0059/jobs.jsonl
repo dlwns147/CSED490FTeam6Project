@@ -629,3 +629,4 @@
 {"run_id": "E-0059-s2c1-final", "event": "submitted", "job_id": "1841736"}
 {"run_id": "E-0059-s2c1-final", "status": "done", "rc": 0, "start": 1797684841, "end": 1797684845}
 {"run_id": "E-0059-board-b1a1", "where": "gs09 container + Pi board", "gpus": 1, "gpu_ids": "5", "gpu_type": "RTX3090", "log": "experiments/E-0059/results/board/block1_a1/chain.log", "cmd": "p9_board_gs.sh all (block 1 attempt 1)", "code_rev": "d764391a", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T23:48"}
+{"run_id": "E-0059-board-b1a1", "status": "failed", "rc": 1, "end": 1797685387}

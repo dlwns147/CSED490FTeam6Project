@@ -29,3 +29,4 @@
 - G-22 2026-12-19: "카메라랑 조명이 바뀐게 중요한가?" (a question about the LIBERO-Plus variants of the Pi comparison; nothing decided) [for: D1; question]
 - G-23 2026-12-19: "turbovla 말고 다른 vla들도 있엇잖아 그건 뭔데?" (a question about the other policies compared earlier; nothing decided) [for: D1, D2; question]
 - G-24 2026-12-19: "기존 실험 결과가 뭐가있냐고", then "@docs/proposal 아니 이런데 사용한 실험 결과는 어딨는데" (a question: where are the results used in the proposal; raw files now in docs/proposal/results) [for: D1, D2; question]
+- G-25 2026-12-19: "그니까 메인 실험 을 어떻게 할거냐고" (asks for a decision on the main experiment. Decided by the PI: the proposal's moving-object comparison on the real Pi, all four suites) [for: D1, D2; question]

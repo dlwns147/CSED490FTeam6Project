@@ -9,7 +9,9 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 - Method in use: t2_ours_para_t on BCall's 9.5M int8 Hailo-8L encoder.
 - Math target: none.
 - Reply owed (user): a demo video of the single pass (E-0058 p10, queued 21:40); they decide on the environment after seeing it (G-20). Q-008.
-- Running (21:58): E-0059 final Pi run on gs09, `code/p9_board_gs.sh all`, blocks 1-5 in sequence then the verdict; log `experiments/E-0059/results/board/driver.log`; about 8-9 h. Gate met: dev70 ratio 2.15, success 62 vs 59 of 70. E-0058 p9 (single pass, four policies) and p10 (demo video) also run.
+- MAIN EXPERIMENT (decided 22:10, G-25): moving objects on the real Pi, ours vs TurboVLA, all four suites, 420 starts each -> `docs/proposal/results/main/PLAN.md`. Ours done; TurboVLA on Object done; LIBERO-10, Goal, Spatial now: `main/run_turbovla_board.sh` in the gs09 container, folder `/SSD/dl_imp_vla/work/mainmv` (run.log, out/; restart skips finished jobs), about 15-18 h. When done: copy out/ to `main/raw`, table and figure, tell the user.
+- After it: E-0059 (still scenes, supporting): `GPU=5 bash experiments/E-0059/code/p9_board_gs.sh all`; block 1 attempt 1 broke before any episode (launch_note.md).
+- E-0058 p9 (single pass) ends by itself; no further step on it unless the user wants it.
 - Results behind the proposal: `docs/proposal/results/` (moving Object on the Pi: ours 83/100, TurboVLA 53/100).
 - D-039: the rloop process is off; no hourly job, no Codex steps.
 - E-0058 p2, p3: released TurboVLA 197 of 200 in its own environment, 176 in ours: task 5's bowl settles 3.5 cm off under MuJoCo 3.8.1 (moved back: 0 -> 9 of 10). Moving-plate checks pass only under 3.8.1.
