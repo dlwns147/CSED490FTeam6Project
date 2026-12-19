@@ -3,6 +3,7 @@
 Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archive/engine/RESEARCH_engine.md)
 
 ## Now
+- Running (user 04:25 "PI 에서 메인실험 다돌려봐"): main experiment completed on the real Pi, gs09 container `pro3.log` (started 04:25 KST): `pro.sh "1 2" turbo` (~1.7 h), then `pro.sh 0 smol` (50 left, ~6 h), then touch smol_more, `pro.sh "1 2" smol` (120, ~14 h). Ours on the Pi already 180/180 object+lan. Restart = same commands (finished jobs skipped). End -> pro_table.py on pro/, Pi table for all three, 180 starts each; compare with GPU table (summary.txt).
 - DELAY SWAP RESULT 04:15 (pro_final/delay_summary.txt, 1440 runs): prereg (both lose more from 50 ms to 1.2 s when moving) -5.0 pp [-10.7, +0.6], not shown; at equal delay ours still leads when moving, +6.7 [-1.1, +14.7] at 50 ms, +9.4 [+1.4, +17.5] at 1.2 s. Wording: the moving-target gap (+13.6) is mostly the policy, about a third TurboVLA's own delay. Nothing running on gs09. Next: user's reading of it; no new policy from it.
 - Goal status: no deliverable met. D1 (harder benchmark, board): not met; best 187/210 vs 166 for the further-trained TurboVLA, on used cells. D2 (dynamic vs TurboVLA / pi0.5, board): not met. D3 dropped (G-14). Cycles completed: 0. Closed without meeting the goal: D1 1, D2 0.
 - Plan D1: 1219-1914-D1 in force (G-19, the PI's): final board run, completions per minute first (failure 60 s), success within 280 actions as safeguard, curve over time beside it, 70 pairs in 5 blocks, about 9 board-h. Used cells: 4.70 vs 1.80 a minute; 187 vs 166 of 210.
