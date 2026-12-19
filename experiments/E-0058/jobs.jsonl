@@ -54,3 +54,5 @@
 {"run_id": "E-0058-p3-head2", "event": "submitted", "job_id": "pid (docker exec -d p3_job.sh)"}
 {"run_id": "E-0058-p3-fp", "where": "gs09 dlimp", "gpus": 4, "gpu_ids": "4,5,6,7", "gpu_type": "RTX3090", "log": "/SSD/dl_imp_vla/work/E-0058/p3_fp.log", "cmd": "code/p3_fp_all.sh", "code_rev": "p3", "status": "running", "host": "gs09", "eta": "2026-12-19T10:00", "why": "Part C FP32 vs bf16 on 20 units, released + BC checkpoints, two stacks; end line in gs09 work/E-0058/E-0058-p3-fp_end.json"}
 {"run_id": "E-0058-p3-fp", "event": "submitted", "job_id": "pid (docker exec -d p3_job.sh)"}
+{"run_id": "E-0058-p3-plus", "where": "gs09 dlimp", "gpus": 0, "gpu_ids": "", "gpu_type": "CPU", "log": "/SSD/dl_imp_vla/work/E-0058/p3_plus.log", "cmd": "code/p3_settle_plus.sh rel", "code_rev": "p3", "status": "running", "host": "gs09", "eta": "2026-12-19T10:00", "why": "D1 question, release-env side (our side already ran in the foreground, 18/18 done); end line in gs09 work/E-0058/E-0058-p3-plus_end.json"}
+{"run_id": "E-0058-p3-plus", "event": "submitted", "job_id": "pid (docker exec -d p3_job.sh)"}
