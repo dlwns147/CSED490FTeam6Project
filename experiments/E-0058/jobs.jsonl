@@ -132,3 +132,4 @@
 {"run_id": "E-0058-p4-rest-bc-run-b", "status": "done", "rc": 0, "start": 1797644309, "end": 1797644475}
 {"exp": "E-0058", "event": "release", "lanes": "gs09:4, gs09:5, gs09:6, gs09:7", "call": "p4", "at": "2026-12-19T11:06"}
 {"run_id": "E-0058-p3-a3", "event": "eta", "eta": "unknown", "why": "2 of 12 OSMesa processes (F3 task 8, slices o0 and o5; GPUs 4 and 6) still running after 2 h 16 min, one unit left in F3; read at p4 time: F2 30/30, F3 26/29", "by": "p4"}
+{"run_id": "E-0058-p3-a3", "status": "done", "rc": 0, "by": "PI", "note": "its end file on gs09"}

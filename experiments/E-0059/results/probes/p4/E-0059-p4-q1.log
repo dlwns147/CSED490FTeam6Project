@@ -3,3 +3,4 @@ START 1797647527 46b9340cfd1f GPU=1 WID=E-0059-p4-q1
 known-answer: cuda graph vs ref.npz max abs 3.2186508178710938e-06
 ITEM v2p5_tv_919_draw rc=0 1797647790 load=25.88
 ITEM v2p5_tv_919_nodraw rc=0 1797647852 load=25.88
+ITEM v2p5_tv_722_draw rc=0 1797648040 load=26.90
