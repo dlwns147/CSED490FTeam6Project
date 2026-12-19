@@ -1,3 +1,7 @@
+## Answer (computed by code/p5_read.py from the tables below; the rule for "may the switch be used" is mine, not the brief's: delays equal (chi-square p >= 0.05 for both policies) and every cell run gives the same outcome with and without the switch)
+- delays (ticks) with vs without the switch: ours: share of 2-tick-or-longer delays draw 0.37, nodraw 0.11, recorded run 0.32, chi-square p 0.000328; outcome equal in every cell run: True
+- **the switch may be used under this rule: no**
+
 # E-0059 p5 — tables from the live board session (code/p5_read.py)
 
 ## Episodes (one process per episode; seconds: start = python up after the shell started it, policy = policy/model set-up, env = env build, reset, loop, end = after the loop to process exit; plan = seconds inside P.plan (all decisions); nondec = loop - plan)

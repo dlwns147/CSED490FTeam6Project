@@ -9,3 +9,4 @@ episode ours_c113_nd0 nodraw=0 rc=0 88.016142230 s
 episode ours_c113_nd1 nodraw=1 rc=0 56.309611809 s
 episode ours_c95_nd1 nodraw=1 rc=0 79.873106998 s
 episode ours_c95_nd0 nodraw=0 rc=0 157.464240287 s
+part3 rival rc=0

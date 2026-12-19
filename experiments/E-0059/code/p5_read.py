@@ -63,7 +63,9 @@ for pol in ('ours','riv'):
     from scipy.stats import chi2_contingency
     tab=np.array([[D[0].count(v) for v in vals],[D[1].count(v) for v in vals]]); tab=tab[:,tab.sum(0)>0]
     p_chi=float(chi2_contingency(tab)[1]) if tab.shape[1]>1 else 1.0
+    J.setdefault('delay_tests',{})[pol]=dict(p_chi=None,mean_draw=float(a.mean()),mean_nodraw=float(b.mean()),n_draw=len(a),n_nodraw=len(b),frac2_draw=float((a>=2).mean()),frac2_nodraw=float((b>=2).mean()),frac2_recorded=float((np.array(R_)>=2).mean()))
     pr(f"  - difference of means (nodraw - draw) {obs:+.3f} ticks; permutation p (decisions pooled, not independent within an episode) {float((np.abs(null)>=abs(obs)).mean()):.3f}; chi-square p on the count table {p_chi:.3f}")
+    J['delay_tests'][pol]['p_chi']=p_chi
     # per cell
     for c in sorted({e['task'] for e in OK if e['policy']==pol}):
         da=[e for e in OK if e['policy']==pol and e['task']==c and e['nodraw']==0]; db=[e for e in OK if e['policy']==pol and e['task']==c and e['nodraw']==1]
@@ -135,4 +137,13 @@ for nd in (0,1):
 J['hours']={f"{'nodraw' if k[0] else 'draw'}_{k[1]}":v for k,v in HR.items()}
 pr('\nModel check on the cells run (predicted vs measured total seconds, same arm): '+'; '.join(f"{e['policy']} {e['task']} {'nd' if e['nodraw'] else 'dr'}: {pred(e['policy'],e['nodraw'],e['task']):.0f} vs {e['s_total']:.0f}" for e in OK if pred(e['policy'],e['nodraw'],e['task']) is not None))
 pr('Seconds saved per pair at the recorded ticks (mean over the 210 cells; model, mean s/tick): '+(f"{np.mean([pred('ours',0,t)+pred('riv',0,t)-pred('ours',1,t)-pred('riv',1,t) for t in tasks]):.0f} s" if all((p,n) in AGG for p in ('ours','riv') for n in (0,1)) else 'n/a'))
+ANS=['## Answer (computed by code/p5_read.py from the tables below; the rule for "may the switch be used" is mine, not the brief\'s: delays equal (chi-square p >= 0.05 for both policies) and every cell run gives the same outcome with and without the switch)']
+for n in (70,140,210):
+    d0,d1=HR.get((0,n)),HR.get((1,n))
+    if d1: ANS.append(f"- {n} pairs: with the switch {d1['mean']:.1f} h (95% of bootstrap, slowest measured s/tick: {d1['upper']:.1f} h), fits 12 h: {'yes' if d1['upper']<=12 else ('mean only' if d1['mean']<=12 else 'no')}; without the switch {d0['mean']:.1f} h (upper {d0['upper']:.1f} h), fits 12 h: {'yes' if d0['upper']<=12 else ('mean only' if d0['mean']<=12 else 'no')}")
+dt=J.get('delay_tests',{}); same_ok=all(int(a_['ok'])==int(b_['ok']) for p_ in ('ours','riv') for c_ in {e['task'] for e in OK if e['policy']==p_} for a_ in [e for e in OK if e['policy']==p_ and e['task']==c_ and e['nodraw']==0][:1] for b_ in [e for e in OK if e['policy']==p_ and e['task']==c_ and e['nodraw']==1][:1])
+dl_same=bool(dt) and all(v['p_chi'] is not None and v['p_chi']>=0.05 for v in dt.values()) and len(dt)==2
+ANS.append(f"- delays (ticks) with vs without the switch: "+'; '.join(f"{p_}: share of 2-tick-or-longer delays draw {v['frac2_draw']:.2f}, nodraw {v['frac2_nodraw']:.2f}, recorded run {v['frac2_recorded']:.2f}, chi-square p {v['p_chi']:.3g}" for p_,v in dt.items())+f"; outcome equal in every cell run: {same_ok}")
+ANS.append(f"- **the switch may be used under this rule: {'yes' if (dl_same and same_ok) else 'no'}**")
+L=ANS+['']+L
 open(E+'results/probes/p5_tables.md','w').write('\n'.join(L)+'\n'); json.dump(J,open(E+'results/probes/p5_tables.json','w'),indent=1,default=str); print('\n'.join(L)[:6000])

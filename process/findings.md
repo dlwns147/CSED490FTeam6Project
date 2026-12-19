@@ -1,5 +1,22 @@
 # Findings digest (newest first)
 
+## 2026-12-19 12:42 KST
+Goal status: no deliverable is met. (1) On a benchmark harder than clean LIBERO, our policy above the strongest other policy that runs on the same Raspberry Pi: not confirmed; best evidence 187 against 166 of 210 episodes, on episodes used before. (2) The same on a target that keeps moving, with pi0.5 beside it: not run. Derived designs tested against a baseline: 0. Missing: the confirming board run for both; the first one's design is drafted.
+
+**The strongest rival is the real one.** The stored TurboVLA further trained on pi0.5-labelled episodes matches its recorded fingerprint and gives all 24 stored outputs exactly. It learned from the same episode collection as our policy, so the comparison is between systems, not between amounts of data. (Check, not audited, E-0059 p3.)
+
+**Why the released TurboVLA looked weak in our simulator.** In the software it was released with it solves 197 of 200 clean episodes (its paper: 99.2%), in our newer simulator 176. The gap is one task: a bowl standing on a small dish settles 3.5 cm off. Moving only that bowl back took it from 0 to 9 of 10 successes; putting it off its place in the original software cut 10 to 4 of 10. The position explains most of the loss, not all. (Small samples, E-0058 p2, p3.)
+
+**That flaw does not create our lead over the further-trained rival.** With the bowl put right on the 18 such episodes, both policies gained four; the lead on the 210 used episodes is +19 wins with or without the repair (21 in the original board record). The same test showed how noisy single episodes are: rewriting an unchanged position altered 6 of 36 outcomes. (Simulation on used episodes, E-0059 p4.)
+
+**No single simulator version satisfies both needs of the moving-target comparison.** The older versions seat the bowl right but fail scripted checks of a moving plate (93 and 88 of 100 pass); the newer passes all. The comparison stays on the newer one and leaves out the misplaced scenes. (E-0058 p3.)
+
+**No sign yet of a lead in success on moving targets.** On ten used episodes ours solved 7, the released TurboVLA 7, the further-trained one 8, pi0.5 9 and 10 in two starts. Ten episodes rank nobody. Official pi0.5 gives slightly different actions each time its server starts, enough to change one outcome. (E-0058 p4.)
+
+**The chip is faithful.** On 20 stored observations the Raspberry Pi's accelerator changes our policy's actions by at most 0.014 where actions are about 1.2 in size. (Check still being written up, E-0059 p5.)
+
+**Correction.** This morning's digest gave the simulator's bowl as about 4 cm off; measured over all starts it is 3.5 cm.
+
 ## 2026-12-19 07:42 KST
 Goal status: no deliverable is met. The user restated the goals today: both comparisons are to be made where our policy can do better than the other baselines; the search for a novel idea was dropped. (1) On a benchmark harder than clean LIBERO, our policy above the strongest other policy that runs on the same Raspberry Pi: not confirmed. (2) The same on a target that keeps moving, with pi0.5 beside it: not run. Derived designs tested against a baseline: 0. Missing: a confirming board run on units not used before, for both goals; a rival that is run faithfully.
 

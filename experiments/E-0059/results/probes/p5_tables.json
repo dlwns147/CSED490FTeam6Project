@@ -729,6 +729,18 @@
    "s_per_tick_nondecision": 0.4684236595532573
   }
  ],
+ "delay_tests": {
+  "ours": {
+   "p_chi": 0.00032794122166271953,
+   "mean_draw": 1.3670886075949367,
+   "mean_nodraw": 1.1066666666666667,
+   "n_draw": 79,
+   "n_nodraw": 75,
+   "frac2_draw": 0.3670886075949367,
+   "frac2_nodraw": 0.10666666666666667,
+   "frac2_recorded": 0.32
+  }
+ },
  "swaps": {
   "ours_up_to_npu_ready": 0.3859293460845947,
   "ours_npu_ready_to_server_ready": 2.7840893268585205,
