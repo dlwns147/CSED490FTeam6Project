@@ -288,3 +288,10 @@
 {"run_id": "E-0059-p4-q3", "event": "submitted", "pid": 4012707}
 {"run_id": "E-0059-p4-c3", "status": "done", "rc": 0, "start": 1797647083, "end": 1797647925}
 {"run_id": "E-0059-p4-w2", "status": "done", "rc": 0, "start": 1797644739, "end": 1797647985}
+{"run_id": "E-0059-p4-c0", "status": "done", "rc": 0, "start": 1797647083, "end": 1797648125}
+{"run_id": "E-0059-p4-w8", "status": "done", "rc": 0, "start": 1797646588, "end": 1797648128}
+{"run_id": "E-0059-p4-c1", "status": "done", "rc": 0, "start": 1797647083, "end": 1797648148}
+{"run_id": "E-0059-p4-q3", "status": "done", "rc": 0, "start": 1797647527, "end": 1797648189}
+{"run_id": "E-0059-p4-q1", "status": "done", "rc": 0, "start": 1797647527, "end": 1797648258}
+{"run_id": "E-0059-p4-q2", "status": "done", "rc": 0, "start": 1797647527, "end": 1797648299}
+{"run_id": "E-0059-p4-c2", "status": "done", "rc": 0, "start": 1797647083, "end": 1797648485}

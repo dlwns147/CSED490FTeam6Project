@@ -3,3 +3,4 @@ WARNING: This thread is configured to ask a human for approval. `codex exec` run
 - To review requests yourself, run this turn from the TUI.
 - To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
 - To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+Codex call failed (no result block): /login2-data/leesangjun/SJ/POSTECH/dl_imp/project/process/reviews/E-0058-p5-protocol/review.md: 1. **Rules 1–2 — TurboVLA reference and executed actions.** A runner can pass normalized chunk parity and still send the wrong gripper command or use the wrong action statistics. P4 checked these 

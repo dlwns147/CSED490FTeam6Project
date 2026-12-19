@@ -1,0 +1,1 @@
+`re1/p5_protocol.md` takes your replacements word for word except in two places marked `PI:` (official openpi; score). Check only those two: is the reason true on the records you have, and does the new text close the problem you raised? End with `verdict: accept | reject: <exact replacement>`.

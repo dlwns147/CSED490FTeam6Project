@@ -5,3 +5,6 @@ ITEM p5_ours_1587_draw rc=0 1797646971 load=19.39
 known-answer: cuda graph vs ref.npz max abs 3.2186508178710938e-06
 ITEM p5_tv_1587_nodraw rc=0 1797647385 load=21.11
 ITEM p5_tv_1587_draw rc=0 1797647945 load=23.69
+ITEM ct_ours_1587 rc=0 1797648128 load=22.75
+EXIT 0 1797648128
+EXIT 0 1797648128
