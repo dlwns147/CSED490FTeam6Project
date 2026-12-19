@@ -1,0 +1,6 @@
+v2p5_tv_2103_draw tv 2103 none 0
+v2p5_tv_2103_nodraw tv 2103 none 1
+v2p5_ours_919_draw ours 919 none 0
+v2p5_ours_919_nodraw ours 919 none 1
+v2p5_ours_722_draw ours 722 none 0
+v2p5_ours_722_nodraw ours 722 none 1

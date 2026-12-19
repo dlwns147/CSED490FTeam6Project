@@ -1,0 +1,6 @@
+p5_ours_2103_nodraw ours 2103 none 1
+p5_ours_2103_draw ours 2103 none 0
+p5_tv_2103_nodraw tv 2103 none 1
+p5_tv_2103_draw tv 2103 none 0
+p1_ours_2344_b ours 2344 rel 1
+p1_ours_2344_a ours 2344 none 1

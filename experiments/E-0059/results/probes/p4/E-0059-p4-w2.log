@@ -5,3 +5,9 @@ ITEM p1_tv_191_a rc=0 1797644871 load=69.87
 ITEM p1_tv_191_b rc=0 1797644937 load=52.50
 ITEM p1_ours_191_a rc=0 1797645034 load=43.26
 ITEM p1_ours_191_b rc=0 1797645126 load=47.77
+ITEM p1_tv_1577_a rc=0 1797646239 load=21.80
+ITEM p1_tv_1577_b rc=0 1797646647 load=20.99
+ITEM p1_ours_1577_a rc=0 1797647080 load=16.76
+ITEM p1_ours_1577_b rc=0 1797647279 load=26.45
+ITEM ct_tv_15 rc=0 1797647340 load=22.89
+ITEM ct_ours_15 rc=0 1797647396 load=20.57

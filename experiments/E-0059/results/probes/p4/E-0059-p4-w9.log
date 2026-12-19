@@ -1,0 +1,9 @@
+START 1797646588 gsai-login-2 GPUS=0
+START 1797646588 46b9340cfd1f GPU=0 WID=E-0059-p4-w9
+ITEM p5_ours_2103_nodraw rc=0 1797646660 load=21.22
+ITEM p5_ours_2103_draw rc=0 1797646759 load=21.41
+known-answer: cuda graph vs ref.npz max abs 3.2186508178710938e-06
+ITEM p5_tv_2103_nodraw rc=0 1797646835 load=26.69
+ITEM p5_tv_2103_draw rc=0 1797647052 load=17.84
+EXIT 0 1797647052
+EXIT 0 1797647052

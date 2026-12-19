@@ -26,17 +26,20 @@ for t in C18:
         if os.path.exists(f):
             r3=json.load(open(f))['rows'][0]; mm3.append((t,k,x['tr'][0]==r3['tr'][0],x['tr']==r3['tr'],x['ok']==r3['ok'] and x['acts']==r3['acts'] and x['t']==r3['t']))
 pr(f'- STOP check, start scene of arm (a): bowl position at tick 0 against E-0058 p3\'s settled pose of our stack (rounded to 4 decimals in the trace): max abs difference over {len(mm)} runs {max(mm) if mm else None}; against p3\'s own replay of the cell ({len(mm3)} runs of cells p3 replayed): first trace row equal {sum(m[2] for m in mm3)}, whole trace equal {sum(m[3] for m in mm3)}, outcome/acts/ticks equal {sum(m[4] for m in mm3)}')
-pr('| cell | family | policy | board ok (acts) | (a) ok / acts / ticks / t_lift / lifted (rise>=2 cm) / nearest at 1st close | (b) same | change |\n|---|---|---|---|---|---|---|')
-ch={k:collections.Counter() for k in K}; tot={k:dict(a=0,b=0,n=0) for k in K}; rows1=[]
+pr('| cell | family | policy | board ok (acts) | (a) ok / acts / ticks / t_lift / lifted (rise>=2 cm) / nearest at 1st close | (b) same | (c) same pose written back | b vs a | c vs a | b vs c |\n|---|---|---|---|---|---|---|---|---|---|')
+ch={k:collections.Counter() for k in K}; chc={k:collections.Counter() for k in K}; chbc={k:collections.Counter() for k in K}; tot={k:dict(a=0,b=0,c=0,n=0) for k in K}; rows1=[]
 for t in C18:
     for k in K:
         a=R.get(f'p1_{k}_{t}_a'); b=R.get(f'p1_{k}_{t}_b'); r=rec[t]; bo=r['tv_ok' if k=='tv' else 'o_ok']; ba=r['tv_acts' if k=='tv' else 'o_acts']
-        if a is None or b is None: pr(f'| {t} | {r["family"]} | {name[k]} | {int(bo)} ({ba}) | missing | missing | |'); continue
+        c=R.get(f'c_{k}_{t}')
+        if a is None or b is None: pr(f'| {t} | {r["family"]} | {name[k]} | {int(bo)} ({ba}) | missing | missing | | | | |'); continue
         d=int(b['ok'])-int(a['ok']); ch[k][d]+=1; tot[k]['a']+=int(a['ok']); tot[k]['b']+=int(b['ok']); tot[k]['n']+=1
         fm=lambda x:f"{int(x['ok'])} / {x['acts']} / {x['t']} / {x['t_lift']} / {','.join(short(o) for o in lifted(x)) or 'none'} / {fc(x)}"
-        pr(f'| {t} | {r["family"]} | {name[k]} | {int(bo)} ({ba}) | {fm(a)} | {fm(b)} | {"gain" if d>0 else "loss" if d<0 else "="} |'); rows1.append((t,k,a,b))
+        g=lambda d_:"gain" if d_>0 else "loss" if d_<0 else "="
+        if c is not None: chc[k][int(c['ok'])-int(a['ok'])]+=1; chbc[k][int(b['ok'])-int(c['ok'])]+=1; tot[k]['c']+=int(c['ok'])
+        pr(f'| {t} | {r["family"]} | {name[k]} | {int(bo)} ({ba}) | {fm(a)} | {fm(b)} | {fm(c) if c else "missing"} | {g(d)} | {g(int(c["ok"])-int(a["ok"])) if c else ""} | {g(int(b["ok"])-int(c["ok"])) if c else ""} |'); rows1.append((t,k,a,b))
 for k in K:
-    n=tot[k]['n']; pr(f'- {name[k]}: replay (a) {tot[k]["a"]} of {n}, (b) {tot[k]["b"]} of {n}; paired change: gains {ch[k][1]}, losses {ch[k][-1]}, unchanged {ch[k][0]}; recorded board {sum(rec[t]["tv_ok" if k=="tv" else "o_ok"] for t in C18)} of 18')
+    n=tot[k]['n']; pr(f'- {name[k]}: replay (a) {tot[k]["a"]} of {n}, (b) {tot[k]["b"]} of {n}, (c) same pose written back {tot[k]["c"]}; paired change b vs a: gains {ch[k][1]}, losses {ch[k][-1]}, unchanged {ch[k][0]}; c vs a (the shim alone): gains {chc[k][1]}, losses {chc[k][-1]}, unchanged {chc[k][0]}; b vs c (the pose, shim noise held equal): gains {chbc[k][1]}, losses {chbc[k][-1]}, unchanged {chbc[k][0]}; recorded board {sum(rec[t]["tv_ok" if k=="tv" else "o_ok"] for t in C18)} of 18')
 # recount over the 210
 tasks=sorted(t for t in {x['task'] for x in X.values()}); fam={t:U[t]['family'] for t in tasks}
 ours={t:bool(X['g379:%d'%t]['ok']) for t in tasks}; riv={t:bool(X['g359:%d'%t]['ok']) for t in tasks}
@@ -50,6 +53,10 @@ if all(f'p1_{k}_{t}_b' in R for t in C18 for k in K):
     ob=dict(ours); rb=dict(riv); oa=dict(ours); ra=dict(riv)
     for t in C18: ob[t]=bool(R[f'p1_ours_{t}_b']['ok']); rb[t]=bool(R[f'p1_tv_{t}_b']['ok']); oa[t]=bool(R[f'p1_ours_{t}_a']['ok']); ra[t]=bool(R[f'p1_tv_{t}_a']['ok'])
     table(oa,ra,'the 18 replaced by their replay (a) (the simulator\'s own start scene)'); table(ob,rb,'the 18 replaced by (b) (bowl at the release environment\'s pose)')
+    if all(f'c_{k}_{t}' in R for t in C18 for k in K):
+        oc=dict(ours); rc=dict(riv)
+        for t in C18: oc[t]=bool(R[f'c_ours_{t}']['ok']); rc[t]=bool(R[f'c_tv_{t}']['ok'])
+        table(oc,rc,'the 18 replaced by (c) (same pose written back: the shim alone)')
     cb=collections.Counter((ob[t],rb[t]) for t in C18); ca=collections.Counter((oa[t],ra[t]) for t in C18); pr(f'- on the 18 alone: (a) both {ca[(True,True)]}, only ours {ca[(True,False)]}, only rival {ca[(False,True)]}, neither {ca[(False,False)]}; (b) both {cb[(True,True)]}, only ours {cb[(True,False)]}, only rival {cb[(False,True)]}, neither {cb[(False,False)]}')
 # ---- controls
 pr('\n## Part 1 controls — ten other used cells, the shim writes back the same pose; against p3\'s replay of the same cell')
@@ -64,19 +71,23 @@ pr(f'- same-pose runs with the whole trace equal to p3\'s replay: {ne} of {nn}; 
 # ---- part 5
 pr('\n## Part 5 — drawing only the pictures a decision reads (6 cells, both policies, recorded delays)')
 pr('| cell | policy | draw: ok / acts / ticks | nodraw: ok / acts / ticks | hash equal | draw trace = p3 replay | loop s draw | loop s nodraw | saved s | ticks not drawn | render s in draw run (hooked) |\n|---|---|---|---|---|---|---|---|---|---|---|')
-S={k:dict(d=0.0,n=0.0,c=0,skip=0,ticks=0,ok=0,bad=[]) for k in K}
+S={k:dict(d=0.0,n=0.0,c=0,skip=0,ticks=0,ok=0,bad=[],last=0) for k in K}
+def ident(d,n):
+    td,tn=d['p4']['tick'],n['p4']['tick']; same_out=(d['ok'],d['acts'],d['t'],d['holds'],d['t_lift'],d['t_ok'],d['dd'])==(n['ok'],n['acts'],n['t'],n['holds'],n['t_lift'],n['t_ok'],n['dd']) and d['tr']==n['tr']
+    pre=td['act']==tn['act'] and td['state'][:-1]==tn['state'][:-1] and td['dec']==tn['dec']
+    return pre and same_out, td['state'][-1]==tn['state'][-1], (next((i for i,(u,v) in enumerate(zip(td['state'],tn['state'])) if u!=v),None))
 for t in T5:
     for k in K:
-        d=R.get(f'p5_{k}_{t}_draw'); n=R.get(f'p5_{k}_{t}_nodraw')
+        d=R.get(f'v2p5_{k}_{t}_draw'); n=R.get(f'v2p5_{k}_{t}_nodraw')
         if d is None or n is None: pr(f'| {t} | {name[k]} | missing | | | | | | | | |'); continue
-        r3=json.load(open(P+f'p3/part2/{k}_t{t}.json'))['rows'][0]; he=d['p4']['hash']==n['p4']['hash']; same=(d['ok'],d['acts'],d['t'],d['holds'],d['t_lift'],d['t_ok'])==(n['ok'],n['acts'],n['t'],n['holds'],n['t_lift'],n['t_ok']) and d['tr']==n['tr']
-        s=S[k]; s['d']+=d['p4']['loop_s']; s['n']+=n['p4']['loop_s']; s['c']+=1; s['skip']+=n['p4']['skipped']; s['ticks']+=n['p4']['ticks']; s['ok']+=int(he and same)
-        if not (he and same): s['bad'].append(t)
-        pr(f'| {t} | {name[k]} | {int(d["ok"])} / {d["acts"]} / {d["t"]} | {int(n["ok"])} / {n["acts"]} / {n["t"]} | {he and same} | {d["tr"]==r3["tr"]} | {d["p4"]["loop_s"]:.0f} | {n["p4"]["loop_s"]:.0f} | {d["p4"]["loop_s"]-n["p4"]["loop_s"]:.0f} | {n["p4"]["skipped"]}/{n["p4"]["ticks"]} | {n["p4"]["render_s"]:.0f} |')
+        r3=json.load(open(P+f'p3/part2/{k}_t{t}.json'))['rows'][0]; he,last,fd=ident(d,n)
+        s=S[k]; s['d']+=d['p4']['loop_s']; s['n']+=n['p4']['loop_s']; s['c']+=1; s['skip']+=n['p4']['skipped']; s['ticks']+=n['p4']['ticks']; s['ok']+=int(he); s['last']+=int(last)
+        if not he: s['bad'].append(t)
+        pr(f'| {t} | {name[k]} | {int(d["ok"])} / {d["acts"]} / {d["t"]} | {int(n["ok"])} / {n["acts"]} / {n["t"]} | {he} (last-step state equal: {last}; first differing state tick {fd}) | {d["tr"]==r3["tr"]} | {d["p4"]["loop_s"]:.0f} | {n["p4"]["loop_s"]:.0f} | {d["p4"]["loop_s"]-n["p4"]["loop_s"]:.0f} | {n["p4"]["skipped"]}/{n["p4"]["ticks"]} | {n["p4"]["render_s"]:.0f} |')
 sv={}
 for k in K:
     s=S[k]
-    if s['c']: sv[k]=dict(draw=s['d']/s['c'],nodraw=s['n']/s['c'],saved=(s['d']-s['n'])/s['c'],ratio=s['n']/s['d'],identical=s['ok'],cells=s['c'],skipfrac=s['skip']/max(s['ticks'],1)); pr(f'- {name[k]}: identical (actions, states, outcome to the last bit; hash over every action and the full qpos/qvel after every step) {s["ok"]} of {s["c"]}{" — DIFFERENT in cells "+str(s["bad"]) if s["bad"] else ""}; mean loop seconds per episode draw {sv[k]["draw"]:.1f}, nodraw {sv[k]["nodraw"]:.1f}, saved {sv[k]["saved"]:.1f} s ({100*(1-sv[k]["ratio"]):.0f}%); ticks without a drawn picture {100*sv[k]["skipfrac"]:.0f}%')
+    if s['c']: sv[k]=dict(draw=s['d']/s['c'],nodraw=s['n']/s['c'],saved=(s['d']-s['n'])/s['c'],ratio=s['n']/s['d'],identical=s['ok'],cells=s['c'],skipfrac=s['skip']/max(s['ticks'],1)); pr(f'- {name[k]}: identical on every tick (executed action, full qpos/qvel after every step except the terminal one, pictures read by every decision, outcome, trace) {s["ok"]} of {s["c"]}; terminal-step state (the env auto-resets inside it) equal in {s["last"]} of {s["c"]}{" — DIFFERENT in cells "+str(s["bad"]) if s["bad"] else ""}; mean loop seconds per episode draw {sv[k]["draw"]:.1f}, nodraw {sv[k]["nodraw"]:.1f}, saved {sv[k]["saved"]:.1f} s ({100*(1-sv[k]["ratio"]):.0f}%); ticks without a drawn picture {100*sv[k]["skipfrac"]:.0f}%')
 json.dump(sv,open(D+'part5_summary.json','w'),indent=1)
 # ---- part 4
 pr('\n## Part 4 — success forced on the step that executes action N (scripted state, no policy)')

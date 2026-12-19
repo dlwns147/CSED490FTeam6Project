@@ -1,0 +1,9 @@
+c_ours_173 ours 173 same 1
+c_ours_191 ours 191 same 1
+c_ours_432 ours 432 same 1
+c_ours_1172 ours 1172 same 1
+c_ours_1189 ours 1189 same 1
+c_ours_1577 ours 1577 same 1
+c_ours_2003 ours 2003 same 1
+c_ours_2029 ours 2029 same 1
+c_ours_2329 ours 2329 same 1

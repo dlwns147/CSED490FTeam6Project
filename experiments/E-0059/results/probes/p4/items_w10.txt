@@ -1,0 +1,5 @@
+v2_ours_722_draw_1 ours 722 none 0
+v2_ours_722_draw_2 ours 722 none 0
+v2_ours_722_nodraw ours 722 none 1
+v2_ours_1072_same_nozero ours 1072 same 1 0
+v2_ours_1072_same_zero ours 1072 same 1 1

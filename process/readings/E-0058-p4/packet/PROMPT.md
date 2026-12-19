@@ -84,3 +84,5 @@ derivation: "none | <derivation id> A<k>: holds | violated | inconclusive, scope
 forecast: "none | frozen: <quote>; observed: ...; error ours / rival: ...; survives / changes: ...; design next: ..."
 math_step: "none | <target>: resolves | contradicts | leaves open <step>; now derivable: ...; derived / fitted / assumed parts"
 ```
+
+`earlier/reading_*.md` are the earlier readings of this experiment by your seat. Read `results/p4.md` whole; of `earlier/` only what you need.
