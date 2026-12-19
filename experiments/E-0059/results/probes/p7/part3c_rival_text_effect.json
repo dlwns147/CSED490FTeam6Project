@@ -1,0 +1,91 @@
+{
+ "rows": [
+  {
+   "input": 0,
+   "string": "after washing your hands pick up the black bowl beside the c",
+   "text_max_abs": 0.00013065338134765625,
+   "chunk_max_abs": 8.754432201385498e-07,
+   "chunk_scale_mean_abs": 0.32474449276924133
+  },
+  {
+   "input": 0,
+   "string": "carefully pick up the black bowl youll find in the top drawe",
+   "text_max_abs": 8.857250213623047e-05,
+   "chunk_max_abs": 1.2814998626708984e-06,
+   "chunk_scale_mean_abs": 0.3435482978820801
+  },
+  {
+   "input": 0,
+   "string": "could you put the black bowl thats beside the ramekin onto t",
+   "text_max_abs": 0.00015401840209960938,
+   "chunk_max_abs": 6.556510925292969e-07,
+   "chunk_scale_mean_abs": 0.3137909471988678
+  },
+  {
+   "input": 5,
+   "string": "after washing your hands pick up the black bowl beside the c",
+   "text_max_abs": 0.00013065338134765625,
+   "chunk_max_abs": 2.980232238769531e-07,
+   "chunk_scale_mean_abs": 0.3772580325603485
+  },
+  {
+   "input": 5,
+   "string": "carefully pick up the black bowl youll find in the top drawe",
+   "text_max_abs": 8.857250213623047e-05,
+   "chunk_max_abs": 1.6391277313232422e-07,
+   "chunk_scale_mean_abs": 0.3761666715145111
+  },
+  {
+   "input": 5,
+   "string": "could you put the black bowl thats beside the ramekin onto t",
+   "text_max_abs": 0.00015401840209960938,
+   "chunk_max_abs": 1.1920928955078125e-07,
+   "chunk_scale_mean_abs": 0.3748943507671356
+  },
+  {
+   "input": 9,
+   "string": "after washing your hands pick up the black bowl beside the c",
+   "text_max_abs": 0.00013065338134765625,
+   "chunk_max_abs": 3.2782554626464844e-07,
+   "chunk_scale_mean_abs": 0.2067532241344452
+  },
+  {
+   "input": 9,
+   "string": "carefully pick up the black bowl youll find in the top drawe",
+   "text_max_abs": 8.857250213623047e-05,
+   "chunk_max_abs": 1.341104507446289e-07,
+   "chunk_scale_mean_abs": 0.2070503979921341
+  },
+  {
+   "input": 9,
+   "string": "could you put the black bowl thats beside the ramekin onto t",
+   "text_max_abs": 0.00015401840209960938,
+   "chunk_max_abs": 1.9371509552001953e-07,
+   "chunk_scale_mean_abs": 0.20728808641433716
+  },
+  {
+   "input": 14,
+   "string": "after washing your hands pick up the black bowl beside the c",
+   "text_max_abs": 0.00013065338134765625,
+   "chunk_max_abs": 8.940696716308594e-07,
+   "chunk_scale_mean_abs": 0.3800508677959442
+  },
+  {
+   "input": 14,
+   "string": "carefully pick up the black bowl youll find in the top drawe",
+   "text_max_abs": 8.857250213623047e-05,
+   "chunk_max_abs": 2.980232238769531e-07,
+   "chunk_scale_mean_abs": 0.38154491782188416
+  },
+  {
+   "input": 14,
+   "string": "could you put the black bowl thats beside the ramekin onto t",
+   "text_max_abs": 0.00015401840209960938,
+   "chunk_max_abs": 2.5331974029541016e-07,
+   "chunk_scale_mean_abs": 0.3814270496368408
+  }
+ ],
+ "max_chunk_diff": 1.2814998626708984e-06,
+ "max_text_diff": 0.00015401840209960938,
+ "tolerance_chunk": 0.001
+}

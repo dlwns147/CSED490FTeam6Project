@@ -4,12 +4,12 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 
 ## Now
 - Goal status: no deliverable met. D1 (harder benchmark, board): not met; best 187/210 vs 166 for the further-trained TurboVLA, on used cells. D2 (dynamic vs TurboVLA / pi0.5, board): not met. D3 dropped (G-14). Cycles completed: 0. Closed without meeting the goal: D1 1, D2 0.
-- Plan D1: 1219-1453-D1 (in force, G-16: size 210 pairs, about 23 board hours): ours vs TurboVLA further trained on pi0.5-labelled rollouts, LIBERO-Plus Spatial, both on the Pi, every picture drawn; used cells +10.0 [+3.8, +15.3] by base task, [+0.9, +20.2] by family. S1 checks -> S2 prereg + review -> S3 sim screen (dev70) -> S4 board. Chance to show a true +10: 62-76%.
+- Plan D1: 1219-1536-D1 (Codex's, in force): ours vs TurboVLA further trained on pi0.5-labelled rollouts, LIBERO-Plus Spatial, both on the Pi, every picture drawn, 210 pairs, about 23 board hours. First score: success within 14 s of robot time, waiting counted (used cells: 187 vs 14 of 210); second: within 280 actions (187 vs 166, +10.0 [+3.8, +15.3] tasks, [+0.9, +20.2] families). S1 prereg amended + review -> S2 sim screen dev70 -> S3 board.
 - Plan D2: 1219-1134-D2 (in force, G-16): MuJoCo 3.8.1, plate at 10 cm/s, tasks 2, 6, 8, 9; ours vs released TurboVLA vs TurboVLA-BC at Pi timing, official pi0.5 beside them. S1 openpi repeats, quiet timing, clock -> S2 prereg -> S3 sim -> S4 live. Data (sim): 53, 45, 51, pi0.5 59 of 60; ten cells in p4: 7, 7, 8, 9-10.
 - Method in use: t2_ours_para_t on BCall's 9.5M int8 Hailo-8L encoder.
 - Math target: none.
-- Reply owed (user): "그럼왜하는거임" and G-17 (why not measure what we are good at: speed): new D1 plan 1219-1536-D1 (15:37); lock waits for them. Q-008. D1's score and D2's reused layouts: go-ahead read from G-16, told to the user, who may object before the final runs.
-- Running (15:37): (a) E-0059 p7 (Slurm: exposure, resets, per-episode noise, harness, analyzer, blocks) -> reading -> prereg revision + review -> lock -> sim screen. (b) E-0058 p5 (gs09 GPUs 4-7, then Pi <= 0.5 h: openpi repeatability, timing, rehearsal) -> reading -> D2 prereg or replan. Gs09 stays quiet for (b).
+- Reply owed (user): D1's first score = success within 14 s (asked 18:08; lock waits). Q-008.
+- Running (18:06): Codex readings of E-0059 p7 (ready; only 21 of 210 start layouts unused; new client not yet tried on the Pi) -> prereg amended + review -> lock; and of E-0058 p5 (openpi differs at every start, scorer credits a hanging bowl, timing and rehearsal open) -> D2 replan.
 - E-0058 p2, p3: released TurboVLA 197 of 200 in its own environment, 176 in ours: task 5's bowl settles 3.5 cm off under MuJoCo 3.8.1 (moved back: 0 -> 9 of 10). Moving-plate checks pass only under 3.8.1.
 - Next: as above; the board comparison once at the end (D-022). Novelty is not required (G-14).
 - Ruled out: the pause as the cause (E-0039); more of E-0032's labels; belts that drive a grasped bowl (E-0038).

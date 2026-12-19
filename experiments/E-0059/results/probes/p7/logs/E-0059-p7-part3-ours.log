@@ -1,0 +1,6 @@
+START 1797662681 n4 CPU
+  File "/NAS/SJ/POSTECH/dl_imp/project/experiments/E-0059/code/p7_part3_ours.py", line 12
+    d=np.abs(live-T).max(1); res['live_vs_stored_max_abs']=dict(all=float(d.max()),first250=float(d[:250].max()),new280=float(d[250:].max()),n_over_1e-4=int((d>1e-4).sum()))
+                                                                                                                                             ^^^^^^^^^^^^
+SyntaxError: expression cannot contain assignment, perhaps you meant "=="?
+EXIT 1 1797662683

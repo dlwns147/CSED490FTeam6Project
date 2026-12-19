@@ -1,0 +1,154 @@
+START 1797662785 n5 CPU
+{
+ "stored_frames": [
+  40,
+  224,
+  224,
+  3
+ ],
+ "old_server_edits": "paths (head file, common.py), port, chip stub (stored features by frame sha256); nothing else",
+ "T1_same_seed_same_position_bit_equal": {
+  "rows": [
+   {
+    "pos": 0,
+    "bit_equal": true,
+    "srv_pos": 0,
+    "srv_seed": 0
+   },
+   {
+    "pos": 1,
+    "bit_equal": true,
+    "srv_pos": 1,
+    "srv_seed": 0
+   },
+   {
+    "pos": 2,
+    "bit_equal": true,
+    "srv_pos": 2,
+    "srv_seed": 0
+   },
+   {
+    "pos": 3,
+    "bit_equal": true,
+    "srv_pos": 3,
+    "srv_seed": 0
+   },
+   {
+    "pos": 4,
+    "bit_equal": true,
+    "srv_pos": 4,
+    "srv_seed": 0
+   },
+   {
+    "pos": 5,
+    "bit_equal": true,
+    "srv_pos": 5,
+    "srv_seed": 0
+   },
+   {
+    "pos": 6,
+    "bit_equal": true,
+    "srv_pos": 6,
+    "srv_seed": 0
+   },
+   {
+    "pos": 7,
+    "bit_equal": true,
+    "srv_pos": 7,
+    "srv_seed": 0
+   }
+  ],
+  "all": true,
+  "note": "old server started fresh (generator default_rng(0)); k-th request of the old stream vs new server seed 0 position k; first row = first decision after server start"
+ },
+ "T1b_old_server_same_request_again_differs_from_its_first": true,
+ "T1b_new_server_same_request_gives_its_first_chunk_again": true,
+ "seeds": {
+  "cell_13_5": 5000001305,
+  "cell_1169_16": 5000116916,
+  "rule": "5000*10**6 + task*100 + init"
+ },
+ "T2_two_episodes_either_order": {
+  "order_s1_then_s2_vs_s2_then_s1": true,
+  "interleaved": true,
+  "out_of_order_positions": true,
+  "n_chunks": 12,
+  "distinct_chunks": 12
+ },
+ "T3_noise": {
+  "block0_equals_default_rng0_first_block_for_seed0": true,
+  "block_k_equals_old_stream_k": true,
+  "stream_cache_equals_replay": true,
+  "different_seeds_differ": true,
+  "different_positions_differ": true,
+  "mean_std_of_10000_blocks": [
+   -0.00038819879409857094,
+   1.000346302986145
+  ],
+  "unique_seeds_over_210_cells": 210
+ },
+ "T4_added_time_per_decision_ms_host": {
+  "old_noise_mean": 0.0029119078128132967,
+  "old_noise_p99": 0.0035949063021689653,
+  "new_mean": 0.030150455189868808,
+  "new_p99": 0.05634899367578328,
+  "added_mean": 0.02723854737705551,
+  "added_p99_vs_old_p99": 0.05275408737361431,
+  "worst_case_replay_position_35_mean": 0.06783708778675646,
+  "cpu_freq_file_exists": true,
+  "n": 20000
+ },
+ "T4_roundtrip_ms_host": {
+  "old_mean": 12.570197678128766,
+  "new_mean": 12.799388811584901,
+  "old_server_compute_mean": 11.85547161102295,
+  "new_server_compute_mean": 11.953924179077148,
+  "diff_roundtrip_mean": 0.22919113345613518,
+  "note": "order of requests alternates old/new on a shared host; noise in the roundtrip number"
+ },
+ "T4_log_lines": {
+  "n": 120,
+  "keys": [
+   "khz",
+   "ms",
+   "pos",
+   "seed",
+   "steps",
+   "t_arrival",
+   "tid"
+  ],
+  "first": {
+   "seed": 5000001305,
+   "pos": 0,
+   "tid": 0,
+   "steps": 4,
+   "t_arrival": 1797662816.5934396,
+   "khz": 2971852,
+   "ms": [
+    0.8253740379586816,
+    0.79905497841537,
+    13.009555055759847
+   ]
+  },
+  "khz_zero_on_this_host": false
+ },
+ "T5_host_head_with_rule_noise_vs_server_chunk_normalised_max_abs": {
+  "max": 2.86102294921875e-06,
+  "rows": [
+   1.4603137969970703e-06,
+   2.384185791015625e-06,
+   1.1920928955078125e-06,
+   2.86102294921875e-06,
+   1.475214958190918e-06,
+   9.5367431640625e-07,
+   9.5367431640625e-07,
+   1.9073486328125e-06,
+   1.1362135410308838e-06,
+   1.9073486328125e-06,
+   1.9073486328125e-06,
+   7.748603820800781e-07
+  ],
+  "note": "fp32 features stored; the host head (t2_ours_para_t.pt, torch Euler) and the board head file; same noise by the rule"
+ }
+}
+EXIT 0 1797662836

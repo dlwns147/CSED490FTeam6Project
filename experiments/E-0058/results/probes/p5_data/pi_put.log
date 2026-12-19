@@ -7,3 +7,12 @@
 2976M
 rc=0
 == put bc
+225988 aux_bc.npz
+225988 aux_rel.npz
+7720 pi_policy_server43.py
+3295 pi_tv_server43.py
+427070536 tv_bc.onnx
+1376 tv_io.py
+427111140 tv_rel.onnx
+2569M
+rc=0

@@ -1,0 +1,107 @@
+{
+ "llm_cost/vla_rt/t2_ours_para_t_pi_full.pt": {
+  "size": 49375261,
+  "sha256": "6ff9e84f2926090eedf26a939f3a56e528e6cd9d1ff642206127f549fa8f18ac",
+  "mtime": "2026-12-13T09:42"
+ },
+ "llm_cost/hefs/clip_resnet_50.hef": {
+  "size": 57466521,
+  "sha256": "f1f2cd7ac902b391dc9b89a14894402734c294660a79f1a9c84c0ac57ebd9fb2",
+  "mtime": "2026-11-07T04:14"
+ },
+ "llm_cost/hefs/mnv2.hef": {
+  "size": 7277459,
+  "sha256": "2b11a03c236adfb01849d3bf7cba770a8c9b38b8275a53f36e1a440bc6726d9f",
+  "mtime": "2026-11-14T03:20"
+ },
+ "llm_cost/hefs/rn50l3.hef": {
+  "size": 16873453,
+  "sha256": "9562467cf24e3a9cf7c059f1ebcb743a58516549170728ca8e9a72ebdae2c91d",
+  "mtime": "2026-11-12T21:37"
+ },
+ "llm_cost/hefs/rn50s160.hef": {
+  "size": 36096590,
+  "sha256": "dab0bf160929c104652d4ea414f138ed9191032a707df902ee390573440f365c",
+  "mtime": "2026-11-12T21:37"
+ },
+ "llm_cost/hefs/rn50sp.hef": {
+  "size": 37021898,
+  "sha256": "07be7e690b6862f891355f302966cdc5298e9e9f1a06249f905f378118e7987f",
+  "mtime": "2026-11-08T05:31"
+ },
+ "llm_cost/hefs/rn50x4.hef": {
+  "size": 95408879,
+  "sha256": "cea906c0cb920162af4a32aec843b63a51c4332130bee54d2b78402acae0e488",
+  "mtime": "2026-11-12T22:44"
+ },
+ "llm_cost/hefs/x4d.hef": {
+  "size": 21233387,
+  "sha256": "decb5a86e6bb214b2bd2b6808b128f11c118354a45dd7fafdaf91c4fa050593c",
+  "mtime": "2026-11-13T21:14"
+ },
+ "llm_cost/hefs/x4dm.hef": {
+  "size": 8047235,
+  "sha256": "8fdc020ca9b3647506966e645545d1cfa1a163194cff99bf0391d4308e079500",
+  "mtime": "2026-11-14T04:20"
+ },
+ "llm_cost/hefs/x4dn.hef": {
+  "size": 21707019,
+  "sha256": "f4ee9aa766d3d0543aaa5307a980e208cd7f11f4a666eb2fc1cebd909e88e1c2",
+  "mtime": "2026-11-15T04:12"
+ },
+ "llm_cost/hefs/x4dn3.hef": {
+  "size": 19883156,
+  "sha256": "e68560fc574f8286655c1ac2d9661bd1564d289148b5be5fb5b4d86c3070ec79",
+  "mtime": "2026-11-15T06:13"
+ },
+ "llm_cost/hefs/x4dnb3.hef": {
+  "size": 21168321,
+  "sha256": "03a03b1a1b6279e6d65d0b15e3990ebb81f328a1bf49bfe68e032c689ea83bfc",
+  "mtime": "2026-11-15T23:18"
+ },
+ "llm_cost/npu_server.py": {
+  "size": 1784,
+  "sha256": "4ee55768e81aa1f14caa75a0f24ac82e1cc7ae78a2d126fe2eb5936281aa3aaa",
+  "mtime": "2026-11-07T11:11"
+ },
+ "llm_cost/vla_rt/pi_policy_server.py": {
+  "size": 4657,
+  "sha256": "a0531461e37340b53480e4c73b4e9076b161693858cc9fbb5fe5d2a6c7d0dfa5",
+  "mtime": "2026-11-14T16:03"
+ },
+ "llm_cost/e43/aux_bc.npz": {
+  "size": 225988,
+  "sha256": "e98d32d052b6fc1a6e64e05b1ad88a410a6915a079e017c2d9a3d743792e3de0",
+  "mtime": "2026-12-19T15:40"
+ },
+ "llm_cost/e43/aux_rel.npz": {
+  "size": 225988,
+  "sha256": "06f3db7751eece14d4885535ba856255ee8a6eb7a85473ed054661db42c4ba72",
+  "mtime": "2026-12-19T15:40"
+ },
+ "llm_cost/e43/pi_policy_server43.py": {
+  "size": 7720,
+  "sha256": "b33d738d0568e81d5d8617551c9fd528f4154c49c0674860fae716acadb092bd",
+  "mtime": "2026-12-19T15:40"
+ },
+ "llm_cost/e43/pi_tv_server43.py": {
+  "size": 3295,
+  "sha256": "bb32effe74269ec8a32b235f0bb9baa1ef2e4ca144bf31d60d6190f9111171aa",
+  "mtime": "2026-12-19T15:40"
+ },
+ "llm_cost/e43/tv_bc.onnx": {
+  "size": 427070536,
+  "sha256": "7c55fc2678445bec4af17181e86bcc0d5c524123342132e795472ba495a06de2",
+  "mtime": "2026-12-19T15:40"
+ },
+ "llm_cost/e43/tv_io.py": {
+  "size": 1376,
+  "sha256": "06b6cc8cf2729c62ae08948613f5fbca6fb8a7707dd6dd5eb11e2db29b04fd4b",
+  "mtime": "2026-12-19T15:40"
+ },
+ "llm_cost/e43/tv_rel.onnx": {
+  "size": 427111140,
+  "sha256": "a1cd714d5327f001ea36eb7300f4584ff29e139683e93c91cddbef64a0b16ea0",
+  "mtime": "2026-12-19T15:40"
+ }
+}

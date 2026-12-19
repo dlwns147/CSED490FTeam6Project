@@ -136,3 +136,10 @@
 {"run_id": "E-0058-p5-starts", "where": "gs09 container dlimp", "gpus": 1, "gpu_ids": "4", "gpu_type": "RTX3090", "log": "gs09:/SSD/dl_imp_vla/work/E-0058/p5/starts.log", "cmd": "code/p5_part1_starts.sh 4 p5/starts", "code_rev": "uncommitted", "status": "running", "host": "gs09", "eta": "2026-12-19T13:40"}
 {"run_id": "E-0058-p5-settle", "where": "gs09 container dlimp (CPU only)", "gpus": 0, "gpu_ids": "", "gpu_type": "none", "log": "gs09:/SSD/dl_imp_vla/work/E-0058/p5/settle.log", "cmd": "code/p5_settle_all.sh", "code_rev": "uncommitted", "status": "running", "host": "gs09", "eta": "2026-12-19T13:20"}
 {"run_id": "E-0058-p5-pi-identity", "where": "gs09 container -> Pi (files only, no server)", "gpus": 0, "gpu_ids": "", "gpu_type": "none", "log": "results/probes/p5_data/pi_put.log", "cmd": "E-0043 board.sh put rel; put bc; sha256 listing; clean", "code_rev": "uncommitted", "status": "running", "host": "gs09", "eta": "2026-12-19T13:00"}
+{"run_id": "E-0058-p5-text", "where": "gs09 container dlimp", "gpus": 1, "gpu_ids": "4", "gpu_type": "RTX3090", "log": "gs09:/SSD/dl_imp_vla/work/E-0058/p5/text.log", "cmd": "code/p5_text.sh 4", "code_rev": "uncommitted", "status": "running", "host": "gs09", "eta": "2026-12-19T13:30"}
+{"run_id": "E-0058-p5-starts", "status": "done", "rc": 0, "start": 1797661998, "end": 1797662158}
+{"run_id": "E-0058-p5-text", "status": "done", "rc": 0, "start": 1797662513, "end": 1797662609}
+{"run_id": "E-0058-p5-pi-identity", "status": "done", "rc": 0, "note": "board.sh put rel / put bc (files only), listing read-only; cleaned at the end of the call"}
+{"exp": "E-0058", "event": "release", "lanes": "gs09:4", "call": "p5", "at": "2026-12-19T16:12"}
+{"run_id": "E-0058-p5-settle", "status": "done", "rc": 0, "start": 1797662310, "end": 1797669041}
+{"run_id": "E-0058-p5-settle", "event": "note", "why": "the four release-stack (OSMesa) processes were killed by exact pid after 1 h 52 min with no output; the rc 0 above is the wrapper wait, not the workload: release-stack records not produced, our-stack records ours_t2/6/8/9.json complete", "by": "p5"}

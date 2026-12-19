@@ -1,0 +1,5047 @@
+{
+ "rates": {
+  "ours": {
+   "fixed": 22.365838646888733,
+   "dec": 0.09359746835443038,
+   "dec_max": 0.31,
+   "pt": 0.5323074827516849,
+   "pt_sensor": 0.5540274893576639,
+   "pt_max": 0.578004319113654,
+   "n": 4
+  },
+  "riv": {
+   "fixed": 22.047403812408447,
+   "dec": 1.4037240000000002,
+   "dec_max": 3.1516,
+   "pt": 0.5028643169777784,
+   "pt_sensor": 0.4796893397341319,
+   "pt_max": 0.5216089299273007,
+   "n": 4
+  }
+ },
+ "swaps": {
+  "ours_up": 7.174043416976929,
+  "ours_down": 0.2553586959838867,
+  "riv_files_in_and_up": 12.277586698532104,
+  "riv_relay": 12.04672884941101,
+  "riv_down": 0.2309589385986328,
+  "ours_head_copy_in_unmeasured_proxy": 4.110187530517578,
+  "removals_unmeasured_allowance": 2.0
+ },
+ "swap_per_block": 38.09486413002014,
+ "worst_ep": {
+  "ours": 196.52305663693917,
+  "riv": 558.2664889382149
+ },
+ "worst_basis": {
+  "ours": [
+   282,
+   36
+  ],
+  "riv": [
+   883,
+   24
+  ]
+ },
+ "pred_meas": [
+  [
+   "ours",
+   15,
+   63.75718201956109,
+   85.45039248466492,
+   1.340247322387119
+  ],
+  [
+   "ours",
+   1397,
+   87.48296194833654,
+   86.99524545669556,
+   0.9944250116733702
+  ],
+  [
+   "ours",
+   113,
+   82.76233378928778,
+   88.01614212989807,
+   1.0634806692859393
+  ],
+  [
+   "ours",
+   95,
+   175.84605764362337,
+   157.4642403125763,
+   0.8954664234309967
+  ],
+  [
+   "riv",
+   15,
+   301.1775273729421,
+   302.2636687755585,
+   1.0036063162218323
+  ],
+  [
+   "riv",
+   1397,
+   267.668562846387,
+   266.31642174720764,
+   0.9949484501100889
+  ],
+  [
+   "riv",
+   113,
+   497.7545144358757,
+   228.7381031513214,
+   0.4595399871170613
+  ],
+  [
+   "riv",
+   95,
+   262.16384855054207,
+   268.620153427124,
+   1.0246269838968176
+  ]
+ ],
+ "archived_per_family": {
+  "Backg": 30,
+  "Camer": 30,
+  "Langu": 30,
+  "Light": 30,
+  "Objec": 30,
+  "Robot": 30,
+  "Senso": 30
+ },
+ "cells": [
+  {
+   "task": 13,
+   "init": 5,
+   "family": "Backg",
+   "base": "between_the_plate_and_the_ramekin",
+   "slot": 0
+  },
+  {
+   "task": 19,
+   "init": 8,
+   "family": "Backg",
+   "base": "between_the_plate_and_the_ramekin",
+   "slot": 1
+  },
+  {
+   "task": 21,
+   "init": 11,
+   "family": "Backg",
+   "base": "between_the_plate_and_the_ramekin",
+   "slot": 2
+  },
+  {
+   "task": 33,
+   "init": 6,
+   "family": "Backg",
+   "base": "from_table_center",
+   "slot": 0
+  },
+  {
+   "task": 39,
+   "init": 11,
+   "family": "Backg",
+   "base": "from_table_center",
+   "slot": 1
+  },
+  {
+   "task": 41,
+   "init": 16,
+   "family": "Backg",
+   "base": "from_table_center",
+   "slot": 2
+  },
+  {
+   "task": 75,
+   "init": 7,
+   "family": "Backg",
+   "base": "in_the_top_drawer_of_the_wooden_cabinet",
+   "slot": 0
+  },
+  {
+   "task": 79,
+   "init": 11,
+   "family": "Backg",
+   "base": "in_the_top_drawer_of_the_wooden_cabinet",
+   "slot": 1
+  },
+  {
+   "task": 83,
+   "init": 14,
+   "family": "Backg",
+   "base": "in_the_top_drawer_of_the_wooden_cabinet",
+   "slot": 2
+  },
+  {
+   "task": 101,
+   "init": 14,
+   "family": "Backg",
+   "base": "next_to_the_cookie_box",
+   "slot": 0
+  },
+  {
+   "task": 103,
+   "init": 19,
+   "family": "Backg",
+   "base": "next_to_the_cookie_box",
+   "slot": 1
+  },
+  {
+   "task": 109,
+   "init": 41,
+   "family": "Backg",
+   "base": "next_to_the_cookie_box",
+   "slot": 2
+  },
+  {
+   "task": 123,
+   "init": 13,
+   "family": "Backg",
+   "base": "next_to_the_plate",
+   "slot": 0
+  },
+  {
+   "task": 121,
+   "init": 16,
+   "family": "Backg",
+   "base": "next_to_the_plate",
+   "slot": 1
+  },
+  {
+   "task": 125,
+   "init": 19,
+   "family": "Backg",
+   "base": "next_to_the_plate",
+   "slot": 2
+  },
+  {
+   "task": 129,
+   "init": 13,
+   "family": "Backg",
+   "base": "next_to_the_ramekin",
+   "slot": 0
+  },
+  {
+   "task": 133,
+   "init": 18,
+   "family": "Backg",
+   "base": "next_to_the_ramekin",
+   "slot": 1
+  },
+  {
+   "task": 135,
+   "init": 42,
+   "family": "Backg",
+   "base": "next_to_the_ramekin",
+   "slot": 2
+  },
+  {
+   "task": 149,
+   "init": 37,
+   "family": "Backg",
+   "base": "on_the_cookie_box",
+   "slot": 0
+  },
+  {
+   "task": 151,
+   "init": 43,
+   "family": "Backg",
+   "base": "on_the_cookie_box",
+   "slot": 1
+  },
+  {
+   "task": 153,
+   "init": 46,
+   "family": "Backg",
+   "base": "on_the_cookie_box",
+   "slot": 2
+  },
+  {
+   "task": 169,
+   "init": 16,
+   "family": "Backg",
+   "base": "on_the_ramekin",
+   "slot": 0
+  },
+  {
+   "task": 175,
+   "init": 41,
+   "family": "Backg",
+   "base": "on_the_ramekin",
+   "slot": 1
+  },
+  {
+   "task": 187,
+   "init": 45,
+   "family": "Backg",
+   "base": "on_the_ramekin",
+   "slot": 2
+  },
+  {
+   "task": 213,
+   "init": 14,
+   "family": "Backg",
+   "base": "on_the_stove",
+   "slot": 0
+  },
+  {
+   "task": 215,
+   "init": 41,
+   "family": "Backg",
+   "base": "on_the_stove",
+   "slot": 1
+  },
+  {
+   "task": 219,
+   "init": 5,
+   "family": "Backg",
+   "base": "on_the_stove",
+   "slot": 2
+  },
+  {
+   "task": 249,
+   "init": 39,
+   "family": "Backg",
+   "base": "on_the_wooden_cabinet",
+   "slot": 0
+  },
+  {
+   "task": 257,
+   "init": 46,
+   "family": "Backg",
+   "base": "on_the_wooden_cabinet",
+   "slot": 1
+  },
+  {
+   "task": 245,
+   "init": 6,
+   "family": "Backg",
+   "base": "on_the_wooden_cabinet",
+   "slot": 2
+  },
+  {
+   "task": 609,
+   "init": 12,
+   "family": "Camer",
+   "base": "between_the_plate_and_the_ramekin",
+   "slot": 0
+  },
+  {
+   "task": 610,
+   "init": 19,
+   "family": "Camer",
+   "base": "between_the_plate_and_the_ramekin",
+   "slot": 1
+  },
+  {
+   "task": 611,
+   "init": 43,
+   "family": "Camer",
+   "base": "between_the_plate_and_the_ramekin",
+   "slot": 2
+  },
+  {
+   "task": 651,
+   "init": 17,
+   "family": "Camer",
+   "base": "from_table_center",
+   "slot": 0
+  },
+  {
+   "task": 653,
+   "init": 43,
+   "family": "Camer",
+   "base": "from_table_center",
+   "slot": 1
+  },
+  {
+   "task": 656,
+   "init": 5,
+   "family": "Camer",
+   "base": "from_table_center",
+   "slot": 2
+  },
+  {
+   "task": 735,
+   "init": 15,
+   "family": "Camer",
+   "base": "in_the_top_drawer_of_the_wooden_cabinet",
+   "slot": 0
+  },
+  {
+   "task": 736,
+   "init": 19,
+   "family": "Camer",
+   "base": "in_the_top_drawer_of_the_wooden_cabinet",
+   "slot": 1
+  },
+  {
+   "task": 737,
+   "init": 6,
+   "family": "Camer",
+   "base": "in_the_top_drawer_of_the_wooden_cabinet",
+   "slot": 2
+  },
+  {
+   "task": 829,
+   "init": 42,
+   "family": "Camer",
+   "base": "next_to_the_cookie_box",
+   "slot": 0
+  },
+  {
+   "task": 831,
+   "init": 47,
+   "family": "Camer",
+   "base": "next_to_the_cookie_box",
+   "slot": 1
+  },
+  {
+   "task": 832,
+   "init": 12,
+   "family": "Camer",
+   "base": "next_to_the_cookie_box",
+   "slot": 2
+  },
+  {
+   "task": 914,
+   "init": 21,
+   "family": "Camer",
+   "base": "next_to_the_plate",
+   "slot": 0
+  },
+  {
+   "task": 916,
+   "init": 8,
+   "family": "Camer",
+   "base": "next_to_the_plate",
+   "slot": 1
+  },
+  {
+   "task": 917,
+   "init": 11,
+   "family": "Camer",
+   "base": "next_to_the_plate",
+   "slot": 2
+  },
+  {
+   "task": 614,
+   "init": 45,
+   "family": "Camer",
+   "base": "next_to_the_ramekin",
+   "slot": 0
+  },
+  {
+   "task": 616,
+   "init": 7,
+   "family": "Camer",
+   "base": "next_to_the_ramekin",
+   "slot": 1
+  },
+  {
+   "task": 617,
+   "init": 12,
+   "family": "Camer",
+   "base": "next_to_the_ramekin",
+   "slot": 2
+  },
+  {
+   "task": 687,
+   "init": 47,
+   "family": "Camer",
+   "base": "on_the_cookie_box",
+   "slot": 0
+  },
+  {
+   "task": 688,
+   "init": 10,
+   "family": "Camer",
+   "base": "on_the_cookie_box",
+   "slot": 1
+  },
+  {
+   "task": 690,
+   "init": 19,
+   "family": "Camer",
+   "base": "on_the_cookie_box",
+   "slot": 2
+  },
+  {
+   "task": 785,
+   "init": 5,
+   "family": "Camer",
+   "base": "on_the_ramekin",
+   "slot": 0
+  },
+  {
+   "task": 787,
+   "init": 9,
+   "family": "Camer",
+   "base": "on_the_ramekin",
+   "slot": 1
+  },
+  {
+   "task": 788,
+   "init": 14,
+   "family": "Camer",
+   "base": "on_the_ramekin",
+   "slot": 2
+  },
+  {
+   "task": 873,
+   "init": 6,
+   "family": "Camer",
+   "base": "on_the_stove",
+   "slot": 0
+  },
+  {
+   "task": 875,
+   "init": 10,
+   "family": "Camer",
+   "base": "on_the_stove",
+   "slot": 1
+  },
+  {
+   "task": 876,
+   "init": 13,
+   "family": "Camer",
+   "base": "on_the_stove",
+   "slot": 2
+  },
+  {
+   "task": 948,
+   "init": 8,
+   "family": "Camer",
+   "base": "on_the_wooden_cabinet",
+   "slot": 0
+  },
+  {
+   "task": 950,
+   "init": 13,
+   "family": "Camer",
+   "base": "on_the_wooden_cabinet",
+   "slot": 1
+  },
+  {
+   "task": 951,
+   "init": 18,
+   "family": "Camer",
+   "base": "on_the_wooden_cabinet",
+   "slot": 2
+  },
+  {
+   "task": 986,
+   "init": 5,
+   "family": "Langu",
+   "base": "between_the_plate_and_the_ramekin",
+   "slot": 0
+  },
+  {
+   "task": 993,
+   "init": 8,
+   "family": "Langu",
+   "base": "between_the_plate_and_the_ramekin",
+   "slot": 1
+  },
+  {
+   "task": 996,
+   "init": 11,
+   "family": "Langu",
+   "base": "between_the_plate_and_the_ramekin",
+   "slot": 2
+  },
+  {
+   "task": 1064,
+   "init": 6,
+   "family": "Langu",
+   "base": "from_table_center",
+   "slot": 0
+  },
+  {
+   "task": 1067,
+   "init": 11,
+   "family": "Langu",
+   "base": "from_table_center",
+   "slot": 1
+  },
+  {
+   "task": 1086,
+   "init": 16,
+   "family": "Langu",
+   "base": "from_table_center",
+   "slot": 2
+  },
+  {
+   "task": 1132,
+   "init": 7,
+   "family": "Langu",
+   "base": "in_the_top_drawer_of_the_wooden_cabinet",
+   "slot": 0
+  },
+  {
+   "task": 1134,
+   "init": 11,
+   "family": "Langu",
+   "base": "in_the_top_drawer_of_the_wooden_cabinet",
+   "slot": 1
+  },
+  {
+   "task": 1145,
+   "init": 14,
+   "family": "Langu",
+   "base": "in_the_top_drawer_of_the_wooden_cabinet",
+   "slot": 2
+  },
+  {
+   "task": 1205,
+   "init": 14,
+   "family": "Langu",
+   "base": "next_to_the_cookie_box",
+   "slot": 0
+  },
+  {
+   "task": 1211,
+   "init": 19,
+   "family": "Langu",
+   "base": "next_to_the_cookie_box",
+   "slot": 1
+  },
+  {
+   "task": 1215,
+   "init": 41,
+   "family": "Langu",
+   "base": "next_to_the_cookie_box",
+   "slot": 2
+  },
+  {
+   "task": 1285,
+   "init": 13,
+   "family": "Langu",
+   "base": "next_to_the_plate",
+   "slot": 0
+  },
+  {
+   "task": 1286,
+   "init": 16,
+   "family": "Langu",
+   "base": "next_to_the_plate",
+   "slot": 1
+  },
+  {
+   "task": 1291,
+   "init": 19,
+   "family": "Langu",
+   "base": "next_to_the_plate",
+   "slot": 2
+  },
+  {
+   "task": 1030,
+   "init": 13,
+   "family": "Langu",
+   "base": "next_to_the_ramekin",
+   "slot": 0
+  },
+  {
+   "task": 1036,
+   "init": 18,
+   "family": "Langu",
+   "base": "next_to_the_ramekin",
+   "slot": 1
+  },
+  {
+   "task": 1050,
+   "init": 42,
+   "family": "Langu",
+   "base": "next_to_the_ramekin",
+   "slot": 2
+  },
+  {
+   "task": 1090,
+   "init": 37,
+   "family": "Langu",
+   "base": "on_the_cookie_box",
+   "slot": 0
+  },
+  {
+   "task": 1091,
+   "init": 43,
+   "family": "Langu",
+   "base": "on_the_cookie_box",
+   "slot": 1
+  },
+  {
+   "task": 1092,
+   "init": 46,
+   "family": "Langu",
+   "base": "on_the_cookie_box",
+   "slot": 2
+  },
+  {
+   "task": 1169,
+   "init": 16,
+   "family": "Langu",
+   "base": "on_the_ramekin",
+   "slot": 0
+  },
+  {
+   "task": 1170,
+   "init": 41,
+   "family": "Langu",
+   "base": "on_the_ramekin",
+   "slot": 1
+  },
+  {
+   "task": 1171,
+   "init": 45,
+   "family": "Langu",
+   "base": "on_the_ramekin",
+   "slot": 2
+  },
+  {
+   "task": 1247,
+   "init": 14,
+   "family": "Langu",
+   "base": "on_the_stove",
+   "slot": 0
+  },
+  {
+   "task": 1249,
+   "init": 41,
+   "family": "Langu",
+   "base": "on_the_stove",
+   "slot": 1
+  },
+  {
+   "task": 1250,
+   "init": 5,
+   "family": "Langu",
+   "base": "on_the_stove",
+   "slot": 2
+  },
+  {
+   "task": 1328,
+   "init": 39,
+   "family": "Langu",
+   "base": "on_the_wooden_cabinet",
+   "slot": 0
+  },
+  {
+   "task": 1330,
+   "init": 46,
+   "family": "Langu",
+   "base": "on_the_wooden_cabinet",
+   "slot": 1
+  },
+  {
+   "task": 1335,
+   "init": 6,
+   "family": "Langu",
+   "base": "on_the_wooden_cabinet",
+   "slot": 2
+  },
+  {
+   "task": 2110,
+   "init": 12,
+   "family": "Light",
+   "base": "between_the_plate_and_the_ramekin",
+   "slot": 0
+  },
+  {
+   "task": 2111,
+   "init": 19,
+   "family": "Light",
+   "base": "between_the_plate_and_the_ramekin",
+   "slot": 1
+  },
+  {
+   "task": 2112,
+   "init": 43,
+   "family": "Light",
+   "base": "between_the_plate_and_the_ramekin",
+   "slot": 2
+  },
+  {
+   "task": 2152,
+   "init": 17,
+   "family": "Light",
+   "base": "from_table_center",
+   "slot": 0
+  },
+  {
+   "task": 2155,
+   "init": 43,
+   "family": "Light",
+   "base": "from_table_center",
+   "slot": 1
+  },
+  {
+   "task": 2157,
+   "init": 5,
+   "family": "Light",
+   "base": "from_table_center",
+   "slot": 2
+  },
+  {
+   "task": 2202,
+   "init": 15,
+   "family": "Light",
+   "base": "in_the_top_drawer_of_the_wooden_cabinet",
+   "slot": 0
+  },
+  {
+   "task": 2203,
+   "init": 19,
+   "family": "Light",
+   "base": "in_the_top_drawer_of_the_wooden_cabinet",
+   "slot": 1
+  },
+  {
+   "task": 2204,
+   "init": 6,
+   "family": "Light",
+   "base": "in_the_top_drawer_of_the_wooden_cabinet",
+   "slot": 2
+  },
+  {
+   "task": 2248,
+   "init": 42,
+   "family": "Light",
+   "base": "next_to_the_cookie_box",
+   "slot": 0
+  },
+  {
+   "task": 2249,
+   "init": 47,
+   "family": "Light",
+   "base": "next_to_the_cookie_box",
+   "slot": 1
+  },
+  {
+   "task": 2250,
+   "init": 12,
+   "family": "Light",
+   "base": "next_to_the_cookie_box",
+   "slot": 2
+  },
+  {
+   "task": 2277,
+   "init": 21,
+   "family": "Light",
+   "base": "next_to_the_plate",
+   "slot": 0
+  },
+  {
+   "task": 2279,
+   "init": 8,
+   "family": "Light",
+   "base": "next_to_the_plate",
+   "slot": 1
+  },
+  {
+   "task": 2280,
+   "init": 11,
+   "family": "Light",
+   "base": "next_to_the_plate",
+   "slot": 2
+  },
+  {
+   "task": 2281,
+   "init": 45,
+   "family": "Light",
+   "base": "next_to_the_ramekin",
+   "slot": 0
+  },
+  {
+   "task": 2285,
+   "init": 7,
+   "family": "Light",
+   "base": "next_to_the_ramekin",
+   "slot": 1
+  },
+  {
+   "task": 2287,
+   "init": 12,
+   "family": "Light",
+   "base": "next_to_the_ramekin",
+   "slot": 2
+  },
+  {
+   "task": 2291,
+   "init": 47,
+   "family": "Light",
+   "base": "on_the_cookie_box",
+   "slot": 0
+  },
+  {
+   "task": 2292,
+   "init": 10,
+   "family": "Light",
+   "base": "on_the_cookie_box",
+   "slot": 1
+  },
+  {
+   "task": 2293,
+   "init": 19,
+   "family": "Light",
+   "base": "on_the_cookie_box",
+   "slot": 2
+  },
+  {
+   "task": 2315,
+   "init": 5,
+   "family": "Light",
+   "base": "on_the_ramekin",
+   "slot": 0
+  },
+  {
+   "task": 2316,
+   "init": 9,
+   "family": "Light",
+   "base": "on_the_ramekin",
+   "slot": 1
+  },
+  {
+   "task": 2317,
+   "init": 14,
+   "family": "Light",
+   "base": "on_the_ramekin",
+   "slot": 2
+  },
+  {
+   "task": 2349,
+   "init": 6,
+   "family": "Light",
+   "base": "on_the_stove",
+   "slot": 0
+  },
+  {
+   "task": 2350,
+   "init": 10,
+   "family": "Light",
+   "base": "on_the_stove",
+   "slot": 1
+  },
+  {
+   "task": 2352,
+   "init": 13,
+   "family": "Light",
+   "base": "on_the_stove",
+   "slot": 2
+  },
+  {
+   "task": 2381,
+   "init": 8,
+   "family": "Light",
+   "base": "on_the_wooden_cabinet",
+   "slot": 0
+  },
+  {
+   "task": 2382,
+   "init": 13,
+   "family": "Light",
+   "base": "on_the_wooden_cabinet",
+   "slot": 1
+  },
+  {
+   "task": 2383,
+   "init": 18,
+   "family": "Light",
+   "base": "on_the_wooden_cabinet",
+   "slot": 2
+  },
+  {
+   "task": 1726,
+   "init": 0,
+   "family": "Objec",
+   "base": "between_the_plate_and_the_ramekin",
+   "slot": 0
+  },
+  {
+   "task": 1727,
+   "init": 0,
+   "family": "Objec",
+   "base": "between_the_plate_and_the_ramekin",
+   "slot": 1
+  },
+  {
+   "task": 1729,
+   "init": 0,
+   "family": "Objec",
+   "base": "between_the_plate_and_the_ramekin",
+   "slot": 2
+  },
+  {
+   "task": 1769,
+   "init": 0,
+   "family": "Objec",
+   "base": "from_table_center",
+   "slot": 0
+  },
+  {
+   "task": 1771,
+   "init": 0,
+   "family": "Objec",
+   "base": "from_table_center",
+   "slot": 1
+  },
+  {
+   "task": 1772,
+   "init": 0,
+   "family": "Objec",
+   "base": "from_table_center",
+   "slot": 2
+  },
+  {
+   "task": 1807,
+   "init": 0,
+   "family": "Objec",
+   "base": "in_the_top_drawer_of_the_wooden_cabinet",
+   "slot": 0
+  },
+  {
+   "task": 1810,
+   "init": 0,
+   "family": "Objec",
+   "base": "in_the_top_drawer_of_the_wooden_cabinet",
+   "slot": 1
+  },
+  {
+   "task": 1811,
+   "init": 0,
+   "family": "Objec",
+   "base": "in_the_top_drawer_of_the_wooden_cabinet",
+   "slot": 2
+  },
+  {
+   "task": 1852,
+   "init": 0,
+   "family": "Objec",
+   "base": "next_to_the_cookie_box",
+   "slot": 0
+  },
+  {
+   "task": 1853,
+   "init": 0,
+   "family": "Objec",
+   "base": "next_to_the_cookie_box",
+   "slot": 1
+  },
+  {
+   "task": 1854,
+   "init": 0,
+   "family": "Objec",
+   "base": "next_to_the_cookie_box",
+   "slot": 2
+  },
+  {
+   "task": 1884,
+   "init": 0,
+   "family": "Objec",
+   "base": "next_to_the_plate",
+   "slot": 0
+  },
+  {
+   "task": 1885,
+   "init": 0,
+   "family": "Objec",
+   "base": "next_to_the_plate",
+   "slot": 1
+  },
+  {
+   "task": 1887,
+   "init": 0,
+   "family": "Objec",
+   "base": "next_to_the_plate",
+   "slot": 2
+  },
+  {
+   "task": 1911,
+   "init": 0,
+   "family": "Objec",
+   "base": "next_to_the_ramekin",
+   "slot": 0
+  },
+  {
+   "task": 1912,
+   "init": 0,
+   "family": "Objec",
+   "base": "next_to_the_ramekin",
+   "slot": 1
+  },
+  {
+   "task": 1913,
+   "init": 0,
+   "family": "Objec",
+   "base": "next_to_the_ramekin",
+   "slot": 2
+  },
+  {
+   "task": 1948,
+   "init": 0,
+   "family": "Objec",
+   "base": "on_the_cookie_box",
+   "slot": 0
+  },
+  {
+   "task": 1949,
+   "init": 0,
+   "family": "Objec",
+   "base": "on_the_cookie_box",
+   "slot": 1
+  },
+  {
+   "task": 1951,
+   "init": 0,
+   "family": "Objec",
+   "base": "on_the_cookie_box",
+   "slot": 2
+  },
+  {
+   "task": 1993,
+   "init": 0,
+   "family": "Objec",
+   "base": "on_the_ramekin",
+   "slot": 0
+  },
+  {
+   "task": 1994,
+   "init": 0,
+   "family": "Objec",
+   "base": "on_the_ramekin",
+   "slot": 1
+  },
+  {
+   "task": 1995,
+   "init": 0,
+   "family": "Objec",
+   "base": "on_the_ramekin",
+   "slot": 2
+  },
+  {
+   "task": 2033,
+   "init": 0,
+   "family": "Objec",
+   "base": "on_the_stove",
+   "slot": 0
+  },
+  {
+   "task": 2036,
+   "init": 0,
+   "family": "Objec",
+   "base": "on_the_stove",
+   "slot": 1
+  },
+  {
+   "task": 2037,
+   "init": 0,
+   "family": "Objec",
+   "base": "on_the_stove",
+   "slot": 2
+  },
+  {
+   "task": 2067,
+   "init": 0,
+   "family": "Objec",
+   "base": "on_the_wooden_cabinet",
+   "slot": 0
+  },
+  {
+   "task": 2068,
+   "init": 0,
+   "family": "Objec",
+   "base": "on_the_wooden_cabinet",
+   "slot": 1
+  },
+  {
+   "task": 2069,
+   "init": 0,
+   "family": "Objec",
+   "base": "on_the_wooden_cabinet",
+   "slot": 2
+  },
+  {
+   "task": 258,
+   "init": 12,
+   "family": "Robot",
+   "base": "between_the_plate_and_the_ramekin",
+   "slot": 0
+  },
+  {
+   "task": 259,
+   "init": 19,
+   "family": "Robot",
+   "base": "between_the_plate_and_the_ramekin",
+   "slot": 1
+  },
+  {
+   "task": 260,
+   "init": 43,
+   "family": "Robot",
+   "base": "between_the_plate_and_the_ramekin",
+   "slot": 2
+  },
+  {
+   "task": 328,
+   "init": 17,
+   "family": "Robot",
+   "base": "from_table_center",
+   "slot": 0
+  },
+  {
+   "task": 329,
+   "init": 43,
+   "family": "Robot",
+   "base": "from_table_center",
+   "slot": 1
+  },
+  {
+   "task": 330,
+   "init": 5,
+   "family": "Robot",
+   "base": "from_table_center",
+   "slot": 2
+  },
+  {
+   "task": 387,
+   "init": 15,
+   "family": "Robot",
+   "base": "in_the_top_drawer_of_the_wooden_cabinet",
+   "slot": 0
+  },
+  {
+   "task": 388,
+   "init": 19,
+   "family": "Robot",
+   "base": "in_the_top_drawer_of_the_wooden_cabinet",
+   "slot": 1
+  },
+  {
+   "task": 389,
+   "init": 6,
+   "family": "Robot",
+   "base": "in_the_top_drawer_of_the_wooden_cabinet",
+   "slot": 2
+  },
+  {
+   "task": 459,
+   "init": 42,
+   "family": "Robot",
+   "base": "next_to_the_cookie_box",
+   "slot": 0
+  },
+  {
+   "task": 460,
+   "init": 47,
+   "family": "Robot",
+   "base": "next_to_the_cookie_box",
+   "slot": 1
+  },
+  {
+   "task": 465,
+   "init": 12,
+   "family": "Robot",
+   "base": "next_to_the_cookie_box",
+   "slot": 2
+  },
+  {
+   "task": 529,
+   "init": 21,
+   "family": "Robot",
+   "base": "next_to_the_plate",
+   "slot": 0
+  },
+  {
+   "task": 530,
+   "init": 8,
+   "family": "Robot",
+   "base": "next_to_the_plate",
+   "slot": 1
+  },
+  {
+   "task": 532,
+   "init": 11,
+   "family": "Robot",
+   "base": "next_to_the_plate",
+   "slot": 2
+  },
+  {
+   "task": 290,
+   "init": 45,
+   "family": "Robot",
+   "base": "next_to_the_ramekin",
+   "slot": 0
+  },
+  {
+   "task": 293,
+   "init": 7,
+   "family": "Robot",
+   "base": "next_to_the_ramekin",
+   "slot": 1
+  },
+  {
+   "task": 294,
+   "init": 12,
+   "family": "Robot",
+   "base": "next_to_the_ramekin",
+   "slot": 2
+  },
+  {
+   "task": 363,
+   "init": 47,
+   "family": "Robot",
+   "base": "on_the_cookie_box",
+   "slot": 0
+  },
+  {
+   "task": 365,
+   "init": 10,
+   "family": "Robot",
+   "base": "on_the_cookie_box",
+   "slot": 1
+  },
+  {
+   "task": 368,
+   "init": 19,
+   "family": "Robot",
+   "base": "on_the_cookie_box",
+   "slot": 2
+  },
+  {
+   "task": 427,
+   "init": 5,
+   "family": "Robot",
+   "base": "on_the_ramekin",
+   "slot": 0
+  },
+  {
+   "task": 428,
+   "init": 9,
+   "family": "Robot",
+   "base": "on_the_ramekin",
+   "slot": 1
+  },
+  {
+   "task": 429,
+   "init": 14,
+   "family": "Robot",
+   "base": "on_the_ramekin",
+   "slot": 2
+  },
+  {
+   "task": 487,
+   "init": 6,
+   "family": "Robot",
+   "base": "on_the_stove",
+   "slot": 0
+  },
+  {
+   "task": 489,
+   "init": 10,
+   "family": "Robot",
+   "base": "on_the_stove",
+   "slot": 1
+  },
+  {
+   "task": 490,
+   "init": 13,
+   "family": "Robot",
+   "base": "on_the_stove",
+   "slot": 2
+  },
+  {
+   "task": 566,
+   "init": 8,
+   "family": "Robot",
+   "base": "on_the_wooden_cabinet",
+   "slot": 0
+  },
+  {
+   "task": 567,
+   "init": 13,
+   "family": "Robot",
+   "base": "on_the_wooden_cabinet",
+   "slot": 1
+  },
+  {
+   "task": 570,
+   "init": 18,
+   "family": "Robot",
+   "base": "on_the_wooden_cabinet",
+   "slot": 2
+  },
+  {
+   "task": 1375,
+   "init": 5,
+   "family": "Senso",
+   "base": "between_the_plate_and_the_ramekin",
+   "slot": 0
+  },
+  {
+   "task": 1377,
+   "init": 8,
+   "family": "Senso",
+   "base": "between_the_plate_and_the_ramekin",
+   "slot": 1
+  },
+  {
+   "task": 1379,
+   "init": 11,
+   "family": "Senso",
+   "base": "between_the_plate_and_the_ramekin",
+   "slot": 2
+  },
+  {
+   "task": 1441,
+   "init": 6,
+   "family": "Senso",
+   "base": "from_table_center",
+   "slot": 0
+  },
+  {
+   "task": 1443,
+   "init": 11,
+   "family": "Senso",
+   "base": "from_table_center",
+   "slot": 1
+  },
+  {
+   "task": 1445,
+   "init": 16,
+   "family": "Senso",
+   "base": "from_table_center",
+   "slot": 2
+  },
+  {
+   "task": 1509,
+   "init": 7,
+   "family": "Senso",
+   "base": "in_the_top_drawer_of_the_wooden_cabinet",
+   "slot": 0
+  },
+  {
+   "task": 1511,
+   "init": 11,
+   "family": "Senso",
+   "base": "in_the_top_drawer_of_the_wooden_cabinet",
+   "slot": 1
+  },
+  {
+   "task": 1513,
+   "init": 14,
+   "family": "Senso",
+   "base": "in_the_top_drawer_of_the_wooden_cabinet",
+   "slot": 2
+  },
+  {
+   "task": 1589,
+   "init": 14,
+   "family": "Senso",
+   "base": "next_to_the_cookie_box",
+   "slot": 0
+  },
+  {
+   "task": 1595,
+   "init": 19,
+   "family": "Senso",
+   "base": "next_to_the_cookie_box",
+   "slot": 1
+  },
+  {
+   "task": 1597,
+   "init": 41,
+   "family": "Senso",
+   "base": "next_to_the_cookie_box",
+   "slot": 2
+  },
+  {
+   "task": 1665,
+   "init": 13,
+   "family": "Senso",
+   "base": "next_to_the_plate",
+   "slot": 0
+  },
+  {
+   "task": 1669,
+   "init": 16,
+   "family": "Senso",
+   "base": "next_to_the_plate",
+   "slot": 1
+  },
+  {
+   "task": 1671,
+   "init": 19,
+   "family": "Senso",
+   "base": "next_to_the_plate",
+   "slot": 2
+  },
+  {
+   "task": 1407,
+   "init": 13,
+   "family": "Senso",
+   "base": "next_to_the_ramekin",
+   "slot": 0
+  },
+  {
+   "task": 1409,
+   "init": 18,
+   "family": "Senso",
+   "base": "next_to_the_ramekin",
+   "slot": 1
+  },
+  {
+   "task": 1417,
+   "init": 42,
+   "family": "Senso",
+   "base": "next_to_the_ramekin",
+   "slot": 2
+  },
+  {
+   "task": 1475,
+   "init": 37,
+   "family": "Senso",
+   "base": "on_the_cookie_box",
+   "slot": 0
+  },
+  {
+   "task": 1479,
+   "init": 43,
+   "family": "Senso",
+   "base": "on_the_cookie_box",
+   "slot": 1
+  },
+  {
+   "task": 1481,
+   "init": 46,
+   "family": "Senso",
+   "base": "on_the_cookie_box",
+   "slot": 2
+  },
+  {
+   "task": 1551,
+   "init": 16,
+   "family": "Senso",
+   "base": "on_the_ramekin",
+   "slot": 0
+  },
+  {
+   "task": 1553,
+   "init": 41,
+   "family": "Senso",
+   "base": "on_the_ramekin",
+   "slot": 1
+  },
+  {
+   "task": 1555,
+   "init": 45,
+   "family": "Senso",
+   "base": "on_the_ramekin",
+   "slot": 2
+  },
+  {
+   "task": 1617,
+   "init": 14,
+   "family": "Senso",
+   "base": "on_the_stove",
+   "slot": 0
+  },
+  {
+   "task": 1619,
+   "init": 41,
+   "family": "Senso",
+   "base": "on_the_stove",
+   "slot": 1
+  },
+  {
+   "task": 1621,
+   "init": 5,
+   "family": "Senso",
+   "base": "on_the_stove",
+   "slot": 2
+  },
+  {
+   "task": 1687,
+   "init": 39,
+   "family": "Senso",
+   "base": "on_the_wooden_cabinet",
+   "slot": 0
+  },
+  {
+   "task": 1689,
+   "init": 46,
+   "family": "Senso",
+   "base": "on_the_wooden_cabinet",
+   "slot": 1
+  },
+  {
+   "task": 1691,
+   "init": 6,
+   "family": "Senso",
+   "base": "on_the_wooden_cabinet",
+   "slot": 2
+  }
+ ],
+ "schedules": {
+  "g2_K15": {
+   "sizes": [
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14
+   ],
+   "mean_h": [
+    1.4136414233746877,
+    1.4143659385749388,
+    1.4135914903698046,
+    1.4161064156117704,
+    1.417185567027787,
+    1.4183754052651658,
+    1.4151239245844913,
+    1.417017486758783,
+    1.415037717568224,
+    1.4163843244461098,
+    1.414109113508587,
+    1.4156409288401146,
+    1.4171479741571746,
+    1.4143358943352158,
+    1.4166306043962316
+   ],
+   "p95_mean_rate_h": [
+    1.6416949726680006,
+    1.6448916557508069,
+    1.6399828561591658,
+    1.6432954720173514,
+    1.6472274147386932,
+    1.652438974490109,
+    1.6413267478518934,
+    1.6432617305564952,
+    1.6440737198010267,
+    1.6441268807562908,
+    1.6417137374034856,
+    1.6424873953489059,
+    1.6471994291579806,
+    1.6411717461406388,
+    1.6467714123826487
+   ],
+   "p95_slowest_h": [
+    1.718902216276365,
+    1.714057832692174,
+    1.7219251387685512,
+    1.7128438423533163,
+    1.7168320882370254,
+    1.7190772470040778,
+    1.7135657634934511,
+    1.7140357023178943,
+    1.7181254477678356,
+    1.7132061272896204,
+    1.7183174553984646,
+    1.7192822626114428,
+    1.7146570930489482,
+    1.7186207432918763,
+    1.7108441284270797
+   ],
+   "p95_slowest_x_ratiomax_h": [
+    1.892510779277753,
+    1.884958042547874,
+    1.8953242345650654,
+    1.884824157394309,
+    1.8912754027024055,
+    1.892619616204984,
+    1.887598210781753,
+    1.888344658268038,
+    1.8916775850125147,
+    1.8865602853995926,
+    1.890594388276187,
+    1.892502315073494,
+    1.8886025045079873,
+    1.8922936613903307,
+    1.8854374548178352
+   ],
+   "worst_h": [
+    2.9458745839394935,
+    2.9458745839394935,
+    2.9458745839394935,
+    2.9458745839394935,
+    2.9458745839394935,
+    2.9458745839394935,
+    2.9458745839394935,
+    2.9458745839394935,
+    2.9458745839394935,
+    2.9458745839394935,
+    2.9458745839394935,
+    2.9458745839394935,
+    2.9458745839394935,
+    2.9458745839394935,
+    2.9458745839394935
+   ],
+   "ours_first": [
+    true,
+    false,
+    true,
+    false,
+    true,
+    false,
+    true,
+    false,
+    true,
+    false,
+    true,
+    false,
+    true,
+    false,
+    true
+   ],
+   "total_mean_h": 21.23469420881908,
+   "total_p95_mean_rate_h": 22.08763041475133,
+   "total_p95_slowest_h": 23.05698320495637,
+   "total_p95_slowest_x_ratiomax_h": 25.452807124825565,
+   "total_worst_h": 44.188118759092404,
+   "ours_share_mean_h": 5.348243977307022,
+   "rival_share_mean_h": 15.727721630970306,
+   "swaps_h": 0.1587286005417506,
+   "blocks": [
+    [
+     {
+      "task": 13,
+      "init": 5,
+      "family": "Backg",
+      "base": "between_the_plate_and_the_ramekin",
+      "slot": 0
+     },
+     {
+      "task": 609,
+      "init": 12,
+      "family": "Camer",
+      "base": "between_the_plate_and_the_ramekin",
+      "slot": 0
+     },
+     {
+      "task": 986,
+      "init": 5,
+      "family": "Langu",
+      "base": "between_the_plate_and_the_ramekin",
+      "slot": 0
+     },
+     {
+      "task": 2110,
+      "init": 12,
+      "family": "Light",
+      "base": "between_the_plate_and_the_ramekin",
+      "slot": 0
+     },
+     {
+      "task": 1726,
+      "init": 0,
+      "family": "Objec",
+      "base": "between_the_plate_and_the_ramekin",
+      "slot": 0
+     },
+     {
+      "task": 258,
+      "init": 12,
+      "family": "Robot",
+      "base": "between_the_plate_and_the_ramekin",
+      "slot": 0
+     },
+     {
+      "task": 1375,
+      "init": 5,
+      "family": "Senso",
+      "base": "between_the_plate_and_the_ramekin",
+      "slot": 0
+     },
+     {
+      "task": 33,
+      "init": 6,
+      "family": "Backg",
+      "base": "from_table_center",
+      "slot": 0
+     },
+     {
+      "task": 651,
+      "init": 17,
+      "family": "Camer",
+      "base": "from_table_center",
+      "slot": 0
+     },
+     {
+      "task": 1064,
+      "init": 6,
+      "family": "Langu",
+      "base": "from_table_center",
+      "slot": 0
+     },
+     {
+      "task": 2152,
+      "init": 17,
+      "family": "Light",
+      "base": "from_table_center",
+      "slot": 0
+     },
+     {
+      "task": 1769,
+      "init": 0,
+      "family": "Objec",
+      "base": "from_table_center",
+      "slot": 0
+     },
+     {
+      "task": 328,
+      "init": 17,
+      "family": "Robot",
+      "base": "from_table_center",
+      "slot": 0
+     },
+     {
+      "task": 1441,
+      "init": 6,
+      "family": "Senso",
+      "base": "from_table_center",
+      "slot": 0
+     }
+    ],
+    [
+     {
+      "task": 75,
+      "init": 7,
+      "family": "Backg",
+      "base": "in_the_top_drawer_of_the_wooden_cabinet",
+      "slot": 0
+     },
+     {
+      "task": 735,
+      "init": 15,
+      "family": "Camer",
+      "base": "in_the_top_drawer_of_the_wooden_cabinet",
+      "slot": 0
+     },
+     {
+      "task": 1132,
+      "init": 7,
+      "family": "Langu",
+      "base": "in_the_top_drawer_of_the_wooden_cabinet",
+      "slot": 0
+     },
+     {
+      "task": 2202,
+      "init": 15,
+      "family": "Light",
+      "base": "in_the_top_drawer_of_the_wooden_cabinet",
+      "slot": 0
+     },
+     {
+      "task": 1807,
+      "init": 0,
+      "family": "Objec",
+      "base": "in_the_top_drawer_of_the_wooden_cabinet",
+      "slot": 0
+     },
+     {
+      "task": 387,
+      "init": 15,
+      "family": "Robot",
+      "base": "in_the_top_drawer_of_the_wooden_cabinet",
+      "slot": 0
+     },
+     {
+      "task": 1509,
+      "init": 7,
+      "family": "Senso",
+      "base": "in_the_top_drawer_of_the_wooden_cabinet",
+      "slot": 0
+     },
+     {
+      "task": 101,
+      "init": 14,
+      "family": "Backg",
+      "base": "next_to_the_cookie_box",
+      "slot": 0
+     },
+     {
+      "task": 829,
+      "init": 42,
+      "family": "Camer",
+      "base": "next_to_the_cookie_box",
+      "slot": 0
+     },
+     {
+      "task": 1205,
+      "init": 14,
+      "family": "Langu",
+      "base": "next_to_the_cookie_box",
+      "slot": 0
+     },
+     {
+      "task": 2248,
+      "init": 42,
+      "family": "Light",
+      "base": "next_to_the_cookie_box",
+      "slot": 0
+     },
+     {
+      "task": 1852,
+      "init": 0,
+      "family": "Objec",
+      "base": "next_to_the_cookie_box",
+      "slot": 0
+     },
+     {
+      "task": 459,
+      "init": 42,
+      "family": "Robot",
+      "base": "next_to_the_cookie_box",
+      "slot": 0
+     },
+     {
+      "task": 1589,
+      "init": 14,
+      "family": "Senso",
+      "base": "next_to_the_cookie_box",
+      "slot": 0
+     }
+    ],
+    [
+     {
+      "task": 123,
+      "init": 13,
+      "family": "Backg",
+      "base": "next_to_the_plate",
+      "slot": 0
+     },
+     {
+      "task": 914,
+      "init": 21,
+      "family": "Camer",
+      "base": "next_to_the_plate",
+      "slot": 0
+     },
+     {
+      "task": 1285,
+      "init": 13,
+      "family": "Langu",
+      "base": "next_to_the_plate",
+      "slot": 0
+     },
+     {
+      "task": 2277,
+      "init": 21,
+      "family": "Light",
+      "base": "next_to_the_plate",
+      "slot": 0
+     },
+     {
+      "task": 1884,
+      "init": 0,
+      "family": "Objec",
+      "base": "next_to_the_plate",
+      "slot": 0
+     },
+     {
+      "task": 529,
+      "init": 21,
+      "family": "Robot",
+      "base": "next_to_the_plate",
+      "slot": 0
+     },
+     {
+      "task": 1665,
+      "init": 13,
+      "family": "Senso",
+      "base": "next_to_the_plate",
+      "slot": 0
+     },
+     {
+      "task": 129,
+      "init": 13,
+      "family": "Backg",
+      "base": "next_to_the_ramekin",
+      "slot": 0
+     },
+     {
+      "task": 614,
+      "init": 45,
+      "family": "Camer",
+      "base": "next_to_the_ramekin",
+      "slot": 0
+     },
+     {
+      "task": 1030,
+      "init": 13,
+      "family": "Langu",
+      "base": "next_to_the_ramekin",
+      "slot": 0
+     },
+     {
+      "task": 2281,
+      "init": 45,
+      "family": "Light",
+      "base": "next_to_the_ramekin",
+      "slot": 0
+     },
+     {
+      "task": 1911,
+      "init": 0,
+      "family": "Objec",
+      "base": "next_to_the_ramekin",
+      "slot": 0
+     },
+     {
+      "task": 290,
+      "init": 45,
+      "family": "Robot",
+      "base": "next_to_the_ramekin",
+      "slot": 0
+     },
+     {
+      "task": 1407,
+      "init": 13,
+      "family": "Senso",
+      "base": "next_to_the_ramekin",
+      "slot": 0
+     }
+    ],
+    [
+     {
+      "task": 149,
+      "init": 37,
+      "family": "Backg",
+      "base": "on_the_cookie_box",
+      "slot": 0
+     },
+     {
+      "task": 687,
+      "init": 47,
+      "family": "Camer",
+      "base": "on_the_cookie_box",
+      "slot": 0
+     },
+     {
+      "task": 1090,
+      "init": 37,
+      "family": "Langu",
+      "base": "on_the_cookie_box",
+      "slot": 0
+     },
+     {
+      "task": 2291,
+      "init": 47,
+      "family": "Light",
+      "base": "on_the_cookie_box",
+      "slot": 0
+     },
+     {
+      "task": 1948,
+      "init": 0,
+      "family": "Objec",
+      "base": "on_the_cookie_box",
+      "slot": 0
+     },
+     {
+      "task": 363,
+      "init": 47,
+      "family": "Robot",
+      "base": "on_the_cookie_box",
+      "slot": 0
+     },
+     {
+      "task": 1475,
+      "init": 37,
+      "family": "Senso",
+      "base": "on_the_cookie_box",
+      "slot": 0
+     },
+     {
+      "task": 169,
+      "init": 16,
+      "family": "Backg",
+      "base": "on_the_ramekin",
+      "slot": 0
+     },
+     {
+      "task": 785,
+      "init": 5,
+      "family": "Camer",
+      "base": "on_the_ramekin",
+      "slot": 0
+     },
+     {
+      "task": 1169,
+      "init": 16,
+      "family": "Langu",
+      "base": "on_the_ramekin",
+      "slot": 0
+     },
+     {
+      "task": 2315,
+      "init": 5,
+      "family": "Light",
+      "base": "on_the_ramekin",
+      "slot": 0
+     },
+     {
+      "task": 1993,
+      "init": 0,
+      "family": "Objec",
+      "base": "on_the_ramekin",
+      "slot": 0
+     },
+     {
+      "task": 427,
+      "init": 5,
+      "family": "Robot",
+      "base": "on_the_ramekin",
+      "slot": 0
+     },
+     {
+      "task": 1551,
+      "init": 16,
+      "family": "Senso",
+      "base": "on_the_ramekin",
+      "slot": 0
+     }
+    ],
+    [
+     {
+      "task": 213,
+      "init": 14,
+      "family": "Backg",
+      "base": "on_the_stove",
+      "slot": 0
+     },
+     {
+      "task": 873,
+      "init": 6,
+      "family": "Camer",
+      "base": "on_the_stove",
+      "slot": 0
+     },
+     {
+      "task": 1247,
+      "init": 14,
+      "family": "Langu",
+      "base": "on_the_stove",
+      "slot": 0
+     },
+     {
+      "task": 2349,
+      "init": 6,
+      "family": "Light",
+      "base": "on_the_stove",
+      "slot": 0
+     },
+     {
+      "task": 2033,
+      "init": 0,
+      "family": "Objec",
+      "base": "on_the_stove",
+      "slot": 0
+     },
+     {
+      "task": 487,
+      "init": 6,
+      "family": "Robot",
+      "base": "on_the_stove",
+      "slot": 0
+     },
+     {
+      "task": 1617,
+      "init": 14,
+      "family": "Senso",
+      "base": "on_the_stove",
+      "slot": 0
+     },
+     {
+      "task": 249,
+      "init": 39,
+      "family": "Backg",
+      "base": "on_the_wooden_cabinet",
+      "slot": 0
+     },
+     {
+      "task": 948,
+      "init": 8,
+      "family": "Camer",
+      "base": "on_the_wooden_cabinet",
+      "slot": 0
+     },
+     {
+      "task": 1328,
+      "init": 39,
+      "family": "Langu",
+      "base": "on_the_wooden_cabinet",
+      "slot": 0
+     },
+     {
+      "task": 2381,
+      "init": 8,
+      "family": "Light",
+      "base": "on_the_wooden_cabinet",
+      "slot": 0
+     },
+     {
+      "task": 2067,
+      "init": 0,
+      "family": "Objec",
+      "base": "on_the_wooden_cabinet",
+      "slot": 0
+     },
+     {
+      "task": 566,
+      "init": 8,
+      "family": "Robot",
+      "base": "on_the_wooden_cabinet",
+      "slot": 0
+     },
+     {
+      "task": 1687,
+      "init": 39,
+      "family": "Senso",
+      "base": "on_the_wooden_cabinet",
+      "slot": 0
+     }
+    ],
+    [
+     {
+      "task": 19,
+      "init": 8,
+      "family": "Backg",
+      "base": "between_the_plate_and_the_ramekin",
+      "slot": 1
+     },
+     {
+      "task": 610,
+      "init": 19,
+      "family": "Camer",
+      "base": "between_the_plate_and_the_ramekin",
+      "slot": 1
+     },
+     {
+      "task": 993,
+      "init": 8,
+      "family": "Langu",
+      "base": "between_the_plate_and_the_ramekin",
+      "slot": 1
+     },
+     {
+      "task": 2111,
+      "init": 19,
+      "family": "Light",
+      "base": "between_the_plate_and_the_ramekin",
+      "slot": 1
+     },
+     {
+      "task": 1727,
+      "init": 0,
+      "family": "Objec",
+      "base": "between_the_plate_and_the_ramekin",
+      "slot": 1
+     },
+     {
+      "task": 259,
+      "init": 19,
+      "family": "Robot",
+      "base": "between_the_plate_and_the_ramekin",
+      "slot": 1
+     },
+     {
+      "task": 1377,
+      "init": 8,
+      "family": "Senso",
+      "base": "between_the_plate_and_the_ramekin",
+      "slot": 1
+     },
+     {
+      "task": 39,
+      "init": 11,
+      "family": "Backg",
+      "base": "from_table_center",
+      "slot": 1
+     },
+     {
+      "task": 653,
+      "init": 43,
+      "family": "Camer",
+      "base": "from_table_center",
+      "slot": 1
+     },
+     {
+      "task": 1067,
+      "init": 11,
+      "family": "Langu",
+      "base": "from_table_center",
+      "slot": 1
+     },
+     {
+      "task": 2155,
+      "init": 43,
+      "family": "Light",
+      "base": "from_table_center",
+      "slot": 1
+     },
+     {
+      "task": 1771,
+      "init": 0,
+      "family": "Objec",
+      "base": "from_table_center",
+      "slot": 1
+     },
+     {
+      "task": 329,
+      "init": 43,
+      "family": "Robot",
+      "base": "from_table_center",
+      "slot": 1
+     },
+     {
+      "task": 1443,
+      "init": 11,
+      "family": "Senso",
+      "base": "from_table_center",
+      "slot": 1
+     }
+    ],
+    [
+     {
+      "task": 79,
+      "init": 11,
+      "family": "Backg",
+      "base": "in_the_top_drawer_of_the_wooden_cabinet",
+      "slot": 1
+     },
+     {
+      "task": 736,
+      "init": 19,
+      "family": "Camer",
+      "base": "in_the_top_drawer_of_the_wooden_cabinet",
+      "slot": 1
+     },
+     {
+      "task": 1134,
+      "init": 11,
+      "family": "Langu",
+      "base": "in_the_top_drawer_of_the_wooden_cabinet",
+      "slot": 1
+     },
+     {
+      "task": 2203,
+      "init": 19,
+      "family": "Light",
+      "base": "in_the_top_drawer_of_the_wooden_cabinet",
+      "slot": 1
+     },
+     {
+      "task": 1810,
+      "init": 0,
+      "family": "Objec",
+      "base": "in_the_top_drawer_of_the_wooden_cabinet",
+      "slot": 1
+     },
+     {
+      "task": 388,
+      "init": 19,
+      "family": "Robot",
+      "base": "in_the_top_drawer_of_the_wooden_cabinet",
+      "slot": 1
+     },
+     {
+      "task": 1511,
+      "init": 11,
+      "family": "Senso",
+      "base": "in_the_top_drawer_of_the_wooden_cabinet",
+      "slot": 1
+     },
+     {
+      "task": 103,
+      "init": 19,
+      "family": "Backg",
+      "base": "next_to_the_cookie_box",
+      "slot": 1
+     },
+     {
+      "task": 831,
+      "init": 47,
+      "family": "Camer",
+      "base": "next_to_the_cookie_box",
+      "slot": 1
+     },
+     {
+      "task": 1211,
+      "init": 19,
+      "family": "Langu",
+      "base": "next_to_the_cookie_box",
+      "slot": 1
+     },
+     {
+      "task": 2249,
+      "init": 47,
+      "family": "Light",
+      "base": "next_to_the_cookie_box",
+      "slot": 1
+     },
+     {
+      "task": 1853,
+      "init": 0,
+      "family": "Objec",
+      "base": "next_to_the_cookie_box",
+      "slot": 1
+     },
+     {
+      "task": 460,
+      "init": 47,
+      "family": "Robot",
+      "base": "next_to_the_cookie_box",
+      "slot": 1
+     },
+     {
+      "task": 1595,
+      "init": 19,
+      "family": "Senso",
+      "base": "next_to_the_cookie_box",
+      "slot": 1
+     }
+    ],
+    [
+     {
+      "task": 121,
+      "init": 16,
+      "family": "Backg",
+      "base": "next_to_the_plate",
+      "slot": 1
+     },
+     {
+      "task": 916,
+      "init": 8,
+      "family": "Camer",
+      "base": "next_to_the_plate",
+      "slot": 1
+     },
+     {
+      "task": 1286,
+      "init": 16,
+      "family": "Langu",
+      "base": "next_to_the_plate",
+      "slot": 1
+     },
+     {
+      "task": 2279,
+      "init": 8,
+      "family": "Light",
+      "base": "next_to_the_plate",
+      "slot": 1
+     },
+     {
+      "task": 1885,
+      "init": 0,
+      "family": "Objec",
+      "base": "next_to_the_plate",
+      "slot": 1
+     },
+     {
+      "task": 530,
+      "init": 8,
+      "family": "Robot",
+      "base": "next_to_the_plate",
+      "slot": 1
+     },
+     {
+      "task": 1669,
+      "init": 16,
+      "family": "Senso",
+      "base": "next_to_the_plate",
+      "slot": 1
+     },
+     {
+      "task": 133,
+      "init": 18,
+      "family": "Backg",
+      "base": "next_to_the_ramekin",
+      "slot": 1
+     },
+     {
+      "task": 616,
+      "init": 7,
+      "family": "Camer",
+      "base": "next_to_the_ramekin",
+      "slot": 1
+     },
+     {
+      "task": 1036,
+      "init": 18,
+      "family": "Langu",
+      "base": "next_to_the_ramekin",
+      "slot": 1
+     },
+     {
+      "task": 2285,
+      "init": 7,
+      "family": "Light",
+      "base": "next_to_the_ramekin",
+      "slot": 1
+     },
+     {
+      "task": 1912,
+      "init": 0,
+      "family": "Objec",
+      "base": "next_to_the_ramekin",
+      "slot": 1
+     },
+     {
+      "task": 293,
+      "init": 7,
+      "family": "Robot",
+      "base": "next_to_the_ramekin",
+      "slot": 1
+     },
+     {
+      "task": 1409,
+      "init": 18,
+      "family": "Senso",
+      "base": "next_to_the_ramekin",
+      "slot": 1
+     }
+    ],
+    [
+     {
+      "task": 151,
+      "init": 43,
+      "family": "Backg",
+      "base": "on_the_cookie_box",
+      "slot": 1
+     },
+     {
+      "task": 688,
+      "init": 10,
+      "family": "Camer",
+      "base": "on_the_cookie_box",
+      "slot": 1
+     },
+     {
+      "task": 1091,
+      "init": 43,
+      "family": "Langu",
+      "base": "on_the_cookie_box",
+      "slot": 1
+     },
+     {
+      "task": 2292,
+      "init": 10,
+      "family": "Light",
+      "base": "on_the_cookie_box",
+      "slot": 1
+     },
+     {
+      "task": 1949,
+      "init": 0,
+      "family": "Objec",
+      "base": "on_the_cookie_box",
+      "slot": 1
+     },
+     {
+      "task": 365,
+      "init": 10,
+      "family": "Robot",
+      "base": "on_the_cookie_box",
+      "slot": 1
+     },
+     {
+      "task": 1479,
+      "init": 43,
+      "family": "Senso",
+      "base": "on_the_cookie_box",
+      "slot": 1
+     },
+     {
+      "task": 175,
+      "init": 41,
+      "family": "Backg",
+      "base": "on_the_ramekin",
+      "slot": 1
+     },
+     {
+      "task": 787,
+      "init": 9,
+      "family": "Camer",
+      "base": "on_the_ramekin",
+      "slot": 1
+     },
+     {
+      "task": 1170,
+      "init": 41,
+      "family": "Langu",
+      "base": "on_the_ramekin",
+      "slot": 1
+     },
+     {
+      "task": 2316,
+      "init": 9,
+      "family": "Light",
+      "base": "on_the_ramekin",
+      "slot": 1
+     },
+     {
+      "task": 1994,
+      "init": 0,
+      "family": "Objec",
+      "base": "on_the_ramekin",
+      "slot": 1
+     },
+     {
+      "task": 428,
+      "init": 9,
+      "family": "Robot",
+      "base": "on_the_ramekin",
+      "slot": 1
+     },
+     {
+      "task": 1553,
+      "init": 41,
+      "family": "Senso",
+      "base": "on_the_ramekin",
+      "slot": 1
+     }
+    ],
+    [
+     {
+      "task": 215,
+      "init": 41,
+      "family": "Backg",
+      "base": "on_the_stove",
+      "slot": 1
+     },
+     {
+      "task": 875,
+      "init": 10,
+      "family": "Camer",
+      "base": "on_the_stove",
+      "slot": 1
+     },
+     {
+      "task": 1249,
+      "init": 41,
+      "family": "Langu",
+      "base": "on_the_stove",
+      "slot": 1
+     },
+     {
+      "task": 2350,
+      "init": 10,
+      "family": "Light",
+      "base": "on_the_stove",
+      "slot": 1
+     },
+     {
+      "task": 2036,
+      "init": 0,
+      "family": "Objec",
+      "base": "on_the_stove",
+      "slot": 1
+     },
+     {
+      "task": 489,
+      "init": 10,
+      "family": "Robot",
+      "base": "on_the_stove",
+      "slot": 1
+     },
+     {
+      "task": 1619,
+      "init": 41,
+      "family": "Senso",
+      "base": "on_the_stove",
+      "slot": 1
+     },
+     {
+      "task": 257,
+      "init": 46,
+      "family": "Backg",
+      "base": "on_the_wooden_cabinet",
+      "slot": 1
+     },
+     {
+      "task": 950,
+      "init": 13,
+      "family": "Camer",
+      "base": "on_the_wooden_cabinet",
+      "slot": 1
+     },
+     {
+      "task": 1330,
+      "init": 46,
+      "family": "Langu",
+      "base": "on_the_wooden_cabinet",
+      "slot": 1
+     },
+     {
+      "task": 2382,
+      "init": 13,
+      "family": "Light",
+      "base": "on_the_wooden_cabinet",
+      "slot": 1
+     },
+     {
+      "task": 2068,
+      "init": 0,
+      "family": "Objec",
+      "base": "on_the_wooden_cabinet",
+      "slot": 1
+     },
+     {
+      "task": 567,
+      "init": 13,
+      "family": "Robot",
+      "base": "on_the_wooden_cabinet",
+      "slot": 1
+     },
+     {
+      "task": 1689,
+      "init": 46,
+      "family": "Senso",
+      "base": "on_the_wooden_cabinet",
+      "slot": 1
+     }
+    ],
+    [
+     {
+      "task": 21,
+      "init": 11,
+      "family": "Backg",
+      "base": "between_the_plate_and_the_ramekin",
+      "slot": 2
+     },
+     {
+      "task": 611,
+      "init": 43,
+      "family": "Camer",
+      "base": "between_the_plate_and_the_ramekin",
+      "slot": 2
+     },
+     {
+      "task": 996,
+      "init": 11,
+      "family": "Langu",
+      "base": "between_the_plate_and_the_ramekin",
+      "slot": 2
+     },
+     {
+      "task": 2112,
+      "init": 43,
+      "family": "Light",
+      "base": "between_the_plate_and_the_ramekin",
+      "slot": 2
+     },
+     {
+      "task": 1729,
+      "init": 0,
+      "family": "Objec",
+      "base": "between_the_plate_and_the_ramekin",
+      "slot": 2
+     },
+     {
+      "task": 260,
+      "init": 43,
+      "family": "Robot",
+      "base": "between_the_plate_and_the_ramekin",
+      "slot": 2
+     },
+     {
+      "task": 1379,
+      "init": 11,
+      "family": "Senso",
+      "base": "between_the_plate_and_the_ramekin",
+      "slot": 2
+     },
+     {
+      "task": 41,
+      "init": 16,
+      "family": "Backg",
+      "base": "from_table_center",
+      "slot": 2
+     },
+     {
+      "task": 656,
+      "init": 5,
+      "family": "Camer",
+      "base": "from_table_center",
+      "slot": 2
+     },
+     {
+      "task": 1086,
+      "init": 16,
+      "family": "Langu",
+      "base": "from_table_center",
+      "slot": 2
+     },
+     {
+      "task": 2157,
+      "init": 5,
+      "family": "Light",
+      "base": "from_table_center",
+      "slot": 2
+     },
+     {
+      "task": 1772,
+      "init": 0,
+      "family": "Objec",
+      "base": "from_table_center",
+      "slot": 2
+     },
+     {
+      "task": 330,
+      "init": 5,
+      "family": "Robot",
+      "base": "from_table_center",
+      "slot": 2
+     },
+     {
+      "task": 1445,
+      "init": 16,
+      "family": "Senso",
+      "base": "from_table_center",
+      "slot": 2
+     }
+    ],
+    [
+     {
+      "task": 83,
+      "init": 14,
+      "family": "Backg",
+      "base": "in_the_top_drawer_of_the_wooden_cabinet",
+      "slot": 2
+     },
+     {
+      "task": 737,
+      "init": 6,
+      "family": "Camer",
+      "base": "in_the_top_drawer_of_the_wooden_cabinet",
+      "slot": 2
+     },
+     {
+      "task": 1145,
+      "init": 14,
+      "family": "Langu",
+      "base": "in_the_top_drawer_of_the_wooden_cabinet",
+      "slot": 2
+     },
+     {
+      "task": 2204,
+      "init": 6,
+      "family": "Light",
+      "base": "in_the_top_drawer_of_the_wooden_cabinet",
+      "slot": 2
+     },
+     {
+      "task": 1811,
+      "init": 0,
+      "family": "Objec",
+      "base": "in_the_top_drawer_of_the_wooden_cabinet",
+      "slot": 2
+     },
+     {
+      "task": 389,
+      "init": 6,
+      "family": "Robot",
+      "base": "in_the_top_drawer_of_the_wooden_cabinet",
+      "slot": 2
+     },
+     {
+      "task": 1513,
+      "init": 14,
+      "family": "Senso",
+      "base": "in_the_top_drawer_of_the_wooden_cabinet",
+      "slot": 2
+     },
+     {
+      "task": 109,
+      "init": 41,
+      "family": "Backg",
+      "base": "next_to_the_cookie_box",
+      "slot": 2
+     },
+     {
+      "task": 832,
+      "init": 12,
+      "family": "Camer",
+      "base": "next_to_the_cookie_box",
+      "slot": 2
+     },
+     {
+      "task": 1215,
+      "init": 41,
+      "family": "Langu",
+      "base": "next_to_the_cookie_box",
+      "slot": 2
+     },
+     {
+      "task": 2250,
+      "init": 12,
+      "family": "Light",
+      "base": "next_to_the_cookie_box",
+      "slot": 2
+     },
+     {
+      "task": 1854,
+      "init": 0,
+      "family": "Objec",
+      "base": "next_to_the_cookie_box",
+      "slot": 2
+     },
+     {
+      "task": 465,
+      "init": 12,
+      "family": "Robot",
+      "base": "next_to_the_cookie_box",
+      "slot": 2
+     },
+     {
+      "task": 1597,
+      "init": 41,
+      "family": "Senso",
+      "base": "next_to_the_cookie_box",
+      "slot": 2
+     }
+    ],
+    [
+     {
+      "task": 125,
+      "init": 19,
+      "family": "Backg",
+      "base": "next_to_the_plate",
+      "slot": 2
+     },
+     {
+      "task": 917,
+      "init": 11,
+      "family": "Camer",
+      "base": "next_to_the_plate",
+      "slot": 2
+     },
+     {
+      "task": 1291,
+      "init": 19,
+      "family": "Langu",
+      "base": "next_to_the_plate",
+      "slot": 2
+     },
+     {
+      "task": 2280,
+      "init": 11,
+      "family": "Light",
+      "base": "next_to_the_plate",
+      "slot": 2
+     },
+     {
+      "task": 1887,
+      "init": 0,
+      "family": "Objec",
+      "base": "next_to_the_plate",
+      "slot": 2
+     },
+     {
+      "task": 532,
+      "init": 11,
+      "family": "Robot",
+      "base": "next_to_the_plate",
+      "slot": 2
+     },
+     {
+      "task": 1671,
+      "init": 19,
+      "family": "Senso",
+      "base": "next_to_the_plate",
+      "slot": 2
+     },
+     {
+      "task": 135,
+      "init": 42,
+      "family": "Backg",
+      "base": "next_to_the_ramekin",
+      "slot": 2
+     },
+     {
+      "task": 617,
+      "init": 12,
+      "family": "Camer",
+      "base": "next_to_the_ramekin",
+      "slot": 2
+     },
+     {
+      "task": 1050,
+      "init": 42,
+      "family": "Langu",
+      "base": "next_to_the_ramekin",
+      "slot": 2
+     },
+     {
+      "task": 2287,
+      "init": 12,
+      "family": "Light",
+      "base": "next_to_the_ramekin",
+      "slot": 2
+     },
+     {
+      "task": 1913,
+      "init": 0,
+      "family": "Objec",
+      "base": "next_to_the_ramekin",
+      "slot": 2
+     },
+     {
+      "task": 294,
+      "init": 12,
+      "family": "Robot",
+      "base": "next_to_the_ramekin",
+      "slot": 2
+     },
+     {
+      "task": 1417,
+      "init": 42,
+      "family": "Senso",
+      "base": "next_to_the_ramekin",
+      "slot": 2
+     }
+    ],
+    [
+     {
+      "task": 153,
+      "init": 46,
+      "family": "Backg",
+      "base": "on_the_cookie_box",
+      "slot": 2
+     },
+     {
+      "task": 690,
+      "init": 19,
+      "family": "Camer",
+      "base": "on_the_cookie_box",
+      "slot": 2
+     },
+     {
+      "task": 1092,
+      "init": 46,
+      "family": "Langu",
+      "base": "on_the_cookie_box",
+      "slot": 2
+     },
+     {
+      "task": 2293,
+      "init": 19,
+      "family": "Light",
+      "base": "on_the_cookie_box",
+      "slot": 2
+     },
+     {
+      "task": 1951,
+      "init": 0,
+      "family": "Objec",
+      "base": "on_the_cookie_box",
+      "slot": 2
+     },
+     {
+      "task": 368,
+      "init": 19,
+      "family": "Robot",
+      "base": "on_the_cookie_box",
+      "slot": 2
+     },
+     {
+      "task": 1481,
+      "init": 46,
+      "family": "Senso",
+      "base": "on_the_cookie_box",
+      "slot": 2
+     },
+     {
+      "task": 187,
+      "init": 45,
+      "family": "Backg",
+      "base": "on_the_ramekin",
+      "slot": 2
+     },
+     {
+      "task": 788,
+      "init": 14,
+      "family": "Camer",
+      "base": "on_the_ramekin",
+      "slot": 2
+     },
+     {
+      "task": 1171,
+      "init": 45,
+      "family": "Langu",
+      "base": "on_the_ramekin",
+      "slot": 2
+     },
+     {
+      "task": 2317,
+      "init": 14,
+      "family": "Light",
+      "base": "on_the_ramekin",
+      "slot": 2
+     },
+     {
+      "task": 1995,
+      "init": 0,
+      "family": "Objec",
+      "base": "on_the_ramekin",
+      "slot": 2
+     },
+     {
+      "task": 429,
+      "init": 14,
+      "family": "Robot",
+      "base": "on_the_ramekin",
+      "slot": 2
+     },
+     {
+      "task": 1555,
+      "init": 45,
+      "family": "Senso",
+      "base": "on_the_ramekin",
+      "slot": 2
+     }
+    ],
+    [
+     {
+      "task": 219,
+      "init": 5,
+      "family": "Backg",
+      "base": "on_the_stove",
+      "slot": 2
+     },
+     {
+      "task": 876,
+      "init": 13,
+      "family": "Camer",
+      "base": "on_the_stove",
+      "slot": 2
+     },
+     {
+      "task": 1250,
+      "init": 5,
+      "family": "Langu",
+      "base": "on_the_stove",
+      "slot": 2
+     },
+     {
+      "task": 2352,
+      "init": 13,
+      "family": "Light",
+      "base": "on_the_stove",
+      "slot": 2
+     },
+     {
+      "task": 2037,
+      "init": 0,
+      "family": "Objec",
+      "base": "on_the_stove",
+      "slot": 2
+     },
+     {
+      "task": 490,
+      "init": 13,
+      "family": "Robot",
+      "base": "on_the_stove",
+      "slot": 2
+     },
+     {
+      "task": 1621,
+      "init": 5,
+      "family": "Senso",
+      "base": "on_the_stove",
+      "slot": 2
+     },
+     {
+      "task": 245,
+      "init": 6,
+      "family": "Backg",
+      "base": "on_the_wooden_cabinet",
+      "slot": 2
+     },
+     {
+      "task": 951,
+      "init": 18,
+      "family": "Camer",
+      "base": "on_the_wooden_cabinet",
+      "slot": 2
+     },
+     {
+      "task": 1335,
+      "init": 6,
+      "family": "Langu",
+      "base": "on_the_wooden_cabinet",
+      "slot": 2
+     },
+     {
+      "task": 2383,
+      "init": 18,
+      "family": "Light",
+      "base": "on_the_wooden_cabinet",
+      "slot": 2
+     },
+     {
+      "task": 2069,
+      "init": 0,
+      "family": "Objec",
+      "base": "on_the_wooden_cabinet",
+      "slot": 2
+     },
+     {
+      "task": 570,
+      "init": 18,
+      "family": "Robot",
+      "base": "on_the_wooden_cabinet",
+      "slot": 2
+     },
+     {
+      "task": 1691,
+      "init": 6,
+      "family": "Senso",
+      "base": "on_the_wooden_cabinet",
+      "slot": 2
+     }
+    ]
+   ],
+   "per_block_family_counts": [
+    {
+     "Backg": 2,
+     "Camer": 2,
+     "Langu": 2,
+     "Light": 2,
+     "Objec": 2,
+     "Robot": 2,
+     "Senso": 2
+    },
+    {
+     "Backg": 2,
+     "Camer": 2,
+     "Langu": 2,
+     "Light": 2,
+     "Objec": 2,
+     "Robot": 2,
+     "Senso": 2
+    },
+    {
+     "Backg": 2,
+     "Camer": 2,
+     "Langu": 2,
+     "Light": 2,
+     "Objec": 2,
+     "Robot": 2,
+     "Senso": 2
+    },
+    {
+     "Backg": 2,
+     "Camer": 2,
+     "Langu": 2,
+     "Light": 2,
+     "Objec": 2,
+     "Robot": 2,
+     "Senso": 2
+    },
+    {
+     "Backg": 2,
+     "Camer": 2,
+     "Langu": 2,
+     "Light": 2,
+     "Objec": 2,
+     "Robot": 2,
+     "Senso": 2
+    },
+    {
+     "Backg": 2,
+     "Camer": 2,
+     "Langu": 2,
+     "Light": 2,
+     "Objec": 2,
+     "Robot": 2,
+     "Senso": 2
+    },
+    {
+     "Backg": 2,
+     "Camer": 2,
+     "Langu": 2,
+     "Light": 2,
+     "Objec": 2,
+     "Robot": 2,
+     "Senso": 2
+    },
+    {
+     "Backg": 2,
+     "Camer": 2,
+     "Langu": 2,
+     "Light": 2,
+     "Objec": 2,
+     "Robot": 2,
+     "Senso": 2
+    },
+    {
+     "Backg": 2,
+     "Camer": 2,
+     "Langu": 2,
+     "Light": 2,
+     "Objec": 2,
+     "Robot": 2,
+     "Senso": 2
+    },
+    {
+     "Backg": 2,
+     "Camer": 2,
+     "Langu": 2,
+     "Light": 2,
+     "Objec": 2,
+     "Robot": 2,
+     "Senso": 2
+    },
+    {
+     "Backg": 2,
+     "Camer": 2,
+     "Langu": 2,
+     "Light": 2,
+     "Objec": 2,
+     "Robot": 2,
+     "Senso": 2
+    },
+    {
+     "Backg": 2,
+     "Camer": 2,
+     "Langu": 2,
+     "Light": 2,
+     "Objec": 2,
+     "Robot": 2,
+     "Senso": 2
+    },
+    {
+     "Backg": 2,
+     "Camer": 2,
+     "Langu": 2,
+     "Light": 2,
+     "Objec": 2,
+     "Robot": 2,
+     "Senso": 2
+    },
+    {
+     "Backg": 2,
+     "Camer": 2,
+     "Langu": 2,
+     "Light": 2,
+     "Objec": 2,
+     "Robot": 2,
+     "Senso": 2
+    },
+    {
+     "Backg": 2,
+     "Camer": 2,
+     "Langu": 2,
+     "Light": 2,
+     "Objec": 2,
+     "Robot": 2,
+     "Senso": 2
+    }
+   ]
+  },
+  "g3_K10": {
+   "sizes": [
+    21,
+    21,
+    21,
+    21,
+    21,
+    21,
+    21,
+    21,
+    21,
+    21
+   ],
+   "mean_h": [
+    2.1194904376241426,
+    2.118328443320937,
+    2.118925286215032,
+    2.1172549883489977,
+    2.1174418609984635,
+    2.115601006167552,
+    2.117938346264666,
+    2.118218887139411,
+    2.1164825423706524,
+    2.1170419437772727
+   ],
+   "p95_mean_rate_h": [
+    2.3952887523896664,
+    2.393318721896226,
+    2.3989323169023082,
+    2.3946743642919777,
+    2.393216153432566,
+    2.391262324151409,
+    2.390928778490535,
+    2.39395006629402,
+    2.39752249948743,
+    2.3930282662817945
+   ],
+   "p95_slowest_h": [
+    2.5005421679634905,
+    2.498931362330929,
+    2.5041148652976957,
+    2.497430978268093,
+    2.4988195105678854,
+    2.506761022728725,
+    2.4991921562594976,
+    2.5005365417010648,
+    2.5006316527993353,
+    2.4990471612688503
+   ],
+   "p95_slowest_x_ratiomax_h": [
+    2.7555806799036424,
+    2.7530468521986977,
+    2.7586997633098838,
+    2.7530556910941275,
+    2.7540586382175665,
+    2.7608102535596353,
+    2.7542999729756854,
+    2.7547846818227892,
+    2.7560560235917095,
+    2.7539117230512495
+   ],
+   "worst_h": [
+    4.413520922557849,
+    4.413520922557849,
+    4.413520922557849,
+    4.413520922557849,
+    4.413520922557849,
+    4.413520922557849,
+    4.413520922557849,
+    4.413520922557849,
+    4.413520922557849,
+    4.413520922557849
+   ],
+   "ours_first": [
+    true,
+    false,
+    true,
+    false,
+    true,
+    false,
+    true,
+    false,
+    true,
+    false
+   ],
+   "total_mean_h": 21.17672374222716,
+   "total_p95_mean_rate_h": 22.038070563028995,
+   "total_p95_slowest_h": 22.997574387144518,
+   "total_p95_slowest_x_ratiomax_h": 25.392288555063,
+   "total_worst_h": 44.135209225578485,
+   "ours_share_mean_h": 5.34876611424353,
+   "rival_share_mean_h": 15.722138560955804,
+   "swaps_h": 0.10581906702783372,
+   "blocks": [
+    [
+     {
+      "task": 13,
+      "init": 5,
+      "family": "Backg",
+      "base": "between_the_plate_and_the_ramekin",
+      "slot": 0
+     },
+     {
+      "task": 609,
+      "init": 12,
+      "family": "Camer",
+      "base": "between_the_plate_and_the_ramekin",
+      "slot": 0
+     },
+     {
+      "task": 986,
+      "init": 5,
+      "family": "Langu",
+      "base": "between_the_plate_and_the_ramekin",
+      "slot": 0
+     },
+     {
+      "task": 2110,
+      "init": 12,
+      "family": "Light",
+      "base": "between_the_plate_and_the_ramekin",
+      "slot": 0
+     },
+     {
+      "task": 1726,
+      "init": 0,
+      "family": "Objec",
+      "base": "between_the_plate_and_the_ramekin",
+      "slot": 0
+     },
+     {
+      "task": 258,
+      "init": 12,
+      "family": "Robot",
+      "base": "between_the_plate_and_the_ramekin",
+      "slot": 0
+     },
+     {
+      "task": 1375,
+      "init": 5,
+      "family": "Senso",
+      "base": "between_the_plate_and_the_ramekin",
+      "slot": 0
+     },
+     {
+      "task": 19,
+      "init": 8,
+      "family": "Backg",
+      "base": "between_the_plate_and_the_ramekin",
+      "slot": 1
+     },
+     {
+      "task": 610,
+      "init": 19,
+      "family": "Camer",
+      "base": "between_the_plate_and_the_ramekin",
+      "slot": 1
+     },
+     {
+      "task": 993,
+      "init": 8,
+      "family": "Langu",
+      "base": "between_the_plate_and_the_ramekin",
+      "slot": 1
+     },
+     {
+      "task": 2111,
+      "init": 19,
+      "family": "Light",
+      "base": "between_the_plate_and_the_ramekin",
+      "slot": 1
+     },
+     {
+      "task": 1727,
+      "init": 0,
+      "family": "Objec",
+      "base": "between_the_plate_and_the_ramekin",
+      "slot": 1
+     },
+     {
+      "task": 259,
+      "init": 19,
+      "family": "Robot",
+      "base": "between_the_plate_and_the_ramekin",
+      "slot": 1
+     },
+     {
+      "task": 1377,
+      "init": 8,
+      "family": "Senso",
+      "base": "between_the_plate_and_the_ramekin",
+      "slot": 1
+     },
+     {
+      "task": 21,
+      "init": 11,
+      "family": "Backg",
+      "base": "between_the_plate_and_the_ramekin",
+      "slot": 2
+     },
+     {
+      "task": 611,
+      "init": 43,
+      "family": "Camer",
+      "base": "between_the_plate_and_the_ramekin",
+      "slot": 2
+     },
+     {
+      "task": 996,
+      "init": 11,
+      "family": "Langu",
+      "base": "between_the_plate_and_the_ramekin",
+      "slot": 2
+     },
+     {
+      "task": 2112,
+      "init": 43,
+      "family": "Light",
+      "base": "between_the_plate_and_the_ramekin",
+      "slot": 2
+     },
+     {
+      "task": 1729,
+      "init": 0,
+      "family": "Objec",
+      "base": "between_the_plate_and_the_ramekin",
+      "slot": 2
+     },
+     {
+      "task": 260,
+      "init": 43,
+      "family": "Robot",
+      "base": "between_the_plate_and_the_ramekin",
+      "slot": 2
+     },
+     {
+      "task": 1379,
+      "init": 11,
+      "family": "Senso",
+      "base": "between_the_plate_and_the_ramekin",
+      "slot": 2
+     }
+    ],
+    [
+     {
+      "task": 33,
+      "init": 6,
+      "family": "Backg",
+      "base": "from_table_center",
+      "slot": 0
+     },
+     {
+      "task": 651,
+      "init": 17,
+      "family": "Camer",
+      "base": "from_table_center",
+      "slot": 0
+     },
+     {
+      "task": 1064,
+      "init": 6,
+      "family": "Langu",
+      "base": "from_table_center",
+      "slot": 0
+     },
+     {
+      "task": 2152,
+      "init": 17,
+      "family": "Light",
+      "base": "from_table_center",
+      "slot": 0
+     },
+     {
+      "task": 1769,
+      "init": 0,
+      "family": "Objec",
+      "base": "from_table_center",
+      "slot": 0
+     },
+     {
+      "task": 328,
+      "init": 17,
+      "family": "Robot",
+      "base": "from_table_center",
+      "slot": 0
+     },
+     {
+      "task": 1441,
+      "init": 6,
+      "family": "Senso",
+      "base": "from_table_center",
+      "slot": 0
+     },
+     {
+      "task": 39,
+      "init": 11,
+      "family": "Backg",
+      "base": "from_table_center",
+      "slot": 1
+     },
+     {
+      "task": 653,
+      "init": 43,
+      "family": "Camer",
+      "base": "from_table_center",
+      "slot": 1
+     },
+     {
+      "task": 1067,
+      "init": 11,
+      "family": "Langu",
+      "base": "from_table_center",
+      "slot": 1
+     },
+     {
+      "task": 2155,
+      "init": 43,
+      "family": "Light",
+      "base": "from_table_center",
+      "slot": 1
+     },
+     {
+      "task": 1771,
+      "init": 0,
+      "family": "Objec",
+      "base": "from_table_center",
+      "slot": 1
+     },
+     {
+      "task": 329,
+      "init": 43,
+      "family": "Robot",
+      "base": "from_table_center",
+      "slot": 1
+     },
+     {
+      "task": 1443,
+      "init": 11,
+      "family": "Senso",
+      "base": "from_table_center",
+      "slot": 1
+     },
+     {
+      "task": 41,
+      "init": 16,
+      "family": "Backg",
+      "base": "from_table_center",
+      "slot": 2
+     },
+     {
+      "task": 656,
+      "init": 5,
+      "family": "Camer",
+      "base": "from_table_center",
+      "slot": 2
+     },
+     {
+      "task": 1086,
+      "init": 16,
+      "family": "Langu",
+      "base": "from_table_center",
+      "slot": 2
+     },
+     {
+      "task": 2157,
+      "init": 5,
+      "family": "Light",
+      "base": "from_table_center",
+      "slot": 2
+     },
+     {
+      "task": 1772,
+      "init": 0,
+      "family": "Objec",
+      "base": "from_table_center",
+      "slot": 2
+     },
+     {
+      "task": 330,
+      "init": 5,
+      "family": "Robot",
+      "base": "from_table_center",
+      "slot": 2
+     },
+     {
+      "task": 1445,
+      "init": 16,
+      "family": "Senso",
+      "base": "from_table_center",
+      "slot": 2
+     }
+    ],
+    [
+     {
+      "task": 75,
+      "init": 7,
+      "family": "Backg",
+      "base": "in_the_top_drawer_of_the_wooden_cabinet",
+      "slot": 0
+     },
+     {
+      "task": 735,
+      "init": 15,
+      "family": "Camer",
+      "base": "in_the_top_drawer_of_the_wooden_cabinet",
+      "slot": 0
+     },
+     {
+      "task": 1132,
+      "init": 7,
+      "family": "Langu",
+      "base": "in_the_top_drawer_of_the_wooden_cabinet",
+      "slot": 0
+     },
+     {
+      "task": 2202,
+      "init": 15,
+      "family": "Light",
+      "base": "in_the_top_drawer_of_the_wooden_cabinet",
+      "slot": 0
+     },
+     {
+      "task": 1807,
+      "init": 0,
+      "family": "Objec",
+      "base": "in_the_top_drawer_of_the_wooden_cabinet",
+      "slot": 0
+     },
+     {
+      "task": 387,
+      "init": 15,
+      "family": "Robot",
+      "base": "in_the_top_drawer_of_the_wooden_cabinet",
+      "slot": 0
+     },
+     {
+      "task": 1509,
+      "init": 7,
+      "family": "Senso",
+      "base": "in_the_top_drawer_of_the_wooden_cabinet",
+      "slot": 0
+     },
+     {
+      "task": 79,
+      "init": 11,
+      "family": "Backg",
+      "base": "in_the_top_drawer_of_the_wooden_cabinet",
+      "slot": 1
+     },
+     {
+      "task": 736,
+      "init": 19,
+      "family": "Camer",
+      "base": "in_the_top_drawer_of_the_wooden_cabinet",
+      "slot": 1
+     },
+     {
+      "task": 1134,
+      "init": 11,
+      "family": "Langu",
+      "base": "in_the_top_drawer_of_the_wooden_cabinet",
+      "slot": 1
+     },
+     {
+      "task": 2203,
+      "init": 19,
+      "family": "Light",
+      "base": "in_the_top_drawer_of_the_wooden_cabinet",
+      "slot": 1
+     },
+     {
+      "task": 1810,
+      "init": 0,
+      "family": "Objec",
+      "base": "in_the_top_drawer_of_the_wooden_cabinet",
+      "slot": 1
+     },
+     {
+      "task": 388,
+      "init": 19,
+      "family": "Robot",
+      "base": "in_the_top_drawer_of_the_wooden_cabinet",
+      "slot": 1
+     },
+     {
+      "task": 1511,
+      "init": 11,
+      "family": "Senso",
+      "base": "in_the_top_drawer_of_the_wooden_cabinet",
+      "slot": 1
+     },
+     {
+      "task": 83,
+      "init": 14,
+      "family": "Backg",
+      "base": "in_the_top_drawer_of_the_wooden_cabinet",
+      "slot": 2
+     },
+     {
+      "task": 737,
+      "init": 6,
+      "family": "Camer",
+      "base": "in_the_top_drawer_of_the_wooden_cabinet",
+      "slot": 2
+     },
+     {
+      "task": 1145,
+      "init": 14,
+      "family": "Langu",
+      "base": "in_the_top_drawer_of_the_wooden_cabinet",
+      "slot": 2
+     },
+     {
+      "task": 2204,
+      "init": 6,
+      "family": "Light",
+      "base": "in_the_top_drawer_of_the_wooden_cabinet",
+      "slot": 2
+     },
+     {
+      "task": 1811,
+      "init": 0,
+      "family": "Objec",
+      "base": "in_the_top_drawer_of_the_wooden_cabinet",
+      "slot": 2
+     },
+     {
+      "task": 389,
+      "init": 6,
+      "family": "Robot",
+      "base": "in_the_top_drawer_of_the_wooden_cabinet",
+      "slot": 2
+     },
+     {
+      "task": 1513,
+      "init": 14,
+      "family": "Senso",
+      "base": "in_the_top_drawer_of_the_wooden_cabinet",
+      "slot": 2
+     }
+    ],
+    [
+     {
+      "task": 101,
+      "init": 14,
+      "family": "Backg",
+      "base": "next_to_the_cookie_box",
+      "slot": 0
+     },
+     {
+      "task": 829,
+      "init": 42,
+      "family": "Camer",
+      "base": "next_to_the_cookie_box",
+      "slot": 0
+     },
+     {
+      "task": 1205,
+      "init": 14,
+      "family": "Langu",
+      "base": "next_to_the_cookie_box",
+      "slot": 0
+     },
+     {
+      "task": 2248,
+      "init": 42,
+      "family": "Light",
+      "base": "next_to_the_cookie_box",
+      "slot": 0
+     },
+     {
+      "task": 1852,
+      "init": 0,
+      "family": "Objec",
+      "base": "next_to_the_cookie_box",
+      "slot": 0
+     },
+     {
+      "task": 459,
+      "init": 42,
+      "family": "Robot",
+      "base": "next_to_the_cookie_box",
+      "slot": 0
+     },
+     {
+      "task": 1589,
+      "init": 14,
+      "family": "Senso",
+      "base": "next_to_the_cookie_box",
+      "slot": 0
+     },
+     {
+      "task": 103,
+      "init": 19,
+      "family": "Backg",
+      "base": "next_to_the_cookie_box",
+      "slot": 1
+     },
+     {
+      "task": 831,
+      "init": 47,
+      "family": "Camer",
+      "base": "next_to_the_cookie_box",
+      "slot": 1
+     },
+     {
+      "task": 1211,
+      "init": 19,
+      "family": "Langu",
+      "base": "next_to_the_cookie_box",
+      "slot": 1
+     },
+     {
+      "task": 2249,
+      "init": 47,
+      "family": "Light",
+      "base": "next_to_the_cookie_box",
+      "slot": 1
+     },
+     {
+      "task": 1853,
+      "init": 0,
+      "family": "Objec",
+      "base": "next_to_the_cookie_box",
+      "slot": 1
+     },
+     {
+      "task": 460,
+      "init": 47,
+      "family": "Robot",
+      "base": "next_to_the_cookie_box",
+      "slot": 1
+     },
+     {
+      "task": 1595,
+      "init": 19,
+      "family": "Senso",
+      "base": "next_to_the_cookie_box",
+      "slot": 1
+     },
+     {
+      "task": 109,
+      "init": 41,
+      "family": "Backg",
+      "base": "next_to_the_cookie_box",
+      "slot": 2
+     },
+     {
+      "task": 832,
+      "init": 12,
+      "family": "Camer",
+      "base": "next_to_the_cookie_box",
+      "slot": 2
+     },
+     {
+      "task": 1215,
+      "init": 41,
+      "family": "Langu",
+      "base": "next_to_the_cookie_box",
+      "slot": 2
+     },
+     {
+      "task": 2250,
+      "init": 12,
+      "family": "Light",
+      "base": "next_to_the_cookie_box",
+      "slot": 2
+     },
+     {
+      "task": 1854,
+      "init": 0,
+      "family": "Objec",
+      "base": "next_to_the_cookie_box",
+      "slot": 2
+     },
+     {
+      "task": 465,
+      "init": 12,
+      "family": "Robot",
+      "base": "next_to_the_cookie_box",
+      "slot": 2
+     },
+     {
+      "task": 1597,
+      "init": 41,
+      "family": "Senso",
+      "base": "next_to_the_cookie_box",
+      "slot": 2
+     }
+    ],
+    [
+     {
+      "task": 123,
+      "init": 13,
+      "family": "Backg",
+      "base": "next_to_the_plate",
+      "slot": 0
+     },
+     {
+      "task": 914,
+      "init": 21,
+      "family": "Camer",
+      "base": "next_to_the_plate",
+      "slot": 0
+     },
+     {
+      "task": 1285,
+      "init": 13,
+      "family": "Langu",
+      "base": "next_to_the_plate",
+      "slot": 0
+     },
+     {
+      "task": 2277,
+      "init": 21,
+      "family": "Light",
+      "base": "next_to_the_plate",
+      "slot": 0
+     },
+     {
+      "task": 1884,
+      "init": 0,
+      "family": "Objec",
+      "base": "next_to_the_plate",
+      "slot": 0
+     },
+     {
+      "task": 529,
+      "init": 21,
+      "family": "Robot",
+      "base": "next_to_the_plate",
+      "slot": 0
+     },
+     {
+      "task": 1665,
+      "init": 13,
+      "family": "Senso",
+      "base": "next_to_the_plate",
+      "slot": 0
+     },
+     {
+      "task": 121,
+      "init": 16,
+      "family": "Backg",
+      "base": "next_to_the_plate",
+      "slot": 1
+     },
+     {
+      "task": 916,
+      "init": 8,
+      "family": "Camer",
+      "base": "next_to_the_plate",
+      "slot": 1
+     },
+     {
+      "task": 1286,
+      "init": 16,
+      "family": "Langu",
+      "base": "next_to_the_plate",
+      "slot": 1
+     },
+     {
+      "task": 2279,
+      "init": 8,
+      "family": "Light",
+      "base": "next_to_the_plate",
+      "slot": 1
+     },
+     {
+      "task": 1885,
+      "init": 0,
+      "family": "Objec",
+      "base": "next_to_the_plate",
+      "slot": 1
+     },
+     {
+      "task": 530,
+      "init": 8,
+      "family": "Robot",
+      "base": "next_to_the_plate",
+      "slot": 1
+     },
+     {
+      "task": 1669,
+      "init": 16,
+      "family": "Senso",
+      "base": "next_to_the_plate",
+      "slot": 1
+     },
+     {
+      "task": 125,
+      "init": 19,
+      "family": "Backg",
+      "base": "next_to_the_plate",
+      "slot": 2
+     },
+     {
+      "task": 917,
+      "init": 11,
+      "family": "Camer",
+      "base": "next_to_the_plate",
+      "slot": 2
+     },
+     {
+      "task": 1291,
+      "init": 19,
+      "family": "Langu",
+      "base": "next_to_the_plate",
+      "slot": 2
+     },
+     {
+      "task": 2280,
+      "init": 11,
+      "family": "Light",
+      "base": "next_to_the_plate",
+      "slot": 2
+     },
+     {
+      "task": 1887,
+      "init": 0,
+      "family": "Objec",
+      "base": "next_to_the_plate",
+      "slot": 2
+     },
+     {
+      "task": 532,
+      "init": 11,
+      "family": "Robot",
+      "base": "next_to_the_plate",
+      "slot": 2
+     },
+     {
+      "task": 1671,
+      "init": 19,
+      "family": "Senso",
+      "base": "next_to_the_plate",
+      "slot": 2
+     }
+    ],
+    [
+     {
+      "task": 129,
+      "init": 13,
+      "family": "Backg",
+      "base": "next_to_the_ramekin",
+      "slot": 0
+     },
+     {
+      "task": 614,
+      "init": 45,
+      "family": "Camer",
+      "base": "next_to_the_ramekin",
+      "slot": 0
+     },
+     {
+      "task": 1030,
+      "init": 13,
+      "family": "Langu",
+      "base": "next_to_the_ramekin",
+      "slot": 0
+     },
+     {
+      "task": 2281,
+      "init": 45,
+      "family": "Light",
+      "base": "next_to_the_ramekin",
+      "slot": 0
+     },
+     {
+      "task": 1911,
+      "init": 0,
+      "family": "Objec",
+      "base": "next_to_the_ramekin",
+      "slot": 0
+     },
+     {
+      "task": 290,
+      "init": 45,
+      "family": "Robot",
+      "base": "next_to_the_ramekin",
+      "slot": 0
+     },
+     {
+      "task": 1407,
+      "init": 13,
+      "family": "Senso",
+      "base": "next_to_the_ramekin",
+      "slot": 0
+     },
+     {
+      "task": 133,
+      "init": 18,
+      "family": "Backg",
+      "base": "next_to_the_ramekin",
+      "slot": 1
+     },
+     {
+      "task": 616,
+      "init": 7,
+      "family": "Camer",
+      "base": "next_to_the_ramekin",
+      "slot": 1
+     },
+     {
+      "task": 1036,
+      "init": 18,
+      "family": "Langu",
+      "base": "next_to_the_ramekin",
+      "slot": 1
+     },
+     {
+      "task": 2285,
+      "init": 7,
+      "family": "Light",
+      "base": "next_to_the_ramekin",
+      "slot": 1
+     },
+     {
+      "task": 1912,
+      "init": 0,
+      "family": "Objec",
+      "base": "next_to_the_ramekin",
+      "slot": 1
+     },
+     {
+      "task": 293,
+      "init": 7,
+      "family": "Robot",
+      "base": "next_to_the_ramekin",
+      "slot": 1
+     },
+     {
+      "task": 1409,
+      "init": 18,
+      "family": "Senso",
+      "base": "next_to_the_ramekin",
+      "slot": 1
+     },
+     {
+      "task": 135,
+      "init": 42,
+      "family": "Backg",
+      "base": "next_to_the_ramekin",
+      "slot": 2
+     },
+     {
+      "task": 617,
+      "init": 12,
+      "family": "Camer",
+      "base": "next_to_the_ramekin",
+      "slot": 2
+     },
+     {
+      "task": 1050,
+      "init": 42,
+      "family": "Langu",
+      "base": "next_to_the_ramekin",
+      "slot": 2
+     },
+     {
+      "task": 2287,
+      "init": 12,
+      "family": "Light",
+      "base": "next_to_the_ramekin",
+      "slot": 2
+     },
+     {
+      "task": 1913,
+      "init": 0,
+      "family": "Objec",
+      "base": "next_to_the_ramekin",
+      "slot": 2
+     },
+     {
+      "task": 294,
+      "init": 12,
+      "family": "Robot",
+      "base": "next_to_the_ramekin",
+      "slot": 2
+     },
+     {
+      "task": 1417,
+      "init": 42,
+      "family": "Senso",
+      "base": "next_to_the_ramekin",
+      "slot": 2
+     }
+    ],
+    [
+     {
+      "task": 149,
+      "init": 37,
+      "family": "Backg",
+      "base": "on_the_cookie_box",
+      "slot": 0
+     },
+     {
+      "task": 687,
+      "init": 47,
+      "family": "Camer",
+      "base": "on_the_cookie_box",
+      "slot": 0
+     },
+     {
+      "task": 1090,
+      "init": 37,
+      "family": "Langu",
+      "base": "on_the_cookie_box",
+      "slot": 0
+     },
+     {
+      "task": 2291,
+      "init": 47,
+      "family": "Light",
+      "base": "on_the_cookie_box",
+      "slot": 0
+     },
+     {
+      "task": 1948,
+      "init": 0,
+      "family": "Objec",
+      "base": "on_the_cookie_box",
+      "slot": 0
+     },
+     {
+      "task": 363,
+      "init": 47,
+      "family": "Robot",
+      "base": "on_the_cookie_box",
+      "slot": 0
+     },
+     {
+      "task": 1475,
+      "init": 37,
+      "family": "Senso",
+      "base": "on_the_cookie_box",
+      "slot": 0
+     },
+     {
+      "task": 151,
+      "init": 43,
+      "family": "Backg",
+      "base": "on_the_cookie_box",
+      "slot": 1
+     },
+     {
+      "task": 688,
+      "init": 10,
+      "family": "Camer",
+      "base": "on_the_cookie_box",
+      "slot": 1
+     },
+     {
+      "task": 1091,
+      "init": 43,
+      "family": "Langu",
+      "base": "on_the_cookie_box",
+      "slot": 1
+     },
+     {
+      "task": 2292,
+      "init": 10,
+      "family": "Light",
+      "base": "on_the_cookie_box",
+      "slot": 1
+     },
+     {
+      "task": 1949,
+      "init": 0,
+      "family": "Objec",
+      "base": "on_the_cookie_box",
+      "slot": 1
+     },
+     {
+      "task": 365,
+      "init": 10,
+      "family": "Robot",
+      "base": "on_the_cookie_box",
+      "slot": 1
+     },
+     {
+      "task": 1479,
+      "init": 43,
+      "family": "Senso",
+      "base": "on_the_cookie_box",
+      "slot": 1
+     },
+     {
+      "task": 153,
+      "init": 46,
+      "family": "Backg",
+      "base": "on_the_cookie_box",
+      "slot": 2
+     },
+     {
+      "task": 690,
+      "init": 19,
+      "family": "Camer",
+      "base": "on_the_cookie_box",
+      "slot": 2
+     },
+     {
+      "task": 1092,
+      "init": 46,
+      "family": "Langu",
+      "base": "on_the_cookie_box",
+      "slot": 2
+     },
+     {
+      "task": 2293,
+      "init": 19,
+      "family": "Light",
+      "base": "on_the_cookie_box",
+      "slot": 2
+     },
+     {
+      "task": 1951,
+      "init": 0,
+      "family": "Objec",
+      "base": "on_the_cookie_box",
+      "slot": 2
+     },
+     {
+      "task": 368,
+      "init": 19,
+      "family": "Robot",
+      "base": "on_the_cookie_box",
+      "slot": 2
+     },
+     {
+      "task": 1481,
+      "init": 46,
+      "family": "Senso",
+      "base": "on_the_cookie_box",
+      "slot": 2
+     }
+    ],
+    [
+     {
+      "task": 169,
+      "init": 16,
+      "family": "Backg",
+      "base": "on_the_ramekin",
+      "slot": 0
+     },
+     {
+      "task": 785,
+      "init": 5,
+      "family": "Camer",
+      "base": "on_the_ramekin",
+      "slot": 0
+     },
+     {
+      "task": 1169,
+      "init": 16,
+      "family": "Langu",
+      "base": "on_the_ramekin",
+      "slot": 0
+     },
+     {
+      "task": 2315,
+      "init": 5,
+      "family": "Light",
+      "base": "on_the_ramekin",
+      "slot": 0
+     },
+     {
+      "task": 1993,
+      "init": 0,
+      "family": "Objec",
+      "base": "on_the_ramekin",
+      "slot": 0
+     },
+     {
+      "task": 427,
+      "init": 5,
+      "family": "Robot",
+      "base": "on_the_ramekin",
+      "slot": 0
+     },
+     {
+      "task": 1551,
+      "init": 16,
+      "family": "Senso",
+      "base": "on_the_ramekin",
+      "slot": 0
+     },
+     {
+      "task": 175,
+      "init": 41,
+      "family": "Backg",
+      "base": "on_the_ramekin",
+      "slot": 1
+     },
+     {
+      "task": 787,
+      "init": 9,
+      "family": "Camer",
+      "base": "on_the_ramekin",
+      "slot": 1
+     },
+     {
+      "task": 1170,
+      "init": 41,
+      "family": "Langu",
+      "base": "on_the_ramekin",
+      "slot": 1
+     },
+     {
+      "task": 2316,
+      "init": 9,
+      "family": "Light",
+      "base": "on_the_ramekin",
+      "slot": 1
+     },
+     {
+      "task": 1994,
+      "init": 0,
+      "family": "Objec",
+      "base": "on_the_ramekin",
+      "slot": 1
+     },
+     {
+      "task": 428,
+      "init": 9,
+      "family": "Robot",
+      "base": "on_the_ramekin",
+      "slot": 1
+     },
+     {
+      "task": 1553,
+      "init": 41,
+      "family": "Senso",
+      "base": "on_the_ramekin",
+      "slot": 1
+     },
+     {
+      "task": 187,
+      "init": 45,
+      "family": "Backg",
+      "base": "on_the_ramekin",
+      "slot": 2
+     },
+     {
+      "task": 788,
+      "init": 14,
+      "family": "Camer",
+      "base": "on_the_ramekin",
+      "slot": 2
+     },
+     {
+      "task": 1171,
+      "init": 45,
+      "family": "Langu",
+      "base": "on_the_ramekin",
+      "slot": 2
+     },
+     {
+      "task": 2317,
+      "init": 14,
+      "family": "Light",
+      "base": "on_the_ramekin",
+      "slot": 2
+     },
+     {
+      "task": 1995,
+      "init": 0,
+      "family": "Objec",
+      "base": "on_the_ramekin",
+      "slot": 2
+     },
+     {
+      "task": 429,
+      "init": 14,
+      "family": "Robot",
+      "base": "on_the_ramekin",
+      "slot": 2
+     },
+     {
+      "task": 1555,
+      "init": 45,
+      "family": "Senso",
+      "base": "on_the_ramekin",
+      "slot": 2
+     }
+    ],
+    [
+     {
+      "task": 213,
+      "init": 14,
+      "family": "Backg",
+      "base": "on_the_stove",
+      "slot": 0
+     },
+     {
+      "task": 873,
+      "init": 6,
+      "family": "Camer",
+      "base": "on_the_stove",
+      "slot": 0
+     },
+     {
+      "task": 1247,
+      "init": 14,
+      "family": "Langu",
+      "base": "on_the_stove",
+      "slot": 0
+     },
+     {
+      "task": 2349,
+      "init": 6,
+      "family": "Light",
+      "base": "on_the_stove",
+      "slot": 0
+     },
+     {
+      "task": 2033,
+      "init": 0,
+      "family": "Objec",
+      "base": "on_the_stove",
+      "slot": 0
+     },
+     {
+      "task": 487,
+      "init": 6,
+      "family": "Robot",
+      "base": "on_the_stove",
+      "slot": 0
+     },
+     {
+      "task": 1617,
+      "init": 14,
+      "family": "Senso",
+      "base": "on_the_stove",
+      "slot": 0
+     },
+     {
+      "task": 215,
+      "init": 41,
+      "family": "Backg",
+      "base": "on_the_stove",
+      "slot": 1
+     },
+     {
+      "task": 875,
+      "init": 10,
+      "family": "Camer",
+      "base": "on_the_stove",
+      "slot": 1
+     },
+     {
+      "task": 1249,
+      "init": 41,
+      "family": "Langu",
+      "base": "on_the_stove",
+      "slot": 1
+     },
+     {
+      "task": 2350,
+      "init": 10,
+      "family": "Light",
+      "base": "on_the_stove",
+      "slot": 1
+     },
+     {
+      "task": 2036,
+      "init": 0,
+      "family": "Objec",
+      "base": "on_the_stove",
+      "slot": 1
+     },
+     {
+      "task": 489,
+      "init": 10,
+      "family": "Robot",
+      "base": "on_the_stove",
+      "slot": 1
+     },
+     {
+      "task": 1619,
+      "init": 41,
+      "family": "Senso",
+      "base": "on_the_stove",
+      "slot": 1
+     },
+     {
+      "task": 219,
+      "init": 5,
+      "family": "Backg",
+      "base": "on_the_stove",
+      "slot": 2
+     },
+     {
+      "task": 876,
+      "init": 13,
+      "family": "Camer",
+      "base": "on_the_stove",
+      "slot": 2
+     },
+     {
+      "task": 1250,
+      "init": 5,
+      "family": "Langu",
+      "base": "on_the_stove",
+      "slot": 2
+     },
+     {
+      "task": 2352,
+      "init": 13,
+      "family": "Light",
+      "base": "on_the_stove",
+      "slot": 2
+     },
+     {
+      "task": 2037,
+      "init": 0,
+      "family": "Objec",
+      "base": "on_the_stove",
+      "slot": 2
+     },
+     {
+      "task": 490,
+      "init": 13,
+      "family": "Robot",
+      "base": "on_the_stove",
+      "slot": 2
+     },
+     {
+      "task": 1621,
+      "init": 5,
+      "family": "Senso",
+      "base": "on_the_stove",
+      "slot": 2
+     }
+    ],
+    [
+     {
+      "task": 249,
+      "init": 39,
+      "family": "Backg",
+      "base": "on_the_wooden_cabinet",
+      "slot": 0
+     },
+     {
+      "task": 948,
+      "init": 8,
+      "family": "Camer",
+      "base": "on_the_wooden_cabinet",
+      "slot": 0
+     },
+     {
+      "task": 1328,
+      "init": 39,
+      "family": "Langu",
+      "base": "on_the_wooden_cabinet",
+      "slot": 0
+     },
+     {
+      "task": 2381,
+      "init": 8,
+      "family": "Light",
+      "base": "on_the_wooden_cabinet",
+      "slot": 0
+     },
+     {
+      "task": 2067,
+      "init": 0,
+      "family": "Objec",
+      "base": "on_the_wooden_cabinet",
+      "slot": 0
+     },
+     {
+      "task": 566,
+      "init": 8,
+      "family": "Robot",
+      "base": "on_the_wooden_cabinet",
+      "slot": 0
+     },
+     {
+      "task": 1687,
+      "init": 39,
+      "family": "Senso",
+      "base": "on_the_wooden_cabinet",
+      "slot": 0
+     },
+     {
+      "task": 257,
+      "init": 46,
+      "family": "Backg",
+      "base": "on_the_wooden_cabinet",
+      "slot": 1
+     },
+     {
+      "task": 950,
+      "init": 13,
+      "family": "Camer",
+      "base": "on_the_wooden_cabinet",
+      "slot": 1
+     },
+     {
+      "task": 1330,
+      "init": 46,
+      "family": "Langu",
+      "base": "on_the_wooden_cabinet",
+      "slot": 1
+     },
+     {
+      "task": 2382,
+      "init": 13,
+      "family": "Light",
+      "base": "on_the_wooden_cabinet",
+      "slot": 1
+     },
+     {
+      "task": 2068,
+      "init": 0,
+      "family": "Objec",
+      "base": "on_the_wooden_cabinet",
+      "slot": 1
+     },
+     {
+      "task": 567,
+      "init": 13,
+      "family": "Robot",
+      "base": "on_the_wooden_cabinet",
+      "slot": 1
+     },
+     {
+      "task": 1689,
+      "init": 46,
+      "family": "Senso",
+      "base": "on_the_wooden_cabinet",
+      "slot": 1
+     },
+     {
+      "task": 245,
+      "init": 6,
+      "family": "Backg",
+      "base": "on_the_wooden_cabinet",
+      "slot": 2
+     },
+     {
+      "task": 951,
+      "init": 18,
+      "family": "Camer",
+      "base": "on_the_wooden_cabinet",
+      "slot": 2
+     },
+     {
+      "task": 1335,
+      "init": 6,
+      "family": "Langu",
+      "base": "on_the_wooden_cabinet",
+      "slot": 2
+     },
+     {
+      "task": 2383,
+      "init": 18,
+      "family": "Light",
+      "base": "on_the_wooden_cabinet",
+      "slot": 2
+     },
+     {
+      "task": 2069,
+      "init": 0,
+      "family": "Objec",
+      "base": "on_the_wooden_cabinet",
+      "slot": 2
+     },
+     {
+      "task": 570,
+      "init": 18,
+      "family": "Robot",
+      "base": "on_the_wooden_cabinet",
+      "slot": 2
+     },
+     {
+      "task": 1691,
+      "init": 6,
+      "family": "Senso",
+      "base": "on_the_wooden_cabinet",
+      "slot": 2
+     }
+    ]
+   ],
+   "per_block_family_counts": [
+    {
+     "Backg": 3,
+     "Camer": 3,
+     "Langu": 3,
+     "Light": 3,
+     "Objec": 3,
+     "Robot": 3,
+     "Senso": 3
+    },
+    {
+     "Backg": 3,
+     "Camer": 3,
+     "Langu": 3,
+     "Light": 3,
+     "Objec": 3,
+     "Robot": 3,
+     "Senso": 3
+    },
+    {
+     "Backg": 3,
+     "Camer": 3,
+     "Langu": 3,
+     "Light": 3,
+     "Objec": 3,
+     "Robot": 3,
+     "Senso": 3
+    },
+    {
+     "Backg": 3,
+     "Camer": 3,
+     "Langu": 3,
+     "Light": 3,
+     "Objec": 3,
+     "Robot": 3,
+     "Senso": 3
+    },
+    {
+     "Backg": 3,
+     "Camer": 3,
+     "Langu": 3,
+     "Light": 3,
+     "Objec": 3,
+     "Robot": 3,
+     "Senso": 3
+    },
+    {
+     "Backg": 3,
+     "Camer": 3,
+     "Langu": 3,
+     "Light": 3,
+     "Objec": 3,
+     "Robot": 3,
+     "Senso": 3
+    },
+    {
+     "Backg": 3,
+     "Camer": 3,
+     "Langu": 3,
+     "Light": 3,
+     "Objec": 3,
+     "Robot": 3,
+     "Senso": 3
+    },
+    {
+     "Backg": 3,
+     "Camer": 3,
+     "Langu": 3,
+     "Light": 3,
+     "Objec": 3,
+     "Robot": 3,
+     "Senso": 3
+    },
+    {
+     "Backg": 3,
+     "Camer": 3,
+     "Langu": 3,
+     "Light": 3,
+     "Objec": 3,
+     "Robot": 3,
+     "Senso": 3
+    },
+    {
+     "Backg": 3,
+     "Camer": 3,
+     "Langu": 3,
+     "Light": 3,
+     "Objec": 3,
+     "Robot": 3,
+     "Senso": 3
+    }
+   ]
+  }
+ },
+ "ratio": {
+  "ours": {
+   "min": 0.8954664234309967,
+   "max": 1.340247322387119,
+   "mean": 1.0734048566943561,
+   "n": 4
+  },
+  "riv": {
+   "min": 0.4595399871170613,
+   "max": 1.0246269838968176,
+   "mean": 0.87068043433645,
+   "n": 4
+  }
+ }
+}

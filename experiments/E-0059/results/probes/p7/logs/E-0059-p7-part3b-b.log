@@ -1,0 +1,7 @@
+START 1797663023 n4 CPU
+Traceback (most recent call last):
+  File "/NAS/SJ/POSTECH/dl_imp/project/experiments/E-0059/code/p7_part3b.py", line 16, in <module>
+    res[f'threads{nt}']=dict(run_to_run_max=float(max(np.abs(x-y).max() for x,y in zip(a,b))),vs_board_stored_tt_max=float(max(np.abs(a[i]-r[f'tt{i}']).max() for i in range(len(strs)))),vs_p3_table_max=float(max(np.abs(a[i]-z['tt'][ix[strs[i]]]).max() for i in range(len(strs)) if strs[i] in ix),default=None),n_in_p3_table=int(sum(s in ix for s in strs)))
+                                                                                                                                                                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: max() arg is an empty sequence
+EXIT 1 1797663042

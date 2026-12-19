@@ -30,3 +30,5 @@ Contribution on Cycle lines and contest briefs; framing source for derivations; 
 scripts/slots.py (54cc121): over the load limit a call starts while the CPUs are measured under 50% busy. Our issue 261219-1431; the E-0059 p6 reading had waited 66 min on an idle machine, was ended by pid and restarted 14:40.
 ## 2026-12-19 kit cd42527 -> f4770b9
 Cheaper executors and plans, retry briefs name the cause, marks on goal_sources entries, track needs a pid. The project's limit of 2 concurrent calls stays (user directive).
+## 2026-12-19 kit f4770b9 -> 1f9aab4
+Scripts and prompts of the idea cycle copied; not switched on (the trial names two other projects, kit.json has no `idea_cycle`).

@@ -1,0 +1,11 @@
+RUN e2e_ours rc=0 wall 113.297102645
+RUN fx_async_280 rc=0 wall 245.616034856
+RUN fx_async_279 rc=0 wall 259.390156933
+RUN e2e_rival rc=0 wall 309.607112268
+RUN fx_async_281 rc=0 wall 219.570150947
+RUN client_test rc=0 wall 172.266331955
+RUN fx_sync_280 rc=0 wall 607.553565264
+RUN fx_sync_279 rc=0 wall 654.039795264
+RUN fx_async_0 rc=0 wall 209.941114379
+RUN fx_sync_281 rc=0 wall 572.482099317
+RUN fx_sync_0 rc=0 wall 574.830681176

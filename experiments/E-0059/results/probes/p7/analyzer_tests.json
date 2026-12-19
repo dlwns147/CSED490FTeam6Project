@@ -1,0 +1,133 @@
+{
+ "tests": [
+  {
+   "name": "identical arms: estimates and bounds 0",
+   "ok": true,
+   "detail": "{'estimate_family': 0.0, 'base_task': [0.0, 0.0], 'family': [0.0, 0.0]}"
+  },
+  {
+   "name": "identical arms: decision is a nonpositive tie with both upper bounds <= 0 (confirmed nonpositive by the table)",
+   "ok": true,
+   "detail": "confirmed_nonpositive"
+  },
+  {
+   "name": "ours always right, rival always wrong: +100 and both bounds +100",
+   "ok": true,
+   "detail": "{'estimate_family': 100.0, 'base_task': [100.0, 100.0], 'family': [100.0, 100.0]}"
+  },
+  {
+   "name": "... decision win",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "ours always wrong, rival always right: -100, nonpositive confirmed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "missing cell refused",
+   "ok": true,
+   "detail": "missing cells of rival: 1 e.g. [(1691, 6)]"
+  },
+  {
+   "name": "doubled cell refused",
+   "ok": true,
+   "detail": "doubled cell ((21, 11), 'rival')"
+  },
+  {
+   "name": "wrong hash refused",
+   "ok": true,
+   "detail": "wrong hash on ((33, 6), 'rival'): cells_sha 0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "name": "starts differing between arms refused",
+   "ok": true,
+   "detail": "starts differ between arms on (33, 6)"
+  },
+  {
+   "name": "start differing from the manifest refused",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "verdict of a refused panel is invalid, no accept, no kill",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "success at action 279 scores 1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "success at action 280 scores 1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "a 281st action refused",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "cap failure scores 0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "hold-only terminal flag recorded separately and scored by its action count",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "abort refused",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "archived 210: cell-mean point +10.0",
+   "ok": true,
+   "detail": "10.000"
+  },
+  {
+   "name": "archived 210: p2's estimator gives [3.8, 15.3] and [0.9, 20.2]",
+   "ok": true,
+   "detail": "(array([ 3.77, 15.28]), array([ 0.95, 20.19]))"
+  },
+  {
+   "name": "archived 210: analyzer mode 'p2' (cells weighted, a generator per axis) gives +10.0 with [3.8, 15.3] and [0.9, 20.2]",
+   "ok": true,
+   "detail": "(array([ 3.77, 15.28]), array([ 0.95, 20.19]))"
+  },
+  {
+   "name": "balanced panel210: base-task and family point estimates identical and equal to the cell mean",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "registered_on_archived": {
+  "estimate_base": 9.128017905726885,
+  "estimate_family": 10.099581545632715,
+  "base_task": [
+   2.9276122123490547,
+   14.63386876281613
+  ],
+  "family": [
+   0.9523809523809528,
+   20.229885057471268
+  ],
+  "reproduces_p2_intervals": false
+ },
+ "p2_ratio": {
+  "base_task": [
+   3.7735849056603774,
+   15.277777777777779
+  ],
+  "family": [
+   0.9478672985781991,
+   20.192307692307693
+  ]
+ },
+ "cell_mean": 10.0
+}

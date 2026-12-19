@@ -1,0 +1,22 @@
+START 1797663104 n3 CPU
+{
+ "torch": "2.7.1+cu126",
+ "machine": "n3",
+ "cpu": "x86_64",
+ "n_stored": 20,
+ "mkl": true,
+ "threads_default": 2,
+ "threads1": {
+  "run_to_run_max": 0.0,
+  "vs_board_stored_tt_max": 0.00015401840209960938
+ },
+ "threads6": {
+  "run_to_run_max": 0.0,
+  "vs_board_stored_tt_max": 0.00015401840209960938
+ },
+ "panel12_threads1_vs_p3_table_max": 0.00015401840209960938,
+ "panel12_threads6_vs_p3_table_max": 0.00015401840209960938,
+ "threads1_vs_threads6_max": 0.0,
+ "p3_table_vs_board_stored_max": null
+}
+EXIT 0 1797663126

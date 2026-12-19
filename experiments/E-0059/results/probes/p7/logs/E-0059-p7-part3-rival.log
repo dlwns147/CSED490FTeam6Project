@@ -1,0 +1,6 @@
+START 1797662681 n3 CPU
+  File "/NAS/SJ/POSTECH/dl_imp/project/experiments/E-0059/code/p7_part3_rival.py", line 9
+    need=sorted({L[str(x['task'])] for k in ('panel210','dev70') for x in c[k]]); res=dict(ckpt_md5=hashlib.md5(open(ck,'rb').read()).hexdigest(),ckpt_sha256=sha(ck),n_strings=len(need),stored_strings_equal_cells_strings=(sorted(S)==need),stored_npz_sha256=sha(P+'p3/text_rival_recovered.npz'))
+                                                                              ^
+SyntaxError: closing parenthesis ']' does not match opening parenthesis '{'
+EXIT 1 1797662682

@@ -1,0 +1,917 @@
+{
+ "fixtures": {
+  "fx_async_279": {
+   "ok": true,
+   "acts": 279,
+   "holds": 2,
+   "t": 281,
+   "t_ok": 281,
+   "last_tick_acts": 279,
+   "last_tick_holds": 2,
+   "env_steps": 281,
+   "dd_set": [
+    2
+   ],
+   "n_decisions": 36,
+   "reset_inside_step": true,
+   "pre_success": true,
+   "info_is_success": true,
+   "pre_term": true,
+   "pre_trunc": false,
+   "post_differs_from_pre": true,
+   "episode_wall_s": 252.76539087295532,
+   "steps_per_s": 1.111702828577651
+  },
+  "fx_async_280": {
+   "ok": true,
+   "acts": 280,
+   "holds": 2,
+   "t": 282,
+   "t_ok": 282,
+   "last_tick_acts": 280,
+   "last_tick_holds": 2,
+   "env_steps": 282,
+   "dd_set": [
+    2
+   ],
+   "n_decisions": 36,
+   "reset_inside_step": true,
+   "pre_success": true,
+   "info_is_success": true,
+   "pre_term": true,
+   "pre_trunc": false,
+   "post_differs_from_pre": true,
+   "episode_wall_s": 238.7960090637207,
+   "steps_per_s": 1.180924258766614
+  },
+  "fx_async_281": {
+   "ok": false,
+   "acts": 280,
+   "holds": 2,
+   "t": 282,
+   "t_ok": null,
+   "last_tick_acts": 280,
+   "last_tick_holds": 2,
+   "env_steps": 282,
+   "dd_set": [
+    2
+   ],
+   "n_decisions": 36,
+   "reset_inside_step": false,
+   "pre_success": false,
+   "info_is_success": false,
+   "pre_term": false,
+   "pre_trunc": false,
+   "post_differs_from_pre": false,
+   "episode_wall_s": 214.986159324646,
+   "steps_per_s": 1.311712348766405
+  },
+  "fx_async_0": {
+   "ok": false,
+   "acts": 280,
+   "holds": 2,
+   "t": 282,
+   "t_ok": null,
+   "last_tick_acts": 280,
+   "last_tick_holds": 2,
+   "env_steps": 282,
+   "dd_set": [
+    2
+   ],
+   "n_decisions": 36,
+   "reset_inside_step": false,
+   "pre_success": false,
+   "info_is_success": false,
+   "pre_term": false,
+   "pre_trunc": false,
+   "post_differs_from_pre": false,
+   "episode_wall_s": 206.01658391952515,
+   "steps_per_s": 1.3688218425665952
+  },
+  "fx_sync_279": {
+   "ok": true,
+   "acts": 279,
+   "holds": 576,
+   "t": 855,
+   "t_ok": 855,
+   "last_tick_acts": 279,
+   "last_tick_holds": 576,
+   "env_steps": 855,
+   "dd_set": [
+    24
+   ],
+   "n_decisions": 24,
+   "reset_inside_step": true,
+   "pre_success": true,
+   "info_is_success": true,
+   "pre_term": true,
+   "pre_trunc": false,
+   "post_differs_from_pre": true,
+   "episode_wall_s": 647.4521560668945,
+   "steps_per_s": 1.3205608970304543
+  },
+  "fx_sync_280": {
+   "ok": true,
+   "acts": 280,
+   "holds": 576,
+   "t": 856,
+   "t_ok": 856,
+   "last_tick_acts": 280,
+   "last_tick_holds": 576,
+   "env_steps": 856,
+   "dd_set": [
+    24
+   ],
+   "n_decisions": 24,
+   "reset_inside_step": true,
+   "pre_success": true,
+   "info_is_success": true,
+   "pre_term": true,
+   "pre_trunc": false,
+   "post_differs_from_pre": true,
+   "episode_wall_s": 601.2127404212952,
+   "steps_per_s": 1.4237888561712193
+  },
+  "fx_sync_281": {
+   "ok": false,
+   "acts": 280,
+   "holds": 576,
+   "t": 856,
+   "t_ok": null,
+   "last_tick_acts": 280,
+   "last_tick_holds": 576,
+   "env_steps": 856,
+   "dd_set": [
+    24
+   ],
+   "n_decisions": 24,
+   "reset_inside_step": false,
+   "pre_success": false,
+   "info_is_success": false,
+   "pre_term": false,
+   "pre_trunc": false,
+   "post_differs_from_pre": false,
+   "episode_wall_s": 569.4945108890533,
+   "steps_per_s": 1.503087358407854
+  },
+  "fx_sync_0": {
+   "ok": false,
+   "acts": 280,
+   "holds": 576,
+   "t": 856,
+   "t_ok": null,
+   "last_tick_acts": 280,
+   "last_tick_holds": 576,
+   "env_steps": 856,
+   "dd_set": [
+    24
+   ],
+   "n_decisions": 24,
+   "reset_inside_step": false,
+   "pre_success": false,
+   "info_is_success": false,
+   "pre_term": false,
+   "pre_trunc": false,
+   "post_differs_from_pre": false,
+   "episode_wall_s": 571.3421132564545,
+   "steps_per_s": 1.498226684395962
+  }
+ },
+ "e2e": {
+  "e2e_ours": {
+   "ok": true,
+   "acts": 74,
+   "holds": 2,
+   "t": 76,
+   "t_ok": 76,
+   "dd": [
+    2,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1
+   ],
+   "n_decisions": 10,
+   "episode_wall_s": 106.51860404014587,
+   "s_per_tick": 1.4015605794756036,
+   "noise_rule": 1,
+   "pre_success": true,
+   "info_is_success": true,
+   "reset_inside_step": true,
+   "p5_fields": [
+    "host",
+    "load",
+    "loop_end",
+    "pi_ms",
+    "plan",
+    "pol_up"
+   ],
+   "plan_s": [
+    0.4655,
+    0.0281,
+    0.028,
+    0.0275,
+    0.0274
+   ],
+   "decision_pics_match_tick_hashes": true
+  },
+  "e2e_rival": {
+   "ok": true,
+   "acts": 175,
+   "holds": 375,
+   "t": 550,
+   "t_ok": 550,
+   "dd": [
+    25,
+    25,
+    25,
+    25,
+    25,
+    25,
+    25,
+    25,
+    25,
+    25,
+    25,
+    25,
+    25,
+    25,
+    25
+   ],
+   "n_decisions": 15,
+   "episode_wall_s": 306.03008675575256,
+   "s_per_tick": 0.5564183395559138,
+   "noise_rule": 0,
+   "pre_success": true,
+   "info_is_success": true,
+   "reset_inside_step": true,
+   "p5_fields": [
+    "host",
+    "load",
+    "loop_end",
+    "pi_ms",
+    "plan",
+    "pol_up"
+   ],
+   "plan_s": [
+    0.6867,
+    0.0408,
+    0.0425,
+    0.057,
+    0.0454
+   ],
+   "decision_pics_match_tick_hashes": true
+  },
+  "client_test": {
+   "ok": false,
+   "acts": 280,
+   "holds": 4,
+   "t": 284,
+   "t_ok": null,
+   "dd": [
+    4,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "n_decisions": 36,
+   "episode_wall_s": 169.41844391822815,
+   "s_per_tick": 0.5965438166134794,
+   "noise_rule": 1,
+   "pre_success": false,
+   "info_is_success": false,
+   "reset_inside_step": false,
+   "p5_fields": [
+    "host",
+    "load",
+    "loop_end",
+    "pi_ms",
+    "plan",
+    "pol_up"
+   ],
+   "plan_s": [
+    0.3424,
+    0.0227,
+    0.0193,
+    0.0197,
+    0.0217
+   ],
+   "decision_pics_match_tick_hashes": true,
+   "server_fields": [
+    [
+     1797668919.8953862,
+     3496560,
+     5000001500,
+     0
+    ],
+    [
+     1797668924.7819693,
+     3499962,
+     5000001500,
+     1
+    ],
+    [
+     1797668929.5493965,
+     3496994,
+     5000001500,
+     2
+    ]
+   ]
+  }
+ },
+ "checks": [
+  {
+   "name": "fx_async_279: outcome success",
+   "ok": true,
+   "detail": "{'ok': True, 'acts': 279, 'holds': 2, 't': 281, 't_ok': 281, 'last_tick_acts': 279, 'last_tick_holds': 2, 'env_steps': 281, 'dd_set': [2], 'n_decisions': 36, 'reset_inside_step': True, 'pre_success': True, 'info_is_success': True, 'pre_term': True, 'pre_trunc': False, 'post_differs_from_pre': True, "
+  },
+  {
+   "name": "fx_async_279: executed actions == 279",
+   "ok": true,
+   "detail": "(279, 279)"
+  },
+  {
+   "name": "fx_async_279: no 281st action (largest action count in the per-tick record <= 280)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "fx_async_279: holds are not counted as actions (t == acts + holds, holds > 0)",
+   "ok": true,
+   "detail": "(281, 279, 2)"
+  },
+  {
+   "name": "fx_async_279: every env step has a per-tick record (ticks == env steps == t)",
+   "ok": true,
+   "detail": "(281, 281, 281)"
+  },
+  {
+   "name": "fx_async_279: delays are ceil(ms/50) = 2 ticks",
+   "ok": true,
+   "detail": "[2]"
+  },
+  {
+   "name": "fx_async_279: pre-reset snapshot success flag True and equals the flag the loop scores (info is_success)",
+   "ok": true,
+   "detail": "(True, True)"
+  },
+  {
+   "name": "fx_async_279: the env resets itself inside the terminal step: True",
+   "ok": true,
+   "detail": "True"
+  },
+  {
+   "name": "fx_async_279: the terminal snapshot is before the reset (state after the loop differs from it exactly when a reset ran)",
+   "ok": true,
+   "detail": "True"
+  },
+  {
+   "name": "fx_async_279: every decision carries the picture hashes of its two ticks",
+   "ok": true,
+   "detail": "36"
+  },
+  {
+   "name": "fx_async_279: picture hash of every tick recorded (drawn)",
+   "ok": true,
+   "detail": "281"
+  },
+  {
+   "name": "fx_async_279: episode wall time recorded",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "fx_async_280: outcome success",
+   "ok": true,
+   "detail": "{'ok': True, 'acts': 280, 'holds': 2, 't': 282, 't_ok': 282, 'last_tick_acts': 280, 'last_tick_holds': 2, 'env_steps': 282, 'dd_set': [2], 'n_decisions': 36, 'reset_inside_step': True, 'pre_success': True, 'info_is_success': True, 'pre_term': True, 'pre_trunc': False, 'post_differs_from_pre': True, "
+  },
+  {
+   "name": "fx_async_280: executed actions == 280",
+   "ok": true,
+   "detail": "(280, 280)"
+  },
+  {
+   "name": "fx_async_280: no 281st action (largest action count in the per-tick record <= 280)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "fx_async_280: holds are not counted as actions (t == acts + holds, holds > 0)",
+   "ok": true,
+   "detail": "(282, 280, 2)"
+  },
+  {
+   "name": "fx_async_280: every env step has a per-tick record (ticks == env steps == t)",
+   "ok": true,
+   "detail": "(282, 282, 282)"
+  },
+  {
+   "name": "fx_async_280: delays are ceil(ms/50) = 2 ticks",
+   "ok": true,
+   "detail": "[2]"
+  },
+  {
+   "name": "fx_async_280: pre-reset snapshot success flag True and equals the flag the loop scores (info is_success)",
+   "ok": true,
+   "detail": "(True, True)"
+  },
+  {
+   "name": "fx_async_280: the env resets itself inside the terminal step: True",
+   "ok": true,
+   "detail": "True"
+  },
+  {
+   "name": "fx_async_280: the terminal snapshot is before the reset (state after the loop differs from it exactly when a reset ran)",
+   "ok": true,
+   "detail": "True"
+  },
+  {
+   "name": "fx_async_280: every decision carries the picture hashes of its two ticks",
+   "ok": true,
+   "detail": "36"
+  },
+  {
+   "name": "fx_async_280: picture hash of every tick recorded (drawn)",
+   "ok": true,
+   "detail": "282"
+  },
+  {
+   "name": "fx_async_280: episode wall time recorded",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "fx_async_281: outcome failure",
+   "ok": true,
+   "detail": "{'ok': False, 'acts': 280, 'holds': 2, 't': 282, 't_ok': None, 'last_tick_acts': 280, 'last_tick_holds': 2, 'env_steps': 282, 'dd_set': [2], 'n_decisions': 36, 'reset_inside_step': False, 'pre_success': False, 'info_is_success': False, 'pre_term': False, 'pre_trunc': False, 'post_differs_from_pre': "
+  },
+  {
+   "name": "fx_async_281: executed actions == 280",
+   "ok": true,
+   "detail": "(280, 280)"
+  },
+  {
+   "name": "fx_async_281: no 281st action (largest action count in the per-tick record <= 280)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "fx_async_281: holds are not counted as actions (t == acts + holds, holds > 0)",
+   "ok": true,
+   "detail": "(282, 280, 2)"
+  },
+  {
+   "name": "fx_async_281: every env step has a per-tick record (ticks == env steps == t)",
+   "ok": true,
+   "detail": "(282, 282, 282)"
+  },
+  {
+   "name": "fx_async_281: delays are ceil(ms/50) = 2 ticks",
+   "ok": true,
+   "detail": "[2]"
+  },
+  {
+   "name": "fx_async_281: pre-reset snapshot success flag False and equals the flag the loop scores (info is_success)",
+   "ok": true,
+   "detail": "(False, False)"
+  },
+  {
+   "name": "fx_async_281: the env resets itself inside the terminal step: False",
+   "ok": true,
+   "detail": "False"
+  },
+  {
+   "name": "fx_async_281: the terminal snapshot is before the reset (state after the loop differs from it exactly when a reset ran)",
+   "ok": true,
+   "detail": "False"
+  },
+  {
+   "name": "fx_async_281: every decision carries the picture hashes of its two ticks",
+   "ok": true,
+   "detail": "36"
+  },
+  {
+   "name": "fx_async_281: picture hash of every tick recorded (drawn)",
+   "ok": true,
+   "detail": "282"
+  },
+  {
+   "name": "fx_async_281: episode wall time recorded",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "fx_async_0: outcome failure",
+   "ok": true,
+   "detail": "{'ok': False, 'acts': 280, 'holds': 2, 't': 282, 't_ok': None, 'last_tick_acts': 280, 'last_tick_holds': 2, 'env_steps': 282, 'dd_set': [2], 'n_decisions': 36, 'reset_inside_step': False, 'pre_success': False, 'info_is_success': False, 'pre_term': False, 'pre_trunc': False, 'post_differs_from_pre': "
+  },
+  {
+   "name": "fx_async_0: executed actions == 280",
+   "ok": true,
+   "detail": "(280, 280)"
+  },
+  {
+   "name": "fx_async_0: no 281st action (largest action count in the per-tick record <= 280)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "fx_async_0: holds are not counted as actions (t == acts + holds, holds > 0)",
+   "ok": true,
+   "detail": "(282, 280, 2)"
+  },
+  {
+   "name": "fx_async_0: every env step has a per-tick record (ticks == env steps == t)",
+   "ok": true,
+   "detail": "(282, 282, 282)"
+  },
+  {
+   "name": "fx_async_0: delays are ceil(ms/50) = 2 ticks",
+   "ok": true,
+   "detail": "[2]"
+  },
+  {
+   "name": "fx_async_0: pre-reset snapshot success flag False and equals the flag the loop scores (info is_success)",
+   "ok": true,
+   "detail": "(False, False)"
+  },
+  {
+   "name": "fx_async_0: the env resets itself inside the terminal step: False",
+   "ok": true,
+   "detail": "False"
+  },
+  {
+   "name": "fx_async_0: the terminal snapshot is before the reset (state after the loop differs from it exactly when a reset ran)",
+   "ok": true,
+   "detail": "False"
+  },
+  {
+   "name": "fx_async_0: every decision carries the picture hashes of its two ticks",
+   "ok": true,
+   "detail": "36"
+  },
+  {
+   "name": "fx_async_0: picture hash of every tick recorded (drawn)",
+   "ok": true,
+   "detail": "282"
+  },
+  {
+   "name": "fx_async_0: episode wall time recorded",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "fx_sync_279: outcome success",
+   "ok": true,
+   "detail": "{'ok': True, 'acts': 279, 'holds': 576, 't': 855, 't_ok': 855, 'last_tick_acts': 279, 'last_tick_holds': 576, 'env_steps': 855, 'dd_set': [24], 'n_decisions': 24, 'reset_inside_step': True, 'pre_success': True, 'info_is_success': True, 'pre_term': True, 'pre_trunc': False, 'post_differs_from_pre': T"
+  },
+  {
+   "name": "fx_sync_279: executed actions == 279",
+   "ok": true,
+   "detail": "(279, 279)"
+  },
+  {
+   "name": "fx_sync_279: no 281st action (largest action count in the per-tick record <= 280)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "fx_sync_279: holds are not counted as actions (t == acts + holds, holds > 0)",
+   "ok": true,
+   "detail": "(855, 279, 576)"
+  },
+  {
+   "name": "fx_sync_279: every env step has a per-tick record (ticks == env steps == t)",
+   "ok": true,
+   "detail": "(855, 855, 855)"
+  },
+  {
+   "name": "fx_sync_279: delays are ceil(ms/50) = 24 ticks",
+   "ok": true,
+   "detail": "[24]"
+  },
+  {
+   "name": "fx_sync_279: pre-reset snapshot success flag True and equals the flag the loop scores (info is_success)",
+   "ok": true,
+   "detail": "(True, True)"
+  },
+  {
+   "name": "fx_sync_279: the env resets itself inside the terminal step: True",
+   "ok": true,
+   "detail": "True"
+  },
+  {
+   "name": "fx_sync_279: the terminal snapshot is before the reset (state after the loop differs from it exactly when a reset ran)",
+   "ok": true,
+   "detail": "True"
+  },
+  {
+   "name": "fx_sync_279: every decision carries the picture hashes of its two ticks",
+   "ok": true,
+   "detail": "24"
+  },
+  {
+   "name": "fx_sync_279: picture hash of every tick recorded (drawn)",
+   "ok": true,
+   "detail": "855"
+  },
+  {
+   "name": "fx_sync_279: episode wall time recorded",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "fx_sync_280: outcome success",
+   "ok": true,
+   "detail": "{'ok': True, 'acts': 280, 'holds': 576, 't': 856, 't_ok': 856, 'last_tick_acts': 280, 'last_tick_holds': 576, 'env_steps': 856, 'dd_set': [24], 'n_decisions': 24, 'reset_inside_step': True, 'pre_success': True, 'info_is_success': True, 'pre_term': True, 'pre_trunc': False, 'post_differs_from_pre': T"
+  },
+  {
+   "name": "fx_sync_280: executed actions == 280",
+   "ok": true,
+   "detail": "(280, 280)"
+  },
+  {
+   "name": "fx_sync_280: no 281st action (largest action count in the per-tick record <= 280)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "fx_sync_280: holds are not counted as actions (t == acts + holds, holds > 0)",
+   "ok": true,
+   "detail": "(856, 280, 576)"
+  },
+  {
+   "name": "fx_sync_280: every env step has a per-tick record (ticks == env steps == t)",
+   "ok": true,
+   "detail": "(856, 856, 856)"
+  },
+  {
+   "name": "fx_sync_280: delays are ceil(ms/50) = 24 ticks",
+   "ok": true,
+   "detail": "[24]"
+  },
+  {
+   "name": "fx_sync_280: pre-reset snapshot success flag True and equals the flag the loop scores (info is_success)",
+   "ok": true,
+   "detail": "(True, True)"
+  },
+  {
+   "name": "fx_sync_280: the env resets itself inside the terminal step: True",
+   "ok": true,
+   "detail": "True"
+  },
+  {
+   "name": "fx_sync_280: the terminal snapshot is before the reset (state after the loop differs from it exactly when a reset ran)",
+   "ok": true,
+   "detail": "True"
+  },
+  {
+   "name": "fx_sync_280: every decision carries the picture hashes of its two ticks",
+   "ok": true,
+   "detail": "24"
+  },
+  {
+   "name": "fx_sync_280: picture hash of every tick recorded (drawn)",
+   "ok": true,
+   "detail": "856"
+  },
+  {
+   "name": "fx_sync_280: episode wall time recorded",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "fx_sync_281: outcome failure",
+   "ok": true,
+   "detail": "{'ok': False, 'acts': 280, 'holds': 576, 't': 856, 't_ok': None, 'last_tick_acts': 280, 'last_tick_holds': 576, 'env_steps': 856, 'dd_set': [24], 'n_decisions': 24, 'reset_inside_step': False, 'pre_success': False, 'info_is_success': False, 'pre_term': False, 'pre_trunc': False, 'post_differs_from_p"
+  },
+  {
+   "name": "fx_sync_281: executed actions == 280",
+   "ok": true,
+   "detail": "(280, 280)"
+  },
+  {
+   "name": "fx_sync_281: no 281st action (largest action count in the per-tick record <= 280)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "fx_sync_281: holds are not counted as actions (t == acts + holds, holds > 0)",
+   "ok": true,
+   "detail": "(856, 280, 576)"
+  },
+  {
+   "name": "fx_sync_281: every env step has a per-tick record (ticks == env steps == t)",
+   "ok": true,
+   "detail": "(856, 856, 856)"
+  },
+  {
+   "name": "fx_sync_281: delays are ceil(ms/50) = 24 ticks",
+   "ok": true,
+   "detail": "[24]"
+  },
+  {
+   "name": "fx_sync_281: pre-reset snapshot success flag False and equals the flag the loop scores (info is_success)",
+   "ok": true,
+   "detail": "(False, False)"
+  },
+  {
+   "name": "fx_sync_281: the env resets itself inside the terminal step: False",
+   "ok": true,
+   "detail": "False"
+  },
+  {
+   "name": "fx_sync_281: the terminal snapshot is before the reset (state after the loop differs from it exactly when a reset ran)",
+   "ok": true,
+   "detail": "False"
+  },
+  {
+   "name": "fx_sync_281: every decision carries the picture hashes of its two ticks",
+   "ok": true,
+   "detail": "24"
+  },
+  {
+   "name": "fx_sync_281: picture hash of every tick recorded (drawn)",
+   "ok": true,
+   "detail": "856"
+  },
+  {
+   "name": "fx_sync_281: episode wall time recorded",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "fx_sync_0: outcome failure",
+   "ok": true,
+   "detail": "{'ok': False, 'acts': 280, 'holds': 576, 't': 856, 't_ok': None, 'last_tick_acts': 280, 'last_tick_holds': 576, 'env_steps': 856, 'dd_set': [24], 'n_decisions': 24, 'reset_inside_step': False, 'pre_success': False, 'info_is_success': False, 'pre_term': False, 'pre_trunc': False, 'post_differs_from_p"
+  },
+  {
+   "name": "fx_sync_0: executed actions == 280",
+   "ok": true,
+   "detail": "(280, 280)"
+  },
+  {
+   "name": "fx_sync_0: no 281st action (largest action count in the per-tick record <= 280)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "fx_sync_0: holds are not counted as actions (t == acts + holds, holds > 0)",
+   "ok": true,
+   "detail": "(856, 280, 576)"
+  },
+  {
+   "name": "fx_sync_0: every env step has a per-tick record (ticks == env steps == t)",
+   "ok": true,
+   "detail": "(856, 856, 856)"
+  },
+  {
+   "name": "fx_sync_0: delays are ceil(ms/50) = 24 ticks",
+   "ok": true,
+   "detail": "[24]"
+  },
+  {
+   "name": "fx_sync_0: pre-reset snapshot success flag False and equals the flag the loop scores (info is_success)",
+   "ok": true,
+   "detail": "(False, False)"
+  },
+  {
+   "name": "fx_sync_0: the env resets itself inside the terminal step: False",
+   "ok": true,
+   "detail": "False"
+  },
+  {
+   "name": "fx_sync_0: the terminal snapshot is before the reset (state after the loop differs from it exactly when a reset ran)",
+   "ok": true,
+   "detail": "False"
+  },
+  {
+   "name": "fx_sync_0: every decision carries the picture hashes of its two ticks",
+   "ok": true,
+   "detail": "24"
+  },
+  {
+   "name": "fx_sync_0: picture hash of every tick recorded (drawn)",
+   "ok": true,
+   "detail": "856"
+  },
+  {
+   "name": "fx_sync_0: episode wall time recorded",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "e2e_ours: success flag and action count consistent (ok == pre-reset snapshot flag == info is_success; acts <= 280)",
+   "ok": true,
+   "detail": "(True, True, True, 74)"
+  },
+  {
+   "name": "e2e_ours: decision pictures equal the per-tick hashes",
+   "ok": true,
+   "detail": "10"
+  },
+  {
+   "name": "e2e_ours: distinct picture hashes per tick (pictures drawn, not repeated)",
+   "ok": true,
+   "detail": "(76, 76)"
+  },
+  {
+   "name": "e2e_ours: noise rule on and the delays are the recorded ones",
+   "ok": true,
+   "detail": "[2, 1, 2, 1, 1, 1]"
+  },
+  {
+   "name": "e2e_rival: success flag and action count consistent (ok == pre-reset snapshot flag == info is_success; acts <= 280)",
+   "ok": true,
+   "detail": "(True, True, True, 175)"
+  },
+  {
+   "name": "e2e_rival: decision pictures equal the per-tick hashes",
+   "ok": true,
+   "detail": "15"
+  },
+  {
+   "name": "e2e_rival: distinct picture hashes per tick (pictures drawn, not repeated)",
+   "ok": true,
+   "detail": "(550, 550)"
+  },
+  {
+   "name": "e2e_rival: delays are the recorded ones",
+   "ok": true,
+   "detail": "[25, 25, 25, 25, 25, 25]"
+  },
+  {
+   "name": "client_test: success flag and action count consistent (ok == pre-reset snapshot flag == info is_success; acts <= 280)",
+   "ok": true,
+   "detail": "(False, False, False, 280)"
+  },
+  {
+   "name": "client_test: decision pictures equal the per-tick hashes",
+   "ok": true,
+   "detail": "36"
+  },
+  {
+   "name": "client_test: distinct picture hashes per tick (pictures drawn, not repeated)",
+   "ok": true,
+   "detail": "(284, 284)"
+  },
+  {
+   "name": "client_test: the server echoes (seed, position) = (cell seed, 0,1,2,...)",
+   "ok": true,
+   "detail": "(5000001500, [0, 1, 2, 3, 4, 5])"
+  },
+  {
+   "name": "client_test: arrival time lies between send and receive on the client clock (same host)",
+   "ok": true,
+   "detail": "36 decisions"
+  },
+  {
+   "name": "client_test: clock frequency reported (kHz > 0 on this host)",
+   "ok": true,
+   "detail": "[3496560, 3499962, 3496994]"
+  },
+  {
+   "name": "client_test: the server log has one line per decision with the same (seed, pos)",
+   "ok": true,
+   "detail": "36"
+  }
+ ],
+ "all_pass": true
+}

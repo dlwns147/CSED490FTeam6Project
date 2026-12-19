@@ -1,0 +1,76 @@
+[
+ {
+  "pi": "llm_cost/e43/aux_bc.npz",
+  "size": 225988,
+  "match_host_source": true,
+  "host_size_equal": true,
+  "sha256": "e98d32d052b6fc1a",
+  "source": "/SSD/dl_imp_vla/work/E-0043/tv/aux_bc.npz"
+ },
+ {
+  "pi": "llm_cost/e43/aux_rel.npz",
+  "size": 225988,
+  "match_host_source": true,
+  "host_size_equal": true,
+  "sha256": "06f3db7751eece14",
+  "source": "/SSD/dl_imp_vla/work/E-0043/tv/aux_rel.npz"
+ },
+ {
+  "pi": "llm_cost/e43/pi_policy_server43.py",
+  "size": 7720,
+  "match_host_source": true,
+  "host_size_equal": true,
+  "sha256": "b33d738d0568e81d",
+  "source": "/NAS/SJ/POSTECH/dl_imp/project/experiments/E-0043/code/pi_policy_server43.py"
+ },
+ {
+  "pi": "llm_cost/e43/pi_tv_server43.py",
+  "size": 3295,
+  "match_host_source": true,
+  "host_size_equal": true,
+  "sha256": "bb32effe74269ec8",
+  "source": "/NAS/SJ/POSTECH/dl_imp/project/experiments/E-0043/code/pi_tv_server43.py"
+ },
+ {
+  "pi": "llm_cost/e43/tv_bc.onnx",
+  "size": 427070536,
+  "match_host_source": true,
+  "host_size_equal": true,
+  "sha256": "7c55fc2678445bec",
+  "source": "/SSD/dl_imp_vla/q_pi9_bc/turbovla_decision_text.onnx"
+ },
+ {
+  "pi": "llm_cost/e43/tv_io.py",
+  "size": 1376,
+  "match_host_source": true,
+  "host_size_equal": true,
+  "sha256": "06b6cc8cf2729c62",
+  "source": "/NAS/SJ/POSTECH/dl_imp/project/experiments/E-0043/code/tv_io.py"
+ },
+ {
+  "pi": "llm_cost/e43/tv_rel.onnx",
+  "size": 427111140,
+  "match_host_source": true,
+  "host_size_equal": true,
+  "sha256": "a1cd714d5327f001",
+  "source": "/SSD/dl_imp_vla/q_pi9/turbovla_decision_text.onnx"
+ },
+ {
+  "pi": "llm_cost/hefs/x4dn3.hef",
+  "size": 19883156,
+  "match_pinned_E43_hash": true,
+  "sha256": "e68560fc574f8286",
+  "source": "pin in E-0043 board.sh start"
+ },
+ {
+  "pi": "llm_cost/vla_rt/t2_ours_para_t_pi_full.pt",
+  "size": 49375261,
+  "match_pinned_E43_hash": true,
+  "sha256": "6ff9e84f2926090e",
+  "source": "pin in E-0043 board.sh start"
+ },
+ {
+  "note": "expected but absent on the Pi",
+  "missing": []
+ }
+]

@@ -1,0 +1,180 @@
+{
+ "ours_host_head_ckpt": {
+  "path": "ssd:ckpt/t2_ours_para_t.pt",
+  "sha256": "5735f2a9581d937d58fd7e0339225f77e9d89eacc3aeb58f6a95c8c10a1bed3f",
+  "bytes": 48328217
+ },
+ "ours_board_head_file_old_250": {
+  "path": "ssd:handover/part1/t2_ours_para_t_pi_full.pt",
+  "sha256": "6ff9e84f2926090eedf26a939f3a56e528e6cd9d1ff642206127f549fa8f18ac",
+  "bytes": 49375261
+ },
+ "ours_board_head_file_530_built": {
+  "path": "ssd:work_e59p7/t2_ours_para_t_pi_full_530.pt",
+  "sha256": "45a3bad9a6df0b69a36825f4c273a9af93e36d914264ebe435877514460d2747",
+  "bytes": 50551061
+ },
+ "ours_hef_x4dn3": {
+  "path": "ssd:handover/part1/x4dn3.hef",
+  "sha256": "e68560fc574f8286655c1ac2d9661bd1564d289148b5be5fb5b4d86c3070ec79",
+  "bytes": 19883156
+ },
+ "ours_npu_server.py": {
+  "path": "ssd:handover/part1/npu_server.py",
+  "sha256": "4ee55768e81aa1f14caa75a0f24ac82e1cc7ae78a2d126fe2eb5936281aa3aaa",
+  "bytes": 1784
+ },
+ "ours_common.py": {
+  "path": "ssd:handover/part1/common.py",
+  "sha256": "d82f605c6d73a768ded58aaee5c56a8a4983b137f8519b50a5e377849b95b0aa",
+  "bytes": 2060
+ },
+ "ours_npu_client.py": {
+  "path": "ssd:handover/part1/npu_client.py",
+  "sha256": "b9511b169cc52fc3173f0d28c89d40361237f0f57760ea7543eba6ca4fb42015",
+  "bytes": 380
+ },
+ "ours_x4dn3_test_ref": {
+  "path": "ssd:handover/part1/x4dn3_test_ref.npy",
+  "sha256": "98f9360e2d4a5fb2e8e8af1d81299079045f4916a091594460fb0bf2f9e0b00b",
+  "bytes": 6422656
+ },
+ "ours_channel_map_sp_npu_map": {
+  "path": "ssd:sp_npu_map.npz",
+  "sha256": "27ba2726692766aec9efbc07033609d9b58f9bd62e79a0896be70eb66aeb254a",
+  "bytes": 17624
+ },
+ "ours_channel_map_npu_map": {
+  "path": "ssd:npu_map.npz",
+  "sha256": "be0961ff662e9ae6a0e34abeb0ba70abd54cd222048df80441ae767eedcbc7bf",
+  "bytes": 8401860
+ },
+ "ours_pca_x4dn3": {
+  "path": "ssd:feat/x4dn3_pca.npz",
+  "sha256": "226b36b83c65fea6ca2274338a4a69065f47dd12f292523ad5c0e9a9b65eb50c",
+  "bytes": 17132
+ },
+ "ours_pi_names_g339": {
+  "path": "ssd:rt/g339_names.json",
+  "sha256": "6d470800c9b702e933ecf90f70fe373b41fbb5beb35c3f665c3974461d74b267",
+  "bytes": 22331
+ },
+ "ours_pi_names_530": {
+  "path": "experiments/E-0059/results/probes/p7/names530.json",
+  "sha256": "0f9b8bdd245a62c6bf0cc698d8d4bbac8f7d815c1b44abf52b87a4bbe19f67fa",
+  "bytes": 49323
+ },
+ "ours_text_table_530_npz": {
+  "path": "experiments/E-0059/results/probes/p4/text_ours_extended.npz",
+  "sha256": "a7d2bfae2c4ab5f1f32112a50b8e3acb2819ffb980b4c03d92ae98befbbe6d47",
+  "bytes": 2578418
+ },
+ "repo_rt_gate_pi_policy_server.py": {
+  "path": "rt_gate/pi_policy_server.py",
+  "sha256": "2c91d8db15d080801a3402c402f5e571c43e0f307d64e5d96204a1755edba231",
+  "bytes": 5202
+ },
+ "p7_pi_policy_server_p7.py": {
+  "path": "experiments/E-0059/code/pi_policy_server_p7.py",
+  "sha256": "6b5927bb320ecfa58343c2389851623d9b494449aca59ee001ff69c6b2106cd1",
+  "bytes": 7509
+ },
+ "p7_noise_rule.py": {
+  "path": "experiments/E-0059/code/noise_rule.py",
+  "sha256": "38bfd77db7ce8cfeabe25f06ea6b834bcf68122d37ee31298437b826be93d893",
+  "bytes": 1376
+ },
+ "p7_harness_rt_eval_p7.py": {
+  "path": "experiments/E-0059/code/rt_eval_p7.py",
+  "sha256": "6ff616e2d8dfad154d6783322694e9494bf93fdc101fceec8b2b6355c2e46e0a",
+  "bytes": 114744
+ },
+ "p5_harness_rt_eval_p5.py": {
+  "path": "experiments/E-0059/code/rt_eval_p5.py",
+  "sha256": "ae8850c9278fb6f95fe7fb8006a4b4c58355d52ad6a9afea3a963d585ee02bee",
+  "bytes": 111715
+ },
+ "train_sp.py": {
+  "path": "vla_gate/train_sp.py",
+  "sha256": "a5e37cf3686aac0e52666c888c9dc0757a8238a1451e49cd7d98ad7ae2d585bf",
+  "bytes": 6149
+ },
+ "rival_ckpt_turbo_bcall.pth": {
+  "path": "ssd:turbo_ft/turbo_bcall.pth",
+  "sha256": "b935f023de45460ff36bab61c5e147a69254ab0bb5a9f327282a8534057d7c6c",
+  "bytes": 1729149231
+ },
+ "rival_onnx": {
+  "path": "ssd:q_pi9_bc/turbovla_decision_text.onnx",
+  "sha256": "7c55fc2678445bec4af17181e86bcc0d5c524123342132e795472ba495a06de2",
+  "bytes": 427070536
+ },
+ "rival_pi_turbovla_server.py": {
+  "path": "ssd:q_pi9_bc/pi_turbovla_server.py",
+  "sha256": "dadf101ae35d0ae12e912b65be65f1a6a8d3fa7a04a8348534340c9f64dbbd76",
+  "bytes": 1792
+ },
+ "rival_ref.npz": {
+  "path": "ssd:q_pi9_bc/ref.npz",
+  "sha256": "21c4bf80f64ef006f61f025fc8f1a282e427eb3dfe11db97a0dc44888d93ccb9",
+  "bytes": 37780986
+ },
+ "rival_text.npz": {
+  "path": "ssd:q_pi9_bc/text.npz",
+  "sha256": "946e583d1108a2a2ecf53553567b055778b910dee19aea290eb90a6203bc6883",
+  "bytes": 453762
+ },
+ "rival_text_index.json": {
+  "path": "ssd:q_pi9_bc/text_index.json",
+  "sha256": "22eebeb6bdeafddcca1b60fb8a73f8d59fd5038eeedadd41c991c0f73c85f777",
+  "bytes": 1277
+ },
+ "rival_stats_libero_all4": {
+  "path": "ssd:baselines/turbovla/experiments/libero/configs/libero_all4_stats.json",
+  "sha256": "b6a26530cceee6748481995067bfa5570a48a4d22990730dc187fbfa1cc24827",
+  "bytes": 4366
+ },
+ "rival_serve_turbovla_pi.py": {
+  "path": "baselines/serve_turbovla_pi.py",
+  "sha256": "11440b56a362456525b84fe031cd581e753f2a175ac902ee5f4065ae549373a6",
+  "bytes": 2990
+ },
+ "rival_p3_relay.py": {
+  "path": "experiments/E-0059/code/p3_relay.py",
+  "sha256": "b64088a42f5bb2994ddce3a1dc66842076964d76fdbeb18328017b37d93290b0",
+  "bytes": 3859
+ },
+ "sim_renv.sh": {
+  "path": "ssd:renv.sh",
+  "sha256": "dd067e08110475943c758fc7b24b64be868caa8ba0f528e48382b2bac243a57d",
+  "bytes": 415
+ },
+ "sim_libero_config": {
+  "path": "ssd:libero_cfg_plus/config.yaml",
+  "sha256": "4002f45e0792cdff8a71ec667db9fe9c901aa088a734212cbfbd875be8dbcc40",
+  "bytes": 340
+ },
+ "sim_task_text_p3_recovered_table": {
+  "path": "experiments/E-0059/results/probes/p3/text_rival_recovered.npz",
+  "sha256": "c4576746474f8ed23c7bf857d6bdb021a9a4147c72cde9334e735a0f9aacfbdf",
+  "bytes": 6366500
+ },
+ "rival_dinov3_dir": {
+  "path": "/SSD/huggingface/local/dinov3-vitb16-arch",
+  "tree_sha256": "19065834574580ffc3961700220f4c7c5288368cb5f5a3575786515b40ad28ca",
+  "files": 3,
+  "bytes": 342663076
+ },
+ "rival_bert_dir": {
+  "path": "/SSD/huggingface/google-bert/bert-base-uncased",
+  "tree_sha256": "371dbdaa62c314539270149435e466e6bc15d369db7da52e7b496e9df691f6af",
+  "files": 5,
+  "bytes": 441147956
+ },
+ "rival_turbovla_package": {
+  "path": "ssd:baselines/turbovla/turbovla",
+  "tree_sha256": "c476090ee331b070304e6c1d0b935f268be3448c86f0094132a408f2e58d1f3a",
+  "files": 40,
+  "bytes": 306706
+ }
+}

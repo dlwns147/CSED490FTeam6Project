@@ -428,3 +428,70 @@
 {"run_id": "E-0059-p7-resetsmoke2", "where": "slurm gpu", "gpus": 1, "gpu_ids": "", "gpu_type": "RTX3090|RTXA5000", "log": "experiments/E-0059/results/probes/p7/logs/E-0059-p7-resetsmoke2.log", "cmd": "bash experiments/E-0059/code/p7_reset_batch.sh experiments/E-0059/results/probes/p7/smoke_reset 0 105 4", "code_rev": "71944a4d", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T15:54"}
 {"run_id": "E-0059-p7-resetsmoke2", "event": "submitted", "job_id": "1840029"}
 {"run_id": "E-0059-p7-resetsmoke2", "status": "done", "rc": 0, "start": 1797662394, "end": 1797662420}
+{"run_id": "E-0059-p7-resetsmoke3", "where": "slurm gpu", "gpus": 1, "gpu_ids": "", "gpu_type": "RTX3090|RTXA5000", "log": "experiments/E-0059/results/probes/p7/logs/E-0059-p7-resetsmoke3.log", "cmd": "bash experiments/E-0059/code/p7_reset_batch.sh experiments/E-0059/results/probes/p7/smoke_reset 0 105 4", "code_rev": "853bee32", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T15:56"}
+{"run_id": "E-0059-p7-resetsmoke3", "event": "submitted", "job_id": "1840034"}
+{"run_id": "E-0059-p7-part1", "where": "slurm cpu", "gpus": 0, "gpu_ids": "", "gpu_type": "none", "log": "experiments/E-0059/results/probes/p7/logs/E-0059-p7-part1.log", "cmd": "python3 experiments/E-0059/code/p7_part1.py", "code_rev": "853bee32", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T15:47"}
+{"run_id": "E-0059-p7-part1", "event": "submitted", "job_id": "1840041"}
+{"run_id": "E-0059-p7-part1", "status": "done", "rc": 0, "start": 1797662558, "end": 1797662558}
+{"run_id": "E-0059-p7-resetsmoke3", "status": "done", "rc": 0, "start": 1797662475, "end": 1797662594}
+{"run_id": "E-0059-p7-resetsmoke4", "where": "slurm gpu", "gpus": 1, "gpu_ids": "", "gpu_type": "RTX3090|RTXA5000", "log": "experiments/E-0059/results/probes/p7/logs/E-0059-p7-resetsmoke4.log", "cmd": "bash experiments/E-0059/code/p7_reset_batch.sh experiments/E-0059/results/probes/p7/smoke_reset 0 210 2", "code_rev": "853bee32", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T15:53"}
+{"run_id": "E-0059-p7-resetsmoke4", "event": "submitted", "job_id": "1840045"}
+{"run_id": "E-0059-p7-resetsmoke4", "status": "done", "rc": 0, "start": 1797662609, "end": 1797662632}
+{"run_id": "E-0059-p7-part3-ours", "where": "slurm cpu", "gpus": 0, "gpu_ids": "", "gpu_type": "none", "log": "experiments/E-0059/results/probes/p7/logs/E-0059-p7-part3-ours.log", "cmd": "bash experiments/E-0059/code/p7_sif.sh bash experiments/E-0059/code/p7_part3_run.sh ours", "code_rev": "853bee32", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T15:59"}
+{"run_id": "E-0059-p7-part3-ours", "event": "submitted", "job_id": "1840054"}
+{"run_id": "E-0059-p7-part3-rival", "where": "slurm cpu", "gpus": 0, "gpu_ids": "", "gpu_type": "none", "log": "experiments/E-0059/results/probes/p7/logs/E-0059-p7-part3-rival.log", "cmd": "bash experiments/E-0059/code/p7_sif.sh bash experiments/E-0059/code/p7_part3_run.sh rival", "code_rev": "853bee32", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T16:09"}
+{"run_id": "E-0059-p7-part3-rival", "event": "submitted", "job_id": "1840055"}
+{"run_id": "E-0059-p7-part3-rival", "status": "failed", "rc": 1, "start": 1797662681, "end": 1797662682}
+{"run_id": "E-0059-p7-part3-ours", "status": "failed", "rc": 1, "start": 1797662681, "end": 1797662683}
+{"run_id": "E-0059-p7-reset0", "where": "slurm gpu", "gpus": 1, "gpu_ids": "", "gpu_type": "RTX3090|RTXA5000", "log": "experiments/E-0059/results/probes/p7/logs/E-0059-p7-reset0.log", "cmd": "bash experiments/E-0059/code/p7_reset_batch.sh experiments/E-0059/results/probes/p7/reset_a 00 2 4", "code_rev": "853bee32", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T16:24"}
+{"run_id": "E-0059-p7-reset0", "event": "submitted", "job_id": "1840056"}
+{"run_id": "E-0059-p7-reset1", "where": "slurm gpu", "gpus": 1, "gpu_ids": "", "gpu_type": "RTX3090|RTXA5000", "log": "experiments/E-0059/results/probes/p7/logs/E-0059-p7-reset1.log", "cmd": "bash experiments/E-0059/code/p7_reset_batch.sh experiments/E-0059/results/probes/p7/reset_a 01 2 4", "code_rev": "853bee32", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T16:24"}
+{"run_id": "E-0059-p7-reset1", "event": "submitted", "job_id": "1840057"}
+{"run_id": "E-0059-p7-part3-ours-b", "where": "slurm cpu", "gpus": 0, "gpu_ids": "", "gpu_type": "none", "log": "experiments/E-0059/results/probes/p7/logs/E-0059-p7-part3-ours-b.log", "cmd": "bash experiments/E-0059/code/p7_sif.sh bash experiments/E-0059/code/p7_part3_run.sh ours", "code_rev": "853bee32", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T16:06"}
+{"run_id": "E-0059-p7-part3-ours-b", "event": "submitted", "job_id": "1840059"}
+{"run_id": "E-0059-p7-part3-rival-b", "where": "slurm cpu", "gpus": 0, "gpu_ids": "", "gpu_type": "none", "log": "experiments/E-0059/results/probes/p7/logs/E-0059-p7-part3-rival-b.log", "cmd": "bash experiments/E-0059/code/p7_sif.sh bash experiments/E-0059/code/p7_part3_run.sh rival", "code_rev": "853bee32", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T16:06"}
+{"run_id": "E-0059-p7-part3-rival-b", "event": "submitted", "job_id": "1840060"}
+{"run_id": "E-0059-p7-part4", "where": "slurm cpu", "gpus": 0, "gpu_ids": "", "gpu_type": "none", "log": "experiments/E-0059/results/probes/p7/logs/E-0059-p7-part4.log", "cmd": "bash experiments/E-0059/code/p7_sif.sh bash experiments/E-0059/code/p7_part4_run.sh", "code_rev": "853bee32", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T16:06"}
+{"run_id": "E-0059-p7-part4", "event": "submitted", "job_id": "1840061"}
+{"run_id": "E-0059-p7-part3-rival-b", "status": "failed", "rc": 1, "start": 1797662785, "end": 1797662785}
+{"run_id": "E-0059-p7-part3-rival-c", "where": "slurm cpu", "gpus": 0, "gpu_ids": "", "gpu_type": "none", "log": "experiments/E-0059/results/probes/p7/logs/E-0059-p7-part3-rival-c.log", "cmd": "bash experiments/E-0059/code/p7_sif.sh bash experiments/E-0059/code/p7_part3_run.sh rival", "code_rev": "853bee32", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T16:11"}
+{"run_id": "E-0059-p7-part3-rival-c", "event": "submitted", "job_id": "1840063"}
+{"run_id": "E-0059-p7-part3-ours-b", "status": "done", "rc": 0, "start": 1797662785, "end": 1797662830}
+{"run_id": "E-0059-p7-part4", "status": "done", "rc": 0, "start": 1797662785, "end": 1797662836}
+{"run_id": "E-0059-p7-part8", "where": "slurm cpu", "gpus": 0, "gpu_ids": "", "gpu_type": "none", "log": "experiments/E-0059/results/probes/p7/logs/E-0059-p7-part8.log", "cmd": "bash -c python3 experiments/E-0059/code/p7_part8.py experiments/E-0059/results/probes/p7/part8.json", "code_rev": "853bee32", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T16:02"}
+{"run_id": "E-0059-p7-part8", "event": "submitted", "job_id": "1840064"}
+{"run_id": "E-0059-p7-part8", "status": "done", "rc": 0, "start": 1797662842, "end": 1797662842}
+{"run_id": "E-0059-p7-part3-rival-c", "status": "done", "rc": 0, "start": 1797662810, "end": 1797662930}
+{"run_id": "E-0059-p7-part3b", "where": "slurm cpu", "gpus": 0, "gpu_ids": "", "gpu_type": "none", "log": "experiments/E-0059/results/probes/p7/logs/E-0059-p7-part3b.log", "cmd": "bash experiments/E-0059/code/p7_sif.sh bash experiments/E-0059/code/p7_part3_run.sh rival2", "code_rev": "853bee32", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T16:04"}
+{"run_id": "E-0059-p7-part3b", "event": "submitted", "job_id": "1840069"}
+{"run_id": "E-0059-p7-part3b", "status": "failed", "rc": 1, "start": 1797662980, "end": 1797663003}
+{"run_id": "E-0059-p7-part3b-b", "where": "slurm cpu", "gpus": 0, "gpu_ids": "", "gpu_type": "none", "log": "experiments/E-0059/results/probes/p7/logs/E-0059-p7-part3b-b.log", "cmd": "bash experiments/E-0059/code/p7_sif.sh bash experiments/E-0059/code/p7_part3_run.sh rival2", "code_rev": "853bee32", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T16:05"}
+{"run_id": "E-0059-p7-part3b-b", "event": "submitted", "job_id": "1840070"}
+{"run_id": "E-0059-p7-part8-b", "where": "slurm cpu", "gpus": 0, "gpu_ids": "", "gpu_type": "none", "log": "experiments/E-0059/results/probes/p7/logs/E-0059-p7-part8-b.log", "cmd": "python3 experiments/E-0059/code/p7_part8.py experiments/E-0059/results/probes/p7/part8.json", "code_rev": "853bee32", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T16:05"}
+{"run_id": "E-0059-p7-part8-b", "event": "submitted", "job_id": "1840071"}
+{"run_id": "E-0059-p7-part8-b", "status": "done", "rc": 0, "start": 1797663029, "end": 1797663030}
+{"run_id": "E-0059-p7-part3b-b", "status": "failed", "rc": 1, "start": 1797663023, "end": 1797663042}
+{"run_id": "E-0059-p7-part3b-c", "where": "slurm cpu", "gpus": 0, "gpu_ids": "", "gpu_type": "none", "log": "experiments/E-0059/results/probes/p7/logs/E-0059-p7-part3b-c.log", "cmd": "bash experiments/E-0059/code/p7_sif.sh bash experiments/E-0059/code/p7_part3_run.sh rival2", "code_rev": "853bee32", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T16:06"}
+{"run_id": "E-0059-p7-part3b-c", "event": "submitted", "job_id": "1840076"}
+{"run_id": "E-0059-p7-part3-hash", "where": "slurm cpu", "gpus": 0, "gpu_ids": "", "gpu_type": "none", "log": "experiments/E-0059/results/probes/p7/logs/E-0059-p7-part3-hash.log", "cmd": "bash experiments/E-0059/code/p7_sif.sh bash experiments/E-0059/code/p7_part3_run.sh hash", "code_rev": "853bee32", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T16:11"}
+{"run_id": "E-0059-p7-part3-hash", "event": "submitted", "job_id": "1840077"}
+{"run_id": "E-0059-p7-part3-hash", "status": "done", "rc": 0, "start": 1797663108, "end": 1797663120}
+{"run_id": "E-0059-p7-part3b-c", "status": "done", "rc": 0, "start": 1797663104, "end": 1797663126}
+{"run_id": "E-0059-p7-part3c", "where": "slurm cpu", "gpus": 0, "gpu_ids": "", "gpu_type": "none", "log": "experiments/E-0059/results/probes/p7/logs/E-0059-p7-part3c.log", "cmd": "bash experiments/E-0059/code/p7_sif.sh bash experiments/E-0059/code/p7_part3_run.sh rival3", "code_rev": "853bee32", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T16:12"}
+{"run_id": "E-0059-p7-part3c", "event": "submitted", "job_id": "1840078"}
+{"run_id": "E-0059-p7-part3c", "status": "done", "rc": 0, "start": 1797663151, "end": 1797663177}
+{"run_id": "E-0059-p7-reset1", "status": "done", "rc": 0, "start": 1797662692, "end": 1797663978}
+{"run_id": "E-0059-p7-reset0", "status": "done", "rc": 0, "start": 1797662692, "end": 1797663988}
+{"run_id": "E-0059-p7-part5", "where": "slurm gpu", "gpus": 1, "gpu_ids": "", "gpu_type": "RTX3090|RTXA5000", "log": "experiments/E-0059/results/probes/p7/logs/E-0059-p7-part5.log", "cmd": "bash experiments/E-0059/code/p7_part5_job.sh experiments/E-0059/results/probes/p7/part5", "code_rev": "853bee32", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T16:31"}
+{"run_id": "E-0059-p7-part5", "event": "submitted", "job_id": "1840103"}
+{"run_id": "E-0059-p7-part5fx", "where": "slurm gpu", "gpus": 1, "gpu_ids": "", "gpu_type": "RTX3090|RTXA5000", "log": "experiments/E-0059/results/probes/p7/logs/E-0059-p7-part5fx.log", "cmd": "bash experiments/E-0059/code/p7_part5_fx.sh experiments/E-0059/results/probes/p7/part5", "code_rev": "853bee32", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T16:27"}
+{"run_id": "E-0059-p7-part5fx", "event": "submitted", "job_id": "1840105"}
+{"run_id": "E-0059-p7-part5", "status": "done", "rc": 0, "start": 1797663996, "end": 1797664579}
+{"run_id": "E-0059-p7-part5fx", "status": "done", "rc": 0, "start": 1797664051, "end": 1797665023}
+{"run_id": "E-0059-p7-part5b-fx", "where": "slurm gpu", "gpus": 1, "gpu_ids": "", "gpu_type": "RTX3090|RTXA5000", "log": "experiments/E-0059/results/probes/p7/logs/E-0059-p7-part5b-fx.log", "cmd": "bash experiments/E-0059/code/p7_part5b_fx.sh experiments/E-0059/results/probes/p7/part5b", "code_rev": "853bee32", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T17:47"}
+{"run_id": "E-0059-p7-part5b-fx", "event": "submitted", "job_id": "1840367"}
+{"run_id": "E-0059-p7-part5b-e2e", "where": "slurm gpu", "gpus": 1, "gpu_ids": "", "gpu_type": "RTX3090|RTXA5000", "log": "experiments/E-0059/results/probes/p7/logs/E-0059-p7-part5b-e2e.log", "cmd": "bash experiments/E-0059/code/p7_part5b_job.sh experiments/E-0059/results/probes/p7/part5b", "code_rev": "853bee32", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T17:47"}
+{"run_id": "E-0059-p7-part5b-e2e", "event": "submitted", "job_id": "1840368"}
+{"run_id": "E-0059-p7-part5b-e2e", "status": "done", "rc": 0, "start": 1797668536, "end": 1797669061}
+{"run_id": "E-0059-p7-part5b-fx", "status": "done", "rc": 0, "start": 1797668536, "end": 1797669719}
+{"exp": "E-0059", "event": "release", "lanes": "slurm pi_* jobs (all ended, 0 running)", "call": "exec_p7", "at": "2026-12-19T17:42:27+09:00"}

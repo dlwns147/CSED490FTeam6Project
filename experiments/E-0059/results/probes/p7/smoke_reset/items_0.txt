@@ -1,4 +1,0 @@
-13 5 ours
-489 10 rival
-1169 16 ours
-1810 0 rival

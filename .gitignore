@@ -72,6 +72,8 @@ experiments/E-0043/results/raw/
 experiments/*/calls/audit_*/
 process/site_tmp/
 scripts/plan.py
+scripts/idea.py
+scripts/idea_cycle.sh
 scripts/directives.py
 scripts/session_check.py
 experiments/*/results/probes/**/frames/

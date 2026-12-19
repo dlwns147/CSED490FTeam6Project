@@ -1,0 +1,61 @@
+{
+ "old_file_sha256": "6ff9e84f2926090eedf26a939f3a56e528e6cd9d1ff642206127f549fa8f18ac",
+ "old_file_bytes": 49375261,
+ "ext_npz_sha256": "a7d2bfae2c4ab5f1f32112a50b8e3acb2819ffb980b4c03d92ae98befbbe6d47",
+ "old_keys": [
+  "sd",
+  "Is",
+  "smean",
+  "sstd",
+  "amin",
+  "amax",
+  "T",
+  "names",
+  "src"
+ ],
+ "old_T_shape": [
+  250,
+  1024
+ ],
+ "old_T_dtype": "torch.float32",
+ "old_names_type": "list",
+ "n_old_names": 250,
+ "first_rows_names_equal_old": true,
+ "first_rows_values_bit_equal_old": true,
+ "n_names": 530,
+ "n_distinct_names": 529,
+ "duplicates": [
+  "lift the black bowl from the center of the table and position it on the plate"
+ ],
+ "live_vs_stored_max_abs": {
+  "all": 1.4901161193847656e-06,
+  "first250": 8.940696716308594e-07,
+  "new280": 1.4901161193847656e-06,
+  "n_over_tol": 0
+ },
+ "single_vs_batched_max_abs": 4.76837158203125e-07,
+ "row_norm_min_max": [
+  0.9999997615814209,
+  1.000000238418579
+ ],
+ "panel210_strings_found_exact": 210,
+ "panel210_lookup_unique": true,
+ "dev70_strings_found_exact": 70,
+ "dev70_lookup_unique": false,
+ "new_file": "/SSD/dl_imp_vla/work_e59p7/t2_ours_para_t_pi_full_530.pt",
+ "new_file_sha256": "45a3bad9a6df0b69a36825f4c273a9af93e36d914264ebe435877514460d2747",
+ "new_file_bytes": 50551061,
+ "new_minus_old_bytes": 1175800,
+ "new_sd_equal_old": true,
+ "new_consts_equal_old": true,
+ "new_T_shape": [
+  530,
+  1024
+ ],
+ "new_T_first250_equal_old": true,
+ "new_names_equal_list": true,
+ "other_keys_equal": {
+  "src": true
+ },
+ "names530_json_sha256": "0f9b8bdd245a62c6bf0cc698d8d4bbac8f7d815c1b44abf52b87a4bbe19f67fa"
+}

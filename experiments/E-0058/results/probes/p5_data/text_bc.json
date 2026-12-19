@@ -1,0 +1,750 @@
+{
+ "ck": "bc",
+ "aux": "aux_bc.npz",
+ "rows": [
+  {
+   "task": 2,
+   "init": 27,
+   "t": 0,
+   "cached_vs_live_sub_norm": [
+    3.5762786865234375e-07,
+    5.2242761566525414e-08
+   ],
+   "cached_vs_ref_norm": [
+    3.5762786865234375e-07,
+    5.2242761566525414e-08
+   ],
+   "live_sub_vs_ref_norm": [
+    0.0,
+    0.0
+   ],
+   "arm_cmd_cached_vs_ref_refnorm": 3.814697322468419e-07,
+   "arm_cmd_cached_vs_live_sub_refnorm": 3.814697322468419e-07,
+   "grip_sign_diff_cached_vs_ref": 0,
+   "grip_sign_diff_cached_vs_live_sub": 0
+  },
+  {
+   "task": 2,
+   "init": 27,
+   "t": 12,
+   "cached_vs_live_sub_norm": [
+    1.7881393432617188e-07,
+    3.4159581576074875e-08
+   ],
+   "cached_vs_ref_norm": [
+    1.7881393432617188e-07,
+    3.4159581576074875e-08
+   ],
+   "live_sub_vs_ref_norm": [
+    0.0,
+    0.0
+   ],
+   "arm_cmd_cached_vs_ref_refnorm": 2.5431316430513107e-07,
+   "arm_cmd_cached_vs_live_sub_refnorm": 2.5431316430513107e-07,
+   "grip_sign_diff_cached_vs_ref": 0,
+   "grip_sign_diff_cached_vs_live_sub": 0
+  },
+  {
+   "task": 2,
+   "init": 27,
+   "t": 24,
+   "cached_vs_live_sub_norm": [
+    1.1920928955078125e-07,
+    2.2978167093935467e-08
+   ],
+   "cached_vs_ref_norm": [
+    1.1920928955078125e-07,
+    2.2978167093935467e-08
+   ],
+   "live_sub_vs_ref_norm": [
+    0.0,
+    0.0
+   ],
+   "arm_cmd_cached_vs_ref_refnorm": 1.2715658215256553e-07,
+   "arm_cmd_cached_vs_live_sub_refnorm": 1.2715658215256553e-07,
+   "grip_sign_diff_cached_vs_ref": 0,
+   "grip_sign_diff_cached_vs_live_sub": 0
+  },
+  {
+   "task": 2,
+   "init": 10,
+   "t": 0,
+   "cached_vs_live_sub_norm": [
+    2.384185791015625e-07,
+    3.361631007421584e-08
+   ],
+   "cached_vs_ref_norm": [
+    2.384185791015625e-07,
+    3.361631007421584e-08
+   ],
+   "live_sub_vs_ref_norm": [
+    0.0,
+    0.0
+   ],
+   "arm_cmd_cached_vs_ref_refnorm": 2.5431316430513107e-07,
+   "arm_cmd_cached_vs_live_sub_refnorm": 2.5431316430513107e-07,
+   "grip_sign_diff_cached_vs_ref": 0,
+   "grip_sign_diff_cached_vs_live_sub": 0
+  },
+  {
+   "task": 2,
+   "init": 10,
+   "t": 12,
+   "cached_vs_live_sub_norm": [
+    1.1920928955078125e-07,
+    3.411523288204556e-08
+   ],
+   "cached_vs_ref_norm": [
+    1.1920928955078125e-07,
+    3.411523288204556e-08
+   ],
+   "live_sub_vs_ref_norm": [
+    0.0,
+    0.0
+   ],
+   "arm_cmd_cached_vs_ref_refnorm": 1.5894572413799324e-07,
+   "arm_cmd_cached_vs_live_sub_refnorm": 1.5894572413799324e-07,
+   "grip_sign_diff_cached_vs_ref": 0,
+   "grip_sign_diff_cached_vs_live_sub": 0
+  },
+  {
+   "task": 2,
+   "init": 10,
+   "t": 24,
+   "cached_vs_live_sub_norm": [
+    1.043081283569336e-07,
+    2.394829477582659e-08
+   ],
+   "cached_vs_ref_norm": [
+    1.043081283569336e-07,
+    2.394829477582659e-08
+   ],
+   "live_sub_vs_ref_norm": [
+    0.0,
+    0.0
+   ],
+   "arm_cmd_cached_vs_ref_refnorm": 1.2715658215256553e-07,
+   "arm_cmd_cached_vs_live_sub_refnorm": 1.2715658215256553e-07,
+   "grip_sign_diff_cached_vs_ref": 0,
+   "grip_sign_diff_cached_vs_live_sub": 0
+  },
+  {
+   "task": 2,
+   "init": 11,
+   "t": 0,
+   "cached_vs_live_sub_norm": [
+    1.7881393432617188e-07,
+    3.5002206762631736e-08
+   ],
+   "cached_vs_ref_norm": [
+    1.7881393432617188e-07,
+    3.5002206762631736e-08
+   ],
+   "live_sub_vs_ref_norm": [
+    0.0,
+    0.0
+   ],
+   "arm_cmd_cached_vs_ref_refnorm": 2.5431316430513107e-07,
+   "arm_cmd_cached_vs_live_sub_refnorm": 2.5431316430513107e-07,
+   "grip_sign_diff_cached_vs_ref": 0,
+   "grip_sign_diff_cached_vs_live_sub": 0
+  },
+  {
+   "task": 2,
+   "init": 11,
+   "t": 12,
+   "cached_vs_live_sub_norm": [
+    1.4901161193847656e-07,
+    3.799574360961006e-08
+   ],
+   "cached_vs_ref_norm": [
+    1.4901161193847656e-07,
+    3.799574360961006e-08
+   ],
+   "live_sub_vs_ref_norm": [
+    0.0,
+    0.0
+   ],
+   "arm_cmd_cached_vs_ref_refnorm": 2.5431316430513107e-07,
+   "arm_cmd_cached_vs_live_sub_refnorm": 2.5431316430513107e-07,
+   "grip_sign_diff_cached_vs_ref": 0,
+   "grip_sign_diff_cached_vs_live_sub": 0
+  },
+  {
+   "task": 2,
+   "init": 11,
+   "t": 24,
+   "cached_vs_live_sub_norm": [
+    1.4901161193847656e-07,
+    2.842751287278675e-08
+   ],
+   "cached_vs_ref_norm": [
+    1.4901161193847656e-07,
+    2.842751287278675e-08
+   ],
+   "live_sub_vs_ref_norm": [
+    0.0,
+    0.0
+   ],
+   "arm_cmd_cached_vs_ref_refnorm": 1.4563089223429415e-07,
+   "arm_cmd_cached_vs_live_sub_refnorm": 1.4563089223429415e-07,
+   "grip_sign_diff_cached_vs_ref": 0,
+   "grip_sign_diff_cached_vs_live_sub": 0
+  },
+  {
+   "task": 8,
+   "init": 4,
+   "t": 0,
+   "cached_vs_live_sub_norm": [
+    2.384185791015625e-07,
+    4.689874393599374e-08
+   ],
+   "cached_vs_ref_norm": [
+    2.384185791015625e-07,
+    4.689874393599374e-08
+   ],
+   "live_sub_vs_ref_norm": [
+    0.0,
+    0.0
+   ],
+   "arm_cmd_cached_vs_ref_refnorm": 2.5431316430513107e-07,
+   "arm_cmd_cached_vs_live_sub_refnorm": 2.5431316430513107e-07,
+   "grip_sign_diff_cached_vs_ref": 0,
+   "grip_sign_diff_cached_vs_live_sub": 0
+  },
+  {
+   "task": 8,
+   "init": 4,
+   "t": 12,
+   "cached_vs_live_sub_norm": [
+    1.1920928955078125e-07,
+    3.17980136190142e-08
+   ],
+   "cached_vs_ref_norm": [
+    1.1920928955078125e-07,
+    3.17980136190142e-08
+   ],
+   "live_sub_vs_ref_norm": [
+    0.0,
+    0.0
+   ],
+   "arm_cmd_cached_vs_ref_refnorm": 1.5894572413799324e-07,
+   "arm_cmd_cached_vs_live_sub_refnorm": 1.5894572413799324e-07,
+   "grip_sign_diff_cached_vs_ref": 0,
+   "grip_sign_diff_cached_vs_live_sub": 0
+  },
+  {
+   "task": 8,
+   "init": 4,
+   "t": 24,
+   "cached_vs_live_sub_norm": [
+    1.7881393432617188e-07,
+    4.510262182780675e-08
+   ],
+   "cached_vs_ref_norm": [
+    1.7881393432617188e-07,
+    4.510262182780675e-08
+   ],
+   "live_sub_vs_ref_norm": [
+    0.0,
+    0.0
+   ],
+   "arm_cmd_cached_vs_ref_refnorm": 2.5431316430513107e-07,
+   "arm_cmd_cached_vs_live_sub_refnorm": 2.5431316430513107e-07,
+   "grip_sign_diff_cached_vs_ref": 0,
+   "grip_sign_diff_cached_vs_live_sub": 0
+  },
+  {
+   "task": 8,
+   "init": 47,
+   "t": 0,
+   "cached_vs_live_sub_norm": [
+    1.7881393432617188e-07,
+    3.3660658768245155e-08
+   ],
+   "cached_vs_ref_norm": [
+    1.7881393432617188e-07,
+    3.3660658768245155e-08
+   ],
+   "live_sub_vs_ref_norm": [
+    0.0,
+    0.0
+   ],
+   "arm_cmd_cached_vs_ref_refnorm": 2.5431316430513107e-07,
+   "arm_cmd_cached_vs_live_sub_refnorm": 2.5431316430513107e-07,
+   "grip_sign_diff_cached_vs_ref": 0,
+   "grip_sign_diff_cached_vs_live_sub": 0
+  },
+  {
+   "task": 8,
+   "init": 47,
+   "t": 12,
+   "cached_vs_live_sub_norm": [
+    2.980232238769531e-07,
+    4.9071829943429855e-08
+   ],
+   "cached_vs_ref_norm": [
+    2.980232238769531e-07,
+    4.9071829943429855e-08
+   ],
+   "live_sub_vs_ref_norm": [
+    0.0,
+    0.0
+   ],
+   "arm_cmd_cached_vs_ref_refnorm": 2.8610230629055877e-07,
+   "arm_cmd_cached_vs_live_sub_refnorm": 2.8610230629055877e-07,
+   "grip_sign_diff_cached_vs_ref": 0,
+   "grip_sign_diff_cached_vs_live_sub": 0
+  },
+  {
+   "task": 8,
+   "init": 47,
+   "t": 24,
+   "cached_vs_live_sub_norm": [
+    1.9371509552001953e-07,
+    5.614544664110456e-08
+   ],
+   "cached_vs_ref_norm": [
+    1.9371509552001953e-07,
+    5.614544664110456e-08
+   ],
+   "live_sub_vs_ref_norm": [
+    0.0,
+    0.0
+   ],
+   "arm_cmd_cached_vs_ref_refnorm": 2.408268358067289e-07,
+   "arm_cmd_cached_vs_live_sub_refnorm": 2.408268358067289e-07,
+   "grip_sign_diff_cached_vs_ref": 0,
+   "grip_sign_diff_cached_vs_live_sub": 0
+  },
+  {
+   "task": 8,
+   "init": 10,
+   "t": 0,
+   "cached_vs_live_sub_norm": [
+    1.1920928955078125e-07,
+    2.0145394262813385e-08
+   ],
+   "cached_vs_ref_norm": [
+    1.1920928955078125e-07,
+    2.0145394262813385e-08
+   ],
+   "live_sub_vs_ref_norm": [
+    0.0,
+    0.0
+   ],
+   "arm_cmd_cached_vs_ref_refnorm": 1.2715658215256553e-07,
+   "arm_cmd_cached_vs_live_sub_refnorm": 1.2715658215256553e-07,
+   "grip_sign_diff_cached_vs_ref": 0,
+   "grip_sign_diff_cached_vs_live_sub": 0
+  },
+  {
+   "task": 8,
+   "init": 10,
+   "t": 12,
+   "cached_vs_live_sub_norm": [
+    1.7881393432617188e-07,
+    2.9846671081724624e-08
+   ],
+   "cached_vs_ref_norm": [
+    1.7881393432617188e-07,
+    2.9846671081724624e-08
+   ],
+   "live_sub_vs_ref_norm": [
+    0.0,
+    0.0
+   ],
+   "arm_cmd_cached_vs_ref_refnorm": 2.5431316430513107e-07,
+   "arm_cmd_cached_vs_live_sub_refnorm": 2.5431316430513107e-07,
+   "grip_sign_diff_cached_vs_ref": 0,
+   "grip_sign_diff_cached_vs_live_sub": 0
+  },
+  {
+   "task": 8,
+   "init": 10,
+   "t": 24,
+   "cached_vs_live_sub_norm": [
+    2.384185791015625e-07,
+    4.7430928264345443e-08
+   ],
+   "cached_vs_ref_norm": [
+    2.384185791015625e-07,
+    4.7430928264345443e-08
+   ],
+   "live_sub_vs_ref_norm": [
+    0.0,
+    0.0
+   ],
+   "arm_cmd_cached_vs_ref_refnorm": 2.5431316430513107e-07,
+   "arm_cmd_cached_vs_live_sub_refnorm": 2.5431316430513107e-07,
+   "grip_sign_diff_cached_vs_ref": 0,
+   "grip_sign_diff_cached_vs_live_sub": 0
+  },
+  {
+   "task": 6,
+   "init": 10,
+   "t": 0,
+   "cached_vs_live_sub_norm": [
+    2.980232238769531e-07,
+    2.6808785540716988e-08
+   ],
+   "cached_vs_ref_norm": [
+    2.980232238769531e-07,
+    2.6808785540716988e-08
+   ],
+   "live_sub_vs_ref_norm": [
+    0.0,
+    0.0
+   ],
+   "arm_cmd_cached_vs_ref_refnorm": 3.814697322468419e-07,
+   "arm_cmd_cached_vs_live_sub_refnorm": 3.814697322468419e-07,
+   "grip_sign_diff_cached_vs_ref": 0,
+   "grip_sign_diff_cached_vs_live_sub": 0
+  },
+  {
+   "task": 6,
+   "init": 10,
+   "t": 12,
+   "cached_vs_live_sub_norm": [
+    5.960464477539063e-08,
+    1.7761651958738056e-08
+   ],
+   "cached_vs_ref_norm": [
+    5.960464477539063e-08,
+    1.7761651958738056e-08
+   ],
+   "live_sub_vs_ref_norm": [
+    0.0,
+    0.0
+   ],
+   "arm_cmd_cached_vs_ref_refnorm": 1.6055122387115262e-07,
+   "arm_cmd_cached_vs_live_sub_refnorm": 1.6055122387115262e-07,
+   "grip_sign_diff_cached_vs_ref": 0,
+   "grip_sign_diff_cached_vs_live_sub": 0
+  },
+  {
+   "task": 6,
+   "init": 10,
+   "t": 24,
+   "cached_vs_live_sub_norm": [
+    1.7881393432617188e-07,
+    2.8316641137713478e-08
+   ],
+   "cached_vs_ref_norm": [
+    1.7881393432617188e-07,
+    2.8316641137713478e-08
+   ],
+   "live_sub_vs_ref_norm": [
+    0.0,
+    0.0
+   ],
+   "arm_cmd_cached_vs_ref_refnorm": 1.2715658215256553e-07,
+   "arm_cmd_cached_vs_live_sub_refnorm": 1.2715658215256553e-07,
+   "grip_sign_diff_cached_vs_ref": 0,
+   "grip_sign_diff_cached_vs_live_sub": 0
+  },
+  {
+   "task": 6,
+   "init": 11,
+   "t": 0,
+   "cached_vs_live_sub_norm": [
+    5.662441253662109e-07,
+    4.6732436333383835e-08
+   ],
+   "cached_vs_ref_norm": [
+    5.662441253662109e-07,
+    4.6732436333383835e-08
+   ],
+   "live_sub_vs_ref_norm": [
+    0.0,
+    0.0
+   ],
+   "arm_cmd_cached_vs_ref_refnorm": 6.35782896551973e-07,
+   "arm_cmd_cached_vs_live_sub_refnorm": 6.35782896551973e-07,
+   "grip_sign_diff_cached_vs_ref": 0,
+   "grip_sign_diff_cached_vs_live_sub": 0
+  },
+  {
+   "task": 6,
+   "init": 11,
+   "t": 12,
+   "cached_vs_live_sub_norm": [
+    1.1920928955078125e-07,
+    2.0533445335569836e-08
+   ],
+   "cached_vs_ref_norm": [
+    1.1920928955078125e-07,
+    2.0533445335569836e-08
+   ],
+   "live_sub_vs_ref_norm": [
+    0.0,
+    0.0
+   ],
+   "arm_cmd_cached_vs_ref_refnorm": 1.2715658215256553e-07,
+   "arm_cmd_cached_vs_live_sub_refnorm": 1.2715658215256553e-07,
+   "grip_sign_diff_cached_vs_ref": 0,
+   "grip_sign_diff_cached_vs_live_sub": 0
+  },
+  {
+   "task": 6,
+   "init": 11,
+   "t": 24,
+   "cached_vs_live_sub_norm": [
+    1.1920928955078125e-07,
+    2.1708685727346512e-08
+   ],
+   "cached_vs_ref_norm": [
+    1.1920928955078125e-07,
+    2.1708685727346512e-08
+   ],
+   "live_sub_vs_ref_norm": [
+    0.0,
+    0.0
+   ],
+   "arm_cmd_cached_vs_ref_refnorm": 2.5431316430513107e-07,
+   "arm_cmd_cached_vs_live_sub_refnorm": 2.5431316430513107e-07,
+   "grip_sign_diff_cached_vs_ref": 0,
+   "grip_sign_diff_cached_vs_live_sub": 0
+  },
+  {
+   "task": 9,
+   "init": 10,
+   "t": 0,
+   "cached_vs_live_sub_norm": [
+    1.7881393432617188e-07,
+    5.820766091346741e-08
+   ],
+   "cached_vs_ref_norm": [
+    1.7881393432617188e-07,
+    5.820766091346741e-08
+   ],
+   "live_sub_vs_ref_norm": [
+    0.0,
+    0.0
+   ],
+   "arm_cmd_cached_vs_ref_refnorm": 2.5431316430513107e-07,
+   "arm_cmd_cached_vs_live_sub_refnorm": 2.5431316430513107e-07,
+   "grip_sign_diff_cached_vs_ref": 0,
+   "grip_sign_diff_cached_vs_live_sub": 0
+  },
+  {
+   "task": 9,
+   "init": 10,
+   "t": 12,
+   "cached_vs_live_sub_norm": [
+    1.7881393432617188e-07,
+    4.477000662258693e-08
+   ],
+   "cached_vs_ref_norm": [
+    1.7881393432617188e-07,
+    4.477000662258693e-08
+   ],
+   "live_sub_vs_ref_norm": [
+    0.0,
+    0.0
+   ],
+   "arm_cmd_cached_vs_ref_refnorm": 2.5431316430513107e-07,
+   "arm_cmd_cached_vs_live_sub_refnorm": 2.5431316430513107e-07,
+   "grip_sign_diff_cached_vs_ref": 0,
+   "grip_sign_diff_cached_vs_live_sub": 0
+  },
+  {
+   "task": 9,
+   "init": 10,
+   "t": 24,
+   "cached_vs_live_sub_norm": [
+    2.682209014892578e-07,
+    4.838442518597557e-08
+   ],
+   "cached_vs_ref_norm": [
+    2.682209014892578e-07,
+    4.838442518597557e-08
+   ],
+   "live_sub_vs_ref_norm": [
+    0.0,
+    0.0
+   ],
+   "arm_cmd_cached_vs_ref_refnorm": 3.814697322468419e-07,
+   "arm_cmd_cached_vs_live_sub_refnorm": 3.814697322468419e-07,
+   "grip_sign_diff_cached_vs_ref": 0,
+   "grip_sign_diff_cached_vs_live_sub": 0
+  },
+  {
+   "task": 9,
+   "init": 11,
+   "t": 0,
+   "cached_vs_live_sub_norm": [
+    1.7881393432617188e-07,
+    5.226493591354007e-08
+   ],
+   "cached_vs_ref_norm": [
+    1.7881393432617188e-07,
+    5.226493591354007e-08
+   ],
+   "live_sub_vs_ref_norm": [
+    0.0,
+    0.0
+   ],
+   "arm_cmd_cached_vs_ref_refnorm": 2.5431316430513107e-07,
+   "arm_cmd_cached_vs_live_sub_refnorm": 2.5431316430513107e-07,
+   "grip_sign_diff_cached_vs_ref": 0,
+   "grip_sign_diff_cached_vs_live_sub": 0
+  },
+  {
+   "task": 9,
+   "init": 11,
+   "t": 12,
+   "cached_vs_live_sub_norm": [
+    1.1920928955078125e-07,
+    2.2595659607932682e-08
+   ],
+   "cached_vs_ref_norm": [
+    1.1920928955078125e-07,
+    2.2595659607932682e-08
+   ],
+   "live_sub_vs_ref_norm": [
+    0.0,
+    0.0
+   ],
+   "arm_cmd_cached_vs_ref_refnorm": 1.5894572413799324e-07,
+   "arm_cmd_cached_vs_live_sub_refnorm": 1.5894572413799324e-07,
+   "grip_sign_diff_cached_vs_ref": 0,
+   "grip_sign_diff_cached_vs_live_sub": 0
+  },
+  {
+   "task": 9,
+   "init": 11,
+   "t": 24,
+   "cached_vs_live_sub_norm": [
+    2.384185791015625e-07,
+    4.2286479756945656e-08
+   ],
+   "cached_vs_ref_norm": [
+    2.384185791015625e-07,
+    4.2286479756945656e-08
+   ],
+   "live_sub_vs_ref_norm": [
+    0.0,
+    0.0
+   ],
+   "arm_cmd_cached_vs_ref_refnorm": 2.5431316430513107e-07,
+   "arm_cmd_cached_vs_live_sub_refnorm": 2.5431316430513107e-07,
+   "grip_sign_diff_cached_vs_ref": 0,
+   "grip_sign_diff_cached_vs_live_sub": 0
+  }
+ ],
+ "entries": [
+  {
+   "i": 0,
+   "name": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+   "tt_err_own": 5.245208740234375e-05,
+   "nearest_live_index": 0,
+   "nearest_is_own": true,
+   "tt_err_next_best": 13.79166865348816,
+   "kpm_eq": true,
+   "sam_eq": true
+  },
+  {
+   "i": 1,
+   "name": "pick up the black bowl next to the ramekin and place it on the plate",
+   "tt_err_own": 9.1552734375e-05,
+   "nearest_live_index": 1,
+   "nearest_is_own": true,
+   "tt_err_next_best": 13.791691780090332,
+   "kpm_eq": true,
+   "sam_eq": true
+  },
+  {
+   "i": 2,
+   "name": "pick up the black bowl from table center and place it on the plate",
+   "tt_err_own": 9.1552734375e-05,
+   "nearest_live_index": 2,
+   "nearest_is_own": true,
+   "tt_err_next_best": 10.1804838180542,
+   "kpm_eq": true,
+   "sam_eq": true
+  },
+  {
+   "i": 3,
+   "name": "pick up the black bowl on the cookie box and place it on the plate",
+   "tt_err_own": 9.1552734375e-05,
+   "nearest_live_index": 3,
+   "nearest_is_own": true,
+   "tt_err_next_best": 7.304735664278269,
+   "kpm_eq": true,
+   "sam_eq": true
+  },
+  {
+   "i": 4,
+   "name": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+   "tt_err_own": 5.245208740234375e-05,
+   "nearest_live_index": 4,
+   "nearest_is_own": true,
+   "tt_err_next_best": 13.79166865348816,
+   "kpm_eq": true,
+   "sam_eq": true
+  },
+  {
+   "i": 5,
+   "name": "pick up the black bowl on the ramekin and place it on the plate",
+   "tt_err_own": 9.1552734375e-05,
+   "nearest_live_index": 5,
+   "nearest_is_own": true,
+   "tt_err_next_best": 7.99719774723053,
+   "kpm_eq": true,
+   "sam_eq": true
+  },
+  {
+   "i": 6,
+   "name": "pick up the black bowl next to the cookie box and place it on the plate",
+   "tt_err_own": 9.1552734375e-05,
+   "nearest_live_index": 6,
+   "nearest_is_own": true,
+   "tt_err_next_best": 7.997199296951294,
+   "kpm_eq": true,
+   "sam_eq": true
+  },
+  {
+   "i": 7,
+   "name": "pick up the black bowl on the stove and place it on the plate",
+   "tt_err_own": 9.1552734375e-05,
+   "nearest_live_index": 7,
+   "nearest_is_own": true,
+   "tt_err_next_best": 10.180473327636719,
+   "kpm_eq": true,
+   "sam_eq": true
+  },
+  {
+   "i": 8,
+   "name": "pick up the black bowl next to the plate and place it on the plate",
+   "tt_err_own": 9.1552734375e-05,
+   "nearest_live_index": 8,
+   "nearest_is_own": true,
+   "tt_err_next_best": 7.293274164199829,
+   "kpm_eq": true,
+   "sam_eq": true
+  },
+  {
+   "i": 9,
+   "name": "pick up the black bowl on the wooden cabinet and place it on the plate",
+   "tt_err_own": 9.1552734375e-05,
+   "nearest_live_index": 9,
+   "nearest_is_own": true,
+   "tt_err_next_best": 7.293283581733704,
+   "kpm_eq": true,
+   "sam_eq": true
+  }
+ ],
+ "names_equal_task_language_in_order": true,
+ "n_entries": 10,
+ "summary": {
+  "max_cached_vs_live_sub_norm": 5.662441253662109e-07,
+  "max_cached_vs_ref_norm": 5.662441253662109e-07,
+  "max_arm_cmd_cached_vs_ref_refnorm": 6.35782896551973e-07,
+  "max_arm_cmd_cached_vs_live_sub_refnorm": 6.35782896551973e-07,
+  "grip_sign_diffs": 0,
+  "tt_err_own_max": 9.1552734375e-05,
+  "all_nearest_own": true,
+  "all_masks_equal": true
+ }
+}

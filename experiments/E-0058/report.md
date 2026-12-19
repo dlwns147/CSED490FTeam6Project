@@ -1,4 +1,4 @@
-status: probed        # probe call p4 ended 'probed'; E-0058-p3-a3 (two F3 task-8 processes) still running; full text: results/probes/p4.md
+status: probed        # probe call p5 ended 'probed'; full text: results/probes/p5.md
 
 
 # Probe p4 (exec_p4, 2026-12-19) — status: probed; Part 4 not run
@@ -24,6 +24,8 @@ status: probed        # probe call p4 ended 'probed'; E-0058-p3-a3 (two F3 task-
 - OSMesa is single-threaded: ~15 min per episode, so the frozen 200 is split into 40 processes (10 tasks x 5 inits; one shim: INIT_OFF slices the init list). Run **E-0058-p2-frozen**, GPUs 0-3, eta 07:50 local. Start-scene settle study (CPU, both stacks, 10 tasks x 50 inits) **E-0058-p2-settle** running.
 - **No score yet.** Not done: A.3, pose swap, Part C, Part D (the host is saturated; timings would not be quiet-GPU). Details and the next call's steps: results/probes/p2.md. Read-out: `python3 code/p2_read.py` on gs09.
 - Release of GPUs 0-3 is NOT yet appended: the frozen run still uses them.
+
+# Probe p5 (exec_p5, 2026-12-19) — status: probed; answer: replan (openpi repeatability fails by rule, scorer fixture fails, release-stack geometry and timing open); full text: results/probes/p5.md
 
 # Report E-0058 — probe p1: qualification of the two references (TurboVLA, pi0.5), repeatability, labels after success
 
@@ -55,6 +57,7 @@ status: probed        # probe call p4 ended 'probed'; E-0058-p3-a3 (two F3 task-
 | pi0.5 (LeRobot checkpoint, in use) | none found | 50/50 official-like, 48/50 deployed schedule | different checkpoint |
 
 ## Calls
+- 2026-12-19 · exec_p5 · probe p5 (protocol p5_protocol.md, third version): five default openpi starts (not bit-equal: stop), cached-text action check (pass), Pi file identity (pass, files only), scorer fixtures (1 of 9 cases fails: fixture contact credited), release-stack geometry (killed, open), capacity (counts pass); rehearsal and latency not run · files changed: only inside experiments/E-0058 (code/p5_*, code/harness/p5_text.py, results/probes/p5.md, p5_data/, jobs.jsonl, report.md); Pi `~/llm_cost/e43` created then removed; gs09 work/E-0058/p5; nothing committed.
 - 2026-12-19 · exec_p1 · probe p1: Parts A-F (released TurboVLA evaluator and variants, our runner on the same units, simulator-version test, official openpi pi05_libero setup and run, pi0.5 timing and repeatability, after-success runs, cells, chain notes) · files changed: only inside experiments/E-0058 (code/, results/, jobs.jsonl, report.md); gs09 /SSD/dl_imp_vla/work/E-0058; no other experiment's file touched, nothing committed.
 
 ## Breakdown and outputs
