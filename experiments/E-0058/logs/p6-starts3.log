@@ -16,3 +16,12 @@ trace D2 t8 i47 rc 0
 trace D2 t9 i10 rc 0
 done D2 2026-12-19T18:59:06+09:00 load 48.41 49.53 44.74
 trace S1 t8 i47 rc 0
+trace S1 t9 i10 rc 0
+done S1 2026-12-19T19:00:49+09:00 load 48.73 49.47 45.24
+trace S2 t8 i47 rc 0
+trace S2 t9 i10 rc 0
+done S2 2026-12-19T19:02:33+09:00 load 47.69 49.00 45.52
+ALLDONE
+EXIT 0 1797674553
+end 2026-12-19T19:02:33+09:00
+EXIT 0 1797674553

@@ -8,8 +8,8 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 - Plan D2: 1219-1811-D2 (in force, referee): MuJoCo 3.8.1, plate at 10 cm/s, tasks 2, 6, 8, 9; ours vs released TurboVLA vs TurboVLA-BC at Pi timing, official pi0.5 beside them; completions per minute and success both decide. S1 scorer fix, pi0.5 pinned to one start -> S2 rest of the checks, prereg -> S3 sim 40 -> S4 board 40. Data (sim, old scorer): 53, 45, 51, pi0.5 59 of 60; ten cells in p4: 7, 7, 8, 9-10.
 - Method in use: t2_ours_para_t on BCall's 9.5M int8 Hailo-8L encoder.
 - Math target: none.
-- Reply owed (user): D1's first score = success within 14 s (asked 18:08; lock waits). Q-008.
-- Running (18:15): (a) E-0059 p8 done (chain ready on the Pi; lead by limit: 14 s +82, 16 s +61, 20 s +23, none +10; 70 pairs suffice for a time score) -> Codex reading (19:03) -> user sees the curve -> prereg amended + review -> lock. (b) E-0058 p6 (18:32, Slurm: pi0.5 pinned to one start, scorer fix, old scores audited) -> reading -> D2 S2 or replan.
+- Reply owed (user): none open on the 14 s (withdrawn 19:16); the new plan's score question comes next. Q-008.
+- Running (18:15): (a) D1 replan (19:16): both readings drop the 14 s limit (lead +82 at 14 s, +23 at 20 s, +10 without); chain ready on the Pi -> Codex plans blind -> agree or referee -> one score question to the user -> prereg. (b) E-0058 p6 (18:32, Slurm: pi0.5 pinned to one start, scorer fix, old scores audited) -> reading -> D2 S2 or replan.
 - E-0058 p2, p3: released TurboVLA 197 of 200 in its own environment, 176 in ours: task 5's bowl settles 3.5 cm off under MuJoCo 3.8.1 (moved back: 0 -> 9 of 10). Moving-plate checks pass only under 3.8.1.
 - Next: as above; the board comparison once at the end (D-022). Novelty is not required (G-14).
 - Ruled out: the pause as the cause (E-0039); more of E-0032's labels; belts that drive a grasped bowl (E-0038).
