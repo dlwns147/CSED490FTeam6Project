@@ -3,6 +3,7 @@
 Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archive/engine/RESEARCH_engine.md)
 
 ## Now
+- Running: delay swap on LIBERO-PRO (gs09 GPUs 4-7, delay.log; docs/proposal/results/main/run_delay_gpu.sh, started 2026-12-20 03:20 KST, 1440 jobs). Why: the speed sweep did not show the gap comes from reaction time; here both policies run at 50 ms and at 1.2 s with identical execution. End -> table, report to the user, main-result wording; no new policy from it. Pi checks all finished (pro_final/summary.txt).
 - Goal status: no deliverable met. D1 (harder benchmark, board): not met; best 187/210 vs 166 for the further-trained TurboVLA, on used cells. D2 (dynamic vs TurboVLA / pi0.5, board): not met. D3 dropped (G-14). Cycles completed: 0. Closed without meeting the goal: D1 1, D2 0.
 - Plan D1: 1219-1914-D1 in force (G-19, the PI's): final board run, completions per minute first (failure 60 s), success within 280 actions as safeguard, curve over time beside it, 70 pairs in 5 blocks, about 9 board-h. Used cells: 4.70 vs 1.80 a minute; 187 vs 166 of 210.
 - Plan D2: 1219-2136-D2 in force (Codex's): plate passes once, two leave times shared by all arms; S1 sim 24 starts ours vs both TurboVLAs and pi0.5 -> at least 2 of 24 ahead of each and faster -> S2 board 40 starts; else replan.
