@@ -16,5 +16,5 @@ done
   echo "$O/fx_async_late.log P4_FORCE_ACT=279,STUB_MS=60,STUB_LATE=3:1500 $AS $CELL --out $O/fx_async_late.json"
   echo "$O/fx_async_abort.log STUB_MS=60 $AS $CELL --wallcap 40 --out $O/fx_async_abort.json"
 } > $O/fx_list.txt
-cat $O/fx_list.txt | xargs -P 4 -L 1 bash -c 'bash '$C'/p7_run2.sh $0 $1 "${@:2}"'
+cat $O/fx_list.txt | xargs -P 5 -L 1 bash -c 'bash '$C'/p7_run2.sh $0 $1 "${@:2}"'
 echo "fixtures done $(date +%s)"

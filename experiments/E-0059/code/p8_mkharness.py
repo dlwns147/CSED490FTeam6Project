@@ -6,12 +6,12 @@ assert s.count(a)==1; s=s.replace(a,"        _h0=holds; _a0=acts\n"+a)
 b="        if ok and t_ok is None: t_ok=t\n"
 assert s.count(b)==1; s=s.replace(b,b+"        if ok and P8['t'] is None: P8.update(t=t,acts=acts,holds=holds,hold=bool(holds>_h0),env_step=P7['steps'],pre_reset_flag=(P7['term'] or {}).get('success_flag'),term=bool(term[0]),trunc=bool(trunc[0]))\n")
 c="    prev=obs; plan=None; t_plan=0; pend=None; nxt=0; t=0; acts=0; ok=False; t_ok=None;"
-assert s.count(c)==1; s=s.replace(c,"    P8=dict(t=None); P7['steps']=0\n"+c)
+assert s.count(c)==1; s=s.replace(c,"    P8=dict(t=None,steps_before=P7['steps']); P7['steps']=0\n"+c)
 d="    rows[-1]['p7']=dict(tag='p7-v3'"
 assert s.count(d)==1
 add="""    rows[-1]['p8']=dict(tag='p8-v1',tick_cap=280,clock='tick 1 = the first env.step after env.reset returns the first observation; the 10 settling waits are inside env.reset and are not ticks',waits_outside_clock=10,
         t_first_success=P8['t'],acts_at_success=P8.get('acts'),holds_at_success=P8.get('holds'),hold_terminal=P8.get('hold'),env_step_at_success=P8.get('env_step'),pre_reset_flag=P8.get('pre_reset_flag'),
-        success_terminated=P8.get('term'),score14=int(bool(ok) and t_ok is not None and 1<=t_ok<=280),score280=int(bool(ok) and 1<=acts<=280),ticks=t,acts=acts,holds=holds,hit_action_cap=bool(acts>=maxs and not ok),aborted=False,env_steps_total=P7['steps'])
+        success_terminated=P8.get('term'),score14=int(bool(ok) and t_ok is not None and 1<=t_ok<=280),score280=int(bool(ok) and 1<=acts<=280),ticks=t,acts=acts,holds=holds,hit_action_cap=bool(acts>=maxs and not ok),env_steps_before_loop=P8['steps_before'],aborted=False,env_steps_total=P7['steps'])
 """
 s=s.replace(d,add+d); assert s.count("tag='p7-v3'")==1; 
 # fixtures: forced success at a given tick (P8_FORCE_TICK=N: the flag is true on the step that becomes tick N); a late answer (STUB_LATE=K:MS: decision K takes MS ms); aborted flag from the wall cap

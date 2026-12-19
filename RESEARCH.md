@@ -9,7 +9,7 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 - Method in use: t2_ours_para_t on BCall's 9.5M int8 Hailo-8L encoder.
 - Math target: none.
 - Reply owed (user): D1's first score = success within 14 s (asked 18:08; lock waits). Q-008.
-- Running (18:15): (a) E-0059 p8 (archived rows at tick 280, power, analyzer for two scores, new server on the real Pi, used cells) -> reading -> prereg amended + review -> lock after the 14 s answer. (b) D2 S1: rules of E-0058 p6 under review (18:20) -> brief p6 -> reading.
+- Running (18:15): (a) E-0059 p8 (archived rows at tick 280, power, analyzer for two scores, new server on the real Pi, used cells) -> reading -> prereg amended + review -> lock after the 14 s answer. (b) E-0058 p6 (18:32, Slurm: pi0.5 pinned to one start, scorer fix, old scores audited) -> reading -> D2 S2 or replan.
 - E-0058 p2, p3: released TurboVLA 197 of 200 in its own environment, 176 in ours: task 5's bowl settles 3.5 cm off under MuJoCo 3.8.1 (moved back: 0 -> 9 of 10). Moving-plate checks pass only under 3.8.1.
 - Next: as above; the board comparison once at the end (D-022). Novelty is not required (G-14).
 - Ruled out: the pause as the cause (E-0039); more of E-0032's labels; belts that drive a grasped bowl (E-0038).

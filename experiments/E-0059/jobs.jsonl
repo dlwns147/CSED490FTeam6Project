@@ -515,3 +515,8 @@
 {"run_id": "E-0059-p8-s280-140", "status": "done", "rc": 0, "start": 1797671874, "end": 1797671880}
 {"run_id": "E-0059-p8-s14-210", "status": "done", "rc": 0, "start": 1797671880, "end": 1797671891}
 {"run_id": "E-0059-p8-s280-210", "status": "done", "rc": 0, "start": 1797671891, "end": 1797671896}
+{"run_id": "E-0059-p8-fx2", "where": "slurm gpu", "gpus": 1, "gpu_ids": "", "gpu_type": "RTX3090|RTXA5000", "log": "experiments/E-0059/results/probes/p8/logs/E-0059-p8-fx2.log", "cmd": "bash experiments/E-0059/code/p8_fx.sh experiments/E-0059/results/probes/p8/fx", "code_rev": "4c5342f7", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T18:54"}
+{"run_id": "E-0059-p8-fx2", "event": "submitted", "job_id": "1840615"}
+{"run_id": "E-0059-p8-fx", "status": "failed", "rc": 143, "start": 0, "end": 1797672577, "why": "cancelled by me: the harness lacked the env_steps_before_loop field; fixtures rerun as E-0059-p8-fx2"}
+{"run_id": "E-0059-p8-board", "where": "gs09 container", "gpus": 1, "gpu_ids": "4", "gpu_type": "RTX3090", "log": "/login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0059/results/probes/p8/E-0059-p8-board.log", "cmd": "P8_GPU=4 bash /SSD/dl_imp_vla/work/E-0059/p8_chain.sh", "code_rev": "4c5342f7+p8", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T19:24"}
+{"run_id": "E-0059-p8-board", "event": "submitted", "pid": 946231}

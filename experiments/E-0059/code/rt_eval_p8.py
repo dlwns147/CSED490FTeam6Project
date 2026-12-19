@@ -652,7 +652,7 @@ for ep in range(A.eps):
         _s=R_.robots[0].eef_site_id; _s=_s['right'] if isinstance(_s,dict) else _s
         return float(np.linalg.norm(R_.sim.data.site_xpos[_s][:2]-R_.sim.data.body_xpos[bid_][:2]))>cm/100
     STG['n']=0; STG['g']=-1.0
-    P8=dict(t=None); P7['steps']=0
+    P8=dict(t=None,steps_before=P7['steps']); P7['steps']=0
     prev=obs; plan=None; t_plan=0; pend=None; nxt=0; t=0; acts=0; ok=False; t_ok=None; t_lift=None; grip=-1.0; ninf=0; holds=0; dmin=9.0; TK=None
     done=False; FC={}; OB={}; PL=[]; DD.clear()
     JP=dict(t=None,tinfo=None,closed=False,u=None); JRNG=np.random.default_rng(A.seed*1000+ep+13)
@@ -1092,7 +1092,7 @@ for ep in range(A.eps):
     rows[-1]['p5']=dict(proc0=P5_PROC0,py_up=P5_PY_UP,pol_up=P5_POL_UP,reset0=P5_R0,reset1=P5_R1,loop_end=time.time(),plan=P5_PL,pi_ms=(list(P.ms) if hasattr(P,'ms') else None),load=os.getloadavg(),host=os.uname()[1])
     rows[-1]['p8']=dict(tag='p8-v1',tick_cap=280,clock='tick 1 = the first env.step after env.reset returns the first observation; the 10 settling waits are inside env.reset and are not ticks',waits_outside_clock=10,
         t_first_success=P8['t'],acts_at_success=P8.get('acts'),holds_at_success=P8.get('holds'),hold_terminal=P8.get('hold'),env_step_at_success=P8.get('env_step'),pre_reset_flag=P8.get('pre_reset_flag'),
-        success_terminated=P8.get('term'),score14=int(bool(ok) and t_ok is not None and 1<=t_ok<=280),score280=int(bool(ok) and 1<=acts<=280),ticks=t,acts=acts,holds=holds,hit_action_cap=bool(acts>=maxs and not ok),aborted=bool((not ok) and acts<maxs and t>=A.wallcap),env_steps_total=P7['steps'])
+        success_terminated=P8.get('term'),score14=int(bool(ok) and t_ok is not None and 1<=t_ok<=280),score280=int(bool(ok) and 1<=acts<=280),ticks=t,acts=acts,holds=holds,hit_action_cap=bool(acts>=maxs and not ok),env_steps_before_loop=P8['steps_before'],aborted=bool((not ok) and acts<maxs and t>=A.wallcap),env_steps_total=P7['steps'])
     rows[-1]['p7']=dict(tag='p7-v3',post_loop=p7_state(),pre_reset=P7['last'],ticks=P7T,decisions=P7D,pic_hash=PH,dd=DD[:],episode_wall_s=time.time()-P5_PY_UP,env_steps=P7['steps'],srv=getattr(P,'srv',None),maxs=int(maxs),noise_rule=int(A.p7_noise))
     rows[-1]['p4']=dict(hash=P4_H.hexdigest(),loop_s=round(time.time()-P4_T0,2),skipped=P4_SKIP['n'],ticks=P4_SKIP['all'],hits=P4_SKIP['hits'],render_calls=P4_SKIP['calls'],step_s=round(P4_SKIP['step_s'],2),render_s=round(P4_SKIP['render_s'],2),pose=(P4_LOG[-1] if P4_LOG else None),force=P4_FORCE_N,t_ok=t_ok)
     if A.initpos: rows[-1]['initpos']=IP

@@ -2,7 +2,7 @@
 # old: header 'ii' (the repo server, noise = default_rng(0) in order); new: header '<iiqi' with seed 0, position k (the p7 per-episode server). Saves chunks and times. new also compares with the host's torch head with the same noise block.
 # usage: p8_part4_ours.py old|new OUT.json [NAMES_JSON HEADFILE]
 import sys,os,json,socket,struct,time,numpy as np,torch
-torch.set_num_threads(4); kind,OUT=sys.argv[1],sys.argv[2]; S='/SSD/dl_imp_vla'; W=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,W); import noise_rule as NR
+torch.set_num_threads(4); os.environ['MODE']='flow'; kind,OUT=sys.argv[1],sys.argv[2]; S='/SSD/dl_imp_vla'; W=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,W); import noise_rule as NR
 def conn(port): c=socket.create_connection(('127.0.0.1',port)); c.setsockopt(socket.IPPROTO_TCP,socket.TCP_NODELAY,1); return c
 def rd(c,n):
     b=bytearray()
@@ -21,7 +21,7 @@ for k in range(40):
     t1=time.time(); srv.sendall(hdr+b''.join(f.tobytes() for f in now+now)+st2.tobytes()); b=rd(srv,16*7*4+12+(0 if kind=='old' else 24)); wall=1e3*(time.time()-t1)
     ch=np.frombuffer(b[:448],np.float32).reshape(16,7).copy(); tm=np.frombuffer(b[448:460],np.float32).tolist(); ex=None if kind=='old' else dict(zip(('t_arr','khz','seed','pos'),struct.unpack('<dIqi',b[460:])))
     rows.append(dict(k=k,j=j,chunk=ch.tolist(),ms=tm,wall_ms=wall,extra=ex))
-srv.close(); res=dict(kind=kind,rows=rows)
+srv.close(); res=dict(kind=kind,rows=rows); json.dump(res,open(OUT,'w'))   # chunks are saved before the host comparison
 if kind=='new':
     names_f,head_f=sys.argv[3],sys.argv[4]; Z=torch.load(f'{S}/work/E-0059/{head_f}',map_location='cpu',weights_only=False); B=torch.load(f'{S}/ckpt/t2_ours_para_t.pt',map_location='cpu',weights_only=False)
     Is=float(Z['Is']); smean,sstd,amin,amax=[np.asarray(Z[k],np.float32) for k in ('smean','sstd','amin','amax')]; Hh,Ac=16,7
