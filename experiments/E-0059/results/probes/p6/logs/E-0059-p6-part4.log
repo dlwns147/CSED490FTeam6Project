@@ -1,0 +1,104 @@
+START 1797654509 n4 CPU
+{"policy": "ours", "cell": 15, "cls": "ordinary_success", "family": null, "ok_draw": true, "ok_nodraw": true, "ticks": [112, 79], "decisions": [14, 10], "first_delay_decision": 2, "tick_of_that_decision": 16, "dd_pair": [2, 1], "first_decision_tick_difference": null, "first_action_tick": 2, "first_state_tick": 3, "first_by_tick": "action", "same_tick_state_vs_action": false, "state_diff_at_first": [0.0, 0.0, 0.0, 0.0004, 0.0004, -0.0002, 1e-05, 0.0], "action_diff_at_first": [-0.01, 0.0706, 0.0447, -0.0499]}
+{"policy": "ours", "cell": 95, "cls": "ours_fails_to_limit", "family": null, "ok_draw": false, "ok_nodraw": false, "ticks": [282, 282], "decisions": [36, 36], "first_delay_decision": 2, "tick_of_that_decision": 16, "dd_pair": [2, 1], "first_decision_tick_difference": null, "first_action_tick": 2, "first_state_tick": 3, "first_by_tick": "action", "same_tick_state_vs_action": false, "state_diff_at_first": [0.0, 0.0, 0.0, -0.0014, 0.0004, -0.0009, 0.0, 1e-05], "action_diff_at_first": [-0.03, -0.3014, 0.0532, -0.1771]}
+{"policy": "ours", "cell": 113, "cls": "rival_fails_to_limit", "family": null, "ok_draw": true, "ok_nodraw": true, "ticks": [111, 111], "decisions": [14, 14], "first_delay_decision": 6, "tick_of_that_decision": 48, "dd_pair": [1, 2], "first_decision_tick_difference": null, "first_action_tick": 2, "first_state_tick": 3, "first_by_tick": "action", "same_tick_state_vs_action": false, "state_diff_at_first": [0.0, 0.0, 0.0, 0.0008, -0.0002, 0.0003, 0.0, -1e-05], "action_diff_at_first": [0.02, 0.1787, -0.0318, 0.0705]}
+{"policy": "ours", "cell": 1397, "cls": "sensor", "family": null, "ok_draw": true, "ok_nodraw": true, "ticks": [114, 119], "decisions": [14, 15], "first_delay_decision": 2, "tick_of_that_decision": 16, "dd_pair": [2, 1], "first_decision_tick_difference": null, "first_action_tick": 2, "first_state_tick": 3, "first_by_tick": "action", "same_tick_state_vs_action": false, "state_diff_at_first": [0.0, 0.0, 0.0, 0.0007, -0.0001, 0.0001, 0.0, 0.0], "action_diff_at_first": [0.01, 0.1034, 0.0, 0.0075]}
+{"policy": "riv", "cell": 15, "cls": "ordinary_success", "family": null, "ok_draw": true, "ok_nodraw": true, "ticks": [548, 406], "decisions": [15, 11], "first_delay_decision": 2, "tick_of_that_decision": 74, "dd_pair": [26, 25], "first_decision_tick_difference": 3, "first_action_tick": 99, "first_state_tick": 100, "first_by_tick": "delay", "same_tick_state_vs_action": false, "state_diff_at_first": [0.0, 0.0, 0.0, -0.0018, -0.0009, 0.0046, 0.0, 0.0], "action_diff_at_first": [0.0, -0.1786, -0.1675, 0.8781]}
+{"policy": "riv", "cell": 95, "cls": "ours_fails_to_limit", "family": null, "ok_draw": true, "ok_nodraw": true, "ticks": [443, 442], "decisions": [12, 12], "first_delay_decision": 11, "tick_of_that_decision": 407, "dd_pair": [26, 25], "first_decision_tick_difference": null, "first_action_tick": 432, "first_state_tick": 433, "first_by_tick": "delay", "same_tick_state_vs_action": false, "state_diff_at_first": [0.0011, 0.0004, 0.0013, 0.0008, 0.0003, 0.0013, 0.0, 0.0], "action_diff_at_first": [0.0, 0.1381, -0.0031, 0.2052]}
+{"policy": "riv", "cell": 113, "cls": "rival_fails_to_limit", "family": null, "ok_draw": true, "ok_nodraw": true, "ticks": [371, 371], "decisions": [10, 10], "first_delay_decision": 3, "tick_of_that_decision": 111, "dd_pair": [25, 26], "first_decision_tick_difference": 4, "first_action_tick": 136, "first_state_tick": 137, "first_by_tick": "delay", "same_tick_state_vs_action": false, "state_diff_at_first": [0.0, 0.0, 0.0, 0.0004, 0.0, -0.0036, 0.0, 0.0], "action_diff_at_first": [0.0, -0.0969, -0.0034, -0.7727]}
+{"policy": "riv", "cell": 1397, "cls": "sensor", "family": null, "ok_draw": true, "ok_nodraw": false, "ticks": [473, 880], "decisions": [13, 24], "first_delay_decision": 8, "tick_of_that_decision": 296, "dd_pair": [26, 25], "first_decision_tick_difference": 9, "first_action_tick": 321, "first_state_tick": 322, "first_by_tick": "delay", "same_tick_state_vs_action": false, "state_diff_at_first": [0.0, 0.0, 0.0, 0.0014, -0.0012, 0.0039, -0.00038, 0.00035], "action_diff_at_first": [2.0, 0.3487, -0.1343, 0.7278]}
+{
+ "0": {
+  "n": 75,
+  "delay_vs_gap_s": [
+   -0.47884637747690534,
+   1.3878472885173051e-05
+  ],
+  "delay_vs_gap_ticks": null,
+  "delay_vs_prev_delay": [
+   -0.5457768229098153,
+   4.1041773316775125e-07
+  ],
+  "server_ms_vs_gap_s": [
+   -0.30306349630986607,
+   0.008217654186887054
+  ],
+  "head_ms_vs_gap_s": [
+   -0.2980717939183638,
+   0.009394613388490144
+  ],
+  "gap_s_mean": 4.23478903343943,
+  "gap_s_range": [
+   3.8273892764260586,
+   4.721134552909232
+  ],
+  "gap_ticks_counts": {
+   "8": 75
+  },
+  "mean_delay_by_prev_delay": {
+   "1": [
+    1.5319148936170213,
+    47
+   ],
+   "2": [
+    1.0,
+    28
+   ]
+  },
+  "mean_delay_gap_below_median": 1.4594594594594594,
+  "mean_delay_gap_above_median": 1.2105263157894737,
+  "ceil_rule_holds": true,
+  "mean_gap_s_by_delay": {
+   "1": 4.319295990600807,
+   "2": 4.0657751191166795
+  },
+  "n_delay2": 25
+ },
+ "1": {
+  "n": 71,
+  "delay_vs_gap_s": [
+   -0.1400930978623615,
+   0.24391800487624563
+  ],
+  "delay_vs_gap_ticks": null,
+  "delay_vs_prev_delay": [
+   -0.08706975312644523,
+   0.4702863882790339
+  ],
+  "server_ms_vs_gap_s": [
+   -0.06220444720619055,
+   0.6063154879822568
+  ],
+  "head_ms_vs_gap_s": [
+   -0.06359985581796535,
+   0.5982466429678599
+  ],
+  "gap_s_mean": 2.0256298912872888,
+  "gap_s_range": [
+   1.6359394800389069,
+   2.5505868912322613
+  ],
+  "gap_ticks_counts": {
+   "8": 71
+  },
+  "mean_delay_by_prev_delay": {
+   "1": [
+    1.0634920634920635,
+    63
+   ],
+   "2": [
+    1.0,
+    8
+   ]
+  },
+  "mean_delay_gap_below_median": 1.0857142857142856,
+  "mean_delay_gap_above_median": 1.0277777777777777,
+  "ceil_rule_holds": true,
+  "mean_gap_s_by_delay": {
+   "1": 2.0369754123869463,
+   "2": 1.8355924128680297
+  },
+  "n_delay2": 4
+ }
+}
+EXIT 0 1797654519
