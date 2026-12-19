@@ -1,8 +1,8 @@
 # project — history
 
-Updated 2026-12-19 05:41 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-19 13:40 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 55 · closed 29 (abandoned 4, done 8, hold 10, infeasible 1, kill 3, promote 3) · running jobs 20 · measured GPU-h 130.5 · claims 59 · graveyard 17 · open decisions 8
+Experiments 55 · closed 29 (abandoned 4, done 8, hold 10, infeasible 1, kill 3, promote 3) · running jobs 8 · measured GPU-h 144.9 · claims 59 · graveyard 17 · open decisions 9
 
 ## Decisions (newest first)
 
@@ -50,8 +50,8 @@ Experiments 55 · closed 29 (abandoned 4, done 8, hold 10, infeasible 1, kill 3,
 
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
-| [E-0059](experiments/E-0059/) |  |  |  | – | – | probing | – | – | 2 |
-| [E-0058](experiments/E-0058/) |  |  |  | – | – | probed | – | – | 15 (12 running) |
+| [E-0059](experiments/E-0059/) | Fresh paired LIBERO-Plus Spatial comparison on Raspberry Pi 5 + Hailo… | The deployed-head minus deployed adapted-TurboVLA differenc… | new. Extend the common p4-v2 harness with live artifact and reset attestation, pre-auto-reset logging and the locked analyzer. Reuse both native policy servers. | – | – | probing | – | – | 132 |
+| [E-0058](experiments/E-0058/) |  |  |  | – | – | probed | – | – | 47 |
 | [E-0057](experiments/E-0057/) | E-0057 — Paired-view and incumbent LIBERO-10 checkpoints at board-mea… | Candidate minus incumbent in mean environment episode succe… | small. Adapt the p4 runner to native perturbed and nominal observations, disable forced replans, guard units against the locked manifest, extend logging, and add the registered analyzer. | – | – | failed | – | – | 3 |
 | [E-0030](experiments/E-0030/) | Preregistration — Blinded human text-only command recovery | (question) On held-out paraphrases, can blinded human reade… |  | – | ✓ | – | – | – | 0 |
 | [E-0026](experiments/E-0026/) | Preregistration — Image-assisted reader panel on ambiguous subset (E-… | (metrics) delta_U_image_minus_U_fresh_text, fraction_resolv… |  | – | ✓ | – | – | – | 0 |
@@ -341,8 +341,8 @@ Last 30 batches: 18 gate verdicts, 0 PASS, 1 candidates the two gates split on, 
 
 | ID | Title | Outcome | Verdict | Audit | GPU-h |
 |---|---|---|---|---|---|
-| [E-0059](experiments/E-0059/) |  | – | – | – | 0.00 |
-| [E-0058](experiments/E-0058/) |  | – | – | – | 0.00 |
+| [E-0059](experiments/E-0059/) | Fresh paired LIBERO-Plus Spatial comparison on Raspberry Pi 5 + Hailo-8L | – | – | – | 10.80 |
+| [E-0058](experiments/E-0058/) |  | – | – | – | 3.57 |
 | [E-0057](experiments/E-0057/) | E-0057 — Paired-view and incumbent LIBERO-10 checkpoints at board-measured delay | – | – | – | 2.53 |
 | [E-0056](experiments/E-0056/) | E-0046 — Does preserving the arm–gripper joint distribution matter for closed-l… | infeasible | – | – | 6.25 |
 | [E-0055](experiments/E-0055/) | Preregistration — E-0045: feasibility of the arm-gripper dependence contrast (C… | done | – | – | 1.69 |
