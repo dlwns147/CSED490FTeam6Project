@@ -4,12 +4,12 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 
 ## Now
 - Goal status: no deliverable met. D1 (harder benchmark, board): not met; best 187/210 vs 166 for the further-trained TurboVLA, on used cells. D2 (dynamic vs TurboVLA / pi0.5, board): not met. D3 dropped (G-14). Cycles completed: 0. Closed without meeting the goal: D1 1, D2 0.
-- Plan D1: on hold (G-18): a scene at rest needs no fast reaction; the 14 s / per-minute question is withdrawn. Used cells: 187 vs 166 of 210, median 5.4 vs 16.7 s per success.
-- Plan D2 (and D1): 1219-2020-D2 with the referee (20:24). Codex: bowl at rest, plate makes one reachable pass, fast vs slowed first, then rivals, training only if needed. PI: objects arrive at a pace, share handled over all paces, from recorded runs first. Then one question to the user with both.
+- Plan D1: 1219-1914-D1 in force (G-19, the PI's): final board run, completions per minute first (failure 60 s), success within 280 actions as safeguard, curve over time beside it, 70 pairs in 5 blocks, about 9 board-h. Used cells: 4.70 vs 1.80 a minute; 187 vs 166 of 210.
+- Plan D2: 1219-2020-D2 in force (referee): a plate that passes once: S1 can it be built and does slowness cost success -> S2 against both TurboVLAs and pi0.5 -> S4 board 40.
 - Method in use: t2_ours_para_t on BCall's 9.5M int8 Hailo-8L encoder.
 - Math target: none.
-- Reply owed (user): both options side by side once Codex's plan is in (promised 20:08); single-pass question withdrawn. Q-008.
-- Running (20:24): referee on 1219-2020-D2 -> both options to the user. E-0058 p7: native 36, slowed 35 of 40; first release holds 10 vs 9; median 12 vs 30 s.
+- Reply owed (user): none; the decision told 20:30. Q-008.
+- Running (20:27): (a) E-0059: Codex amends the prereg (author_1) -> Sonnet review -> lock -> dev70 sim (about 2 h on 4 GPUs) -> tell the user "지금부터 최종" -> board. (b) E-0058 p8: the single pass -> readings -> S2 or replan.
 - E-0058 p2, p3: released TurboVLA 197 of 200 in its own environment, 176 in ours: task 5's bowl settles 3.5 cm off under MuJoCo 3.8.1 (moved back: 0 -> 9 of 10). Moving-plate checks pass only under 3.8.1.
 - Next: as above; the board comparison once at the end (D-022). Novelty is not required (G-14).
 - Ruled out: the pause as the cause (E-0039); more of E-0032's labels; belts that drive a grasped bowl (E-0038).
