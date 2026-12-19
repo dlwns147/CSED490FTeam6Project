@@ -1,0 +1,10 @@
+RUN fx_sync_t279 rc=0 wall 221.493311884
+RUN fx_sync_t280 rc=0 wall 221.772646458
+RUN fx_async_t280 rc=0 wall 222.677737704
+RUN fx_async_t281 rc=0 wall 223.437477477
+RUN fx_async_t279 rc=0 wall 225.066838337
+RUN fx_sync_hold46 rc=0 wall 70.489260276
+RUN fx_async_abort rc=0 wall 54.362829018
+RUN fx_async_none rc=0 wall 215.729699516
+RUN fx_sync_t281 rc=0 wall 226.276903840
+RUN fx_async_late rc=0 wall 244.456320538

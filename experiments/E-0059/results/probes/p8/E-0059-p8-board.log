@@ -5,3 +5,6 @@ common.py
 npu_client.py
 part4 new rc=1
 episode ours_c15 rc=0 69.008537192 s
+episode ours_c95 rc=0 157.518763554 s
+part3 rival rc=0
+episode riv_c15 rc=0 286.178966334 s

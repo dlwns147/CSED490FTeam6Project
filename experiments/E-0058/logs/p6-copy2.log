@@ -1,0 +1,8 @@
+slurmstepd-n4: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n4: error: Setting TMPDIR to /tmp
+START 1797673116
+mkdir: cannot create directory '/data-store1': Read-only file system
+START 1797673116 n4
+Can't open user config file /data-store1/leesangjun/dl_imp_vla/ssh_config: No such file or directory
+FAILCOPY1
+EXIT 1 1797673116

@@ -1,0 +1,16 @@
+slurmstepd-n4: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n4: error: Setting TMPDIR to /tmp
+START 1797672865
+Traceback (most recent call last):
+  File "/NAS/SJ/POSTECH/dl_imp/project/experiments/E-0058/code/p6_scorer_fixtures.py", line 33, in <module>
+    case('valid stay from 0.5 s, reversal inside', True, 0.5, plan=on_from(10), nsteps=90, full=[(1.0, 1.8)])
+  File "/NAS/SJ/POSTECH/dl_imp/project/experiments/E-0058/code/p6_scorer_fixtures.py", line 30, in case
+    r = run(**kw); r.update(name=name, expect_credited=expect_credit, expect_start_s=expect_start_s)
+        ^^^^^^^^^
+  File "/NAS/SJ/POSTECH/dl_imp/project/experiments/E-0058/code/p6_scorer_fixtures.py", line 26, in run
+    S.check()
+  File "/NAS/SJ/POSTECH/dl_imp/project/experiments/E-0058/code/recv_e58.py", line 183, in check
+    s.ts = R.timestep; s.k += 1; s.C.ts = None; f = s.C.flags(); d = R.sim.data; S = s.st.S; bz = float(d.body_xpos[s.st.bb][2])
+                                                    ^^^^^^^^^
+AttributeError: 'D' object has no attribute 'flags'
+EXIT 1 1797672868

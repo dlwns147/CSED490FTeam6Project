@@ -1,0 +1,5 @@
+slurmstepd-n6: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n6: error: Setting TMPDIR to /tmp
+START 1797672778 n6
+50853 /login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0058/results/probes/p6_data/src.sha256
+slurmstepd-n6: error: *** JOB 1840621 ON n6 CANCELLED AT 2026-12-19T18:39:28 ***

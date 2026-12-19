@@ -143,3 +143,26 @@
 {"exp": "E-0058", "event": "release", "lanes": "gs09:4", "call": "p5", "at": "2026-12-19T16:12"}
 {"run_id": "E-0058-p5-settle", "status": "done", "rc": 0, "start": 1797662310, "end": 1797669041}
 {"run_id": "E-0058-p5-settle", "event": "note", "why": "the four release-stack (OSMesa) processes were killed by exact pid after 1 h 52 min with no output; the rc 0 above is the wrapper wait, not the workload: release-stack records not produced, our-stack records ours_t2/6/8/9.json complete", "by": "p5"}
+{"run_id": "E-0058-p6-copy", "where": "slurm cpu-max10", "gpus": 0, "gpu_ids": "", "gpu_type": "none", "log": "/login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0058/logs/p6-copy.log", "cmd": "code/p6_copy.sh", "code_rev": "d78b006f", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T19:00"}
+{"run_id": "E-0058-p6-copy", "event": "submitted", "job_id": "1840621"}
+{"run_id": "E-0058-p6-fixtures", "where": "slurm cpu-max10", "gpus": 0, "gpu_ids": "", "gpu_type": "none", "log": "/login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0058/logs/p6-fixtures.log", "cmd": "code/p6_cpu.sh python code/p6_scorer_fixtures.py", "code_rev": "d78b006f", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T18:50"}
+{"run_id": "E-0058-p6-fixtures", "event": "submitted", "job_id": "1840623"}
+{"run_id": "E-0058-p6-fixtures", "status": "failed", "rc": 1, "start": 1797672865, "end": 1797672868}
+{"run_id": "E-0058-p6-fixtures2", "where": "slurm cpu-max10", "gpus": 0, "gpu_ids": "", "gpu_type": "none", "log": "/login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0058/logs/p6-fixtures2.log", "cmd": "/SSD/dl_imp_vla/env/bin/python -B experiments/E-0058/code/p6_scorer_fixtures.py experiments/E-0058/results/probes/p6_data/fixtures.json", "code_rev": "d78b006f", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T19:04"}
+{"run_id": "E-0058-p6-fixtures2", "event": "submitted", "job_id": "1840624"}
+{"run_id": "E-0058-p6-fixtures2", "status": "done", "rc": 0, "start": 1797672878, "end": 1797672879}
+{"run_id": "E-0058-p6-audit", "where": "slurm cpu-max10", "gpus": 0, "gpu_ids": "", "gpu_type": "none", "log": "/login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0058/logs/p6-audit.log", "cmd": "/SSD/dl_imp_vla/env/bin/python -B experiments/E-0058/code/p6_audit.py experiments/E-0058/results/probes/p6_data/audit.json", "code_rev": "d78b006f", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T19:05"}
+{"run_id": "E-0058-p6-audit", "event": "submitted", "job_id": "1840626"}
+{"run_id": "E-0058-p6-audit", "status": "done", "rc": 0, "start": 1797672948, "end": 1797672966}
+{"run_id": "E-0058-p6-copy2", "where": "slurm cpu-max10", "gpus": 0, "gpu_ids": "", "gpu_type": "none", "log": "/login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0058/logs/p6-copy2.log", "cmd": "bash experiments/E-0058/code/p6_copy2.sh", "code_rev": "d78b006f", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T19:08"}
+{"run_id": "E-0058-p6-copy2", "event": "submitted", "job_id": "1840632"}
+{"run_id": "E-0058-p6-copy2", "status": "failed", "rc": 1, "start": 1797673116, "end": 1797673116}
+{"run_id": "E-0058-p6-copy2b", "where": "slurm cpu-max10", "gpus": 0, "gpu_ids": "", "gpu_type": "none", "log": "/login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0058/logs/p6-copy2b.log", "cmd": "bash /login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0058/code/p6_copy2.sh", "code_rev": "d78b006f", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T19:08"}
+{"run_id": "E-0058-p6-copy2b", "event": "submitted", "job_id": "1840633"}
+{"run_id": "E-0058-p6-copy2b", "status": "done", "rc": 0, "start": 1797673128, "end": 1797673131}
+{"run_id": "E-0058-p6-copyb", "where": "slurm cpu-max10", "gpus": 0, "gpu_ids": "", "gpu_type": "none", "log": "/login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0058/logs/p6-copyb.log", "cmd": "bash /login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0058/code/p6_copy.sh", "code_rev": "d78b006f", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T20:09"}
+{"run_id": "E-0058-p6-copyb", "event": "submitted", "job_id": ""}
+{"run_id": "E-0058-p6-copy", "event": "note", "why": "cancelled by scancel (one stream 9 MB/s, 90 min for 20 GB); replaced by E-0058-p6-copyb with 8 parallel streams; src.sha256 of the cancelled job is kept"}
+{"run_id": "E-0058-p6-copyb", "status": "failed", "rc": 1, "note": "sbatch refused (16 cpus not available); resubmitted as E-0058-p6-copyc with 8"}
+{"run_id": "E-0058-p6-copyc", "where": "slurm cpu-max10", "gpus": 0, "gpu_ids": "", "gpu_type": "none", "log": "/login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0058/logs/p6-copyc.log", "cmd": "bash /login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0058/code/p6_copy.sh", "code_rev": "d78b006f", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T20:09"}
+{"run_id": "E-0058-p6-copyc", "event": "submitted", "job_id": "1840635"}

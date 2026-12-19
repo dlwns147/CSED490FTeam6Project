@@ -1,0 +1,297 @@
+{
+ "cases": [
+  {
+   "credited": true,
+   "start_step": 10,
+   "start_s": 0.5,
+   "breaks": [],
+   "acc": {
+    "2": [
+     10,
+     49
+    ],
+    "3": [
+     10,
+     69
+    ]
+   },
+   "name": "valid stay from 0.5 s, reversal inside",
+   "expect_credited": true,
+   "expect_start_s": 0.5,
+   "pass": true
+  },
+  {
+   "credited": true,
+   "start_step": 41,
+   "start_s": 2.0500000000000003,
+   "breaks": [
+    [
+     10,
+     40,
+     "hand"
+    ]
+   ],
+   "acc": {
+    "2": [
+     41,
+     80
+    ],
+    "3": [
+     41,
+     100
+    ]
+   },
+   "name": "hand touches at step 40, new stay after it",
+   "expect_credited": true,
+   "expect_start_s": 2.0500000000000003,
+   "pass": true
+  },
+  {
+   "credited": true,
+   "start_step": 41,
+   "start_s": 2.0500000000000003,
+   "breaks": [
+    [
+     10,
+     40,
+     "table"
+    ]
+   ],
+   "acc": {
+    "2": [
+     41,
+     80
+    ],
+    "3": [
+     41,
+     100
+    ]
+   },
+   "name": "table touches at step 40, new stay after it",
+   "expect_credited": true,
+   "expect_start_s": 2.0500000000000003,
+   "pass": true
+  },
+  {
+   "credited": false,
+   "start_step": null,
+   "start_s": null,
+   "breaks": [],
+   "acc": {},
+   "name": "reversal only before the stay start (none inside)",
+   "expect_credited": false,
+   "expect_start_s": null,
+   "pass": true
+  },
+  {
+   "credited": false,
+   "start_step": null,
+   "start_s": null,
+   "breaks": [],
+   "acc": {
+    "2": [
+     10,
+     49
+    ]
+   },
+   "name": "window 2.95 s only (59 steps)",
+   "expect_credited": false,
+   "expect_start_s": null,
+   "pass": true
+  },
+  {
+   "credited": true,
+   "start_step": 1190,
+   "start_s": 59.5,
+   "breaks": [],
+   "acc": {
+    "2": [
+     1190,
+     1229
+    ],
+    "3": [
+     1190,
+     1249
+    ]
+   },
+   "name": "start at 59.50 s (step 1190), completes 62.5 s",
+   "expect_credited": true,
+   "expect_start_s": 59.5,
+   "pass": true
+  },
+  {
+   "credited": true,
+   "start_step": 1200,
+   "start_s": 60.0,
+   "breaks": [],
+   "acc": {
+    "2": [
+     1200,
+     1239
+    ],
+    "3": [
+     1200,
+     1259
+    ]
+   },
+   "name": "start at 60.00 s (step 1200), completes 63.0 s",
+   "expect_credited": true,
+   "expect_start_s": 60.0,
+   "pass": true
+  },
+  {
+   "credited": false,
+   "start_step": null,
+   "start_s": null,
+   "breaks": [],
+   "acc": {},
+   "name": "start at 60.05 s (step 1201)",
+   "expect_credited": false,
+   "expect_start_s": null,
+   "pass": true
+  },
+  {
+   "credited": false,
+   "start_step": null,
+   "start_s": null,
+   "breaks": [],
+   "acc": {},
+   "name": "bowl hangs from a fixture, touches the plate, no hand / table, full window with reversal",
+   "expect_credited": false,
+   "expect_start_s": null,
+   "pass": true
+  },
+  {
+   "credited": false,
+   "start_step": null,
+   "start_s": null,
+   "breaks": [],
+   "acc": {},
+   "name": "(review) bowl hangs from a FIXTURE geom 6, touches the plate, full reversal",
+   "expect_credited": false,
+   "expect_start_s": null,
+   "pass": true
+  },
+  {
+   "credited": false,
+   "start_step": null,
+   "start_s": null,
+   "breaks": [],
+   "acc": {},
+   "name": "(review) distinct movable object (geom 4) touches the bowl while the bowl is plate-supported",
+   "expect_credited": false,
+   "expect_start_s": null,
+   "pass": true
+  },
+  {
+   "credited": true,
+   "start_step": 10,
+   "start_s": 0.5,
+   "breaks": [],
+   "acc": {
+    "2": [
+     10,
+     49
+    ],
+    "3": [
+     10,
+     69
+    ]
+   },
+   "name": "(review) robot BASE (geom 7) touches the bowl, bowl supported by the plate: stay credited",
+   "expect_credited": true,
+   "expect_start_s": 0.5,
+   "pass": true
+  },
+  {
+   "credited": true,
+   "start_step": 10,
+   "start_s": 0.5,
+   "breaks": [],
+   "acc": {
+    "2": [
+     10,
+     49
+    ],
+    "3": [
+     10,
+     69
+    ]
+   },
+   "name": "(review) second plate component (geom 5) touches the bowl: still the plate, credited",
+   "expect_credited": true,
+   "expect_start_s": 0.5,
+   "pass": true
+  },
+  {
+   "credited": false,
+   "start_step": null,
+   "start_s": null,
+   "breaks": [],
+   "acc": {},
+   "name": "(review) arm link (geom 9) touches the bowl: not credited",
+   "expect_credited": false,
+   "expect_start_s": null,
+   "pass": true
+  },
+  {
+   "credited": true,
+   "start_step": 41,
+   "start_s": 2.0500000000000003,
+   "breaks": [
+    [
+     10,
+     40,
+     "other"
+    ]
+   ],
+   "acc": {
+    "2": [
+     41,
+     80
+    ],
+    "3": [
+     41,
+     100
+    ]
+   },
+   "name": "(review) other object touches at step 40 only, new stay after it",
+   "expect_credited": true,
+   "expect_start_s": 2.0500000000000003,
+   "pass": true
+  },
+  {
+   "credited": false,
+   "start_step": null,
+   "start_s": null,
+   "breaks": [],
+   "acc": {},
+   "name": "(review) bowl supported by the base only (no plate contact)",
+   "expect_credited": false,
+   "expect_start_s": null,
+   "pass": true
+  }
+ ],
+ "known_answer_rate": {
+  "ok": [
+   1,
+   1,
+   0
+  ],
+  "charged": [
+   10.0,
+   20.0,
+   60.0
+  ],
+  "rate": 1.3333333333333333,
+  "expected": 1.3333333333333333,
+  "pass": true
+ },
+ "strict": {
+  "note": "strict result: only stays completed by 60.00 s, charged their completion time; start 59.5 s completes at 62.5 s -> fails and is charged 60.00 s",
+  "start_s": 59.5,
+  "completion_s": 62.5,
+  "strict_credited": false
+ },
+ "all_pass": true
+}

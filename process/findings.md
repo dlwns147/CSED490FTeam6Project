@@ -1,5 +1,22 @@
 # Findings digest (newest first)
 
+## 2026-12-19 18:42 KST
+Goal status: no deliverable is met. (1) On a benchmark harder than clean LIBERO, our policy above the strongest other policy on the same Raspberry Pi: not confirmed; best evidence 187 against 166 of 210 episodes, on episodes used before. (2) The same on a target that keeps moving, with pi0.5 beside it: not run. Derived designs tested against a baseline: 0. Missing: a confirmed scoring rule and the final board run for (1); a repaired measuring chain, then simulation and board runs for (2).
+
+**Our measured advantage is time, not better decisions.** In the recorded board runs our policy finishes a successful episode in 5.4 s at the median, the further-trained TurboVLA in 16.7 s; both use about the same number of actions. Within about 14 s of robot time, waiting included, ours had solved 187 of 210 and the rival 14. Without any delay for the rival, in simulation, an older version of ours was not ahead: 82.9% against 85.7% on 105 tasks, a difference inside the noise. (Re-scoring of used episodes; the 14 s limit was looked at after the fact, so it counts only on new episodes.)
+
+**The final comparison for the first goal is being rewritten around that.** Success within 14 s first, success within 280 actions second, 210 new perturbed scenes, about 23 board hours. The user approved the hours; the 14 s rule is waiting for their answer. A 70-scene version was dropped: it would show a true 10-point lead only 40% of the time. (Calculation from recorded runs, E-0059 p6.)
+
+**"New scenes" means new perturbations, mostly on known layouts.** None of the 210 scenes was used to train either policy, but only 21 have an object layout no earlier run has touched. (E-0059 p7.)
+
+**Leaving out pictures nobody reads is not a free speed-up.** It cut board time by more than half, but also changed when our decisions arrive and one rival outcome. The final run draws every picture. (E-0059 p5.)
+
+**Official pi0.5 does not repeat itself.** Five fresh starts on one graphics card gave different actions for all 20 identical inputs, up to 0.004. One attempt to pin it is running. (E-0058 p5.)
+
+**Our scorer for moving targets had a fault.** It accepted a bowl hanging from another object while touching the plate. Earlier scores on that task (53, 51, 45 and 59 of 60) may contain such cases and are being re-scored; do not rely on them until then. (E-0058 p5.)
+
+**Correction.** The last digest did not say that our policy's random numbers on the Pi depended on how many requests came before. Each episode now has its own fixed numbers; earlier single-episode outcomes cannot be repeated exactly.
+
 ## 2026-12-19 12:42 KST
 Goal status: no deliverable is met. (1) On a benchmark harder than clean LIBERO, our policy above the strongest other policy that runs on the same Raspberry Pi: not confirmed; best evidence 187 against 166 of 210 episodes, on episodes used before. (2) The same on a target that keeps moving, with pi0.5 beside it: not run. Derived designs tested against a baseline: 0. Missing: the confirming board run for both; the first one's design is drafted.
 

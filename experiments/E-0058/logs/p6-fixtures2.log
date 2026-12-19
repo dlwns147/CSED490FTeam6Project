@@ -1,0 +1,21 @@
+slurmstepd-n4: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n4: error: Setting TMPDIR to /tmp
+START 1797672878
+True valid stay from 0.5 s, reversal inside | credited True start_s 0.5 | breaks []
+True hand touches at step 40, new stay after it | credited True start_s 2.0500000000000003 | breaks [[10, 40, 'hand']]
+True table touches at step 40, new stay after it | credited True start_s 2.0500000000000003 | breaks [[10, 40, 'table']]
+True reversal only before the stay start (none inside) | credited False start_s None | breaks []
+True window 2.95 s only (59 steps) | credited False start_s None | breaks []
+True start at 59.50 s (step 1190), completes 62.5 s | credited True start_s 59.5 | breaks []
+True start at 60.00 s (step 1200), completes 63.0 s | credited True start_s 60.0 | breaks []
+True start at 60.05 s (step 1201) | credited False start_s None | breaks []
+True bowl hangs from a fixture, touches the plate, no hand / table, full window with reversal | credited False start_s None | breaks []
+True (review) bowl hangs from a FIXTURE geom 6, touches the plate, full reversal | credited False start_s None | breaks []
+True (review) distinct movable object (geom 4) touches the bowl while the bowl is plate-supported | credited False start_s None | breaks []
+True (review) robot BASE (geom 7) touches the bowl, bowl supported by the plate: stay credited | credited True start_s 0.5 | breaks []
+True (review) second plate component (geom 5) touches the bowl: still the plate, credited | credited True start_s 0.5 | breaks []
+True (review) arm link (geom 9) touches the bowl: not credited | credited False start_s None | breaks []
+True (review) other object touches at step 40 only, new stay after it | credited True start_s 2.0500000000000003 | breaks [[10, 40, 'other']]
+True (review) bowl supported by the base only (no plate contact) | credited False start_s None | breaks []
+known-answer rate 1.3333333333333333 all_pass True
+EXIT 0 1797672879

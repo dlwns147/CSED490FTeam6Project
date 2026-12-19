@@ -1,0 +1,267 @@
+{
+ "checks": [
+  {
+   "name": "fx_async_t279: success flag first true at tick 279",
+   "ok": true,
+   "detail": "(279, 277, 2)"
+  },
+  {
+   "name": "fx_async_t279: 14 s score 1, recorded = analyzer",
+   "ok": true,
+   "detail": "(1, 1)"
+  },
+  {
+   "name": "fx_async_t279: 280-action score 1 and recorded = analyzer",
+   "ok": true,
+   "detail": "(1, 1)"
+  },
+  {
+   "name": "fx_async_t279: env step at success equals the tick (the 10 waits are outside the clock)",
+   "ok": true,
+   "detail": "(279, 0)"
+  },
+  {
+   "name": "fx_async_t279: pre-reset success flag true and the episode ended at the success",
+   "ok": true,
+   "detail": "(True, 279)"
+  },
+  {
+   "name": "fx_async_t280: success flag first true at tick 280",
+   "ok": true,
+   "detail": "(280, 278, 2)"
+  },
+  {
+   "name": "fx_async_t280: 14 s score 1, recorded = analyzer",
+   "ok": true,
+   "detail": "(1, 1)"
+  },
+  {
+   "name": "fx_async_t280: 280-action score 1 and recorded = analyzer",
+   "ok": true,
+   "detail": "(1, 1)"
+  },
+  {
+   "name": "fx_async_t280: env step at success equals the tick (the 10 waits are outside the clock)",
+   "ok": true,
+   "detail": "(280, 0)"
+  },
+  {
+   "name": "fx_async_t280: pre-reset success flag true and the episode ended at the success",
+   "ok": true,
+   "detail": "(True, 280)"
+  },
+  {
+   "name": "fx_async_t281: success flag first true at tick 281",
+   "ok": true,
+   "detail": "(281, 279, 2)"
+  },
+  {
+   "name": "fx_async_t281: 14 s score 0, recorded = analyzer",
+   "ok": true,
+   "detail": "(0, 0)"
+  },
+  {
+   "name": "fx_async_t281: 280-action score 1 and recorded = analyzer",
+   "ok": true,
+   "detail": "(1, 1)"
+  },
+  {
+   "name": "fx_async_t281: env step at success equals the tick (the 10 waits are outside the clock)",
+   "ok": true,
+   "detail": "(281, 0)"
+  },
+  {
+   "name": "fx_async_t281: pre-reset success flag true and the episode ended at the success",
+   "ok": true,
+   "detail": "(True, 281)"
+  },
+  {
+   "name": "fx_sync_t279: success flag first true at tick 279",
+   "ok": true,
+   "detail": "(279, 87, 192)"
+  },
+  {
+   "name": "fx_sync_t279: 14 s score 1, recorded = analyzer",
+   "ok": true,
+   "detail": "(1, 1)"
+  },
+  {
+   "name": "fx_sync_t279: 280-action score 1 and recorded = analyzer",
+   "ok": true,
+   "detail": "(1, 1)"
+  },
+  {
+   "name": "fx_sync_t279: env step at success equals the tick (the 10 waits are outside the clock)",
+   "ok": true,
+   "detail": "(279, 0)"
+  },
+  {
+   "name": "fx_sync_t279: pre-reset success flag true and the episode ended at the success",
+   "ok": true,
+   "detail": "(True, 279)"
+  },
+  {
+   "name": "fx_sync_t280: success flag first true at tick 280",
+   "ok": true,
+   "detail": "(280, 88, 192)"
+  },
+  {
+   "name": "fx_sync_t280: 14 s score 1, recorded = analyzer",
+   "ok": true,
+   "detail": "(1, 1)"
+  },
+  {
+   "name": "fx_sync_t280: 280-action score 1 and recorded = analyzer",
+   "ok": true,
+   "detail": "(1, 1)"
+  },
+  {
+   "name": "fx_sync_t280: env step at success equals the tick (the 10 waits are outside the clock)",
+   "ok": true,
+   "detail": "(280, 0)"
+  },
+  {
+   "name": "fx_sync_t280: pre-reset success flag true and the episode ended at the success",
+   "ok": true,
+   "detail": "(True, 280)"
+  },
+  {
+   "name": "fx_sync_t281: success flag first true at tick 281",
+   "ok": true,
+   "detail": "(281, 89, 192)"
+  },
+  {
+   "name": "fx_sync_t281: 14 s score 0, recorded = analyzer",
+   "ok": true,
+   "detail": "(0, 0)"
+  },
+  {
+   "name": "fx_sync_t281: 280-action score 1 and recorded = analyzer",
+   "ok": true,
+   "detail": "(1, 1)"
+  },
+  {
+   "name": "fx_sync_t281: env step at success equals the tick (the 10 waits are outside the clock)",
+   "ok": true,
+   "detail": "(281, 0)"
+  },
+  {
+   "name": "fx_sync_t281: pre-reset success flag true and the episode ended at the success",
+   "ok": true,
+   "detail": "(True, 281)"
+  },
+  {
+   "name": "fx_async_none: no success, runs to the 280-action cap, scores 0/0",
+   "ok": true,
+   "detail": "(280, 282, 2, True)"
+  },
+  {
+   "name": "fx_sync_none ran",
+   "ok": false,
+   "detail": "no output"
+  },
+  {
+   "name": "success during a hold: tick 46 is a hold tick, counted at tick 46, flagged hold_terminal",
+   "ok": false,
+   "detail": "(46, False, 12)"
+  },
+  {
+   "name": "answer arriving late: the 279th action comes after tick 280: 14 s score 0, 280-action score 1",
+   "ok": true,
+   "detail": "(279, 305, 26)"
+  },
+  {
+   "name": "aborted episode (wall cap 40): aborted flag set, no success, the analyzer refuses the row",
+   "ok": true,
+   "detail": "(38, 40, True)"
+  },
+  {
+   "name": "analyzer refuses the aborted row",
+   "ok": true,
+   "detail": "unscorable row (abort or missing ok / acts)"
+  }
+ ],
+ "table": [
+  {
+   "run": "fx_async_t279",
+   "t_ok": 279,
+   "acts": 277,
+   "holds": 2,
+   "hold_terminal": false,
+   "score14": 1,
+   "score280": 1
+  },
+  {
+   "run": "fx_async_t280",
+   "t_ok": 280,
+   "acts": 278,
+   "holds": 2,
+   "hold_terminal": false,
+   "score14": 1,
+   "score280": 1
+  },
+  {
+   "run": "fx_async_t281",
+   "t_ok": 281,
+   "acts": 279,
+   "holds": 2,
+   "hold_terminal": false,
+   "score14": 0,
+   "score280": 1
+  },
+  {
+   "run": "fx_sync_t279",
+   "t_ok": 279,
+   "acts": 87,
+   "holds": 192,
+   "hold_terminal": false,
+   "score14": 1,
+   "score280": 1
+  },
+  {
+   "run": "fx_sync_t280",
+   "t_ok": 280,
+   "acts": 88,
+   "holds": 192,
+   "hold_terminal": false,
+   "score14": 1,
+   "score280": 1
+  },
+  {
+   "run": "fx_sync_t281",
+   "t_ok": 281,
+   "acts": 89,
+   "holds": 192,
+   "hold_terminal": false,
+   "score14": 0,
+   "score280": 1
+  },
+  {
+   "run": "fx_async_none",
+   "t_ok": null,
+   "acts": 280,
+   "holds": 2,
+   "ticks": 282
+  },
+  {
+   "run": "fx_sync_hold46",
+   "t_ok": 46,
+   "acts": 12,
+   "holds": 34,
+   "hold_terminal": false
+  },
+  {
+   "run": "fx_async_late",
+   "t_ok": 305,
+   "acts": 279,
+   "holds": 26,
+   "score14": 0,
+   "score280": 1
+  },
+  {
+   "run": "fx_async_abort",
+   "aborted": true,
+   "acts": 38
+  }
+ ]
+}

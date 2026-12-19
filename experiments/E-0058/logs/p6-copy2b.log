@@ -1,0 +1,8 @@
+slurmstepd-n4: error: Unable to create TMPDIR [/login-scratch]: Permission denied
+slurmstepd-n4: error: Setting TMPDIR to /tmp
+START 1797673128
+START 1797673128 n4
+209 /login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0058/results/probes/p6_data/src2.sha256
+CHECKSUMS EQUAL 209 files
+EXIT 0 1797673131
+EXIT 0 1797673131
