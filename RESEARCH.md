@@ -9,7 +9,7 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 - Method in use: t2_ours_para_t on BCall's 9.5M int8 Hailo-8L encoder.
 - Math target: none.
 - Reply owed (user): (1) D1 scoring (same fresh starts, success within 280 actions, speed apart); (3) D2: new seeds on starts used before (tasks 6, 8 have no unused one); Q-008. More board hours (23 for 210 pairs): ask after p6 is read. Storage: do not ask until needed (D-037).
-- Running: (a) E-0059 p6 done: 70 drawn pairs fit, but 80% chance only from a true +16 to +20 pp (used cells: +10 -> 40%); 210 pairs: +10 to +12.5, 23 h. Our Pi server draws its noise from one generator per start. Codex reading (13:38, readings/E-0059-p6) -> prereg revision + review, or new plan / user on hours. (b) E-0058 p5 is ready to brief (rules reviewed: E-0058/results/p5_protocol.md); starts with answer (3) on a quiet gs09.
+- Running: (a) E-0059 p6 done: 70 drawn pairs fit, but 80% chance only from a true +16 to +20 pp (used cells: +10 -> 40%); 210 pairs: +10 to +12.5, 23 h. Our Pi server draws its noise from one generator per start. Codex reading (14:40, readings/E-0059-p6) -> prereg revision + review, or new plan / user on hours. (b) E-0058 p5 is ready to brief (rules reviewed: E-0058/results/p5_protocol.md); starts with answer (3) on a quiet gs09.
 - E-0058 p2, p3: released TurboVLA 197 of 200 in its own environment, 176 in ours: task 5's bowl settles 3.5 cm off under MuJoCo 3.8.1 (moved back: 0 -> 9 of 10). Moving-plate checks pass only under 3.8.1.
 - Next: as above; the board comparison once at the end (D-022). Novelty is not required (G-14).
 - Ruled out: the pause as the cause (E-0039); more of E-0032's labels; belts that drive a grasped bowl (E-0038).

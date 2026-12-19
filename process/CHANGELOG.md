@@ -26,3 +26,5 @@ Model tiers for derivations, framing check; nothing to migrate here.
 
 ## 2026-12-18 kit 150d34c -> a7c87c6
 Contribution on Cycle lines and contest briefs; framing source for derivations; session_check.py for the move.
+## 2026-12-19 kit 2ab9032 -> cd42527
+scripts/slots.py (54cc121): over the load limit a call starts while the CPUs are measured under 50% busy. Our issue 261219-1431; the E-0059 p6 reading had waited 66 min on an idle machine, was ended by pid and restarted 14:40.
