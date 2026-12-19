@@ -4,17 +4,17 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 
 ## Now
 - Goal status: no deliverable met. D1 (harder benchmark, board): not met; best 187/210 vs 166 for the further-trained TurboVLA, on used cells. D2 (dynamic vs TurboVLA / pi0.5, board): not met. D3 dropped (G-14). Cycles completed: 0. Closed without meeting the goal: D1 1, D2 0.
-- Plan D1: 1219-1914-D1, with the referee (19:24). Codex: success within 14 s with the user's consent, 210 pairs, 23 board-h; PI: completions per minute, failure = 60 s, 70 pairs, 9 board-h (used cells: 4.70 vs 1.80, ratio 2.6 [2.1, 3.3]). Success within 280 actions on used cells 187 vs 166.
+- Plan D1: 1219-1914-D1 waits for the user (Q-009): success within 14 s (Codex and the referee, if the user agrees; 210 pairs, <= 23 board-h) or completions per minute, failure = 60 s, with a success safeguard (PI; 70 pairs, 9 board-h, replan). Used cells: 187 vs 14; 4.70 vs 1.80 a minute, ratio 2.6 [2.1, 3.3]; within 280 actions 187 vs 166.
 - Plan D2: 1219-1811-D2 (in force, referee): MuJoCo 3.8.1, plate at 10 cm/s, tasks 2, 6, 8, 9; ours vs released TurboVLA vs TurboVLA-BC at Pi timing, official pi0.5 beside them; completions per minute and success both decide. S1 scorer fix, pi0.5 pinned to one start -> S2 rest of the checks, prereg -> S3 sim 40 -> S4 board 40. Data (sim, old scorer): 53, 45, 51, pi0.5 59 of 60; ten cells in p4: 7, 7, 8, 9-10.
 - Method in use: t2_ours_para_t on BCall's 9.5M int8 Hailo-8L encoder.
 - Math target: none.
-- Reply owed (user): none open on the 14 s (withdrawn 19:16); the new plan's score question comes next. Q-008.
-- Running (19:24): (a) D1 referee -> agree -> one score question to the user -> prereg -> sim 70 -> board. (b) E-0058 p6 done: pi0.5 repeats bit for bit with one saved compile cache (4 starts), scorer fixed, but host load 46-53 broke the load < 8 rule -> Codex's reading -> rerun on a quiet node or replan.
+- Reply owed (user): none; Q-009 asked 19:30 (the score of D1). Q-008.
+- Running (19:30): (a) D1: the user's answer -> `plan.py agree 1219-1914-D1 user "<words>"` (14 s: --take referee -> S1; per minute: replan). (b) D2 replan: E-0058 p6 repeated pi0.5 bit for bit but broke the load < 8 rule -> Codex plans blind -> agree or referee -> quiet rerun plus the other checks together.
 - E-0058 p2, p3: released TurboVLA 197 of 200 in its own environment, 176 in ours: task 5's bowl settles 3.5 cm off under MuJoCo 3.8.1 (moved back: 0 -> 9 of 10). Moving-plate checks pass only under 3.8.1.
 - Next: as above; the board comparison once at the end (D-022). Novelty is not required (G-14).
 - Ruled out: the pause as the cause (E-0039); more of E-0032's labels; belts that drive a grasped bowl (E-0038).
 - Armed wait: watch.py; hourly job.
-- Open decisions: Q-002, Q-003, Q-004, Q-008.
+- Open decisions: Q-002, Q-003, Q-004, Q-008, Q-009.
 - Push: approved by the user 2026-12-18 (D-026). E-0031/code/board_chain31b.sh stays untracked.
 - Site: Slurm works (RTX3090 checked 12-18, A5000 not); login2's own 12-13 experiments are E-0048..E-0056 (experiments/RENUMBERED.md).
 
