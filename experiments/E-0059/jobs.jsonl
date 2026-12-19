@@ -495,3 +495,23 @@
 {"run_id": "E-0059-p7-part5b-e2e", "status": "done", "rc": 0, "start": 1797668536, "end": 1797669061}
 {"run_id": "E-0059-p7-part5b-fx", "status": "done", "rc": 0, "start": 1797668536, "end": 1797669719}
 {"exp": "E-0059", "event": "release", "lanes": "slurm pi_* jobs (all ended, 0 running)", "call": "exec_p7", "at": "2026-12-19T17:42:27+09:00"}
+{"run_id": "E-0059-p8-s14-70", "where": "slurm cpu-max10", "gpus": 0, "gpu_ids": "", "gpu_type": "none", "log": "experiments/E-0059/results/probes/p8/logs/E-0059-p8-s14-70.log", "cmd": "python3 experiments/E-0059/code/p8_part2.py 1 1000 20000 experiments/E-0059/results/probes/p8/prec/s14_m1.json", "code_rev": "fc6ae11d", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T18:41"}
+{"run_id": "E-0059-p8-s14-70", "event": "submitted", "job_id": "1840587"}
+{"run_id": "E-0059-p8-s280-70", "where": "slurm cpu-max10", "gpus": 0, "gpu_ids": "", "gpu_type": "none", "log": "experiments/E-0059/results/probes/p8/logs/E-0059-p8-s280-70.log", "cmd": "python3 experiments/E-0059/code/p8_prec280.py experiments/E-0059/results/probes/p8/prec/s280_m1.json 1 obs176 observed 2000 20000", "code_rev": "fc6ae11d", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T18:41"}
+{"run_id": "E-0059-p8-s280-70", "event": "submitted", "job_id": "1840588"}
+{"run_id": "E-0059-p8-s14-140", "where": "slurm cpu-max10", "gpus": 0, "gpu_ids": "", "gpu_type": "none", "log": "experiments/E-0059/results/probes/p8/logs/E-0059-p8-s14-140.log", "cmd": "python3 experiments/E-0059/code/p8_part2.py 2 1000 20000 experiments/E-0059/results/probes/p8/prec/s14_m2.json", "code_rev": "fc6ae11d", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T18:41"}
+{"run_id": "E-0059-p8-s14-140", "event": "submitted", "job_id": "1840589"}
+{"run_id": "E-0059-p8-s280-140", "where": "slurm cpu-max10", "gpus": 0, "gpu_ids": "", "gpu_type": "none", "log": "experiments/E-0059/results/probes/p8/logs/E-0059-p8-s280-140.log", "cmd": "python3 experiments/E-0059/code/p8_prec280.py experiments/E-0059/results/probes/p8/prec/s280_m2.json 2 obs176 observed 2000 20000", "code_rev": "fc6ae11d", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T18:41"}
+{"run_id": "E-0059-p8-s280-140", "event": "submitted", "job_id": "1840590"}
+{"run_id": "E-0059-p8-s14-210", "where": "slurm cpu-max10", "gpus": 0, "gpu_ids": "", "gpu_type": "none", "log": "experiments/E-0059/results/probes/p8/logs/E-0059-p8-s14-210.log", "cmd": "python3 experiments/E-0059/code/p8_part2.py 3 1000 20000 experiments/E-0059/results/probes/p8/prec/s14_m3.json", "code_rev": "fc6ae11d", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T18:41"}
+{"run_id": "E-0059-p8-s14-210", "event": "submitted", "job_id": "1840591"}
+{"run_id": "E-0059-p8-s280-210", "where": "slurm cpu-max10", "gpus": 0, "gpu_ids": "", "gpu_type": "none", "log": "experiments/E-0059/results/probes/p8/logs/E-0059-p8-s280-210.log", "cmd": "python3 experiments/E-0059/code/p8_prec280.py experiments/E-0059/results/probes/p8/prec/s280_m3.json 3 obs176 observed 2000 20000", "code_rev": "fc6ae11d", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T18:41"}
+{"run_id": "E-0059-p8-s280-210", "event": "submitted", "job_id": "1840592"}
+{"run_id": "E-0059-p8-s14-70", "status": "done", "rc": 0, "start": 1797671847, "end": 1797671858}
+{"run_id": "E-0059-p8-s280-70", "status": "done", "rc": 0, "start": 1797671858, "end": 1797671864}
+{"run_id": "E-0059-p8-s14-140", "status": "done", "rc": 0, "start": 1797671864, "end": 1797671874}
+{"run_id": "E-0059-p8-fx", "where": "slurm gpu", "gpus": 1, "gpu_ids": "", "gpu_type": "RTX3090|RTXA5000", "log": "experiments/E-0059/results/probes/p8/logs/E-0059-p8-fx.log", "cmd": "bash experiments/E-0059/code/p8_fx.sh experiments/E-0059/results/probes/p8/fx", "code_rev": "fc6ae11d", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T18:47"}
+{"run_id": "E-0059-p8-fx", "event": "submitted", "job_id": "1840595"}
+{"run_id": "E-0059-p8-s280-140", "status": "done", "rc": 0, "start": 1797671874, "end": 1797671880}
+{"run_id": "E-0059-p8-s14-210", "status": "done", "rc": 0, "start": 1797671880, "end": 1797671891}
+{"run_id": "E-0059-p8-s280-210", "status": "done", "rc": 0, "start": 1797671891, "end": 1797671896}

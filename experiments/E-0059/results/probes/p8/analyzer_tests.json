@@ -1,0 +1,180 @@
+{
+ "tests": [
+  {
+   "name": "success at tick 279 scores 1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "success at tick 280 scores 1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "success at tick 281 scores 0 in the 14 s score (and 1 in the 280-action score)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "success during a hold (tick 250, 180 actions) counts at its tick",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "success during a hold at tick 281 scores 0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "late answer: 279th action but tick 330 (holds waiting): 14 s 0, 280-action 1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "failure at the 280-action cap scores 0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "waits after reset not counted: a row whose env step at success is 10 more than its tick is refused",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "waits after reset not counted: env step equal to the tick is accepted",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "waits counted as steps before tick 1 are refused",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "aborted episode refused",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "episode that ended early without success and without the cap refused",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "281st action refused",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "success without a tick refused",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "rival always late: 14 s estimate +100 and win; 280-action estimate 0 and not a win",
+   "ok": true,
+   "detail": "win 0.0"
+  },
+  {
+   "name": "the 280-action score never decides: with a 280-action loss and a 14 s win the action is still accept",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "ours late, rival fast: 14 s says -100 (confirmed nonpositive), 280-action says 0",
+   "ok": true,
+   "detail": "confirmed_nonpositive"
+  },
+  {
+   "name": "identical arms: confirmed nonpositive tie, both scores 0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "a missing cell makes the whole verdict invalid",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "one aborted row makes the verdict invalid (no accept, no kill)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "incomplete / unaudited -> invalid",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "archive: 14 s counts 187 vs 14 (only ours 173, only rival 0)",
+   "ok": true,
+   "detail": "(187, 14, 173, 0)"
+  },
+  {
+   "name": "archive: 280-action score counts 187 vs 166",
+   "ok": true,
+   "detail": "(187, 166)"
+  }
+ ],
+ "archive": {
+  "archive_14s": {
+   "estimate_base": 80.44302620037914,
+   "estimate_family": 82.40743683457809,
+   "base_task": [
+    67.01109130520895,
+    90.8659472880061
+   ],
+   "family": [
+    77.23502304147465,
+    86.78604534138455
+   ],
+   "n_cells": 210,
+   "ours": 187,
+   "rival": 14,
+   "only_ours": 173,
+   "only_rival": 0,
+   "point_cell_mean": 82.38095238095238,
+   "equal_family_estimate": 82.40743683457809,
+   "family_lead_points": [
+    76.66666666666667,
+    90.0,
+    86.66666666666667,
+    86.66666666666667,
+    80.64516129032258,
+    70.0,
+    86.20689655172413
+   ],
+   "balanced": false
+  },
+  "archive_280": {
+   "estimate_base": 9.128017905726885,
+   "estimate_family": 10.099581545632715,
+   "base_task": [
+    2.9276122123490547,
+    14.63386876281613
+   ],
+   "family": [
+    0.9523809523809528,
+    20.229885057471268
+   ],
+   "n_cells": 210,
+   "ours": 187,
+   "rival": 166,
+   "only_ours": 29,
+   "only_rival": 8,
+   "point_cell_mean": 10.0,
+   "equal_family_estimate": 10.099581545632715,
+   "family_lead_points": [
+    -6.666666666666667,
+    33.33333333333333,
+    0.0,
+    6.666666666666667,
+    3.225806451612903,
+    10.0,
+    24.137931034482758
+   ],
+   "balanced": false
+  },
+  "archive_note": "registered estimator on the unbalanced archived panel (families of 29..31 cells); equal_family_estimate = estimate_family; point_cell_mean = cell-weighted"
+ }
+}
