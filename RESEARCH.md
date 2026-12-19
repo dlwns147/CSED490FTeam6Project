@@ -9,7 +9,7 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 - Method in use: t2_ours_para_t on BCall's 9.5M int8 Hailo-8L encoder.
 - Math target: none.
 - Reply owed (user): asked 12-19 06:42, 07:42, 08:20: (1) D1 scoring (same fresh starts, success within 280 actions, speed apart), (2) up to 19 board-hours for the D1 run instead of 12 (12 h holds only 70 pairs); (3) D2: new seeds on starts used before (tasks 6, 8 have no unused one); Q-008. Storage: do not ask until needed (D-037).
-- Running: (a) E-0059 p4 (executor, 10:27, gs09 0-3): do both D1 policies keep their ranking when the bowl sits right; resets, head file, action count, drawing time -> reading -> D1 prereg (Codex author), simulator 3.8.1. (b) review of E-0058/results/p5_protocol.md (process/reviews/E-0058-p5-protocol) -> E-0058 p5 after the answer.
+- Running: (a) E-0059 p4 (executor, 10:27, gs09 0-3): do both D1 policies keep their ranking when the bowl sits right; resets, head file, action count, drawing time -> reading -> D1 prereg (Codex author), simulator 3.8.1. (b) E-0058 p5 is ready to brief (rules reviewed: E-0058/results/p5_protocol.md); starts with answer (3) on a quiet gs09.
 - E-0058 p2, p3: released TurboVLA 197 of 200 in its own environment, 176 in ours: task 5's bowl settles 3.5 cm off under MuJoCo 3.8.1 (moved back: 0 -> 9 of 10). The further-trained one is not hurt. Moving-plate checks pass only under 3.8.1.
 - Next: as above; the board comparison once at the end (D-022). Novelty is not required (G-14).
 - Ruled out: the pause as the cause (E-0039); more of E-0032's labels; belts that drive a grasped bowl (E-0038).
