@@ -52,3 +52,5 @@
 {"run_id": "E-0058-p3-head", "event": "submitted", "job_id": "pid (docker exec -d p3_job.sh)"}
 {"run_id": "E-0058-p3-head2", "where": "gs09 dlimp", "gpus": 2, "gpu_ids": "0,1", "gpu_type": "RTX3090", "log": "/SSD/dl_imp_vla/work/E-0058/p3_head2.log", "cmd": "code/p3_c_head_all2.sh", "code_rev": "p3", "status": "running", "host": "gs09", "eta": "2026-12-19T10:00", "why": "h237 arm of E-0058-p3-head failed at import (pandas / numpy 1.26 overlay); rerun with mj237 + torch/transformers overlay; end line in gs09 work/E-0058/E-0058-p3-head2_end.json"}
 {"run_id": "E-0058-p3-head2", "event": "submitted", "job_id": "pid (docker exec -d p3_job.sh)"}
+{"run_id": "E-0058-p3-fp", "where": "gs09 dlimp", "gpus": 4, "gpu_ids": "4,5,6,7", "gpu_type": "RTX3090", "log": "/SSD/dl_imp_vla/work/E-0058/p3_fp.log", "cmd": "code/p3_fp_all.sh", "code_rev": "p3", "status": "running", "host": "gs09", "eta": "2026-12-19T10:00", "why": "Part C FP32 vs bf16 on 20 units, released + BC checkpoints, two stacks; end line in gs09 work/E-0058/E-0058-p3-fp_end.json"}
+{"run_id": "E-0058-p3-fp", "event": "submitted", "job_id": "pid (docker exec -d p3_job.sh)"}
