@@ -1,0 +1,12 @@
+rel/p3_rep_F1_t0.log 10/10
+rel/p3_rep_F1_t5.log 10/10
+rel/p3_rep_F1_t8.log 9/10
+rel/p3_rep_R0_t0.log 4/10
+rel/p3_rep_R0_t5.log 6/10
+rel/p3_rep_R0_t8.log 6/10
+rel/p3_rep_R3_t0.log 10/10
+rel/p3_rep_R3_t5.log 10/10
+rel/p3_rep_R3_t8.log 10/10
+rel/p3_rep_S_t0.log 9/10
+rel/p3_rep_S_t5.log 0/10
+rel/p3_rep_S_t8.log 9/10

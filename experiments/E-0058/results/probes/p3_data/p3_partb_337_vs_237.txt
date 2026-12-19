@@ -1,0 +1,11 @@
+task | n inits | target: median / max (cm) | dest: median / max | others: median / max | inits with any object > 1 cm | target > 1 cm | pre-settle (p0) any > 1 cm
+0 | 50 | 0.00 / 0.00 | 0.00 / 0.00 | 0.00 / 0.00 | 0 | 0 | 0   [3.3.7 vs 2.3.7; target akita_black_bowl_1, dest plate_1)]
+1 | 50 | 0.00 / 0.00 | 0.00 / 0.00 | 0.00 / 0.00 | 0 | 0 | 0   [3.3.7 vs 2.3.7; target akita_black_bowl_1, dest plate_1)]
+2 | 50 | 0.00 / 0.00 | 0.00 / 0.52 | 0.00 / 1.22 | 1 | 0 | 0   [3.3.7 vs 2.3.7; target akita_black_bowl_1, dest plate_1)]
+3 | 50 | 0.00 / 0.00 | 0.00 / 0.00 | 0.00 / 0.00 | 0 | 0 | 0   [3.3.7 vs 2.3.7; target akita_black_bowl_1, dest plate_1)]
+4 | 50 | 0.00 / 0.00 | 0.00 / 0.00 | 0.00 / 0.00 | 0 | 0 | 0   [3.3.7 vs 2.3.7; target akita_black_bowl_1, dest plate_1)]
+5 | 50 | 0.00 / 0.00 | 0.00 / 0.00 | 0.00 / 0.00 | 0 | 0 | 0   [3.3.7 vs 2.3.7; target akita_black_bowl_1, dest plate_1)]
+6 | 50 | 0.00 / 0.00 | 0.00 / 0.00 | 0.00 / 0.34 | 0 | 0 | 0   [3.3.7 vs 2.3.7; target akita_black_bowl_1, dest plate_1)]
+7 | 50 | 0.34 / 0.34 | 0.00 / 0.00 | 0.00 / 0.00 | 0 | 0 | 0   [3.3.7 vs 2.3.7; target akita_black_bowl_1, dest plate_1)]
+8 | 50 | 0.00 / 0.66 | 0.00 / 0.15 | 0.00 / 0.00 | 0 | 0 | 0   [3.3.7 vs 2.3.7; target akita_black_bowl_1, dest plate_1)]
+9 | 50 | 0.00 / 0.00 | 0.00 / 0.00 | 0.00 / 0.34 | 0 | 0 | 0   [3.3.7 vs 2.3.7; target akita_black_bowl_1, dest plate_1)]

@@ -1,4 +1,15 @@
-status: running        # probe call p2 running (see "Probe p2" below); p1 was (no prereg, no lock, no full run); full text: results/probes/p1.md
+status: running        # probe call p3 ended 'probed' with E-0058-p3-a3 (strict OSMesa arms of A.3) still running on gs09 GPUs 4-7 (eta 10:40 local); full text: results/probes/p3.md (finishes p2); p2: results/probes/p2.md; p1: results/probes/p1.md
+
+# Probe p3 (exec_p3, 2026-12-19) — status: probed (A, B, C, D1 question); D not done; one registered run still going
+- **Frozen release run: 197 of 200** (line 179; failed: task 9 inits 0, 16, 18). Against our stack (176): +24 / -3; task 5 20/20 (ours 2/20).
+- **A.3:** the renderer does not matter (release env + hardware EGL 29/30 vs 30/30); MuJoCo 3.3.7 in the release env loses nothing (30/30, task 5 10/10); in our stack the 2.3.7 swap loses 11-12 of 30 on tasks 0, 5, 8 and the loss is gone when either torch 2.3.1 + transformers 4.56 (29/30) or numpy 1.26 + opencv 4.6 + scipy 1.13 (27/30) is put back (Pillow alone: 14/30). That arm is unstable (19 then 16 on a rerun).
+- **B:** task-5 target bowl settles 3.53 cm apart in all 50 inits between 3.8.1 and 2.3.7 (3.3.7 = 2.3.7, so it is a 3.8.1 change); other tasks: task 8 5 inits, task 2 2 inits, the rest 0. Poses swapped (task 5, inits 0-9): our stack 0/10 -> 9/10 with the release pose; release env 10/10 -> 4/10 with our pose; the same bowl is approached first in 39 of 40, what differs is whether the ramekin is lifted. Moving-plate runner uses the same reset + 10 waits before the belt starts (read in code, not logged).
+- **C (shared chain): fails.** E-0041 scripted gates: 3.8.1 100/100, 3.3.7 93/100, 2.3.7 88/100. Our head clean Spatial 50 units: 50/50 (3.8.1), 50/50 (3.3.7), 46/50 (2.3.7). FP32 vs bf16 (released and BC checkpoints, 20 units): in the 2.3.7 stack within 1 unit; in our stack the released checkpoint 9 vs 12 (task 5).
+- **D1 question:** on the 18 on-the-ramekin cells of the used 210 the bowl settles 3.72 cm off the ramekin centre in our LIBERO-Plus stack and 1.45 cm in the release env; the two bowl positions differ by 3.53 cm in all 18 cells.
+- **Branch (plan 1219-0545-D2 S1):** line met (197 >= 179); shared-chain check not met (gates) and D not done -> replan. Facts for choosing the simulator: p3.md last table. Not chosen.
+- **Not done:** D (openpi timing on a quiet GPU, two server starts, Pi rehearsal): host not quiet, openpi files deleted, rehearsal moot before the chain passes. No Pi value written; board untouched.
+- Pending: E-0058-p3-a3 (F2, F3 OSMesa arms, 12 processes, GPUs 4-7); read with `python3 code/p3_read_a3.py` on gs09. GPUs 0-3 released.
+
 
 # Probe p2 (exec_p2, 2026-12-19) — status: launched, results pending
 - Release environment built apart from ours (gs09 work/E-0058/relenv; every pin matches except Python 3.9.23 for 3.9.25 and conda-forge Mesa 21.2.5 for 21.2.6; list in results/probes/p2_data/relenv_pip.txt). The unchanged released evaluator runs in it.
@@ -51,6 +62,9 @@ none yet.
 - A faithful reference environment (MuJoCo 2.3.7 + Python 3.9 + torch 2.3.1 + OSMesa) to settle the TurboVLA task-5 question and to re-state TurboVLA's moving-panel numbers.
 - A stageB dry run (Pi policy + pi0.5 GPU server + TurboVLA on one environment clock) before S3/S4.
 - pi0.5 servers need a fresh compile cache per start to repeat; the cause of variant B in the shared cache is not established.
+
+## Calls (p3)
+- 2026-12-19 · exec_p3 · finished p2's parts A.3, B, C and the D1 question, ran the frozen read-out; files written: code/p3_*.sh, p3_*.py, p2_settle2.py; results/probes/p3.md, results/probes/p3_data/*, results/probes/p2.md (PENDING pointers only), jobs.jsonl, report.md; gs09 work/E-0058/{ov, ovo, ovp, c41, pose, p2b/*, rel/p3_*}. No file of another experiment changed.
 
 ## Calls (p2)
 - 2026-12-19 · exec_p2 · built release env, split the frozen run, started settle study; files written: code/p2_*.sh, p2_rel_run.py, p2_settle.py, p2_read.py, results/probes/p2.md, p2_data/relenv_pip.txt, jobs.jsonl, report.md; gs09 work/E-0058/{relenv,pipcache,condapkgs,libero_cfg_rel,p2b,rel/p2_*}; nothing outside experiments/E-0058; nothing committed.

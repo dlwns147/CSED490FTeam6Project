@@ -56,3 +56,25 @@
 {"run_id": "E-0058-p3-fp", "event": "submitted", "job_id": "pid (docker exec -d p3_job.sh)"}
 {"run_id": "E-0058-p3-plus", "where": "gs09 dlimp", "gpus": 0, "gpu_ids": "", "gpu_type": "CPU", "log": "/SSD/dl_imp_vla/work/E-0058/p3_plus.log", "cmd": "code/p3_settle_plus.sh rel", "code_rev": "p3", "status": "running", "host": "gs09", "eta": "2026-12-19T10:00", "why": "D1 question, release-env side (our side already ran in the foreground, 18/18 done); end line in gs09 work/E-0058/E-0058-p3-plus_end.json"}
 {"run_id": "E-0058-p3-plus", "event": "submitted", "job_id": "pid (docker exec -d p3_job.sh)"}
+{"run_id": "E-0058-p3-settle-egl", "where": "gs09 dlimp", "gpus": 4, "gpu_ids": "4,5,6,7", "gpu_type": "RTX3090", "log": "/SSD/dl_imp_vla/work/E-0058/p3_settle_egl.log", "cmd": "code/p3_settle_egl_all.sh", "code_rev": "p3", "status": "running", "host": "gs09", "eta": "2026-12-19T09:50", "why": "release-env settled poses with hardware EGL (OSMesa slices of E-0058-p3-settle too slow); end line in gs09 work/E-0058/E-0058-p3-settle-egl_end.json"}
+{"run_id": "E-0058-p3-settle-egl", "event": "submitted", "job_id": "pid (docker exec -d p3_job.sh)"}
+{"run_id": "E-0058-p3-a3e", "where": "gs09 dlimp", "gpus": 4, "gpu_ids": "4,5,6,7", "gpu_type": "RTX3090", "log": "/SSD/dl_imp_vla/work/E-0058/p3_a3e.log", "cmd": "code/p3_a3e.sh", "code_rev": "p3", "status": "running", "host": "gs09", "eta": "2026-12-19T09:30", "why": "A.3 forward arms with hardware EGL; end line in gs09 work/E-0058/E-0058-p3-a3e_end.json"}
+{"run_id": "E-0058-p3-a3e", "event": "submitted", "job_id": "pid (docker exec -d p3_job.sh)"}
+{"run_id": "E-0058-p3-settle", "status": "killed", "rc": 143, "note": "its 16 OSMesa workers (release env tasks 2-9) were ended by exact pid after about 80 min with no output; replaced by E-0058-p3-settle-egl (poses bit-identical to the OSMesa ones on tasks 0 and 1); our-stack tasks 4-9 finished"}
+{"run_id": "E-0058-p3-settle-egl", "status": "done", "rc": 0, "start": 1797640964, "end": 1797641155}
+{"run_id": "E-0058-p3-pose", "where": "gs09 dlimp", "gpus": 4, "gpu_ids": "4,5,6,7", "gpu_type": "RTX3090", "log": "/SSD/dl_imp_vla/work/E-0058/p3_pose.log", "cmd": "code/p3_pose_arms.sh", "code_rev": "p3", "status": "running", "host": "gs09", "eta": "2026-12-19T09:50", "why": "task-5 pose swap, inits 0-9, 4 arms; end line in gs09 work/E-0058/E-0058-p3-pose_end.json"}
+{"run_id": "E-0058-p3-pose", "event": "submitted", "job_id": "pid (docker exec -d p3_job.sh)"}
+{"run_id": "E-0058-p3-plus", "status": "killed", "rc": 143, "note": "OSMesa process ended by exact pid after 5 of 18 tasks; replaced by the same script in hardware-EGL mode (code/p3_settle_plus.sh relegl), 18 of 18"}
+{"run_id": "E-0058-p3-a3e", "status": "done", "rc": 0, "start": 1797640971, "end": 1797641068}
+{"run_id": "E-0058-p3-a3r", "status": "done", "rc": 0, "start": 1797638107, "end": 1797638226}
+{"run_id": "E-0058-p3-fp", "status": "done", "rc": 0, "start": 1797639313, "end": 1797639467}
+{"run_id": "E-0058-p3-gate", "status": "done", "rc": 0, "start": 1797638149, "end": 1797638885}
+{"run_id": "E-0058-p3-head2", "status": "done", "rc": 0, "start": 1797638610, "end": 1797638971}
+{"run_id": "E-0058-p3-head", "status": "done", "rc": 0, "start": 1797638378, "end": 1797638640, "note": "its h237 arm failed at import (pandas / numpy overlay); h381 arm complete; h237 rerun is E-0058-p3-head2"}
+{"run_id": "E-0058-p3-pose", "status": "done", "rc": 0, "start": 1797641187, "end": 1797641279}
+{"run_id": "E-0058-p3-rep", "where": "gs09 dlimp", "gpus": 4, "gpu_ids": "4,5,6,7", "gpu_type": "RTX3090", "log": "/SSD/dl_imp_vla/work/E-0058/p3_rep.log", "cmd": "code/p3_rep.sh", "code_rev": "p3", "status": "running", "host": "gs09", "eta": "2026-12-19T10:20", "why": "repeat of four A.3 arms, same configuration; end line in gs09 work/E-0058/E-0058-p3-rep_end.json"}
+{"run_id": "E-0058-p3-rep", "event": "submitted", "job_id": "pid (docker exec -d p3_job.sh)"}
+{"run_id": "E-0058-p3-a3", "event": "eta", "eta": "2026-12-19T10:40", "why": "3 of 5 episodes done per process after 65 min (about 20 min each under load)", "by": "p3"}
+{"run_id": "E-0058-p3-mj337", "where": "gs09 dlimp", "gpus": 4, "gpu_ids": "0,1,2,3,4,5,6,7", "gpu_type": "RTX3090", "log": "/SSD/dl_imp_vla/work/E-0058/p3_mj337.log", "cmd": "code/p3_mj337.sh", "code_rev": "p3", "status": "running", "host": "gs09", "eta": "2026-12-19T10:40", "why": "MuJoCo 3.3.7 in our stack: settle, gates, released evaluator tasks 0,5,8, our head; end line in gs09 work/E-0058/E-0058-p3-mj337_end.json"}
+{"run_id": "E-0058-p3-mj337", "event": "submitted", "job_id": "pid (docker exec -d p3_job.sh)"}
+{"exp": "E-0058", "event": "release", "lanes": "gs09:0, gs09:1, gs09:2, gs09:3", "call": "p3", "at": "2026-12-19T10:00"}

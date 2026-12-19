@@ -2,6 +2,7 @@
 # shift = Euclidean distance of the settled position of the same object in the two stacks; "shifts" = more than 0.01 m.
 import json, glob, os, numpy as np, sys
 D = sys.argv[1] if len(sys.argv) > 1 else '/SSD/dl_imp_vla/work/E-0058/p2b'
+RELP = sys.argv[2] if len(sys.argv) > 2 else 'rel'; FIRST = sys.argv[3] if len(sys.argv) > 3 else 'ours'; OUTN = sys.argv[4] if len(sys.argv) > 4 else 'p3_partb_table.json'   # file prefix of the release-env poses: rel (OSMesa) or relegl (hardware EGL)
 def load(stack, t):
     u, meta = {}, None
     fs = [f'{D}/{stack}_t{t}.json'] + sorted(glob.glob(f'{D}/{stack}_t{t}_s*.json'))
@@ -13,7 +14,7 @@ def load(stack, t):
 out, rows = {}, []
 print('task | n inits | target: median / max (cm) | dest: median / max | others: median / max | inits with any object > 1 cm | target > 1 cm | pre-settle (p0) any > 1 cm')
 for t in range(10):
-    a, ma = load('ours', t); b, mb = load('rel', t); k = sorted(set(a) & set(b))
+    a, ma = load(FIRST, t); b, mb = load(RELP, t); k = sorted(set(a) & set(b))
     if not k: print(t, 'missing', len(a), len(b)); continue
     tg, ds, ot, anyc, tgc, p0c = [], [], [], 0, 0, 0
     per = {}
@@ -27,4 +28,4 @@ for t in range(10):
     f = lambda x: f'{np.median(x):.2f} / {np.max(x):.2f}' if len(x) else '-'
     print(f'{t} | {len(k)} | {f(tg)} | {f(ds)} | {f(ot)} | {anyc} | {tgc} | {p0c}   [{ma["mujoco"]} vs {mb["mujoco"]}; target {ma["target"]}, dest {ma["dest"]}]')
     out[t] = per
-json.dump(out, open(f'{D}/p3_partb_table.json', 'w'))
+json.dump(out, open(f'{D}/{OUTN}', 'w'))

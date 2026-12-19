@@ -1,0 +1,16 @@
+p3_fp_s237_bc_bf16_t0 10/10
+p3_fp_s237_bc_bf16_t5 8/10
+p3_fp_s237_bc_fp32_t0 10/10
+p3_fp_s237_bc_fp32_t5 9/10
+p3_fp_s237_rel_bf16_t0 10/10
+p3_fp_s237_rel_bf16_t5 10/10
+p3_fp_s237_rel_fp32_t0 10/10
+p3_fp_s237_rel_fp32_t5 9/10
+p3_fp_s381_bc_bf16_t0 10/10
+p3_fp_s381_bc_bf16_t5 9/10
+p3_fp_s381_bc_fp32_t0 10/10
+p3_fp_s381_bc_fp32_t5 8/10
+p3_fp_s381_rel_bf16_t0 9/10
+p3_fp_s381_rel_bf16_t5 0/10
+p3_fp_s381_rel_fp32_t0 10/10
+p3_fp_s381_rel_fp32_t5 2/10

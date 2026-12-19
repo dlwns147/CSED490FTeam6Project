@@ -13,6 +13,7 @@ for t in (0, 5, 8):
     d = rd(f'{R}/p3_a3_egl_t{t}.log'); arms.setdefault('F1 release env + hardware EGL', {}).update(d)
     for v in ('mj337', 'torch271'):
         for o in (0, 5): arms.setdefault({'mj337': 'F2 release env + MuJoCo 3.3.7 (OSMesa)', 'torch271': 'F3 release env + torch 2.7.1 / transformers 4.57.6 (OSMesa)'}[v], {}).update(rd(f'{R}/p3_a3_{v}_t{t}_o{o}.log', o))
+    for v, nm in (('mj337', 'F2e release env + MuJoCo 3.3.7 (hardware EGL)'), ('torch271', 'F3e release env + torch 2.7.1 / transformers 4.57.6 (hardware EGL)')): arms.setdefault(nm, {}).update(rd(f'{R}/p3_a3e_{v}_t{t}.log'))
     for a, nm in (('r0', 'R0 our stack + 2.3.7'), ('r1', 'R1 = R0 + Pillow 11.3'), ('r2', 'R2 = R0 + numpy 1.26 / opencv 4.6 / scipy 1.13'), ('r3', 'R3 = R0 + torch 2.3.1 / transformers 4.56 / timm 1.0.25'), ('r4', 'R4 = R0 + all four')):
         arms.setdefault(nm, {}).update(rd(f'{R}/p3_a3r_{a}_t{t}.log'))
 print('arm | task0 | task5 | task8 | all (done/10 per task) | paired vs control (lost/gained, units both have)')
