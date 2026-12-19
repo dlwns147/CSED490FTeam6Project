@@ -1,0 +1,1 @@
+New since the last plan: E-0058 p8 and its reading. The user was told at 20:30 that the single-pass plate is built and tried in simulation and at 21:24 of its first result and its limit (the leave time was set from our policy); no objection so far, no explicit approval either. The user wants the final result fast and no further back-and-forth on details (G-18, G-19).

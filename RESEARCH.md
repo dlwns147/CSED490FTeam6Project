@@ -5,11 +5,11 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 ## Now
 - Goal status: no deliverable met. D1 (harder benchmark, board): not met; best 187/210 vs 166 for the further-trained TurboVLA, on used cells. D2 (dynamic vs TurboVLA / pi0.5, board): not met. D3 dropped (G-14). Cycles completed: 0. Closed without meeting the goal: D1 1, D2 0.
 - Plan D1: 1219-1914-D1 in force (G-19, the PI's): final board run, completions per minute first (failure 60 s), success within 280 actions as safeguard, curve over time beside it, 70 pairs in 5 blocks, about 9 board-h. Used cells: 4.70 vs 1.80 a minute; 187 vs 166 of 210.
-- Plan D2: 1219-2020-D2 in force (referee): a plate that passes once: S1 can it be built and does slowness cost success -> S2 against both TurboVLAs and pi0.5 -> S4 board 40.
+- Plan D2: 1219-2136-D2 in force (Codex's): plate passes once, two leave times shared by all arms; S1 sim 24 starts ours vs both TurboVLAs and pi0.5 -> at least 2 of 24 ahead of each and faster -> S2 board 40 starts; else replan.
 - Method in use: t2_ours_para_t on BCall's 9.5M int8 Hailo-8L encoder.
 - Math target: none.
 - Reply owed (user): none; the decision told 20:30. Q-008.
-- Running (21:13): (a) E-0059 LOCKED (review_1, fixcheck_1): dev70 sim on Slurm since 21:14 (4 lanes, about 40 min), exec_1 (win label, split, Pi reachability, reads dev70) -> ratio > 1 and success not 5 points lower -> tell the user "지금부터 최종" -> `bash experiments/E-0059/code/p9_board.sh 1` .. 5, then `final`. (b) E-0058 p8: plate passing once: own policy fast 10, slowed 0, native queue 22 of 24; at rest 23, 24 -> Codex reading -> S2: both TurboVLAs and pi0.5 over several leave times.
+- Running (21:13): (a) E-0059 LOCKED (review_1, fixcheck_1): dev70 sim on Slurm since 21:14 (4 lanes, about 40 min), exec_1 (win label, split, Pi reachability, reads dev70) -> ratio > 1 and success not 5 points lower -> tell the user "지금부터 최종" -> `bash experiments/E-0059/code/p9_board.sh 1` .. 5, then `final`. (b) E-0058 p9 (21:38): that comparison, plus the curve over leave times. p8: own policy fast 10, slowed 0, native queue 22 of 24; leave time was set from our policy.
 - E-0058 p2, p3: released TurboVLA 197 of 200 in its own environment, 176 in ours: task 5's bowl settles 3.5 cm off under MuJoCo 3.8.1 (moved back: 0 -> 9 of 10). Moving-plate checks pass only under 3.8.1.
 - Next: as above; the board comparison once at the end (D-022). Novelty is not required (G-14).
 - Ruled out: the pause as the cause (E-0039); more of E-0032's labels; belts that drive a grasped bowl (E-0038).
