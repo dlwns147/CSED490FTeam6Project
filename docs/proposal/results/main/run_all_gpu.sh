@@ -7,7 +7,7 @@ for i in 0 1 2 3; do (. /SSD/dl_imp_vla/renv.sh; unset CUDA_VISIBLE_DEVICES; cd 
 for i in 0 1 2 3; do until grep -q ready $W/tv$i.log; do sleep 2; kill -0 ${SV[$i]} || { echo "STOP: TurboVLA server $i"; exit 8; }; done; python3 $W/mux.py $((9980+i)) $((9970+i)) pickle > $W/mux$i.log 2>&1 & SV+=($!); done; sleep 2
 : > gpu_a.jobs; : > gpu_b.jobs
 for r in 0 1 2; do for s in spatial object 10; do case $s in spatial) c=t2_ours_para_t.pt;; object) c=t2_obj_dagger3bcall.pt;; 10) c=t2_l10_dagger3bcall.pt;; esac
- for k in object lan swap; do for t in 0 1 2 3 4 5 6 7 8 9; do N=$((N+1)); x=""; [ $k = lan ] && x="--desc_from_bddl 1"; C="--suite libero_${s}_$k --belt rand --v 10 --rel 0.03 --grel 0.06 --task $t --eps 1 --seed $((5000+r)) --init0 $r $x --out $O"; n=${s}_${k}_t${t}_r$r.json
+ for k in ${KINDS:-object lan}; do for t in 0 1 2 3 4 5 6 7 8 9; do N=$((N+1)); x=""; [ $k = lan ] && x="--desc_from_bddl 1"; C="--suite libero_${s}_$k --belt rand --v 10 --rel 0.03 --grel 0.06 --task $t --eps 1 --seed $((5000+r)) --init0 $r $x --out $O"; n=${s}_${k}_t${t}_r$r.json
  echo "--policy sp --ckpt $c --dev cuda:$((4+N%4)) --E 8 --d 1 --mode async --nfe 4 $C/ours_$n" >> gpu_a.jobs
  echo "--policy sp --ckpt $c --dev cuda:$((4+N%4)) --E 8 --d 2 --mode async --nfe 4 ${C%gpu}gpu100/ours_$n" >> gpu_a.jobs
  echo "--policy remote --rport $((9980+N%4)) --dev cuda:$((4+N%4)) --E 12 --d 24 --mode sync $C/turbo_$n" >> gpu_a.jobs

@@ -28,7 +28,7 @@ one(){ trap - EXIT; x=""; [ $3 = lan ] && x="--desc_from_bddl 1"; s=$(date +%s);
   bash $XDG_RUNTIME_DIR/run.sh $6 --dev cuda:$((5+N%3)) --dauto 1 --suite libero_$2_$3 --belt rand --v 10 --rel 0.03 --grel 0.06 --task $4 --eps 1 --seed $((5000+$5)) --init0 $5 $x --out $o > ${o%json}log 2>&1 < /dev/null; rm -rf $XDG_RUNTIME_DIR
   [ -s $o ] && echo "$(date +%m-%dT%H:%M) $(basename $o) $(( $(date +%s)-s ))s" || { echo "FAILED $(basename $o)" | tee -a $W/failed.txt; }; }
 drain(){ for p in "${J[@]}"; do wait $p; done; J=(); }
-cells(){ for k in object lan swap; do for t in 0 1 2 3 4 5 6 7 8 9; do job $1 $2 $k $t $r "$3"; done; done; }
+cells(){ for k in ${KINDS:-object lan}; do for t in 0 1 2 3 4 5 6 7 8 9; do job $1 $2 $k $t $r "$3"; done; done; }
 for r in $RS; do for a in $AS; do N=0; echo "ROUND $r ARM $a $(date +%m-%dT%H:%M)"
  case $a in
  ours) for z in "spatial $W/main_head_spatial.pt $RT/g315_names.json" "object $H/t2_obj_dagger3bcall_pro264_pi_full.pt $RT/g264_names.json" "10 $H/t2_l10_dagger3bcall_pro264_pi_full.pt $RT/g264_names.json"; do set -- $z "$1" "$2" "$3"

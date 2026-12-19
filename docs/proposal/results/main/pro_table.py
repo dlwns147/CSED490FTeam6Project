@@ -1,9 +1,10 @@
-# Table of the LIBERO-PRO moving-object runs on the Pi. usage: pro_table.py DIR (DIR holds {arm}_{suite}_{kind}_t{task}_r{round}.json)
+# Table of the LIBERO-PRO moving-object runs on the Pi. usage: pro_table.py DIR [swap] (swapped positions are left out of the main table: user, 2026-12-20; pass swap to include them) (DIR holds {arm}_{suite}_{kind}_t{task}_r{round}.json)
 # Success and median time to success (completions per minute dropped: user, 2026-12-19). Compares on the starts every listed policy has finished.
 import sys,glob,os,json,re,statistics as S
 D={}; MS={}
 for f in glob.glob(sys.argv[1]+'/*_r?.json'):
     a,s,k,t,r=re.match(r'(\w+?)_(spatial|object|10)_(object|lan|swap)_t(\d)_r(\d)',os.path.basename(f)).groups()
+    if k=='swap' and 'swap' not in sys.argv[2:]: continue
     for x in json.load(open(f))['rows']: D.setdefault(a,{})[(s,k,int(t),int(r))]=(bool(x['ok']),(x['t_ok'] or 0)/20); MS.setdefault(a,[]).append(x.get('dd') or x.get('ms'))
 def line(a,c):
     v=[D[a][q] for q in c]; n=len(v); ok=[t for o,t in v if o]
