@@ -154,3 +154,44 @@
 {"run_id": "E-0059-p3-reset3b", "event": "note", "note": "as reset0b", "call": "exec_p3"}
 {"run_id": "E-0059-p3-reset4b", "event": "note", "note": "as reset0b", "call": "exec_p3"}
 {"run_id": "E-0059-p3-reset5b", "event": "note", "note": "as reset0b", "call": "exec_p3"}
+{"run_id": "E-0059-p4-smoke0", "where": "gs09 container", "gpus": 1, "gpu_ids": "0", "gpu_type": "RTX3090", "log": "/login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0059/results/probes/p4/E-0059-p4-smoke0.log", "cmd": "p4_worker.sh E-0059-p4-smoke0 0 990 items_s0.txt", "code_rev": "467b1758+p4", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T01:50"}
+{"run_id": "E-0059-p4-smoke0", "event": "submitted", "pid": 3806531}
+{"run_id": "E-0059-p4-smoke1", "where": "gs09 container", "gpus": 1, "gpu_ids": "1", "gpu_type": "RTX3090", "log": "/login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0059/results/probes/p4/E-0059-p4-smoke1.log", "cmd": "p4_worker.sh E-0059-p4-smoke1 1 991 items_s1.txt", "code_rev": "467b1758+p4", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T01:50"}
+{"run_id": "E-0059-p4-smoke1", "event": "submitted", "pid": 3806565}
+{"run_id": "E-0059-p4-smoke2", "where": "gs09 container", "gpus": 1, "gpu_ids": "2", "gpu_type": "RTX3090", "log": "/login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0059/results/probes/p4/E-0059-p4-smoke2.log", "cmd": "p4_worker.sh E-0059-p4-smoke2 2 992 items_s2.txt", "code_rev": "467b1758+p4", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T01:50"}
+{"run_id": "E-0059-p4-smoke0", "status": "done", "rc": 0, "start": 1797643851, "end": 1797643851}
+{"run_id": "E-0059-p4-smoke2", "event": "submitted", "pid": 3806602}
+{"run_id": "E-0059-p4-smoke1", "status": "done", "rc": 0, "start": 1797643851, "end": 1797643851}
+{"run_id": "E-0059-p4-smoke2", "status": "done", "rc": 0, "start": 1797643851, "end": 1797643852}
+{"run_id": "E-0059-p4-smokeb0", "where": "gs09 container", "gpus": 1, "gpu_ids": "0", "gpu_type": "RTX3090", "log": "/login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0059/results/probes/p4/E-0059-p4-smokeb0.log", "cmd": "p4_worker.sh E-0059-p4-smokeb0 0 990 /SSD/dl_imp_vla/work/E-0059/items_s0.txt", "code_rev": "467b1758+p4", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T01:55"}
+{"run_id": "E-0059-p4-smokeb0", "event": "submitted", "pid": 3811701}
+{"run_id": "E-0059-p4-smokeb1", "where": "gs09 container", "gpus": 1, "gpu_ids": "1", "gpu_type": "RTX3090", "log": "/login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0059/results/probes/p4/E-0059-p4-smokeb1.log", "cmd": "p4_worker.sh E-0059-p4-smokeb1 1 991 /SSD/dl_imp_vla/work/E-0059/items_s1.txt", "code_rev": "467b1758+p4", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T01:55"}
+{"run_id": "E-0059-p4-smokeb1", "event": "submitted", "pid": 3811731}
+{"run_id": "E-0059-p4-smokeb2", "where": "gs09 container", "gpus": 1, "gpu_ids": "2", "gpu_type": "RTX3090", "log": "/login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0059/results/probes/p4/E-0059-p4-smokeb2.log", "cmd": "p4_worker.sh E-0059-p4-smokeb2 2 992 /SSD/dl_imp_vla/work/E-0059/items_s2.txt", "code_rev": "467b1758+p4", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T01:55"}
+{"run_id": "E-0059-p4-smokeb0", "status": "done", "rc": 0, "start": 1797643980, "end": 1797643980}
+{"run_id": "E-0059-p4-smokeb2", "event": "submitted", "pid": 3811766}
+{"run_id": "E-0059-p4-smokeb1", "status": "done", "rc": 0, "start": 1797643980, "end": 1797643980}
+{"run_id": "E-0059-p4-smokeb2", "status": "done", "rc": 0, "start": 1797643980, "end": 1797643980}
+{"run_id": "E-0059-p4-smokec0", "where": "gs09 container", "gpus": 1, "gpu_ids": "0", "gpu_type": "RTX3090", "log": "/login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0059/results/probes/p4/E-0059-p4-smokec0.log", "cmd": "p4_worker.sh E-0059-p4-smokec0 0 990 /SSD/dl_imp_vla/work/E-0059/items_s0.txt", "code_rev": "467b1758+p4", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T02:00"}
+{"run_id": "E-0059-p4-smokec0", "event": "submitted", "pid": 3815450}
+{"run_id": "E-0059-p4-smokec1", "where": "gs09 container", "gpus": 1, "gpu_ids": "1", "gpu_type": "RTX3090", "log": "/login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0059/results/probes/p4/E-0059-p4-smokec1.log", "cmd": "p4_worker.sh E-0059-p4-smokec1 1 991 /SSD/dl_imp_vla/work/E-0059/items_s1.txt", "code_rev": "467b1758+p4", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T02:00"}
+{"run_id": "E-0059-p4-smokec1", "event": "submitted", "pid": 3815480}
+{"run_id": "E-0059-p4-smokec2", "where": "gs09 container", "gpus": 1, "gpu_ids": "2", "gpu_type": "RTX3090", "log": "/login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0059/results/probes/p4/E-0059-p4-smokec2.log", "cmd": "p4_worker.sh E-0059-p4-smokec2 2 992 /SSD/dl_imp_vla/work/E-0059/items_s2.txt", "code_rev": "467b1758+p4", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T02:00"}
+{"run_id": "E-0059-p4-smokec2", "event": "submitted", "pid": 3815510}
+{"run_id": "E-0059-p4-smokec1", "status": "done", "rc": 0, "start": 1797644084, "end": 1797644092}
+{"run_id": "E-0059-p4-smokec2", "status": "done", "rc": 0, "start": 1797644084, "end": 1797644093}
+{"run_id": "E-0059-p4-smokec0", "status": "done", "rc": 0, "start": 1797644084, "end": 1797644179}
+{"run_id": "E-0059-p4-smoked1", "where": "gs09 container", "gpus": 1, "gpu_ids": "1", "gpu_type": "RTX3090", "log": "/login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0059/results/probes/p4/E-0059-p4-smoked1.log", "cmd": "p4_worker.sh E-0059-p4-smoked1 1 991 /SSD/dl_imp_vla/work/E-0059/items_s1.txt", "code_rev": "467b1758+p4", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T02:05"}
+{"run_id": "E-0059-p4-smoked1", "event": "submitted", "pid": 3821306}
+{"run_id": "E-0059-p4-smoked2", "where": "gs09 container", "gpus": 1, "gpu_ids": "2", "gpu_type": "RTX3090", "log": "/login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0059/results/probes/p4/E-0059-p4-smoked2.log", "cmd": "p4_worker.sh E-0059-p4-smoked2 2 992 /SSD/dl_imp_vla/work/E-0059/items_s2.txt", "code_rev": "467b1758+p4", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T02:05"}
+{"run_id": "E-0059-p4-smoked2", "event": "submitted", "pid": 3821336}
+{"run_id": "E-0059-p4-smoked1", "status": "done", "rc": 0, "start": 1797644180, "end": 1797644276}
+{"run_id": "E-0059-p4-smoked2", "status": "done", "rc": 0, "start": 1797644180, "end": 1797644276}
+{"run_id": "E-0059-p4-smoke-tv", "where": "gs09 container", "gpus": 1, "gpu_ids": "0", "gpu_type": "RTX3090", "log": "/login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0059/results/probes/p4/E-0059-p4-smoke-tv.log", "cmd": "p4_worker.sh E-0059-p4-smoke-tv 0 9970 /SSD/dl_imp_vla/work/E-0059/items_t0.txt", "code_rev": "467b1758+p4", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T02:25"}
+{"run_id": "E-0059-p4-smoke-tv", "event": "submitted", "pid": 3826479}
+{"run_id": "E-0059-p4-smoke-o1", "where": "gs09 container", "gpus": 1, "gpu_ids": "1", "gpu_type": "RTX3090", "log": "/login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0059/results/probes/p4/E-0059-p4-smoke-o1.log", "cmd": "p4_worker.sh E-0059-p4-smoke-o1 1 9971 /SSD/dl_imp_vla/work/E-0059/items_t1.txt", "code_rev": "467b1758+p4", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T02:15"}
+{"run_id": "E-0059-p4-smoke-o1", "event": "submitted", "pid": 3826509}
+{"run_id": "E-0059-p4-smoke-o2", "where": "gs09 container", "gpus": 1, "gpu_ids": "2", "gpu_type": "RTX3090", "log": "/login2-data/leesangjun/SJ/POSTECH/dl_imp/project/experiments/E-0059/results/probes/p4/E-0059-p4-smoke-o2.log", "cmd": "p4_worker.sh E-0059-p4-smoke-o2 2 9972 /SSD/dl_imp_vla/work/E-0059/items_t2.txt", "code_rev": "467b1758+p4", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T02:15"}
+{"run_id": "E-0059-p4-smoke-o2", "event": "submitted", "pid": 3826539}
+{"run_id": "E-0059-p4-smoke-o1", "status": "done", "rc": 0, "start": 1797644325, "end": 1797644421}
+{"run_id": "E-0059-p4-smoke-o2", "status": "done", "rc": 0, "start": 1797644326, "end": 1797644422}

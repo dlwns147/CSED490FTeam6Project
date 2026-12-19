@@ -1,0 +1,5 @@
+START 1797643980 gsai-login-2 GPUS=2
+START 1797643980 46b9340cfd1f GPU=2 WID=E-0059-p4-smokeb2
+/SSD/dl_imp_vla/work/E-0059/p4_worker.sh: line 20: /SSD/dl_imp_vla/work/E-0059/items_s2.txt: No such file or directory
+EXIT 0 1797643980
+EXIT 0 1797643980

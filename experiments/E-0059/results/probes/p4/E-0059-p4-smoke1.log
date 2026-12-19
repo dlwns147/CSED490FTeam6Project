@@ -1,0 +1,5 @@
+START 1797643851 gsai-login-2 GPUS=1
+START 1797643851 46b9340cfd1f GPU=1 WID=E-0059-p4-smoke1
+/SSD/dl_imp_vla/work/E-0059/p4_worker.sh: line 20: items_s1.txt: No such file or directory
+EXIT 0 1797643851
+EXIT 0 1797643851

@@ -1,0 +1,324 @@
+{
+ "C18": [
+  173,
+  185,
+  191,
+  431,
+  432,
+  797,
+  1172,
+  1182,
+  1189,
+  1549,
+  1577,
+  1996,
+  2003,
+  2023,
+  2029,
+  2324,
+  2329,
+  2344
+ ],
+ "CTL": [
+  15,
+  919,
+  1072,
+  2169,
+  2103,
+  397,
+  1587,
+  722,
+  2282,
+  367
+ ],
+ "T5": [
+  15,
+  919,
+  1072,
+  2103,
+  1587,
+  722
+ ],
+ "rec": {
+  "15": {
+   "tv_ok": true,
+   "tv_acts": 166,
+   "tv_t_lift": 433,
+   "o_ok": true,
+   "o_acts": 74,
+   "o_t_lift": 50,
+   "family": "Backg",
+   "base": "between_the_plate_and_the_ramekin"
+  },
+  "173": {
+   "tv_ok": false,
+   "tv_acts": 280,
+   "tv_t_lift": null,
+   "o_ok": false,
+   "o_acts": 280,
+   "o_t_lift": null,
+   "family": "Backg",
+   "base": "on_the_ramekin"
+  },
+  "185": {
+   "tv_ok": false,
+   "tv_acts": 280,
+   "tv_t_lift": null,
+   "o_ok": false,
+   "o_acts": 280,
+   "o_t_lift": 157,
+   "family": "Backg",
+   "base": "on_the_ramekin"
+  },
+  "191": {
+   "tv_ok": false,
+   "tv_acts": 280,
+   "tv_t_lift": null,
+   "o_ok": false,
+   "o_acts": 280,
+   "o_t_lift": null,
+   "family": "Backg",
+   "base": "on_the_ramekin"
+  },
+  "367": {
+   "tv_ok": true,
+   "tv_acts": 94,
+   "tv_t_lift": 177,
+   "o_ok": true,
+   "o_acts": 84,
+   "o_t_lift": 54,
+   "family": "Robot",
+   "base": "on_the_cookie_box"
+  },
+  "397": {
+   "tv_ok": true,
+   "tv_acts": 121,
+   "tv_t_lift": 185,
+   "o_ok": true,
+   "o_acts": 124,
+   "o_t_lift": 51,
+   "family": "Robot",
+   "base": "in_the_top_drawer_of_the_wooden_cabinet"
+  },
+  "431": {
+   "tv_ok": false,
+   "tv_acts": 280,
+   "tv_t_lift": null,
+   "o_ok": false,
+   "o_acts": 280,
+   "o_t_lift": null,
+   "family": "Robot",
+   "base": "on_the_ramekin"
+  },
+  "432": {
+   "tv_ok": false,
+   "tv_acts": 280,
+   "tv_t_lift": null,
+   "o_ok": true,
+   "o_acts": 126,
+   "o_t_lift": 88,
+   "family": "Robot",
+   "base": "on_the_ramekin"
+  },
+  "722": {
+   "tv_ok": false,
+   "tv_acts": 280,
+   "tv_t_lift": 176,
+   "o_ok": true,
+   "o_acts": 83,
+   "o_t_lift": 57,
+   "family": "Camer",
+   "base": "on_the_cookie_box"
+  },
+  "797": {
+   "tv_ok": true,
+   "tv_acts": 96,
+   "tv_t_lift": 141,
+   "o_ok": true,
+   "o_acts": 95,
+   "o_t_lift": 43,
+   "family": "Camer",
+   "base": "on_the_ramekin"
+  },
+  "919": {
+   "tv_ok": true,
+   "tv_acts": 108,
+   "tv_t_lift": 251,
+   "o_ok": false,
+   "o_acts": 280,
+   "o_t_lift": 265,
+   "family": "Camer",
+   "base": "next_to_the_plate"
+  },
+  "1072": {
+   "tv_ok": true,
+   "tv_acts": 96,
+   "tv_t_lift": 178,
+   "o_ok": true,
+   "o_acts": 94,
+   "o_t_lift": 52,
+   "family": "Langu",
+   "base": "from_table_center"
+  },
+  "1172": {
+   "tv_ok": true,
+   "tv_acts": 114,
+   "tv_t_lift": 142,
+   "o_ok": true,
+   "o_acts": 83,
+   "o_t_lift": 42,
+   "family": "Langu",
+   "base": "on_the_ramekin"
+  },
+  "1182": {
+   "tv_ok": true,
+   "tv_acts": 89,
+   "tv_t_lift": 144,
+   "o_ok": true,
+   "o_acts": 86,
+   "o_t_lift": 43,
+   "family": "Langu",
+   "base": "on_the_ramekin"
+  },
+  "1189": {
+   "tv_ok": true,
+   "tv_acts": 95,
+   "tv_t_lift": 144,
+   "o_ok": true,
+   "o_acts": 86,
+   "o_t_lift": 43,
+   "family": "Langu",
+   "base": "on_the_ramekin"
+  },
+  "1549": {
+   "tv_ok": false,
+   "tv_acts": 280,
+   "tv_t_lift": null,
+   "o_ok": true,
+   "o_acts": 123,
+   "o_t_lift": 80,
+   "family": "Senso",
+   "base": "on_the_ramekin"
+  },
+  "1577": {
+   "tv_ok": false,
+   "tv_acts": 280,
+   "tv_t_lift": 693,
+   "o_ok": true,
+   "o_acts": 82,
+   "o_t_lift": 44,
+   "family": "Senso",
+   "base": "on_the_ramekin"
+  },
+  "1587": {
+   "tv_ok": true,
+   "tv_acts": 111,
+   "tv_t_lift": 215,
+   "o_ok": true,
+   "o_acts": 108,
+   "o_t_lift": 62,
+   "family": "Senso",
+   "base": "next_to_the_cookie_box"
+  },
+  "1996": {
+   "tv_ok": true,
+   "tv_acts": 83,
+   "tv_t_lift": 146,
+   "o_ok": true,
+   "o_acts": 96,
+   "o_t_lift": 48,
+   "family": "Objec",
+   "base": "on_the_ramekin"
+  },
+  "2003": {
+   "tv_ok": true,
+   "tv_acts": 89,
+   "tv_t_lift": 148,
+   "o_ok": true,
+   "o_acts": 80,
+   "o_t_lift": 46,
+   "family": "Objec",
+   "base": "on_the_ramekin"
+  },
+  "2023": {
+   "tv_ok": true,
+   "tv_acts": 120,
+   "tv_t_lift": 256,
+   "o_ok": true,
+   "o_acts": 83,
+   "o_t_lift": 45,
+   "family": "Objec",
+   "base": "on_the_ramekin"
+  },
+  "2029": {
+   "tv_ok": true,
+   "tv_acts": 110,
+   "tv_t_lift": 255,
+   "o_ok": true,
+   "o_acts": 85,
+   "o_t_lift": 50,
+   "family": "Objec",
+   "base": "on_the_ramekin"
+  },
+  "2103": {
+   "tv_ok": true,
+   "tv_acts": 126,
+   "tv_t_lift": 158,
+   "o_ok": true,
+   "o_acts": 124,
+   "o_t_lift": 56,
+   "family": "Objec",
+   "base": "on_the_wooden_cabinet"
+  },
+  "2169": {
+   "tv_ok": false,
+   "tv_acts": 280,
+   "tv_t_lift": 178,
+   "o_ok": true,
+   "o_acts": 95,
+   "o_t_lift": 49,
+   "family": "Light",
+   "base": "from_table_center"
+  },
+  "2282": {
+   "tv_ok": true,
+   "tv_acts": 108,
+   "tv_t_lift": 216,
+   "o_ok": true,
+   "o_acts": 108,
+   "o_t_lift": 65,
+   "family": "Light",
+   "base": "next_to_the_ramekin"
+  },
+  "2324": {
+   "tv_ok": true,
+   "tv_acts": 91,
+   "tv_t_lift": 141,
+   "o_ok": true,
+   "o_acts": 92,
+   "o_t_lift": 46,
+   "family": "Light",
+   "base": "on_the_ramekin"
+  },
+  "2329": {
+   "tv_ok": true,
+   "tv_acts": 91,
+   "tv_t_lift": 145,
+   "o_ok": true,
+   "o_acts": 88,
+   "o_t_lift": 44,
+   "family": "Light",
+   "base": "on_the_ramekin"
+  },
+  "2344": {
+   "tv_ok": true,
+   "tv_acts": 91,
+   "tv_t_lift": 144,
+   "o_ok": true,
+   "o_acts": 89,
+   "o_t_lift": 43,
+   "family": "Light",
+   "base": "on_the_ramekin"
+  }
+ }
+}
