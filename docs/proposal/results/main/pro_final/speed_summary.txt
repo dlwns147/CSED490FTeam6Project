@@ -1,0 +1,27 @@
+ours   0 cm/s  97/120  80.8%  median 6.4 s
+ours   5 cm/s  89/120  74.2%  median 6.8 s
+ours  10 cm/s  67/120  55.8%  median 6.8 s
+ours  15 cm/s  78/120  65.0%  median 7.9 s
+turbo  0 cm/s  88/120  73.3%  median 21.4 s
+turbo  5 cm/s  66/120  55.0%  median 24.5 s
+turbo 10 cm/s  63/120  52.5%  median 26.9 s
+turbo 15 cm/s  56/120  46.7%  median 31.2 s
+smol   0 cm/s  21/60  35.0%  median 97.5 s
+smol   5 cm/s   3/60   5.0%  median 100.0 s
+smol  10 cm/s   6/60  10.0%  median 146.6 s
+smol  15 cm/s   7/60  11.7%  median 96.0 s
+ours - TurboVLA at 0 cm/s                    +7.5 pp [-3.3, +18.3]
+ours - TurboVLA at 5 cm/s                    +19.2 pp [+6.7, +31.7]
+ours - TurboVLA at 10 cm/s                   +3.3 pp [-9.2, +15.8]
+ours - TurboVLA at 15 cm/s                   +18.3 pp [+8.3, +29.2]
+ours: 5 cm/s - still                         -6.7 pp [-13.3, -0.8]
+ours: 10 cm/s - still                        -25.0 pp [-34.2, -15.8]
+ours: 15 cm/s - still                        -15.8 pp [-24.2, -8.3]
+turbo: 5 cm/s - still                        -18.3 pp [-27.5, -9.2]
+turbo: 10 cm/s - still                       -20.8 pp [-32.5, -10.0]
+turbo: 15 cm/s - still                       -26.7 pp [-37.5, -15.8]
+(ours - TurboVLA) at 5 cm/s - same, still    +11.7 pp [+0.8, +22.5]
+(ours - TurboVLA) at 10 cm/s - same, still   -4.2 pp [-15.8, +7.5]
+(ours - TurboVLA) at 15 cm/s - same, still   +10.8 pp [+0.0, +21.7]
+(ours - TurboVLA), mean of 5, 10, 15 cm/s    +13.6 pp [+3.6, +23.9]
+  same, minus still                          +6.1 pp [-3.1, +15.3]
