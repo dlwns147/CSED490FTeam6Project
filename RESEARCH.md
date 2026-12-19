@@ -9,7 +9,7 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 - Method in use: t2_ours_para_t on BCall's 9.5M int8 Hailo-8L encoder.
 - Math target: none.
 - Reply owed (user): asked 12-19 06:42, 07:42, 08:20: (1) D1 scoring (same fresh starts, success within 280 actions, speed apart), (2) up to 19 board-hours for the D1 run instead of 12 (12 h holds only 70 pairs); the machine-level install, Q-008. Storage: do not ask until needed (D-037).
-- Running: (a) E-0058 p2-frozen: released TurboVLA in its own environment 196 of 199 at 08:41 (line 179 of 200: passed; task 5 2 -> 20 of 20); its last episode -> Codex reads it (opens D1 S2). (b) E-0058 p3 (executor, 08:41; gs09 0-7, <= 30 min board): start scenes, what in the environment matters, shared simulator, pi0.5 timing, clock -> reading -> D2 S2.
+- Running: (a) E-0058 p2-frozen done: released TurboVLA in its own environment 197 of 200 (line 179; our stack 176; task 5 2 -> 20 of 20); Codex reads it (process/readings/E-0058-p2) -> D1 S2. (b) E-0058 p3 (executor, 08:41; gs09 0-7, <= 30 min board): start scenes, what in the environment matters, shared simulator, pi0.5 timing, clock -> reading -> D2 S2.
 - Open for D1 S2: our stack makes the bowl on the ramekin settle off its place, which hurt the released TurboVLA (2 of 20); 18 of the 210 used D1 cells are that scene (+9.4 without them). p3 measures it; the D1 simulator is chosen after it.
 - Next: as above; the board comparison once at the end (D-022). Novelty is not required (G-14).
 - Ruled out: the pause as the cause (E-0039); more of E-0032's labels; belts that drive a grasped bowl (E-0038).
