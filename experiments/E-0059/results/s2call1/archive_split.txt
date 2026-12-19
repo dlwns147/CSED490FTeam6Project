@@ -1,0 +1,4 @@
+family {"status": "ok", "weight": "family", "log_ratio": 0.9644, "success_fraction": 0.2977, "actions_per_success": 0.0291, "ticks_per_action": 0.6375, "order": ["p", "a", "k"], "ratio_estimator": 2.6232, "log_ratio_estimator": 0.9644, "check_sum": 0.9644} 
+   rival {'p': 0.789, 'a': 110.087, 'k': 3.174} ours {'p': 0.89, 'a': 105.598, 'k': 1.019}
+cell {"status": "ok", "weight": "cell", "log_ratio": 0.9615, "success_fraction": 0.2949, "actions_per_success": 0.0289, "ticks_per_action": 0.6376, "order": ["p", "a", "k"], "ratio_estimator": 2.6156, "log_ratio_estimator": 0.9615, "check_sum": 0.9615} 
+   rival {'p': 0.79, 'a': 110.066, 'k': 3.174} ours {'p': 0.89, 'a': 105.599, 'k': 1.019}

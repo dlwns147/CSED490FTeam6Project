@@ -9,7 +9,7 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 - Method in use: t2_ours_para_t on BCall's 9.5M int8 Hailo-8L encoder.
 - Math target: none.
 - Reply owed (user): none; the decision told 20:30. Q-008.
-- Running (21:13): (a) E-0059 LOCKED (review_1, fixcheck_1): dev70 sim on Slurm since 21:14 (4 lanes, about 40 min), exec_1 (win label, split, Pi reachability, reads dev70) -> ratio > 1 and success not 5 points lower -> tell the user "지금부터 최종" -> `bash experiments/E-0059/code/p9_board.sh 1` .. 5, then `final`. (b) E-0058 p8 single pass -> readings -> S2 or replan.
+- Running (21:13): (a) E-0059 LOCKED (review_1, fixcheck_1): dev70 sim on Slurm since 21:14 (4 lanes, about 40 min), exec_1 (win label, split, Pi reachability, reads dev70) -> ratio > 1 and success not 5 points lower -> tell the user "지금부터 최종" -> `bash experiments/E-0059/code/p9_board.sh 1` .. 5, then `final`. (b) E-0058 p8: plate passing once: own policy fast 10, slowed 0, native queue 22 of 24; at rest 23, 24 -> Codex reading -> S2: both TurboVLAs and pi0.5 over several leave times.
 - E-0058 p2, p3: released TurboVLA 197 of 200 in its own environment, 176 in ours: task 5's bowl settles 3.5 cm off under MuJoCo 3.8.1 (moved back: 0 -> 9 of 10). Moving-plate checks pass only under 3.8.1.
 - Next: as above; the board comparison once at the end (D-022). Novelty is not required (G-14).
 - Ruled out: the pause as the cause (E-0039); more of E-0032's labels; belts that drive a grasped bowl (E-0038).

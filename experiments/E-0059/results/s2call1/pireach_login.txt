@@ -1,0 +1,55 @@
+node gsai-login-2 2026-12-19T21:21:25+09:00 key_readable=yes key_dir_writable=yes
+UPTIME
+ 21:21:25 up 37 days,  1:07,  2 users,  load average: 0.00, 0.00, 0.00
+PROCS_NOT_KERNEL
+    PID     ELAPSED %CPU COMMAND         COMMAND
+    711 37-01:07:24  0.1 NetworkManager  /usr/sbin/NetworkManager --no-daemon
+   1016 37-01:07:20  0.0 wf-panel-pi     /usr/bin/wf-panel-pi
+    729 37-01:07:23  0.0 hailort_service /usr/local/bin/hailort_service
+    585 37-01:07:24  0.0 dbus-daemon     /usr/bin/dbus-daemon --system --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only
+   5881 36-00:46:45  0.0 code-e646868227 ~/.vscode-server/code-e646868227c3e3a9e3f24277c8c7220be42c0be7 --cli-data-dir ~/.vscode-server/cli agent host
+3040846    21:21:02  0.0 cups-browsed    /usr/sbin/cups-browsed
+   1103 37-01:07:20  0.0 gvfs-afc-volume /usr/libexec/gvfs-afc-volume-monitor
+      1 37-01:07:31  0.0 systemd         /sbin/init splash
+    580 37-01:07:24  0.0 accounts-daemon /usr/libexec/accounts-daemon
+    796 37-01:07:23  0.0 colord          /usr/libexec/colord
+    848 37-01:07:22  0.0 rtkit-daemon    /usr/libexec/rtkit-daemon
+    330 37-01:07:25  0.0 systemd-journal /lib/systemd/systemd-journald
+    594 37-01:07:24  0.0 polkitd         /usr/lib/polkit-1/polkitd --no-debug
+    832 37-01:07:22  0.0 labwc           /usr/bin/labwc -m
+    600 37-01:07:24  0.0 thd             /usr/sbin/thd --triggers /etc/triggerhappy/triggers.d/ --socket /run/thd.socket --user nobody --deviceglob /dev/input/event*
+    577 37-01:07:24  0.0 systemd-timesyn /lib/systemd/systemd-timesyncd
+3040844    21:21:02  0.0 cupsd           /usr/sbin/cupsd -l
+    599 37-01:07:24  0.0 systemd-logind  /lib/systemd/systemd-logind
+    900 37-01:07:22  0.0 ssh-agent       /usr/bin/ssh-agent /usr/bin/labwc-pi
+    717 37-01:07:24  0.0 wpa_supplicant  /sbin/wpa_supplicant -u -s -O DIR=/run/wpa_supplicant GROUP=netdev
+    983 37-01:07:20  0.0 polkit-mate-aut /usr/libexec/polkit-mate-authentication-agent-1
+    584 37-01:07:24  0.0 cron            /usr/sbin/cron -f
+    601 37-01:07:24  0.0 udisksd         /usr/libexec/udisks2/udisksd
+    362 37-01:07:25  0.0 systemd-udevd   /lib/systemd/systemd-udevd
+    740 37-01:07:23  0.0 ModemManager    /usr/sbin/ModemManager
+    830 37-01:07:22  0.0 wireplumber     /usr/bin/wireplumber
+   1028 37-01:07:20  0.0 pcmanfm         /usr/bin/pcmanfm --desktop --profile LXDE-pi
+    766 37-01:07:23  0.0 lightdm         /usr/sbin/lightdm
+   1086 37-01:07:20  0.0 gvfs-udisks2-vo /usr/libexec/gvfs-udisks2-volume-monitor
+    806 37-01:07:23  0.0 systemd         /lib/systemd/systemd --user
+   1108 37-01:07:20  0.0 gvfsd-trash     /usr/libexec/gvfsd-trash --spawner :1.17 /org/gtk/gvfs/exec_spaw/0
+   1029 37-01:07:20  0.0 gtk-nop         gtk-nop
+    843 37-01:07:22  0.0 dbus-daemon     /usr/bin/dbus-daemon --session --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only
+    583 37-01:07:24  0.0 bluetoothd      /usr/libexec/bluetooth/bluetoothd
+   1310 37-01:07:19  0.0 bash            -bash
+   1055 37-01:07:20  0.0 gvfsd           /usr/libexec/gvfsd
+    831 37-01:07:22  0.0 pipewire-pulse  /usr/bin/pipewire-pulse
+    828 37-01:07:22  0.0 pipewire        /usr/bin/pipewire
+    620 37-01:07:24  0.0 avahi-daemon    avahi-daemon: chroot helper
+HAILO_OR_PY
+729 /usr/local/bin/hailort_service
+3068362 bash -c echo UPTIME; uptime; echo PROCS_NOT_KERNEL; ps -eo pid,etime,pcpu,comm,args --sort=-pcpu | grep -v "\[" | head -40; echo HAILO_OR_PY; 
+DF
+/dev/mmcblk0p2   29G   24G  3.4G  88% /
+THERM
+temp=47.7'C
+throttled=0x80000
+GOV
+ondemand
+SSH_RC 0

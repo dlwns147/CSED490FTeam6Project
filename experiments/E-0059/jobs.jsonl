@@ -609,3 +609,15 @@
 {"run_id": "E-0059-p9-dev70-lane2", "event": "submitted", "job_id": "1841218"}
 {"run_id": "E-0059-p9-dev70-lane3", "where": "slurm gpu", "gpus": 1, "gpu_ids": "", "gpu_type": "RTX3090|RTXA5000", "log": "experiments/E-0059/results/probes/p9/logs/E-0059-p9-dev70-lane3.log", "cmd": "p9_lane.sh dev70_jobs.txt 3 results/dev70/lane3 4", "code_rev": "68b4d3c1", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T22:43"}
 {"run_id": "E-0059-p9-dev70-lane3", "event": "submitted", "job_id": "1841219"}
+{"run_id": "E-0059-s2c1-tests", "where": "slurm cpu", "gpus": 0, "gpu_ids": "", "gpu_type": "none", "log": "experiments/E-0059/results/s2call1/tests.log", "cmd": "code/_new/run_tests.sh", "code_rev": "d254ae44", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T21:27"}
+{"run_id": "E-0059-s2c1-tests", "event": "submitted", "job_id": "1841227"}
+{"run_id": "E-0059-s2c1-pireach-cpu", "where": "slurm cpu", "gpus": 0, "gpu_ids": "", "gpu_type": "none", "log": "experiments/E-0059/results/s2call1/pireach_cpu.slurm", "cmd": "s2c1_pi_reach.sh (read-only)", "code_rev": "d254ae44", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T21:22"}
+{"run_id": "E-0059-s2c1-pireach-cpu", "event": "submitted", "job_id": "1841229"}
+{"run_id": "E-0059-s2c1-pireach-cpu", "status": "done", "rc": 0, "start": 1797682678, "end": 1797682680, "note": "ssh rc 255 permission denied: key not readable on node n3 (key lives in the login node's home), sshd reached"}
+{"run_id": "E-0059-s2c1-tests", "status": "failed", "rc": 1, "start": 0, "end": 0, "note": "no numpy outside the image; rerun inside the image as E-0059-s2c1-tests2"}
+{"run_id": "E-0059-s2c1-tests2", "where": "slurm cpu", "gpus": 0, "gpu_ids": "", "gpu_type": "none", "log": "experiments/E-0059/results/s2call1/tests2.log", "cmd": "test_analyze_throughput.py (copy in code/_new)", "code_rev": "d254ae44", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T21:30"}
+{"run_id": "E-0059-s2c1-tests2", "event": "submitted", "job_id": "1841231"}
+{"run_id": "E-0059-s2c1-tests2", "status": "done", "rc": 0, "start": 1797682739, "end": 1797682742}
+{"run_id": "E-0059-s2c1-tests3", "where": "slurm cpu", "gpus": 0, "gpu_ids": "", "gpu_type": "none", "log": "experiments/E-0059/results/s2call1/tests3.log", "cmd": "run_all.sh: fixtures + archive split (copy in code/_new)", "code_rev": "d254ae44", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T21:32"}
+{"run_id": "E-0059-s2c1-tests3", "event": "submitted", "job_id": "1841235"}
+{"run_id": "E-0059-s2c1-tests3", "status": "done", "rc": 0, "start": 1797682859, "end": 1797682863}
