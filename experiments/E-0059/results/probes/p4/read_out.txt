@@ -110,15 +110,15 @@
 | 919 | rival (adapted TurboVLA) | 1 / 111 / 361 | 1 / 111 / 361 | True (last-step state equal: True; first differing state tick None) | True | 213 | 39 | 174 | 323/361 | 20 |
 | 919 | ours | 1 / 159 / 161 | 1 / 159 / 161 | True (last-step state equal: True; first differing state tick None) | True | 101 | 50 | 51 | 93/161 | 35 |
 | 1072 | rival (adapted TurboVLA) | 1 / 96 / 299 | 1 / 96 / 299 | True (last-step state equal: True; first differing state tick None) | True | 158 | 31 | 127 | 267/299 | 15 |
-| 1072 | ours | missing | | | | | | | | |
+| 1072 | ours | 1 / 92 / 94 | 1 / 92 / 94 | True (last-step state equal: True; first differing state tick None) | True | 56 | 30 | 26 | 55/94 | 17 |
 | 2103 | rival (adapted TurboVLA) | 1 / 120 / 371 | 1 / 120 / 371 | True (last-step state equal: False; first differing state tick 370) | True | 198 | 38 | 160 | 331/371 | 18 |
 | 2103 | ours | 1 / 119 / 121 | 1 / 119 / 121 | True (last-step state equal: False; first differing state tick 120) | True | 70 | 35 | 35 | 72/121 | 21 |
-| 1587 | rival (adapted TurboVLA) | missing | | | | | | | | |
+| 1587 | rival (adapted TurboVLA) | 1 / 113 / 363 | 1 / 113 / 363 | True (last-step state equal: False; first differing state tick 362) | True | 512 | 359 | 152 | 325/363 | 17 |
 | 1587 | ours | 1 / 103 / 105 | 1 / 103 / 105 | True (last-step state equal: False; first differing state tick 104) | True | 164 | 138 | 26 | 53/105 | 23 |
 | 722 | rival (adapted TurboVLA) | 1 / 104 / 329 | 1 / 104 / 329 | True (last-step state equal: False; first differing state tick 328) | True | 166 | 33 | 133 | 295/329 | 15 |
 | 722 | ours | 1 / 93 / 95 | 1 / 93 / 95 | True (last-step state equal: False; first differing state tick 94) | True | 54 | 29 | 25 | 55/95 | 17 |
-- rival (adapted TurboVLA): identical on every tick (executed action, full qpos/qvel after every step except the terminal one, pictures read by every decision, outcome, trace) 5 of 5; terminal-step state (the env auto-resets inside it) equal in 3 of 5; mean loop seconds per episode draw 199.2, nodraw 37.8, saved 161.5 s (81%); ticks without a drawn picture 89%
-- ours: identical on every tick (executed action, full qpos/qvel after every step except the terminal one, pictures read by every decision, outcome, trace) 5 of 5; terminal-step state (the env auto-resets inside it) equal in 2 of 5; mean loop seconds per episode draw 86.7, nodraw 55.6, saved 31.1 s (36%); ticks without a drawn picture 57%
+- rival (adapted TurboVLA): identical on every tick (executed action, full qpos/qvel after every step except the terminal one, pictures read by every decision, outcome, trace) 6 of 6; terminal-step state (the env auto-resets inside it) equal in 3 of 6; mean loop seconds per episode draw 251.3, nodraw 91.3, saved 160.0 s (64%); ticks without a drawn picture 89%
+- ours: identical on every tick (executed action, full qpos/qvel after every step except the terminal one, pictures read by every decision, outcome, trace) 6 of 6; terminal-step state (the env auto-resets inside it) equal in 3 of 6; mean loop seconds per episode draw 81.6, nodraw 51.3, saved 30.3 s (37%); ticks without a drawn picture 57%
 
 ## Part 4 — success forced on the step that executes action N (scripted state, no policy)
 | runner settings | N forced | ok | executed actions at the end | ticks | tick of success | hold ticks | how the loop scored it |
@@ -137,7 +137,9 @@
 | rival: sync, E 12, delay 25 | 300 | 0 | 280 | 880 | None | 600 | not counted |
 
 ## Board hours with part 5
-- mean seconds per pair of episodes: now 320 (rival 207 + ours 113); with part 5 141; loop-time ratios nodraw/draw measured here: rival 0.19, ours 0.64 (applied to the loop seconds minus the Pi time)
-- 70 pairs: now 6.3 h (2 stages; p3 bootstrap 6.4 h), with part 5 2.8 h (1 stages)
-- 140 pairs: now 12.7 h (4 stages; p3 bootstrap 12.7 h), with part 5 5.6 h (2 stages)
-- 210 pairs: now 19.0 h (5 stages; p3 bootstrap 19.0 h), with part 5 8.4 h (3 stages)
+- rival (adapted TurboVLA): nodraw/draw loop-seconds ratio: five non-Sensor cells 0.19 (per cell 0.18, 0.18, 0.20, 0.19, 0.20), Sensor cell 1587 0.70; family-weighted 0.34
+- ours: nodraw/draw loop-seconds ratio: five non-Sensor cells 0.52 (per cell 0.56, 0.50, 0.54, 0.50, 0.54), Sensor cell 1587 0.84; family-weighted 0.62
+- mean seconds per pair of episodes (p3 part 5): now 320 (rival 207 + ours 113); with part 5 166 (ratio applied to loop seconds minus the Pi time; per-episode overhead outside the loop kept)
+- 70 pairs: now 6.3 h (2 stages; p3 bootstrap 6.4 h), with part 5 3.3 h (1 stages)
+- 140 pairs: now 12.7 h (4 stages; p3 bootstrap 12.7 h), with part 5 6.6 h (2 stages)
+- 210 pairs: now 19.0 h (5 stages; p3 bootstrap 19.0 h), with part 5 9.9 h (3 stages)

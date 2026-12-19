@@ -295,3 +295,5 @@
 {"run_id": "E-0059-p4-q1", "status": "done", "rc": 0, "start": 1797647527, "end": 1797648258}
 {"run_id": "E-0059-p4-q2", "status": "done", "rc": 0, "start": 1797647527, "end": 1797648299}
 {"run_id": "E-0059-p4-c2", "status": "done", "rc": 0, "start": 1797647083, "end": 1797648485}
+{"run_id": "E-0059-p4-q0", "status": "done", "rc": 0, "start": 1797647527, "end": 1797648992}
+{"exp": "E-0059", "event": "release", "lanes": "gs09:0, gs09:1, gs09:2, gs09:3", "call": "exec_p4", "at": "2026-12-19T11:57"}

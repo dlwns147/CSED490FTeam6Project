@@ -1,0 +1,9 @@
+# PI's own reading of E-0059 p4 (written 2026-12-19 12:12, before Codex's reading)
+- The simulator question for D1 is closed: putting the bowl right on the 18 cells lifts both policies by four (rival 10 -> 14, ours 11 -> 15), and the recorded lead is +19 net wins of 210 either way. 3.8.1 as it is, with those cells named and reported apart. No write-back of poses: it is not neutral by itself.
+- The replay's own noise is larger than I had assumed: a neutral write-back changes 6 of 36 outcomes. Single cells and small family differences mean nothing; the paired total does. This supports a larger panel.
+- Board hours fall by half without changing anything a policy sees: 12 of 12 pairs equal in every action, state and decision picture. 70, 140, 210 pairs: 3.3, 6.6, 9.9 h (upper 10.1) instead of 6.4, 12.7, 19.0. The largest panel fits the 12 h. The question to the user about 19 h falls away.
+- Limits: the saving was measured on gs09 at load 13 to 41, the board run's host may differ; 9.9 h leaves 2 h. The first stage of the run gives the real rate: the panel must be ordered so that a stop after 70 or 140 pairs is still balanced, with the size fixed beforehand and no look at the scores.
+- Our board head equals the host head in all 51 tensors; the Hailo encoder against its reference is not compared, so the simulation screen says nothing about the chip. The earlier board runs were within 6 points of simulation.
+- Resets: one process per cell, always. 1811 has an object 4.9 cm off and 1807's is unstable only on a second reset: both can stay under that rule, named.
+- Branch: S2 goes on; everything the registration asked for exists except the user's answer on the scoring. I would register 210 pairs.
+- Expected size of the lead: +9 to +10 on used cells, so less on fresh ones. At +7 the chance to clear both bounds is 45%, at +10 76%. A miss is likely enough that the registration must say what a positive, unproven lead means: not met.

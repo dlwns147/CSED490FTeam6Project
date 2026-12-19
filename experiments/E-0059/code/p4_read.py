@@ -96,18 +96,26 @@ for f in sorted(glob.glob(D+'runs4/*.json')):
     r=json.load(open(f)); x=r['rows'][0]; m=os.path.basename(f)[:-5]; md,N=m.split('_N'); N=int(N)
     pr(f'| {"rival: sync, E 12, delay 25" if md=="rival" else "ours: async, E 8, delays 1-2"} | {N or "never (control)"} | {int(x["ok"])} | {x["acts"]} | {x["t"]} | {x["t_ok"]} | {x["holds"]} | {"success" if x["ok"] else "not counted"} |')
 # ---- the table
-tab=json.load(open(P+'p3/board_hours.json')); ratio={k:sv[k]['ratio'] for k in sv} if len(sv)==2 else None
-pr('\n## Board hours with part 5')
-if ratio:
+tab=json.load(open(P+'p3/board_hours.json')); pr('\n## Board hours with part 5')
+# seconds by family group: the Sensor family (cell 1587) has a per-tick cost that drawing less does not remove; ratio = family-weighted (6 of 7 families like the five other cells, 1 of 7 like the Sensor cell), weights = equal families as in the panel (30 cells each)
+ratio={}; per={}
+for k in K:
+    nz=[(R[f'v2p5_{k}_{t}_draw']['p4']['loop_s'],R[f'v2p5_{k}_{t}_nodraw']['p4']['loop_s']) for t in T5 if t!=1587 and f'v2p5_{k}_{t}_nodraw' in R]; sn=[(R[f'v2p5_{k}_{t}_draw']['p4']['loop_s'],R[f'v2p5_{k}_{t}_nodraw']['p4']['loop_s']) for t in T5 if t==1587 and f'v2p5_{k}_{t}_nodraw' in R]
+    if not nz or not sn: continue
+    dn,nn=np.mean([x[0] for x in nz]),np.mean([x[1] for x in nz]); ds,ns=sn[0]; w=1/7
+    ratio[k]=((1-w)*nn+w*ns)/((1-w)*dn+w*ds); per[k]=dict(non_sensor=nn/dn,sensor=ns/ds,median_cell=float(np.median([b/a for a,b in nz+sn])))
+    pr(f'- {name[k]}: nodraw/draw loop-seconds ratio: five non-Sensor cells {nn/dn:.2f} (per cell {", ".join(f"{b/a:.2f}" for a,b in nz)}), Sensor cell 1587 {ns/ds:.2f}; family-weighted {ratio[k]:.2f}')
+if len(ratio)==2:
     ov={'tv':12.5,'ours':15.7}; lp={'tv':194.4,'ours':97.1}; pi={'tv':15.9,'ours':1.3}  # p3 part 5: per-episode overhead outside the loop, mean loop seconds, Pi time inside the loop
-    pair_now=sum(ov[k]+lp[k] for k in K); pair_new=sum(ov[k]+pi[k]+(lp[k]-pi[k])*ratio[k] for k in K); pr(f'- mean seconds per pair of episodes: now {pair_now:.0f} (rival {ov["tv"]+lp["tv"]:.0f} + ours {ov["ours"]+lp["ours"]:.0f}); with part 5 {pair_new:.0f}; loop-time ratios nodraw/draw measured here: rival {ratio["tv"]:.2f}, ours {ratio["ours"]:.2f} (applied to the loop seconds minus the Pi time)')
+    pair_now=sum(ov[k]+lp[k] for k in K); pair_new=sum(ov[k]+pi[k]+(lp[k]-pi[k])*ratio[k] for k in K); pr(f'- mean seconds per pair of episodes (p3 part 5): now {pair_now:.0f} (rival {ov["tv"]+lp["tv"]:.0f} + ours {ov["ours"]+lp["ours"]:.0f}); with part 5 {pair_new:.0f} (ratio applied to loop seconds minus the Pi time; per-episode overhead outside the loop kept)')
     for n in (70,140,210):
         def hrs(sec_pair):
-            s=n*sec_pair/3600; st=1
+            s_=n*sec_pair/3600; st=1
             while True:
-                st2=math.ceil((s+st*2*2/60)/4.0)
+                st2=math.ceil((s_+st*2*2/60)/4.0)
                 if st2==st: break
                 st=st2
-            return s+st*2*2/60,st
+            return s_+st*2*2/60,st
         pr(f'- {n} pairs: now {hrs(pair_now)[0]:.1f} h ({hrs(pair_now)[1]} stages; p3 bootstrap {tab[str(n)]["mean"]:.1f} h), with part 5 {hrs(pair_new)[0]:.1f} h ({hrs(pair_new)[1]} stages)')
+    json.dump(dict(ratio=ratio,per=per,pair_now=pair_now,pair_new=pair_new),open(D+'part5_hours.json','w'),indent=1)
 open(P+'p4_tables.md','w').write('\n'.join(out)); print('\n'.join(out))

@@ -6,3 +6,6 @@ ITEM v2p5_tv_15_nodraw rc=0 1797647912 load=24.24
 ITEM v2p5_tv_1587_draw rc=0 1797648456 load=14.26
 ITEM v2p5_tv_1587_nodraw rc=0 1797648848 load=12.82
 ITEM v2p5_ours_1072_draw rc=0 1797648933 load=12.87
+ITEM v2p5_ours_1072_nodraw rc=0 1797648992 load=11.83
+EXIT 0 1797648992
+EXIT 0 1797648992
