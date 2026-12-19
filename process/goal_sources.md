@@ -39,3 +39,4 @@
 - G-32 2026-12-19: "1분당 완료 횟수 는 별로 안중요한듯" (read: report success and time to success; completions per minute out of the tables) [for: D1, D2; direction]; `rejected: completions per minute as a reported measure (not important)`
 - G-33 2026-12-20: "물체 위치 교환 는 왜 실패하지? 시연확인해봤나?"; "우리 모델은 무슨 데이터로 학습이 된거지?" (questions) -> docs/proposal/results/main/swap/README.md [for: D1, D2; question]
 - G-34 2026-12-20: "그래 그럼 뺴도됨" (after: retraining for swapped positions was tried five ways in November / December and did not work; read: the swapped-position scenes leave the main comparison, which is object + lan, 180 starts per policy; no retraining) [for: D1, D2; direction]; `rejected: swapped positions in the main table; retraining for them now`
+- G-35 2026-12-20: "그럼 남은 두 태스크가 우리의 목표랑 연관된 태스크임?" (answer: the sliding target is what tests the goal, the two changes only widen the scenes; a speed sweep 0 / 5 / 10 / 15 cm/s was added to show it) [for: D1, D2; question]
