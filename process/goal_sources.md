@@ -30,3 +30,8 @@
 - G-23 2026-12-19: "turbovla 말고 다른 vla들도 있엇잖아 그건 뭔데?" (a question about the other policies compared earlier; nothing decided) [for: D1, D2; question]
 - G-24 2026-12-19: "기존 실험 결과가 뭐가있냐고", then "@docs/proposal 아니 이런데 사용한 실험 결과는 어딨는데" (a question: where are the results used in the proposal; raw files now in docs/proposal/results) [for: D1, D2; question]
 - G-25 2026-12-19: "그니까 메인 실험 을 어떻게 할거냐고" (asks for a decision on the main experiment. Decided by the PI: the proposal's moving-object comparison on the real Pi, all four suites) [for: D1, D2; question]
+- G-26 2026-12-19: "그니까 왜 다른 vla는 안쓰는 거임 대체" (read: the main table must show the other VLAs too, not only TurboVLA) -> SmolVLA at its Pi time, pi0.5, OpenVLA-OFT in the main table [for: D1, D2; direction]
+- G-27 2026-12-19: "결국 libero 하는 거임? 더 어렵거나 한 벤치마크는 안하고?" (read: wants a harder benchmark in the main experiment) -> LIBERO-Plus scenes with a moving object, docs/proposal/results/main/hard/PLAN.md [for: D1, D2; question]
+- G-28 2026-12-19: "아니 제안서에는 다른 VLA 2개 있잖아 Pi 에서 돌릴 수 잇는 걸로 비교하면 되잖아 벤치마크도 카메라 조명같은게 중요해? lbero pro 가 더 우리랑 맞는 거 아니야?" (read: compare with SmolVLA and TurboVLA, both on the Pi; LIBERO-PRO instead of camera / light changes) -> main/pro/PLAN.md [for: D1, D2; direction]
+- G-29 2026-12-19: "왜 지연없음을 해놓고 시뮬레이션을 하는 거임? 대체?" (read: no zero-delay arms in the main comparison; the real Pi, not simulation) [for: D1, D2; direction]; `rejected: zero-delay baseline numbers in the main table (the policy would not run that way on the Pi)`
+- G-30 2026-12-19: "Pro 로 Pi 에서 돌리면 대충 언제쯤 끝나는데?" (a question about time) [for: D1, D2; question]

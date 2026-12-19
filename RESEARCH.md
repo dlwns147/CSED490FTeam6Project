@@ -9,7 +9,8 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 - Method in use: t2_ours_para_t on BCall's 9.5M int8 Hailo-8L encoder.
 - Math target: none.
 - Reply owed (user): a demo video of the single pass (E-0058 p10, queued 21:40); they decide on the environment after seeing it (G-20). Q-008.
-- MAIN EXPERIMENT (decided 22:10, G-25): moving objects on the real Pi, ours vs TurboVLA, all four suites, 420 starts each -> `docs/proposal/results/main/PLAN.md`. Ours done; TurboVLA on Object done; LIBERO-10, Goal, Spatial now: `main/run_turbovla_board.sh` in the gs09 container, folder `/SSD/dl_imp_vla/work/mainmv` (run.log, out/; restart skips finished jobs), about 15-18 h. When done: copy out/ to `main/raw`, table and figure, tell the user.
+- MAIN EXPERIMENT (G-28, G-29; started 22:31): LIBERO-PRO (object / lan / swap; Spatial, Object, LIBERO-10) with the target sliding at 10 cm/s, all on the real Pi: ours vs TurboVLA vs SmolVLA -> `docs/proposal/results/main/` (PLAN in pro/, `run_pro_board.sh`). gs09 container, `/SSD/dl_imp_vla/work/mainmv`: `smoke.log`, then `pro.log`, outputs `pro/*.json`; rounds of 90 starts per policy, three rounds; restart `bash pro.sh "0 1 2" "ours turbo smol"` skips finished jobs. A simulation preview runs on Slurm (pi_promv-0..3, out in pro/out).
+- Waiting after it: TurboVLA on LIBERO-10 / Goal / Spatial moving (main/run_turbovla_board.sh), stopped 22:31 with no finished job; supporting table.
 - After it: E-0059 (still scenes, supporting): `GPU=5 bash experiments/E-0059/code/p9_board_gs.sh all`; block 1 attempt 1 broke before any episode (launch_note.md).
 - E-0058 p9 (single pass) ends by itself; no further step on it unless the user wants it.
 - Results behind the proposal: `docs/proposal/results/` (moving Object on the Pi: ours 83/100, TurboVLA 53/100).
