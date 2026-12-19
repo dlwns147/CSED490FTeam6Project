@@ -203,3 +203,4 @@
 {"run_id": "E-0058-p7-main", "status": "done", "rc": 0, "start": 1797677562, "end": 1797678124}
 {"exp": "E-0058", "event": "release", "lanes": "gs09:4,5,6,7", "call": "p7", "at": "2026-12-19T20:03"}
 {"run_id": "E-0058-p7-main", "event": "submitted", "pid": "spawn 1193697 (ssh to gs09 pool)"}
+{"run_id": "E-0058-p8-clear", "where": "gs09 container dlimp", "gpus": 4, "gpu_ids": "4,5,6,7", "gpu_type": "RTX3090", "log": "/SSD/dl_imp_vla/work/E-0058/p8/clear_t*.log", "cmd": "p8_clear.py per task (4 tasks x 6 starts, 2 axes, 45 cm)", "code_rev": "staged /SSD/dl_imp_vla/work/E-0058/p8/src", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T21:30"}

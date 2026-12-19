@@ -1,0 +1,1 @@
+# PI's note (2026-12-19 20:27): p7.md had one number corrected after the reading (480 -> 240 episodes: 3 arms x 2 plates x 40), as the reading asked. No result changed; my reading stands; next is plan 1219-2020-D2 S1 with a delayed pass.

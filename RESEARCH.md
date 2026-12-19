@@ -9,7 +9,7 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 - Method in use: t2_ours_para_t on BCall's 9.5M int8 Hailo-8L encoder.
 - Math target: none.
 - Reply owed (user): none; the decision told 20:30. Q-008.
-- Running (20:27): (a) E-0059: Codex amends the prereg (author_1) -> Sonnet review -> lock -> dev70 sim (about 2 h on 4 GPUs) -> tell the user "지금부터 최종" -> board. (b) E-0058 p8: the single pass -> readings -> S2 or replan.
+- Running (20:41): (a) E-0059 final run: prereg amended, Sonnet review_1 and p9 (analyzer, launch scripts) -> dispositions -> lock -> dev70 sim (about 2 h on 4 GPUs) -> tell the user "지금부터 최종" -> board 5 blocks. (b) E-0058 p8: can a single pass be built, does slowness cost success -> readings -> S2 or replan.
 - E-0058 p2, p3: released TurboVLA 197 of 200 in its own environment, 176 in ours: task 5's bowl settles 3.5 cm off under MuJoCo 3.8.1 (moved back: 0 -> 9 of 10). Moving-plate checks pass only under 3.8.1.
 - Next: as above; the board comparison once at the end (D-022). Novelty is not required (G-14).
 - Ruled out: the pause as the cause (E-0039); more of E-0032's labels; belts that drive a grasped bowl (E-0038).

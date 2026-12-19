@@ -1,1 +1,2 @@
 ex: probe p8 of E-0058 refused: a probe result is newer than reading process/readings/E-0058-p7 and has no reading of its own (p7): read it first (one reading for every result since the last) (PROCESS.md 'Step 3: Probe')
+exec_p8 of E-0058 started: pid 1307592

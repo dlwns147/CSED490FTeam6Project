@@ -1,0 +1,20 @@
+```result_reading
+shows:
+  - "observation: The correction reconciles the arm count: 240 episodes across six cells, including 160 in the primary comparison and 80 in secondary SLOW. The paired analysis still uses 40 development starts."
+  - "observation: Native versus SLOWH yielded 36/40 versus 35/40 moving successes, a paired gain of +1 episode (SE 3.0, approximate 95% interval −5 to +7). The rest gain was −1 (SE 1.0), giving a moving-minus-rest gain of +2 (paired SE about 2.8–3.5). No difference shown. Both margins missed +5/40. All five moving native-only wins were lost placements under SLOWH."
+  - "observation: Moving first-release success was 10/40 versus 9/40, with 26 retry-only successes in each arm. These are descriptive counts from reused starts."
+does_not_show:
+  - 'method changed under "unchanged": SLOWH changed the request and hold schedule alongside decision latency. The correction leaves that confound intact.'
+  - "A reaction-specific advantage, a feasible single pass, or a deployment win | the existing plate returned, the comparison used one checkpoint in development simulation, and no baseline ran."
+fixed_untested: [{setting: "Returning plate at 10 cm/s, resting bowl, four selected Spatial tasks and one checkpoint", fixed_in: "E-0043 and p7", conclusion_rests_on_it: true}]
+how_sure: "The PI corrected the arm total. The separate wall-clock line still reports 480 episodes and 0.85 episodes/s, so the job accounting remains unreconciled. Raw paired rows, trajectories and scorer timing remain unaudited."
+plan: "1219-1940-D2 S1: both reaction margins missed, queue control failed, and single-pass approval was pending -> replan"
+winner: "none"
+answers_request: 'narrower: G-18 asks “뭘 하든 빠르게 반응해야하는 환경에서 우리 방법이 잘 맞다는 걸 보이는게 목표아닌가?” P7 leaves that reaction advantage open. The count correction changes no conclusion or branch.'
+analysis: "A 16-action chunk covers 0.8 s, shorter than the slow arrival of at least 1.2 s. Removing retries in the old traces leaves the same +1 moving gain. At 10 cm/s, the estimated immediate exit is at most 1.70 s versus the earliest recorded release at 1.95 s. The open design question is whether delayed entry leaves a feasible placement window that waiting can cause the policy to miss."
+variants: {question: "Does delay cause a motion-specific placement penalty?", probes: ["E-0043 varied released TurboVLA delay on the returning plate", "p7 varied timing and scheduling across moving and rest conditions"], count: 2}
+next: {stop_here: "No. End testing on the old swing. Proceed with 1219-2020-D2 S1 if option 1 is approved.", follow_ups: "At most one staged S1 mechanism probe, within 2 GPU-hours. End this design on failed feasibility, validity or reaction gates.", hypothesis: "A reachable delayed-entry pass at 10 cm/s makes slow feedback lose placements at physical exit.", design: "Use recorded lift poses, release times and directional clearance to choose an incoming pass before policy scoring. Script reach, fixture clearance, stable support through reversal and loss of a second opportunity. If valid, cross moving versus rest and 100 ms versus measured 1.2 s-class delay on 24 paired development starts, using synchronous E8 and identical request and hold rules. Audit the 60 s completion boundary.", strongest_alternative: "Generic waiting slows both plates, or the pass is too short for either timing.", outcomes: "Both reaction margins at least +4/24 and a majority of moving fast-only wins are verified exit misses → S2. Failed gates, declined scope or option 2 selected → replan.", stop_if: "No feasible window, invalid physics, scorer or clock, or inadequate reaction evidence.", first_step: "Once option 1 is approved, bound delayed entry and exit from the existing geometry and release timings.", cancels_later_if: "Failed scripted feasibility cancels policy rollouts. Failed reaction or validity gates cancel S2."}
+derivation: "none"
+forecast: "none"
+math_step: "none"
+```

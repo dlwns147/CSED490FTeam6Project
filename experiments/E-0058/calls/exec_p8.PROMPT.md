@@ -72,7 +72,7 @@ Probe p8 of E-0058: when the plate passes only once, does being slow cost our po
 - Plan: process/plans/1219-2020-D2/plan.md
 - Advances: D2 — test
 - Method: unchanged — t2_ours_para_t in the runner of p7; the number decides whether this environment rewards a fast reaction and the rivals are run in it
-- Basis: reading process/readings/E-0058-p7
+- Basis: reading process/readings/E-0058-p7-b
 - Follows: next
 - Already measured: p7: on the swinging plate native 36 and slowed 35 of 40; the first release holds 10 against 9; native needs a median 2.9 s (1.95 to 4.25 s) from lift to first release; a plate leaving at 10 cm/s right after the lift is out of reach after 0.6 s on average, 1.70 s at most.
 - Stop if: part 1 finds no path on which the scripted placement succeeds, the plate does not come back and the bowl stays put; or the starts differ between arms. Then report which and end.
