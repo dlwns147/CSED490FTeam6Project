@@ -1,0 +1,164 @@
+## main__h0: 24 trials; success 24, miss 0, neither 0
+  wait 2.0 s (T_leave 4.0 s): n 12; released before leaving 12 -> success 12; after 0 -> success 0; no release 0; by task t2: 3/3, t6: 3/3, t8: 3/3, t9: 3/3
+  wait 8.0 s (T_leave 10.0 s): n 12; released before leaving 12 -> success 12; after 0 -> success 0; no release 0; by task t2: 3/3, t6: 3/3, t8: 3/3, t9: 3/3
+  release s after lift: min 0.90 median 2.80 max 8.50
+  rel_off (plate offset at release, cm): [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.5, 1.5, 2.0, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 4.5, 4.5, 5.0, 5.0, 6.0, 6.5, 7.0, 7.5, 7.5]
+  err_max (mm) max 0.4; plate-other contact steps 0; other objects moved max 0.9 mm; n_full of successes {1: 24}; bowl-on-plate at end of successes {1: 24}
+## main__reach20: 24 trials; success 10, miss 0, neither 14
+  wait 2.0 s (T_leave 4.0 s): n 12; released before leaving 0 -> success 0; after 12 -> success 0; no release 0; by task t2: 0/3, t6: 0/3, t8: 0/3, t9: 0/3
+  wait 8.0 s (T_leave 10.0 s): n 12; released before leaving 12 -> success 10; after 0 -> success 0; no release 0; by task t2: 1/3, t6: 3/3, t8: 3/3, t9: 3/3
+  release s after lift: min 4.05 median 8.40 max 9.70
+  rel_off (plate offset at release, cm): [0.0, 0.5, 1.5, 2.0, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 7.0, 14.5, 14.5, 14.5, 14.5, 15.0, 15.5, 16.5, 16.5, 18.5, 20.0, 20.0, 22.5, 22.5]
+  err_max (mm) max 1055.4; plate-other contact steps 13; other objects moved max 664.5 mm; n_full of successes {1: 10}; bowl-on-plate at end of successes {1: 10}
+   contact 2 16 {'step': 303, 'off': -0.3449999999999946, 'phase': 2, 'names': ['glazed_rim_porcelain_ramekin_1_main'], 'eef': [-0.237, 0.015, 0.91], 'lifted': True}
+   contact 2 2 {'step': 236, 'off': -0.009999999999999993, 'phase': 2, 'names': ['akita_black_bowl_2_main'], 'eef': [0.007, 0.299, 1.068], 'lifted': True}
+   contact 6 16 {'step': 268, 'off': -0.16500000000000264, 'phase': 2, 'names': ['glazed_rim_porcelain_ramekin_1_main'], 'eef': [-0.017, 0.277, 1.023], 'lifted': True}
+   contact 8 18 {'step': 283, 'off': -0.23500000000000465, 'phase': 2, 'names': ['akita_black_bowl_2_main'], 'eef': [-0.288, 0.157, 0.938], 'lifted': True}
+   contact 8 2 {'step': 285, 'off': -0.23500000000000465, 'phase': 2, 'names': ['akita_black_bowl_2_main'], 'eef': [-0.269, 0.104, 0.935], 'lifted': True}
+   contact 9 16 {'step': 357, 'off': -0.2750000000000023, 'phase': 2, 'names': ['glazed_rim_porcelain_ramekin_1_main'], 'eef': [-0.237, 0.045, 0.91], 'lifted': True}
+   not ok: t2 i16 angle 0 rel_s 4.3 T_leave 4.0 rel_off 22.5 miss False breaks []
+   not ok: t2 i17 angle 15 rel_s 9.7 T_leave 10.0 rel_off 16.5 miss False breaks [[347, 348, 'table']]
+   not ok: t2 i19 angle 15 rel_s 8.75 T_leave 10.0 rel_off 7.0 miss False breaks [[418, 424, 'other'], [425, 442, 'other'], [443, 444, 'table']]
+   not ok: t2 i2 angle -15 rel_s 8.7 T_leave 4.0 rel_off 14.5 miss False breaks [[299, 300, 'other'], [301, 306, 'other'], [307, 312, 'other']]
+   not ok: t2 i7 angle 15 rel_s 4.05 T_leave 4.0 rel_off 20.0 miss False breaks []
+   not ok: t6 i16 angle -15 rel_s 8.7 T_leave 4.0 rel_off 14.5 miss False breaks [[270, 272, 'other'], [273, 274, 'other'], [276, 277, 'other']]
+   not ok: t6 i18 angle -15 rel_s 8.7 T_leave 4.0 rel_off 14.5 miss False breaks []
+   not ok: t6 i2 angle -30 rel_s 8.5 T_leave 4.0 rel_off 16.5 miss False breaks []
+   not ok: t8 i16 angle 15 rel_s 4.05 T_leave 4.0 rel_off 20.0 miss False breaks [[360, 363, 'hand'], [376, 424, 'table']]
+   not ok: t8 i18 angle -45 rel_s 8.65 T_leave 4.0 rel_off 15.0 miss False breaks []
+   not ok: t8 i2 angle -45 rel_s 8.3 T_leave 4.0 rel_off 18.5 miss False breaks []
+   not ok: t9 i16 angle 0 rel_s 4.3 T_leave 4.0 rel_off 22.5 miss False breaks []
+   not ok: t9 i18 angle -15 rel_s 8.6 T_leave 4.0 rel_off 15.5 miss False breaks []
+   not ok: t9 i2 angle -30 rel_s 8.7 T_leave 4.0 rel_off 14.5 miss False breaks []
+## main__reach23: 24 trials; success 10, miss 0, neither 14
+  wait 2.0 s (T_leave 4.0 s): n 12; released before leaving 1 -> success 0; after 11 -> success 0; no release 0; by task t2: 0/3, t6: 0/3, t8: 0/3, t9: 0/3
+  wait 8.0 s (T_leave 10.0 s): n 12; released before leaving 12 -> success 10; after 0 -> success 0; no release 0; by task t2: 1/3, t6: 3/3, t8: 3/3, t9: 3/3
+  release s after lift: min 4.00 median 8.25 max 9.90
+  rel_off (plate offset at release, cm): [0.0, 1.0, 1.5, 2.0, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 9.5, 12.0, 12.5, 13.5, 15.5, 18.5, 19.5, 20.0, 20.5, 20.5, 20.5, 21.0, 23.5, 24.0]
+  err_max (mm) max 1053.7; plate-other contact steps 15; other objects moved max 657.3 mm; n_full of successes {1: 10}; bowl-on-plate at end of successes {1: 10}
+   contact 2 16 {'step': 267, 'off': -0.16500000000000264, 'phase': 2, 'names': ['glazed_rim_porcelain_ramekin_1_main'], 'eef': [0.083, 0.223, 0.944], 'lifted': True}
+   contact 2 2 {'step': 238, 'off': -0.019999999999999983, 'phase': 2, 'names': ['akita_black_bowl_2_main'], 'eef': [-0.13, -0.068, 0.932], 'lifted': True}
+   contact 2 7 {'step': 270, 'off': -0.1700000000000028, 'phase': 2, 'names': ['glazed_rim_porcelain_ramekin_1_main'], 'eef': [0.078, 0.276, 0.95], 'lifted': True}
+   contact 6 16 {'step': 286, 'off': -0.2550000000000045, 'phase': 2, 'names': ['glazed_rim_porcelain_ramekin_1_main'], 'eef': [0.104, 0.142, 0.938], 'lifted': True}
+   contact 8 18 {'step': 283, 'off': -0.23500000000000465, 'phase': 2, 'names': ['akita_black_bowl_2_main'], 'eef': [-0.288, 0.163, 0.951], 'lifted': True}
+   contact 8 2 {'step': 285, 'off': -0.23500000000000465, 'phase': 2, 'names': ['akita_black_bowl_2_main'], 'eef': [-0.274, 0.154, 0.935], 'lifted': True}
+   contact 9 16 {'step': 352, 'off': -0.25000000000000505, 'phase': 2, 'names': ['glazed_rim_porcelain_ramekin_1_main'], 'eef': [0.095, 0.228, 0.943], 'lifted': True}
+   not ok: t2 i16 angle 0 rel_s 4.1 T_leave 4.0 rel_off 20.5 miss False breaks [[242, 264, 'other'], [265, 385, 'air'], [386, 394, 'air']]
+   not ok: t2 i17 angle 15 rel_s 9.9 T_leave 10.0 rel_off 18.5 miss False breaks [[395, 396, 'other'], [397, 398, 'other'], [399, 502, 'table']]
+   not ok: t2 i19 angle 15 rel_s 9.0 T_leave 10.0 rel_off 9.5 miss False breaks [[276, 277, 'table'], [388, 389, 'hand'], [408, 538, 'table']]
+   not ok: t2 i2 angle -15 rel_s 4.45 T_leave 4.0 rel_off 24.0 miss False breaks []
+   not ok: t2 i7 angle 15 rel_s 4.1 T_leave 4.0 rel_off 20.5 miss False breaks [[282, 289, 'other'], [290, 322, 'table'], [328, 338, 'table']]
+   not ok: t6 i16 angle -15 rel_s 4.15 T_leave 4.0 rel_off 21.0 miss False breaks []
+   not ok: t6 i18 angle -15 rel_s 4.1 T_leave 4.0 rel_off 20.5 miss False breaks []
+   not ok: t6 i2 angle -30 rel_s 8.8 T_leave 4.0 rel_off 13.5 miss False breaks [[220, 248, 'table'], [271, 272, 'other']]
+   not ok: t8 i16 angle 15 rel_s 4.0 T_leave 4.0 rel_off 19.5 miss False breaks [[279, 282, 'table'], [407, 408, 'other']]
+   not ok: t8 i18 angle -45 rel_s 8.95 T_leave 4.0 rel_off 12.0 miss False breaks []
+   not ok: t8 i2 angle -45 rel_s 8.6 T_leave 4.0 rel_off 15.5 miss False breaks []
+   not ok: t9 i16 angle 0 rel_s 4.05 T_leave 4.0 rel_off 20.0 miss False breaks [[279, 286, 'hand'], [308, 353, 'other'], [354, 443, 'air']]
+   not ok: t9 i18 angle -15 rel_s 8.9 T_leave 4.0 rel_off 12.5 miss False breaks []
+   not ok: t9 i2 angle -30 rel_s 4.4 T_leave 4.0 rel_off 23.5 miss False breaks []
+## main__reach30: 24 trials; success 10, miss 0, neither 14
+  wait 2.0 s (T_leave 4.0 s): n 12; released before leaving 0 -> success 0; after 12 -> success 0; no release 0; by task t2: 0/3, t6: 0/3, t8: 0/3, t9: 0/3
+  wait 8.0 s (T_leave 10.0 s): n 12; released before leaving 10 -> success 10; after 2 -> success 0; no release 0; by task t2: 1/3, t6: 3/3, t8: 3/3, t9: 3/3
+  release s after lift: min 4.60 median 8.25 max 10.60
+  rel_off (plate offset at release, cm): [0.0, 1.5, 2.0, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 8.5, 25.5, 25.5, 25.5, 26.0, 26.0, 26.5, 26.5, 26.5, 26.5, 26.5, 26.5, 27.0]
+  err_max (mm) max 1115.3; plate-other contact steps 9; other objects moved max 653.3 mm; n_full of successes {1: 10}; bowl-on-plate at end of successes {1: 10}
+   contact 2 17 {'step': 395, 'off': -0.18500000000000322, 'phase': 2, 'names': ['glazed_rim_porcelain_ramekin_1_main'], 'eef': [0.055, 0.301, 0.941], 'lifted': True}
+   contact 2 2 {'step': 238, 'off': -0.019999999999999983, 'phase': 2, 'names': ['akita_black_bowl_2_main'], 'eef': [0.117, 0.16, 1.018], 'lifted': True}
+   contact 6 16 {'step': 286, 'off': -0.2550000000000045, 'phase': 2, 'names': ['glazed_rim_porcelain_ramekin_1_main'], 'eef': [0.118, 0.157, 1.018], 'lifted': True}
+   contact 8 18 {'step': 289, 'off': -0.2650000000000034, 'phase': 2, 'names': ['akita_black_bowl_2_main'], 'eef': [-0.033, 0.448, 1.127], 'lifted': True}
+   contact 9 16 {'step': 376, 'off': -0.36999999999999184, 'phase': 2, 'names': ['glazed_rim_porcelain_ramekin_1_main'], 'eef': [0.097, 0.234, 0.963], 'lifted': True}
+   not ok: t2 i16 angle 0 rel_s 4.7 T_leave 4.0 rel_off 26.5 miss False breaks [[299, 300, 'table'], [310, 311, 'table'], [331, 392, 'air']]
+   not ok: t2 i17 angle 15 rel_s 10.6 T_leave 10.0 rel_off 25.5 miss False breaks [[371, 394, 'other'], [395, 407, 'other'], [408, 501, 'table']]
+   not ok: t2 i19 angle 15 rel_s 10.6 T_leave 10.0 rel_off 25.5 miss False breaks []
+   not ok: t2 i2 angle -15 rel_s 4.7 T_leave 4.0 rel_off 26.5 miss False breaks []
+   not ok: t2 i7 angle 15 rel_s 4.7 T_leave 4.0 rel_off 26.5 miss False breaks [[261, 262, 'other'], [267, 268, 'other'], [338, 339, 'table']]
+   not ok: t6 i16 angle -15 rel_s 4.7 T_leave 4.0 rel_off 26.5 miss False breaks []
+   not ok: t6 i18 angle -15 rel_s 4.7 T_leave 4.0 rel_off 26.5 miss False breaks []
+   not ok: t6 i2 angle -30 rel_s 4.6 T_leave 4.0 rel_off 25.5 miss False breaks []
+   not ok: t8 i16 angle 15 rel_s 4.65 T_leave 4.0 rel_off 26.0 miss False breaks [[260, 261, 'table'], [304, 305, 'hand']]
+   not ok: t8 i18 angle -45 rel_s 9.65 T_leave 4.0 rel_off 5.0 miss False breaks [[307, 308, 'other'], [311, 312, 'other'], [314, 320, 'other']]
+   not ok: t8 i2 angle -45 rel_s 9.3 T_leave 4.0 rel_off 8.5 miss False breaks [[234, 275, 'other'], [285, 286, 'other']]
+   not ok: t9 i16 angle 0 rel_s 4.65 T_leave 4.0 rel_off 26.0 miss False breaks []
+   not ok: t9 i18 angle -15 rel_s 4.7 T_leave 4.0 rel_off 26.5 miss False breaks []
+   not ok: t9 i2 angle -30 rel_s 4.75 T_leave 4.0 rel_off 27.0 miss False breaks []
+## main__reach40: 24 trials; success 9, miss 0, neither 15
+  wait 2.0 s (T_leave 4.0 s): n 12; released before leaving 0 -> success 0; after 12 -> success 0; no release 0; by task t2: 0/3, t6: 0/3, t8: 0/3, t9: 0/3
+  wait 8.0 s (T_leave 10.0 s): n 12; released before leaving 9 -> success 9; after 3 -> success 0; no release 0; by task t2: 1/3, t6: 3/3, t8: 2/3, t9: 3/3
+  release s after lift: min 5.30 median 8.25 max 16.60
+  rel_off (plate offset at release, cm): [-5.5, -4.5, 2.0, 2.0, 3.0, 5.0, 5.5, 5.5, 6.5, 6.5, 8.0, 24.5, 26.0, 32.5, 34.5, 35.5, 36.0, 36.0, 36.0, 36.5, 36.5, 37.0, 37.0, 37.5]
+  err_max (mm) max 1678.3; plate-other contact steps 13; other objects moved max 672.5 mm; n_full of successes {1: 9}; bowl-on-plate at end of successes {1: 9}
+   contact 2 16 {'step': 301, 'off': -0.3349999999999957, 'phase': 2, 'names': ['glazed_rim_porcelain_ramekin_1_main'], 'eef': [-0.019, 0.224, 1.012], 'lifted': True}
+   contact 2 2 {'step': 238, 'off': -0.019999999999999983, 'phase': 2, 'names': ['akita_black_bowl_2_main'], 'eef': [0.002, 0.15, 1.014], 'lifted': True}
+   contact 6 16 {'step': 286, 'off': -0.2550000000000045, 'phase': 2, 'names': ['glazed_rim_porcelain_ramekin_1_main'], 'eef': [0.003, 0.149, 1.013], 'lifted': True}
+   contact 8 18 {'step': 283, 'off': -0.23500000000000465, 'phase': 2, 'names': ['akita_black_bowl_2_main'], 'eef': [0.122, -0.008, 1.037], 'lifted': True}
+   contact 8 2 {'step': 285, 'off': -0.23500000000000465, 'phase': 2, 'names': ['akita_black_bowl_2_main'], 'eef': [0.127, 0.009, 1.029], 'lifted': True}
+   contact 9 16 {'step': 376, 'off': -0.36999999999999184, 'phase': 2, 'names': ['glazed_rim_porcelain_ramekin_1_main'], 'eef': [-0.027, 0.24, 1.012], 'lifted': True}
+   not ok: t2 i16 angle 0 rel_s 5.7 T_leave 4.0 rel_off 36.5 miss False breaks [[201, 202, 'table'], [253, 254, 'other']]
+   not ok: t2 i17 angle 15 rel_s 16.6 T_leave 10.0 rel_off -4.5 miss False breaks [[396, 399, 'other'], [403, 404, 'other'], [405, 406, 'other']]
+   not ok: t2 i19 angle 15 rel_s 10.5 T_leave 10.0 rel_off 24.5 miss False breaks [[392, 393, 'hand'], [404, 541, 'table']]
+   not ok: t2 i2 angle -15 rel_s 5.75 T_leave 4.0 rel_off 37.0 miss False breaks []
+   not ok: t2 i7 angle 15 rel_s 10.7 T_leave 4.0 rel_off -5.5 miss False breaks []
+   not ok: t6 i16 angle -15 rel_s 5.75 T_leave 4.0 rel_off 37.0 miss False breaks []
+   not ok: t6 i18 angle -15 rel_s 5.8 T_leave 4.0 rel_off 37.5 miss False breaks []
+   not ok: t6 i2 angle -30 rel_s 5.5 T_leave 4.0 rel_off 34.5 miss False breaks []
+   not ok: t8 i16 angle 15 rel_s 5.65 T_leave 4.0 rel_off 36.0 miss False breaks []
+   not ok: t8 i17 angle 15 rel_s 10.65 T_leave 10.0 rel_off 26.0 miss False breaks []
+   not ok: t8 i18 angle -45 rel_s 5.65 T_leave 4.0 rel_off 36.0 miss False breaks []
+   not ok: t8 i2 angle -45 rel_s 5.3 T_leave 4.0 rel_off 32.5 miss False breaks []
+   not ok: t9 i16 angle 0 rel_s 5.65 T_leave 4.0 rel_off 36.0 miss False breaks [[263, 264, 'table'], [284, 285, 'table']]
+   not ok: t9 i18 angle -15 rel_s 5.6 T_leave 4.0 rel_off 35.5 miss False breaks []
+   not ok: t9 i2 angle -30 rel_s 5.7 T_leave 4.0 rel_off 36.5 miss False breaks []
+## w160__h0: 24 trials; success 24, miss 0, neither 0
+  wait 8.0 s (T_leave 10.0 s): n 24; released before leaving 24 -> success 24; after 0 -> success 0; no release 0; by task t2: 6/6, t6: 6/6, t8: 6/6, t9: 6/6
+  release s after lift: min 0.90 median 8.25 max 8.55
+  rel_off (plate offset at release, cm): [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.5, 1.5, 1.5, 1.5, 2.0, 2.0, 2.5, 2.5, 3.0, 3.0, 3.0, 3.5, 3.5, 4.0, 4.5, 5.0]
+  err_max (mm) max 0.3; plate-other contact steps 0; other objects moved max 0.0 mm; n_full of successes {1: 24}; bowl-on-plate at end of successes {1: 24}
+## w160__late: 24 trials; success 17, miss 7, neither 0
+  wait 8.0 s (T_leave 10.0 s): n 24; released before leaving 17 -> success 17; after 7 -> success 0; no release 0; by task t2: 4/6, t6: 5/6, t8: 4/6, t9: 4/6
+  release s after lift: min 7.90 median 8.40 max 10.35
+  rel_off (plate offset at release, cm): [0.0, 1.5, 1.5, 1.5, 2.0, 2.0, 2.5, 2.5, 3.0, 3.0, 3.0, 3.5, 3.5, 4.0, 4.5, 5.0, 5.5, 23.0, 23.0, 23.0, 23.0, 23.0, 23.0, 23.0]
+  err_max (mm) max 2.1; plate-other contact steps 0; other objects moved max 2.5 mm; n_full of successes {1: 17}; bowl-on-plate at end of successes {1: 17}
+   not ok: t2 i17 angle 15 rel_s 10.35 T_leave 10.0 rel_off 23.0 miss True breaks []
+   not ok: t2 i19 angle 15 rel_s 10.35 T_leave 10.0 rel_off 23.0 miss True breaks []
+   not ok: t6 i18 angle -15 rel_s 10.35 T_leave 10.0 rel_off 23.0 miss True breaks []
+   not ok: t8 i16 angle 15 rel_s 10.35 T_leave 10.0 rel_off 23.0 miss True breaks []
+   not ok: t8 i2 angle -45 rel_s 10.35 T_leave 10.0 rel_off 23.0 miss True breaks []
+   not ok: t9 i18 angle -15 rel_s 10.35 T_leave 10.0 rel_off 23.0 miss True breaks []
+   not ok: t9 i2 angle -30 rel_s 10.35 T_leave 10.0 rel_off 23.0 miss True breaks []
+## w40__h0: 24 trials; success 22, miss 2, neither 0
+  wait 2.0 s (T_leave 4.0 s): n 24; released before leaving 22 -> success 22; after 2 -> success 0; no release 0; by task t2: 6/6, t6: 5/6, t8: 5/6, t9: 6/6
+  release s after lift: min 0.90 median 2.60 max 4.35
+  rel_off (plate offset at release, cm): [0.0, 0.0, 0.0, 0.0, 1.0, 2.0, 4.5, 4.5, 4.5, 5.0, 5.0, 5.0, 5.5, 6.0, 6.0, 6.5, 7.0, 7.0, 7.0, 7.5, 7.5, 8.5, 23.0, 23.0]
+  err_max (mm) max 2.3; plate-other contact steps 0; other objects moved max 1.9 mm; n_full of successes {1: 22}; bowl-on-plate at end of successes {1: 22}
+   not ok: t6 i19 angle 15 rel_s 4.35 T_leave 4.0 rel_off 23.0 miss True breaks []
+   not ok: t8 i19 angle 15 rel_s 4.35 T_leave 4.0 rel_off 23.0 miss True breaks []
+## w40__late: 24 trials; success 0, miss 24, neither 0
+  wait 2.0 s (T_leave 4.0 s): n 24; released before leaving 0 -> success 0; after 24 -> success 0; no release 0; by task t2: 0/6, t6: 0/6, t8: 0/6, t9: 0/6
+  release s after lift: min 4.05 median 4.35 max 4.35
+  rel_off (plate offset at release, cm): [20.0, 23.0, 23.0, 23.0, 23.0, 23.0, 23.0, 23.0, 23.0, 23.0, 23.0, 23.0, 23.0, 23.0, 23.0, 23.0, 23.0, 23.0, 23.0, 23.0, 23.0, 23.0, 23.0, 23.0]
+  err_max (mm) max 3.4; plate-other contact steps 0; other objects moved max 0.0 mm; n_full of successes {}; bowl-on-plate at end of successes {}
+   not ok: t2 i16 angle 0 rel_s 4.35 T_leave 4.0 rel_off 23.0 miss True breaks []
+   not ok: t2 i17 angle 15 rel_s 4.35 T_leave 4.0 rel_off 23.0 miss True breaks []
+   not ok: t2 i19 angle 15 rel_s 4.35 T_leave 4.0 rel_off 23.0 miss True breaks []
+   not ok: t2 i2 angle -15 rel_s 4.35 T_leave 4.0 rel_off 23.0 miss True breaks []
+   not ok: t2 i3 angle -15 rel_s 4.35 T_leave 4.0 rel_off 23.0 miss True breaks []
+   not ok: t2 i7 angle 15 rel_s 4.35 T_leave 4.0 rel_off 23.0 miss True breaks []
+   not ok: t6 i16 angle -15 rel_s 4.35 T_leave 4.0 rel_off 23.0 miss True breaks []
+   not ok: t6 i17 angle -15 rel_s 4.35 T_leave 4.0 rel_off 23.0 miss True breaks []
+   not ok: t6 i18 angle -15 rel_s 4.35 T_leave 4.0 rel_off 23.0 miss True breaks []
+   not ok: t6 i19 angle 15 rel_s 4.35 T_leave 4.0 rel_off 23.0 miss True breaks []
+   not ok: t6 i2 angle -30 rel_s 4.35 T_leave 4.0 rel_off 23.0 miss True breaks []
+   not ok: t6 i3 angle -30 rel_s 4.35 T_leave 4.0 rel_off 23.0 miss True breaks []
+   not ok: t8 i16 angle 15 rel_s 4.35 T_leave 4.0 rel_off 23.0 miss True breaks []
+   not ok: t8 i17 angle 15 rel_s 4.05 T_leave 4.0 rel_off 20.0 miss True breaks []
+   not ok: t8 i18 angle -45 rel_s 4.35 T_leave 4.0 rel_off 23.0 miss True breaks []
+   not ok: t8 i19 angle 15 rel_s 4.35 T_leave 4.0 rel_off 23.0 miss True breaks []
+   not ok: t8 i2 angle -45 rel_s 4.35 T_leave 4.0 rel_off 23.0 miss True breaks []
+   not ok: t8 i3 angle 0 rel_s 4.35 T_leave 4.0 rel_off 23.0 miss True breaks []
+   not ok: t9 i16 angle 0 rel_s 4.35 T_leave 4.0 rel_off 23.0 miss True breaks []
+   not ok: t9 i17 angle 0 rel_s 4.35 T_leave 4.0 rel_off 23.0 miss True breaks []
+   not ok: t9 i18 angle -15 rel_s 4.35 T_leave 4.0 rel_off 23.0 miss True breaks []
+   not ok: t9 i19 angle -30 rel_s 4.35 T_leave 4.0 rel_off 23.0 miss True breaks []
+   not ok: t9 i2 angle -30 rel_s 4.35 T_leave 4.0 rel_off 23.0 miss True breaks []
+   not ok: t9 i3 angle -30 rel_s 4.35 T_leave 4.0 rel_off 23.0 miss True breaks []

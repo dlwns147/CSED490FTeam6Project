@@ -1,0 +1,99 @@
+#### L3
+## plate: pass
+| arm | success (24) | by wait 2 s / 8 s | by task 2 / 6 / 8 / 9 | completions per minute (failure = 60 s) | median charged s | in-time release (n) -> lost after it | late release | never released | lift->first release s median (min-max) | rel. offset cm median | over 60 s successes |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| OURS | **5** | 5/24 | 0 / 0 / 5 / 0 | 0.25 | 60.0 | 6 -> 1 | 0 | 18 | 2.3 (1.65-2.95) | 4.45 | 0 |
+| TVrel | **0** | 0/24 | 0 / 0 / 0 / 0 | 0.00 | 60.0 | 0 -> 0 | 0 | 24 | None (None-None) | None | 0 |
+| TVbc | **0** | 0/24 | 0 / 0 / 0 / 0 | 0.00 | 60.0 | 0 -> 0 | 0 | 24 | None (None-None) | None | 0 |
+| OPENPI | **2** | 2/24 | 0 / 0 / 2 / 0 | 0.09 | 60.0 | 2 -> 0 | 0 | 22 | 2.12 (2.1-2.15) | 4.96 | 0 |
+
+### Paired (OURS minus rival, 24 starts; SE of the count difference; exact McNemar p; completions per minute difference with 95% paired bootstrap of starts, 5000 draws, seed 20261201)
+### Paired (OURS minus rival, 24 starts; SE of the count difference; exact McNemar p; completions per minute difference with 95% paired bootstrap of starts, 5000 draws, seed 20261201)
+- OURS - TVrel: successes +5 (ours-only 5, rival-only 0), SE 1.99, p = 0.062; cpm 0.25 vs 0.00, difference +0.25 [+0.04, +0.55]
+- OURS - TVbc: successes +5 (ours-only 5, rival-only 0), SE 1.99, p = 0.062; cpm 0.25 vs 0.00, difference +0.25 [+0.04, +0.55]
+- OURS - OPENPI: successes +3 (ours-only 3, rival-only 0), SE 1.62, p = 0.250; cpm 0.25 vs 0.09, difference +0.16 [+0.00, +0.42]
+- **fixed rule (>= 2 of 24 more successes than each TurboVLA AND more completions per minute than both): MET -> Pi**
+#### L4.5
+## plate: pass
+| arm | success (24) | by wait 2 s / 8 s | by task 2 / 6 / 8 / 9 | completions per minute (failure = 60 s) | median charged s | in-time release (n) -> lost after it | late release | never released | lift->first release s median (min-max) | rel. offset cm median | over 60 s successes |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| OURS | **23** | 23/24 | 6 / 6 / 6 / 5 | 4.86 | 9.8 | 24 -> 1 | 0 | 0 | 2.42 (1.65-3.65) | 1.09 | 0 |
+| TVrel | **0** | 0/24 | 0 / 0 / 0 / 0 | 0.00 | 60.0 | 0 -> 0 | 0 | 24 | None (None-None) | None | 0 |
+| TVbc | **0** | 0/24 | 0 / 0 / 0 / 0 | 0.00 | 60.0 | 0 -> 0 | 0 | 24 | None (None-None) | None | 0 |
+| OPENPI | **21** | 21/24 | 6 / 5 / 5 / 5 | 3.27 | 9.9 | 22 -> 1 | 0 | 2 | 2.73 (1.7-4.15) | 1.19 | 0 |
+
+### Paired (OURS minus rival, 24 starts; SE of the count difference; exact McNemar p; completions per minute difference with 95% paired bootstrap of starts, 5000 draws, seed 20261201)
+### Paired (OURS minus rival, 24 starts; SE of the count difference; exact McNemar p; completions per minute difference with 95% paired bootstrap of starts, 5000 draws, seed 20261201)
+- OURS - TVrel: successes +23 (ours-only 23, rival-only 0), SE 0.98, p = 0.000; cpm 4.86 vs 0.00, difference +4.86 [+3.27, +6.21]
+- OURS - TVbc: successes +23 (ours-only 23, rival-only 0), SE 0.98, p = 0.000; cpm 4.86 vs 0.00, difference +4.86 [+3.27, +6.21]
+- OURS - OPENPI: successes +2 (ours-only 2, rival-only 0), SE 1.35, p = 0.500; cpm 4.86 vs 3.27, difference +1.58 [+0.00, +3.43]
+- **fixed rule (>= 2 of 24 more successes than each TurboVLA AND more completions per minute than both): MET -> Pi**
+#### L6
+## plate: pass
+| arm | success (24) | by wait 2 s / 8 s | by task 2 / 6 / 8 / 9 | completions per minute (failure = 60 s) | median charged s | in-time release (n) -> lost after it | late release | never released | lift->first release s median (min-max) | rel. offset cm median | over 60 s successes |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| OURS | **22** | 22/24 | 6 / 6 / 4 / 6 | 3.60 | 11.3 | 24 -> 2 | 0 | 0 | 2.42 (1.65-3.5) | 0.68 | 0 |
+| TVrel | **0** | 0/24 | 0 / 0 / 0 / 0 | 0.00 | 60.0 | 0 -> 0 | 0 | 24 | None (None-None) | None | 0 |
+| TVbc | **0** | 0/24 | 0 / 0 / 0 / 0 | 0.00 | 60.0 | 0 -> 0 | 0 | 24 | None (None-None) | None | 0 |
+| OPENPI | **21** | 21/24 | 6 / 5 / 5 / 5 | 3.02 | 11.4 | 22 -> 1 | 0 | 2 | 2.7 (1.7-3.6) | 0.95 | 0 |
+
+### Paired (OURS minus rival, 24 starts; SE of the count difference; exact McNemar p; completions per minute difference with 95% paired bootstrap of starts, 5000 draws, seed 20261201)
+### Paired (OURS minus rival, 24 starts; SE of the count difference; exact McNemar p; completions per minute difference with 95% paired bootstrap of starts, 5000 draws, seed 20261201)
+- OURS - TVrel: successes +22 (ours-only 22, rival-only 0), SE 1.35, p = 0.000; cpm 3.60 vs 0.00, difference +3.60 [+2.22, +5.37]
+- OURS - TVbc: successes +22 (ours-only 22, rival-only 0), SE 1.35, p = 0.000; cpm 3.60 vs 0.00, difference +3.60 [+2.22, +5.37]
+- OURS - OPENPI: successes +1 (ours-only 3, rival-only 2), SE 2.23, p = 1.000; cpm 3.60 vs 3.02, difference +0.58 [-1.75, +3.12]
+- **fixed rule (>= 2 of 24 more successes than each TurboVLA AND more completions per minute than both): MET -> Pi**
+#### L9
+## plate: pass
+| arm | success (24) | by wait 2 s / 8 s | by task 2 / 6 / 8 / 9 | completions per minute (failure = 60 s) | median charged s | in-time release (n) -> lost after it | late release | never released | lift->first release s median (min-max) | rel. offset cm median | over 60 s successes |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| OURS | **24** | 24/24 | 6 / 6 / 6 / 6 | 4.19 | 14.4 | 24 -> 0 | 0 | 0 | 2.42 (1.65-3.5) | 0.68 | 0 |
+| TVrel | **11** | 11/24 | 2 / 3 / 6 / 0 | 0.65 | 60.0 | 12 -> 1 | 0 | 12 | 7.05 (5.35-8.15) | 1.74 | 0 |
+| TVbc | **11** | 11/24 | 2 / 4 / 5 / 0 | 0.65 | 60.0 | 13 -> 2 | 0 | 11 | 7.9 (5.5-8.45) | 1.84 | 0 |
+| OPENPI | **22** | 22/24 | 5 / 6 / 5 / 6 | 3.05 | 14.4 | 24 -> 2 | 0 | 0 | 2.73 (1.7-7.2) | 0.96 | 0 |
+
+### Paired (OURS minus rival, 24 starts; SE of the count difference; exact McNemar p; completions per minute difference with 95% paired bootstrap of starts, 5000 draws, seed 20261201)
+### Paired (OURS minus rival, 24 starts; SE of the count difference; exact McNemar p; completions per minute difference with 95% paired bootstrap of starts, 5000 draws, seed 20261201)
+- OURS - TVrel: successes +13 (ours-only 13, rival-only 0), SE 2.44, p = 0.000; cpm 4.19 vs 0.65, difference +3.55 [+3.04, +3.90]
+- OURS - TVbc: successes +13 (ours-only 13, rival-only 0), SE 2.44, p = 0.000; cpm 4.19 vs 0.65, difference +3.54 [+3.01, +3.90]
+- OURS - OPENPI: successes +2 (ours-only 2, rival-only 0), SE 1.35, p = 0.500; cpm 4.19 vs 3.05, difference +1.15 [-0.04, +2.21]
+- **fixed rule (>= 2 of 24 more successes than each TurboVLA AND more completions per minute than both): MET -> Pi**
+#### L12
+## plate: pass
+| arm | success (24) | by wait 2 s / 8 s | by task 2 / 6 / 8 / 9 | completions per minute (failure = 60 s) | median charged s | in-time release (n) -> lost after it | late release | never released | lift->first release s median (min-max) | rel. offset cm median | over 60 s successes |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| OURS | **17** | 17/24 | 0 / 6 / 5 / 6 | 1.42 | 17.5 | 24 -> 7 | 0 | 0 | 2.42 (1.65-3.5) | 0.68 | 0 |
+| TVrel | **24** | 24/24 | 6 / 6 / 6 / 6 | 2.49 | 23.9 | 24 -> 0 | 0 | 0 | 8.22 (5.35-11.3) | 1.61 | 0 |
+| TVbc | **22** | 22/24 | 6 / 6 / 6 / 4 | 2.06 | 23.6 | 24 -> 2 | 0 | 0 | 7.5 (5.5-11.35) | 1.18 | 0 |
+| OPENPI | **23** | 23/24 | 6 / 5 / 6 / 6 | 3.02 | 17.3 | 24 -> 1 | 0 | 0 | 2.73 (1.7-7.15) | 0.96 | 0 |
+
+### Paired (OURS minus rival, 24 starts; SE of the count difference; exact McNemar p; completions per minute difference with 95% paired bootstrap of starts, 5000 draws, seed 20261201)
+### Paired (OURS minus rival, 24 starts; SE of the count difference; exact McNemar p; completions per minute difference with 95% paired bootstrap of starts, 5000 draws, seed 20261201)
+- OURS - TVrel: successes -7 (ours-only 0, rival-only 7), SE 2.23, p = 0.016; cpm 1.42 vs 2.49, difference -1.06 [-1.71, -0.13]
+- OURS - TVbc: successes -5 (ours-only 2, rival-only 7), SE 2.82, p = 0.180; cpm 1.42 vs 2.06, difference -0.63 [-1.56, +0.53]
+- OURS - OPENPI: successes -6 (ours-only 1, rival-only 7), SE 2.55, p = 0.070; cpm 1.42 vs 3.02, difference -1.60 [-2.60, -0.32]
+- **fixed rule (>= 2 of 24 more successes than each TurboVLA AND more completions per minute than both): NOT MET -> replan**
+#### L18
+## plate: pass
+| arm | success (24) | by wait 2 s / 8 s | by task 2 / 6 / 8 / 9 | completions per minute (failure = 60 s) | median charged s | in-time release (n) -> lost after it | late release | never released | lift->first release s median (min-max) | rel. offset cm median | over 60 s successes |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| OURS | **16** | 16/24 | 2 / 5 / 3 / 6 | 1.12 | 23.5 | 24 -> 8 | 0 | 0 | 2.42 (1.65-3.5) | 0.68 | 0 |
+| TVrel | **20** | 20/24 | 2 / 6 / 6 / 6 | 1.41 | 30.7 | 24 -> 4 | 0 | 0 | 8.22 (5.35-10.45) | 1.71 | 0 |
+| TVbc | **19** | 19/24 | 2 / 6 / 5 / 6 | 1.31 | 30.7 | 24 -> 5 | 0 | 0 | 7.5 (5.5-11.0) | 1.13 | 0 |
+| OPENPI | **24** | 24/24 | 6 / 6 / 6 / 6 | 2.58 | 23.3 | 24 -> 0 | 0 | 0 | 2.73 (1.7-7.15) | 0.96 | 0 |
+
+### Paired (OURS minus rival, 24 starts; SE of the count difference; exact McNemar p; completions per minute difference with 95% paired bootstrap of starts, 5000 draws, seed 20261201)
+### Paired (OURS minus rival, 24 starts; SE of the count difference; exact McNemar p; completions per minute difference with 95% paired bootstrap of starts, 5000 draws, seed 20261201)
+- OURS - TVrel: successes -4 (ours-only 2, rival-only 6), SE 2.71, p = 0.289; cpm 1.12 vs 1.41, difference -0.29 [-0.88, +0.40]
+- OURS - TVbc: successes -3 (ours-only 1, rival-only 4), SE 2.15, p = 0.375; cpm 1.12 vs 1.31, difference -0.19 [-0.66, +0.33]
+- OURS - OPENPI: successes -8 (ours-only 0, rival-only 8), SE 2.31, p = 0.008; cpm 1.12 vs 2.58, difference -1.46 [-1.94, -0.88]
+- **fixed rule (>= 2 of 24 more successes than each TurboVLA AND more completions per minute than both): NOT MET -> replan**
+#### stay
+## plate: rest
+| arm | success (24) | by wait 2 s / 8 s | by task 2 / 6 / 8 / 9 | completions per minute (failure = 60 s) | median charged s | in-time release (n) -> lost after it | late release | never released | lift->first release s median (min-max) | rel. offset cm median | over 60 s successes |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| OURS | **24** |  | 6 / 6 / 6 / 6 | 4.23 | 9.1 | 0 -> 0 | 0 | 0 | 2.42 (1.65-3.5) | 0.68 | 0 |
+| TVrel | **24** |  | 6 / 6 / 6 / 6 | 2.80 | 20.8 | 0 -> 0 | 0 | 0 | 8.22 (5.35-10.45) | 1.71 | 0 |
+| TVbc | **24** |  | 6 / 6 / 6 / 6 | 2.94 | 19.4 | 0 -> 0 | 0 | 0 | 7.5 (5.5-11.0) | 1.13 | 0 |
+| OPENPI | **24** |  | 6 / 6 / 6 / 6 | 5.97 | 8.6 | 0 -> 0 | 0 | 0 | 2.73 (1.7-7.15) | 0.96 | 0 |
+

@@ -1,3 +1,5 @@
 slurmstepd-n57: error: Unable to create TMPDIR [/login-scratch]: Permission denied
 slurmstepd-n57: error: Setting TMPDIR to /tmp
 host n57 gpus 0 start 2026-12-19T22:27:22+09:00
+ok smol_spatial_lan_t2.json
+slurmstepd-n57: error: *** JOB 1842417 ON n57 CANCELLED AT 2026-12-19T23:30:54 ***

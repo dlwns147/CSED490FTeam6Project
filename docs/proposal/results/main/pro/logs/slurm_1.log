@@ -5,3 +5,9 @@ ok ours_spatial_object_t7.json
 ok ours_spatial_object_t1.json
 ok ours_spatial_object_t3.json
 ok ours_spatial_object_t9.json
+ok ours_spatial_object_t5.json
+ok ours_spatial_lan_t1.json
+ok ours_spatial_lan_t3.json
+ok turbo_spatial_object_t1.json
+ok ours_spatial_lan_t5.json
+slurmstepd-n29: error: *** JOB 1842416 ON n29 CANCELLED AT 2026-12-19T23:30:54 ***

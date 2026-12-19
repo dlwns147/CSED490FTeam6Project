@@ -1,0 +1,10 @@
+ 12:40:45 up 129 days, 20:21,  0 users,  load average: 4.08, 4.41, 7.29
+index, utilization.gpu [%], memory.used [MiB]
+0, 94 %, 9190 MiB
+1, 95 %, 19694 MiB
+2, 42 %, 8794 MiB
+3, 48 %, 9190 MiB
+4, 0 %, 1 MiB
+5, 0 %, 1 MiB
+6, 0 %, 1 MiB
+7, 0 %, 1 MiB

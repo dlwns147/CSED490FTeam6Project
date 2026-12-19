@@ -4,6 +4,7 @@
 # PAR simulators run at once; mux.py passes their requests to the Pi one at a time, and the simulated delay is the compute time the Pi reports, so waiting in the queue does not count.
 # rt_eval_p4.py with P4_NODRAW=1 is rt_eval_exp.py that skips pictures no decision reads (identical episodes: nd2.sh).
 W=/SSD/dl_imp_vla/work/mainmv; Q=/SSD/dl_imp_vla/q_pi9; H=/SSD/dl_imp_vla/handover/part1; O=$W/pro; RT=/SSD/dl_imp_vla/rt; mkdir -p $O; cd $W; . /NAS/SJ/POSTECH/dl_imp/project/pi.env; LIM=${3:-999}; RS=$1; AS=$2; PAR=${PAR:-10}; J=(); : > $W/failed.txt
+[ "$RS $AS" = "1 2 smol" ] && [ ! -e $W/smol_more ] && { echo "SKIPPED: SmolVLA rounds 1-2 (about 12 Pi hours; touch smol_more to run them)"; exit; }
 EV=/SSD/dl_imp_vla/work/E-0059b/experiments/E-0059/code/rt_eval_p4.py
 RED(){ sed -E "s#[A-Za-z0-9_.-]+@[0-9A-Za-z.:-]+#PI#g; s#${PI_HOST//./\\.}#PIHOST#g; s#${PI_KEY//./\\.}#KEY#g"; }
 PI(){ ssh -o LogLevel=ERROR -o BatchMode=yes -o ConnectTimeout=20 -i $PI_KEY -p $PI_PORT $PI_USER@$PI_HOST "$1" < /dev/null 2>&1 | RED; }

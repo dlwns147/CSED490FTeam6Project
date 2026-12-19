@@ -254,3 +254,5 @@
 {"run_id": "E-0058-p9-part4", "status": "done", "rc": 0, "start": 1797685896, "end": 1797687800, "note": "pool exit 5 (3 OURS jobs out of GPU memory twice, GPU 4 shared with the openpi server), re-run alone with exit 0; 672 of 672 outputs"}
 {"run_id": "E-0058-p9-servers", "status": "done", "rc": 0, "start": 1797684680, "end": 1797687821, "note": "servers stopped by pid (srv.sh stop)"}
 {"run_id": "E-0058-p9-script4", "where": "gs09 container dlimp", "gpus": 4, "gpu_ids": "4,5,6,7", "gpu_type": "RTX3090", "log": "/SSD/dl_imp_vla/work/E-0058/p9/sc_L*_h0.log", "cmd": "p9/part4s.sh: p9_sdrive.py h0 on paths_L3 ... L18 (scripted placement at each leave time)", "code_rev": "staged /SSD/dl_imp_vla/work/E-0058/p9/src", "status": "running", "host": "gsai-login-2", "eta": "2026-12-19T22:51"}
+{"run_id": "E-0058-p9-script4", "status": "done", "rc": 0, "start": 1797687821, "end": 1797688079, "note": "end line from part4s.end"}
+{"exp": "E-0058", "event": "release", "lanes": "gs09:4,5,6,7", "call": "p9", "at": "2026-12-19T22:48"}

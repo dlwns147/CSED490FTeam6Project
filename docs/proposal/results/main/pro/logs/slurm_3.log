@@ -1,3 +1,4 @@
 slurmstepd-n49: error: Unable to create TMPDIR [/login-scratch]: Permission denied
 slurmstepd-n49: error: Setting TMPDIR to /tmp
 host n49 gpus 0 start 2026-12-19T22:27:22+09:00
+slurmstepd-n49: error: *** JOB 1842418 ON n49 CANCELLED AT 2026-12-19T23:30:54 ***

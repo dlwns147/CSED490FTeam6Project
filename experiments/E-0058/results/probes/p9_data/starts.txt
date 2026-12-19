@@ -1,0 +1,24 @@
+task 2 init 16 wait 2.0 s (T_leave 4.0 s) angles [-30, -15, 0, 15] drawn 0 (index 2)  clearance(drawn) 0.45 m
+task 2 init 17 wait 8.0 s (T_leave 10.0 s) angles [-45, -30, -15, 0, 15] drawn 15 (index 4)  clearance(drawn) 0.45 m
+task 2 init 7 wait 2.0 s (T_leave 4.0 s) angles [-30, -15, 0, 15] drawn 15 (index 3)  clearance(drawn) 0.45 m
+task 2 init 19 wait 8.0 s (T_leave 10.0 s) angles [-30, -15, 0, 15] drawn 15 (index 3)  clearance(drawn) 0.45 m
+task 2 init 2 wait 2.0 s (T_leave 4.0 s) angles [-30, -15, 0, 15] drawn -15 (index 1)  clearance(drawn) 0.45 m
+task 2 init 3 wait 8.0 s (T_leave 10.0 s) angles [-30, -15, 0, 15] drawn -15 (index 1)  clearance(drawn) 0.45 m
+task 6 init 16 wait 2.0 s (T_leave 4.0 s) angles [-30, -15, 0, 15] drawn -15 (index 1)  clearance(drawn) 0.45 m
+task 6 init 17 wait 8.0 s (T_leave 10.0 s) angles [-30, -15, 0, 15] drawn -15 (index 1)  clearance(drawn) 0.45 m
+task 6 init 18 wait 2.0 s (T_leave 4.0 s) angles [-30, -15, 0, 15] drawn -15 (index 1)  clearance(drawn) 0.45 m
+task 6 init 19 wait 8.0 s (T_leave 10.0 s) angles [-45, -30, -15, 0, 15] drawn 15 (index 4)  clearance(drawn) 0.45 m
+task 6 init 2 wait 2.0 s (T_leave 4.0 s) angles [-45, -30, -15, 0, 15] drawn -30 (index 1)  clearance(drawn) 0.45 m
+task 6 init 3 wait 8.0 s (T_leave 10.0 s) angles [-45, -30, -15, 0, 15] drawn -30 (index 1)  clearance(drawn) 0.45 m
+task 8 init 16 wait 2.0 s (T_leave 4.0 s) angles [-30, -15, 0, 15] drawn 15 (index 3)  clearance(drawn) 0.45 m
+task 8 init 17 wait 8.0 s (T_leave 10.0 s) angles [-30, -15, 0, 15] drawn 15 (index 3)  clearance(drawn) 0.45 m
+task 8 init 18 wait 2.0 s (T_leave 4.0 s) angles [-45, -30, -15, 0, 15] drawn -45 (index 0)  clearance(drawn) 0.45 m
+task 8 init 19 wait 8.0 s (T_leave 10.0 s) angles [-30, -15, 0, 15] drawn 15 (index 3)  clearance(drawn) 0.45 m
+task 8 init 2 wait 2.0 s (T_leave 4.0 s) angles [-45, -30, -15, 0, 15] drawn -45 (index 0)  clearance(drawn) 0.45 m
+task 8 init 3 wait 8.0 s (T_leave 10.0 s) angles [-45, -30, -15, 0, 15] drawn 0 (index 3)  clearance(drawn) 0.45 m
+task 9 init 16 wait 2.0 s (T_leave 4.0 s) angles [-30, -15, 0, 15] drawn 0 (index 2)  clearance(drawn) 0.45 m
+task 9 init 17 wait 8.0 s (T_leave 10.0 s) angles [-45, -30, -15, 0, 15] drawn 0 (index 3)  clearance(drawn) 0.45 m
+task 9 init 18 wait 2.0 s (T_leave 4.0 s) angles [-30, -15, 0, 15] drawn -15 (index 1)  clearance(drawn) 0.45 m
+task 9 init 19 wait 8.0 s (T_leave 10.0 s) angles [-45, -30, -15, 0, 15] drawn -30 (index 1)  clearance(drawn) 0.45 m
+task 9 init 2 wait 2.0 s (T_leave 4.0 s) angles [-45, -30, -15, 0, 15] drawn -30 (index 1)  clearance(drawn) 0.45 m
+task 9 init 3 wait 8.0 s (T_leave 10.0 s) angles [-30, -15, 0, 15] drawn -30 (index 0)  clearance(drawn) 0.45 m
