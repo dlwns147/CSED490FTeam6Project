@@ -5,11 +5,11 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 ## Now
 - Goal status: no deliverable met. D1 (harder benchmark, board): not met; best 187/210 vs 166 for the further-trained TurboVLA, on used cells. D2 (dynamic vs TurboVLA / pi0.5, board): not met. D3 dropped (G-14). Cycles completed: 0. Closed without meeting the goal: D1 1, D2 0.
 - Plan D1: 1219-0640-D1 (Codex's, in force): ours vs TurboVLA further trained on pi0.5-labelled rollouts, LIBERO-Plus Spatial, both on the Pi; used cells +10.0 [+3.8, +15.3] by base task, [+0.9, +20.2] by family. S1 passed (E-0059 p3: rival verified, panel list rebuilt; E-0058 p2: parity) -> S2 prereg -> S3 sim screen -> S4 board. Board hours: 70 pairs 6.4, 140 12.7, 210 19.0, cap 12; chance to show a true +10: 40, 62, 76%.
-- Plan D2: 1219-0545-D2 reached replan (no tested stack passes both gates); 1219-1023-D2 being written. Scope kept: plate at 10 cm/s, tasks 2, 6, 8, 9; ours vs released TurboVLA vs TurboVLA-BC at Pi timing, official pi0.5 beside them. Choice data (E-0043, sim): 53, 45, 51, pi0.5 59 of 60.
+- Plan D2: 1219-1023-D2 (Codex's, same as the PI's, in force): MuJoCo 3.8.1, plate at 10 cm/s, tasks 2, 6, 8, 9; ours vs released TurboVLA vs TurboVLA-BC at Pi timing, official pi0.5 beside them. Choice data (E-0043, sim): 53, 45, 51, pi0.5 59 of 60.
 - Method in use: t2_ours_para_t on BCall's 9.5M int8 Hailo-8L encoder.
 - Math target: none.
 - Reply owed (user): asked 12-19 06:42, 07:42, 08:20: (1) D1 scoring (same fresh starts, success within 280 actions, speed apart), (2) up to 19 board-hours for the D1 run instead of 12 (12 h holds only 70 pairs); the machine-level install, Q-008. Storage: do not ask until needed (D-037).
-- Running: (a) E-0059 p4 (executor, 10:27, gs09, no board): do both D1 policies keep their ranking when the bowl sits right; resets, head file, action count, drawing time -> reading -> D1 prereg (Codex author), simulator 3.8.1. (b) D2 plan 1219-1023-D2, Codex's blind draft -> agree -> its S1 (reference on the moving chain, official openpi, clock).
+- Running: (a) E-0059 p4 (executor, 10:27, gs09 0-3): do both D1 policies keep their ranking when the bowl sits right; resets, head file, action count, drawing time -> reading -> D1 prereg (Codex author), simulator 3.8.1. (b) E-0058 p4 (10:28, GPUs 4-7, <= 30 min board): references on the moving runner, official openpi timing, clock -> reading -> D2 prereg.
 - E-0058 p2, p3: released TurboVLA 197 of 200 in its own environment, 176 in ours; the cause is task 5's bowl settling 3.5 cm off under MuJoCo 3.8.1 (bowl moved back: 0 -> 9 of 10). The further-trained TurboVLA is not hurt (9, 8 of 10 there). D2's four tasks: 76 vs 77 of 80. Moving-plate checks pass only under 3.8.1 (100; 93, 88 of 100 in older ones).
 - Next: as above; the board comparison once at the end (D-022). Novelty is not required (G-14).
 - Ruled out: the pause as the cause (E-0039); more of E-0032's labels; belts that drive a grasped bowl (E-0038).
@@ -30,7 +30,7 @@ Updated: 2026-12-12 (moved to gsai-login-2, kit 11ecda5; engine-era page: archiv
 ## Queue
 - R: G-9 frontier refresh: merged into process/frontier.md (done); its theses check and research batch served D3, dropped with it (G-14). STAR (arXiv:2612.23995) stays a required comparison to name for D1.
 (best first; preregs exist and are locked unless noted)
-0. D2 plan -> S1; E-0059 p4 -> D1 prereg.
+0. E-0059 p4 -> D1 prereg; E-0058 p4 -> D2 prereg.
 - Storage: /data-store1 user quota 1804 of 2000 GB. Measured 12-18 23:45: this project's largest folders sum to about 75 GB (ckpt 15, huggingface 14, dfc3 13, image 8, es 7.5, dfc4 7), so most of the use is outside it: the user decides. process/site_cleanup.sh stays off: renumbered login2 experiments keep their old names on disk (E-0038 there = E-0048 here).
 2. E-0025 HOLD: 3 Pi repeats, Language-minus-Robot-init 0/+1/+4 (mean +1.67 [-3.50, 6.84]); Robot-init flips more (10-17% vs 3-10%).
 

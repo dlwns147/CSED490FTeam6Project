@@ -1,0 +1,3 @@
+Your last reading served two plans at once, and the record keeps one reading per plan. Write the reading for plan 1219-0640-D1 only (`plan.md`, here), from what you have already read in this thread: E-0058 p2 and p3, and E-0059 p3 as given there. Nothing new is added; change your judgement only if, looking at D1 alone, you think it should change.
+
+Answer with one ```result_reading block with the same fields as before, each short. The `plan:` line names this plan only and the one step its results lead to (`-> S2`, `-> replan` or `-> stop`). `next:` is the next step you propose for D1 alone, with its design, outcomes, stop_if and first_step.

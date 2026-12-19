@@ -1,0 +1,26 @@
+```result_reading
+shows: [
+  "observation: Released TurboVLA passed the frozen clean Spatial gate in the reconstructed 2.3.7 release environment: 197/200 at seed 7 (98.5%, episode-level Wilson 95% CI 95.7–99.5%) against 179/200. The historical 3.8.1 stack scored 176/200 on the same inits.",
+  "observation: The recovered BC-adapted comparator matched the historical checkpoint digest, reproduced 20 stored feature sets within 2.2e-5 with identical masks, and matched 24 stored decision pairs exactly. Simulation replay matched the historical Pi outcomes on 17/20 selected cells for the rival and 16/20 for OURS, with one run per cell. That difference shows no replay advantage.",
+  "observation: All 18 historical LIBERO-Plus on-the-ramekin cells had the same 3.53 cm settled bowl shift between 3.8.1 and 2.3.7 at init 0, seed 5000. The clean pose intervention changed released TurboVLA success from 0/10 to 9/10 on 3.8.1 and from 10/10 to 4/10 in the reverse direction. The Plus cells were measured without policies.",
+  "observation: The reused Pi panel scored 187/210 versus 166/210 by 280 executed actions, a paired +10.0 pp with an episode-level SE of about 2.8 pp before clustering or selection. The projected board cost is 6.4 hours for 70 pairs (95% resampling range 5.7–7.1) versus 12.7 for 140 (11.7–13.7), including swaps."
+]
+does_not_show: [
+  "A fresh D1 win | The board panel was reused and Camera and Sensor supplied 17 of 21 net wins. The rebuilt lists still need exposure and paired-reset review.",
+  "A simulator-independent ranking | The clean pose intervention used released TurboVLA. The Plus comparison changed the simulator and dependency stack and measured poses only. The adapted checkpoint scored 8/10 on local clean task 5 in FP32 versus 2/10 for the released checkpoint, so the released-model penalty is an unreliable estimate for D1.",
+  "Equal elapsed-time success or unseen-language performance | The fixed action cap allows different hold times, and the plan permits reused wording."
+]
+fixed_untested: [
+  {setting: "Historical 3.8.1 Plus chain, 280 executed actions and checkpoint-specific schedules. The paired ranking under another simulator is untested.", fixed_in: "E-0059 historical Pi runs and D1 plan", conclusion_rests_on_it: true},
+  {setting: "The Plus pose check used 18 reused on-the-ramekin variants at init 0 and seed 5000. Fresh panel resets and policy sensitivity were untested.", fixed_in: "E-0058 p3", conclusion_rests_on_it: true}
+]
+how_sure: "Artifact and development checks support qualification. No new Pi or confirmation-policy episodes ran. I could not independently verify the source artifacts, fresh reset traces, or the frozen task-9 init ID discrepancy between the slice log and merged rows. The clean total is unchanged."
+plan: "1219-0640-D1 S1: adapted artifacts verify and released clean parity reaches 197/200 against 179/200 -> S2"
+answers_request: "narrower: This qualifies the comparator for preregistration. G-12 requires 'overall success of the chosen suite, equal weight per family', and G-15 requires confirmation on 'units not used for the choice'. That board comparison remains open."
+analysis: "Use historical MuJoCo 3.8.1 provisionally for both arms because it preserves the adapted comparator's recorded Plus chain. The 3.53 cm shift is evidence against adopting it unconditionally. MuJoCo 3.3.7 preserves the release task-5 pose and the incumbent scored 50/50 on clean Spatial, but there is no paired Plus evidence for switching. The 2.3.7 clean release gate establishes reference qualification. The 70-pair design is the only option with a conservative projection under 12 board-hours. No applicable derivation was ignored."
+variants: {question: "Does the simulator change compromise the historical D1 comparison?", probes: ["E-0058 p3: changed simulator stacks and measured settled poses on reused Plus cells, leaving policy sensitivity open."], count: 1}
+next: {hypothesis: "A balanced 70-pair comparison on the historical chain can use eligible, identical resets across arms and a common 280-action scorer.", design: "Complete S2 as a no-policy design review. Confirm the endpoint, fix 3.8.1 provisionally, reconcile the 70-pair list with training and selection exposure, audit actual paired resets and the Object exceptions, hash both text paths, and lock all seven families, elapsed-time reporting, paired intervals and the conservative board budget. Predeclare used on-the-ramekin and unaffected controls for the S3 diagnostic.", strongest_alternative: "Reset drift or a stack-dependent grasp effect materially favors one checkpoint.", outcomes: "Independent review verifies eligibility, paired resets, scorer and cap -> S3. Unresolved reset bias, exposure, scorer or feasibility -> replan.", stop_if: "No eligible balanced panel or credible runtime bound within 12 board-hours.", first_step: "Reconcile the proposed 70 pairs with the corrected init map and inspect paired reset records for the on-the-ramekin and unstable Object cases.", cancels_later_if: "Any unresolved validity failure cancels the development screen and board comparison."}
+derivation: "none"
+forecast: "none. The panel precision estimates are conditional on assumed effects and discordance."
+math_step: "none"
+```

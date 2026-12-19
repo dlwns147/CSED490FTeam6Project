@@ -229,7 +229,7 @@ Probe p4 of E-0059: can both policies be compared fairly on MuJoCo 3.8.1, and is
 - Plan: process/plans/1219-0640-D1/plan.md
 - Advances: D1 — test
 - Contribution: none — a comparison of existing policies
-- Basis: reading process/readings/E-0058-p2
+- Basis: reading process/readings/E-0058-p3-D1
 - Follows: next
 - Grounding: none — checks of our own chain on used cells
 - Already measured: E-0059 p3 (results/probes/p3.md: the rival is the recorded one; replay agreement 17 and 16 of 20; panel list rebuilt; Objects tasks 1807 and 1811 differ by up to 1.9 cm on a second reset; latest success at action 264; board hours 6.4, 12.7, 19.0 for 70, 140, 210 pairs). E-0058 p3 (experiments/E-0058/results/probes/p3.md): under 3.8.1 the bowl of the 18 on-the-ramekin cells settles 3.53 cm from its place in the release environment; with the bowl moved back released TurboVLA goes from 0 to 9 of 10; the further-trained one has 9 and 8 of 10 there without any move. Open: whether that pose changes the ranking of OUR head and the further-trained rival on these cells.
@@ -244,6 +244,6 @@ Part 4, the count: force a success at executed actions 279, 280 and 281 in both 
 Part 5, time: in both runners, the ticks whose picture no policy reads. On 6 used cells, both policies, with and without drawing those pictures, at recorded delays: the same actions, states and outcome to the last bit? Seconds per episode saved, on a host load like the board run's; projected board hours for 70, 140 and 210 pairs. If the outputs differ at all, say so and drop it.
 Run no cell of results/cells_d1.json with a policy. The board is not used.
 Answer with: the simulator facts, the list of rules the registration must fix, and one table: pairs, board hours now and with part 5, chance to show +10 and +7 (p3's model).
-Where: gs09, container dlimp, GPUs 0-7, 64 cores; p3's folder was deleted: rebuild what is needed under /SSD/dl_imp_vla/work/E-0059. Independent parts side by side, a short test run first. E-0058 may use part of the host later.
+Where: gs09, container dlimp, GPUs 0-3 and at most 30 cores (E-0058 holds the rest); p3's folder was deleted: rebuild what is needed under /SSD/dl_imp_vla/work/E-0059. Independent parts side by side, a short test run first.
 Budget: 3 GPU-h. Every run gets an end line. A run longer than 1.5 h wall is registered with its eta and left running.
 Change no file of another experiment. Commit nothing; never write the Pi's address, port or key into any file here. End every process you started; delete temporary files.
