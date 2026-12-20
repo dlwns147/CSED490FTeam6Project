@@ -4,3 +4,12 @@ turbo  17/48 35.4%  (object  6/24, lan 11/24)  median 12.5 s
 ours - turbo  +12.5 pp [+2.1, +25.0]  (resampling 16 task x kind clusters, 20,000 draws; few clusters, read with care)
 by task (of 6): t1 5/4, t2 0/0, t3 2/0, t4 6/5, t5 2/0, t6 4/3, t8 4/5, t9 0/0  (ours/turbo); both fail every wine-bottle task (t2, t9)
 Ours: t2_goal_dagger2.pt (older training than the Object / LIBERO-10 heads). Real Pi run queued after SmolVLA (run_goal_board.sh, goalb.log).
+
+Full Goal GPU table (2026-12-20 22:05; SmolVLA at 30.3 s and ours at 100 ms added, 96 runs, 0 failed; same 48 starts)
+ours 50 ms   23/48 (object 12, lan 11)  median 4.5 s
+ours 100 ms  18/48 (object  7, lan 11)  median 4.5 s
+TurboVLA     17/48 (object  6, lan 11)  median 12.5 s
+SmolVLA      13/48 (object  7, lan  6)  median 65.0 s
+ours - TurboVLA +12.5 [+2.1, +25.0]; ours - SmolVLA +20.8 [+10.4, +31.2]; TurboVLA - SmolVLA +8.3 [-6.2, +22.9]
+ours 100 - ours 50 -10.4 [-22.9, +0.0]; ours 100 - TurboVLA +2.1 [-12.5, +16.7]
+Reading: by the main table's rule (50 ms row if the two agree) the 50 ms row stands, but the interval reaches 0 and at 100 ms the lead over TurboVLA is gone: the Goal lead over TurboVLA is fragile (all of it from the object kind); over SmolVLA it holds. The real Pi run (queued) decides.
