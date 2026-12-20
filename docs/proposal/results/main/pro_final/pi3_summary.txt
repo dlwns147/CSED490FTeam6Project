@@ -1,0 +1,43 @@
+Real Pi, all three policies, object + lan, 180 starts each (SmolVLA finished 2026-12-21 01:57 KST)
+== starts finished by ['ours', 'turbo', 'smol'] 180
+all
+   ours   119/180  66.1%  median   7.2 s
+   turbo   81/180  45.0%  median  22.4 s
+   smol    12/180   6.7%  median 195.2 s
+object
+   ours    56/90   62.2%  median   6.7 s
+   turbo   39/90   43.3%  median  21.7 s
+   smol    12/90   13.3%  median 195.2 s
+lan
+   ours    63/90   70.0%  median   7.3 s
+   turbo   42/90   46.7%  median  28.8 s
+   smol     0/90    0.0%  median   nan s
+suite spatial
+   ours    39/60   65.0%  median   5.3 s
+   turbo   24/60   40.0%  median  17.1 s
+   smol     6/60   10.0%  median 195.1 s
+suite object
+   ours    45/60   75.0%  median   7.2 s
+   turbo   31/60   51.7%  median  22.3 s
+   smol     4/60    6.7%  median 194.7 s
+suite 10
+   ours    35/60   58.3%  median  13.2 s
+   turbo   26/60   43.3%  median  38.4 s
+   smol     2/60    3.3%  median 358.3 s
+ours-turbo all           n 180  +21.1 pp [+12.2, +30.0]
+ours-turbo object        n 90  +18.9 pp [+7.8, +30.0]
+ours-turbo lan           n 90  +23.3 pp [+10.0, +37.8]
+ours-turbo spatial       n 60  +25.0 pp [+11.7, +40.0]
+ours-turbo object suite  n 60  +23.3 pp [+5.0, +41.7]
+ours-turbo 10            n 60  +15.0 pp [+3.3, +26.7]
+ours-smol all           n 180  +59.4 pp [+50.0, +68.9]
+ours-smol object        n 90  +48.9 pp [+35.6, +62.2]
+ours-smol lan           n 90  +70.0 pp [+57.8, +81.1]
+ours-smol spatial       n 60  +55.0 pp [+40.0, +70.0]
+ours-smol object suite  n 60  +68.3 pp [+51.7, +83.3]
+ours-smol 10            n 60  +55.0 pp [+40.0, +70.0]
+== SmolVLA Pi against GPU (30.3 s fixed)
+smol all    starts 180  Pi 12  GPU 29  only Pi 6  only GPU 23  median s [195.2, 98.0]
+smol object starts  90  Pi 12  GPU 14  only Pi 6  only GPU 8  median s [195.2, 113.5]
+smol lan    starts  90  Pi 0  GPU 15  only Pi 0  only GPU 15  median s [None, 97.8]
+LIMIT: on the Pi SmolVLA took about 62.7 s per decision (median 1250-1259 ticks in every kind and round; 30.3 s measured alone before), so within the 9000-tick cap it got 6 decisions (300 actions) per episode; lan 0/90 here vs 15/90 on the GPU at 30.3 s. Its Pi row is depressed by this; the GPU row (29/180) is the fairer SmolVLA number. Cause of the doubled time not checked (user 02:00: no more measurements).
