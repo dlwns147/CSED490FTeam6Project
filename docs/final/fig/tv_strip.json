@@ -1,0 +1,3 @@
+{"times": [0.0, 1.0, 2.0, 3.0, 5.0, 10.0],
+ "labels": ["TurboVLA\n50 ms", "TurboVLA\n1.2 s (Pi)"],
+ "notes": [[0, 3.0, "on the plate ✓", "ok"], [1, 2.0, "still waiting", "bad"], [1, 3.0, "bowl gone", "bad"], [1, 10.0, "missed ✗", "bad"]]}
